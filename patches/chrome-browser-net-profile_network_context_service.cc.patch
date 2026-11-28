@@ -1,7 +1,16 @@
 diff --git a/chrome/browser/net/profile_network_context_service.cc b/chrome/browser/net/profile_network_context_service.cc
-index 31b1f2b2b066498293da5e3e2d59acfa7710a580..aa7eaa6341c10e6ed7977430adaad7694f4d0cfe 100644
+index 31b1f2b2b066498293da5e3e2d59acfa7710a580..b434fb72c788e363a450abb96eb68b1e9a467329 100644
 --- a/chrome/browser/net/profile_network_context_service.cc
 +++ b/chrome/browser/net/profile_network_context_service.cc
+@@ -652,7 +652,7 @@ void ProfileNetworkContextService::RegisterProfilePrefs(
+                                 false);
+   registry->RegisterListPref(prefs::kHSTSPolicyBypassList);
+   registry->RegisterListPref(prefs::kCACertificates);
+-  registry->RegisterListPref(prefs::kCACertificatesWithConstraints);
++  BRAVE_REGISTER_CA_CERTIFICATES_WITH_CONSTRAINTS_PREF
+   registry->RegisterListPref(prefs::kCADistrustedCertificates);
+   registry->RegisterListPref(prefs::kCAHintCertificates);
+   // For information about whether to reset the HTTP Cache or not, defaults
 @@ -736,6 +736,7 @@ network::mojom::CTPolicyPtr ProfileNetworkContextService::GetCTPolicy() {
    std::vector<std::string> excluded_spkis(
        TranslateStringArray(ct_excluded_spkis));
@@ -23,3 +32,15 @@ index 31b1f2b2b066498293da5e3e2d59acfa7710a580..aa7eaa6341c10e6ed7977430adaad769
    network_context_params->accept_language = ComputeAcceptLanguage();
    network_context_params->enable_referrers = enable_referrers_.GetValue();
  
+@@ -1414,9 +1421,8 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
+     network_context_params->file_paths->cookie_database_name =
+         base::FilePath(chrome::kCookieFilename);
+ 
+-    g_browser_process->system_network_context_manager()
+-        ->AddCookieEncryptionManagerToNetworkContextParams(
+-            network_context_params);
++    BRAVE_ADD_COOKIE_ENCRYPTION_MANAGER_TO_NETWORK_CONTEXT_PARAMS(
++        network_context_params);
+ 
+ #if BUILDFLAG(ENTERPRISE_CACHE_ENCRYPTION)
+     if (enterprise_encryption::ShouldEncryptHttpCache(profile_->GetPrefs())) {

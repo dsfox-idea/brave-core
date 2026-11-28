@@ -1,0 +1,22 @@
+diff --git a/chrome/browser/ui/views/omnibox/omnibox_match_cell_view.cc b/chrome/browser/ui/views/omnibox/omnibox_match_cell_view.cc
+index 617ca4f368f7460e583e0fa5b88dfaec1f64ee7f..4002f718f30338a169659308e1de2ee620a8ae15 100644
+--- a/chrome/browser/ui/views/omnibox/omnibox_match_cell_view.cc
++++ b/chrome/browser/ui/views/omnibox/omnibox_match_cell_view.cc
+@@ -592,7 +592,7 @@ int OmniboxMatchCellView::GetImageIndent() const {
+   // b) Entities, answers, and icons continue to be center-aligned.
+   // c) Regardless of the state of those other features and their widths.
+   // This applies to both touch-UI and non-touch-UI.
+-  return 16 + kUniformRowHeightIconSize / 2 - kImageBoundsWidth / 2;
++  return 16 + kUniformRowHeightIconSize / 2 - kImageBoundsWidth / 2 - 7;  // Growser-32
+ }
+ 
+ int OmniboxMatchCellView::GetTextIndent() const {
+@@ -625,7 +625,7 @@ int OmniboxMatchCellView::GetTextIndent() const {
+ 
+   // For normal matches, the gap between the left edge of this view and the
+   // left edge of its favicon or answer image.
+-  int indent = 52;
++  int indent = 52 - 9;  // Growser-32
+ 
+   if (layout_style_ == LayoutStyle::IPH_SUGGESTION) {
+     // The IPH row left inset is +`kIphOffset` from other suggestions, so the

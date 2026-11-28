@@ -1,16 +1,16 @@
 diff --git a/chrome/browser/ui/startup/bad_flags_prompt.cc b/chrome/browser/ui/startup/bad_flags_prompt.cc
-index 4d5f2619823d40c3e3a77c286e72f444fcf2cbad..eb9f1a7cbbfe2afe5469617a409ce0c4ef52c729 100644
+index 292198210c49edacd1d2914689f936bd5f9c2b85..784a624da280624bd717546a10f94b1b9b473f5e 100644
 --- a/chrome/browser/ui/startup/bad_flags_prompt.cc
 +++ b/chrome/browser/ui/startup/bad_flags_prompt.cc
-@@ -16,6 +16,7 @@
- #include "base/files/file_path.h"
+@@ -17,6 +17,7 @@
+ #include "base/strings/strcat.h"
  #include "base/strings/utf_string_conversions.h"
  #include "base/trace_event/memory_dump_manager.h"
 +#include "brave/components/growser_snap/snap.h"  // Growser-256
  #include "build/build_config.h"
  #include "cc/base/switches.h"
  #include "chrome/browser/browser_process.h"
-@@ -303,6 +304,9 @@ void ShowBadFlagsPrompt(content::WebContents* web_contents) {
+@@ -307,6 +308,9 @@ void ShowBadFlagsPrompt(content::WebContents* web_contents) {
  // for flags which are not available in about:flags.
  #if !BUILDFLAG(IS_ANDROID)
    for (const char* flag : kBadFlags) {

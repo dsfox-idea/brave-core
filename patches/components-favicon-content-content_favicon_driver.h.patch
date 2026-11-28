@@ -1,5 +1,5 @@
 diff --git a/components/favicon/content/content_favicon_driver.h b/components/favicon/content/content_favicon_driver.h
-index a87ede749b47a6e642280f19359e32885bec70dd..d236352bbdd5ccc4c659a9eb784a464c0fbfa10c 100644
+index 1e71c03a3084eb3446962cd3af11fb5cc1d6b6db..a26e7aa968be09dd4e18674118000a1fea5c258c 100644
 --- a/components/favicon/content/content_favicon_driver.h
 +++ b/components/favicon/content/content_favicon_driver.h
 @@ -5,6 +5,7 @@
@@ -7,10 +7,10 @@ index a87ede749b47a6e642280f19359e32885bec70dd..d236352bbdd5ccc4c659a9eb784a464c
  #define COMPONENTS_FAVICON_CONTENT_CONTENT_FAVICON_DRIVER_H_
  
 +#include <map>
+ #include <optional>
  #include <vector>
  
- #include "components/favicon/core/favicon_driver_impl.h"
-@@ -106,6 +107,18 @@ class ContentFaviconDriver
+@@ -111,6 +112,18 @@ class ContentFaviconDriver
    // Whether INVALIDATE_TYPE_ICON has been sent for the current page.
    bool notified_icon_available_ = false;
  

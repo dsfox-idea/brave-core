@@ -1,5 +1,5 @@
 diff --git a/components/crash/core/app/crashpad.cc b/components/crash/core/app/crashpad.cc
-index 900b474c08649b09f492a0c22a27e7046cdcf6ee..3750f3f2067b6d089fc4a09ca68410642b5584e4 100644
+index 900b474c08649b09f492a0c22a27e7046cdcf6ee..f76c5872a53cbe07e2315512a1d895611eb9fccc 100644
 --- a/components/crash/core/app/crashpad.cc
 +++ b/components/crash/core/app/crashpad.cc
 @@ -87,6 +87,7 @@ bool InitializeCrashpadImpl(bool initial_client,
@@ -22,3 +22,14 @@ index 900b474c08649b09f492a0c22a27e7046cdcf6ee..3750f3f2067b6d089fc4a09ca6841064
  #elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
      DCHECK(browser_process);
  #else
+@@ -250,7 +254,9 @@ void SetUploadConsent(bool consent) {
+ 
+   bool enable_uploads = false;
+   CrashReporterClient* crash_reporter_client = GetCrashReporterClient();
+-  if (!crash_reporter_client->ReportingIsEnforcedByPolicy(&enable_uploads)) {
++  // Growser-360: the user's consent decides unless external policy is built.
++  if (!GROWSER_REPORTING_IS_ENFORCED_BY_POLICY(crash_reporter_client,
++                                               &enable_uploads)) {
+     // Breakpad provided a --disable-breakpad switch to disable crash dumping
+     // (not just uploading) here. Crashpad doesn't need it: dumping is enabled
+     // unconditionally and uploading is gated on consent, which tests/bots

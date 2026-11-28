@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/browser_resources.grd b/chrome/browser/browser_resources.grd
-index e8b4901c994232c7cec9311949cf112e87fd56da..dfd29715a60ed6a55301bd8791315076209ca7df 100644
+index 0833916cfc2c2ee2c324ff4331196f77a834a0d3..90595dff2ca359b131a05388ec96b5f39f1bfa02 100644
 --- a/chrome/browser/browser_resources.grd
 +++ b/chrome/browser/browser_resources.grd
-@@ -92,15 +92,6 @@
+@@ -91,15 +91,6 @@
        </if>
      </structures>
      <includes>

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/profiles/first_run_flow_controller.cc b/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
-index 4fa3120e55ed3af6dc5c9c2aa69bfac5adb3bdd5..18d3a5deb40f10221b0c36df85f43c0fe55b02c3 100644
+index 38ec802ffbfb55d2746d74db002e0a2eb9faa75c..4f83d24b6f2542f55dc0561cf5766aa85e25eaf5 100644
 --- a/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
 +++ b/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
-@@ -994,23 +994,6 @@ void FirstRunFlowController::Init() {
+@@ -997,23 +997,6 @@ void FirstRunFlowController::Init() {
            content::GetAudioServiceStreamFactoryBinder());
      }
      if (sounds_manager_) {

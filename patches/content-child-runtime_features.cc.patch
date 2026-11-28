@@ -1,8 +1,8 @@
 diff --git a/content/child/runtime_features.cc b/content/child/runtime_features.cc
-index 6a3c4650a04f60d4adecb58ecdea74f3723a19e2..66bf1049714f623c1fb93cc6cc6eec98f1e0bee6 100644
+index f801a3361d6155046b9391a779ddd4c8f0a7096e..af906e36611b76f9a3fe9d670b66d56dcc3cd357 100644
 --- a/content/child/runtime_features.cc
 +++ b/content/child/runtime_features.cc
-@@ -253,8 +253,7 @@ void SetRuntimeFeaturesFromChromiumFeatures() {
+@@ -256,8 +256,7 @@ void SetRuntimeFeaturesFromChromiumFeatures() {
            {"AllowURNsInIframes", features::kPrivacySandboxAdsAPIsOverride,
             kSetOnlyIfOverridden},
            {"AllowURNsInIframes", features::kPrivacySandboxAdsAPIsM1Override},

@@ -1,5 +1,5 @@
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..8e4197ae5589ab66ef547bf036142483136774bf 100644
+index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb9b418824 100644
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
 @@ -185,6 +185,14 @@
@@ -211,17 +211,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..8e4197ae5589ab66ef547bf036142483
        status: "stable",
      },
      {
-@@ -7121,7 +7162,8 @@
-         "ChromeOS": "stable",
-         "default": "",
-       },
--      base_feature_status: "enabled",
-+      brave_base_feature_overridden: true,
-+      base_feature_status: "disabled",
-       copied_from_base_feature_if: "overridden",
-     },
-     {
-@@ -7309,6 +7351,8 @@
+@@ -7309,6 +7350,8 @@
      },
      {
        name: "UserMediaElement",
@@ -230,7 +220,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..8e4197ae5589ab66ef547bf036142483
        status: "stable",
        public: true,
      },
-@@ -7451,6 +7495,8 @@
+@@ -7451,6 +7494,8 @@
      {
        // https://chromestatus.com/feature/5183481574850560
        name: "WebAppInstallation",
@@ -239,7 +229,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..8e4197ae5589ab66ef547bf036142483
        status: {
          "Android": "",
          "iOS": "",
-@@ -8244,5 +8290,10 @@
+@@ -8244,5 +8289,10 @@
        // crbug.com/435623334.
        name: "XSLTSpecialTrial",
      },

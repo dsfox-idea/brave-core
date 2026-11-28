@@ -92,3 +92,28 @@ substitutions:
                 item, /*intra_item_padding=*/0,
                 /*edge_padding=*/trailing_decorations_edge_padding);
           }
+
+  # Growser-32: the omnibox loupe does not jump when the omnibox gains or loses
+  # focus. We shipped the AdjustOmniboxIndent experiment enabled; Chromium 159
+  # removed it (8bc404f155c2a) and kept its disabled behaviour, so these restore
+  # what it did when enabled. The suggestion side is in
+  # rewrite/chrome/browser/ui/views/omnibox/omnibox_match_cell_view.cc.yaml.
+  - description: 'Growser-32: indent the input with the popup closed as well.'
+    regex:
+      pattern: 'const bool should_indent = ShouldUsePopupOpenAppearance() &&'
+      replace: 'const bool should_indent =  // Growser-32: popup open or not'
+
+  - description: 'Growser-32: the input icon offset of the enabled experiment.'
+    regex:
+      pattern: 'icon_left += GetLayoutConstant(LayoutConstant::kLocationBarInputIconIndent);'
+      replace: 'icon_left += GetLayoutConstant(LayoutConstant::kLocationBarInputIconIndent) - 7;  // Growser-32'
+
+  - description: 'Growser-32: the input text offset of the enabled experiment.'
+    regex:
+      pattern: 'text_left += GetLayoutConstant(LayoutConstant::kLocationBarInputTextIndent);'
+      replace: 'text_left += GetLayoutConstant(LayoutConstant::kLocationBarInputTextIndent) - 2;  // Growser-32'
+
+  - description: 'Growser-32: the keyword-mode icon offset of the enabled experiment.'
+    regex:
+      re_pattern: '(GetLayoutConstant\(LayoutConstant::kLocationBarKeywordInputIconIndent\));'
+      replace: '\1 - 7;  // Growser-32'

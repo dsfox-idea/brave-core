@@ -1,5 +1,5 @@
 diff --git a/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc b/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
-index 4d0c716e8b0ed1234f4f8878ba336225d34e63cc..d401cd8ccb4c7c44ef828aefbd70165506f3e677 100644
+index cda7a09ace3b3b54c7aa5716e75f48a7dbc8b271..0856f4ee599839f115fd4cebf8be873f273833d9 100644
 --- a/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
 +++ b/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
 @@ -40,8 +40,13 @@ namespace safe_browsing {

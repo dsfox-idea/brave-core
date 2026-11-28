@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# growser#32: the suggestions line up with the omnibox input as the
+# AdjustOmniboxIndent experiment had them when enabled. Chromium 159 removed the
+# experiment (8bc404f155c2a) and kept its disabled behaviour; the input side is
+# in rewrite/chrome/browser/ui/views/location_bar/location_bar_view.cc.yaml.
+substitutions:
+  - description: 'Growser-32: the match icon offset of the enabled experiment.'
+    regex:
+      pattern: 'return 16 + kUniformRowHeightIconSize / 2 - kImageBoundsWidth / 2;'
+      replace: 'return 16 + kUniformRowHeightIconSize / 2 - kImageBoundsWidth / 2 - 7;  // Growser-32'
+
+  - description: 'Growser-32: the match text offset of the enabled experiment.'
+    regex:
+      pattern: '  int indent = 52;'
+      replace: '  int indent = 52 - 9;  // Growser-32'

@@ -13,8 +13,16 @@ substitutions:
       which is how kGlic came back on in this very merge. Passwords are not a
       surface to leave riding on somebody else's default.
 
-      Growser-404: Chromium 158 moved the feature from chrome_features.cc
-      here, so the substitution moved with it.
+      Growser-404: Chromium 158 moved the feature from chrome_features.cc to
+      password_manager_features.cc; Growser-424: 159 moved it again, here.
     set_feature_flag_default_state:
       feature_name: kRemoteActorCredentialSharing
+      value: base::FEATURE_DISABLED_BY_DEFAULT
+
+  - description: |-
+      Growser-424: and its Search twin, new in Chromium 159 - the same upload
+      of saved credentials to Passbox, for the Search agent. Off for the same
+      reason.
+    set_feature_flag_default_state:
+      feature_name: kRemoteActorCredentialSharingSearch
       value: base::FEATURE_DISABLED_BY_DEFAULT

@@ -1,5 +1,5 @@
 diff --git a/components/favicon/core/favicon_driver_impl.cc b/components/favicon/core/favicon_driver_impl.cc
-index 54193474888034199b8b67963cf1e4cbb4864b25..732b47d44299e3b62170f6c179fb407fb88b19cc 100644
+index ee269dd6a48a7d947fc6cd1c4ade93a0bcd22bf7..21ab7ab05f12a59285337f0f630cc405934fb697 100644
 --- a/components/favicon/core/favicon_driver_impl.cc
 +++ b/components/favicon/core/favicon_driver_impl.cc
 @@ -35,22 +35,55 @@ bool EnableTouchIcon() {
@@ -58,8 +58,8 @@ index 54193474888034199b8b67963cf1e4cbb4864b25..732b47d44299e3b62170f6c179fb407f
 +  }
  }
  
- bool FaviconDriverImpl::HasPendingTasksForTest() {
-@@ -58,6 +91,10 @@ bool FaviconDriverImpl::HasPendingTasksForTest() {
+ void FaviconDriverImpl::CancelPendingFaviconRequests() {
+@@ -64,6 +97,10 @@ bool FaviconDriverImpl::HasPendingTasksForTest() {
      if (handler->HasPendingTasksForTest())
        return true;
    }
@@ -70,7 +70,7 @@ index 54193474888034199b8b67963cf1e4cbb4864b25..732b47d44299e3b62170f6c179fb407f
    return false;
  }
  
-@@ -74,7 +111,15 @@ void FaviconDriverImpl::OnUpdateCandidates(
+@@ -80,7 +117,15 @@ void FaviconDriverImpl::OnUpdateCandidates(
      const GURL& page_url,
      const std::vector<FaviconURL>& candidates,
      const GURL& manifest_url) {
