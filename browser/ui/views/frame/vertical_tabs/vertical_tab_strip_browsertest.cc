@@ -102,7 +102,6 @@
 #if defined(USE_AURA)
 #include "chrome/browser/ui/views/frame/opaque_browser_frame_view.h"
 #include "ui/aura/client/cursor_client.h"
-#include "ui/aura/client/cursor_client.h"  // Growser-356
 #include "ui/aura/test/ui_controls_aurawin.h"
 #include "ui/aura/window.h"
 #endif
