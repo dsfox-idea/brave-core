@@ -276,9 +276,9 @@ constexpr std::string_view kBraveHstsJson = R"brave_hsts_json({
  ]})brave_hsts_json";
 
 constexpr std::string_view kBraveCerts = R"brave_certs(
-# Last updated: Tue Nov 17 16:38:47 2026
+# Last updated: Tue Nov 24 15:38:23 2026
 PinsListTimestamp
-1794951527
+1795552703
 
 # =====BEGIN BRAVE ROOTS ASC=====
 #From https://www.amazontrust.com/repository/

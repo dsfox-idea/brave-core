@@ -80,6 +80,14 @@ class BraveReferralsService {
 
   static bool IsDefaultReferralCode(const std::string& code);
 
+#if BUILDFLAG(IS_ANDROID)
+  // Invokes the private OnAndroidBraveReferrerReady(), standing in for the
+  // real Play Install Referrer JNI callback, which unit tests can't trigger.
+  void OnAndroidBraveReferrerReadyForTesting(const std::string& gbraid) {
+    OnAndroidBraveReferrerReady(gbraid);
+  }
+#endif  // BUILDFLAG(IS_ANDROID)
+
   // Returns the interval to use for the periodic finalization checks timer for
   // a randomized draw of `random_seconds`, clamped to a non-zero minimum so
   // that the timer can never refire immediately and forever.

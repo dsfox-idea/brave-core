@@ -20,6 +20,5 @@ def SetDefines(self, _orig_method, _defines):
     self._config = {
         'build': 'growser',
         'app_name': 'Growser',
-        'frame_name': 'Growser Frame',
-        'os_name': 'Google Chrome OS'
+        'os_name': 'Google Chrome OS',
     }

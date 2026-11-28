@@ -140,7 +140,7 @@
 "DomainBlockedProceedAction" = "Continuar";
 
 /* A tab title for the warning page that appears when a page was blocked */
-"DomainBlockedTitle" = "Domínio bloqueado";
+"DomainBlockedTitle" = "Domínio Bloqueado";
 
 /* A placeholder when custom filter lists are empty */
 "EditCustomFiltersLabel" = "Editar filtros personalizados";
@@ -164,25 +164,25 @@
 "FilterListAddOnlyHTTPSAllowedError" = "Apenas são permitidos URL seguros (https) nas listas de filtros personalizados";
 
 /* This is a button on the top navigation that takes the user to an add custom filter list url to the list */
-"FilterListsAdd" = "Add";
+"FilterListsAdd" = "Adicionar";
 
 /* A description on the content filtering screen for the filter lists section. */
-"FilterListsDescription" = "Outras listas populares da comunidade. Tenha em mente que a ativação de um número excessivo de filtros prejudicará a velocidade de navegação.";
+"FilterListsDescription" = "Listas comunitárias populares adicionais. Tenha em conta que demasiados filtros degradam a velocidade de navegação.";
 
 /* This is a generic error message when downloading a filter list fails. */
-"FilterListsDownloadFailed" = "Falha no download";
+"FilterListsDownloadFailed" = "Falha ao transferir";
 
 /* If a filter list is not yet downloaded this label shows up instead of a last download date, signifying that the download is still pending. */
 "FilterListsDownloadPending" = "Transferência pendente";
 
 /* This is a placeholder for an input field that takes a custom filter list URL. */
-"FilterListsEnterFilterListURL" = "Inserir URL da lista de filtros";
+"FilterListsEnterFilterListURL" = "Introduzir URL da lista de filtros";
 
 /* A label that shows when the filter list was last updated. Do not translate the '%@' placeholder. The %@ will be replaced with a relative date. For example, '5 minutes ago' or '1 hour ago'. So the full string will read something like 'Last updated 5 minutes ago'. */
 "FilterListsLastUpdatedLabel" = "Última atualização: %@";
 
 /* No comment provided by engineer. */
-"FingerprintingProtection" = "Bloquear impressão digital";
+"FingerprintingProtection" = "Bloquear Impressão Digital";
 
 /* No comment provided by engineer. */
 "FingerprintingProtectionDescription" = "Dificulta para os sites o reconhecimento das características específicas do seu dispositivo.";
@@ -197,7 +197,7 @@
 "ListsUpdated" = "Listas atualizadas";
 
 /* No comment provided by engineer. */
-"ReportABrokenSite" = "Relatar Site Quebrado";
+"ReportABrokenSite" = "Informar sobre um Site Danificado";
 
 /* A label for a text entry field where the user can provide additional details for a web-compatibility report */
 "ReportBrokenAdditionalDetails" = "Detalhes adicionais (opcional)";
@@ -209,13 +209,13 @@
 "reportBrokenCategory" = "Qual é o principal problema com que se está a deparar?";
 
 /* A label for a text entry field where the user can provide contact details within a web-compatibilty report */
-"ReportBrokenContactMe" = "Entre em contato comigo: (opcional)";
+"ReportBrokenContactMe" = "Entrem em contacto comigo: (opcional)";
 
 /* Contact info storing description */
 "ReportBrokenContactMeDescription" = "Se fornecer informações de contacto, as mesmas serão armazenadas para comunicar websites com problemas, futuramente.";
 
 /* A placeholder for a text entry field within a web-compatibilty report which shows a few suggestions of what the user should enter for their contact contact details (in a 'Contact me at: (optional)' field). */
-"ReportBrokenContactMeSuggestions" = "E-mail, Twitter etc.";
+"ReportBrokenContactMeSuggestions" = "E-mail, Twitter, etc.";
 
 /* A placeholder for a drop down where the user provides a category for a web-compatibility report */
 "ReportBrokenPlaceholder" = "Selecione uma opção";
@@ -227,7 +227,7 @@
 "ReportBrokenSiteBody2" = "Nota: o relatório enviado para os servidores do Growser inclui o endereço do site, a versão do Growser utilizada, as definições das proteções, o estado da VPN e as definições de idioma.";
 
 /* No comment provided by engineer. */
-"ReportBrokenSubmitButtonTitle" = "Enviar";
+"ReportBrokenSubmitButtonTitle" = "Submeter";
 
 /* A label displayed above a value indicating if the site is in aggressive mode in Blocked Requests view. */
 "shields.aggressiveLabel" = "Agressivo";
@@ -293,7 +293,7 @@
 "ShieldsDefaults" = "Padrões globais do Brave Shields";
 
 /* Section footer for global shields defaults */
-"ShieldsDefaultsFooter" = "Essas são as configurações padrão do Shields para novos sites. A alteração delas não afetará suas atuais configurações específicas por site.";
+"ShieldsDefaultsFooter" = "Estas são as definições predefinidas das proteções para os novos sites. Alterá-las não irá afetar as definições existentes para o site.";
 
 /* No comment provided by engineer. */
 "ShieldsDownDisclaimer" = "Está a navegar neste ''site'' sem as proteções de privacidade do Growser. Não funciona direito com as «Proteções» ativadas?";

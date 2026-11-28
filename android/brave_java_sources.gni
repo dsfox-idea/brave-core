@@ -99,7 +99,6 @@ brave_java_sources = [
   "../../brave/android/java/org/chromium/chrome/browser/customtabs/features/partialcustomtab/BravePartialCustomTabBottomSheetStrategy.java",
   "../../brave/android/java/org/chromium/chrome/browser/customtabs/features/toolbar/BraveCustomTabToolbarButtonsViewBinder.java",
   "../../brave/android/java/org/chromium/chrome/browser/document/BraveLauncherActivity.java",
-  "../../brave/android/java/org/chromium/chrome/browser/dom_distiller/BraveReaderModeManager.java",
   "../../brave/android/java/org/chromium/chrome/browser/download/settings/BraveDownloadSettings.java",
   "../../brave/android/java/org/chromium/chrome/browser/externalnav/BraveExternalNavigationHandler.java",
   "../../brave/android/java/org/chromium/chrome/browser/feedback/BraveHelpAndFeedbackLauncherImpl.java",
@@ -185,6 +184,7 @@ brave_java_sources = [
   "../../brave/android/java/org/chromium/chrome/browser/privacy/settings/BravePrivacySettings.java",
   "../../brave/android/java/org/chromium/chrome/browser/quickactionsearchwidget/BraveQuickActionSearchWidgetProvider.java",
   # Growser-317: the rate package (prompts, feedback to Brave) removed.
+  "../../brave/android/java/org/chromium/chrome/browser/reader_mode/BraveReaderModeManager.java",
   # Growser-317: referrer/BraveReferrer.java removed with the Play Install Referrer.
   "../../brave/android/java/org/chromium/chrome/browser/safe_browsing/settings/BraveStandardProtectionSettingsFragment.java",
   # Growser-328: NoGooglePlayServicesDialog had no callers.
@@ -246,7 +246,6 @@ brave_java_sources = [
   "../../brave/android/java/org/chromium/chrome/browser/sync/BraveSyncDevices.java",
   "../../brave/android/java/org/chromium/chrome/browser/sync/settings/BraveManageSyncSettings.java",
   "../../brave/android/java/org/chromium/chrome/browser/sync/settings/BravePasswordAccessReauthenticationHelper.java",
-  "../../brave/android/java/org/chromium/chrome/browser/tab/BraveTabBrowserControlsConstraintsHelper.java",
   "../../brave/android/java/org/chromium/chrome/browser/tabbed_mode/BraveTabbedAdaptiveToolbarBehavior.java",
   "../../brave/android/java/org/chromium/chrome/browser/tabbed_mode/BraveTabbedAppMenuPropertiesDelegate.java",
   "../../brave/android/java/org/chromium/chrome/browser/tabbed_mode/BraveTabbedNavigationBarColorControllerBase.java",

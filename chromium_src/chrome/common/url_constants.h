@@ -560,22 +560,12 @@ inline constexpr char kComposeLearnMorePageURL[] = "https://growser.org/";
 inline constexpr char kComposeLearnMorePageManagedURL[] =
     "https://growser.org/";
 
-// The URL for the "Learn more" links for pages related to History search.
-// TODO(crbug.com/328300718): Update help article URL.
-inline constexpr char kHistorySearchLearnMorePageURL[] =
-    "https://growser.org/";
-
 // The URL for the "Learn more about shortcuts" page for Glic.
 inline constexpr char kGlicKeyboardShortcutLearnMoreURL[] =
     "https://growser.org/";
 
 // The URL for the "Learn more about shortcuts" page for Glic for managed users.
 inline constexpr char kGlicKeyboardShortcutLearnMoreManagedURL[] =
-    "https://growser.org/";
-
-// The URL for the "Learn more" links for pages related to History search for
-// managed users.
-inline constexpr char kHistorySearchLearnMorePageManagedURL[] =
     "https://growser.org/";
 
 // The URL for the Settings page to enable history search.
