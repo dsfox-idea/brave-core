@@ -379,11 +379,11 @@
     <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_GLIC" desc="Label for configuring Gemini side panel alignment.">
       Gemini
     </message>
-    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CONTEXTUAL_TASKS_GOOGLE_SEARCH" desc="Label for configuring Brave Search side panel alignment.">
-      Brave Search
+    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CONTEXTUAL_TASKS_GOOGLE_SEARCH" desc="Label for configuring Growser Search side panel alignment.">
+      Growser Search
     </message>
-    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CHROME_PANELS" desc="Label for the default Brave Panels alignment setting.">
-      Brave Panels
+    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CHROME_PANELS" desc="Label for the default Growser Panels alignment setting.">
+      Growser Panels
     </message>
     <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_A11Y_LABEL" is_accessibility_with_no_ui="true" desc="Accessible label for side panel alignment dropdown menus, combining the side panel item name and the side panel position category name for screen readers.">
       <ph name="ITEM_NAME">$1<ex>Google Search AI Mode</ex></ph> <ph name="CATEGORY_NAME">$2<ex>Side panel position</ex></ph>
@@ -579,8 +579,8 @@
     <message name="IDS_SETTINGS_RELATED_SERVICES_TITLE" desc="Title of the section allowing the user to access any related google services from the 'Your saved info' page.">
       Related Google services
     </message>
-    <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PASSWORD_MANAGER_SUBLABEL" desc="Sublabel for the Brave Password Manager link row on the 'Your saved info' page.">
-      View in Brave Password Manager
+    <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PASSWORD_MANAGER_SUBLABEL" desc="Sublabel for the Growser Password Manager link row on the 'Your saved info' page.">
+      View in Growser Password Manager
     </message>
     <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PAYMENTS_SUBLABEL" desc="Sublabel for the Payments link row on the 'Your saved info' page.">
       Credit and debit cards, IBANs, and loyalty cards
@@ -594,7 +594,7 @@
     <message name="IDS_SETTINGS_YOUR_SAVED_INFO_TRAVEL_SUBLABEL" desc="Sublabel for the Travel link row on the 'Your saved info' page.">
       Flight info, known traveller and redress numbers, vehicles
     </message>
-    <message name="IDS_PASSWORDS_PAGE_IMPORT_AUTHENTICATION_PROMPT_BIOMETRIC_SUFFIX" desc="Shown after 'Brave is trying to ' (or in some languages, 'Brave wants to ') in a dialog message. Text for the dialog box that prompts the user for the biometric authentication before replacing passwords during Import.">
+    <message name="IDS_PASSWORDS_PAGE_IMPORT_AUTHENTICATION_PROMPT_BIOMETRIC_SUFFIX" desc="Shown after 'Growser is trying to ' (or in some languages, 'Growser wants to ') in a dialog message. Text for the dialog box that prompts the user for the biometric authentication before replacing passwords during Import.">
       replace existing passwords
     </message>
     <message name="IDS_SETTINGS_GOOGLE_PAYMENTS" desc="Label used to differentiate when an address or credit card entry comes from Google Pay. This should follow the casing of the 'Google Pay' brand. 'Google Pay' should not be translated as it is the product name.">
@@ -708,7 +708,7 @@
     <message name="IDS_SETTINGS_PAYMENTS_MANAGE_WALLET_DATA_AND_PASSES" desc="Shown in the payments section of settings. Descriptive text to inform the user that data and privacy preferences, payment methods, and passes can be accessed via link. Google Wallet should not be translated because it is the product name. Has three links that open different pages on Google Wallet.">
       Visit Google Wallet to control <ph name="BEGIN_LINK1">&lt;a href="$1" target="_blank"&gt;</ph>data and privacy preferences<ph name="END_LINK1">&lt;/a&gt;</ph> or manage <ph name="BEGIN_LINK2">&lt;a href="$2" target="_blank"&gt;</ph>payment methods<ph name="END_LINK2">&lt;/a&gt;</ph> and <ph name="BEGIN_LINK3">&lt;a href="$3" target="_blank"&gt;</ph>passes<ph name="END_LINK3">&lt;/a&gt;</ph>
     </message>
-    <message name="IDS_SETTINGS_REMOTE_WALLET_PASSES_LINK_LABEL" desc="The title and ARIA (accessibility) label for a link in Brave settings that opens the payment methods settings on https://wallet.google.com/wallet/passes. Note that the ARIA role and the link icon already convey that this is a link that will be opened when you click on it. Therefore, the message does not contain a verb.">
+    <message name="IDS_SETTINGS_REMOTE_WALLET_PASSES_LINK_LABEL" desc="The title and ARIA (accessibility) label for a link in Growser settings that opens the payment methods settings on https://wallet.google.com/wallet/passes. Note that the ARIA role and the link icon already convey that this is a link that will be opened when you click on it. Therefore, the message does not contain a verb.">
       Your Google Wallet passes
     </message>
     <message name="IDS_SETTINGS_PAYMENTS_SAVED_TO_THIS_DEVICE_ONLY" desc="Shown in the payments section of settings. Descriptive text to inform the user that this credit card will be saved to local device only.">
@@ -3642,19 +3642,19 @@
       If you forgot your passphrase or want to change this setting, <ph name="BEGIN_LINK">&lt;a href="$1" target="_blank"&gt;<ex>&lt;a href="$1" target="_blank"&gt;</ex></ph>reset sync<ph name="END_LINK">&lt;/a&gt;<ex>&lt;/a&gt;</ex></ph>.
     </message>
     <!-- TODO(crbug.com/570417844): Remove translateable="false" once the strings are finalized. -->
-    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_TITLE" translateable="false" desc="Title of the Device tab visibility setting row and subpage in Brave Settings.">
+    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_TITLE" translateable="false" desc="Title of the Device tab visibility setting row and subpage in Growser Settings.">
       Device tab visibility
     </message>
-    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_SUBLABEL" translateable="false" desc="Sublabel for the Device tab visibility setting row in Brave Settings.">
+    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_SUBLABEL" translateable="false" desc="Sublabel for the Device tab visibility setting row in Growser Settings.">
       Choose which device tabs appear in your tab list
     </message>
-    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_DESCRIPTION" translateable="false" desc="Description text on the Device tab visibility subpage in Brave Settings, explaining how to choose which devices appear in the tab list and linking to Brave sync chain device activity to remotely sign out of a device.">
+    <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_DESCRIPTION" translateable="false" desc="Description text on the Device tab visibility subpage in Growser Settings, explaining how to choose which devices appear in the tab list and linking to Growser sync chain device activity to remotely sign out of a device.">
       Choose which devices appear in your tab list. To remotely sign out of a device, manage them <ph name="BEGIN_LINK">&lt;a href="$1" target="_blank"&gt;<ex>&lt;a href="$1" target="_blank"&gt;</ex></ph>here<ph name="END_LINK">&lt;/a&gt;<ex>&lt;/a&gt;</ex></ph>.
     </message>
     <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_NO_DEVICES" translateable="false" desc="Message shown on the Device tab visibility subpage when no synced devices are available.">
       No synced devices found
     </message>
-    <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE" desc="Title of the personalize Brave services section. When clicked, takes the user to the Brave Activity Controls.">
+    <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE" desc="Title of the personalize Growser services section. When clicked, takes the user to the Growser Activity Controls.">
       Control how your browsing history is used to personalize Search and more
     </message>
     <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE_V2" desc="This is the title of a setting that directs users to other settings where they can control how Growser history can be used to personalize other Google services. This title appears in Growser's Advanced Sync settings, before the 'To get personalization and other features' string.">
@@ -3743,9 +3743,9 @@
       </message>
     </if>
 
-    <!-- Brave Search AI Mode and connected apps (AIM Workspace) -->
-    <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_LABEL" desc="Label of the setting row that opens connection settings for Brave Search AI Mode and Workspace connected apps.">
-      Brave Search AI Mode and connected apps
+    <!-- Growser Search AI Mode and connected apps (AIM Workspace) -->
+    <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_LABEL" desc="Label of the setting row that opens connection settings for Growser Search AI Mode and Workspace connected apps.">
+      Growser Search AI Mode and connected apps
     </message>
     <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_SUBLABEL" desc="Sublabel of the setting row that opens connection settings for Google Search AI Mode and Workspace connected apps. This sublabel explains that the user can manage the connection between search personalization services and their Google Workspace apps (like Google Drive).">
       Manage the connection between Search services and Google Workspace apps, like Google Drive
@@ -4178,7 +4178,7 @@
         =1 {Removed permissions for 1 site}
         other {Removed permissions for {NUM_SITES} sites}}
     </message>
-    <message name="IDS_SETTINGS_SAFETY_HUB_COMPROMISED_PASSWORDS_MENU_NOTIFICATION" desc="The password check module of Safety Hub warns users if there is any insecure credential. This label is for the notification in Brave's three-dot menu indicating how many passwords are compromised.">
+    <message name="IDS_SETTINGS_SAFETY_HUB_COMPROMISED_PASSWORDS_MENU_NOTIFICATION" desc="The password check module of Safety Hub warns users if there is any insecure credential. This label is for the notification in Growser's three-dot menu indicating how many passwords are compromised.">
       {NUM_SITES, plural,
         =1 {Found 1 compromised password}
         other {Found {NUM_SITES} compromised passwords}}

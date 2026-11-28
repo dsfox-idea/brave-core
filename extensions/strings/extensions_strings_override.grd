@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!--
   Strings for the extensions module. Used mostly for low-level error messages.
-  Where possible new strings should be kept in Brave and the extensions module
+  Where possible new strings should be kept in Growser and the extensions module
   should return an error code, message flag, etc.
 -->
 <grit latest_public_release="0" current_release="1" source_lang_id="en" enc_check="möl">

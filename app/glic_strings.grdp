@@ -30,7 +30,7 @@
   <message name="IDS_GLIC_PROMO_BODY" desc="Text for a promo pointing to the Gemini icon in Growser.">
     Chat with voice or text to get answers, key takeaways, and more as you browse
   </message>
-  <message name="IDS_GEIC_PROMO_BODY" desc="Text for a promo pointing to the Gemini Enterprise icon in Brave.">
+  <message name="IDS_GEIC_PROMO_BODY" desc="Text for a promo pointing to the Gemini Enterprise icon in Growser.">
     Ask about anything as you browse and get answers grounded in the info you need for work
   </message>
   <if expr="is_win or is_linux or is_chromeos or is_android">
@@ -127,32 +127,32 @@
   <message name="IDS_GLIC_INELIGIBLE_ACCOUNT_NOTICE" desc="This is the text of the Gemini ineligible account notice.">
     Check that you're eligible and meet the requirements
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEMINI_TO_GEIC_HEADER" desc="Headline on the notice shown in the Gemini side panel when an administrator has configured Gemini Enterprise and Brave must be relaunched to apply the change.">
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEMINI_TO_GEIC_HEADER" desc="Headline on the notice shown in the Gemini side panel when an administrator has configured Gemini Enterprise and Growser must be relaunched to apply the change.">
     Relaunch to start browsing with Gemini Enterprise
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEMINI_TO_GEIC_BODY" desc="Body text on the notice shown in the Gemini side panel when an administrator has configured Gemini Enterprise and Brave must be relaunched to apply the change.">
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEMINI_TO_GEIC_BODY" desc="Body text on the notice shown in the Gemini side panel when an administrator has configured Gemini Enterprise and Growser must be relaunched to apply the change.">
     Ask Gemini about anything as you browse, and get answers grounded in files and services across your organization
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_ACTION_BUTTON" desc="Button label on the notice shown in the Gemini side panel that relaunches Brave to apply a provider change.">
-    Relaunch Brave
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_ACTION_BUTTON" desc="Button label on the notice shown in the Gemini side panel that relaunches Growser to apply a provider change.">
+    Relaunch Growser
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_HEADER" desc="Headline on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise and Brave must be relaunched to apply the change.">
-    Gemini Enterprise not available for Gemini in Brave
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_HEADER" desc="Headline on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise and Growser must be relaunched to apply the change.">
+    Gemini Enterprise not available for Gemini in Growser
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_1" desc="First paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Brave, and Brave must be relaunched to switch to Gemini in Brave. Explains why Gemini Enterprise is unavailable.">
-    Gemini Enterprise in Brave isn't available due to your organization's policies.
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_1" desc="First paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Growser, and Growser must be relaunched to switch to Gemini in Growser. Explains why Gemini Enterprise is unavailable.">
+    Gemini Enterprise in Growser isn't available due to your organization's policies.
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_2" desc="Second paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Brave. Explains what changes after switching to Gemini in Brave.">
-    You can continue using Gemini in Brave, but it will no longer find or reference information managed by your organization. Your chat history may not carry over.
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_2" desc="Second paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Growser. Explains what changes after switching to Gemini in Growser.">
+    You can continue using Gemini in Growser, but it will no longer find or reference information managed by your organization. Your chat history may not carry over.
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_3" desc="Third paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Brave. Shown above a 'Relaunch Brave' button.">
-    Switching requires relaunching Brave.
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_GEMINI_BODY_3" desc="Third paragraph of the body text on the notice shown in the Gemini Enterprise side panel when an administrator has turned off Gemini Enterprise but still allows Gemini in Growser. Shown above a 'Relaunch Growser' button.">
+    Switching requires relaunching Growser.
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_OTHER_GEIC_HEADER" desc="Headline on the notice shown in the Gemini Enterprise side panel when an administrator has changed the Gemini Enterprise configuration and Brave must be relaunched to apply the change.">
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_OTHER_GEIC_HEADER" desc="Headline on the notice shown in the Gemini Enterprise side panel when an administrator has changed the Gemini Enterprise configuration and Growser must be relaunched to apply the change.">
     Relaunch required to continue browsing with Gemini
   </message>
-  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_OTHER_GEIC_BODY" desc="Body text on the notice shown in the Gemini Enterprise side panel when an administrator has changed the Gemini Enterprise configuration and Brave must be relaunched to apply the change.">
-    Your organization has updated policies and requires you to relaunch Brave to continue using Gemini Enterprise in Brave
+  <message name="IDS_GLIC_RELAUNCH_REQUIRED_GEIC_TO_OTHER_GEIC_BODY" desc="Body text on the notice shown in the Gemini Enterprise side panel when an administrator has changed the Gemini Enterprise configuration and Growser must be relaunched to apply the change.">
+    Your organization has updated policies and requires you to relaunch Growser to continue using Gemini Enterprise in Growser
   </message>
 
   <message name="IDS_GLIC_MANAGED_BY_ORGANIZATION" desc="Text shown when the feature is managed by the organization but not disabled." formatter_data="android_java">
@@ -190,11 +190,11 @@
   <message name="IDS_SETTINGS_GLIC_INLINE_CUE_MENU_ADD_SITE" desc="Label for the Add Site button on the inline cue menu exceptions list.">
     Add site
   </message>
-  <message name="IDS_SETTINGS_GLIC_INLINE_CUE_MENU_EXPLAIN_TOGGLE" desc="Label for the toggle on the inline cue menu settings page that lets Brave send page content to Brave to explain highlighted text.">
+  <message name="IDS_SETTINGS_GLIC_INLINE_CUE_MENU_EXPLAIN_TOGGLE" desc="Label for the toggle on the inline cue menu settings page that lets Growser send page content to Growser to explain highlighted text.">
     Use page content to explain highlighted text
   </message>
-  <message name="IDS_SETTINGS_GLIC_INLINE_CUE_MENU_EXPLAIN_TOGGLE_SUBLABEL" desc="Sublabel for the toggle on the inline cue menu settings page that lets Brave send page content to Brave to explain highlighted text.">
-    The content and URL of the page you're on, and the highlighted text, are sent to Brave to generate an explanation
+  <message name="IDS_SETTINGS_GLIC_INLINE_CUE_MENU_EXPLAIN_TOGGLE_SUBLABEL" desc="Sublabel for the toggle on the inline cue menu settings page that lets Growser send page content to Growser to explain highlighted text.">
+    The content and URL of the page you're on, and the highlighted text, are sent to Growser to generate an explanation
   </message>
   <message name="IDS_SETTINGS_GLIC_PREFERENCES_SECTION" desc="Heading on settings page for basic preferences." formatter_data="android_java">
     Preferences
@@ -632,11 +632,11 @@
   <message name="IDS_GLIC_SELECTION_SUBMIT_PROMPT" desc="Accessibility label for the arrow button in the selection prompt box that sends the typed prompt to Gemini.">
     Send
   </message>
-  <message name="IDS_GLIC_SELECTION_FETCHING_PAGE_CONTENT" desc="Tooltip for the disabled arrow button in the selection prompt box while Brave is still getting the page content to send with the prompt.">
+  <message name="IDS_GLIC_SELECTION_FETCHING_PAGE_CONTENT" desc="Tooltip for the disabled arrow button in the selection prompt box while Growser is still getting the page content to send with the prompt.">
     Fetching the page content
   </message>
-  <message name="IDS_GLIC_SELECTION_SHARING_DISCLAIMER" desc="Notice at the bottom of the explanation card telling the user that the current page and the highlighted text are shared with Brave.">
-    This page and highlighted text are shared with Brave
+  <message name="IDS_GLIC_SELECTION_SHARING_DISCLAIMER" desc="Notice at the bottom of the explanation card telling the user that the current page and the highlighted text are shared with Growser.">
+    This page and highlighted text are shared with Growser
   </message>
   <message name="IDS_GLIC_SELECTION_HIDDEN_TOAST_BODY" desc="Body text for the toast notification when the selection widget is hidden on the current page.">
     Hidden until the page refreshes
@@ -723,21 +723,21 @@
     <message name="IDS_GLIC_FRE_DIALOG_TITLE" desc="Headline of the dialog that asks the user to turn on Gemini in Growser the first time they open it." formatter_data="android_java">
       Ask anything, right where you are, with Gemini in Growser
     </message>
-    <message name="IDS_GLIC_FRE_DIALOG_TAB_SHARING_DESCRIPTION" desc="Description in the Gemini in Brave opt-in dialog explaining that Brave uses the content and URL of shared tabs and that the current tab is shared in new chats." formatter_data="android_java">
-      Tabs are shared for more relevant answers. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime.
+    <message name="IDS_GLIC_FRE_DIALOG_TAB_SHARING_DESCRIPTION" desc="Description in the Gemini in Growser opt-in dialog explaining that Growser uses the content and URL of shared tabs and that the current tab is shared in new chats." formatter_data="android_java">
+      Tabs are shared for more relevant answers. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime.
     </message>
-    <message name="IDS_GLIC_FRE_DIALOG_TAB_SHARING_DESCRIPTION_BOLD" desc="Description in the Gemini in Brave opt-in dialog explaining that Brave uses the content and URL of shared tabs and that the current tab is shared in new chats, with bold lead-in." formatter_data="android_java">
-      <ph name="BEGIN_BOLD">&lt;b&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD">&lt;/b&gt;</ph> Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime.
+    <message name="IDS_GLIC_FRE_DIALOG_TAB_SHARING_DESCRIPTION_BOLD" desc="Description in the Gemini in Growser opt-in dialog explaining that Growser uses the content and URL of shared tabs and that the current tab is shared in new chats, with bold lead-in." formatter_data="android_java">
+      <ph name="BEGIN_BOLD">&lt;b&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD">&lt;/b&gt;</ph> Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime.
     </message>
-    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION" desc="Description in the Gemini in Brave opt-in dialog for enterprise users explaining that their organization's data is private and secure." formatter_data="android_java">
-      Tabs are shared for more relevant answers. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. Your organization’s data is private and secure. It won’t be used to improve generative AI models.
+    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION" desc="Description in the Gemini in Growser opt-in dialog for enterprise users explaining that their organization's data is private and secure." formatter_data="android_java">
+      Tabs are shared for more relevant answers. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. Your organization’s data is private and secure. It won’t be used to improve generative AI models.
     </message>
-    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION_BOLD" desc="Description in the Gemini in Brave opt-in dialog for enterprise users explaining that their organization's data is private and secure, with bold lead-in." formatter_data="android_java">
-      <ph name="BEGIN_BOLD_1">&lt;b1&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD_1">&lt;/b1&gt;</ph> Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. <ph name="BEGIN_BOLD_2">&lt;b2&gt;</ph>Your organization’s data is private and secure.<ph name="END_BOLD_2">&lt;/b2&gt;</ph> It won’t be used to improve generative AI models.
+    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION_BOLD" desc="Description in the Gemini in Growser opt-in dialog for enterprise users explaining that their organization's data is private and secure, with bold lead-in." formatter_data="android_java">
+      <ph name="BEGIN_BOLD_1">&lt;b1&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD_1">&lt;/b1&gt;</ph> Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. <ph name="BEGIN_BOLD_2">&lt;b2&gt;</ph>Your organization’s data is private and secure.<ph name="END_BOLD_2">&lt;/b2&gt;</ph> It won’t be used to improve generative AI models.
     </message>
     <!-- TODO(crbug.com/585286375): Remove translateable="false" and add screenshot. -->
-    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION_BOLD_V2" desc="Description in the Gemini in Brave opt-in dialog for enterprise users explaining that their organization's data is private and secure, with bold lead-in." translateable="false" formatter_data="android_java">
-      <ph name="BEGIN_BOLD_1">&lt;b1&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD_1">&lt;/b1&gt;</ph> Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. <ph name="BEGIN_BOLD_2">&lt;b2&gt;</ph>Your organization’s data is private and secure.<ph name="END_BOLD_2">&lt;/b2&gt;</ph> It won’t be used to train generative AI models.
+    <message name="IDS_GLIC_FRE_DIALOG_ENTERPRISE_DESCRIPTION_BOLD_V2" desc="Description in the Gemini in Growser opt-in dialog for enterprise users explaining that their organization's data is private and secure, with bold lead-in." translateable="false" formatter_data="android_java">
+      <ph name="BEGIN_BOLD_1">&lt;b1&gt;</ph>Tabs are shared for more relevant answers.<ph name="END_BOLD_1">&lt;/b1&gt;</ph> Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting anytime. <ph name="BEGIN_BOLD_2">&lt;b2&gt;</ph>Your organization’s data is private and secure.<ph name="END_BOLD_2">&lt;/b2&gt;</ph> It won’t be used to train generative AI models.
     </message>
     <message name="IDS_GLIC_FRE_DIALOG_ACCEPT" desc="Button in the Gemini in Growser opt-in dialog. Turns on Gemini in Growser and opens it. [CHAR_LIMIT=32]" formatter_data="android_java">
       Start chat
@@ -748,11 +748,11 @@
     <message name="IDS_GLIC_FRE_DIALOG_PRIVACY_NOTICE_URL" desc="URL of the Gemini Apps Privacy Notice, opened from the Gemini in Growser opt-in dialog." translateable="false" formatter_data="android_java">
       https://support.google.com/gemini/answer/13594961
     </message>
-    <message name="IDS_GLIC_FRE_BOTTOM_SHEET_BODY" desc="Body text and legal links in the Gemini in Brave bottom-sheet opt-in card. DESCRIPTION is the tab-sharing or enterprise privacy disclosure paragraph. Each link opens the named legal document. [CHAR_LIMIT=NONE]" formatter_data="android_java">
-      <ph name="DESCRIPTION">%1$s<ex>Tabs are shared for more relevant answers.</ex></ph> <ph name="BEGIN_LINK1">&lt;link1&gt;</ph>Brave Terms<ph name="END_LINK1">&lt;/link1&gt;</ph> and the <ph name="BEGIN_LINK2">&lt;link2&gt;</ph>Gemini Apps Privacy Notice<ph name="END_LINK2">&lt;/link2&gt;</ph> apply.
+    <message name="IDS_GLIC_FRE_BOTTOM_SHEET_BODY" desc="Body text and legal links in the Gemini in Growser bottom-sheet opt-in card. DESCRIPTION is the tab-sharing or enterprise privacy disclosure paragraph. Each link opens the named legal document. [CHAR_LIMIT=NONE]" formatter_data="android_java">
+      <ph name="DESCRIPTION">%1$s<ex>Tabs are shared for more relevant answers.</ex></ph> <ph name="BEGIN_LINK1">&lt;link1&gt;</ph>Growser Terms<ph name="END_LINK1">&lt;/link1&gt;</ph> and the <ph name="BEGIN_LINK2">&lt;link2&gt;</ph>Gemini Apps Privacy Notice<ph name="END_LINK2">&lt;/link2&gt;</ph> apply.
     </message>
   </if>
-  <message name="IDS_SETTINGS_GEIC_ROW_SUBLABEL" desc="Sublabel of the Gemini Enterprise row button in Brave settings leading to the Gemini Enterprise subpage.">
+  <message name="IDS_SETTINGS_GEIC_ROW_SUBLABEL" desc="Sublabel of the Gemini Enterprise row button in Growser settings leading to the Gemini Enterprise subpage.">
     Ask Gemini anything as you browse, and get answers grounded in files and services across your organization, all with enterprise-level protections
   </message>
 </grit-part>

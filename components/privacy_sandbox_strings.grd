@@ -279,7 +279,7 @@
     <file path="strings/privacy_sandbox_strings_zu.xtb" lang="zu" />
   </translations>
   <release seq="1">
-    <!--For strings used exclusively within the Privacy Sandbox Dialogs, those containing the word "Brave" do not require a "Brave" conditional variant, as these dialogs only appear in Brave-branded builds-->
+    <!--For strings used exclusively within the Privacy Sandbox Dialogs, those containing the word "Growser" do not require a "Growser" conditional variant, as these dialogs only appear in Growser-branded builds-->
     <messages fallback_to_english="true">
       <!-- User Bypass -->
       <message name="IDS_TRACKING_PROTECTION_BUBBLE_3PC_ALLOWED_SUBTITLE" desc="The subtitle label for the third-party cookies item in User Bypass when 3PC are allowed.">
@@ -299,12 +299,12 @@
       <if expr="_google_chrome">
         <then>
           <message name="IDS_SETTINGS_COOKIES_BLOCK_THIRD_PARTY_SETTINGS_ALLOW_BULLET_THREE" desc="This text is for a bullet that provides detail about the first setting option. It describes the key new detail that now applies to this setting option." formatter_data="android_java">
-            When you're in Private mode, Brave blocks sites from using third-party cookies
+            When you're in Private mode, Growser blocks sites from using third-party cookies
           </message>
         </then>
         <else>
           <message name="IDS_SETTINGS_COOKIES_BLOCK_THIRD_PARTY_SETTINGS_ALLOW_BULLET_THREE" desc="This text is for a bullet that provides detail about the first setting option. It describes the key new detail that now applies to this setting option." formatter_data="android_java">
-            When you're in Private mode, Brave blocks sites from using third-party cookies
+            When you're in Private mode, Growser blocks sites from using third-party cookies
           </message>
         </else>
       </if>
@@ -337,12 +337,12 @@
       <if expr="_google_chrome">
         <then>
           <message name="IDS_PRIVACY_GUIDE_COOKIE_SETTINGS_ALLOW_THINGS_TO_CONSIDER_BULLET_TWO" desc="This text is for a bullet that provides key considerations about the first setting option. It describes the key new detail that now applies to this setting option.">
-            When you're in Private mode, Brave blocks sites from using third-party cookies
+            When you're in Private mode, Growser blocks sites from using third-party cookies
           </message>
         </then>
         <else>
           <message name="IDS_PRIVACY_GUIDE_COOKIE_SETTINGS_ALLOW_THINGS_TO_CONSIDER_BULLET_TWO" desc="This text is for a bullet that provides key considerations about the first setting option. It describes the key new detail that now applies to this setting option.">
-            When you're in Private mode, Brave blocks sites from using third-party cookies
+            When you're in Private mode, Growser blocks sites from using third-party cookies
           </message>
         </else>
       </if>

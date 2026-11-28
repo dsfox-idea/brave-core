@@ -640,8 +640,8 @@ are declared in tools/grit/grit_args.gni.
         <message name="IDS_CONTENT_CONTEXT_BROWSE_MEMORY_BANKS" desc="The name of the Browse Memory Banks command in the context menu">
           Browse Memory
         </message>
-        <message name="IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_DIALOG_TITLE" desc="The title of a dialog that asks whether to integrate the accessibility image labeling service of Brave to Brave.">
-          Get image descriptions from Brave?
+        <message name="IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_DIALOG_TITLE" desc="The title of a dialog that asks whether to integrate the accessibility image labeling service of Growser to Growser.">
+          Get image descriptions from Growser?
         </message>
         <message name="IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_BUBBLE_ENABLE" desc="The button text that allows integrating the accessibility labels service of Google. This should use the same verb as IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_SEND.">
           Yes, I'm in
@@ -991,7 +991,7 @@ are declared in tools/grit/grit_args.gni.
           <message name="IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_SEND_ONCE" desc="The context-menu sub-item that asks whether to integrate the accessibility image labeling service of Google to Growser, for a single use.">
             Just once
           </message>
-          <message name="IDS_CONTENT_CONTEXT_SPELLING_ASK_GOOGLE" desc="The context-menu item that asks whether to integrate the spelling service of Brave to Brave.">
+          <message name="IDS_CONTENT_CONTEXT_SPELLING_ASK_GOOGLE" desc="The context-menu item that asks whether to integrate the spelling service of Growser to Growser.">
             Use enhanced spell check
           </message>
           <message name="IDS_CONTENT_CONTEXT_SPELLING_BUBBLE_TITLE" desc="The title of the confirmation modal that pops up when the user turns on 'Use enhanced spell check'">
@@ -1319,7 +1319,7 @@ are declared in tools/grit/grit_args.gni.
           <message name="IDS_CONTENT_CONTEXT_ACCESSIBILITY_LABELS_SEND_ONCE" desc="The context-menu sub-item that asks whether to integrate the accessibility image labeling service of Google to Growser, for a single use.">
             Just Once
           </message>
-          <message name="IDS_CONTENT_CONTEXT_SPELLING_ASK_GOOGLE" desc="In Title Case: The context-menu item that asks whether to integrate the spelling service of Brave to Brave.">
+          <message name="IDS_CONTENT_CONTEXT_SPELLING_ASK_GOOGLE" desc="In Title Case: The context-menu item that asks whether to integrate the spelling service of Growser to Growser.">
             Use Enhanced Spell Check
           </message>
           <message name="IDS_CONTENT_CONTEXT_SPELLING_BUBBLE_TITLE" desc="The title of the confirmation modal that pops up when the user turns on 'Use enhanced spell check'">
@@ -2183,8 +2183,8 @@ are declared in tools/grit/grit_args.gni.
       <message name="IDS_PROMPT_DOWNLOAD_INSECURE_BLOCKED" desc="Message shown in the download shelf when a download is insecure, and Growser has blocked it.">
         <ph name="FILE_NAME">$1<ex>bla.exe</ex></ph> can't be downloaded securely
       </message>
-        <message name="IDS_PROMPT_DEEP_SCANNING" desc="Message shown in the download shelf for all Advanced Protection and Enhanced Safe Browsing users when Brave recommends uploading the file for additional scanning.">
-        <ph name="FILE_NAME">$1<ex>bla.exe</ex></ph> may be dangerous. Send to Brave for scanning?
+        <message name="IDS_PROMPT_DEEP_SCANNING" desc="Message shown in the download shelf for all Advanced Protection and Enhanced Safe Browsing users when Growser recommends uploading the file for additional scanning.">
+        <ph name="FILE_NAME">$1<ex>bla.exe</ex></ph> may be dangerous. Send to Growser for scanning?
       </message>
       <message name="IDS_BLOCK_REASON_UNCOMMON_DOWNLOAD_IN_ADVANCED_PROTECTION" desc="Message shown to the user on chrome://downloads page to explain that this download is blocked because it is uncommon. This variant is shown when the user is enrolled in the Advanced Protection program.">
         This file was blocked by Advanced Protection.
@@ -3737,10 +3737,10 @@ are declared in tools/grit/grit_args.gni.
       <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_CONTINUE_BLOCKING_BUTTON" desc="Text displayed on a button that reaffirms that notifications should remain disabled for a site. This button is part of the notifications status bubble, which is triggered when a user clicks on the blocked notifications icon in the omnibox.">
         Continue blocking
       </message>
-      <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_CROWD_DENY_DESCRIPTION" desc="Subtitle for the Notifications permission prompt, shown when a user clicks on a site's notifications permission request that is automatically blocked by Brave, as this permission prompt is often denied by other users for this site.">
+      <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_CROWD_DENY_DESCRIPTION" desc="Subtitle for the Notifications permission prompt, shown when a user clicks on a site's notifications permission request that is automatically blocked by Growser, as this permission prompt is often denied by other users for this site.">
         Most people block notifications from this site
       </message>
-      <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_ABUSIVE_DESCRIPTION" desc="Subtitle for the Notifications permission prompt, shown when a user clicks on a site's notifications permission request that is automatically blocked by Brave because the site is known to employ dark patterns to trick users into accepting the permission.">
+      <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_ABUSIVE_DESCRIPTION" desc="Subtitle for the Notifications permission prompt, shown when a user clicks on a site's notifications permission request that is automatically blocked by Growser because the site is known to employ dark patterns to trick users into accepting the permission.">
         This site may be trying to trick you into allowing intrusive notifications
       </message>
       <message name="IDS_NOTIFICATIONS_QUIET_PERMISSION_BUBBLE_DISRUPTIVE_DESCRIPTION" desc="Subtitle for the Notifications permission prompt, shown when a user clicks on a site's notifications permission request that was automatically blocked by Growser because the site may engage in disruptive notification permission usage practices.">
@@ -6930,19 +6930,19 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <!-- Contextual Search -->
       <if expr="use_titlecase">
         <then>
-          <message name="IDS_CONTEXTUAL_SEARCH_SEARCH_WITH_GOOGLE" desc="In Title Case: The name of the Search with Brave contextual search command in the context menu">
-            Search with Brave
+          <message name="IDS_CONTEXTUAL_SEARCH_SEARCH_WITH_GOOGLE" desc="In Title Case: The name of the Search with Growser contextual search command in the context menu">
+            Search with Growser
           </message>
-          <message name="IDS_CONTEXTUAL_SEARCH_ASK_GOOGLE_ABOUT_THIS_PAGE" desc="In Title Case: The name of the Ask Brave about this page contextual search command in the context menu">
-            Ask Brave About This Page
+          <message name="IDS_CONTEXTUAL_SEARCH_ASK_GOOGLE_ABOUT_THIS_PAGE" desc="In Title Case: The name of the Ask Growser about this page contextual search command in the context menu">
+            Ask Growser About This Page
           </message>
         </then>
         <else>
-          <message name="IDS_CONTEXTUAL_SEARCH_SEARCH_WITH_GOOGLE" desc="The name of the Search with Brave contextual search command in the context menu">
-            Search with Brave
+          <message name="IDS_CONTEXTUAL_SEARCH_SEARCH_WITH_GOOGLE" desc="The name of the Search with Growser contextual search command in the context menu">
+            Search with Growser
           </message>
-          <message name="IDS_CONTEXTUAL_SEARCH_ASK_GOOGLE_ABOUT_THIS_PAGE" desc="The name of the Ask Brave about this page contextual search command in the context menu">
-            Ask Brave about this page
+          <message name="IDS_CONTEXTUAL_SEARCH_ASK_GOOGLE_ABOUT_THIS_PAGE" desc="The name of the Ask Growser about this page contextual search command in the context menu">
+            Ask Growser about this page
           </message>
         </else>
       </if>
@@ -7214,7 +7214,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <message name="IDS_NTP_CUSTOMIZE_SHOW_FOOTER_LABEL" desc="The label for the option to show footer in the customization menu on the New Tab Page">
         Show footer on new tab page
       </message>
-      <message name="IDS_NTP_CUSTOMIZE_SHOW_SUGGESTIONS_CHIPS_LABEL" desc="The label for the option to show the Brave Search tool suggestions in the New Tab Page" meaning="Toggle to display/hide the Search tool suggestions in the New Tab Page.">
+      <message name="IDS_NTP_CUSTOMIZE_SHOW_SUGGESTIONS_CHIPS_LABEL" desc="The label for the option to show the Growser Search tool suggestions in the New Tab Page" meaning="Toggle to display/hide the Search tool suggestions in the New Tab Page.">
         Show suggestions
       </message>
       <message name="IDS_NTP_CUSTOMIZE_SHOW_SHORTCUTS_LABEL" desc="The label for the option to show shortcuts in the customization menu on the New Tab Page">
@@ -7890,7 +7890,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
         Navigation
       </message>
       <if expr="use_titlecase">
-        <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_CATEGORY_TOOLS_AND_ACTIONS" desc="The label for the category of actions that open special purpose tools, such as Brave Translate or developer tools.">
+        <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_CATEGORY_TOOLS_AND_ACTIONS" desc="The label for the category of actions that open special purpose tools, such as Growser Translate or developer tools.">
           Tools and Actions
         </message>
         <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_RESET_TO_DEFAULT_BUTTON_LABEL" desc="The label for the button to reset the set of pinned toolbar actions to the default.">
@@ -7898,7 +7898,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
         </message>
       </if>
       <if expr="not use_titlecase">
-        <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_CATEGORY_TOOLS_AND_ACTIONS" desc="The label for the category of actions that open special purpose tools, such as Brave Translate or developer tools.">
+        <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_CATEGORY_TOOLS_AND_ACTIONS" desc="The label for the category of actions that open special purpose tools, such as Growser Translate or developer tools.">
           Tools and actions
         </message>
         <message name="IDS_NTP_CUSTOMIZE_TOOLBAR_RESET_TO_DEFAULT_BUTTON_LABEL" desc="The label for the button to reset the set of pinned toolbar actions to the default.">
@@ -9322,7 +9322,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <message name="IDS_ACCDESCRIPTION_BACK" desc="Help text that explains to keyboard users how to interact with the back button, similar to the tooltip presented to mouse users.">
         Press to go back, context menu to see history
       </message>
-      <message name="IDS_TOOLTIP_CHROMELABS_COMBOBOX" desc="The tooltip for the Brave Labs combobox to select between experiment states">
+      <message name="IDS_TOOLTIP_CHROMELABS_COMBOBOX" desc="The tooltip for the Growser Labs combobox to select between experiment states">
         Select experiment state for <ph name="EXPERIMENT_NAME">$1<ex>Tab Scrolling</ex></ph>
       </message>
       <message name="IDS_TOOLTIP_CHROMELABS_FEEDBACK_BUTTON" desc="The tooltip for the Growser Labs Send Feedback button">
@@ -9788,7 +9788,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
         Audio muted
       </message>
       <message name="IDS_ORGANIZER_PANEL_CLOSE_TAB" desc="Spoken by screen readers and not visually rendered: accessibility label for the close ('X') button on the right side of a hovered or focused tab item under 'Recently visited' in the organizer panel.">
-        Close <ph name="TAB_TITLE">$1<ex>Brave</ex></ph>
+        Close <ph name="TAB_TITLE">$1<ex>Growser</ex></ph>
       </message>
       <message name="IDS_ORGANIZER_PANEL_CLOSE_SPLIT_VIEW" desc="Spoken by screen readers and not visually rendered: accessibility label for the close ('X') button on the right side of a hovered or focused 'Split view' item under 'Recently visited' in the organizer panel.">
         Close split view: <ph name="FIRST_TAB_TITLE">$1<ex>Docs</ex></ph>, <ph name="SECOND_TAB_TITLE">$2<ex>Sheets</ex></ph>
@@ -9983,8 +9983,8 @@ Keep your key file in a safe place. You will need it to create new versions of y
             No thanks
           </message>
         </if>
-        <message name="IDS_IOS_DESKTOP_PAYMENT_PROMO_BUBBLE_FOOTER_DESCRIPTION_QR" desc="The description for the iOS desktop payment promo bubble footer which lets the user know how to use their saved payment methods on their phone: follow the QR code, download Brave for iOS and sign in to their account.">
-          Download Brave with this QR code, and sign in to your Brave sync chain.
+        <message name="IDS_IOS_DESKTOP_PAYMENT_PROMO_BUBBLE_FOOTER_DESCRIPTION_QR" desc="The description for the iOS desktop payment promo bubble footer which lets the user know how to use their saved payment methods on their phone: follow the QR code, download Growser for iOS and sign in to their account.">
+          Download Growser with this QR code, and sign in to your Growser sync chain.
         </message>
       </if>
 
@@ -10121,7 +10121,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <message name="IDS_ACCNAME_SAVED_TAB_GROUP_BUTTON_ROLE_DESCRIPTION" desc="The accessible role description for tab group buttons.">
         Saved Tab Group button
       </message>
-      <message name="IDS_ACCESSIBLE_TEXT_CHROMELABS_BUTTON_ADDED_BY_ENTERPRISE_POLICY" desc="The text read out by the screen reader when the Brave Labs experiments button is added to the toolbar by an enterprise policy change.">
+      <message name="IDS_ACCESSIBLE_TEXT_CHROMELABS_BUTTON_ADDED_BY_ENTERPRISE_POLICY" desc="The text read out by the screen reader when the Growser Labs experiments button is added to the toolbar by an enterprise policy change.">
         Enterprise policy changed. Experiments button added to toolbar. Click the button to open a dialog to enable experiments.
       </message>
       <message name="IDS_ACCESSIBLE_TEXT_CHROMELABS_BUTTON_REMOVED_BY_ENTERPRISE_POLICY" desc="The text read out by the screen reader when the Growser Labs experiments button is removed from the toolbar by an enterprise policy change.">
@@ -12000,7 +12000,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Growser
             <message name="IDS_DATA_SHARING_SOMETHING_WRONG" desc="The title of the generic failure dialog.">
               Something Went Wrong
             </message>
-            <message name="IDS_DATA_SHARING_SIGNED_OUT" desc="The title of the dialog that prompts users to allow Brave sign in.">
+            <message name="IDS_DATA_SHARING_SIGNED_OUT" desc="The title of the dialog that prompts users to allow Growser sign in.">
               You’re Signed out
             </message>
             <message name="IDS_DATA_SHARING_GROUP_FULL" desc="The title of the group being full dialog.">
@@ -12132,7 +12132,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Growser
             <message name="IDS_DATA_SHARING_SOMETHING_WRONG" desc="The title of the generic failure dialog.">
               Something went wrong
             </message>
-            <message name="IDS_DATA_SHARING_SIGNED_OUT" desc="The title of the dialog that prompts users to allow Brave sign in.">
+            <message name="IDS_DATA_SHARING_SIGNED_OUT" desc="The title of the dialog that prompts users to allow Growser sign in.">
               You’re signed out
             </message>
             <message name="IDS_DATA_SHARING_GROUP_FULL" desc="The title of the group being full dialog when joining.">
@@ -12304,8 +12304,8 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Growser
         <message name="IDS_DATA_SHARING_JOIN_WARNING" desc="The warning at the top of join dialog.">
           Make sure you trust the person that sent this invitation
         </message>
-        <message name="IDS_DATA_SHARING_SIGNED_OUT_BODY" desc="The body text of the dialog that prompts users to allow Brave sign in.">
-          To share, join, and collaborate in tab groups, open settings and turn on Allow Brave sign-in
+        <message name="IDS_DATA_SHARING_SIGNED_OUT_BODY" desc="The body text of the dialog that prompts users to allow Growser sign in.">
+          To share, join, and collaborate in tab groups, open settings and turn on Allow Growser sign-in
         </message>
         <message name="IDS_DATA_SHARING_SETTINGS" desc="The generic text on buttons that take users to Growser settings page.">
           Settings
@@ -15515,11 +15515,11 @@ Please help our engineers fix this problem. Tell us what happened right before y
       <message name="IDS_GROUP_AX_LABEL_NAMED_GROUP_FORMAT" desc="Spoken by screen readers when a tab group header that has been named by the user gets focused but is not visually rendered. Example: 'Group MyGroupName - Google Search and 3 other tabs - Collapsed'">
        <ph name="SHARE_STATE">$1<ex>Shared</ex></ph> group <ph name="GROUP_NAME">$2</ph> - <ph name="GROUP_CONTENTS">$3<ex>Google Search and 3 other tabs</ex></ph> - <ph name="COLLAPSED_STATE">$4</ph>
       </message>
-      <message name="IDS_GROUP_AX_LABEL_FOCUSED_GROUP_FORMAT" is_accessibility_with_no_ui="true" desc="Spoken by screen readers when the header of a tab group in focus mode gets focused. Wraps the regular group header label. Example: 'Focused on group MyGroupName - Brave Search and 3 other tabs - Expanded'">
-        Focused on <ph name="GROUP_LABEL">$1<ex>group MyGroupName - Brave Search and 3 other tabs - Expanded</ex></ph>
+      <message name="IDS_GROUP_AX_LABEL_FOCUSED_GROUP_FORMAT" is_accessibility_with_no_ui="true" desc="Spoken by screen readers when the header of a tab group in focus mode gets focused. Wraps the regular group header label. Example: 'Focused on group MyGroupName - Growser Search and 3 other tabs - Expanded'">
+        Focused on <ph name="GROUP_LABEL">$1<ex>group MyGroupName - Growser Search and 3 other tabs - Expanded</ex></ph>
       </message>
-      <message name="IDS_GROUP_AX_LABEL_EPHEMERAL_GROUP_FORMAT" is_accessibility_with_no_ui="true" desc="Spoken by screen readers when the header of an ephemeral tab group (focused tabs that are not in a real group) gets focused. Example: 'Focused on 2 tabs, Brave Search, Gmail - Expanded'">
-        Focused on <ph name="GROUP_CONTENTS">$1<ex>2 tabs, Brave Search, Gmail</ex></ph> - <ph name="COLLAPSED_STATE">$2<ex>Expanded</ex></ph>
+      <message name="IDS_GROUP_AX_LABEL_EPHEMERAL_GROUP_FORMAT" is_accessibility_with_no_ui="true" desc="Spoken by screen readers when the header of an ephemeral tab group (focused tabs that are not in a real group) gets focused. Example: 'Focused on 2 tabs, Growser Search, Gmail - Expanded'">
+        Focused on <ph name="GROUP_CONTENTS">$1<ex>2 tabs, Growser Search, Gmail</ex></ph> - <ph name="COLLAPSED_STATE">$2<ex>Expanded</ex></ph>
       </message>
       <message name="IDS_GROUP_AX_ROLE_DESCRIPTION_EPHEMERAL_GROUP" is_accessibility_with_no_ui="true" desc="Spoken by screen readers in place of the control type (e.g. 'tab group') for the header of an ephemeral tab group (focused tabs that are not in a real group).">
         Focus Selection Header

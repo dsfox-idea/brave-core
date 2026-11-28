@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<!-- android_chrome_strings.grd contains strings for the keyboard accessory in Brave for Android. -->
+<!-- android_chrome_strings.grd contains strings for the keyboard accessory in Growser for Android. -->
 <!--This file is created by l10nUtil.js. Do not edit manually.-->
 <grit current_release="1" latest_public_release="0">
   <outputs>
@@ -216,7 +216,7 @@
         Gemini can make mistakes. Long press the suggestion to review the original source and make sure this info is accurate.
       </message>
       <message name="IDS_IPH_KEYBOARD_ACCESSORY_HOME_WORK_PROFILE_SUGGESTION" desc="Text in the In-Product-Help bubble for a home or work Autofill profile suggestion.">
-        Autofill your home and work addresses from your Brave sync chain
+        Autofill your home and work addresses from your Growser sync chain
       </message>
       <message name="IDS_PASSWORD_GENERATION_ACCESSORY_BUTTON" desc="Text for the button used to generate a password.">
         Suggest strong password
@@ -267,7 +267,7 @@
         Now you can autofill loyalty cards. You can turn these suggestions off in Google Wallet.
       </message>
       <message name="IDS_IPH_KEYBOARD_ACCESSORY_ACCOUNT_NAME_EMAIL_SUGGESTION" desc="Text used for the In-Product-Help bubble suggesting that there is account name and email info that can be filled.">
-        Autofill your name and email address from your Brave sync chain
+        Autofill your name and email address from your Growser sync chain
       </message>
       <message name="IDS_MORE_PASSKEYS" desc="Title of the chip that opens Android Credential Manager UI. The user can select passkeys from other providers there.">
         More passkeys

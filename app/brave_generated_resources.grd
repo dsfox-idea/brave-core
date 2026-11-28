@@ -565,7 +565,7 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         </message>
       </if>
 
-      <!-- Brave Rewards Extension -->
+      <!-- Growser Rewards Extension -->
       <if expr="use_titlecase">
         <message name="IDS_HIDE_BRAVE_REWARDS_ACTION_ICON" desc="The menu item to hide the Growser Rewards icon on the location bar">
           Hide Growser Rewards Icon
