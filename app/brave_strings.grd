@@ -2094,61 +2094,61 @@ Growser is unable to recover your settings.
         <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Contextual Tasks.">
           You can reopen Contextual Tasks to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SIDE_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search side panel.">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SIDE_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search side panel.">
           You can reopen Search side panel to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_IN_SIDE_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search in side panel.">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_IN_SIDE_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search in side panel.">
           You can reopen Search in side panel to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_IN_CHROME" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search in Growser.">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_IN_CHROME" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search in Growser.">
           You can reopen Search in Growser to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search panel.">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_PANEL" desc="The body text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search panel.">
           You can reopen Search panel to ask questions while you browse
         </message>
         <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Contextual Tasks." is_accessibility_with_no_ui="true">
           From the "Contextual Tasks" button on the toolbar, you can reopen Contextual Tasks to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_SIDE_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search side panel." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_SIDE_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search side panel." is_accessibility_with_no_ui="true">
           From the "Search side panel" button on the toolbar, you can reopen Search side panel to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_IN_SIDE_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search in side panel." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_IN_SIDE_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search in side panel." is_accessibility_with_no_ui="true">
           From the "Search in side panel" button on the toolbar, you can reopen Search in side panel to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_IN_CHROME" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search in Growser." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_IN_CHROME" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search in Growser." is_accessibility_with_no_ui="true">
           From the "Search in Growser" button on the toolbar, you can reopen Search in Growser to ask questions while you browse
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Growser Search panel." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_EPHEMERAL_TOOLBAR_BUTTON_IPH_SCREENREADER_PANEL" desc="The screen reader text of the IPH describing that the Contextual Tasks ephemeral toolbar button can be used to reopen Google Search panel." is_accessibility_with_no_ui="true">
           From the "Search panel" button on the toolbar, you can reopen Search panel to ask questions while you browse
         </message>
         <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH" desc="The body text of the one-time toast IPH informing users who previously pinned the Contextual Tasks shortcut that its toolbar icon has been updated.">
           New icon, same shortcut: Click to ask questions as you browse with Contextual Tasks.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SIDE_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Growser Search side panel shortcut that its toolbar icon has been updated.">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SIDE_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Google Search side panel shortcut that its toolbar icon has been updated.">
           New icon, same shortcut: Click to ask questions as you browse with Search side panel.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_IN_SIDE_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Growser Search in side panel shortcut that its toolbar icon has been updated.">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_IN_SIDE_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Google Search in side panel shortcut that its toolbar icon has been updated.">
           New icon, same shortcut: Click to ask questions as you browse with Search in side panel.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_IN_CHROME" desc="The body text of the one-time toast IPH informing users who previously pinned the Growser Search in Growser shortcut that its toolbar icon has been updated.">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_IN_CHROME" desc="The body text of the one-time toast IPH informing users who previously pinned the Google Search in Growser shortcut that its toolbar icon has been updated.">
           New icon, same shortcut: Click to ask questions as you browse with Search in Growser.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Growser Search panel shortcut that its toolbar icon has been updated.">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_PANEL" desc="The body text of the one-time toast IPH informing users who previously pinned the Google Search panel shortcut that its toolbar icon has been updated.">
           New icon, same shortcut: Click to ask questions as you browse with Search panel.
         </message>
         <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Contextual Tasks shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
           The "Contextual Tasks" button on the toolbar has a new icon. Click it to ask questions as you browse with Contextual Tasks.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_SIDE_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Growser Search side panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_SIDE_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Google Search side panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
           The "Search side panel" button on the toolbar has a new icon. Click it to ask questions as you browse with Search side panel.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_IN_SIDE_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Growser Search in side panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_IN_SIDE_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Google Search in side panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
           The "Search in side panel" button on the toolbar has a new icon. Click it to ask questions as you browse with Search in side panel.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_IN_CHROME" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Growser Search in Growser shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_IN_CHROME" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Google Search in Growser shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
           The "Search in Growser" button on the toolbar has a new icon. Click it to ask questions as you browse with Search in Growser.
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Growser Search panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
+        <message name="IDS_CONTEXTUAL_TASKS_PINNED_ICON_CHANGED_IPH_SCREENREADER_PANEL" desc="The screen reader text of the one-time toast IPH informing users who previously pinned the Google Search panel shortcut that its toolbar icon has been updated." is_accessibility_with_no_ui="true">
           The "Search panel" button on the toolbar has a new icon. Click it to ask questions as you browse with Search panel.
         </message>
         <message name="IDS_TUTORIAL_CONTEXTUAL_TASKS_STEP1" desc="The body text of the first step of the Contextual Tasks tutorial.">
@@ -2175,7 +2175,7 @@ Growser is unable to recover your settings.
         <message name="IDS_TUTORIAL_CONTEXTUAL_TASKS_SUCCESS" desc="The body text of the tutorial completion bubble shown after the Contextual Tasks shortcut is pinned to the toolbar.">
           Search in Growser pinned to toolbar!
         </message>
-        <message name="IDS_CONTEXTUAL_TASKS_OPEN_GOOGLE_SEARCH_IN_CHROME" desc="Label for an action that opens Growser Search in Growser (the Contextual Tasks side panel).">
+        <message name="IDS_CONTEXTUAL_TASKS_OPEN_GOOGLE_SEARCH_IN_CHROME" desc="Label for an action that opens Google Search in Growser (the Contextual Tasks side panel).">
           Open Search in Growser
         </message>
         <!-- Overlay WebUI Strings -->

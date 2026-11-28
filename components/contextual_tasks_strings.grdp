@@ -20,18 +20,6 @@
   <message name="IDS_CONTEXTUAL_TASKS_CUSTOMIZE_CHROME_LABEL_PANEL" desc="The label shown in the Customize Growser settings menu to pin Contextual Tasks to the toolbar.">
     Google Search panel
   </message>
-  <message name="IDS_CONTEXTUAL_TASKS_CUSTOMIZE_CHROME_LABEL_SIDE_PANEL" desc="The label shown in the Customize Growser settings menu to pin Contextual Tasks to the toolbar.">
-    Growser Search side panel
-  </message>
-  <message name="IDS_CONTEXTUAL_TASKS_CUSTOMIZE_CHROME_LABEL_IN_SIDE_PANEL" desc="The label shown in the Customize Growser settings menu to pin Contextual Tasks to the toolbar.">
-    Growser Search in side panel
-  </message>
-  <message name="IDS_CONTEXTUAL_TASKS_CUSTOMIZE_CHROME_LABEL_IN_CHROME" desc="The label shown in the Customize Growser settings menu to pin Contextual Tasks to the toolbar.">
-    Growser Search in Growser
-  </message>
-  <message name="IDS_CONTEXTUAL_TASKS_CUSTOMIZE_CHROME_LABEL_PANEL" desc="The label shown in the Customize Growser settings menu to pin Contextual Tasks to the toolbar.">
-    Growser Search panel
-  </message>
   <message name="IDS_CONTEXTUAL_TASKS_ENTRY_POINT_TOOLTIP" desc="The tooltip text used for contextual task entry points.">
     Browse with AI
   </message>
@@ -157,10 +145,10 @@
   </message>
 
   <!-- Search journey cue -->
-  <message name="IDS_CONTEXTUAL_TASKS_SEARCH_JOURNEY_CUE_ANCHORED_MESSAGE" desc="Text of a suggestion shown next to the address bar when the user returns to a tab after searching on Growser in another tab. 'Growser AI search answer' is the AI-generated answer that Growser Search showed for that search, which the suggestion opens in the side panel.">
-    See your Growser AI search answer on this tab
+  <message name="IDS_CONTEXTUAL_TASKS_SEARCH_JOURNEY_CUE_ANCHORED_MESSAGE" desc="Text of a suggestion shown next to the address bar when the user returns to a tab after searching on Google in another tab. 'Google AI search answer' is the AI-generated answer that Google Search showed for that search, which the suggestion opens in the side panel.">
+    See your Google AI search answer on this tab
   </message>
-  <message name="IDS_CONTEXTUAL_TASKS_SEARCH_JOURNEY_CUE_ACTION" desc="Label of a button in the address bar, shown when the user returns to a tab after searching on Growser in another tab. Clicking it opens the side panel with the AI-generated answer that Growser Search showed for that search. Also used as the button's tooltip and accessible name.">
+  <message name="IDS_CONTEXTUAL_TASKS_SEARCH_JOURNEY_CUE_ACTION" desc="Label of a button in the address bar, shown when the user returns to a tab after searching on Google in another tab. Clicking it opens the side panel with the AI-generated answer that Google Search showed for that search. Also used as the button's tooltip and accessible name.">
     Open side panel
   </message>
 </grit-part>

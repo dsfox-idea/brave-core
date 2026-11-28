@@ -14,7 +14,7 @@
 "focusOnboarding.defaultBrowserScreenTitle" = "Блокируйте рекламу на каждом сайте, который вы посещаете";
 
 /* The title of the button that dismisses the add-to-dock explainer opened from Settings */
-"focusOnboarding.gotItButtonTitle" = "Готово";
+"focusOnboarding.gotItButtonTitle" = "Понятно";
 
 /* The title of the button that closes the default browser full screen callout */
 "focusOnboarding.notNowActionButtonTitle" = "Не сейчас";
@@ -46,6 +46,3 @@
 /* growser#302: translations for keys this file is read for (scripts/ios-translations.py). */
 "focusOnboarding.sendCrashReportsToggleDescription" = "Отправлять анонимные диагностические отчёты при сбое или зависании.";
 "focusOnboarding.sendCrashReportsToggleTitle" = "Отправлять отчёты о сбоях";
-
-/* growser#302: translations for keys this file is read for (scripts/ios-translations.py). */
-"focusOnboarding.gotItButtonTitle" = "Понятно";

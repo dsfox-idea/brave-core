@@ -11,7 +11,7 @@
 <!--This file is created by l10nUtil.js. Do not edit manually.-->
 <grit-part>
   <!-- kActionShowPasswordManager: "Growser Password Manager". -->
-  <message name="IDS_ACTION_SYNONYMS_SHOW_PASSWORD_MANAGER" is_accessibility_with_no_ui="true" desc="Comma-separated list of search terms (other than the title 'Growser Password Manager') that users might type in the Growser menu search bar to find the 'Growser Password Manager' action. Do not translate the list 1:1; list the terms users typing in the target language might search for, delimited by commas.">
+  <message name="IDS_ACTION_SYNONYMS_SHOW_PASSWORD_MANAGER" is_accessibility_with_no_ui="true" desc="Comma-separated list of search terms (other than the title 'Google Password Manager') that users might type in the Growser menu search bar to find the 'Google Password Manager' action. Do not translate the list 1:1; list the terms users typing in the target language might search for, delimited by commas.">
     credentials, sign-in, passkey, lock, vault, keys
   </message>
   <!-- kActionShowPaymentMethods: "Payments". -->

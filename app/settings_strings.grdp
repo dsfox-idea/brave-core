@@ -379,8 +379,8 @@
     <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_GLIC" desc="Label for configuring Gemini side panel alignment.">
       Gemini
     </message>
-    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CONTEXTUAL_TASKS_GOOGLE_SEARCH" desc="Label for configuring Growser Search side panel alignment.">
-      Growser Search
+    <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CONTEXTUAL_TASKS_GOOGLE_SEARCH" desc="Label for configuring Google Search side panel alignment.">
+      Google Search
     </message>
     <message name="IDS_SETTINGS_SIDE_PANEL_ALIGNMENT_CHROME_PANELS" desc="Label for the default Growser Panels alignment setting.">
       Growser Panels
@@ -579,8 +579,8 @@
     <message name="IDS_SETTINGS_RELATED_SERVICES_TITLE" desc="Title of the section allowing the user to access any related google services from the 'Your saved info' page.">
       Related Google services
     </message>
-    <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PASSWORD_MANAGER_SUBLABEL" desc="Sublabel for the Growser Password Manager link row on the 'Your saved info' page.">
-      View in Growser Password Manager
+    <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PASSWORD_MANAGER_SUBLABEL" desc="Sublabel for the Google Password Manager link row on the 'Your saved info' page.">
+      View in Google Password Manager
     </message>
     <message name="IDS_SETTINGS_YOUR_SAVED_INFO_PAYMENTS_SUBLABEL" desc="Sublabel for the Payments link row on the 'Your saved info' page.">
       Credit and debit cards, IBANs, and loyalty cards
@@ -3654,7 +3654,7 @@
     <message name="IDS_SETTINGS_DEVICE_TAB_VISIBILITY_NO_DEVICES" translateable="false" desc="Message shown on the Device tab visibility subpage when no synced devices are available.">
       No synced devices found
     </message>
-    <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE" desc="Title of the personalize Growser services section. When clicked, takes the user to the Growser Activity Controls.">
+    <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE" desc="Title of the personalize Google services section. When clicked, takes the user to the Google Activity Controls.">
       Control how your browsing history is used to personalize Search and more
     </message>
     <message name="IDS_SETTINGS_PERSONALIZE_GOOGLE_SERVICES_TITLE_V2" desc="This is the title of a setting that directs users to other settings where they can control how Growser history can be used to personalize other Google services. This title appears in Growser's Advanced Sync settings, before the 'To get personalization and other features' string.">
@@ -3744,8 +3744,8 @@
     </if>
 
     <!-- Growser Search AI Mode and connected apps (AIM Workspace) -->
-    <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_LABEL" desc="Label of the setting row that opens connection settings for Growser Search AI Mode and Workspace connected apps.">
-      Growser Search AI Mode and connected apps
+    <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_LABEL" desc="Label of the setting row that opens connection settings for Google Search AI Mode and Workspace connected apps.">
+      Google Search AI Mode and connected apps
     </message>
     <message name="IDS_SETTINGS_GOOGLE_SEARCH_AI_MODE_WORKSPACE_SUBLABEL" desc="Sublabel of the setting row that opens connection settings for Google Search AI Mode and Workspace connected apps. This sublabel explains that the user can manage the connection between search personalization services and their Google Workspace apps (like Google Drive).">
       Manage the connection between Search services and Google Workspace apps, like Google Drive
