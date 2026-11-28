@@ -12,6 +12,7 @@
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
+#include "base/strings/string_number_conversions.h"
 #include "base/test/bind.h"
 #include "base/test/values_test_util.h"
 #include "base/time/time.h"
@@ -238,8 +239,14 @@ TEST_F(BraveReferralsServiceTest, AndroidConversionNotSentOnCaptureRun) {
   EXPECT_EQ(pref_service_.GetString(kReferralAndroidGbraid), kTestGbraid);
 }
 
+// Growser-317: upstream's first_open tests drive the Play Install Referrer
+// bridge (OnAndroidBraveReferrerReadyForTesting), which left the build.
+
 TEST_F(BraveReferralsServiceTest, AndroidConversionSentOnFollowingRun) {
+  const base::Time first_open_timestamp = base::Time::Now();
   pref_service_.SetString(kReferralAndroidGbraid, kTestGbraid);
+  pref_service_.SetTime(kReferralAndroidFirstOpenTimestamp,
+                        first_open_timestamp);
 
   CreateReferralsService();
   referrals_service_->Start();
@@ -250,15 +257,25 @@ TEST_F(BraveReferralsServiceTest, AndroidConversionSentOnFollowingRun) {
   EXPECT_TRUE(pref_service_.GetString(kReferralAndroidGbraid).empty());
 
   base::DictValue body = base::test::ParseJsonDict(conversion_request_body_);
+  ASSERT_TRUE(body.FindString("app_event_name"));
   EXPECT_EQ(*body.FindString("app_event_name"), "brave_second_open");
+  ASSERT_TRUE(body.FindString("gbraid"));
   EXPECT_EQ(*body.FindString("gbraid"), kTestGbraid);
+  ASSERT_TRUE(body.FindString("timestamp"));
+  EXPECT_EQ(*body.FindString("timestamp"),
+            base::NumberToString(
+                first_open_timestamp.InMillisecondsSinceUnixEpoch()));
+  ASSERT_TRUE(body.FindString("app_version"));
   EXPECT_FALSE(body.FindString("app_version")->empty());
+  ASSERT_TRUE(body.FindString("os_version"));
   EXPECT_FALSE(body.FindString("os_version")->empty());
+  ASSERT_TRUE(body.FindString("sdk_version"));
   EXPECT_FALSE(body.FindString("sdk_version")->empty());
 }
 
 TEST_F(BraveReferralsServiceTest, AndroidConversionSentOnlyOnce) {
   pref_service_.SetString(kReferralAndroidGbraid, kTestGbraid);
+  pref_service_.SetTime(kReferralAndroidFirstOpenTimestamp, base::Time::Now());
 
   CreateReferralsService();
   referrals_service_->Start();
@@ -276,6 +293,7 @@ TEST_F(BraveReferralsServiceTest, AndroidConversionSentOnlyOnce) {
 
 TEST_F(BraveReferralsServiceTest, AndroidConversionDroppedWhenStatsDisabled) {
   pref_service_.SetString(kReferralAndroidGbraid, kTestGbraid);
+  pref_service_.SetTime(kReferralAndroidFirstOpenTimestamp, base::Time::Now());
   pref_service_.SetBoolean(kStatsReportingEnabled, false);
 
   CreateReferralsService();
@@ -289,6 +307,7 @@ TEST_F(BraveReferralsServiceTest, AndroidConversionDroppedWhenStatsDisabled) {
 
 TEST_F(BraveReferralsServiceTest, AndroidConversionDroppedOnRequestFailure) {
   pref_service_.SetString(kReferralAndroidGbraid, kTestGbraid);
+  pref_service_.SetTime(kReferralAndroidFirstOpenTimestamp, base::Time::Now());
   url_loader_factory_.SetInterceptor(
       base::BindLambdaForTesting([&](const network::ResourceRequest& request) {
         if (request.url.path() == kBraveConversionPath) {

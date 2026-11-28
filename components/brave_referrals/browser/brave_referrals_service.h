@@ -114,15 +114,24 @@ class BraveReferralsService {
   void OnReadPromoCodeComplete(const std::string& promo_code);
 
 #if BUILDFLAG(IS_ANDROID)
-  // Growser-317: the Play Install Referrer bridge is gone.
-  // Reports the conversion on the first run after the one that captured the
-  // gbraid. The value is dropped either way, so this reports at most once.
+  enum class AndroidConversionEvent { kFirstOpen, kSecondOpen };
+
+  // Growser-317: the Play Install Referrer bridge is gone, with
+  // OnAndroidBraveReferrerReady() and its ForTesting entry point.
+  // Reports the "second_open" conversion on the first run after the one that
+  // captured the gbraid. The value is dropped either way, so this reports at
+  // most once.
   void MaybeReportAndroidConversion();
-  std::string BuildConversionPayload(const std::string& gbraid) const;
+  void ReportAndroidConversion(const std::string& gbraid,
+                               AndroidConversionEvent event,
+                               base::Time first_open_timestamp);
+  std::string BuildConversionPayload(const std::string& gbraid,
+                                     AndroidConversionEvent event,
+                                     base::Time first_open_timestamp) const;
   void OnConversionLoadComplete(
       scoped_refptr<net::HttpResponseHeaders> headers);
   std::unique_ptr<network::SimpleURLLoader> conversion_loader_;
-#endif
+#endif  // BUILDFLAG(IS_ANDROID)
 
   bool initialized_ = false;
   base::Time first_run_timestamp_;
