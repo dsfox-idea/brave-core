@@ -3004,12 +3004,6 @@
 /* Setting that enables high quality playback on wifi only */
 "YoutubeMediaQualityWifi" = "Autorisé en Wi-Fi";
 
-/* Description to explain the survey panelist toggle */
-"settings.surveyPanelistDescription" = "Permet à Growser d’afficher des liens vers des enquêtes privées sur la page de nouvel onglet. Les enquêtes nous aident à développer de meilleures fonctionnalités et à mesurer l’efficacité des campagnes publicitaires dans le navigateur. [En savoir plus](%@)";
-
-/* Title to explain the survey panelist toggle */
-"settings.surveyPanelistTitle" = "Autoriser les enquêtes Growser";
-
 /* The title of the screen explaining Brave Shields */
 "AboutBraveShields" = "À propos des boucliers Growser";
 

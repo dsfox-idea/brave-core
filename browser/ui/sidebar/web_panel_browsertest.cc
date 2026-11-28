@@ -8,6 +8,9 @@
 #include <optional>
 
 #include "base/check.h"
+#include "base/location.h"
+#include "base/run_loop.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/values_test_util.h"
@@ -17,6 +20,7 @@
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_web_panel_controller.h"
+#include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "brave/browser/ui/views/frame/split_view/brave_multi_contents_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
@@ -33,6 +37,7 @@
 #include "chrome/browser/sessions/session_restore.h"
 #include "chrome/browser/sessions/tab_restore_service_factory.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
+#include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "chrome/browser/ui/side_panel/side_panel_entry_id.h"
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -47,9 +52,12 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
+#include "content/public/test/test_utils.h"
 #include "ui/gfx/animation/animation.h"
 #include "ui/gfx/animation/animation_test_api.h"
+#include "ui/gfx/geometry/size.h"
 #include "ui/views/animation/ink_drop.h"
+#include "ui/views/controls/resize_area.h"
 #include "ui/views/view_utils.h"
 #include "url/gurl.h"
 
@@ -78,6 +86,17 @@ class WebPanelBrowserTest : public SidebarBrowserTest {
 
   SidebarWebPanelController* web_panel_controller() {
     return controller()->GetWebPanelController();
+  }
+
+  void OpenWebPanel(const GURL& url,
+                    const base::Location& location = FROM_HERE) {
+    SCOPED_TRACE(location.ToString());
+
+    auto* service =
+        SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+    service->AddItem(SidebarItem::CreateWebPanelItem(url, u"title"));
+    controller()->OnItemPressed(model()->GetAllSidebarItems().size() - 1);
+    ASSERT_TRUE(web_panel_controller()->HasOpenPanel());
   }
 
  private:
@@ -258,6 +277,170 @@ IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
   EXPECT_EQ(
       web_panel_controller()->panel_contents(),
       GetBraveMultiContentsView()->GetActiveContentsView()->GetWebContents());
+}
+
+// Dragging the resize area between the contents area and the panel changes
+// the panel's width.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, WebPanelResize) {
+  // To prevent item added bubble launching.
+  browser()->GetProfile()->GetPrefs()->SetInteger(
+      kSidebarItemAddedFeedbackBubbleShowCount, 3);
+
+  // The panel's pinned tab opens in the background, so the active contents
+  // container stays the regular contents area.
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+  ASSERT_TRUE(CanAddCurrentActiveTabToSidebar(browser()));
+  controller()->AddItemWithCurrentTab();
+  const size_t web_panel_item_index = model()->GetAllSidebarItems().size() - 1;
+  ASSERT_TRUE(
+      model()->GetAllSidebarItems()[web_panel_item_index].is_web_panel_type());
+  controller()->OnItemPressed(web_panel_item_index);
+
+  auto* multi_contents_view = GetBraveMultiContentsView();
+  ASSERT_TRUE(multi_contents_view->IsWebPanelVisible());
+
+  auto* resize_area = multi_contents_view->web_panel_resize_area_for_testing();
+  ASSERT_TRUE(resize_area);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&]() { return resize_area->GetVisible() && resize_area->width() > 0; }));
+
+  auto* contents_container =
+      multi_contents_view->GetActiveContentsContainerView();
+
+  auto resize_area_is_between = [&](bool panel_on_left) {
+    const int panel_width = multi_contents_view->web_panel_width_for_testing();
+    const auto resize_bounds = resize_area->bounds();
+    return panel_on_left
+               ? (resize_bounds.x() == panel_width &&
+                  resize_bounds.right() == contents_container->bounds().x())
+               : (resize_bounds.x() == contents_container->bounds().right() &&
+                  resize_bounds.right() ==
+                      multi_contents_view->width() - panel_width);
+  };
+
+  const bool on_left = IsSidebarUIOnLeft();
+  EXPECT_TRUE(resize_area_is_between(on_left));
+
+  // ResizeArea reports positive amounts toward the trailing edge of the
+  // locale, so dragging away from the edge the panel is docked to widens it.
+  const int widen = on_left ? 50 : -50;
+  const int initial_width = multi_contents_view->web_panel_width_for_testing();
+
+  // Both the panel and the contents area keep a usable width, so the two
+  // clamps together always leave room for the other side plus the resize area.
+  multi_contents_view->OnWebPanelResize(widen * 1000, /*done_resizing=*/true);
+  const int max_width = multi_contents_view->web_panel_width_for_testing();
+  multi_contents_view->OnWebPanelResize(-widen * 1000, /*done_resizing=*/true);
+  const int min_width = multi_contents_view->web_panel_width_for_testing();
+  EXPECT_GT(min_width, 0);
+  EXPECT_LT(min_width, max_width);
+  EXPECT_EQ(multi_contents_view->width(),
+            min_width + resize_area->width() + max_width);
+
+  // The exact widths below only hold clear of both clamps.
+  multi_contents_view->SetWebPanelWidth(initial_width);
+  ASSERT_GT(initial_width, min_width);
+  ASSERT_LT(initial_width + 150, max_width);
+
+  multi_contents_view->OnWebPanelResize(widen, /*done_resizing=*/true);
+  EXPECT_EQ(initial_width + 50,
+            multi_contents_view->web_panel_width_for_testing());
+  ASSERT_TRUE(
+      base::test::RunUntil([&]() { return resize_area_is_between(on_left); }));
+
+  // Cumulative within a gesture, so updates don't stack on each other.
+  multi_contents_view->OnWebPanelResize(widen, /*done_resizing=*/false);
+  multi_contents_view->OnWebPanelResize(widen * 2, /*done_resizing=*/false);
+  EXPECT_EQ(initial_width + 150,
+            multi_contents_view->web_panel_width_for_testing());
+  multi_contents_view->OnWebPanelResize(widen * 2, /*done_resizing=*/true);
+  EXPECT_EQ(initial_width + 150,
+            multi_contents_view->web_panel_width_for_testing());
+
+  multi_contents_view->OnWebPanelResize(-widen, /*done_resizing=*/true);
+  EXPECT_EQ(initial_width + 100,
+            multi_contents_view->web_panel_width_for_testing());
+
+  multi_contents_view->SetWebPanelOnLeft(!on_left);
+  ASSERT_TRUE(
+      base::test::RunUntil([&]() { return resize_area_is_between(!on_left); }));
+
+  // Closing gives the whole width back to the contents area.
+  controller()->OnItemPressed(web_panel_item_index);
+  ASSERT_FALSE(multi_contents_view->IsWebPanelVisible());
+  ASSERT_TRUE(base::test::RunUntil([&]() {
+    return !resize_area->GetVisible() &&
+           contents_container->width() == multi_contents_view->width();
+  }));
+}
+
+// Shrinking the host after a drag must not push the resize area outside it.
+// Only the layout-time clamp catches this; the stored width is left alone.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, WebPanelResizeThenShrinkHost) {
+  // To prevent item added bubble launching.
+  browser()->GetProfile()->GetPrefs()->SetInteger(
+      kSidebarItemAddedFeedbackBubbleShowCount, 3);
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+  ASSERT_TRUE(CanAddCurrentActiveTabToSidebar(browser()));
+  controller()->AddItemWithCurrentTab();
+  const size_t web_panel_item_index = model()->GetAllSidebarItems().size() - 1;
+  ASSERT_TRUE(
+      model()->GetAllSidebarItems()[web_panel_item_index].is_web_panel_type());
+  controller()->OnItemPressed(web_panel_item_index);
+
+  auto* multi_contents_view = GetBraveMultiContentsView();
+  ASSERT_TRUE(multi_contents_view->IsWebPanelVisible());
+  auto* resize_area = multi_contents_view->web_panel_resize_area_for_testing();
+  ASSERT_TRUE(resize_area);
+  auto* contents_container =
+      multi_contents_view->GetActiveContentsContainerView();
+  const bool on_left = IsSidebarUIOnLeft();
+
+  // Known sizes, so the clamping doesn't depend on the test window's size.
+  constexpr int kHostWidth = 1200;
+  constexpr int kShrunkHostWidth = 700;
+  constexpr int kHostHeight = 800;
+  multi_contents_view->SetSize(gfx::Size(kHostWidth, kHostHeight));
+
+  // What's on screen, as opposed to the stored width.
+  auto displayed_panel_width = [&]() {
+    return on_left
+               ? resize_area->bounds().x()
+               : multi_contents_view->width() - resize_area->bounds().right();
+  };
+
+  multi_contents_view->OnWebPanelResize(on_left ? kHostWidth : -kHostWidth,
+                                        /*done_resizing=*/true);
+  // Re-applying the same size lays out synchronously, flushing the invalidation
+  // from OnWebPanelResize().
+  multi_contents_view->SetSize(gfx::Size(kHostWidth, kHostHeight));
+  const int wide_width = multi_contents_view->web_panel_width_for_testing();
+  ASSERT_GT(wide_width, kShrunkHostWidth);
+  ASSERT_EQ(wide_width, displayed_panel_width());
+
+  // Narrower than the panel alone was using.
+  multi_contents_view->SetSize(gfx::Size(kShrunkHostWidth, kHostHeight));
+
+  // The requested width is kept, but the panel lays out narrower.
+  EXPECT_EQ(wide_width, multi_contents_view->web_panel_width_for_testing());
+  EXPECT_LT(displayed_panel_width(), wide_width);
+  EXPECT_GE(resize_area->bounds().x(), 0);
+  EXPECT_LE(resize_area->bounds().right(), kShrunkHostWidth);
+  EXPECT_GT(contents_container->width(), 0);
+  if (on_left) {
+    EXPECT_EQ(contents_container->bounds().x(), resize_area->bounds().right());
+  } else {
+    EXPECT_EQ(contents_container->width(), resize_area->bounds().x());
+  }
+
+  // The next gesture starts from the displayed width, not the stored one.
+  const int displayed_before_drag = displayed_panel_width();
+  multi_contents_view->OnWebPanelResize(on_left ? -10 : 10,
+                                        /*done_resizing=*/true);
+  multi_contents_view->SetSize(gfx::Size(kShrunkHostWidth, kHostHeight));
+  EXPECT_LT(multi_contents_view->web_panel_width_for_testing(),
+            displayed_before_drag);
 }
 
 // A web panel item is the active sidebar item while its panel is open, and
@@ -561,6 +744,236 @@ IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
   // Deliberately no RunLoop here - the point is that the tab is already gone.
   EXPECT_EQ(tab_count_before - 1, tab_model()->count());
   EXPECT_FALSE(web_panel_controller()->HasOpenPanel());
+}
+
+// The panel's pinned tab keeps TabStripModel::empty() false, so closing the
+// last ordinary tab would otherwise fire no TabStripEmpty() at all and leave
+// the window open with no real tab. The panel must not count as a tab for the
+// last-tab policy.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
+                       ClosingLastTabWithWebPanelClosesWindow) {
+  // Keeps the process alive once |browser()| goes away.
+  ASSERT_TRUE(CreateBrowser(browser()->GetProfile()));
+  ASSERT_TRUE(browser()->GetProfile()->GetPrefs()->GetBoolean(
+      brave_tabs::kEnableClosingLastTab));
+
+  // Held before the panel opens, so normal_contents->Close() is unambiguously
+  // closing the user's own tab and can't silently become the panel's.
+  auto* normal_contents = tab_model()->GetActiveWebContents();
+
+  OpenWebPanel(GURL(kTestWebPanelURL));
+  ASSERT_EQ(2, tab_model()->count());
+  auto* panel_contents = tab_model()->GetWebContentsAt(0);
+  ASSERT_EQ(panel_contents, web_panel_controller()->panel_contents());
+  ASSERT_NE(panel_contents, normal_contents);
+
+  // Both armed before the close: the window can be gone before Wait() runs.
+  content::WebContentsDestroyedWatcher panel_destroyed(panel_contents);
+  ui_test_utils::BrowserDestroyedObserver browser_destroyed(browser());
+
+  normal_contents->Close();
+
+  // The panel's tab is closed as a consequence of the last ordinary tab going
+  // away, rather than keeping the window alive.
+  panel_destroyed.Wait();
+  browser_destroyed.Wait();
+  EXPECT_EQ(1u, GlobalBrowserCollection::GetInstance()->GetSize());
+}
+
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
+                       ClosingLastTabWithWebPanelAddsNewTabWhenPrefIsOff) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      brave_tabs::kEnableClosingLastTab, false);
+  // Navigated away from the new tab URL so the added tab is distinguishable.
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL(kRegularTabURL)));
+  auto* normal_contents = tab_model()->GetActiveWebContents();
+
+  OpenWebPanel(GURL(kTestWebPanelURL));
+  ASSERT_EQ(2, tab_model()->count());
+  ASSERT_NE(normal_contents, web_panel_controller()->panel_contents());
+
+  normal_contents->Close();
+
+  ASSERT_TRUE(base::test::RunUntil([&]() {
+    return tab_model()->count() == 2 &&
+           tab_model()->GetWebContentsAt(1)->GetVisibleURL() ==
+               chrome::GetNewTabURL(browser());
+  }));
+  // The panel is window-level UI, so it outlives the tab it was opened beside.
+  EXPECT_TRUE(web_panel_controller()->HasOpenPanel());
+  EXPECT_TRUE(GetBraveMultiContentsView()->IsWebPanelVisible());
+  EXPECT_EQ(1u, GlobalBrowserCollection::GetInstance()->GetSize());
+}
+
+// A tab the user pinned themselves is an ordinary tab for this policy, so it
+// keeps the window open exactly as it does upstream.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
+                       UserPinnedTabKeepsWindowOpenWithWebPanel) {
+  ASSERT_TRUE(browser()->GetProfile()->GetPrefs()->GetBoolean(
+      brave_tabs::kEnableClosingLastTab));
+
+  auto* normal_contents = tab_model()->GetActiveWebContents();
+
+  OpenWebPanel(GURL(kTestWebPanelURL));
+  ASSERT_TRUE(chrome::AddAndReturnTabAt(browser(), GURL(kUserPinnedTabURL), 1,
+                                        false, std::nullopt, true));
+  ASSERT_EQ(3, tab_model()->count());
+  ASSERT_NE(normal_contents, web_panel_controller()->panel_contents());
+
+  content::WebContentsDestroyedWatcher normal_destroyed(normal_contents);
+  normal_contents->Close();
+  normal_destroyed.Wait();
+
+  EXPECT_FALSE(sidebar::IsWebPanelOnlyTab(browser()));
+
+  // Checked before anything touches |browser()|: on failure the window is gone
+  // and the tab_model() assertions would be reading freed memory.
+  ASSERT_EQ(1u, GlobalBrowserCollection::GetInstance()->GetSize());
+  ASSERT_EQ(2, tab_model()->count()) << "a new tab was added anyway";
+  EXPECT_TRUE(tab_model()->GetTabAtIndex(1)->IsPinned());
+  EXPECT_TRUE(web_panel_controller()->HasOpenPanel());
+}
+
+// Moving the last ordinary tab to another window has to close this one rather
+// than leave it holding just the panel, even with the pref off - there is no
+// tab left here to replace.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
+                       DetachingLastTabWithWebPanelClosesWindow) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      brave_tabs::kEnableClosingLastTab, false);
+  auto* browser2 = CreateBrowser(browser()->GetProfile());
+  ASSERT_TRUE(browser2);
+
+  OpenWebPanel(GURL(kTestWebPanelURL));
+  ASSERT_EQ(2, tab_model()->count());
+
+  auto detached_tab = tab_model()->DetachTabAtForInsertion(1);
+  browser2->tab_strip_model()->InsertDetachedTabAt(0, std::move(detached_tab),
+                                                   AddTabTypes::ADD_ACTIVE);
+
+  EXPECT_TRUE(base::test::RunUntil(
+      [] { return GlobalBrowserCollection::GetInstance()->GetSize() == 1u; }));
+}
+
+// The deferred close re-checks the strip, because tabs can come and go between
+// posting and running. This is the only test that makes it give up, so it is
+// what covers that guard - drop the re-check and the close here would tear out
+// the panel while a real tab is present.
+//
+// It also pins the ordering it depends on: the pref override is set when the
+// close goes ahead rather than when the detach is seen, so an abandoned
+// attempt leaves nothing behind to affect a later last-tab close.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest,
+                       DeferredCloseGivesUpWhenTabArrives) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      brave_tabs::kEnableClosingLastTab, false);
+  auto* browser2 = CreateBrowser(browser()->GetProfile());
+  ASSERT_TRUE(browser2);
+
+  OpenWebPanel(GURL(kTestWebPanelURL));
+  ASSERT_EQ(2, tab_model()->count());
+
+  // Detach the last ordinary tab, then rescue the window by inserting one
+  // before the deferred close runs - both happen in this one task, so the
+  // close sees a window that is in use again and gives up.
+  auto detached_tab = tab_model()->DetachTabAtForInsertion(1);
+  browser2->tab_strip_model()->InsertDetachedTabAt(0, std::move(detached_tab),
+                                                   AddTabTypes::ADD_ACTIVE);
+  auto* rescue_contents = chrome::AddAndReturnTabAt(
+      browser(), GURL(kRegularTabURL), -1, true, std::nullopt, false);
+  ASSERT_TRUE(rescue_contents);
+  ASSERT_EQ(2, tab_model()->count());
+
+  // Runs the detach's deferred close while the rescue tab is still here, which
+  // is the abandoned path this test is about. The detach and the rescue-tab
+  // insert are both synchronous, so without this the close would still be
+  // queued when rescue_contents->Close() runs, see a panel-only strip, and
+  // handle that removal instead - carrying the detach's reason, so it would
+  // close the window and fail here for the wrong reason.
+  base::RunLoop run_loop;
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE, run_loop.QuitClosure());
+  run_loop.Run();
+
+  // It gave up without touching the strip, so the window survives with its
+  // panel.
+  ASSERT_FALSE(sidebar::IsWebPanelOnlyTab(browser()));
+  ASSERT_EQ(2, tab_model()->count()) << "the abandoned close changed the strip";
+  ASSERT_EQ(2u, GlobalBrowserCollection::GetInstance()->GetSize());
+  ASSERT_TRUE(web_panel_controller()->HasOpenPanel());
+
+  // With the pref off this must open a new tab, not close the window - the
+  // abandoned detach-close must not still be in effect.
+  content::WebContentsDestroyedWatcher rescue_destroyed(rescue_contents);
+  rescue_contents->Close();
+  rescue_destroyed.Wait();
+
+  ASSERT_TRUE(base::test::RunUntil([&]() {
+    return tab_model()->count() == 2 &&
+           tab_model()->GetWebContentsAt(1)->GetVisibleURL() ==
+               chrome::GetNewTabURL(browser());
+  }));
+  EXPECT_EQ(2u, GlobalBrowserCollection::GetInstance()->GetSize());
+  EXPECT_TRUE(web_panel_controller()->HasOpenPanel());
+}
+
+// The panel isn't one of the user's tabs, so it doesn't get to veto a gesture
+// aimed at them: the last-tab path removes its tab without running the page's
+// unload handlers. A panel page therefore cannot keep the window alive.
+class WebPanelBeforeUnloadBrowserTest : public WebPanelBrowserTest {
+ protected:
+  void SetUpOnMainThread() override {
+    WebPanelBrowserTest::SetUpOnMainThread();
+    ASSERT_TRUE(embedded_test_server()->Start());
+  }
+
+  // Returns the panel's contents, with its beforeunload handler armed.
+  content::WebContents* OpenWebPanelWithBeforeUnload() {
+    // beforeunload.html's handler returns a string, which is what would put up
+    // a dialog if the close ran the handler at all.
+    OpenWebPanel(embedded_test_server()->GetURL("/beforeunload.html"));
+    if (!web_panel_controller()->HasOpenPanel()) {
+      return nullptr;
+    }
+
+    auto* panel_contents = tab_model()->GetWebContentsAt(0);
+    if (!content::WaitForLoadStop(panel_contents)) {
+      return nullptr;
+    }
+
+    // beforeunload is ignored on a frame that never saw a user activation, so
+    // without this the handler could not fire even in principle and the test
+    // would pass vacuously.
+    content::PrepContentsForBeforeUnloadTest(panel_contents);
+    return panel_contents;
+  }
+};
+
+// A prompt here would stall the close, so this test would fail by timing out in
+// BrowserDestroyedObserver::Wait() rather than on an assertion.
+IN_PROC_BROWSER_TEST_F(WebPanelBeforeUnloadBrowserTest,
+                       PanelBeforeUnloadCannotBlockClosingLastTab) {
+  // Keeps the process alive once |browser()| goes away.
+  ASSERT_TRUE(CreateBrowser(browser()->GetProfile()));
+  ASSERT_TRUE(browser()->GetProfile()->GetPrefs()->GetBoolean(
+      brave_tabs::kEnableClosingLastTab));
+
+  auto* normal_contents = tab_model()->GetActiveWebContents();
+  auto* panel_contents = OpenWebPanelWithBeforeUnload();
+  ASSERT_TRUE(panel_contents);
+  ASSERT_EQ(2, tab_model()->count());
+  ASSERT_NE(panel_contents, normal_contents);
+  ASSERT_TRUE(panel_contents->NeedToFireBeforeUnloadOrUnloadEvents())
+      << "the panel has no handler to skip, so this proves nothing";
+
+  content::WebContentsDestroyedWatcher panel_destroyed(panel_contents);
+  ui_test_utils::BrowserDestroyedObserver browser_destroyed(browser());
+
+  normal_contents->Close();
+
+  panel_destroyed.Wait();
+  browser_destroyed.Wait();
+  EXPECT_EQ(1u, GlobalBrowserCollection::GetInstance()->GetSize());
 }
 
 // prefs::kPinnedTabs is a second, independent restore path: PinnedTabService

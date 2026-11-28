@@ -3004,12 +3004,6 @@
 /* Setting that enables high quality playback on wifi only */
 "YoutubeMediaQualityWifi" = "Salli Wi-Fin kautta";
 
-/* Description to explain the survey panelist toggle */
-"settings.surveyPanelistDescription" = "Sallii Braven näyttää linkkejä yksityisiin kyselyihin uudella välilehdellä. Kyselyt auttavat meitä rakentamaan parempia ominaisuuksia ja mittaamaan selainpohjaisten mainoskampanjoiden tehokkuutta. [Lisätietoja](%@)";
-
-/* Title to explain the survey panelist toggle */
-"settings.surveyPanelistTitle" = "Salli Braven kyselyt";
-
 /* The body of the screen explaining Brave Shields */
 "AboutBraveShieldsBody" = "Sivustoilla on usein evästeitä ja merkkijonoja, joita käytetään sinun ja laitteesi tunnistamiseen. Ne tahtovat selvittää henkilöllisyytesi sekä seurata sinua verkossa, tarkkaillen jokaisen sivuston käyttöä.\n\nGrowser estää kyseiset seuraimet, joten voit rauhassa selata nettiä ilman tarkkailijoita.";
 

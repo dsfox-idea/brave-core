@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "网站";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "警告：您的消息截图可能会备份到云文件服务，并且可以被任何具有照片访问权限的应用程序读取。Growser 建议您不要保存此屏幕截图，尽快将其删除。";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "允许";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "显示";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "此 DApp 想读取此消息以完成您的请求";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "解密请求";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "%1$@ 帐户 %2$lld";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "最佳";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "提供";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "正在请求您的钱包的公共加密密钥。如果您同意，本站点就能编写要发送给您的加密消息。";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "DApp 正在请求提供你的公共加密密钥";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "公共加密密钥请求";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "帮助中心";
@@ -1515,23 +1488,34 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Growser 费用： %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "报价含 %@ Growser 费用。";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "Growser Wallet 目前不支持比特币 NFT（Oridinals）。通过包含 Ordinals 的地址发送 BTC 可能会导致 Ordinals 转移。";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "Growser 支援使用鏈下閘道來解析 .eth 網域。";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "Growser 钱包使用 Meld.io 来帮助汇总和显示您所在地区的各种加密货币提供商。我们会与 Meld.io 共享信息以完成交易，包括您的钱包地址和国家代码。如需了解更多信息，请参阅 Meld 的使用条款。";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "Growser 钱包可使用第三方服务自动显示您的 NFT。Growser 将与 SimpleHash 共享您的钱包地址，以提供此服务。了解更多。";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "NFT 将从 Growser 钱包中移除，但仍保留在区块链上。移除之后如果改变主意，则需要再次手动导入。";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "从 Growser 钱包中移除吗？";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "警告：您的私钥的屏幕截图可能会备份到云文件服务，并且可以被任何具有照片访问权限的应用程序读取。Growser 建议您不要保存此屏幕截图，尽快将其删除。";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "Growser 当前不支持在 %@ 中进行兑换。请切换为支持的区块链。";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "Growser 使用 %@ 作為 DEX 聚合器。";
+

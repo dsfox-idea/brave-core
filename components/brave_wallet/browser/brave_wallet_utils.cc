@@ -26,6 +26,7 @@
 #include "brave/components/brave_wallet/common/brave_wallet_types.h"
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/brave_wallet/common/cardano_address.h"
+#include "brave/components/brave_wallet/common/common_utils.h"
 #include "brave/components/brave_wallet/common/eth_address.h"
 #include "brave/components/brave_wallet/common/hex_utils.h"
 #include "brave/components/brave_wallet/common/solana_address.h"
@@ -651,15 +652,6 @@ std::string GetDefaultBaseCurrency(PrefService* prefs) {
   return prefs->GetString(kDefaultBaseCurrency);
 }
 
-void SetDefaultBaseCryptocurrency(PrefService* prefs,
-                                  std::string_view cryptocurrency) {
-  prefs->SetString(kDefaultBaseCryptocurrency, cryptocurrency);
-}
-
-std::string GetDefaultBaseCryptocurrency(PrefService* prefs) {
-  return prefs->GetString(kDefaultBaseCryptocurrency);
-}
-
 std::string GetEnsRegistryContractAddress(std::string_view chain_id) {
   std::string chain_id_lower = base::ToLowerASCII(chain_id);
   DCHECK_EQ(chain_id_lower, mojom::kMainnetChainId);
@@ -965,6 +957,16 @@ std::string eTLDPlusOne(const url::Origin& origin) {
 
 mojom::OriginInfoPtr MakeOriginInfo(const url::Origin& origin) {
   return mojom::OriginInfo::New(origin.Serialize(), eTLDPlusOne(origin));
+}
+
+mojom::DappOriginInfoPtr MakeDappOriginInfo(
+    base::optional_ref<const url::Origin> dapp_origin) {
+  if (!dapp_origin) {
+    return nullptr;
+  }
+  DCHECK(IsValidDappOrigin(*dapp_origin));
+  return mojom::DappOriginInfo::New(dapp_origin->Serialize(),
+                                    eTLDPlusOne(*dapp_origin));
 }
 
 std::string GenerateRandomHexString() {

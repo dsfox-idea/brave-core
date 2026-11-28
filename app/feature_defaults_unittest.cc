@@ -130,17 +130,6 @@ void ExpectCompileOverriddenFeatureDefault(const base::Feature& feature,
   EXPECT_EQ(base::FeatureList::GetStateIfOverridden(feature), enabled);
 }
 
-// Blink generates these from runtime_enabled_features.json5, where Brave's
-// value is the entry's own `base_feature_status`. Nothing overrides an
-// upstream default, so the feature is not, and must not be, reported as
-// overridden.
-void ExpectBlinkRuntimeEnabledFeatureDefault(const base::Feature& feature,
-                                             bool enabled) {
-  SCOPED_TRACE(feature.name);
-  EXPECT_FALSE(base::internal::IsCompileOverriddenFeature(feature.name));
-  EXPECT_EQ(base::FeatureList::IsEnabled(feature), enabled);
-}
-
 }  // namespace
 
 TEST(FeatureDefaultsTest, DisabledFeatures) {
@@ -224,6 +213,7 @@ TEST(FeatureDefaultsTest, DisabledFeatures) {
       &features::kDevToolsUseGcaApi,
       &features::kDigitalGoodsApi,
       &features::kEmailVerificationProtocol,
+      &features::kEnterpriseReleaseNotes,
       &features::kFedCm,
       &features::kGlicTextSelectionContextMenu,
       // growser (#115): Glic is Google's in-browser Gemini surface, off with
@@ -413,7 +403,7 @@ TEST(FeatureDefaultsTest, DisabledBlinkRuntimeEnabledFeatures) {
   };
 
   for (const auto* feature : disabled_features) {
-    ExpectBlinkRuntimeEnabledFeatureDefault(*feature, false);
+    ExpectCompileOverriddenFeatureDefault(*feature, false);
   }
 }
 
@@ -424,7 +414,7 @@ TEST(FeatureDefaultsTest, EnabledBlinkRuntimeEnabledFeatures) {
   };
 
   for (const auto* feature : enabled_features) {
-    ExpectBlinkRuntimeEnabledFeatureDefault(*feature, true);
+    ExpectCompileOverriddenFeatureDefault(*feature, true);
   }
 }
 

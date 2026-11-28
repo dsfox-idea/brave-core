@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "webová stránka";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "Upozornění: Snímek obrazovky vaší zprávy může být zálohován do služby cloudových souborů a může být čitelný jakoukoli aplikací s přístupem k fotografiím. Growser doporučuje, abyste tento snímek obrazovky neukládali a co nejdříve jej smazali.";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "Povolit";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "Odhalit";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "Tato decentralizovaná aplikace (DApp) chce přečíst tuto zprávu, aby dokončila vaši žádost";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "Dešifrovat požadavek";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "%1$@ Účet %2$lld";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "Optimální";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "Poskytnout";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "požaduje veřejný šifrovací klíč vaší peněženky. Pokud s poskytnutím tohoto klíče souhlasíte, bude vám stránka moci posílat šifrované zprávy.";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "Váš veřejný šifrovací klíč je vyžadován ze strany DApp";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "Žádost o veřejný šifrovací klíč";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "Centrum nápovědy";
@@ -1515,23 +1488,34 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Poplatek Growser: %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "Nabídka zahrnuje poplatek Growser ve výši %@.";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "Peněženka Growser v současné době nepodporuje bitcoinové NFT (ordinals - ordinály). Odesílání BTC z adresy, která má ordinály, může vést k jejich neúmyslnému převodu.";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "Growser podporuje použití bran mimo řetězec k vyřešení domén .eth.";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "Growser Wallet používá k agregaci a zpřístupnění různých poskytovatelů kryptoměn ve vašem regionu službu Meld.io. Za účelem dokončení transakce sdílíme se službou Meld.io informace zahrnující adresu vaší peněženky a kód země. Další informace najdete v podmínkách použití služby Meld.";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "Peněženka Growser může k automatickému zobrazení vašich NFT použít službu třetí strany. Growser bude k poskytnutí této služby sdílet adresy vaší peněženky se společností SimpleHash. Zjistit více.";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "NFT bude odebrán z peněženky Growser, ale zůstane v blockchainu. Pokud ho odeberete a pak změníte názor, budete ho muset znovu ručně importovat.";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "Odebrat z peněženky Growser?";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "Varování: Snímek obrazovky vašeho soukromého klíče se může zálohovat na službu cloudových souborů a může být možné ho přečíst jakoukoli aplikací s přístupem k fotografiím. Growser doporučuje, abyste tento snímek obrazovky neukládali a co nejdříve jej smazali.";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "Growser momentálně nepodporuje výměnu na %@. Přepněte prosím na podporovaný řetězec.";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "Growser používá %@ jako agregátor DEX.";
+

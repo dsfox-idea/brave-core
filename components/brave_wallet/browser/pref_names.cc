@@ -148,7 +148,6 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
       kDefaultCardanoWallet,
       static_cast<int>(brave_wallet::mojom::DefaultWallet::BraveWallet));
   registry->RegisterStringPref(kDefaultBaseCurrency, "USD");
-  registry->RegisterStringPref(kDefaultBaseCryptocurrency, "BTC");
   // growser: the Wallet toolbar button is hidden by default (#16).
   registry->RegisterBooleanPref(kShowWalletIconOnToolbar, false);
   registry->RegisterDictionaryPref(kBraveWalletKeyrings);
@@ -253,6 +252,9 @@ void RegisterProfilePrefsForMigration(
 
   // Added 08/2026
   registry->RegisterBooleanPref(kBraveWalletLocalhostNetworksMigrated, false);
+
+  // Added 10/2026
+  registry->RegisterStringPref(kDefaultBaseCryptocurrencyDeprecated, "");
 }
 
 void ClearJsonRpcServiceProfilePrefs(PrefService* prefs) {
@@ -284,7 +286,6 @@ void ClearBraveWalletServicePrefs(PrefService* prefs) {
   DCHECK(prefs);
   prefs->ClearPref(kBraveWalletUserAssetsList);
   prefs->ClearPref(kDefaultBaseCurrency);
-  prefs->ClearPref(kDefaultBaseCryptocurrency);
   prefs->ClearPref(kBraveWalletEthAllowancesCache);
 }
 
@@ -324,6 +325,9 @@ void MigrateObsoleteProfilePrefs(PrefService* prefs) {
 
   // Added 08/2026
   BraveWalletService::MaybeMigrateLocalhostNetworks(prefs);
+
+  // Added 10/2026
+  prefs->ClearPref(kDefaultBaseCryptocurrencyDeprecated);
 }
 
 }  // namespace brave_wallet

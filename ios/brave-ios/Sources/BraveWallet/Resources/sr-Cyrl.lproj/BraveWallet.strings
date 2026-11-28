@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "веб-сајт";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "Упозорење: Снимак екрана ваше поруке може бити сачуван у сервису за складиштење у облаку и може га прочитати било која апликација са приступом фотографијама. Growser препоручује да не чувате овај снимак екрана и да га што пре избришете.";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "Дозволи";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "Откриј";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "Ова децентрализована апликација жели да прочита ову поруку да би довршила ваш захтев";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "Захтев за дешифровањем";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "Налог %2$lld на мрежи %1$@";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "Оптимално";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "Пружи";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "тражи ваш јавни кључ за шифровање за новчаник. Ако сте сагласни да дате овај кључ, сајт ће моћи да вам саставља шифроване поруке.";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "Децентрализована апликација тражи ваш јавни кључ за шифровање";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "Захтев за јавни кључ за шифровање";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "Центар за помоћ";
@@ -1515,23 +1488,34 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Накнада за Growser: %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "Понуда обухвата Growser-ову накнаду од %@.";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "Growser тренутно не подржава Bitcoin NFT-ове (редне бројеве). Слање BTC-а са адресе која има редне бројеве може довести до ненамерног преноса њених редних бројева.";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "Growser подржава коришћење мрежних пролаза ван блокчејна за решавање домена .eth.";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "Growser Wallet користи Meld.io да би се лакше прикупили и приказали различити крипто провајдери за ваш регион. Делићемо информације са компанијом Meld.io да бисмо обавили трансакцију, укључујући адресу вашег новчаника и поштански број. Ако вам је потребно више информација, прочитајте Meld-ове услове коришћења.";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "Growser новчаник може да користи услугу треће стране за аутоматски приказ ваших NFT-ова. Growser ће поделити ваше адресе новчаника са SimpleHash-ом да би пружио ту услугу. Сазнајте више.";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "NFT ће бити уклоњен из Growser новчаника, али ће остати на ланцу блокова. Ако га уклоните, а затим се предомислите, мораћете поново да га увезете ручно.";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "Желите ли да га уклоните Growser новчаника?";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "Упозорење: Снимак екрана вашег приватног кључа може бити сачуван у сервису за складиштење у облаку и може га прочитати било која апликација са приступом фотографијама. Growser препоручује да не чувате овај снимак екрана и да га што пре избришете.";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "Growser тренутно не подржава размену на мраж %@. Пређите на подржани ланац.";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "Growser користи %@ као DEX агрегатор.";
+

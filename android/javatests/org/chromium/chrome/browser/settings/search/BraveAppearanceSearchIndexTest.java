@@ -76,6 +76,17 @@ public class BraveAppearanceSearchIndexTest {
         assertNull(getEntry(AppearanceSettingsFragment.PREF_TAB_POSITION));
     }
 
+    // The bookmark bar is not available on a phone, and the screen inflates two rows for it.
+    @Test
+    @SmallTest
+    @Restriction(DeviceFormFactor.PHONE)
+    public void testBookmarkBarNotIndexed() {
+        buildIndex();
+
+        assertNull(getEntry(AppearanceSettingsFragment.PREF_BOOKMARK_BAR));
+        assertNull(getEntry(AppearanceSettingsFragment.PREF_BOOKMARK_BAR_SWITCH));
+    }
+
     // The row is retitled on the screen when the bottom bar moves the address bar settings here.
     @Test
     @SmallTest

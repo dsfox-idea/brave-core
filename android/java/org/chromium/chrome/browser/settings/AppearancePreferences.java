@@ -273,6 +273,14 @@ public class AppearancePreferences extends AppearanceSettingsFragment
 
         // Update the UI theme preference icon.
         updatePreferenceIcon(AppearanceSettingsFragment.PREF_UI_THEME, R.drawable.ic_theme_system);
+
+        // The bookmarks bar NTP feature picks which of these two rows is on the screen (a page
+        // link when enabled, a switch when disabled). The other is not found and is skipped.
+        updatePreferenceIcon(
+                AppearanceSettingsFragment.PREF_BOOKMARK_BAR, R.drawable.ic_product_bookmarks);
+        updatePreferenceIcon(
+                AppearanceSettingsFragment.PREF_BOOKMARK_BAR_SWITCH,
+                R.drawable.ic_product_bookmarks);
     }
 
     @Override
@@ -487,7 +495,22 @@ public class AppearancePreferences extends AppearanceSettingsFragment
                                     indexData.resolveIndex();
                                 }
                             });
+                    // The screen keeps at most one of the two bookmark bar rows. Upstream also
+                    // puts the visibility state in the summary, but that helper is package-private.
                     if (!BookmarkBarUtils.isDeviceBookmarkBarCompatible(context)) {
+                        indexData.removeEntryForKey(
+                                frag, AppearanceSettingsFragment.PREF_BOOKMARK_BAR);
+                        indexData.removeEntryForKey(
+                                frag, AppearanceSettingsFragment.PREF_BOOKMARK_BAR_SWITCH);
+                    } else if (ChromeFeatureList.sBookmarksBarNTP.isEnabled()) {
+                        indexData.removeEntryForKey(
+                                frag, AppearanceSettingsFragment.PREF_BOOKMARK_BAR_SWITCH);
+                        indexData.updateEntrySummaryForKey(
+                                frag,
+                                AppearanceSettingsFragment.PREF_BOOKMARK_BAR,
+                                AppearanceSettingsFragment.getBookmarkBarVisibilityStateSummaryRes(
+                                        profile));
+                    } else {
                         indexData.removeEntryForKey(
                                 frag, AppearanceSettingsFragment.PREF_BOOKMARK_BAR);
                     }

@@ -77,6 +77,20 @@ namespace {
 
 inline constexpr char kZCashDataFolderName[] = "zcash_data";
 
+std::optional<url::Origin> ParseNonOpaqueOrigin(
+    const std::string& origin_spec) {
+  GURL url(origin_spec);
+  if (!url.is_valid()) {
+    return std::nullopt;
+  }
+
+  auto origin = url::Origin::Create(url);
+  if (origin.opaque()) {
+    return std::nullopt;
+  }
+  return origin;
+}
+
 bool ShouldDisplayTxNotification(mojom::TransactionStatus status) {
   return (status == mojom::TransactionStatus::Confirmed ||
           status == mojom::TransactionStatus::Error ||
@@ -224,20 +238,6 @@ std::vector<GURL> GetPolkadotDappUrls(std::string_view chain_id) {
 
 }  // namespace
 
-struct PendingDecryptRequest {
-  url::Origin origin;
-  mojom::DecryptRequestPtr decrypt_request;
-  mojom::EthereumProvider::RequestCallback decrypt_callback;
-  base::Value decrypt_id;
-};
-
-struct PendingGetEncryptPublicKeyRequest {
-  url::Origin origin;
-  mojom::GetEncryptionPublicKeyRequestPtr encryption_public_key_request;
-  mojom::EthereumProvider::RequestCallback encryption_public_key_callback;
-  base::Value encryption_public_key_id;
-};
-
 template <typename Request, typename Callback>
 struct PendingRequest {
   PendingRequest(Request request, Callback callback)
@@ -307,7 +307,9 @@ BraveWalletService::BraveWalletService(
   if (IsPolkadotEnabled()) {
     polkadot_wallet_service_ = std::make_unique<PolkadotWalletService>(
         *keyring_service(), *network_manager(), *profile_prefs,
-        url_loader_factory, base::BindRepeating(GetPolkadotDappUrls));
+        url_loader_factory, base::BindRepeating(GetPolkadotDappUrls),
+        base::BindRepeating(&BraveWalletService::HasPermissionForPendingRequest,
+                            base::Unretained(this)));
   }
 
 #if BUILDFLAG(ENABLE_SNAP)
@@ -328,7 +330,6 @@ BraveWalletService::BraveWalletService(
       url_loader_factory, *this, *json_rpc_service(), *keyring_service(),
       *simple_hash_client_, profile_prefs);
 
-  delegate_->AddObserver(this);
   if (host_content_settings_map_) {
     host_content_settings_map_->AddObserver(this);
   }
@@ -360,11 +361,6 @@ BraveWalletService::BraveWalletService(
       kDefaultBaseCurrency,
       base::BindRepeating(&BraveWalletService::OnDefaultBaseCurrencyChanged,
                           base::Unretained(this)));
-  pref_change_registrar_.Add(
-      kDefaultBaseCryptocurrency,
-      base::BindRepeating(
-          &BraveWalletService::OnDefaultBaseCryptocurrencyChanged,
-          base::Unretained(this)));
   pref_change_registrar_.Add(
       kBraveWalletCustomNetworks,
       base::BindRepeating(&BraveWalletService::OnNetworkListChanged,
@@ -763,22 +759,6 @@ void BraveWalletService::SetDefaultBaseCurrency(const std::string& currency) {
   }
 }
 
-void BraveWalletService::GetDefaultBaseCryptocurrency(
-    GetDefaultBaseCryptocurrencyCallback callback) {
-  std::move(callback).Run(
-      ::brave_wallet::GetDefaultBaseCryptocurrency(profile_prefs_));
-}
-
-void BraveWalletService::SetDefaultBaseCryptocurrency(
-    const std::string& cryptocurrency) {
-  auto old_default_cryptocurrency =
-      ::brave_wallet::GetDefaultBaseCryptocurrency(profile_prefs_);
-  if (old_default_cryptocurrency != cryptocurrency) {
-    ::brave_wallet::SetDefaultBaseCryptocurrency(profile_prefs_,
-                                                 cryptocurrency);
-  }
-}
-
 void BraveWalletService::EnsureSelectedAccountForChain(
     mojom::CoinType coin,
     const std::string& chain_id,
@@ -843,12 +823,20 @@ mojom::AccountIdPtr BraveWalletService::EnsureSelectedAccountForChainSync(
 }
 
 void BraveWalletService::GetNetworkForSelectedAccountOnActiveOrigin(
+    const std::string& active_origin_spec,
     GetNetworkForSelectedAccountOnActiveOriginCallback callback) {
-  std::move(callback).Run(GetNetworkForSelectedAccountOnActiveOriginSync());
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
+  if (!origin) {
+    std::move(callback).Run(nullptr);
+    return;
+  }
+  std::move(callback).Run(
+      GetNetworkForSelectedAccountOnActiveOriginSync(*origin));
 }
 
 mojom::NetworkInfoPtr
-BraveWalletService::GetNetworkForSelectedAccountOnActiveOriginSync() {
+BraveWalletService::GetNetworkForSelectedAccountOnActiveOriginSync(
+    const url::Origin& origin) {
   auto selected_account = keyring_service_->GetSelectedWalletAccount();
   // This may happen in tests.
   if (!selected_account) {
@@ -861,10 +849,11 @@ BraveWalletService::GetNetworkForSelectedAccountOnActiveOriginSync() {
   }
 
   return json_rpc_service_->GetNetworkSync(selected_account->account_id->coin,
-                                           delegate_->GetActiveOrigin());
+                                           origin);
 }
 
-mojom::NetworkInfoPtr BraveWalletService::GetNetworkForAccountOnOriginSync(
+mojom::NetworkInfoPtr
+BraveWalletService::GetNetworkForAccountOnActiveOriginSync(
     const url::Origin& origin,
     const mojom::AccountIdPtr& account) {
   if (!CoinSupportsDapps(account->coin)) {
@@ -878,8 +867,8 @@ mojom::NetworkInfoPtr BraveWalletService::GetNetworkForAccountOnOriginSync(
   return json_rpc_service_->GetNetworkSync(account->coin, origin);
 }
 
-bool BraveWalletService::SetNetworkForAccountOnOriginSync(
-    url::Origin& origin,
+bool BraveWalletService::SetNetworkForAccountOnActiveOriginSync(
+    const url::Origin& origin,
     const mojom::AccountIdPtr& account,
     const std::string& chain_id) {
   if (!CoinSupportsDapps(account->coin)) {
@@ -899,35 +888,44 @@ bool BraveWalletService::SetNetworkForAccountOnOriginSync(
 }
 
 void BraveWalletService::GetNetworkForAccountOnActiveOrigin(
+    const std::string& active_origin_spec,
     mojom::AccountIdPtr account,
     GetNetworkForAccountOnActiveOriginCallback callback) {
-  auto origin = delegate_->GetActiveOrigin();
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
   if (!origin) {
     std::move(callback).Run(nullptr);
     return;
   }
 
   std::move(callback).Run(
-      GetNetworkForAccountOnOriginSync(origin.value(), account));
+      GetNetworkForAccountOnActiveOriginSync(origin.value(), account));
 }
 
 void BraveWalletService::SetNetworkForAccountOnActiveOrigin(
+    const std::string& active_origin_spec,
     mojom::AccountIdPtr account,
     const std::string& chain_id,
     SetNetworkForAccountOnActiveOriginCallback callback) {
-  auto origin = delegate_->GetActiveOrigin();
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
   if (!origin) {
     std::move(callback).Run(false);
     return;
   }
 
-  std::move(callback).Run(
-      SetNetworkForAccountOnOriginSync(origin.value(), account, chain_id));
+  std::move(callback).Run(SetNetworkForAccountOnActiveOriginSync(
+      origin.value(), account, chain_id));
 }
 
 void BraveWalletService::SetNetworkForSelectedAccountOnActiveOrigin(
+    const std::string& active_origin_spec,
     const std::string& chain_id,
     SetNetworkForSelectedAccountOnActiveOriginCallback callback) {
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
+  if (!origin) {
+    std::move(callback).Run(false);
+    return;
+  }
+
   auto selected_account = keyring_service_->GetSelectedWalletAccount();
   CHECK(selected_account);
   if (!AccountMatchesCoinAndChain(*network_manager_, chain_id,
@@ -938,22 +936,7 @@ void BraveWalletService::SetNetworkForSelectedAccountOnActiveOrigin(
   }
 
   std::move(callback).Run(json_rpc_service_->SetNetwork(
-      chain_id, selected_account->account_id->coin,
-      delegate_->GetActiveOrigin()));
-}
-
-bool BraveWalletService::HasPendingDecryptRequestForOrigin(
-    const url::Origin& origin) const {
-  return std::ranges::any_of(pending_decrypt_requests_, [origin](auto& req) {
-    return req.second.origin == origin;
-  });
-}
-
-bool BraveWalletService::HasPendingGetEncryptionPublicKeyRequestForOrigin(
-    const url::Origin& origin) const {
-  return std::ranges::any_of(
-      pending_get_encryption_public_key_requests_,
-      [origin](auto& req) { return req.second.origin == origin; });
+      chain_id, selected_account->account_id->coin, *origin));
 }
 
 void BraveWalletService::OnDefaultEthereumWalletChanged() {
@@ -982,13 +965,6 @@ void BraveWalletService::OnDefaultBaseCurrencyChanged() {
   auto value = ::brave_wallet::GetDefaultBaseCurrency(profile_prefs_);
   for (const auto& observer : observers_) {
     observer->OnDefaultBaseCurrencyChanged(value);
-  }
-}
-
-void BraveWalletService::OnDefaultBaseCryptocurrencyChanged() {
-  auto value = ::brave_wallet::GetDefaultBaseCryptocurrency(profile_prefs_);
-  for (const auto& observer : observers_) {
-    observer->OnDefaultBaseCryptocurrencyChanged(value);
   }
 }
 
@@ -1070,9 +1046,10 @@ bool BraveWalletService::HasPermissionForPendingRequest(
 }
 
 void BraveWalletService::HasPermission(
+    const std::string& active_origin_spec,
     std::vector<mojom::AccountIdPtr> accounts,
     HasPermissionCallback callback) {
-  auto origin = delegate_->GetActiveOrigin();
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
   if (!origin) {
     std::move(callback).Run(false, {});
     return;
@@ -1082,9 +1059,10 @@ void BraveWalletService::HasPermission(
                           std::move(has_permission_result.second));
 }
 
-void BraveWalletService::ResetPermission(mojom::AccountIdPtr account_id,
+void BraveWalletService::ResetPermission(const std::string& active_origin_spec,
+                                         mojom::AccountIdPtr account_id,
                                          ResetPermissionCallback callback) {
-  auto origin = delegate_->GetActiveOrigin();
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
   if (!origin) {
     std::move(callback).Run(false);
     return;
@@ -1095,14 +1073,14 @@ void BraveWalletService::ResetPermission(mojom::AccountIdPtr account_id,
 }
 
 void BraveWalletService::IsPermissionDenied(
+    const std::string& active_origin_spec,
     mojom::CoinType coin,
     IsPermissionDeniedCallback callback) {
-  auto origin = delegate_->GetActiveOrigin();
+  auto origin = ParseNonOpaqueOrigin(active_origin_spec);
   if (!origin) {
-    std::move(callback).Run(false);
+    std::move(callback).Run(true);
     return;
   }
-
   std::move(callback).Run(delegate_->IsPermissionDenied(coin, *origin));
 }
 
@@ -1210,14 +1188,6 @@ ZCashWalletService* BraveWalletService::GetZcashWalletService() {
 
 CardanoWalletService* BraveWalletService::GetCardanoWalletService() {
   return cardano_wallet_service_.get();
-}
-
-void BraveWalletService::GetActiveOrigin(GetActiveOriginCallback callback) {
-  std::move(callback).Run(GetActiveOriginSync());
-}
-
-mojom::OriginInfoPtr BraveWalletService::GetActiveOriginSync() {
-  return MakeOriginInfo(delegate_->GetActiveOrigin().value_or(url::Origin()));
 }
 
 std::vector<mojom::SignMessageRequestPtr>
@@ -1350,13 +1320,6 @@ void BraveWalletService::AddTokenObserver(
   token_observers_.Add(std::move(observer));
 }
 
-void BraveWalletService::OnActiveOriginChanged(
-    const mojom::OriginInfoPtr& origin_info) {
-  for (const auto& observer : observers_) {
-    observer->OnActiveOriginChanged(origin_info.Clone());
-  }
-}
-
 void BraveWalletService::OnContentSettingChanged(
     const ContentSettingsPattern& primary_pattern,
     const ContentSettingsPattern& secondary_pattern,
@@ -1371,6 +1334,10 @@ void BraveWalletService::OnContentSettingChanged(
   DrainSignMessageRequestsWithoutPermission();
   DrainSignSolTransactionsRequestsWithoutPermission();
   DrainSignCardanoTransactionRequestsWithoutPermission();
+  if (auto* polkadot_wallet_service = GetPolkadotWalletService()) {
+    polkadot_wallet_service
+        ->DrainSignPolkadotTransactionRequestsWithoutPermission();
+  }
 }
 
 template <typename PendingDeque, typename GetAccountId, typename DrainCallback>
@@ -1380,12 +1347,12 @@ void BraveWalletService::DrainPendingRequestsWithoutPermission(
     DrainCallback drain_callback) {
   std::vector<typename PendingDeque::value_type> to_drain;
   for (auto it = pending_requests.begin(); it != pending_requests.end();) {
-    if (!it->request->origin_info) {
+    if (!it->request->dapp_origin_info) {
       ++it;
       continue;
     }
     auto origin =
-        url::Origin::Create(GURL(it->request->origin_info->origin_spec));
+        url::Origin::Create(GURL(it->request->dapp_origin_info->origin_spec));
     if (HasPermissionForPendingRequest(origin, get_account_id(*it))) {
       ++it;
       continue;
@@ -1750,83 +1717,11 @@ void BraveWalletService::RejectSuggestedTokenRequest(
       false));
 }
 
-void BraveWalletService::AddGetPublicKeyRequest(
-    const mojom::AccountIdPtr& account_id,
-    const url::Origin& origin,
-    mojom::EthereumProvider::RequestCallback callback,
-    base::Value id) {
-  // There can be only 1 request per origin
-  if (HasPendingGetEncryptionPublicKeyRequestForOrigin(origin)) {
-    bool reject = true;
-    base::Value formed_response = GetProviderErrorDictionary(
-        mojom::ProviderError::kUserRejectedRequest,
-        l10n_util::GetStringUTF8(IDS_WALLET_ALREADY_IN_PROGRESS_ERROR));
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), std::move(formed_response), reject, "", false));
-    return;
-  }
-
-  auto request_id = GenerateRandomHexString();
-  auto& pending_request =
-      pending_get_encryption_public_key_requests_[request_id];
-  pending_request.origin = origin;
-  pending_request.encryption_public_key_request =
-      mojom::GetEncryptionPublicKeyRequest::New(
-          request_id, MakeOriginInfo(origin), account_id.Clone());
-  pending_request.encryption_public_key_callback = std::move(callback);
-  pending_request.encryption_public_key_id = std::move(id);
-}
-
-void BraveWalletService::AddDecryptRequest(
-    const mojom::AccountIdPtr& account_id,
-    const url::Origin& origin,
-    std::string unsafe_message,
-    mojom::EthereumProvider::RequestCallback callback,
-    base::Value id) {
-  // There can be only 1 request per origin
-  if (HasPendingDecryptRequestForOrigin(origin)) {
-    bool reject = true;
-    base::Value formed_response = GetProviderErrorDictionary(
-        mojom::ProviderError::kUserRejectedRequest,
-        l10n_util::GetStringUTF8(IDS_WALLET_ALREADY_IN_PROGRESS_ERROR));
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), std::move(formed_response), reject, "", false));
-    return;
-  }
-
-  auto request_id = GenerateRandomHexString();
-  auto& pending_request = pending_decrypt_requests_[request_id];
-  pending_request.origin = origin;
-  pending_request.decrypt_request =
-      mojom::DecryptRequest::New(request_id, MakeOriginInfo(origin),
-                                 account_id.Clone(), std::move(unsafe_message));
-  pending_request.decrypt_callback = std::move(callback);
-  pending_request.decrypt_id = std::move(id);
-}
-
-void BraveWalletService::GetPendingGetEncryptionPublicKeyRequests(
-    GetPendingGetEncryptionPublicKeyRequestsCallback callback) {
-  std::vector<mojom::GetEncryptionPublicKeyRequestPtr> requests;
-  for (const auto& request : pending_get_encryption_public_key_requests_) {
-    requests.push_back(request.second.encryption_public_key_request.Clone());
-  }
-  std::move(callback).Run(std::move(requests));
-}
-
 void BraveWalletService::GetPendingAddSuggestTokenRequests(
     GetPendingAddSuggestTokenRequestsCallback callback) {
   std::vector<mojom::AddSuggestTokenRequestPtr> requests;
   for (const auto& request : add_suggest_token_requests_) {
     requests.push_back(request.second.Clone());
-  }
-  std::move(callback).Run(std::move(requests));
-}
-
-void BraveWalletService::GetPendingDecryptRequests(
-    GetPendingDecryptRequestsCallback callback) {
-  std::vector<mojom::DecryptRequestPtr> requests;
-  for (const auto& request : pending_decrypt_requests_) {
-    requests.push_back(request.second.decrypt_request.Clone());
   }
   std::move(callback).Run(std::move(requests));
 }
@@ -1864,77 +1759,6 @@ void BraveWalletService::NotifyAddSuggestTokenRequestsProcessed(
       std::move(callback).Run(mojom::EthereumProviderResponse::New(
           std::move(id), base::Value(approved), reject, "", false));
     }
-  }
-}
-
-void BraveWalletService::NotifyGetPublicKeyRequestProcessed(
-    const std::string& request_id,
-    bool approved) {
-  if (!pending_get_encryption_public_key_requests_.contains(request_id)) {
-    return;
-  }
-
-  auto request =
-      std::move(pending_get_encryption_public_key_requests_[request_id]);
-  pending_get_encryption_public_key_requests_.erase(request_id);
-
-  auto account_id =
-      std::move(request.encryption_public_key_request->account_id);
-  auto callback = std::move(request.encryption_public_key_callback);
-  base::Value id = std::move(request.encryption_public_key_id);
-
-  bool reject = true;
-  if (approved) {
-    std::string key;
-    if (!keyring_service_
-             ->GetPublicKeyFromX25519_XSalsa20_Poly1305ByDefaultKeyring(
-                 account_id, &key)) {
-      base::Value formed_response = GetProviderErrorDictionary(
-          mojom::ProviderError::kInternalError, WalletInternalErrorMessage());
-      std::move(callback).Run(mojom::EthereumProviderResponse::New(
-          std::move(id), std::move(formed_response), reject, "", false));
-      return;
-    }
-
-    reject = false;
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), base::Value(key), reject, "", false));
-  } else {
-    base::Value formed_response = GetProviderErrorDictionary(
-        mojom::ProviderError::kUserRejectedRequest,
-        l10n_util::GetStringUTF8(IDS_WALLET_USER_REJECTED_REQUEST));
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), std::move(formed_response), reject, "", false));
-  }
-}
-
-void BraveWalletService::NotifyDecryptRequestProcessed(
-    const std::string& request_id,
-    bool approved) {
-  if (!pending_decrypt_requests_.contains(request_id)) {
-    return;
-  }
-
-  auto request = std::move(pending_decrypt_requests_[request_id]);
-  pending_decrypt_requests_.erase(request_id);
-
-  std::string unsafe_message =
-      std::move(request.decrypt_request->unsafe_message);
-  auto callback = std::move(request.decrypt_callback);
-  base::Value id = std::move(request.decrypt_id);
-
-  bool reject = true;
-  if (approved) {
-    std::string key;
-    reject = false;
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), base::Value(unsafe_message), reject, "", false));
-  } else {
-    base::Value formed_response = GetProviderErrorDictionary(
-        mojom::ProviderError::kUserRejectedRequest,
-        l10n_util::GetStringUTF8(IDS_WALLET_USER_REJECTED_REQUEST));
-    std::move(callback).Run(mojom::EthereumProviderResponse::New(
-        std::move(id), std::move(formed_response), reject, "", false));
   }
 }
 
@@ -2171,36 +1995,6 @@ void BraveWalletService::CancelAllSignSolTransactionsCallbacks() {
   }
 }
 
-void BraveWalletService::CancelAllGetEncryptionPublicKeyCallbacks() {
-  base::Value formed_response = GetProviderErrorDictionary(
-      mojom::ProviderError::kUserRejectedRequest,
-      l10n_util::GetStringUTF8(IDS_WALLET_USER_REJECTED_REQUEST));
-
-  bool reject = true;
-  for (auto& request : pending_get_encryption_public_key_requests_) {
-    std::move(request.second.encryption_public_key_callback)
-        .Run(mojom::EthereumProviderResponse::New(
-            std::move(request.second.encryption_public_key_id),
-            formed_response.Clone(), reject, "", false));
-  }
-  pending_get_encryption_public_key_requests_.clear();
-}
-
-void BraveWalletService::CancelAllDecryptCallbacks() {
-  base::Value formed_response = GetProviderErrorDictionary(
-      mojom::ProviderError::kUserRejectedRequest,
-      l10n_util::GetStringUTF8(IDS_WALLET_USER_REJECTED_REQUEST));
-
-  bool reject = true;
-  for (auto& request : pending_decrypt_requests_) {
-    std::move(request.second.decrypt_callback)
-        .Run(mojom::EthereumProviderResponse::New(
-            std::move(request.second.decrypt_id), formed_response.Clone(),
-            reject, "", false));
-  }
-  pending_decrypt_requests_.clear();
-}
-
 void BraveWalletService::OnNetworkChanged() {
   CancelAllSuggestedTokenCallbacks();
 }
@@ -2237,8 +2031,6 @@ void BraveWalletService::Reset() {
   CancelAllSuggestedTokenCallbacks();
   CancelAllSignMessageCallbacks();
   CancelAllSignSolTransactionsCallbacks();
-  CancelAllGetEncryptionPublicKeyCallbacks();
-  CancelAllDecryptCallbacks();
 
   if (keyring_service_) {
     keyring_service_->Reset();

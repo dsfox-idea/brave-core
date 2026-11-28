@@ -355,10 +355,7 @@ extension SyncSettingsTableViewController {
     if section == .otherActions {
       if indexPath.row == 0 {
         // Sync internals
-        let syncInternalsController = ChromeWebUIController(
-          braveCore: braveCoreMain,
-          isPrivateBrowsing: false
-        ).then {
+        let syncInternalsController = ChromeWebUIController(profile: braveCoreMain.profile).then {
           $0.title = Strings.Sync.internalsTitle
           // Growser-321: our WebUI scheme, not Brave's.
           $0.webView.load(

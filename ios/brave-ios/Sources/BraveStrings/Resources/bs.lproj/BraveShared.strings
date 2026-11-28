@@ -3004,12 +3004,6 @@
 /* Setting that enables high quality playback on wifi only */
 "YoutubeMediaQualityWifi" = "Dopusti putem mreže Wi-Fi";
 
-/* Description to explain the survey panelist toggle */
-"settings.surveyPanelistDescription" = "Omogućuje Braveu da pokaže poveznice na anonimne ankete u novoj kartici. Ankete nam pomažu da izgradimo bolje funkcionalnosti i mjerimo učinkovitost oglašivačkih kampanja u pregledniku. [Doznajte više](%@)";
-
-/* Title to explain the survey panelist toggle */
-"settings.surveyPanelistTitle" = "Omogući Braveove ankete";
-
 /* The body of the screen explaining Brave Shields */
 "AboutBraveShieldsBody" = "Na mrežnim se mjestima obično nalaze kolačići i skripte kojima se pokušavate identificirati vi i vaš uređaj. Njima se želi doznati tko ste i pratiti što radite na svakom mrežnom mjestu.\n\nU pregledniku Growser blokiraju se navedene stavke kako biste mogli pregledavati mrežu bez praćenja.";
 

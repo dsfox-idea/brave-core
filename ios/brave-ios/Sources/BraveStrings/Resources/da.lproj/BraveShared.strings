@@ -3004,12 +3004,6 @@
 /* Setting that enables high quality playback on wifi only */
 "YoutubeMediaQualityWifi" = "Tillad over Wi-Fi";
 
-/* Description to explain the survey panelist toggle */
-"settings.surveyPanelistDescription" = "Giver Growser mulighed for at vise links til private undersøgelser i den nye fane. Undersøgelser hjælper os med at udvikle bedre funktioner og måle effektiviteten af browserbaserede annoncekampagner. [Få mere at vide](%@)";
-
-/* Title to explain the survey panelist toggle */
-"settings.surveyPanelistTitle" = "Tillad Growser-undersøgelser";
-
 /* The body of the screen explaining Brave Shields */
 "AboutBraveShieldsBody" = "Websteder indeholder ofte cookies og scripts, som forsøger at identificere dig og din enhed. De ønsker at finde ud af, hvem du er og følge dig på tværs af internettet – dvs. spore, hvad du laver på hvert websted.\n\nGrowser blokerer disse ting, så du kan browse uden at blive fulgt.";
 

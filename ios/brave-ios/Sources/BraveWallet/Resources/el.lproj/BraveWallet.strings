@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "ιστότοπος";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "Προειδοποίηση: Ενδέχεται να δημιουργηθεί αντίγραφο ασφαλείας ενός στιγμιοτύπου οθόνης του μηνύματός σας σε μια υπηρεσία αρχείων cloud και να είναι αναγνώσιμο από οποιαδήποτε εφαρμογή με πρόσβαση στις φωτογραφίες. Η Growser συνιστά να μην αποθηκεύσετε αυτό το στιγμιότυπο οθόνης και να το διαγράψετε το συντομότερο δυνατό.";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "Να επιτρέπεται";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "Αποκάλυψη";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "Αυτό το DApp θα ήθελε να διαβάσει αυτό το μήνυμα για να ολοκληρώσει το αίτημά σας";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "Αίτημα αποκρυπτογράφησης";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "Λογαριασμός %2$lld %1$@";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "Βέλτιστη";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "Παροχή";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "ζητάει το δημόσιο κλειδί κρυπτογράφησης του πορτοφολιού σας. Αν συναινέσετε στην παροχή αυτού του κλειδιού, ο ιστότοπος θα μπορεί να συντάσσει κρυπτογραφημένα μηνύματα προς εσάς.";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "Μια DApp ζητά το δημόσιο κλειδί κρυπτογράφησής σας";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "Αίτημα δημόσιου κλειδιού κρυπτογράφησης";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "Κέντρο βοήθειας:";
@@ -1515,25 +1488,37 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Τέλος Growser: %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "Η προσφορά περιλαμβάνει τέλος Growser %@.";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "Το Growser Wallet δεν υποστηρίζει αυτήν τη στιγμή Bitcoin NFT (ordinals). Η αποστολή BTC από μια διεύθυνση που έχει ordinals μπορεί να έχει ως αποτέλεσμα την ακούσια μεταφορά των ordinals.";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "Το Growser υποστηρίζει τη χρήση πυλών εκτός αλυσίδας για την επίλυση τομέων .eth.";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "Το Growser Wallet χρησιμοποιεί το Meld.io για να σας βοηθήσει να συγκεντρώσετε και να αναδείξετε διάφορους παρόχους κρυπτογράφησης για την περιοχή σας. Θα μοιραστούμε πληροφορίες με το Meld.io για την ολοκλήρωση της συναλλαγής, συμπεριλαμβανομένης της διεύθυνσης πορτοφολιού και του κωδικού χώρας σας. Για περισσότερες πληροφορίες διαβάστε τους όρους χρήσης της Meld.";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "Το Πορτοφόλι Growser μπορεί να χρησιμοποιεί μια υπηρεσία τρίτων για αυτόματη εμφάνιση των NFT σας. Η Growser θα κοινοποιήσει τις διευθύνσεις του πορτοφολιού σας στο SimpleHash για την παροχή αυτής της υπηρεσίας. Μάθετε περισσότερα.";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "Το NFT θα αφαιρεθεί από το Πορτοφόλι Growser, αλλά θα παραμείνει στο blockchain. Εάν το αφαιρέσετε και μετά αλλάξετε γνώμη, θα χρειαστεί να το εισαγάγετε ξανά μη αυτόματα.";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "Κατάργηση από το πορτοφόλι Growser;";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "Προειδοποίηση: Ενδέχεται να δημιουργηθεί αντίγραφο ασφαλείας ενός στιγμιοτύπου οθόνης του ιδιωτικού κλειδιού σας σε μια υπηρεσία αρχείων cloud και να είναι αναγνώσιμο από οποιαδήποτε εφαρμογή με πρόσβαση στις φωτογραφίες. Η Growser συνιστά να μην αποθηκεύσετε αυτό το στιγμιότυπο οθόνης και να το διαγράψετε το συντομότερο δυνατό.";
+
 /* A description explains submitted transaction has been sent to the netwokr and awaits confirmation. */
 "wallet.submittedTransactionDescription" = "Για να συνεχίσετε να χρησιμοποιείτε τις Ανταμοιβές Growser, επιλέξτε τη χώρα σας, έτσι ώστε να σας δείξουμε τις σωστές επιλογές και διαφημίσεις για την περιοχή σας";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "Το Growser δεν υποστηρίζει αυτήν τη στιγμή την ανταλλαγή στο %@. Μεταβείτε σε μια υποστηριζόμενη αλυσίδα.";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "Το Growser χρησιμοποιεί το %@ ως αθροιστή DEX.";
+

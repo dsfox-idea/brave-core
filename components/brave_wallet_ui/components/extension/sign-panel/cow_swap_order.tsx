@@ -5,7 +5,7 @@
 
 import * as React from 'react'
 import styled from 'styled-components'
-import * as leo from '@brave/leo/tokens/css/variables'
+import * as leo from '@brave/nala/tokens/css/variables'
 
 // Types / constants
 import { BraveWallet } from '../../../constants/types'
@@ -135,7 +135,7 @@ export function SignCowSwapOrder(props: Props) {
 
       <HeaderTitle>{getLocale(S.BRAVE_WALLET_SWAP_REVIEW_HEADER)}</HeaderTitle>
 
-      <Origin originInfo={data.originInfo} />
+      <Origin originInfo={data.dappOriginInfo} />
 
       {!showDetails && (
         <SwapBase

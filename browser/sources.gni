@@ -66,6 +66,14 @@ if (enable_playlist) {
   import("//brave/browser/playlist/sources.gni")
 }
 
+# Targets allowed to include headers from `brave_chrome_browser_sources`, which
+# are compiled into //brave/browser:core (a dep of //chrome/browser:browser).
+# Each entry must also be a dep of :core, and is a cycle: the target includes
+# :core's headers while :core depends on it. Do not add entries; give the
+# included header its own target instead. To remove one, use the
+# /modularize-brave-browser skill. See
+# docs/best-practices/modularization.md and
+# https://github.com/brave/brave-browser/issues/59199.
 brave_chrome_browser_allow_circular_includes_from = []
 
 brave_chrome_browser_visibility = [
@@ -266,6 +274,7 @@ brave_chrome_browser_deps = [
   "//brave/extensions:common",
   "//brave/services/network/public/cpp",
   "//brave/third_party/blink/renderer",
+  "//brave/ui/webui/brave_color_change_listener",
   "//chrome/browser:browser_process",
   "//chrome/browser:browser_process_impl",
   "//chrome/browser:chrome_browser_main",
@@ -297,6 +306,7 @@ brave_chrome_browser_deps = [
   "//chrome/browser/search_engines",
   "//chrome/browser/ssl",
   "//chrome/browser/sync",
+  "//chrome/browser/ui/webui:theme_source",
   "//chrome/common",
   "//chrome/common:channel_info",
   "//chrome/utility",
@@ -312,7 +322,6 @@ brave_chrome_browser_deps = [
   "//components/feed/core/shared_prefs:feed_shared_prefs",
   "//components/gcm_driver:gcm_buildflags",
   "//components/history/core/common",
-  "//components/history_embeddings/core",
   "//components/metrics",
   "//components/ntp_tiles",
   "//components/ntp_tiles:pref_names",
@@ -421,10 +430,15 @@ if (enable_local_ai) {
   brave_chrome_browser_deps += [
     "//brave/browser/history_embeddings",
     "//brave/browser/history_embeddings:open_tab_search",
+    "//brave/browser/history_embeddings:service",
     "//brave/browser/history_embeddings:status",
     "//brave/browser/speech",
+    "//brave/browser/ui/webui/history_embeddings",
+    "//brave/browser/ui/webui/history_embeddings:mojo_bindings",
     "//brave/browser/ui/webui/local_ai",
     "//brave/components/history_embeddings:open_tab_passages",
+    "//brave/components/history_embeddings/core",
+    "//brave/components/local_ai/content",
     "//brave/components/local_ai/core",
     "//brave/components/local_ai/core:features",
     "//brave/components/local_ai/core:speech_recognition_mojom",
@@ -464,29 +478,23 @@ if (!is_android) {
   }
 }
 
-if (is_android && !is_desktop_android && enable_extensions_core) {
-  # Upstream only bundles this for desktop and desktop Android; chrome://
-  # extensions needs it on non-desktop Android too.
-  brave_chrome_browser_deps +=
-      [ "//ui/webui/resources/cr_components/color_change_listener:mojom" ]
-}
-
 if (!is_android) {
   # Already included on android by upstream
 
   brave_chrome_browser_deps += [
     "//brave/browser/infobars:impl",
     "//brave/browser/new_tab:impl",
+    "//brave/browser/ui/focus_mode",
     "//brave/browser/ui/split_view",
     "//brave/browser/ui/tabs:impl",
     "//brave/browser/ui/views/page_action:impl",
     "//brave/browser/ui/webui/brave_new_tab_page_refresh",
     "//brave/browser/ui/webui/brave_new_tab_page_refresh:mojom",
+    "//brave/browser/ui/webui/brave_recap",
     "//brave/browser/ui/webui/brave_welcome_page",
     "//brave/browser/ui/webui/brave_welcome_page:mojom",
     "//brave/browser/workspaces",
     "//brave/browser/workspaces:impl",
-    "//brave/ui/webui/brave_color_change_listener",
     "//chrome/browser/regional_capabilities",
     "//chrome/browser/ui/thumbnails",
     "//chrome/browser/ui/webui/bookmarks",
@@ -535,10 +543,9 @@ if (enable_ai_chat && is_android) {
 }
 
 if (enable_containers) {
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/containers" ]
   brave_chrome_browser_deps += [
     "//brave/browser/containers",
+    "//brave/browser/containers:navigator",
     "//brave/components/containers/content/browser",
     "//brave/components/containers/content/browser:tab_restore",
     "//brave/components/containers/core/browser",
@@ -693,6 +700,7 @@ if (is_android) {
     "//brave/browser/download/android:jni_headers",
     "//brave/browser/ntp_background/android",
     "//brave/browser/password_entry_edit/android",
+    "//brave/browser/ui/android/theme",
     "//brave/browser/ui/webui/new_tab_takeover/android:new_tab_takeover",
     "//brave/build/android:jni_headers",
     "//brave/components/brave_sync:sync_service_impl_helper",
@@ -771,10 +779,6 @@ if (enable_tor) {
 }
 
 if (enable_widevine) {
-  brave_chrome_browser_sources += [
-    "//brave/browser/brave_drm_tab_helper.cc",
-    "//brave/browser/brave_drm_tab_helper.h",
-  ]
   brave_chrome_browser_deps += [
     "//brave/browser/widevine",
     "//brave/components/brave_drm",
@@ -874,34 +878,11 @@ brave_chrome_browser_deps += brave_browser_webcompat_reporter_deps
 brave_chrome_browser_deps += brave_chromium_src_chrome_browser_deps
 brave_chrome_browser_deps += brave_chromium_src_chrome_browser_prefs_deps
 
-brave_chrome_browser_ui_browser_header_visibility =
-    [ "//brave/browser/ui:brave_browser_header" ]
-
 brave_chrome_browser_allow_circular_includes_from += [
   "//brave/browser/brave_shields:brave_shields_impl",
   "//brave/browser/ui",
   "//brave/browser/brave_stats",
-  "//brave/browser/ntp_background",
-  "//brave/browser/serp_metrics:impl",
-  "//brave/browser:brave_global_features_impl",
 ]
-
-if (enable_local_ai) {
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/history_embeddings" ]
-}
-
-if (enable_ai_chat) {
-  # TODO(https://github.com/brave/brave-browser/issues/50507):
-  # Remove this once webui/ai_chat does not depend on chrome/browser.
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/ui/webui/ai_chat" ]
-
-  # ai_chat_service_factory needs brave_tab_helpers.h to set up workspace
-  # content restoration with privacy-sensitive tab helpers.
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/ai_chat" ]
-}
 
 if (enable_playlist) {
   brave_chrome_browser_sources += brave_browser_playlist_sources
@@ -911,33 +892,11 @@ if (enable_playlist) {
 if (enable_brave_ai_chat_agent_profile) {
   brave_chrome_browser_deps +=
       [ "//brave/browser/ai_chat:ai_chat_agent_profile_impl" ]
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/ai_chat:ai_chat_agent_profile_impl" ]
 }
 
 if (enable_ai_chat_tab_management_tool) {
   brave_chrome_browser_deps +=
       [ "//brave/browser/ai_chat:ai_chat_tab_management_tool_impl" ]
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/ai_chat:ai_chat_tab_management_tool_impl" ]
-}
-
-if (enable_brave_ads) {
-  brave_chrome_browser_allow_circular_includes_from += [
-    "//brave/browser/brave_ads:impl",
-    "//brave/browser/brave_ads/creatives/search_result_ad",
-  ]
-}
-
-# `rewards_service_factory.cc` includes `chrome/browser/policy/
-# profile_policy_connector.h`, which lives in the `//chrome/browser:browser`
-# monolith. Since `:browser` already depends on `:brave_rewards_impl` (added
-# above), the include can only resolve via a circular-include allowance.
-# Drop this entry once the header is componentized upstream
-# (crbug.com/353332589).
-if (enable_brave_rewards) {
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/brave_rewards:brave_rewards_impl" ]
 }
 
 if (toolkit_views) {
@@ -950,11 +909,8 @@ if (toolkit_views) {
       [ "//brave/browser/ui/views/location_bar" ]
 }
 
-# https://github.com/brave/brave-browser/issues/41418
 if (enable_extensions) {
   brave_chrome_browser_deps +=
-      [ "//brave/browser/extensions:brave_prefs_util_impl" ]
-  brave_chrome_browser_allow_circular_includes_from +=
       [ "//brave/browser/extensions:brave_prefs_util_impl" ]
 }
 
@@ -966,18 +922,12 @@ if (enable_print_preview) {
   ]
 }
 
-# https://github.com/brave/brave-browser/issues/41464
 if (enable_tor) {
   brave_chrome_browser_deps += [ "//brave/browser/tor:util" ]
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/tor:util" ]
 }
 
-# https://github.com/brave/brave-browser/issues/10644
 if (enable_widevine) {
   brave_chrome_browser_deps += [ "//brave/browser/widevine" ]
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/widevine" ]
 }
 
 if (enable_brave_news) {
@@ -985,30 +935,6 @@ if (enable_brave_news) {
     "//brave/browser/brave_news",
     "//brave/browser/brave_news:impl",
   ]
-}
-
-# https://github.com/brave/brave-browser/issues/41486
-if (is_android) {
-  brave_chrome_browser_allow_circular_includes_from += [
-    "//brave/browser/android:android_browser_process",
-    "//brave/browser/android:tabs_impl",
-    "//brave/browser/android/preferences",
-  ]
-  # Growser-261: //brave/browser/notifications is a dep only under
-  # enable_brave_ads (above), and gn refuses an allow_circular_includes_from
-  # entry that is not in deps.
-  if (enable_brave_ads) {
-    brave_chrome_browser_allow_circular_includes_from +=
-        [ "//brave/browser/notifications" ]
-  }
-}
-
-# TODO(https://github.com/brave/brave-browser/issues/43310):
-# brave_new_tab_page_ui.cc includes some headers (e.g. from
-# //brave/browser/new_tab) that are currently in the //chrome/browser target.
-if (!is_android) {
-  brave_chrome_browser_allow_circular_includes_from +=
-      [ "//brave/browser/ui/webui/brave_new_tab_page_refresh" ]
 }
 
 if (is_mac) {

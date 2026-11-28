@@ -1386,7 +1386,6 @@
 -SyncConfirmationUITest.RecordConsentWithEscapedHtmlCharacters/*
 
 # These tests fail on CI but pass locally
--All/GlicWebDragAndDropBrowserTest.testWebToGlicDragMaterialization/Webview
 -All/SoftNavigationTest.BackForwardCache/*
 -All/SoftNavigationTest.LayoutShift/*
 -AutoPictureInPictureTabHelperBrowserTest.*
@@ -2209,12 +2208,6 @@
 # This test fails because we add our own item to omnibox contextual search
 -OmniboxRowGroupedViewBrowserTest.AnimationAndGrouping
 
-# This test fails because we temporarily reverted
-# https://source.chromium.org/chromium/chromium/src/+/b1e66bdb
-# see https://github.com/brave/brave-browser/issues/49422
--LocalNetworkAccessBrowserTest.HtmlScriptSrcAllowPermission
--LocalNetworkAccessHtmlScriptBrowserTest.HtmlScriptSrcAllowPermission
-
 # These tests fail because we don't currently support having our vertical tabs
 # support and upstream's vertical tab support active simultaneously (see
 # https://github.com/brave/brave-browser/issues/48373)
@@ -2803,7 +2796,7 @@
 # WebFrameWidgetImpl::UpdateLifecycle only on a full (kAll) lifecycle update,
 # while content::WaitForLoadStop() waits only for DidStopLoading -- so on a
 # loaded bot the assertion can run first and see nullopt instead of
-# SK_ColorTRANSPARENT. check-upstream-flake.py reports 0.9% over 30 days, but
+# SK_ColorTRANSPARENT. LUCI Analysis reports 0.9% over 30 days, but
 # that aggregate is diluted by high-volume CQ trybots: the CI waterfall shows
 # 15.0% (Linux Tests), 15.3% (Mac13 Tests) and 53.8% (win11-arm64-rel-tests),
 # while the Windows x64 bots stay at or below 0.2%. Per config, the averages

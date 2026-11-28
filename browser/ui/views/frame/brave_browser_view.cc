@@ -69,7 +69,6 @@
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/exclusive_access/exclusive_access_manager.h"
 #include "chrome/browser/ui/frame/window_frame_util.h"
-#include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/frame/browser_frame_view.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -354,20 +353,35 @@ BraveBrowserView::BraveBrowserView(BrowserWindowInterface* browser)
   // Only normal window (tabbed) should have sidebar.
   const bool can_have_sidebar = sidebar::CanUseSidebar(browser_);
   if (can_have_sidebar) {
+    std::optional<size_t> sidebar_index;
+    if (tabs::IsUpstreamVerticalTabsForceEnabled() &&
+        vertical_tab_strip_region_view_) {
+      // As vertical tab strip could be drawn over atop the sidebar, we need to
+      // make sidebar the prior to the vertical tab strip for z-ordering.
+
+      auto vertical_tab_strip_region_view_index =
+          GetIndexOf(vertical_tab_strip_region_view_);
+      CHECK(vertical_tab_strip_region_view_index);
+      sidebar_index = *vertical_tab_strip_region_view_index;
+    }
+
     // Unretained() is safe: `this` owns `sidebar_container_view_` (added via
     // AddChildView), so the container cannot outlive the callback target.
-    sidebar_container_view_ =
-        AddChildView(std::make_unique<SidebarContainerView>(
+    sidebar_container_view_ = AddChildViewAt(
+        std::make_unique<SidebarContainerView>(
             browser_,
             base::BindRepeating(
                 &BraveBrowserView::OnSidebarControlViewVisibilityChanged,
-                base::Unretained(this))));
+                base::Unretained(this))),
+        sidebar_index.value_or(children().size()));
 
     side_panel_->SetResizeArea(
         std::make_unique<views::BraveSidePanelResizeArea>(side_panel_));
 
 #if defined(USE_AURA)
-    sidebar_host_view_ = AddChildView(std::make_unique<views::View>());
+    sidebar_host_view_ =
+        AddChildViewAt(std::make_unique<views::View>(),
+                       sidebar_index.value_or(children().size()));
 #endif
 
     pref_change_registrar_.Add(
@@ -472,10 +486,6 @@ BraveBrowserView::~BraveBrowserView() {
     auto container_view = RemoveChildViewT(vertical_tab_strip_container_view_);
     vertical_tab_strip_container_view_ = nullptr;
   }
-}
-
-void BraveBrowserView::ToggleSidebar() {
-  SidePanelUI::From(browser_)->Toggle();
 }
 
 void BraveBrowserView::ShowBraveVPNBubble(bool show_select) {
@@ -624,8 +634,8 @@ void BraveBrowserView::UpdateReaderModeToolbar() {
     if (!web_contents) {
       return false;
     }
-    if (auto* th =
-            speedreader::SpeedreaderTabHelper::FromWebContents(web_contents)) {
+    if (auto* th = speedreader::SpeedreaderTabHelper::From(
+            tabs::TabInterface::MaybeGetFromContents(web_contents))) {
       return speedreader::IsDistilled(th->PageDistillState());
     }
     return false;
@@ -696,13 +706,6 @@ void BraveBrowserView::CleanAndCopySelectedURL() {
   }
   brave_omnibox_view->CleanAndCopySelectedURL();
 }
-
-#if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
-void BraveBrowserView::ShowPlaylistBubble() {
-  static_cast<BraveLocationBarView*>(GetLocationBarView())
-      ->ShowPlaylistBubble();
-}
-#endif
 
 void BraveBrowserView::OnAcceleratorsChanged(
     const commands::AcceleratorPrefManager::Accelerators& changed) {
@@ -1071,7 +1074,7 @@ void BraveBrowserView::UpdateRoundedCornersUI() {
   // Update various UI that can be affected by rounded corners. The contents
   // corner radii themselves are applied by the layout.
   UpdateVerticalTabStripBorder();
-  UpdateSidebarBorder();
+  UpdateSidePanelBorder();
   InvalidateLayout();
 }
 
@@ -1083,14 +1086,10 @@ void BraveBrowserView::UpdateVerticalTabStripBorder() {
   }
 }
 
-void BraveBrowserView::UpdateSidebarBorder() {
+void BraveBrowserView::UpdateSidePanelBorder() {
   if (side_panel_) {
     side_panel_->SetRoundedBorderEnabled(
         ShouldUseBraveWebViewRoundedCornersForContents(browser_));
-  }
-
-  if (sidebar_container_view_) {
-    sidebar_container_view_->UpdateBorder();
   }
 }
 

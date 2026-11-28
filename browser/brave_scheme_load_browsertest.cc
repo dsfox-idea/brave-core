@@ -6,6 +6,8 @@
 #include "base/path_service.h"
 #include "base/strings/pattern.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/test/scoped_feature_list.h"
+#include "brave/browser/ui/brave_ui_features.h"
 #include "brave/components/brave_rewards/core/buildflags/buildflags.h"  // Growser-154
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/constants/brave_paths.h"
@@ -323,6 +325,24 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest,
   TestURLIsNotLoadedInPrivateWindow("growser://rewards");
 }
 #endif  // BUILDFLAG(ENABLE_BRAVE_REWARDS)
+
+class BraveSchemeLoadRecapBrowserTest : public BraveSchemeLoadBrowserTest {
+ public:
+  BraveSchemeLoadRecapBrowserTest() {
+    feature_list_.InitAndEnableFeature(features::kBraveRecap);
+  }
+
+ private:
+  base::test::ScopedFeatureList feature_list_;
+};
+
+IN_PROC_BROWSER_TEST_F(BraveSchemeLoadRecapBrowserTest,
+                       RecapPageIsNotAllowedInPrivateWindow) {
+  EXPECT_FALSE(IsURLAllowedInIncognito(GURL("chrome://recap")));
+  // Opening brave://recap from a private window adds a tab showing it to the
+  // normal window and leaves the private window on about:blank.
+  TestURLIsNotLoadedInPrivateWindow("brave://recap");
+}
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
 IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest,

@@ -1,7 +1,16 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 224dc66bf6356c3adb96c7372ed977f2f1c289d2..209f732e3fd3bcb0490915907d36503e0e2e0eff 100644
+index 224dc66bf6356c3adb96c7372ed977f2f1c289d2..dff0932118f9fef654c5f459c74b6064e6b2a602 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
+@@ -404,7 +404,7 @@ content::WebContents* DuplicateTabAt(BrowserWindowInterface* browser,
+     int add_types = AddTabTypes::ADD_ACTIVE | AddTabTypes::ADD_INHERIT_OPENER |
+                     (pinned ? AddTabTypes::ADD_PINNED : 0);
+     const auto old_group = tab_strip_model->GetTabGroupForTab(index);
+-    tab_strip_model->InsertWebContentsAt(dst_index, std::move(contents_dupe),
++    BraveInsertDuplicatedTab(tab_strip_model, index, dst_index, std::move(contents_dupe),
+                                          add_types, old_group);
+   } else {
+     CreateAndShowNewWindowWithContents(std::move(contents_dupe), browser);
 @@ -515,7 +515,12 @@ void MoveTabsToWindowImpl(BrowserWindowInterface* source,
      } else if (auto collection =
                     std::get_if<std::unique_ptr<DetachedTabCollection>>(
@@ -36,15 +45,6 @@ index 224dc66bf6356c3adb96c7372ed977f2f1c289d2..209f732e3fd3bcb0490915907d36503e
    base::RecordAction(UserMetricsAction("ReloadBypassingCache"));
    ReloadInternal(browser, disposition, true);
  }
-@@ -1367,7 +1378,7 @@ void OpenSizeWindow(BrowserWindowInterface* browser) {
- }
- #endif  // BUILDFLAG(IS_WIN)
- 
--content::WebContents& NewTab(BrowserWindowInterface* browser,
-+content::WebContents& NewTab_ChromiumImpl(BrowserWindowInterface* browser,
-                              NewTabTypes context) {
-   if (context != NewTabTypes::kNoUserAction) {
-     base::RecordAction(base::UserMetricsAction("NewTab"));
 @@ -1469,7 +1480,9 @@ void CloseTab(BrowserWindowInterface* browser) {
        active_tab->IsSplit() &&
        browser->GetTabStripModel()->selection_model().size() == 2;

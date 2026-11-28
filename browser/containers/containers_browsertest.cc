@@ -16,6 +16,7 @@
 #include "base/test/run_until.h"
 #include "base/test/test_future.h"
 #include "base/threading/thread_restrictions.h"
+#include "brave/browser/browsing_data/brave_clear_browsing_data.h"
 #include "brave/browser/containers/containers_service_factory.h"
 #include "brave/browser/containers/used_container_storage_partitions.h"
 #include "brave/browser/ui/browser_commands.h"
@@ -46,6 +47,7 @@
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.h"
@@ -65,10 +67,12 @@
 #include "chrome/common/webui_url_constants.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/ui_test_utils.h"
+#include "components/browsing_data/core/pref_names.h"
 #include "components/content_settings/core/browser/host_content_settings_map.h"
 #include "components/permissions/permission_request_manager.h"
 #include "components/permissions/request_type.h"
 #include "components/permissions/test/mock_permission_prompt_factory.h"
+#include "components/prefs/pref_service.h"
 #include "components/services/app_service/public/cpp/app_launch_util.h"
 #include "components/sessions/core/tab_restore_service.h"
 #include "components/tabs/public/tab_interface.h"
@@ -101,6 +105,7 @@
 #include "ui/gfx/animation/animation.h"
 #include "ui/gfx/animation/animation_test_api.h"
 #include "ui/gfx/geometry/point.h"
+#include "ui/gfx/geometry/point_f.h"
 #include "ui/views/controls/button/button.h"
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/menu/menu_controller.h"
@@ -2617,6 +2622,51 @@ IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       ClearContainerStorageOnExitWhenDeleteCookiesOnExit) {
+  const GURL url("https://a.test/containers/container_test.html");
+  const GURL worker_url("https://a.test/containers/container_worker.js");
+  const std::string scope = "https://a.test/containers/";
+
+  const PartitionSiteData default_data = {"default_cookie", "default_value",
+                                          "default_key", "default_value"};
+  const PartitionSiteData container_data = {"container_cookie",
+                                            "container_value", "container_key",
+                                            "container_value"};
+
+  std::vector<mojom::ContainerPtr> synced;
+  synced.push_back(MakeContainer(kTestContainerId, "Test"));
+  SetContainersToPrefs(synced, *browser()->GetProfile()->GetPrefs());
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), url));
+  content::WebContents* default_web_contents =
+      browser()->tab_strip_model()->GetActiveWebContents();
+  SetPartitionSiteData(default_web_contents, default_data, worker_url, scope);
+  ExpectPartitionSiteDataPresent(default_web_contents, default_data, scope);
+
+  content::WebContents* container_web_contents =
+      OpenUrlInContainerTab(url, kTestContainerId);
+  SetPartitionSiteData(container_web_contents, container_data, worker_url,
+                       scope);
+  ExpectPartitionSiteDataPresent(container_web_contents, container_data, scope);
+
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      browsing_data::prefs::kDeleteCookiesOnExit, true);
+
+  // ClearOnExit() blocks shutdown until its removal tasks are done, so nothing
+  // may be left in the remover's queue once it returns.
+  content::BraveClearBrowsingData::ClearOnExit();
+  EXPECT_EQ(0u, browser()
+                    ->GetProfile()
+                    ->GetBrowsingDataRemover()
+                    ->GetPendingTaskCountForTesting());
+
+  EXPECT_TRUE(
+      IsPartitionSiteDataCleared(default_web_contents, default_data, scope));
+  EXPECT_TRUE(IsPartitionSiteDataCleared(container_web_contents, container_data,
+                                         scope));
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
                        NewTabPageInheritsStoragePartitionConfig) {
   const GURL new_tab_url(chrome::kChromeUINewTabURL);
 
@@ -3279,6 +3329,125 @@ IN_PROC_BROWSER_TEST_F(ContainersPwaBrowserTest, LaunchPwaWithoutContainer) {
           base::CommandLine(base::CommandLine::NO_PROGRAM));
   ASSERT_TRUE(config.has_value());
   EXPECT_NE(kContainersStoragePartitionDomain, config->partition_domain());
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       NewTabTarget_OpensBlankNewTabInContainer) {
+  PrefService* prefs = browser()->GetProfile()->GetPrefs();
+  std::vector<mojom::ContainerPtr> synced;
+  synced.push_back(
+      MakeContainer(kTestContainerId, "Work", mojom::Icon::kWork, SK_ColorRED));
+  SetContainersToPrefs(synced, *prefs);
+  SetNewTabTargetToPrefs(mojom::NewTabTarget::NewContainerId(kTestContainerId),
+                         *prefs);
+
+  // Ctrl+T.
+  content::WebContents& new_tab =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::WaitForLoadStop(&new_tab));
+  EXPECT_EQ(kTestContainerId, GetContainerIdForWebContents(&new_tab));
+  EXPECT_EQ(&new_tab, browser()->tab_strip_model()->GetActiveWebContents());
+
+  // The same delegate path with a real URL is left to upstream.
+  const GURL url = https_server_.GetURL("a.test", "/simple.html");
+  browser()->tab_strip_model()->delegate()->AddTabAt(url, -1, true,
+                                                     std::nullopt, false);
+  content::WebContents* url_tab =
+      browser()->tab_strip_model()->GetActiveWebContents();
+  ASSERT_NE(url_tab, &new_tab);
+  ASSERT_TRUE(content::WaitForLoadStop(url_tab));
+  EXPECT_EQ(url, url_tab->GetLastCommittedURL());
+  EXPECT_TRUE(GetContainerIdForWebContents(url_tab).empty());
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       NewTabTarget_TemporaryContainerPerNewTab) {
+  SetNewTabTargetToPrefs(mojom::NewTabTarget::NewTemporaryContainer(true),
+                         *browser()->GetProfile()->GetPrefs());
+
+  content::WebContents& first =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::WaitForLoadStop(&first));
+  content::WebContents& second =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabButton);
+  ASSERT_TRUE(content::WaitForLoadStop(&second));
+
+  const std::string first_id = GetContainerIdForWebContents(&first);
+  const std::string second_id = GetContainerIdForWebContents(&second);
+  EXPECT_TRUE(IsTemporaryContainerId(first_id));
+  EXPECT_TRUE(IsTemporaryContainerId(second_id));
+  EXPECT_NE(first_id, second_id);
+
+  auto* service =
+      ContainersServiceFactory::GetForProfile(browser()->GetProfile());
+  ASSERT_TRUE(service);
+  const auto used_ids = service->GetUsedContainerIds();
+  EXPECT_NE(std::ranges::find(used_ids, first_id), used_ids.end());
+  EXPECT_NE(std::ranges::find(used_ids, second_id), used_ids.end());
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       NewTabTarget_UnsetOpensWithoutContainer) {
+  content::WebContents& new_tab =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::WaitForLoadStop(&new_tab));
+  EXPECT_TRUE(GetContainerIdForWebContents(&new_tab).empty());
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       NewTabTarget_IgnoredWhenContainersDisabled) {
+  PrefService* prefs = browser()->GetProfile()->GetPrefs();
+  std::vector<mojom::ContainerPtr> synced;
+  synced.push_back(
+      MakeContainer(kTestContainerId, "Work", mojom::Icon::kWork, SK_ColorRED));
+  SetContainersToPrefs(synced, *prefs);
+  SetNewTabTargetToPrefs(mojom::NewTabTarget::NewContainerId(kTestContainerId),
+                         *prefs);
+  SetContainersEnabled(false, prefs);
+
+  content::WebContents& new_tab =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::WaitForLoadStop(&new_tab));
+  EXPECT_TRUE(GetContainerIdForWebContents(&new_tab).empty());
+}
+
+IN_PROC_BROWSER_TEST_F(ContainersBrowserTest,
+                       NewTabTarget_AskEachTime_NewTabButtonShowsMenu) {
+  BrowserView* const browser_view =
+      BrowserView::GetBrowserViewForBrowser(browser());
+  ASSERT_TRUE(browser_view);
+  auto* horizontal_tab_strip_region =
+      views::AsViewClass<HorizontalTabStripRegionView>(
+          browser_view->tab_strip_view());
+  ASSERT_TRUE(horizontal_tab_strip_region);
+  auto* new_tab = views::AsViewClass<BraveNewTabButton>(
+      horizontal_tab_strip_region->new_tab_button());
+  ASSERT_TRUE(new_tab);
+  SetBraveNewTabButtonSkipContainersContextMenuRunForTesting(new_tab, true);
+
+  const ui::MouseEvent click(ui::EventType::kMousePressed, gfx::PointF(),
+                             gfx::PointF(), ui::EventTimeForNow(),
+                             ui::EF_LEFT_MOUSE_BUTTON, 0);
+
+  // Without the setting a click still opens a tab through the upstream
+  // callback.
+  const int tab_count = browser()->tab_strip_model()->count();
+  views::test::ButtonTestApi(new_tab).NotifyClick(click);
+  EXPECT_EQ(tab_count + 1, browser()->tab_strip_model()->count());
+  EXPECT_FALSE(BraveNewTabButtonHasPreparedContainersContextMenu(new_tab));
+
+  // With "ask every time" a click prepares the container menu instead.
+  SetNewTabTargetToPrefs(mojom::NewTabTarget::NewAskEachTime(true),
+                         *browser()->GetProfile()->GetPrefs());
+  views::test::ButtonTestApi(new_tab).NotifyClick(click);
+  EXPECT_EQ(tab_count + 1, browser()->tab_strip_model()->count());
+  EXPECT_TRUE(BraveNewTabButtonHasPreparedContainersContextMenu(new_tab));
+
+  // The keyboard shortcut is unaffected: a plain tab, no container.
+  content::WebContents& shortcut_tab =
+      chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::WaitForLoadStop(&shortcut_tab));
+  EXPECT_TRUE(GetContainerIdForWebContents(&shortcut_tab).empty());
 }
 
 }  // namespace containers

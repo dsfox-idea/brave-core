@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "base/check.h"
+#include "base/check_deref.h"
 #include "base/check_op.h"
 #include "base/feature_list.h"
 #include "base/functional/callback_helpers.h"
@@ -29,11 +30,11 @@
 #include "brave/browser/brave_shields/brave_shields_tab_helper.h"
 #include "brave/browser/debounce/debounce_service_factory.h"
 #include "brave/browser/ui/bookmark/brave_bookmark_prefs.h"
-#include "brave/browser/ui/brave_browser.h"
 #include "brave/browser/ui/focus_mode/focus_mode_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
+#include "brave/browser/ui/tabs/public/closing_last_tab_controller.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_region_view.h"
 #include "brave/browser/ui/views/tabs/vertical_tab_utils.h"
@@ -78,6 +79,7 @@
 #include "components/split_tabs/split_tab_visual_data.h"
 #include "components/tab_groups/tab_group_visual_data.h"
 #include "components/tabs/public/tab_group.h"
+#include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/page_navigator.h"
 #include "content/public/browser/web_contents.h"
@@ -90,6 +92,7 @@
 #include "url/origin.h"
 
 #if defined(TOOLKIT_VIEWS)
+#include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "chrome/browser/ui/side_panel/side_panel_entry.h"
 #include "chrome/browser/ui/side_panel/side_panel_entry_id.h"
@@ -132,6 +135,12 @@
 #include "brave/browser/ui/commander/commander_service_factory.h"
 #endif
 
+#if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
+#include "brave/browser/ui/tabs/public/brave_tab_features.h"
+#include "brave/browser/ui/views/page_action/playlist_page_action_controller.h"
+#include "brave/browser/ui/views/playlist/playlist_bubbles_controller.h"
+#endif
+
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/browser/containers/containers_service_factory.h"
 #include "brave/browser/ui/tabs/public/brave_tab_features.h"
@@ -139,10 +148,15 @@
 #include "brave/components/containers/content/browser/storage_partition_utils.h"
 #include "brave/components/containers/core/browser/containers_service.h"
 #include "brave/components/containers/core/mojom/containers.mojom.h"
-#include "components/tabs/public/tab_interface.h"
 #if defined(TOOLKIT_VIEWS)
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #endif
+#endif
+
+#if BUILDFLAG(ENABLE_PSST)
+#include "brave/browser/ui/tabs/public/brave_tab_features.h"
+#include "brave/browser/ui/views/page_action/psst_action_controller.h"
+#include "chrome/browser/ui/views/frame/browser_view.h"
 #endif
 
 using content::WebContents;
@@ -278,8 +292,8 @@ void MaybeDistillAndShowSpeedreaderBubble(BrowserWindowInterface* browser) {
   if (!contents) {
     return;
   }
-  if (auto* tab_helper =
-          speedreader::SpeedreaderTabHelper::FromWebContents(contents)) {
+  if (auto* tab_helper = speedreader::SpeedreaderTabHelper::From(
+          tabs::TabInterface::MaybeGetFromContents(contents))) {
     tab_helper->ProcessIconClick();
   }
 #endif  // BUILDFLAG(ENABLE_SPEEDREADER)
@@ -491,13 +505,13 @@ void ToggleSidebarPosition(BrowserWindowInterface* browser) {
 }
 
 void ToggleSidebar(BrowserWindowInterface* browser) {
-  if (!browser) {
+#if defined(TOOLKIT_VIEWS)
+  if (!browser || !sidebar::SidebarController::From(browser)) {
     return;
   }
 
-  if (auto* brave_browser_window = BraveBrowserWindow::FromBrowser(browser)) {
-    brave_browser_window->ToggleSidebar();
-  }
+  SidePanelUI::From(browser)->Toggle();
+#endif
 }
 
 bool HasSelectedURL(BrowserWindowInterface* browser) {
@@ -533,8 +547,8 @@ void ToggleShieldsEnabled(BrowserWindowInterface* browser) {
   if (!contents) {
     return;
   }
-  auto* shields =
-      brave_shields::BraveShieldsTabHelper::FromWebContents(contents);
+  auto* shields = brave_shields::BraveShieldsTabHelper::From(
+      tabs::TabInterface::MaybeGetFromContents(contents));
   if (!shields) {
     return;
   }
@@ -551,8 +565,8 @@ void ToggleJavascriptEnabled(BrowserWindowInterface* browser) {
   if (!contents) {
     return;
   }
-  auto* shields =
-      brave_shields::BraveShieldsTabHelper::FromWebContents(contents);
+  auto* shields = brave_shields::BraveShieldsTabHelper::From(
+      tabs::TabInterface::MaybeGetFromContents(contents));
   if (!shields) {
     return;
   }
@@ -572,8 +586,16 @@ void ToggleCommander(BrowserWindowInterface* browser) {
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
 void ShowPlaylistBubble(BrowserWindowInterface* browser) {
-  if (auto* brave_browser_window = BraveBrowserWindow::FromBrowser(browser)) {
-    brave_browser_window->ShowPlaylistBubble();
+  tabs::TabInterface* const tab = browser->GetActiveTabInterface();
+  if (!tab) {
+    return;
+  }
+
+  if (auto* controller =
+          tabs::BraveTabFeatures::FromTabFeatures(tab->GetTabFeatures())
+              ->playlist_page_action_controller()) {
+    controller->ShowBubble(
+        playlist::PlaylistBubblesController::BubbleType::kInfer);
   }
 }
 #endif
@@ -859,8 +881,8 @@ void BringAllTabs(BrowserWindowInterface* browser) {
   std::ranges::for_each(browsers, [&detached_pinned_tabs,
                                    &detached_unpinned_tabs, &browsers_to_close,
                                    shared_pinned_tab_enabled](auto* other) {
-    static_cast<BraveBrowser*>(other)
-        ->set_ignore_enable_closing_last_tab_pref();
+    CHECK_DEREF(ClosingLastTabController::From(other))
+        .set_ignore_enable_closing_last_tab_pref();
 
     auto* tab_strip_model = other->tab_strip_model();
     const int pinned_tab_count = tab_strip_model->IndexOfFirstNonPinnedTab();

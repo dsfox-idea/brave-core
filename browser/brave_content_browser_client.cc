@@ -105,6 +105,7 @@
 #include "brave/components/url_sanitizer/core/browser/url_sanitizer_service.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "brave/third_party/blink/renderer/brave_farbling_constants.h"
+#include "brave/ui/webui/brave_color_change_listener/brave_color_change_handler.h"
 #include "build/build_config.h"
 #include "chrome/browser/bluetooth/chrome_bluetooth_delegate_impl_client.h"
 #include "chrome/browser/browser_process.h"
@@ -122,6 +123,7 @@
 #include "components/content_settings/core/browser/host_content_settings_map.h"
 #include "components/embedder_support/switches.h"
 #include "components/prefs/pref_service.h"
+#include "components/tabs/public/tab_interface.h"
 #include "components/user_prefs/user_prefs.h"
 #include "components/version_info/version_info.h"
 #include "content/public/browser/browser_context.h"
@@ -151,6 +153,7 @@
 #include "net/base/net_errors.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "net/cookies/site_for_cookies.h"
+#include "services/network/public/mojom/network_context.mojom.h"
 #include "services/network/public/mojom/web_transport.mojom.h"
 #include "services/network/public/mojom/websocket.mojom.h"
 #include "services/service_manager/public/cpp/binder_registry.h"
@@ -161,6 +164,7 @@
 #include "third_party/blink/public/mojom/webpreferences/web_preferences.mojom.h"
 #include "third_party/widevine/cdm/buildflags.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/webui/resources/cr_components/color_change_listener/color_change_listener.mojom.h"
 #include "url/origin.h"
 
 #if !BUILDFLAG(IS_ANDROID)
@@ -178,7 +182,10 @@
 
 #if BUILDFLAG(ENABLE_LOCAL_AI)
 #include "brave/browser/speech/on_device_speech_recognition_controller.h"
+#include "brave/browser/ui/webui/history_embeddings/history_embeddings.mojom.h"
+#include "brave/browser/ui/webui/history_embeddings/history_embeddings_handler.h"
 #include "brave/browser/ui/webui/local_ai/on_device_speech_recognition_worker_ui.h"
+#include "brave/components/local_ai/content/no_network_connection_allowlist_throttle.h"
 #include "brave/components/local_ai/core/features.h"
 #include "brave/components/local_ai/core/on_device_speech_recognition.mojom.h"
 #endif
@@ -224,9 +231,12 @@ using content::WebContents;
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "chrome/browser/extensions/chrome_content_browser_client_extensions_part.h"
 #include "extensions/browser/extension_registry.h"
-#include "extensions/common/constants.h"
 
 using extensions::ChromeContentBrowserClientExtensionsPart;
+#endif
+
+#if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+#include "extensions/common/constants.h"
 #endif
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -266,8 +276,6 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #include "brave/components/brave_account/mojom/brave_account.mojom.h"
 #include "brave/components/commands/common/commands.mojom.h"
 #include "brave/components/commands/common/features.h"
-#include "brave/ui/webui/brave_color_change_listener/brave_color_change_handler.h"
-#include "ui/webui/resources/cr_components/color_change_listener/color_change_listener.mojom.h"
 #include "ui/webui/resources/cr_components/theme_color_picker/theme_color_picker.mojom.h"
 #if BUILDFLAG(ENABLE_AI_CHAT)
 #include "brave/browser/ui/ai_chat/utils.h"
@@ -282,10 +290,10 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #endif
 
 #if BUILDFLAG(ENABLE_TOR)
+#include "brave/browser/net/onion_origin_header_client.h"
 #include "brave/browser/tor/tor_profile_service_factory.h"
 #include "brave/components/tor/common/onion_domain_throttle.h"
 #include "brave/components/tor/onion_location_navigation_throttle.h"
-#include "brave/components/tor/pref_names.h"
 #include "brave/components/tor/tor_navigation_throttle.h"
 #include "net/base/url_util.h"
 #endif
@@ -303,7 +311,7 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #endif
 
 #if BUILDFLAG(ENABLE_WIDEVINE)
-#include "brave/browser/brave_drm_tab_helper.h"
+#include "brave/browser/widevine/brave_drm_tab_helper.h"
 #endif
 
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
@@ -518,7 +526,6 @@ void MaybeBindSkusSdkImpl(
 }
 #endif  // BUILDFLAG(ENABLE_SKUS)
 
-#if !BUILDFLAG(IS_ANDROID)
 void MaybeBindColorChangeHandler(
     content::RenderFrameHost* const frame_host,
     mojo::PendingReceiver<color_change_listener::mojom::PageHandler> receiver) {
@@ -526,9 +533,13 @@ void MaybeBindColorChangeHandler(
 
   // Only supported on chrome://, chrome-untrusted:// and chrome-extension://
   // urls
-  if (!frame_host_url.SchemeIs(content::kChromeUIScheme) &&
-      !frame_host_url.SchemeIs(content::kChromeUIUntrustedScheme) &&
-      !frame_host_url.SchemeIs(extensions::kExtensionScheme)) {
+  bool is_supported_scheme =
+      frame_host_url.SchemeIs(content::kChromeUIScheme) ||
+      frame_host_url.SchemeIs(content::kChromeUIUntrustedScheme);
+#if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+  is_supported_scheme |= frame_host_url.SchemeIs(extensions::kExtensionScheme);
+#endif
+  if (!is_supported_scheme) {
     return;
   }
 
@@ -536,7 +547,6 @@ void MaybeBindColorChangeHandler(
       content::WebContents::FromRenderFrameHost(frame_host),
       std::move(receiver));
 }
-#endif
 
 bool IsJsBlockingEnforced(content::BrowserContext* browser_context,
                           const GURL& url) {
@@ -555,9 +565,7 @@ bool IsOnionAllowed(content::BrowserContext* browser_context) {
   if (!browser_context) {
     return true;
   }
-  return browser_context->IsTor() ||
-         !user_prefs::UserPrefs::Get(browser_context)
-              ->GetBoolean(tor::prefs::kOnionOnlyInTorWindows);
+  return browser_context->IsTor();
 }
 #endif  // BUILDFLAG(ENABLE_TOR)
 
@@ -683,10 +691,8 @@ void BraveContentBrowserClient::
 void BraveContentBrowserClient::RegisterTrustedWebUIInterfaceBrokers(
     content::WebUIBrowserInterfaceBrokerRegistry& registry) {
   ChromeContentBrowserClient::RegisterTrustedWebUIInterfaceBrokers(registry);
-#if !BUILDFLAG(IS_ANDROID)
   registry.AddGlobal<color_change_listener::mojom::PageHandler>(
       base::BindRepeating(&MaybeBindColorChangeHandler));
-#endif
 
   // BraveSettingsUI interfaces
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -882,12 +888,10 @@ void BraveContentBrowserClient::RegisterTrustedWebUIInterfaceBrokers(
 void BraveContentBrowserClient::RegisterUntrustedWebUIInterfaceBrokers(
     content::WebUIBrowserInterfaceBrokerRegistry& registry) {
   ChromeContentBrowserClient::RegisterUntrustedWebUIInterfaceBrokers(registry);
-#if !BUILDFLAG(IS_ANDROID)
   // Upstream's per-document ColorChangeHandler DCHECKs on a second bind, which
   // happens when leo.bundle.js and a bundled WebUI each create a BrowserProxy.
   registry.AddGlobal<color_change_listener::mojom::PageHandler>(
       base::BindRepeating(&MaybeBindColorChangeHandler));
-#endif
 
 #if BUILDFLAG(ENABLE_BRAVE_VPN) && !BUILDFLAG(IS_ANDROID)
   if (brave_vpn::IsBraveVPNFeatureEnabled()) {
@@ -1083,6 +1087,10 @@ void BraveContentBrowserClient::RegisterBrowserInterfaceBindersForFrame(
         local_ai::mojom::SpeechRecognitionFactoryHost,
         local_ai::UntrustedOnDeviceSpeechRecognitionWorkerUI>(map);
   }
+  map->Add<brave_history_embeddings::mojom::PageHandlerFactory>(
+      base::BindRepeating(
+          &brave_history_embeddings::HistoryEmbeddingsPageHandlerFactory::
+              BindForFrame));
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   map->Add<brave_vpn::mojom::ServiceHandler>(
@@ -1099,10 +1107,10 @@ void BraveContentBrowserClient::RegisterBrowserInterfaceBindersForFrame(
       brave_rewards::mojom::RewardsPageHandler,
       brave_rewards::RewardsPageTopUI>(map);
 #endif
+#endif  // !BUILDFLAG(IS_ANDROID)
 
   map->Add<color_change_listener::mojom::PageHandler>(
       base::BindRepeating(&MaybeBindColorChangeHandler));
-#endif
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
   auto* prefs =
@@ -1215,6 +1223,15 @@ BraveContentBrowserClient::CreateURLLoaderThrottles(
   auto result = ChromeContentBrowserClient::CreateURLLoaderThrottles(
       request, browser_context, wc_getter, navigation_ui_data,
       frame_tree_node_id, navigation_id);
+
+#if BUILDFLAG(ENABLE_LOCAL_AI)
+  // Not in the `contents` check: worker scripts load with no WebContents.
+  if (auto throttle = local_ai::NoNetworkConnectionAllowlistThrottle::
+          MaybeCreateThrottleFor(request.url)) {
+    result.push_back(std::move(throttle));
+  }
+#endif  // BUILDFLAG(ENABLE_LOCAL_AI)
+
   content::WebContents* contents = wc_getter.Run();
 
   if (contents) {
@@ -1228,8 +1245,8 @@ BraveContentBrowserClient::CreateURLLoaderThrottles(
 
     // Speedreader
 #if BUILDFLAG(ENABLE_SPEEDREADER)
-    auto* tab_helper =
-        speedreader::SpeedreaderTabHelper::FromWebContents(contents);
+    auto* tab_helper = speedreader::SpeedreaderTabHelper::From(
+        tabs::TabInterface::MaybeGetFromContents(contents));
     if (tab_helper && isMainFrame) {
       auto* speedreader_service =
           speedreader::SpeedreaderServiceFactory::GetForBrowserContext(
@@ -1350,6 +1367,25 @@ void BraveContentBrowserClient::WillCreateURLLoaderFactory(
   }
 }
 
+content::ContentBrowserClient::WebSocketOptions
+BraveContentBrowserClient::GetWebSocketOptions(
+    content::RenderFrameHost* frame) {
+  auto options = ChromeContentBrowserClient::GetWebSocketOptions(frame);
+#if BUILDFLAG(ENABLE_TOR)
+  // Only .onion pages need their Origin rewritten. Shared and service workers
+  // have no frame, so their origin is not known here and they always get the
+  // client.
+  if (!frame || net::IsOnion(frame->GetLastCommittedOrigin())) {
+    mojo::PendingRemote<network::mojom::TrustedHeaderClient> header_client;
+    brave::OnionOriginHeaderClient::Create(
+        header_client.InitWithNewPipeAndPassReceiver(),
+        std::move(options.header_client));
+    options.header_client = std::move(header_client);
+  }
+#endif  // BUILDFLAG(ENABLE_TOR)
+  return options;
+}
+
 // Intercept frame and worker handshakes so they go through Brave's network
 // request handling (e.g. ad blocking). Shared and service workers have no
 // RenderFrameHost; see crbug.com/40195467.
@@ -1381,6 +1417,23 @@ void BraveContentBrowserClient::WillCreateWebTransport(
   ChromeContentBrowserClient::WillCreateWebTransport(
       process_id, frame_routing_id, url, initiator_origin,
       std::move(handshake_client), std::move(callback));
+}
+
+void BraveContentBrowserClient::ConfigureNetworkContextParams(
+    content::BrowserContext* context,
+    bool in_memory,
+    const base::FilePath& relative_partition_path,
+    network::mojom::NetworkContextParams* network_context_params,
+    cert_verifier::mojom::CertVerifierCreationParams*
+        cert_verifier_creation_params) {
+  ChromeContentBrowserClient::ConfigureNetworkContextParams(
+      context, in_memory, relative_partition_path, network_context_params,
+      cert_verifier_creation_params);
+  // .onion may only be resolved in Tor profiles, where it goes through the
+  // Tor proxy.
+  network_context_params->tor_mode = context->IsTor()
+                                         ? network::mojom::TorMode::kEnabled
+                                         : network::mojom::TorMode::kDisabled;
 }
 
 template <template <typename> class T>
@@ -1591,9 +1644,7 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
   tor::TorNavigationThrottle::MaybeCreateAndAdd(registry, context->IsTor());
   tor::OnionLocationNavigationThrottle::MaybeCreateAndAdd(
       registry, TorProfileServiceFactory::IsTorDisabled(context),
-      context->IsTor(),
-      user_prefs::UserPrefs::Get(context)->GetBoolean(
-          tor::prefs::kOnionOnlyInTorWindows));
+      context->IsTor());
 #endif
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)

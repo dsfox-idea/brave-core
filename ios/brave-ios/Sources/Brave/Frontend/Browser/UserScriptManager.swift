@@ -22,7 +22,6 @@ class UserScriptManager {
   private var alwaysEnabledScripts: [ScriptType] {
     var scripts: [ScriptType] = [
       .faviconFetcher,
-      .resourceDownloader,
       .nightMode,
     ]
 
@@ -109,7 +108,6 @@ class UserScriptManager {
     case deAmp
     case requestBlocking
     case trackerProtectionStats
-    case resourceDownloader
     case ethereumProvider
     case solanaProvider
     case cardanoProvider
@@ -146,7 +144,6 @@ class UserScriptManager {
       case .nightMode: return DarkReaderScriptHandler.userScript
       case .playlist:
         return nil  // Growser-282: PlaylistScriptHandler is not built.
-      case .resourceDownloader: return ResourceDownloadScriptHandler.userScript
       case .youtubeQuality:
         return Preferences.UserScript.youtubeQuality.value
           ? YoutubeQualityScriptHandler.userScript : nil

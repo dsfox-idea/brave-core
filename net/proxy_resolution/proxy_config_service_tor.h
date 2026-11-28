@@ -43,6 +43,9 @@ class NET_EXPORT ProxyConfigServiceTor : public net::ProxyConfigService {
                                     const NetworkAnonymizationKey& key,
                                     ProxyResolutionService* service,
                                     ProxyInfo* result);
+  // Drops the Tor circuit credentials cached for `service`, so a later
+  // service never reuses them.
+  static void ClearProxyAuthorization(ProxyResolutionService* service);
 
   // ProxyConfigService methods:
   void AddObserver(Observer* observer) override;
@@ -55,12 +58,6 @@ class NET_EXPORT ProxyConfigServiceTor : public net::ProxyConfigService {
   static void SetBypassTorProxyConfigForTesting(bool bypass);
 
   static NetworkTrafficAnnotationTag GetTorAnnotationTagForTesting();
-
-  // Growser-260: drop |service|'s circuit passwords. The passwords live in a
-  // process-global map keyed by the raw service pointer, so the service calls
-  // this as it dies - otherwise a later service allocated at the same address
-  // (the next Tor window) would inherit its circuits.
-  static void ForgetCircuits(ProxyResolutionService* service);
 
  private:
   static bool bypass_tor_proxy_config_for_testing_;

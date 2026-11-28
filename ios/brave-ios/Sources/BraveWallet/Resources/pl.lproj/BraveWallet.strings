@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "strona";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "Ostrzeżenie: zrzut ekranu z Twoją wiadomością może zostać zapisany w chmurze i odczytany za pomocą każdej aplikacji z dostępem do zdjęć. Growser zaleca niezapisywanie zrzutu i jak najszybsze usunięcie go.";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "Zezwól";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "Pokazuj";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "Ten DApp chciałby przeczytać tę wiadomość, aby zrealizować Twoje żądanie";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "Odszyfruj prośbę";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "%1$@ Konto %2$lld";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "Optymalne";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "Dostarcz";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "prosi o publiczny klucz szyfrowania. Wyrażenie zgody oznacza, że strona będzie mogła tworzyć szyfrowane wiadomości do Ciebie.";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "DApp żąda Twojego publicznego klucza szyfrowania";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "Prośba o publiczny klucz szyfrowania";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "Centrum pomocy";
@@ -1515,23 +1488,34 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Opłata Growser: %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "Oferta obejmuje opłatę Growser %@.";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "Portfel Growser obecnie nie obsługuje Bitcoin NFT (numerów porządkowych). Wysyłanie BTC z adresu, który zawiera ordinals, może spowodować ich przypadkowe przeniesienie.";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "Growser obsługuje bramki spoza łańcucha do rozwiązywania domen .eth.";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "Growser Wallet korzysta z Meld.io, by pomóc agregować i wyświetlać różnych dostawców kryptowalut dla twojego regionu. Udostępnimy informacje Meld.io w celu sfinalizowania transakcji, w tym adresu twojego portfela i kod kraju. Aby uzyskać więcej informacji, zapoznaj się z warunkami użytkowania Meld.";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "Portfel Growser Wallet może korzystać z usługi strony trzeciej, aby automatycznie wyświetlać Twoje NFT. Growser udostępni Twoje adresy portfela  SimpleHash, aby zapewnić tę usługę. Dowiedz się więcej.";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "Nastąpi usunięcie NFT z Portfela Growser, ale NFT pozostanie w blockchainie. Jeśli usuniesz NFT i zmienisz zdanie, musisz ponownie ręcznie zaimportować NFT.";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "Usunąć z Portfela Growser?";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "Ostrzeżenie: zrzut ekranu z Twoim kluczem prywatnym może zostać zapisany w chmurze i odczytany za pomocą każdej aplikacji z dostępem do zdjęć. Growser zaleca niezapisywanie zrzutu i jak najszybsze usunięcie go.";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "Growser obecnie nie obsługuje zamian w %@. Przełącz się na obsługiwany łańcuch.";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "Growser korzysta z %@ jako agregatora DEX.";
+

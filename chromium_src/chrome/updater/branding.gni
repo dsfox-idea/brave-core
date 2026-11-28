@@ -23,9 +23,13 @@ brave_updater_branding = {
   help_center_url = "https://growser.org/"
   updater_company_full_name = "Growser"
   updater_company_short_name = "Growser"
+  updater_company_short_name_lowercase = "growser"  # Growser-424
   updater_company_short_name_uppercase = "GROWSER"
   updater_copyright = "Copyright 2026 Growser. All rights reserved."
   updater_product_full_name = "GrowserUpdater"
+  updater_product_full_name_dashed_lowercase = "growser-updater"  # Growser-424
+  updater_product_full_display_name = "Growser Updater"  # Growser-424
+  updater_metainstaller_name = "Growser Updater Setup"  # Growser-424
   # growser: our Apple Developer team identifier. macOS checks it when the
   # updater talks to its privileged helper, so a signed build with somebody
   # else's team id is a signed build that cannot update itself. Was Brave's
@@ -33,6 +37,10 @@ brave_updater_branding = {
   # MAC_TEAM_ID in app/theme/brave/BRANDING and the Developer ID certificate.
   mac_team_identifier = "C3DL5896VG"
   grdfile_name = "brave_strings"
+
+  # SHA-256 of the public key that signs our CRX files, base64-encoded. Same as
+  # kBravePublisherKeyHash in chromium_src/components/crx_file/crx_verifier.cc.
+  crx_pkhash = "uLnThdUdN52SVqDwp/UbsI4+tWSrhb0Z1v9JpzUZhPc="
 
   # The updater (Omaha 4) is shared between Brave Browser and Brave Origin.
   # It manages multiple applications, so we don't need separate updater
@@ -114,8 +122,14 @@ brave_updater_branding = {
   IPolicyStatus2SystemGUID = "E0FCFDB4-9B66-41C0-9734-B7ED0D104F00"
   IPolicyStatus3UserGUID = "67423A84-293C-4971-BCE0-6B5E36D6AFBA"
   IPolicyStatus3SystemGUID = "A4EC3C16-8B96-40AD-A874-D69AA24113B9"
+  # Growser-424: the five interfaces 159 added, with GUIDs of our own.
+  IPolicyStatus4GUID = "2AADA339-D182-4078-B16A-87A63EC0622B"
+  IPolicyStatus4UserGUID = "854AB48D-9B01-4D42-84F7-27C946936884"
+  IPolicyStatus4SystemGUID = "C20D824F-EF65-4CD0-A782-DE9C762A42E4"
   IPolicyStatusValueUserGUID = "C40728A5-9175-49FD-B7B1-8979448D15F4"
   IPolicyStatusValueSystemGUID = "BB8F0D94-2B93-4AFE-AF75-EC77861CC13D"
+  IProcessLauncherSystemGUID = "A19FA687-BBA4-40F9-9781-1F9043D18619"  # Growser-424
+  IProcessLauncher2SystemGUID = "616FD52E-0B90-481B-9DCE-F0953FA284F4"  # Growser-424
 
   declare_args() {
     # Omaha 4 update server.
@@ -129,5 +143,9 @@ brave_updater_branding = {
     # Brave. The endpoint does not answer yet; a 404 is the correct failure
     # while there is no update server.
     update_check_url = "https://backend.growser.org/update"
+
+    # Growser-424: the Windows install UI fetches application logos from
+    # here; ours, for the same reason as the line above.
+    app_logo_url = "https://backend.growser.org/update/icons/"
   }
 }

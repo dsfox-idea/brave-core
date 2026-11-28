@@ -44,7 +44,6 @@
 #include "brave/ui/webui/custom_profile_image/buildflags/buildflags.h"
 #include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
-#include "chrome/browser/history_embeddings/history_embeddings_utils.h"
 #include "chrome/browser/media/router/media_router_feature.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/common/pref_names.h"
@@ -73,9 +72,9 @@
 
 #if BUILDFLAG(ENABLE_LOCAL_AI)
 #include "brave/browser/history_embeddings/brave_history_embeddings_status.h"
+#include "brave/browser/history_embeddings/history_embeddings_utils.h"
 #include "brave/components/local_ai/core/on_device_speech_models_state.h"
 #include "brave/components/local_ai/core/utils.h"
-#include "chrome/browser/history_embeddings/history_embeddings_utils.h"
 #include "ui/base/text/bytes_formatting.h"
 #endif
 
@@ -905,8 +904,6 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"defaultSolanaWalletDesc", IDS_SETTINGS_DEFAULT_SOLANA_WALLET_DESC},
       {"defaultCardanoWalletDesc", IDS_SETTINGS_DEFAULT_CARDANO_WALLET_DESC},
       {"defaultBaseCurrencyDesc", IDS_SETTINGS_DEFAULT_BASE_CURRENCY_DESC},
-      {"defaultBaseCryptocurrencyDesc",
-       IDS_SETTINGS_DEFAULT_BASE_CRYPTOCURRENCY_DESC},
       {"showBravewalletIconOnToolbar",
        IDS_SETTINGS_SHOW_BRAVE_WALLET_ICON_ON_TOOLBAR},
       {"enableNftDiscoveryLabel", IDS_SETTINGS_ENABLE_NFT_DISCOVERY_LABEL},
@@ -959,10 +956,6 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
        IDS_SETTINGS_TOR_REQUEST_BRIDGE_DIALOG_ERROR},
       {"torSubmitDialogButton", IDS_SETTINGS_TOR_SUBMIT_DIALOG_BUTTON},
       {"torCancelDialogButton", IDS_SETTINGS_TOR_CANCEL_DIALOG_BUTTON},
-      {"onionOnlyInTorWindowsLabel",
-       IDS_SETTINGS_ONION_ONLY_IN_TOR_WINDOWS_TITLE},
-      {"onionOnlyInTorWindowsDesc",
-       IDS_SETTINGS_ONION_ONLY_IN_TOR_WINDOWS_DESC},
       {"widevineEnabledDesc", IDS_SETTINGS_ENABLE_WIDEVINE_DESC},
       {"restartNotice", IDS_SETTINGS_RESTART_NOTICE},
       {"relaunchButtonLabel", IDS_SETTINGS_RELAUNCH_BUTTON_LABEL},
@@ -1220,9 +1213,13 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 
   // The Local AI master switch lives in local state and only takes effect on
   // relaunch, so the page reads it once here rather than binding a pref.
+#if BUILDFLAG(ENABLE_LOCAL_AI)
   html_source->AddBoolean(
       "isHistoryEmbeddingsFeatureEnabled",
-      history_embeddings::IsHistoryEmbeddingsFeatureEnabled());
+      brave_history_embeddings::IsHistoryEmbeddingsFeatureEnabled());
+#else
+  html_source->AddBoolean("isHistoryEmbeddingsFeatureEnabled", false);
+#endif  // BUILDFLAG(ENABLE_LOCAL_AI)
 
   html_source->AddString("braveLeoAssistantTabOrganizationDesc",
                          l10n_util::GetStringFUTF16(
@@ -1250,13 +1247,14 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 
   html_source->AddBoolean(
       "isSemanticHistorySearchAvailable",
-      history_embeddings::IsHistoryEmbeddingsFeatureEnabled());
+      brave_history_embeddings::IsHistoryEmbeddingsFeatureEnabled());
 
   // The value the embedding services were built with, so the page can tell
   // whether the toggle is waiting on a relaunch.
   html_source->AddBoolean(
       "semanticHistorySearchEnabledAtStartup",
-      history_embeddings::BraveHistoryEmbeddingsStatus::GetForProfile(profile)
+      brave_history_embeddings::BraveHistoryEmbeddingsStatus::GetForProfile(
+          profile)
           ->IsEnabled());
 
   html_source->AddString(

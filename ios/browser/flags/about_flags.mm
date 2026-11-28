@@ -150,15 +150,6 @@ const flags_ui::FeatureEntry::FeatureVariation
           FEATURE_VALUE_TYPE(brave_shields::features::kBraveShredCacheData),   \
       },                                                                       \
       {                                                                        \
-          "brave-shields-content-settings",                                    \
-          "Brave Shields use Content Settings",                                \
-          "Brave Shields will use content settings for persisting Shields "    \
-          "preferences",                                                       \
-          flags_ui::kOsIos,                                                    \
-          FEATURE_VALUE_TYPE(                                                  \
-              brave_shields::features::kBraveShieldsContentSettingsIOS),       \
-      },                                                                       \
-      {                                                                        \
           "brave-show-updated-shields-panel",                                  \
           "Show updated shields panel",                                        \
           "Shows an updated design for the Brave Shields panel.",              \
@@ -180,6 +171,14 @@ const flags_ui::FeatureEntry::FeatureVariation
           "If the feature flag is on, we show the Block all Cookies toggle",   \
           flags_ui::kOsIos,                                                    \
           FEATURE_VALUE_TYPE(brave_shields::features::kBlockAllCookiesToggle), \
+      },                                                                       \
+      {                                                                        \
+          "block-element-feature",                                             \
+          "Enable Block Element feature",                                      \
+          "Allows to block selected HTML element on the page",                 \
+          flags_ui::kOsIos,                                                    \
+          FEATURE_VALUE_TYPE(                                                  \
+              brave_shields::features::kBraveShieldsElementPicker),            \
       },                                                                       \
       {                                                                        \
           "ios-debug-adblock",                                                 \

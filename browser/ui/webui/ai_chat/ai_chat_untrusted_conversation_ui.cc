@@ -40,6 +40,7 @@
 #include "brave/components/local_ai/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/webui/favicon_source.h"
+#include "chrome/browser/ui/webui/theme_source.h"
 #include "components/favicon_base/favicon_url_parser.h"
 #include "components/grit/brave_components_resources.h"
 #include "components/grit/brave_components_webui_strings.h"
@@ -63,12 +64,12 @@
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_LOCAL_AI)
+#include "brave/browser/history_embeddings/history_embeddings_service_factory.h"
+#include "brave/browser/history_embeddings/history_embeddings_utils.h"
 #include "brave/browser/history_embeddings/open_tab_search.h"
+#include "brave/components/history_embeddings/content/history_embeddings_service.h"
+#include "brave/components/history_embeddings/core/history_embeddings_search.h"
 #include "chrome/browser/history/history_service_factory.h"
-#include "chrome/browser/history_embeddings/history_embeddings_service_factory.h"
-#include "chrome/browser/history_embeddings/history_embeddings_utils.h"
-#include "components/history_embeddings/content/history_embeddings_service.h"
-#include "components/history_embeddings/core/history_embeddings_search.h"
 #include "components/keyed_service/core/service_access_type.h"
 #endif
 
@@ -79,7 +80,6 @@
 #include "chrome/browser/ui/chrome_pages.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/thumbnails/thumbnail_tracker.h"
-#include "chrome/browser/ui/webui/theme_source.h"
 #include "chrome/browser/ui/webui/util/image_util.h"
 #include "ui/base/base_window.h"
 #endif
@@ -185,11 +185,12 @@ class UIHandler : public ai_chat::mojom::UntrustedUIHandler {
     Profile* profile = Profile::FromWebUI(web_ui_);
     // The history-embeddings setting is off for this profile, so there's no
     // on-device ranker to consult.
-    if (!history_embeddings::IsHistoryEmbeddingsEnabledForProfile(profile)) {
+    if (!brave_history_embeddings::IsHistoryEmbeddingsEnabledForProfile(
+            profile)) {
       std::move(callback).Run(std::nullopt);
       return;
     }
-    auto* embeddings_search =
+    auto* embeddings_search = brave_history_embeddings::
         HistoryEmbeddingsServiceFactory::GetForProfile(profile);
     auto* history_service = HistoryServiceFactory::GetForProfile(
         profile, ServiceAccessType::EXPLICIT_ACCESS);
@@ -197,11 +198,11 @@ class UIHandler : public ai_chat::mojom::UntrustedUIHandler {
       std::move(callback).Run(std::nullopt);
       return;
     }
-    history_embeddings::SearchOpenTabsByContent(
+    brave_history_embeddings::SearchOpenTabsByContent(
         profile, history_service, embeddings_search->AsWeakPtr(), query,
         base::BindOnce(
             [](SearchForTabsCallback callback,
-               std::vector<history_embeddings::OpenTabInfo> tabs) {
+               std::vector<brave_history_embeddings::OpenTabInfo> tabs) {
               std::vector<ai_chat::mojom::TabDataPtr> results;
               results.reserve(tabs.size());
               for (auto& tab : tabs) {
@@ -559,10 +560,8 @@ AIChatUntrustedConversationUI::AIChatUntrustedConversationUI(
                                   /*serve_untrusted=*/true));
   content::URLDataSource::Add(
       profile, std::make_unique<UntrustedSanitizedImageSource>(profile));
-#if !BUILDFLAG(IS_ANDROID)
   content::URLDataSource::Add(profile, std::make_unique<ThemeSource>(
                                            profile, /*serve_untrusted=*/true));
-#endif
 }
 
 AIChatUntrustedConversationUI::~AIChatUntrustedConversationUI() = default;

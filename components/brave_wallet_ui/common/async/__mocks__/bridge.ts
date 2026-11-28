@@ -28,6 +28,7 @@ import {
   mockEthAccount,
   mockFilecoinAccount,
   mockFilecoinMainnetNetwork,
+  mockPolkadotAccount,
   mockSolanaAccount,
   mockSolanaMainnetNetwork,
 } from '../../constants/mocks'
@@ -63,8 +64,6 @@ import { mockUniswapOriginInfo } from '../../../stories/mock-data/mock-origin-in
 import { WalletApiDataOverrides } from '../../../constants/testing_types'
 import {
   mockAddChainRequest,
-  mockDecryptRequest,
-  mockGetEncryptionPublicKeyRequest,
   mockSignMessageError,
   mockSignMessageRequest,
   mockSwitchChainRequest,
@@ -201,14 +200,6 @@ export class MockedWalletApiProxy {
     mockSwitchChainRequest,
   ]
 
-  private pendingDecryptRequests: BraveWallet.DecryptRequest[] = [
-    mockDecryptRequest,
-  ]
-
-  private pendingEncryptionPublicKeyRequests = [
-    mockGetEncryptionPublicKeyRequest,
-  ]
-
   private signSolTransactionsRequests =
     [] as BraveWallet.SignSolTransactionsRequest[]
 
@@ -290,15 +281,7 @@ export class MockedWalletApiProxy {
     setDefaultBaseCurrency: async (currency: string) => {
       this.defaultBaseCurrency = currency
     },
-    getActiveOrigin: async () => {
-      return {
-        originInfo: {
-          originSpec: 'https://brave.com',
-          eTldPlusOne: 'brave.com',
-        },
-      }
-    },
-    getNetworkForSelectedAccountOnActiveOrigin: async () => {
+    getNetworkForSelectedAccountOnActiveOrigin: async (activeOriginSpec) => {
       return { network: this.selectedNetwork }
     },
     isBase58EncodedSolanaPubkey: async (key) => {
@@ -325,7 +308,10 @@ export class MockedWalletApiProxy {
                 ?.accountId ?? null),
       }
     },
-    setNetworkForSelectedAccountOnActiveOrigin: async (chainId) => {
+    setNetworkForSelectedAccountOnActiveOrigin: async (
+      activeOriginSpec,
+      chainId,
+    ) => {
       if (this.selectedNetwork.chainId === chainId) {
         return {
           success: true,
@@ -345,7 +331,10 @@ export class MockedWalletApiProxy {
     getPendingAddSuggestTokenRequests: async () => {
       return {
         requests: [
-          { origin: mockUniswapOriginInfo, token: mockBasicAttentionToken },
+          {
+            dappOriginInfo: mockUniswapOriginInfo,
+            token: mockBasicAttentionToken,
+          },
         ],
       }
     },
@@ -370,27 +359,6 @@ export class MockedWalletApiProxy {
         getAssetIdKey(t) === tokenId ? { ...t, visible } : t,
       )
       return { success: true }
-    },
-    getPendingDecryptRequests: async () => {
-      return {
-        requests: this.pendingDecryptRequests,
-      }
-    },
-    notifyDecryptRequestProcessed: (requestId, approved) => {
-      this.pendingDecryptRequests = this.pendingDecryptRequests.filter(
-        (req) => req.requestId !== requestId,
-      )
-    },
-    getPendingGetEncryptionPublicKeyRequests: async () => {
-      return {
-        requests: this.pendingEncryptionPublicKeyRequests,
-      }
-    },
-    notifyGetPublicKeyRequestProcessed: (requestId, approved) => {
-      this.pendingEncryptionPublicKeyRequests =
-        this.pendingEncryptionPublicKeyRequests.filter(
-          (req) => req.requestId !== requestId,
-        )
     },
     getPendingSignSolTransactionsRequests: async () => {
       return {
@@ -422,6 +390,7 @@ export class MockedWalletApiProxy {
       }
     },
     getNetworkForAccountOnActiveOrigin: async (
+      activeOriginSpec: string,
       account: BraveWallet.AccountId,
     ) => {
       if (account.coin === BraveWallet.CoinType.SOL) {
@@ -533,7 +502,7 @@ export class MockedWalletApiProxy {
         ethDappSelectedAccount: selectedAccount,
         solDappSelectedAccount: mockSolanaAccount,
         adaDappSelectedAccount: mockCardanoAccount,
-        dotDappSelectedAccount: undefined,
+        dotDappSelectedAccount: mockPolkadotAccount,
       }
       return { allAccounts }
     },
@@ -813,6 +782,7 @@ export class MockedWalletApiProxy {
             (req) => req.requestId !== requestId,
           )
         this.braveWalletService.setNetworkForSelectedAccountOnActiveOrigin?.(
+          request.dappOriginInfo.originSpec,
           request.chainId,
         )
       }

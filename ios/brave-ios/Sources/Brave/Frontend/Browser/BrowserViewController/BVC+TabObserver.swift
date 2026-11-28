@@ -200,7 +200,6 @@ extension BrowserViewController {
       DarkReaderScriptHandler(),
       BraveGetUA(),
       BraveSearchScriptHandler(profile: profile),  // Growser-290: no rewards
-      ResourceDownloadScriptHandler(),
       AdsMediaReportingScriptHandler(),
       DeAmpScriptHandler(),
       SiteStateListenerScriptHandler(),

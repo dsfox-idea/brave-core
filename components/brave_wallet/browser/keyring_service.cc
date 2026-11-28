@@ -19,6 +19,7 @@
 #include "base/check_is_test.h"
 #include "base/check_op.h"
 #include "base/command_line.h"
+#include "base/containers/enum_set.h"
 #include "base/containers/span.h"
 #include "base/json/json_reader.h"
 #include "base/metrics/histogram_macros.h"
@@ -1745,7 +1746,9 @@ bool KeyringService::ReEncryptWallet(const std::string& mnemonic,
   }
 
   std::vector<mojom::AccountIdPtr> removed_imported_accounts;
-  for (auto keyring_id : GetEnabledKeyrings()) {
+  for (auto keyring_id :
+       base::EnumSet<mojom::KeyringId, mojom::KeyringId::kDefault,
+                     mojom::KeyringId::kMaxValue>::All()) {
     for (const auto& imported_account :
          GetImportedAccountsForKeyring(profile_prefs_, keyring_id)) {
       removed_imported_accounts.push_back(imported_account.GetAccountId());
@@ -1770,9 +1773,7 @@ bool KeyringService::ReEncryptWallet(const std::string& mnemonic,
   profile_prefs_->SetDict(kBraveWalletMnemonic, std::move(encrypted_mnemonic));
   profile_prefs_->SetString(kBraveWalletEncryptorSalt, encoded_salt);
 
-  if (!UnlockSync(new_password)) {
-    return false;
-  }
+  const bool unlocked = UnlockSync(new_password);
 
   if (had_imported_accounts) {
     if (delegate_) {
@@ -1792,7 +1793,7 @@ bool KeyringService::ReEncryptWallet(const std::string& mnemonic,
     NotifyWalletBackupComplete();
   }
 
-  return true;
+  return unlocked;
 }
 
 mojom::RecoverWalletResult KeyringService::RecoverWalletSync(
@@ -2718,40 +2719,6 @@ std::optional<std::string> KeyringService::RecoverAddressByDefaultKeyring(
     base::span<const uint8_t> message,
     base::span<const uint8_t> eth_signature) {
   return EthereumKeyring::RecoverAddress(message, eth_signature);
-}
-
-bool KeyringService::GetPublicKeyFromX25519_XSalsa20_Poly1305ByDefaultKeyring(
-    const mojom::AccountIdPtr& account_id,
-    std::string* key) {
-  CHECK(account_id);
-  CHECK(key);
-  auto* keyring = GetKeyring<EthereumKeyring>(account_id);
-  if (!keyring) {
-    return false;
-  }
-  auto addr = EthAddress::From0xHex(account_id->address);
-  if (!addr) {
-    return false;
-  }
-  return keyring->GetPublicKeyFromX25519_XSalsa20_Poly1305(
-      addr->ToChecksumAddress(), key);
-}
-
-std::optional<std::vector<uint8_t>>
-KeyringService::DecryptCipherFromX25519_XSalsa20_Poly1305ByDefaultKeyring(
-    const mojom::AccountIdPtr& account_id,
-    const std::string& version,
-    base::span<const uint8_t> nonce,
-    base::span<const uint8_t> ephemeral_public_key,
-    base::span<const uint8_t> ciphertext) {
-  CHECK(account_id);
-  auto* keyring = GetKeyring<EthereumKeyring>(account_id);
-  if (!keyring) {
-    return std::nullopt;
-  }
-
-  return keyring->DecryptCipherFromX25519_XSalsa20_Poly1305(
-      version, nonce, ephemeral_public_key, ciphertext, account_id->address);
 }
 
 std::vector<uint8_t> KeyringService::SignMessageBySolanaKeyring(

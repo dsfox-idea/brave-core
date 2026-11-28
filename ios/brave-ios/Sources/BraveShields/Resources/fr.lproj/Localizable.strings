@@ -149,7 +149,7 @@
 "EnableGPCDescription" = "Demande aux sites de ne pas vendre ni de partager vos données. [En savoir plus](https://support.brave.app/hc/en-us/articles/360017989132-How-do-I-change-my-Privacy-Settings#h_01HHFRRT6B5YTRREA4ZDARGTWM)";
 
 /* A label of the GPC toggle */
-"EnableGPCLabel" = "Activer Global Privacy Control";
+"EnableGPCLabel" = "Activer le contrôle global de la confidentialité";
 
 /* Shields Time Saved Stat */
 "EstTimerSaved" = "Temps gagné \nestimé";
@@ -167,7 +167,7 @@
 "FilterListsAdd" = "Ajouter";
 
 /* A description on the content filtering screen for the filter lists section. */
-"FilterListsDescription" = "Listes les plus populaires créées par la communauté. Notez que l’activation d’un trop grand nombre de filtres risque de ralentir le chargement des pages.";
+"FilterListsDescription" = "Listes les plus populaires créées par la communauté. Notez que l'activation d'un trop grand nombre de filtres risque de ralentir le chargement des pages.";
 
 /* This is a generic error message when downloading a filter list fails. */
 "FilterListsDownloadFailed" = "Échec du téléchargement";
@@ -176,16 +176,16 @@
 "FilterListsDownloadPending" = "Téléchargement en attente";
 
 /* This is a placeholder for an input field that takes a custom filter list URL. */
-"FilterListsEnterFilterListURL" = "Saisissez l’URL de la liste de filtres";
+"FilterListsEnterFilterListURL" = "Saisissez l'URL de la liste de filtres";
 
 /* A label that shows when the filter list was last updated. Do not translate the '%@' placeholder. The %@ will be replaced with a relative date. For example, '5 minutes ago' or '1 hour ago'. So the full string will read something like 'Last updated 5 minutes ago'. */
 "FilterListsLastUpdatedLabel" = "Dernière mise à jour %@";
 
 /* No comment provided by engineer. */
-"FingerprintingProtection" = "Blocage du fingerprinting";
+"FingerprintingProtection" = "Bloquez les empreintes numériques";
 
 /* No comment provided by engineer. */
-"FingerprintingProtectionDescription" = "Empêche les sites de reconnaître facilement les caractéristiques uniques de votre appareil";
+"FingerprintingProtectionDescription" = "Empêche les sites de reconnaître facilement les caractéristiques uniques de votre appareil.";
 
 /* No comment provided by engineer. */
 "httpsEverywhereDescription" = "Ouvrir les sites en utilisant une connexion HTTPS sécurisée au lieu d'une connexion HTTP lorsque cela est possible.";
@@ -200,7 +200,7 @@
 "ReportABrokenSite" = "Signaler une panne du site";
 
 /* A label for a text entry field where the user can provide additional details for a web-compatibility report */
-"ReportBrokenAdditionalDetails" = "Plus d’informations (facultatif)";
+"ReportBrokenAdditionalDetails" = "Plus de détails (facultatif)";
 
 /* A label for a text entry field where the user can provide additional details for a web-compatibility report */
 "reportBrokenAdditionalDetailsRequired" = "Détails supplémentaires";
@@ -209,7 +209,7 @@
 "reportBrokenCategory" = "Quel est le problème principal ?";
 
 /* A label for a text entry field where the user can provide contact details within a web-compatibilty report */
-"ReportBrokenContactMe" = "Mes coordonnées : (facultatif)";
+"ReportBrokenContactMe" = "Contactez-moi : (facultatif)";
 
 /* Contact info storing description */
 "ReportBrokenContactMeDescription" = "Si vous fournissez vos informations de contact, celles-ci seront conservées pour d’éventuels futurs rapports concernant l’indisponibilité des sites.";
@@ -293,7 +293,7 @@
 "ShieldsDefaults" = "Paramètres généraux par défaut des boucliers Growser";
 
 /* Section footer for global shields defaults */
-"ShieldsDefaultsFooter" = "Réglages par défaut des boucliers pour les nouveaux sites. La modification de ces paramètres n’affectera pas les réglages que vous avez définis pour un site en particulier.";
+"ShieldsDefaultsFooter" = "Réglages par défaut des boucliers pour les nouveaux sites. La modification de ces paramètres n'affectera pas les réglages que vous avez définis pour un site en particulier.";
 
 /* No comment provided by engineer. */
 "ShieldsDownDisclaimer" = "Vous naviguez sur ce site sans protection de confidentialité de Growser. Ne fonctionne-t-il pas correctement lorsque les boucliers sont activés ?";
@@ -320,7 +320,7 @@
 "ShredNeverDescription" = "Les données de navigation ne sont jamais broyées automatiquement";
 
 /* An option setting for automatically shredding only when the app is closed */
-"ShredOnAppClose" = "Fermeture de l’application";
+"ShredOnAppClose" = "Fermeture de l'application";
 
 /* The description for shredding when the app is closed */
 "ShredOnAppCloseDescription" = "Les données de navigation sont automatiquement broyées lorsque l'application Growser est fermée / redémarrée";
@@ -350,7 +350,7 @@
 "shredSiteSelectedTabsConfirmationMessage" = "La suppression fermera les onglets sélectionnés et effacera toutes les données du site. Cette action est irréversible.";
 
 /* A page title for the warning page that appears when http was blocked */
-"SiteIsNotSecure" = "Le site n’est pas sécurisé";
+"SiteIsNotSecure" = "Le site n'est pas sécurisé";
 
 /* No comment provided by engineer. */
 "SiteReportedBody" = "Merci d'avoir signalé aux développeurs de Growser que ce site ne fonctionne pas correctement. Nous allons faire de notre mieux pour corriger le problème !";

@@ -361,21 +361,6 @@
 /* The singular word that will be used in `manageSiteConnectionsAccount`. */
 "wallet.dappsSettingsWebsiteSingular" = "webhely";
 
-/* The message displayed when the user takes a screenshot of their dapp decrypt request. */
-"wallet.decryptMessageScreenshotDetectedMessage" = "Figyelmeztetés: Előfordulhat, hogy az üzenet képernyőképéről biztonsági másolat készül egy felhőalapú fájlszolgáltatásba, és bármely, fényképekhez hozzáféréssel rendelkező alkalmazás számára olvasható lesz. A Growser azt javasolja, hogy ne mentse el ezt a képernyőképet, és törölje a lehető leghamarabb.";
-
-/* The title of the button to approve a decrypt request from a dapps website. */
-"wallet.decryptRequestApprove" = "Engedélyezés";
-
-/* The title of the button to show the message of a decrypt request from a dapps website. */
-"wallet.decryptRequestReveal" = "Felfedés";
-
-/* A subtitle of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestSubtitle" = "Ez a DApp el szeretné olvasni az üzenetet a kérelem befejezéséhez";
-
-/* A title of the view shown over a dapps website that requests the user decrypt a message. */
-"wallet.decryptRequestTitle" = "Kérés visszafejtése";
-
 /* The default account name when adding an account and not entering a custom name. '%@' refers to a coin type and '%lld' refers to a number (for example "Ethereum Account 2") */
 "wallet.defaultAccountName" = "%1$@ %2$lld fiók";
 
@@ -546,18 +531,6 @@
 
 /* An option for the user to pick when selecting some predefined gas fee limits. The options are Low, Optimal, High and Custom */
 "wallet.gasFeePredefinedLimitOptimal" = "Optimális";
-
-/* The title of the button to approve a encryption public key request from a dapps website. */
-"wallet.getEncryptionPublicKeyRequestApprove" = "Megadás";
-
-/* The text shown beside the URL origin of a get public encryption key request from a dapp site. Ex 'https://brave.com is requesting your wallets public encryption key. If you consent to providing this key, the site will be able to compose encrypted messages to you.' */
-"wallet.getEncryptionPublicKeyRequestMessage" = "pénztárcája nyilvános titkosítási kulcsát kéri. Ha hozzájárul a kulcs megadásához, a webhely titkosított üzeneteket fog tudni írni Önnek.";
-
-/* A subtitle of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestSubtitle" = "Egy DApp az Ön nyilvános titkosítási kulcsát kéri";
-
-/* A title of the view shown over a dapps website that requests the users public encryption key. */
-"wallet.getEncryptionPublicKeyRequestTitle" = "Nyilvános titkosítási kulcs kérése";
 
 /* The title of the Help Center option inside the menu when user clicks the three dots button beside assets search button or on wallet panel. */
 "wallet.helpCenter" = "Súgó";
@@ -1515,23 +1488,34 @@
 
 /* The title for Brave Fee label in Swap. The fee percentage is displayed beside the label. */
 "wallet.braveFeeLabel" = "Growser-díj: %@";
+
 /* A disclaimer that appears at the bottom of an swap screen which discloses the fixed Brave fee included in the swap quotes. '%@' will be replaced by a percentage. For example: 'Quote includes a 0.875% Brave fee' */
 "wallet.braveSwapFeeDisclaimer" = "Az árajánlat tartalmazza a Growser %@ -os díját.";
+
 /* A warning displayed in row before the Send button in Send Crypto view when a Bitcoin asset is selected. */
 "wallet.btcOrdinalsUnsupportedWarning" = "A Growser pénztárca jelenleg nem támogatja a Bitcoin NFT-ket (ordinalsokat). Ha BTC-t küld egy olyan címről, ami ordinalsokkal rendelkezik, akkor az az ordinalsok véletlen átruházásához vezethet.";
+
 /* Title shown send address / ENS domain when requesting to do an ENS off chain lookup. */
 "wallet.ensOffchainGatewayTitle" = "A Growser támogatja a blokkláncon kívüli átjárók használatát az .eth domének feloldásához.";
+
 /* The description of the pop up when user first time open buy screen in Brave Wallet. */
 "wallet.meldTransactionPartnerDescription" = "A Growser Wallet a Meld.io segítségével különböző kriptoszolgáltatókat gyűjt össze és mutat be az Ön régiójában. Információkat osztunk meg a Meld.io-val a tranzakció teljesítéséhez, beleértve az ön pénztárcája címét és az országkódot. További információkért kérjük, olvassa el a Meld használati feltételeit.";
+
 /* The title of the alert that asks users either to enable NFT discovery or import manually. `SimpleHash` is the third-party service name, so it does not need to be translated. */
 "wallet.nftDiscoveryCalloutDescription" = "A Growser-pénztárca harmadik féltől származó szolgáltatást is használhat az NFT-k automatikus megjelenítéséhez. A Growser megosztja az Ön pénztárca-címeit a SimpleHash-sel a szolgáltatást nyújtása céljából. Tudjon meg többet.";
+
 /* The description of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertDescription" = "Az NFT el lesz távolítva a Growser pénztárcából, de a blokkláncban megmarad. Ha eltávolítja, de később meggondolja magát, ismét manuálisan kell importálnia azt.";
+
 /* The title of the alert when user attempts to remove an NFT from wallet. */
 "wallet.nftRemoveFromWalletAlertTitle" = "Eltávolítja a Growser pénztárcából?";
+
 /* The message displayed when the user takes a screenshot of their private key */
 "wallet.privateKeyScreenshotDetectedMessage" = "Figyelmeztetés: Előfordulhat, hogy a privát kulcs képernyőképéről biztonsági másolat készül egy felhőalapú fájlszolgáltatásba, és bármely, fényképekhez hozzáféréssel rendelkező alkalmazás számára olvasható lesz. A Growser azt javasolja, hogy ne mentse el ezt a képernyőképet, és törölje a lehető leghamarabb.";
+
 /* The description of where user will see once a test network has been picked in swap screen. '%@' will be replaced with a network such as 'Rinkeby Test Network' or 'Ropsten Test Network' */
 "wallet.swapCryptoUnsupportNetworkBody" = "A Growser jelenleg nem támogatja a cserét a következőn: %@. Kérjük, váltson támogatott láncra.";
+
 /* A disclaimer note shown on the Swap screen. '%@' will be replaced by a company name, ex. '0x' / 'Jupiter'. 'DEX aggregator' is a type of blockchain-based service (decentralized exchange) */
 "wallet.swapDexAggrigatorNote" = "A Growser a(z) %@-t használja DEX-gyűjtőként.";
+

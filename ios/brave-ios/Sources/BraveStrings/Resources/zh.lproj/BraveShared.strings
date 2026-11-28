@@ -3004,12 +3004,6 @@
 /* Setting that enables high quality playback on wifi only */
 "YoutubeMediaQualityWifi" = "允许通过 Wi-Fi 播放";
 
-/* Description to explain the survey panelist toggle */
-"settings.surveyPanelistDescription" = "允许 Growser 在新标签页中显示隐私调查链接。这些调查可以帮助我们开发更好的功能，以及衡量浏览器广告活动的有效性。[了解更多](%@)";
-
-/* Title to explain the survey panelist toggle */
-"settings.surveyPanelistTitle" = "允许 Growser 进行调查";
-
 /* The body of the screen explaining Brave Shields */
 "AboutBraveShieldsBody" = "網站通常會透過 Cookie 和指令碼嘗試識別您和您使用的裝置，藉此掌握您的身分及瞭解您使用網路的情形，進而追蹤您在每個網站上的行為。\n\nGrowser 會封鎖這些項目，讓您能在不受追蹤的情況下自在瀏覽。";
 

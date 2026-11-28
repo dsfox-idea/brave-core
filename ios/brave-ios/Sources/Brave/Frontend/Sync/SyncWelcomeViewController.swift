@@ -320,10 +320,7 @@ class SyncWelcomeViewController: SyncViewController {
 
   @objc
   private func onSyncInternalsAction() {
-    let syncInternalsController = ChromeWebUIController(
-      braveCore: braveCore,
-      isPrivateBrowsing: false
-    ).then {
+    let syncInternalsController = ChromeWebUIController(profile: braveCore.profile).then {
       $0.title = Strings.Sync.internalsTitle
       // Growser-321: our WebUI scheme, not Brave's.
       $0.webView.load(URLRequest(url: URL(string: "\(URL.webUI.scheme)://sync-internals")!))

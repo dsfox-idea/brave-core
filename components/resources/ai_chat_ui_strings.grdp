@@ -640,7 +640,7 @@
     Search • Tools
   </message>
   <message name="IDS_CHAT_UI_CHAT_CLAUDE_OPUS_SUBTITLE" desc="A description for claude-opus model" formatter_data="webui=AiChat">
-    Search • Vision
+    Search • Vision • Tools
   </message>
   <message name="IDS_CHAT_UI_CHAT_BRAVE_SUMMARY_SUBTITLE" desc="A description for ocelot model" formatter_data="webui=AiChat">
     Summaries • Fast
@@ -822,6 +822,9 @@
   <message name="IDS_CHAT_UI_WORKSPACE_FILE_LIGHTBOX_OPEN_BUTTON_LABEL" desc="Button label in the workspace file viewer to open the file being previewed in the current browser tab" formatter_data="webui=AiChat">
     Open in tab
   </message>
+  <message name="IDS_CHAT_UI_WORKSPACE_FILE_LIGHTBOX_DOWNLOAD_BUTTON_LABEL" desc="Button label in the workspace file viewer to download every file in the workspace as a zip archive" formatter_data="webui=AiChat">
+    Download all files
+  </message>
   <message name="IDS_AI_CHAT_CURRENT_TAB_CONTENTS_BUTTON_LABEL" desc="The button label for current tab contents" formatter_data="webui=AiChat">
     Current tab contents
   </message>
@@ -941,6 +944,9 @@
   </message>
   <message name="IDS_CHAT_UI_CONTENT_AGENT_WARNING_TEXT" desc="Warning message for content agent" formatter_data="webui=AiChat">
     Enabling AI to browse automatically for you may cause harmful, unintended consequences for your privacy, finances, and online communications. <ph name="LINK_BEFORE">$1</ph>Learn more<ph name="LINK_AFTER">/$1</ph>
+  </message>
+  <message name="IDS_CHAT_UI_CONTENT_AGENT_CONTAINER_NAME" desc="Name of the container that keeps the AI's browsing for a conversation separate from the user's own cookies and site data. Shown in the tooltip and hover card of a tab the AI opened.">
+    Leo AI browsing
   </message>
   <message name="IDS_CHAT_UI_PERMISSION_CHALLENGE_HEADER" desc="Heading for permission challenge" formatter_data="webui=AiChat">
     Security warning

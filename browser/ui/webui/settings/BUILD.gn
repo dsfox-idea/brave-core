@@ -24,6 +24,7 @@ source_set("unit_tests") {
       "//brave/browser/ui",
       "//brave/components/brave_shields/core/common",
       "//brave/components/resources:strings_grit",
+      "//brave/components/safebrowsing:buildflags",  # Growser-424
       "//chrome/browser",
       "//chrome/browser/regional_capabilities",
       "//chrome/browser/search_engines",

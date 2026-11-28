@@ -12,6 +12,7 @@ brave_browser_ephemeral_storage_sources = [
   "//brave/browser/ephemeral_storage/browsing_history_cleaner.h",
   "//brave/browser/ephemeral_storage/ephemeral_storage_service_factory.cc",
   "//brave/browser/ephemeral_storage/ephemeral_storage_service_factory.h",
+  "//brave/browser/ephemeral_storage/ephemeral_storage_session_restore_helpers.cc",
   "//brave/browser/ephemeral_storage/ephemeral_storage_tab_helper.cc",
   "//brave/browser/ephemeral_storage/ephemeral_storage_tab_helper.h",
   "//brave/browser/ephemeral_storage/tld_ephemeral_lifetime.cc",
@@ -30,6 +31,8 @@ brave_browser_ephemeral_storage_deps = [
 ]
 
 if (!is_android) {
-  brave_browser_ephemeral_storage_deps +=
-      [ "//chrome/browser/ui:browser_manager_service" ]
+  brave_browser_ephemeral_storage_deps += [
+    "//brave/browser/ui/tabs:tabs_public",
+    "//chrome/browser/ui:browser_manager_service",
+  ]
 }

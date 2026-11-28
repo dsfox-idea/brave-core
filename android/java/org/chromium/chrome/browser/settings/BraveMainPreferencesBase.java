@@ -47,6 +47,7 @@ import org.chromium.chrome.browser.search_engines.TemplateUrlServiceFactory;
 import org.chromium.chrome.browser.settings.search.ChromeBaseSearchIndexProvider;
 import org.chromium.chrome.browser.tasks.tab_management.BraveTabUiFeatureUtilities;
 import org.chromium.chrome.browser.toolbar.bottom.BottomToolbarConfiguration;
+import org.chromium.chrome.browser.ui.bottombar.BottomBarConfigUtils;
 import org.chromium.chrome.browser.widget.quickactionsearchandbookmark.utils.BraveSearchWidgetUtils;
 import org.chromium.components.brave_account.BraveAccountFeatures;
 import org.chromium.components.browser_ui.settings.ChromeBasePreference;
@@ -383,10 +384,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         }
         setPreferenceOrder(PREF_ABOUT_CHROME, ++aboutSectionOrder);
 
-        // We don't have home button on address bar at the moment.
-        if (!DeviceFormFactor.isTablet()
-                && !BottomToolbarConfiguration.isBraveBottomControlsEnabled()
-                && BottomToolbarConfiguration.isToolbarTopAnchored()) {
+        if (!shouldShowHomepagePreference()) {
             removePreferenceIfPresent(MainSettings.PREF_HOMEPAGE);
         }
 
@@ -397,6 +395,17 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         removePreferenceIfPresent(MainSettings.PREF_APPEARANCE);
 
         resortPreferenceScreenChildren();
+    }
+
+    /** Whether any toolbar carries a home button, which the homepage setting applies to. */
+    @VisibleForTesting
+    static boolean shouldShowHomepagePreference() {
+        // We don't have home button on address bar at the moment. The bottom bar always carries
+        // one, either itself or in the top toolbar.
+        return DeviceFormFactor.isTablet()
+                || BottomToolbarConfiguration.isBraveBottomControlsEnabled()
+                || BottomBarConfigUtils.isBottomBarEnabled(ContextUtils.getApplicationContext())
+                || BottomToolbarConfiguration.isToolbarBottomAnchored();
     }
 
     // PreferenceGroup (with orderingFromXml=false) only re-sorts its children list when

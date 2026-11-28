@@ -171,6 +171,7 @@ source_set("browser_tests") {
     "//brave/components/brave_news/common/buildflags",
     "//brave/components/brave_talk/buildflags",
     "//brave/components/brave_wallet/common/buildflags",
+    "//brave/components/constants",
 
     # Growser-148
     "//brave/components/containers/core/browser:test_support",

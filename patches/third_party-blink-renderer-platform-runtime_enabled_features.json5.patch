@@ -1,67 +1,89 @@
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f94e7dab0 100644
+index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..1813f3d93a70fb576ae11cfaf2b2174aad7acf15 100644
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-@@ -319,6 +319,7 @@
+@@ -185,6 +185,14 @@
+       default: "enabled_or_overridden",
+     },
+ 
++    // Brave: the base::Feature has a default state Brave overrides at
++    // compile time, so it is reported as overridden and its state is
++    // always copied into the flag.
++    brave_base_feature_overridden: {
++      default: false,
++      value_type: "bool",
++    },
++
+     // browser_process_read_access indicates the runtime feature state should be
+     // readable in the browserprocess via RuntimeFeatureStateReadContext.
+     // TODO(crbug.com/1377000): this feature does not support origin trial
+@@ -319,6 +327,8 @@
      {
        // Interest Group JS API/runtimeflag.
        name: "AdInterestGroupAPI",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        origin_trial_feature_name: "AdInterestGroupAPI",
        implied_by: ["Fledge", "Parakeet"],
        public: true,
-@@ -457,6 +458,7 @@
+@@ -457,6 +467,8 @@
      },
      {
        name: "AIPromptAPI",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        public: true,
        status: {
          "Win": "stable",
-@@ -484,6 +486,7 @@
+@@ -484,6 +496,8 @@
      },
      {
        name: "AIPromptAPIMultimodalInput",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        status: {
          "Win": "stable",
          "Mac": "stable",
-@@ -538,7 +541,7 @@
+@@ -538,7 +552,8 @@
        origin_trial_feature_name: "AIProofreaderAPI",
        origin_trial_os: ["win", "mac", "linux", "chromeos"],
        origin_trial_allows_third_party: true,
 -      base_feature_status: "enabled",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        copied_from_base_feature_if: "overridden",
      },
      {
-@@ -553,7 +556,7 @@
+@@ -553,7 +568,8 @@
        origin_trial_feature_name: "AIRewriterAPI",
        origin_trial_os: ["win", "mac", "linux", "chromeos"],
        origin_trial_allows_third_party: true,
 -      base_feature_status: "enabled",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        copied_from_base_feature_if: "overridden",
      },
      {
-@@ -562,6 +565,7 @@
+@@ -562,6 +578,8 @@
      },
      {
        name: "AISummarizationAPI",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        status: {
          "Win": "stable",
          "Mac": "stable",
-@@ -596,7 +600,7 @@
+@@ -596,7 +614,8 @@
        origin_trial_feature_name: "AIWriterAPI",
        origin_trial_os: ["win", "mac", "linux", "chromeos"],
        origin_trial_allows_third_party: true,
 -      base_feature_status: "enabled",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        copied_from_base_feature_if: "overridden",
      },
      {
-@@ -1423,7 +1427,7 @@
+@@ -1423,7 +1442,7 @@
        // objects that live on the compositor thread.
        // [1] https://drafts.csswg.org/css-animations-2/#timeline-triggers
        name: "CompositorTimelineTrigger",
@@ -70,33 +92,36 @@ index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f
      },
      {
        name: "CompressionDictionaryTransport",
-@@ -1501,6 +1505,7 @@
+@@ -1501,6 +1520,8 @@
        // https://github.com/WICG/controlled-frame/blob/main/README.md for more
        // info.
        name: "ControlledFrame",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        public: true,
        status: "stable",
      },
-@@ -2954,6 +2959,7 @@
+@@ -2954,6 +2975,8 @@
      },
      {
        name: "ExtensionScriptTagging",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        public: true,
        status: "stable",
        base_feature: "ExtensionScriptTagging",
-@@ -3075,7 +3081,8 @@
+@@ -3075,7 +3098,9 @@
      },
      {
        name: "FencedFrames",
 -      base_feature: "none",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
 +      base_feature: "FencedFramesRuntime",
        // This helps enable and expose the <fencedframe> element, but note that
        // blink::features::kFencedFrames must be enabled as well, as we require
        // the support of the browser process to fully enable the feature.
-@@ -3164,6 +3171,7 @@
+@@ -3164,6 +3189,7 @@
      {
        // In-development features for the File System Access API.
        name: "FileSystemAccessAPIExperimental",
@@ -104,7 +129,7 @@ index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f
        status: "experimental",
      },
      {
-@@ -3178,6 +3186,7 @@
+@@ -3178,6 +3204,7 @@
      {
        // Non-OPFS File System Access API.
        name: "FileSystemAccessLocal",
@@ -112,24 +137,26 @@ index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f
        status: {"default": "stable"},
      },
      {
-@@ -3305,6 +3314,7 @@
+@@ -3305,6 +3332,8 @@
      },
      {
        name: "Fledge",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        public: true,
      },
      {
-@@ -4103,7 +4113,7 @@
+@@ -4103,7 +4132,8 @@
          "Android": "stable",
          "default": "",
        },
 -      base_feature_status: "enabled",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        copied_from_base_feature_if: "overridden",
      },
      {
-@@ -4494,6 +4504,7 @@
+@@ -4494,6 +4524,7 @@
      // "experimental" is the support on other platforms.
      {
        name: "MiddleClickAutoscroll",
@@ -137,39 +164,53 @@ index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f
        status: "test",
      },
      // Killswitch for crbug.com/40062462 fix.
-@@ -5021,6 +5032,7 @@
+@@ -5021,6 +5052,8 @@
      {
        // PARAKEET ad serving runtime flag/JS API.
        name: "Parakeet",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        origin_trial_feature_name: "Parakeet",
      },
      {
-@@ -5241,6 +5253,7 @@
+@@ -5241,6 +5274,8 @@
        //
        // It also has some feature params defined throughout the codebase.
        name: "Prerender2",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        status: "stable",
      },
      {
-@@ -5448,6 +5461,7 @@
+@@ -5448,6 +5483,8 @@
      // but we still keep this flag for future phase tests.
      {
        name: "ReduceUserAgentMinorVersion",
-+      base_feature_status: "enabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "enabled",
        status: "stable",
      },
      {
-@@ -7194,6 +7208,7 @@
+@@ -7017,7 +7054,8 @@
+         "ChromeOS": "stable",
+         "default": "",
+       },
+-      base_feature_status: "enabled",
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
+       copied_from_base_feature_if: "overridden",
+     },
+     {
+@@ -7194,6 +7232,8 @@
      },
      {
        name: "UserMediaElement",
-+      base_feature_status: "disabled",  // feature state is enforced via plaster rewrite.
++      brave_base_feature_overridden: true,
++      base_feature_status: "disabled",
        status: "stable",
        public: true,
      },
-@@ -8066,7 +8081,7 @@
+@@ -8066,7 +8106,7 @@
        // with its responseXML document.
        // https://crbug.com/466303347
        name: "XMLRustForNonXslt",
@@ -178,7 +219,7 @@ index 5730001e65b1fcdd345bd1f5220ab6ba36b2d15c..8ef35f4cfdb19700cacc75911a0aca9f
      },
      {
        name: "XMLSerializerConsistentDefaultNsDeclMatching",
-@@ -8098,5 +8113,10 @@
+@@ -8098,5 +8138,10 @@
        // crbug.com/435623334.
        name: "XSLTSpecialTrial",
      },
