@@ -78,95 +78,95 @@
     }
   },
   "semantic": {
-    "button/background": {
+    "button-background": {
       "light": 40,
       "dark": 80
     },
-    "container/interactive": {
+    "container-interactive": {
       "light": 95,
       "dark": 15
     },
-    "divider/interactive": {
+    "divider-interactive": {
       "light": 80,
       "dark": 30
     },
-    "icon/interactive": {
+    "icon-interactive": {
       "light": 40,
       "dark": 80
     },
-    "primary/10": {
+    "primary-10": {
       "light": 95,
       "dark": 15
     },
-    "primary/20": {
+    "primary-20": {
       "light": 90,
       "dark": 25
     },
-    "primary/30": {
+    "primary-30": {
       "light": 60,
       "dark": 40
     },
-    "primary/40": {
+    "primary-40": {
       "light": 50,
       "dark": 50
     },
-    "primary/5": {
+    "primary-5": {
       "light": 98,
       "dark": 5
     },
-    "primary/50": {
+    "primary-50": {
       "light": 40,
       "dark": 60
     },
-    "primary/60": {
+    "primary-60": {
       "light": 25,
       "dark": 80
     },
-    "primary/70": {
+    "primary-70": {
       "light": 10,
       "dark": 95
     },
-    "schemes/inverse-primary": {
+    "schemes-inverse-primary": {
       "light": 80,
       "dark": 40
     },
-    "schemes/on-primary": {
+    "schemes-on-primary": {
       "light": 100,
       "dark": 20
     },
-    "schemes/on-primary-container": {
+    "schemes-on-primary-container": {
       "light": 10,
       "dark": 90
     },
-    "schemes/on-primary-fixed": {
+    "schemes-on-primary-fixed": {
       "light": 10,
       "dark": 10
     },
-    "schemes/on-primary-fixed-variant": {
+    "schemes-on-primary-fixed-variant": {
       "light": 30,
       "dark": 30
     },
-    "schemes/primary": {
+    "schemes-primary": {
       "light": 40,
       "dark": 80
     },
-    "schemes/primary-container": {
+    "schemes-primary-container": {
       "light": 90,
       "dark": 30
     },
-    "schemes/primary-fixed": {
+    "schemes-primary-fixed": {
       "light": 90,
       "dark": 90
     },
-    "schemes/primary-fixed-dim": {
+    "schemes-primary-fixed-dim": {
       "light": 80,
       "dark": 80
     },
-    "schemes/surface-tint": {
+    "schemes-surface-tint": {
       "light": 40,
       "dark": 80
     },
-    "text/interactive": {
+    "text-interactive": {
       "light": 40,
       "dark": 80
     }
