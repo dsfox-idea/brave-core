@@ -2,7 +2,7 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="gu">
 <translation id="1569387923882100876">કનેક્ટ કરેલ ઉપકરણ</translation>
-<translation id="852740676285943527">ઉપકરણો માટે સ્કેન કરવા Brave ને સ્થાન ઍક્સેસની જરૂર છે. સ્થાન ઍક્સેસ, <ph name="BEGIN_LINK"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK"/>.</translation>
+<translation id="852740676285943527">ઉપકરણો માટે સ્કેન કરવા Growser ને સ્થાન ઍક્સેસની જરૂર છે. સ્થાન ઍક્સેસ, <ph name="BEGIN_LINK"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK"/>.</translation>
 <translation id="1769234867324334094"><ph name="APP_NAME"/>ને આ સાઇટ માટે તમારા કૅમેરાના ઍક્સેસની પરવાનગી જરૂરી છે.</translation>
 <translation id="1993768208584545658"><ph name="SITE"/>, જોડી કરવા માગે છે</translation>
 <translation id="2077832278056815832">બીજી ઍપના બધા બબલ અથવા ઓવરલે બંધ કરો. પછી, ફરી પ્રયાસ કરો.</translation>
@@ -15,13 +15,13 @@
 <translation id="4915549754973153784">ઉપકરણોને સ્કેન કરતી વખતે <ph name="BEGIN_LINK"/>સહાય મેળવો<ph name="END_LINK"/>…</translation>
 <translation id="4925793601605263825"><ph name="APP_NAME"/>ને આ સાઇટ માટે તમારા માઇક્રોફોનના ઍક્સેસની પરવાનગી જરૂરી છે.</translation>
 <translation id="5230560987958996918"><ph name="SITE"/> નજીકના બ્લૂટૂથ ડિવાઇસ માટે સ્કૅન કરવા માગે છે. નીચે મુજબના ડિવાઇસ મળ્યા છે:</translation>
-<translation id="2367014990350929709">ઉપકરણો માટે સ્કેન કરવા Brave ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK1"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK1"/>. સ્થાન ઍક્સેસ પણ <ph name="BEGIN_LINK2"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK2"/>.</translation>
+<translation id="2367014990350929709">ઉપકરણો માટે સ્કેન કરવા Growser ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK1"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK1"/>. સ્થાન ઍક્સેસ પણ <ph name="BEGIN_LINK2"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK2"/>.</translation>
 <translation id="5817918615728894473">જોડી કરો</translation>
-<translation id="998321811308652668">Brave, Bluetooth એડેપ્ટરને ચાલુ કરવામાં અસમર્થ છે</translation>
+<translation id="998321811308652668">Growser, Bluetooth એડેપ્ટરને ચાલુ કરવામાં અસમર્થ છે</translation>
 <translation id="5860491529813859533">ચાલુ કરો</translation>
 <translation id="6049776452963514597"><ph name="APP_NAME"/>ને આ સાઇટ માટે તમારા કૅમેરા અને માઇક્રોફોનના ઍક્સેસની પરવાનગી જરૂરી છે.</translation>
 <translation id="6092062101542170135">ચાલુ રાખવા માટે, Android સેટિંગમાં NFC ચાલુ કરો</translation>
-<translation id="8428644385678426438">ઉપકરણો માટે સ્કેન કરવા માટે Brave ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK"/></translation>
+<translation id="8428644385678426438">ઉપકરણો માટે સ્કેન કરવા માટે Growser ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK"/></translation>
 <translation id="7146360184282545445">તમારા આસપાસનો 3D નકશો બનાવવા માટે, <ph name="APP_NAME"/>ને તમારા કૅમેરાના ઍક્સેસની પરવાનગી જરૂરી છે.</translation>
 <translation id="7624880197989616768"><ph name="BEGIN_LINK1"/>સહાય મેળવો<ph name="END_LINK1"/> અથવા <ph name="BEGIN_LINK2"/>ફરીથી સ્કેન કરો<ph name="END_LINK2"/></translation>
 <translation id="7658239707568436148">રદ કરો</translation>
@@ -30,4 +30,9 @@
 <translation id="8368027906805972958">અજાણ્યું અથવા અસમર્થિત ડિવાઇસ (<ph name="DEVICE_ID"/>)</translation>
 <translation id="8687353297350450808">{N_BARS,plural, =1{સિગ્નલની ક્ષમતાનું સ્તર: # બાર}one{સિગ્નલની ક્ષમતાનું સ્તર: # બાર}other{સિગ્નલની ક્ષમતાનું સ્તર: # બાર}}</translation>
 <translation id="9133703968756164531"><ph name="ITEM_NAME"/> (<ph name="ITEM_ID"/>)</translation>
+<translation id="8055797943769745724">ઉપકરણો માટે સ્કેન કરવા Growser ને સ્થાન ઍક્સેસની જરૂર છે. સ્થાન ઍક્સેસ, <ph name="BEGIN_LINK"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK"/>.</translation>
+<translation id="6170027986123777191">ઉપકરણો માટે સ્કેન કરવા Growser ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK1"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK1"/>. સ્થાન ઍક્સેસ પણ <ph name="BEGIN_LINK2"/>આ ઉપકરણ માટે બંધ કરેલ છે<ph name="END_LINK2"/>.</translation>
+<translation id="6567470543074999644">Braveને નજીકના ડિવાઇસને સ્કૅન કરવા માટે પરવાનગીની જરૂર પડે છે. <ph name="BEGIN_LINK"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK"/>.</translation>
+<translation id="3838593274614067073">ઉપકરણો માટે સ્કેન કરવા માટે Growser ને સ્થાન ઍક્સેસની જરૂર છે. <ph name="BEGIN_LINK"/>પરવાનગીઓ અપડેટ કરો<ph name="END_LINK"/></translation>
+<translation id="5797393553452374646">Growser, Bluetooth એડેપ્ટરને ચાલુ કરવામાં અસમર્થ છે</translation>
 </translationbundle>
