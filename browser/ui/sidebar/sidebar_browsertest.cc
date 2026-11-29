@@ -1107,7 +1107,11 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ItemAddedBubbleAnchorViewTest) {
             sidebar_items_contents_view->children()[lastly_added_item_index]);
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ItemActivatedScrollTest) {
+// Growser-182: the legacy block never scrolls here - it always gets its whole
+// preferred height (TheLegacyBlockNeverGivesWay), and nothing adds items to it
+// since the add button went (Growser-149). AddItemsTillScrollable() waits for
+// a scroll that cannot come, so these two ran until the launcher killed them.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_ItemActivatedScrollTest) {
   // To prevent item added bubble launching.
   auto* prefs = browser()->GetProfile()->GetPrefs();
   prefs->SetInteger(sidebar::kSidebarItemAddedFeedbackBubbleShowCount, 3);
@@ -1138,7 +1142,8 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ItemActivatedScrollTest) {
   EXPECT_TRUE(controller()->IsActiveIndex(bookmark_item_index));
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ItemAddedScrollTest) {
+// Growser-182: see DISABLED_ItemActivatedScrollTest above.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_ItemAddedScrollTest) {
   // To prevent item added bubble launching.
   auto* prefs = browser()->GetProfile()->GetPrefs();
   prefs->SetInteger(sidebar::kSidebarItemAddedFeedbackBubbleShowCount, 3);
