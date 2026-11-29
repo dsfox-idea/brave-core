@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/strings/strcat.h"
+#include "chrome/updater/updater_branding.h"  // Growser-424
 #include "chrome/updater/updater_scope.h"
 #include "chrome/updater/util/util.h"
 #include "chrome/updater/win/user_info.h"
@@ -25,7 +26,9 @@ std::wstring GetLegacyShutdownEventName(UpdaterScope scope) {
   if (!IsSystemInstall(scope)) {
     GetProcessUser(nullptr, nullptr, &user_sid);
   }
-  return base::StrCat({L"Global\\BraveSoftware", user_sid, kShutdownEvent});
+  // Growser-424: our company name, not Brave's - we have no Omaha 3 to reach.
+  return base::StrCat(
+      {L"Global\\" COMPANY_SHORTNAME_STRING, user_sid, kShutdownEvent});
 }
 
 }  // namespace updater

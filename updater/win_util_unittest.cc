@@ -9,6 +9,7 @@
 
 #include "base/functional/callback_helpers.h"
 #include "base/win/scoped_handle.h"
+#include "chrome/updater/updater_branding.h"  // Growser-424
 #include "chrome/updater/updater_scope.h"
 #include "chrome/updater/win/user_info.h"
 #include "chrome/updater/win/win_constants.h"
@@ -17,16 +18,24 @@
 namespace updater {
 
 // Mirrors GetNamedObjectAttributes in omaha/base/utils.cc of our Omaha 3 fork.
+// Growser-424: the same scheme under our company name and our own event GUID,
+// so it can never be Brave's event.
 TEST(WinUtil, LegacyShutdownEventNameMatchesOmaha3) {
+  const std::wstring prefix = L"Global\\" COMPANY_SHORTNAME_STRING;  // Growser-424
+  const std::wstring brave = L"Global\\BraveSoftware";               // Growser-424
   const std::wstring guid = L"{4613C8D6-D26E-4F10-B494-72CFF6F0BF0B}";
   EXPECT_EQ(GetLegacyShutdownEventName(UpdaterScope::kSystem),
-            L"Global\\BraveSoftware" + guid);
+            prefix + kShutdownEvent);                                 // Growser-424
+  EXPECT_NE(GetLegacyShutdownEventName(UpdaterScope::kSystem),        // Growser-424
+            brave + guid);
 
   std::wstring sid;
   ASSERT_HRESULT_SUCCEEDED(GetProcessUser(nullptr, nullptr, &sid));
   ASSERT_FALSE(sid.empty());
   EXPECT_EQ(GetLegacyShutdownEventName(UpdaterScope::kUser),
-            L"Global\\BraveSoftware" + sid + guid);
+            prefix + sid + kShutdownEvent);                           // Growser-424
+  EXPECT_NE(GetLegacyShutdownEventName(UpdaterScope::kUser),          // Growser-424
+            brave + sid + guid);
 }
 
 // Opens the event like GoopdateImpl::IsShutdownEventSet in our Omaha 3 fork.
