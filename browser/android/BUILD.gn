@@ -109,7 +109,6 @@ source_set("tabs_impl") {
     "//brave/browser/image_metadata_stripper",
     "//brave/browser/misc_metrics:misc_metrics_impl",
     "//brave/browser/serp_metrics",
-    "//brave/components/ai_chat/content/browser",
     "//brave/components/brave_ads/buildflags",
     "//brave/components/ai_chat/core/common/buildflags",
     "//brave/components/brave_news/common/buildflags",
@@ -163,6 +162,10 @@ source_set("tabs_impl") {
 
   # Growser-261: as browser/ui/tabs/BUILD.gn does for the desktop twin.
   if (enable_ai_chat) {
-    deps += [ "//brave/browser/ai_chat" ]
+    deps += [
+      "//brave/browser/ai_chat",
+      # Growser-424: 1.101 added it unconditionally; it asserts enable_ai_chat.
+      "//brave/components/ai_chat/content/browser",
+    ]
   }
 }
