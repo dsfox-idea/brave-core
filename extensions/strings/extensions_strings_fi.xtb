@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Ota sovellus käyttöön</translation>
 <translation id="2350172092385603347">Lokalisaatiota käytetään, mutta default_locale ei ole määritetty luettelossa.</translation>
 <translation id="2576842806987913196">Tämän niminen CRX-tiedosto on jo olemassa.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Ota uudelleen käyttöön</translation>
 <translation id="2743583586211388067">Pääsy tähän laajennukseen on estetty organisaation laajennusriskikäytännön mukaisesti.</translation>
 <translation id="2766161002040448006">Pyydä lupaa vanhemmilta</translation>
@@ -51,7 +51,7 @@
 <translation id="3144135466825225871">CRX-tiedoston korvaaminen epäonnistui. Tarkista, onko tiedosto käytössä.</translation>
 <translation id="3163201441334626963">Tuntematon tuote <ph name="PRODUCT_ID"/> toimittajalta <ph name="VENDOR_ID"/></translation>
 <translation id="3174723475300476613">Organisaatio on estänyt pääsyn tähän laajennukseen.</translation>
-<translation id="3242289508736283383">Sovellukset, joilla on manifestiattribuutti kiosk_only, täytyy asentaa Brave-käyttöjärjestelmän kioskitilassa.</translation>
+<translation id="3242289508736283383">Sovellukset, joilla on manifestiattribuutti kiosk_only, täytyy asentaa Growser-käyttöjärjestelmän kioskitilassa.</translation>
 <translation id="3364986687961713424">Järjestelmänvalvojalta: <ph name="ADMIN_MESSAGE"/></translation>
 <translation id="3393440416772303020"><ph name="PRODUCT_NAME"/> (sarjanumero <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="3466070586188012397"><ph name="PRODUCT_NAME"/> toimittajalta <ph name="VENDOR_ID"/> (sarjanumero <ph name="SERIAL_NUMBER"/>)</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Laajennus edellyttää sovellusliittymän <ph name="IMPORT_NAME"/> vähimmäisversiota <ph name="IMPORT_VERSION"/>, mutta asennettuna on vain versio <ph name="INSTALLED_VERSION"/>.</translation>
 <translation id="4660476621274971848">Versiota <ph name="EXPECTED_VERSION"/> odotettiin, mutta versio oli <ph name="NEW_ID"/>.</translation>
 <translation id="471800408830181311">Yksityisen avaimen tulostus ei onnistunut.</translation>
-<translation id="5792597703870189834">Pakettia ei voi asentaa, koska apuohjelmaprosessi kaatui. Käynnistä Brave uudelleen ja yritä uudelleen.</translation>
+<translation id="5792597703870189834">Pakettia ei voi asentaa, koska apuohjelmaprosessi kaatui. Käynnistä Growser uudelleen ja yritä uudelleen.</translation>
 <translation id="4988792151665380515">Julkisen avaimen vienti epäonnistui.</translation>
 <translation id="501057610015570208">Sovellukset, joilla on luetteloattribuutti kiosk_only, täytyy asentaa ChromeOS Flexin kioskitilassa.</translation>
 <translation id="5026754133087629784">Verkkonäkymä: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -150,5 +150,5 @@
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="4498223799912841817">Poista Braveista</translation>
 <translation id="8906430058482307525"><ph name="EXTENSION_NAME"/> on Braven haitalliseksi merkitsemä, joten sen asennus on estetty.</translation>
-<translation id="271044259660270316">Pakettia ei voi asentaa, koska apuohjelmaprosessi kaatui. Käynnistä Brave uudelleen ja yritä uudelleen.</translation>
+<translation id="271044259660270316">Pakettia ei voi asentaa, koska apuohjelmaprosessi kaatui. Käynnistä Growser uudelleen ja yritä uudelleen.</translation>
 </translationbundle>

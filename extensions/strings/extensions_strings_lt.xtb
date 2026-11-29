@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="lt">
 <translation id="10146536653536065">Įdiegti „<ph name="EXTENSION_NAME"/>“?</translation>
-<translation id="6654312501894761082">Kita kompiuterio programa pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Brave“.
+<translation id="6654312501894761082">Kita kompiuterio programa pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Įgalinti temą</translation>
 <translation id="1135328998467923690">Paketas netinkamas: „<ph name="ERROR_CODE"/>“.</translation>
 <translation id="1140871961407805696">Nukreiptas į aplinką</translation>
-<translation id="7813580490378477695">„<ph name="PARTNER_NAME"/>“ pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Brave“.
+<translation id="7813580490378477695">„<ph name="PARTNER_NAME"/>“ pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Nepavyko eksportuoti privačiojo rakto.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Siųsti</translation>
 <translation id="1485015260175968628">Dabar leidžiama:</translation>
 <translation id="1556537182262721003">Nepavyko perkelti plėtinio katalogo į profilį.</translation>
-<translation id="3225882094369124157">Kita kompiuterio programa pridėjo temą, kuri gali pakeisti, kaip veikia „Brave“.
+<translation id="3225882094369124157">Kita kompiuterio programa pridėjo temą, kuri gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Nepavyko įkelti scenarijaus „css“ failo „<ph name="RELATIVE_PATH"/>“.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Įgalinti programą</translation>
 <translation id="2350172092385603347">Naudotas lokalizavimas, bet deklaracijoje nenurodyta numatytoji lokalė.</translation>
 <translation id="2576842806987913196">CRX failas tokiu pavadinimu jau yra.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Iš naujo įgalinti</translation>
 <translation id="2743583586211388067">Prieiga prie šio plėtinio blokuojama pagal organizacijos plėtinių rizikos politiką.</translation>
 <translation id="2766161002040448006">Paprašyti vieno iš tėvų</translation>
@@ -51,7 +51,7 @@
 <translation id="3144135466825225871">Nepavyko pakeisti CRX failo. Patikrinkite, ar failas naudojamas.</translation>
 <translation id="3163201441334626963">Nežinomas produktas „<ph name="PRODUCT_ID"/>“ iš teikėjo „<ph name="VENDOR_ID"/>“</translation>
 <translation id="3174723475300476613">Prieigą prie šio plėtinio užblokavo jūsų organizacija.</translation>
-<translation id="3242289508736283383">Programa su aprašo atributu „kiosk_only“ turi būti įdiegta „Brave“ OS viešojo terminalo režimu</translation>
+<translation id="3242289508736283383">Programa su aprašo atributu „kiosk_only“ turi būti įdiegta „Growser“ OS viešojo terminalo režimu</translation>
 <translation id="3364986687961713424">Iš administratoriaus: <ph name="ADMIN_MESSAGE"/></translation>
 <translation id="3393440416772303020">„<ph name="PRODUCT_NAME"/>“ (serijos numeris: <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="3466070586188012397">„<ph name="PRODUCT_NAME"/>“ iš teikėjo „<ph name="VENDOR_ID"/>“ (serijos numeris: <ph name="SERIAL_NUMBER"/>)</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Norint naudoti plėtinį reikalinga bent <ph name="IMPORT_VERSION"/> versijos „<ph name="IMPORT_NAME"/>“, bet įdiegta tik <ph name="INSTALLED_VERSION"/> versija</translation>
 <translation id="4660476621274971848">Versija turėjo būti <ph name="EXPECTED_VERSION"/>, o buvo pateikta <ph name="NEW_ID"/></translation>
 <translation id="471800408830181311">Privačiojo rakto išvestis nepavyko.</translation>
-<translation id="5792597703870189834">Nepavyko įdiegti paketo, nes užstrigo priemonės procesas. Bandykite iš naujo paleisti „Brave“ ir bandykite dar kartą.</translation>
+<translation id="5792597703870189834">Nepavyko įdiegti paketo, nes užstrigo priemonės procesas. Bandykite iš naujo paleisti „Growser“ ir bandykite dar kartą.</translation>
 <translation id="4988792151665380515">Nepavyko eksportuoti viešojo rakto.</translation>
 <translation id="501057610015570208">Programa su aprašo atributu „kiosk_only“ turi būti įdiegta „ChromeOS Flex“ viešojo terminalo režimu</translation>
 <translation id="5026754133087629784">Žiniatinklio rodinys: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">Naujausia „<ph name="EXTENSION_NAME"/>“ versija buvo išjungta, nes jai reikia daugiau leidimų.</translation>
 <translation id="5242724311594467048">Įgalinti „<ph name="EXTENSION_NAME"/>“?</translation>
 <translation id="5356315618422219272">Programų rodinys: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Pašalinti iš „Brave“</translation>
+<translation id="5267531627648004734">Pašalinti iš „Growser“</translation>
 <translation id="5456409301717116725">Šiame plėtinyje yra rakto failas „<ph name="KEY_PATH"/>“. Neturėtumėte to daryti.</translation>
 <translation id="5485102783864353244">Pridėti programą</translation>
 <translation id="5486326529110362464">Turi būti privačiojo rakto įvesties vertė.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">Šio įrenginio administratorius reikalauja, kad „<ph name="EXTENSION_NAME"/>“ plėtinys būtų įdiegtas. Jo negalima pašalinti.</translation>
 <translation id="6027032947578871493">Nežinomas produktas „<ph name="PRODUCT_ID"/>“ iš „<ph name="VENDOR_NAME"/>“ (serijos numeris: <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721">„<ph name="PRODUCT_NAME"/>“ iš teikėjo „<ph name="VENDOR_ID"/>“</translation>
-<translation id="3038354906709778538">Kita kompiuterio programa pridėjo programą, kuri gali pakeisti, kaip veikia „Brave“.
+<translation id="3038354906709778538">Kita kompiuterio programa pridėjo programą, kuri gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Klaida įkeliant plėtinį</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Patvirtinti</translation>
 <translation id="8035920974645200807">Nukreiptas į naudotoją</translation>
 <translation id="8047248493720652249">Šiam plėtiniui nepavyko pavadinti atsisiuntimo „<ph name="ATTEMPTED_FILENAME"/>“, nes kitas plėtinys („<ph name="EXTENSION_NAME"/>“) nustatė kitokį failo pavadinimą – „<ph name="ACTUAL_FILENAME"/>“.</translation>
-<translation id="3009487527589249344">„Brave“ pažymėjo plėtinį „<ph name="EXTENSION_NAME"/>“ kaip kenkėjišką ir neleido jo įdiegti</translation>
+<translation id="3009487527589249344">„Growser“ pažymėjo plėtinį „<ph name="EXTENSION_NAME"/>“ kaip kenkėjišką ir neleido jo įdiegti</translation>
 <translation id="8284835137979141223">„<ph name="PRODUCT_NAME"/>“ iš „<ph name="VENDOR_NAME"/>“</translation>
 <translation id="8353683614194668312">Leidžiama:</translation>
 <translation id="8517576857589387417">Trūksta aprašo failo arba jis nenuskaitomas</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">Įgalinti plėtinį</translation>
 <translation id="93766956588638423">Pataisyti plėtinį</translation>
 <translation id="941543339607623937">Negaliojantis privatus raktas.</translation>
-<translation id="7585049347425084436">Kita kompiuterio programa pridėjo programą, kuri gali pakeisti, kaip veikia „Brave“.
+<translation id="7585049347425084436">Kita kompiuterio programa pridėjo programą, kuri gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Kita kompiuterio programa pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Brave“.
+<translation id="4240422259568136632">Kita kompiuterio programa pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Kita kompiuterio programa pridėjo temą, kuri gali pakeisti, kaip veikia „Brave“.
+<translation id="4587559121279011963">Kita kompiuterio programa pridėjo temą, kuri gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850">„<ph name="PARTNER_NAME"/>“ pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Brave“.
+<translation id="7481954203564706850">„<ph name="PARTNER_NAME"/>“ pridėjo plėtinį, kuris gali pakeisti, kaip veikia „Growser“.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">Pašalinti iš „Brave“</translation>
-<translation id="8906430058482307525">„Brave“ pažymėjo plėtinį „<ph name="EXTENSION_NAME"/>“ kaip kenkėjišką ir neleido jo įdiegti</translation>
-<translation id="271044259660270316">Nepavyko įdiegti paketo, nes užstrigo priemonės procesas. Bandykite iš naujo paleisti „Brave“ ir bandykite dar kartą.</translation>
+<translation id="4498223799912841817">Pašalinti iš „Growser“</translation>
+<translation id="8906430058482307525">„Growser“ pažymėjo plėtinį „<ph name="EXTENSION_NAME"/>“ kaip kenkėjišką ir neleido jo įdiegti</translation>
+<translation id="271044259660270316">Nepavyko įdiegti paketo, nes užstrigo priemonės procesas. Bandykite iš naujo paleisti „Growser“ ir bandykite dar kartą.</translation>
 </translationbundle>

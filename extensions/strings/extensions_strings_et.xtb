@@ -2,7 +2,7 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="et">
 <translation id="10146536653536065">Üksuse <ph name="EXTENSION_NAME"/> installimine</translation>
-<translation id="6654312501894761082">Muu arvutis olev programm lisas laienduse, mis võib muuta Brave'i tööd.
+<translation id="6654312501894761082">Muu arvutis olev programm lisas laienduse, mis võib muuta Growser'i tööd.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Luba teema</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Saada</translation>
 <translation id="1485015260175968628">See võib nüüd:</translation>
 <translation id="1556537182262721003">Laienduste kataloogi ei õnnestunud profiili teisaldada.</translation>
-<translation id="3225882094369124157">Muu arvutis olev programm lisas teema, mis võib muuta Brave'i tööd.
+<translation id="3225882094369124157">Muu arvutis olev programm lisas teema, mis võib muuta Growser'i tööd.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">CSS-i „<ph name="RELATIVE_PATH"/>“ ei saanud skripti jaoks laadida.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Luba rakendus</translation>
 <translation id="2350172092385603347">Lokaliseerimist kasutatakse, kuid parameetrit default_locale ei olnud manifestis määratud.</translation>
 <translation id="2576842806987913196">Selle nimega CRX-fail on juba olemas.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Luba uuesti</translation>
 <translation id="2743583586211388067">Juurdepääs sellele laiendusele on teie organisatsiooni laienduste riskieeskirjade alusel blokeeritud.</translation>
 <translation id="2766161002040448006">Küsi vanemalt</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Laiendus nõuab üksust „<ph name="IMPORT_NAME"/>” minimaalse versiooniga „<ph name="IMPORT_VERSION"/>”, kuid installitud on ainult versioon „<ph name="INSTALLED_VERSION"/>”</translation>
 <translation id="4660476621274971848">Eeldatav versioon oli „<ph name="EXPECTED_VERSION"/>”, kuid versioon oli „<ph name="NEW_ID"/>”</translation>
 <translation id="471800408830181311">Privaatvõtit ei õnnestunud väljastada.</translation>
-<translation id="5792597703870189834">Paketti ei õnnestunud installida, sest utiliidiprotsess jooksis kokku. Taaskäivitage Brave ja proovige uuesti.</translation>
+<translation id="5792597703870189834">Paketti ei õnnestunud installida, sest utiliidiprotsess jooksis kokku. Taaskäivitage Growser ja proovige uuesti.</translation>
 <translation id="4988792151665380515">Avalikku võtit ei õnnestunud eksportida.</translation>
 <translation id="501057610015570208">Rakendus manifesti atribuudiga „kiosk_only” tuleb installida Chrome OS Flexi kioskirežiimis</translation>
 <translation id="5026754133087629784">Veebivaade: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Kinnita</translation>
 <translation id="8035920974645200807">Kasutaja poole suunatud</translation>
 <translation id="8047248493720652249">Laiendus ei saanud määrata allalaaditavale failile nimeks „<ph name="ATTEMPTED_FILENAME"/>”, sest teine laiendus (<ph name="EXTENSION_NAME"/>) määras teise failinime „<ph name="ACTUAL_FILENAME"/>”.</translation>
-<translation id="3009487527589249344">Brave märgistas laienduse „<ph name="EXTENSION_NAME"/>” pahatahtlikuks ja installimine blokeeriti</translation>
+<translation id="3009487527589249344">Growser märgistas laienduse „<ph name="EXTENSION_NAME"/>” pahatahtlikuks ja installimine blokeeriti</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> teenusepakkujalt <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Rakendus saab teha järgmist.</translation>
 <translation id="8517576857589387417">Manifestifail puudub või ei ole seda võimalik lugeda</translation>
@@ -139,16 +139,16 @@
 <translation id="7585049347425084436">Teine programm teie arvutis lisas rakenduse, mis võib muuta Bravei toimimist.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Muu arvutis olev programm lisas laienduse, mis võib muuta Brave'i tööd.
+<translation id="4240422259568136632">Muu arvutis olev programm lisas laienduse, mis võib muuta Growser'i tööd.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Muu arvutis olev programm lisas teema, mis võib muuta Brave'i tööd.
+<translation id="4587559121279011963">Muu arvutis olev programm lisas teema, mis võib muuta Growser'i tööd.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="7481954203564706850"><ph name="PARTNER_NAME"/> lisas laienduse, mis võib muuta Bravei tööpõhimõtteid.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="4498223799912841817">Eemalda Braveist</translation>
-<translation id="8906430058482307525">Brave märgistas laienduse „<ph name="EXTENSION_NAME"/>” pahatahtlikuks ja installimine blokeeriti</translation>
-<translation id="271044259660270316">Paketti ei õnnestunud installida, sest utiliidiprotsess jooksis kokku. Taaskäivitage Brave ja proovige uuesti.</translation>
+<translation id="8906430058482307525">Growser märgistas laienduse „<ph name="EXTENSION_NAME"/>” pahatahtlikuks ja installimine blokeeriti</translation>
+<translation id="271044259660270316">Paketti ei õnnestunud installida, sest utiliidiprotsess jooksis kokku. Taaskäivitage Growser ja proovige uuesti.</translation>
 </translationbundle>

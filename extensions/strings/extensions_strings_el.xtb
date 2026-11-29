@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="el">
 <translation id="10146536653536065">Εγκατάσταση της επέκτασης "<ph name="EXTENSION_NAME"/>"</translation>
-<translation id="6654312501894761082">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια επέκταση, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="6654312501894761082">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια επέκταση, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Ενεργοποίηση θέματος</translation>
 <translation id="1135328998467923690">Μη έγκυρο πακέτο: '<ph name="ERROR_CODE"/>'.</translation>
 <translation id="1140871961407805696">Πίσω κάμερα</translation>
-<translation id="7813580490378477695">Ο συνεργάτης <ph name="PARTNER_NAME"/> πρόσθεσε μια επέκταση που ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="7813580490378477695">Ο συνεργάτης <ph name="PARTNER_NAME"/> πρόσθεσε μια επέκταση που ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Αποτυχία εξαγωγής ιδιωτικού κλειδιού.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Αποστολή</translation>
 <translation id="1485015260175968628">Τώρα έχει τις εξής δυνατότητες:</translation>
 <translation id="1556537182262721003">Δεν ήταν δυνατή η μετακίνηση του καταλόγου επέκτασης στο προφίλ.</translation>
-<translation id="3225882094369124157">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε ένα θέμα, το οποίο ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="3225882094369124157">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε ένα θέμα, το οποίο ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Δεν ήταν δυνατή η φόρτωση του css <ph name="RELATIVE_PATH"/> για το σενάριο.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Ενεργοποίηση εφαρμογής</translation>
 <translation id="2350172092385603347">Χρησιμοποιήθηκε τοπική προσαρμογή, όμως δεν καθορίστηκε η τιμή "default_locale" στη δήλωση.</translation>
 <translation id="2576842806987913196">Υπάρχει ήδη ένα αρχείο CRX με αυτό το όνομα.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Εκ νέου ενεργοποίηση</translation>
 <translation id="2743583586211388067">Η πρόσβαση σε αυτή την επέκταση έχει αποκλειστεί σύμφωνα με την πολιτική κινδύνου του οργανισμού σας για τις επεκτάσεις.</translation>
 <translation id="2766161002040448006">Άδεια γονέα</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Η επέκταση απαιτεί "<ph name="IMPORT_NAME"/>" με ελάχιστη έκδοση "<ph name="IMPORT_VERSION"/>", αλλά είναι εγκατεστημένη μόνο η έκδοση "<ph name="INSTALLED_VERSION"/>"</translation>
 <translation id="4660476621274971848">Αναμενόταν η έκδοση "<ph name="EXPECTED_VERSION"/>", ωστόσο η έκδοση ήταν η "<ph name="NEW_ID"/>"</translation>
 <translation id="471800408830181311">Αποτυχία εξόδου ιδιωτικού κλειδιού.</translation>
-<translation id="5792597703870189834">Δεν ήταν δυνατή η εγκατάσταση του πακέτου, επειδή μια διεργασία βοηθητικού προγράμματος παρουσίασε σφάλμα. Επανεκκινήστε το Brave και προσπαθήστε ξανά.</translation>
+<translation id="5792597703870189834">Δεν ήταν δυνατή η εγκατάσταση του πακέτου, επειδή μια διεργασία βοηθητικού προγράμματος παρουσίασε σφάλμα. Επανεκκινήστε το Growser και προσπαθήστε ξανά.</translation>
 <translation id="4988792151665380515">Αποτυχία εξαγωγής δημόσιου κλειδιού.</translation>
 <translation id="501057610015570208">Θα πρέπει να εγκατασταθεί μια εφαρμογή με χαρακτηριστικό μανιφέστου kiosk_only στη λειτουργία kiosk του ChromeOS Flex.</translation>
 <translation id="5026754133087629784">Webview: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">Η τελευταία έκδοση του " <ph name="EXTENSION_NAME"/> "έχει απενεργοποιηθεί, επειδή απαιτούνται περισσότερα δικαιώματα.</translation>
 <translation id="5242724311594467048">Ενεργοποίηση "<ph name="EXTENSION_NAME"/>";</translation>
 <translation id="5356315618422219272">Appview: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Κατάργηση από το Brave</translation>
+<translation id="5267531627648004734">Κατάργηση από το Growser</translation>
 <translation id="5456409301717116725">Αυτή η επέκταση περιλαμβάνει το αρχείο κλειδιού "<ph name="KEY_PATH"/>". Πιθανότατα δεν θέλετε να προβείτε σε αυτή την ενέργεια.</translation>
 <translation id="5485102783864353244">Προσθήκη εφαρμογής</translation>
 <translation id="5486326529110362464">Η τιμή εισόδου για το ιδιωτικό κλειδί πρέπει να υπάρχει.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">Ο διαχειριστής αυτού του υπολογιστή απαιτεί την εγκατάσταση της επέκτασης <ph name="EXTENSION_NAME"/>. Η εγκατάσταση δεν μπορεί να καταργηθεί.</translation>
 <translation id="6027032947578871493">Άγνωστο προϊόν <ph name="PRODUCT_ID"/> από <ph name="VENDOR_NAME"/> (σειριακός αριθμός <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> από τον πάροχο υπηρεσιών <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια εφαρμογή, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="3038354906709778538">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια εφαρμογή, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Σφάλμα κατά τη φόρτωση της επέκτασης</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Έγκριση</translation>
 <translation id="8035920974645200807">Μπροστινή κάμερα</translation>
 <translation id="8047248493720652249">Η επέκταση δεν κατόρθωσε να ονομάσει τη λήψη "<ph name="ATTEMPTED_FILENAME"/>" επειδή μια άλλη επέκταση (<ph name="EXTENSION_NAME"/>) καθόρισε ένα διαφορετικό όνομα "<ph name="ACTUAL_FILENAME"/>".</translation>
-<translation id="3009487527589249344">Η Brave έχει επισημάνει την επέκταση "<ph name="EXTENSION_NAME"/>" ως κακόβουλη και η εγκατάσταση έχει εμποδιστεί</translation>
+<translation id="3009487527589249344">Η Growser έχει επισημάνει την επέκταση "<ph name="EXTENSION_NAME"/>" ως κακόβουλη και η εγκατάσταση έχει εμποδιστεί</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> της <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Έχει τις εξής δυνατότητες:</translation>
 <translation id="8517576857589387417">Το αρχείο μανιφέστου λείπει ή δεν είναι δυνατή η ανάγνωσή του</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">Ενεργοποίηση επέκτασης</translation>
 <translation id="93766956588638423">Επιδιόρθωση επέκτασης</translation>
 <translation id="941543339607623937">Μη έγκυρο ιδιωτικό κλειδί.</translation>
-<translation id="7585049347425084436">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια εφαρμογή, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="7585049347425084436">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια εφαρμογή, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια επέκταση, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="4240422259568136632">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε μια επέκταση, η οποία ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε ένα θέμα, το οποίο ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="4587559121279011963">Κάποιο άλλο πρόγραμμα στον υπολογιστή σας πρόσθεσε ένα θέμα, το οποίο ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850">Ο συνεργάτης <ph name="PARTNER_NAME"/> πρόσθεσε μια επέκταση που ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Brave.
+<translation id="7481954203564706850">Ο συνεργάτης <ph name="PARTNER_NAME"/> πρόσθεσε μια επέκταση που ενδέχεται να αλλάξει τον τρόπο λειτουργίας του Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">Κατάργηση από το Brave</translation>
-<translation id="8906430058482307525">Η Brave έχει επισημάνει την επέκταση "<ph name="EXTENSION_NAME"/>" ως κακόβουλη και η εγκατάσταση έχει εμποδιστεί</translation>
-<translation id="271044259660270316">Δεν ήταν δυνατή η εγκατάσταση του πακέτου, επειδή μια διεργασία βοηθητικού προγράμματος παρουσίασε σφάλμα. Επανεκκινήστε το Brave και προσπαθήστε ξανά.</translation>
+<translation id="4498223799912841817">Κατάργηση από το Growser</translation>
+<translation id="8906430058482307525">Η Growser έχει επισημάνει την επέκταση "<ph name="EXTENSION_NAME"/>" ως κακόβουλη και η εγκατάσταση έχει εμποδιστεί</translation>
+<translation id="271044259660270316">Δεν ήταν δυνατή η εγκατάσταση του πακέτου, επειδή μια διεργασία βοηθητικού προγράμματος παρουσίασε σφάλμα. Επανεκκινήστε το Growser και προσπαθήστε ξανά.</translation>
 </translationbundle>

@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="zh-HK">
 <translation id="10146536653536065">安裝「<ph name="EXTENSION_NAME"/>」</translation>
-<translation id="6654312501894761082">電腦中其他程式所新增的擴充功能可能會變更 Brave 的運作方式。
+<translation id="6654312501894761082">電腦中其他程式所新增的擴充功能可能會變更 Growser 的運作方式。
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">啟用主題背景</translation>
 <translation id="1135328998467923690">套件無效：<ph name="ERROR_CODE"/>。</translation>
 <translation id="1140871961407805696">後置相機</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> 所新增的擴充程式可能會變更 Brave 的運作方式。
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> 所新增的擴充程式可能會變更 Growser 的運作方式。
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">匯出私密金鑰失敗。</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">傳送</translation>
 <translation id="1485015260175968628">現在可以：</translation>
 <translation id="1556537182262721003">無法將擴充功能目錄移至設定檔。</translation>
-<translation id="3225882094369124157">電腦中其他程式所新增的主題可能會變更 Brave 的運作方式。
+<translation id="3225882094369124157">電腦中其他程式所新增的主題可能會變更 Growser 的運作方式。
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">無法載入指令碼的 css「<ph name="RELATIVE_PATH"/>」。</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">啟用應用程式</translation>
 <translation id="2350172092385603347">已使用語言代碼，但是仍未在資訊清單中指定 default_locale。</translation>
 <translation id="2576842806987913196">已有 CRX 檔案使用這個名稱。</translation>
-<translation id="8808478386290700967">Brave 網上應用程式商店</translation>
+<translation id="8808478386290700967">Growser 網上應用程式商店</translation>
 <translation id="2678063897982469759">重新啟用</translation>
 <translation id="2743583586211388067">基於你機構的擴充程式風險政策，你無法存取此擴充程式。</translation>
 <translation id="2766161002040448006">詢問家長</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">此擴充程式要求 <ph name="IMPORT_NAME"/> <ph name="IMPORT_VERSION"/> 或以上，但現有版本僅為 <ph name="INSTALLED_VERSION"/></translation>
 <translation id="4660476621274971848">預期版本為 <ph name="EXPECTED_VERSION"/>，但實際為 <ph name="NEW_ID"/></translation>
 <translation id="471800408830181311">匯出私密金鑰失敗。</translation>
-<translation id="5792597703870189834">公用程式處理程序當機，因此無法安裝套件。請重新啟動 Brave，然後再試一次。</translation>
+<translation id="5792597703870189834">公用程式處理程序當機，因此無法安裝套件。請重新啟動 Growser，然後再試一次。</translation>
 <translation id="4988792151665380515">匯出公開金鑰失敗。</translation>
 <translation id="501057610015570208">含有「kiosk_only」資訊清單屬性的應用程式只能在 ChromeOS Flex Kiosk 模式中安裝</translation>
 <translation id="5026754133087629784">Webview：<ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">由於最新版本的「<ph name="EXTENSION_NAME"/>」需要更多權限，因此已經停用。</translation>
 <translation id="5242724311594467048">啟用「<ph name="EXTENSION_NAME"/>」？</translation>
 <translation id="5356315618422219272">Appview：<ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">從 Brave 中移除</translation>
+<translation id="5267531627648004734">從 Growser 中移除</translation>
 <translation id="5456409301717116725">這個擴充功能含有金鑰檔「<ph name="KEY_PATH"/>」。請考慮是否仍要執行。</translation>
 <translation id="5485102783864353244">新增應用程式</translation>
 <translation id="5486326529110362464">必須輸入私密金鑰值。</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">這部裝置的管理員要求安裝 <ph name="EXTENSION_NAME"/>，因此您無法解除安裝該擴充功能。</translation>
 <translation id="6027032947578871493">來自 <ph name="VENDOR_NAME"/> 的不明產品 <ph name="PRODUCT_ID"/> (序號：<ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721">來自供應商 <ph name="VENDOR_ID"/> 的 <ph name="PRODUCT_NAME"/></translation>
-<translation id="3038354906709778538">電腦中其他程式所新增的應用程式可能會變更 Brave 的運作方式。<ph name="EXTENSION_NAME"/></translation>
+<translation id="3038354906709778538">電腦中其他程式所新增的應用程式可能會變更 Growser 的運作方式。<ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">載入擴充功能時發生錯誤</translation>
 <translation id="6322279351188361895">讀取私密金鑰失敗。</translation>
 <translation id="6391538222494443604">輸入項目目錄必須存在。</translation>
@@ -119,7 +119,7 @@
 <translation id="8030852056903932865">核准</translation>
 <translation id="8035920974645200807">前置相機</translation>
 <translation id="8047248493720652249">擴充功能無法將下載的檔案命名為「<ph name="ATTEMPTED_FILENAME"/>」，因為其他擴充功能 (<ph name="EXTENSION_NAME"/>) 已將此檔案命名為「<ph name="ACTUAL_FILENAME"/>」。</translation>
-<translation id="3009487527589249344">Brave 已將「<ph name="EXTENSION_NAME"/>」標示為惡意程式並已阻止其安裝</translation>
+<translation id="3009487527589249344">Growser 已將「<ph name="EXTENSION_NAME"/>」標示為惡意程式並已阻止其安裝</translation>
 <translation id="8284835137979141223"><ph name="VENDOR_NAME"/> 的 <ph name="PRODUCT_NAME"/></translation>
 <translation id="8353683614194668312">它可以：</translation>
 <translation id="8517576857589387417">資訊清單檔案遺失或無法讀取</translation>

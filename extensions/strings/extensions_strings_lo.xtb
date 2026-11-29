@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="lo">
 <translation id="10146536653536065">ຕິດຕັ້ງ "<ph name="EXTENSION_NAME"/>"</translation>
-<translation id="6654312501894761082">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່{ານໄດ້ເພີ່ມສ່ວນ​ຂະ​ຫຍາຍທີ່ອາດຈະປ່ຽນແປງວິທີການເຮັດວຽກຂອງ Brave ແລ້ວ.
+<translation id="6654312501894761082">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່{ານໄດ້ເພີ່ມສ່ວນ​ຂະ​ຫຍາຍທີ່ອາດຈະປ່ຽນແປງວິທີການເຮັດວຽກຂອງ Growser ແລ້ວ.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">ເປີດນຳໃຊ້ສີສັນໜ້າຕາ</translation>
 <translation id="1135328998467923690">ແພັກເກດໃຊ້ບໍ່ໄດ້: '<ph name="ERROR_CODE"/>'.</translation>
 <translation id="1140871961407805696">ປິ່ນໜ້າໃສ່ສິ່ງແວດລ້ອມ</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ໄດ້ເພີ່ມສ່ວນຂະຫຍາຍທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Brave.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ໄດ້ເພີ່ມສ່ວນຂະຫຍາຍທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">ສົ່ງປຸ່ມສ່ວນຕົວອອກບໍ່ສໍາເລັດ.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">ສົ່ງ</translation>
 <translation id="1485015260175968628">ດຽວນີ້ມັນສາມາດ:</translation>
 <translation id="1556537182262721003">ບໍ່ສາມາດຍ້າຍໄດເຣັກຕໍຣີສ່ວນຂະຫຍາຍເພີ່ມເຕີມໄປເປັນໂປຣໄຟລ໌ໄດ້.</translation>
-<translation id="3225882094369124157">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ​ໄດ້​ເພີ່ມ​ທີມ​ທີ່​ອາດ​ຈະ​ປ່ຽນ​ແປງວິ​ທີ Brave ເຮັດ​ວຽກ​ແລ້ວ.
+<translation id="3225882094369124157">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ​ໄດ້​ເພີ່ມ​ທີມ​ທີ່​ອາດ​ຈະ​ປ່ຽນ​ແປງວິ​ທີ Growser ເຮັດ​ວຽກ​ແລ້ວ.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">ບໍ່ສາມາດໂຫຼດ css '<ph name="RELATIVE_PATH"/>' ສໍາລັບສະຄຣິບໄດ້.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">ເປີດໃຊ້ງານແອັບ</translation>
 <translation id="2350172092385603347">ໃຊ້ການຈໍາກັດແລ້ວ, ແຕ່ default_locale ບໍ່ໄດ້ກໍານົດຢູ່ໃນໃບລາຍການ.</translation>
 <translation id="2576842806987913196">ມີ​​ໄຟລ​໌ CRX ເປັນ​ຊື່​ນີ້ຢູ່ແລ້ວ​.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">ເປີດໃຊ້ງານຄືນໃໝ່​</translation>
 <translation id="2743583586211388067">ການເຂົ້າເຖິງສ່ວນຂະຫຍາຍນີ້ຖືກບລັອກພາຍໃຕ້ນະໂຍບາຍຄວາມສ່ຽງຂອງສ່ວນຂະຫຍາຍຂອງອົງກອນຂອງທ່ານ.</translation>
 <translation id="2766161002040448006">ຖາມພໍ່ແມ່</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">ສ່ວນຂະຫຍາຍຈຳເປັນຕ້ອງມີ "<ph name="IMPORT_NAME"/>" ທີ່ມີເວີຊັນຕໍ່າສຸດ "<ph name="IMPORT_VERSION"/>", ແຕ່ມີການຕິດຕັ້ງເວີຊັນ "<ph name="INSTALLED_VERSION"/>" ເທົ່ານັ້ນ</translation>
 <translation id="4660476621274971848">ເວີຊັນທີ່ຄາດໄວ້ "<ph name="EXPECTED_VERSION"/>", ແຕ່ເວີຊັນທີ່ຕິດຕັ້ງແມ່ນ "<ph name="NEW_ID"/>"</translation>
 <translation id="471800408830181311">ສົ່ງປຸ່ມສ່ວນຕົວອອກມາບໍ່ໄດ້.</translation>
-<translation id="5792597703870189834">ບໍ່​ສາ​ມາດ​ຕິດ​ຕັ້ງ​ແພັກ​ເກດ​ໄດ້ ເພາະ​ວ່າ​ຂະ​ບວນ​ການ​ໃຊ້​ປະ​ໂຫຍດ​ເກີດ​ຂັດ​ຂ້ອງ. ລອງ​ປິດ​ເປີດ Brave ໃໝ່ ແລະ​ລອງ​ໃໝ່​ອີກ.</translation>
+<translation id="5792597703870189834">ບໍ່​ສາ​ມາດ​ຕິດ​ຕັ້ງ​ແພັກ​ເກດ​ໄດ້ ເພາະ​ວ່າ​ຂະ​ບວນ​ການ​ໃຊ້​ປະ​ໂຫຍດ​ເກີດ​ຂັດ​ຂ້ອງ. ລອງ​ປິດ​ເປີດ Growser ໃໝ່ ແລະ​ລອງ​ໃໝ່​ອີກ.</translation>
 <translation id="4988792151665380515">ສົ່ງປຸ່ມທົ່ວໄປອອກບໍ່ສໍາເລັດ.</translation>
 <translation id="501057610015570208">ແອັບທີ່ມີຄຸນສົມບັດ manifest 'kiosk_only' ຈະຕ້ອງຖືກຕິດຕັ້ງໃນໂໝດ kiosk ຂອງ ChromeOS Flex.</translation>
 <translation id="5026754133087629784">ມຸມມອງເວັບ: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">ລຸ້ນໃໝ່ສຸດຂອງ "<ph name="EXTENSION_NAME"/>" ໄດ້ປິດໃຊ້ງານ ເພາະວ່າມັນຕ້ອງການໃຫ້ມີການອະນຸຍາດເພີ່ມເຕີມ.</translation>
 <translation id="5242724311594467048">ເປີດໃຊ້ງານ "<ph name="EXTENSION_NAME"/>" ບໍ?</translation>
 <translation id="5356315618422219272">Appview: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">ເອົາ​ອອກ​ຈາກ Brave</translation>
+<translation id="5267531627648004734">ເອົາ​ອອກ​ຈາກ Growser</translation>
 <translation id="5456409301717116725">ສ່ວນຂະຫຍາຍນີ້ລວມມີໄຟລ໌ລະຫັດ <ph name="KEY_PATH"/> . ທ່ານ​ອາດ​ຈະ​ບໍ່​ຕ້ອງ​ການ​ທີ່​ຈະ​ເຮັດ​ແນວ​ນັ້ນ​.</translation>
 <translation id="5485102783864353244">ເພີ່ມ​ແອັບ</translation>
 <translation id="5486326529110362464">ຄ່າປ້ອນເຂົ້າສໍາລັບລະຫັດສ່ວນຕົວຕ້ອງມີຢູ່.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">ຜູ້​ຄວບ​ຄຸມ​ອຸ​ປະ​ກອນ​ນີ້​ຕ້ອງ​ການ​ໃຫ້​ຕິດ​ຕັ້ງ <ph name="EXTENSION_NAME"/>. ​ບໍ່​ສາ​ມາດ​ຖອນ​ຕິດ​ຕັ້ງມັນ​ໄດ້.</translation>
 <translation id="6027032947578871493">ຜະ​ລິດ​ຕະ​ພັນ​ບໍ່​ຮູ້​ຈັກ <ph name="PRODUCT_ID"/> ຈາກ <ph name="VENDOR_NAME"/> (ເລກ​ລຳ​ດັບ <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> ຈາກຜູ້​ຂາຍ<ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມແອັບທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Brave.
+<translation id="3038354906709778538">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມແອັບທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">ການໂຫຼດສ່ວນຂະຫຍາຍຜິດ​ພາດ</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">ອະນຸມັດ</translation>
 <translation id="8035920974645200807">ປິ່ນໜ້າໃສ່ຜູ້ໃຊ້</translation>
 <translation id="8047248493720652249">ສ່ວນຂະຫຍາຍນີ້ໃສ່ຊື່ດາວໂຫຼດ "<ph name="ATTEMPTED_FILENAME"/>" ບໍ່ໄດ້ ເພາະວ່າສ່ວນຂະຫຍາຍອື່ນ (<ph name="EXTENSION_NAME"/>) ໄດ້ກໍານົດຊື່ໄຟລ໌ອື່ນ "<ph name="ACTUAL_FILENAME"/>" ແລ້ວ.</translation>
-<translation id="3009487527589249344">Brave ໄດ້ປັກທຸງ "<ph name="EXTENSION_NAME"/>" ວ່າເປັນອັນຕະລາຍ ແລະ ໄດ້ປ້ອງກັນການຕິດຕັ້ງໄວ້ແລ້ວ</translation>
+<translation id="3009487527589249344">Growser ໄດ້ປັກທຸງ "<ph name="EXTENSION_NAME"/>" ວ່າເປັນອັນຕະລາຍ ແລະ ໄດ້ປ້ອງກັນການຕິດຕັ້ງໄວ້ແລ້ວ</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> ຈາກ <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">ມັນ​ສາ​ມາດ​:</translation>
 <translation id="8517576857589387417">ໄຟລ໌ Manifest ຫາຍໄປ ຫຼື ບໍ່ສາມາດອ່ານໄດ້</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">ເປີດນຳໃຊ້ນສ່ວນຂະຫຍາຍ</translation>
 <translation id="93766956588638423">ສ້ອມ​ແປງສ່ວນຂະ​ຫຍາຍ​</translation>
 <translation id="941543339607623937">ລະຫັດສ່ວນຕົວໃຊ້ບໍ່ໄດ້.</translation>
-<translation id="7585049347425084436">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມແອັບທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Brave.
+<translation id="7585049347425084436">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມແອັບທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່{ານໄດ້ເພີ່ມສ່ວນ​ຂະ​ຫຍາຍທີ່ອາດຈະປ່ຽນແປງວິທີການເຮັດວຽກຂອງ Brave ແລ້ວ.
+<translation id="4240422259568136632">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່{ານໄດ້ເພີ່ມສ່ວນ​ຂະ​ຫຍາຍທີ່ອາດຈະປ່ຽນແປງວິທີການເຮັດວຽກຂອງ Growser ແລ້ວ.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ​ໄດ້​ເພີ່ມ​ທີມ​ທີ່​ອາດ​ຈະ​ປ່ຽນ​ແປງວິ​ທີ Brave ເຮັດ​ວຽກ​ແລ້ວ.
+<translation id="4587559121279011963">ໂປຣແກຣມອື່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ​ໄດ້​ເພີ່ມ​ທີມ​ທີ່​ອາດ​ຈະ​ປ່ຽນ​ແປງວິ​ທີ Growser ເຮັດ​ວຽກ​ແລ້ວ.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ໄດ້ເພີ່ມສ່ວນຂະຫຍາຍທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Brave.
+<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ໄດ້ເພີ່ມສ່ວນຂະຫຍາຍທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">ເອົາ​ອອກ​ຈາກ Brave</translation>
-<translation id="8906430058482307525">Brave ໄດ້ປັກທຸງ "<ph name="EXTENSION_NAME"/>" ວ່າເປັນອັນຕະລາຍ ແລະ ໄດ້ປ້ອງກັນການຕິດຕັ້ງໄວ້ແລ້ວ</translation>
-<translation id="271044259660270316">ບໍ່​ສາ​ມາດ​ຕິດ​ຕັ້ງ​ແພັກ​ເກດ​ໄດ້ ເພາະ​ວ່າ​ຂະ​ບວນ​ການ​ໃຊ້​ປະ​ໂຫຍດ​ເກີດ​ຂັດ​ຂ້ອງ. ລອງ​ປິດ​ເປີດ Brave ໃໝ່ ແລະ​ລອງ​ໃໝ່​ອີກ.</translation>
+<translation id="4498223799912841817">ເອົາ​ອອກ​ຈາກ Growser</translation>
+<translation id="8906430058482307525">Growser ໄດ້ປັກທຸງ "<ph name="EXTENSION_NAME"/>" ວ່າເປັນອັນຕະລາຍ ແລະ ໄດ້ປ້ອງກັນການຕິດຕັ້ງໄວ້ແລ້ວ</translation>
+<translation id="271044259660270316">ບໍ່​ສາ​ມາດ​ຕິດ​ຕັ້ງ​ແພັກ​ເກດ​ໄດ້ ເພາະ​ວ່າ​ຂະ​ບວນ​ການ​ໃຊ້​ປະ​ໂຫຍດ​ເກີດ​ຂັດ​ຂ້ອງ. ລອງ​ປິດ​ເປີດ Growser ໃໝ່ ແລະ​ລອງ​ໃໝ່​ອີກ.</translation>
 </translationbundle>

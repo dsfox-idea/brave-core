@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="sr-Latn">
 <translation id="10146536653536065">Instalirajte dodatak <ph name="EXTENSION_NAME"/></translation>
-<translation id="6654312501894761082">Drugi program na računaru je dodao dodatak koji može da promeni način na koji Brave funkcioniše.
+<translation id="6654312501894761082">Drugi program na računaru je dodao dodatak koji može da promeni način na koji Growser funkcioniše.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Omogući temu</translation>
 <translation id="1135328998467923690">Paket je nevažeći: „<ph name="ERROR_CODE"/>“.</translation>
 <translation id="1140871961407805696">Zadnja</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> je dodao dodatak koji može da promeni način na koji Brave funkcioniše.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> je dodao dodatak koji može da promeni način na koji Growser funkcioniše.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Izvoz privatnog ključa nije uspeo.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Pošalji</translation>
 <translation id="1485015260175968628">Sada može da:</translation>
 <translation id="1556537182262721003">Katalog dodataka nije bilo moguće premestiti u profil.</translation>
-<translation id="3225882094369124157">Drugi program na računaru je dodao temu koja može da promeni način na koji Brave funkcioniše.
+<translation id="3225882094369124157">Drugi program na računaru je dodao temu koja može da promeni način na koji Growser funkcioniše.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Učitavanje css-a <ph name="RELATIVE_PATH"/> za skriptu nije uspelo.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Omogući aplikaciju</translation>
 <translation id="2350172092385603347">Korišćena je lokalizacija, ali parametar default_locale nije naveden u manifestu.</translation>
 <translation id="2576842806987913196">Već postoji CRX datoteka sa ovim nazivom.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Ponovo omogući</translation>
 <translation id="2743583586211388067">Pristup ovom dodatku je blokiran u skladu sa smernicama organizacije u vezi sa rizikom od dodataka.</translation>
 <translation id="2766161002040448006">Zamoli roditelja</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Dodatak zahteva „<ph name="IMPORT_NAME"/>“ čija je najstarija verzija „<ph name="IMPORT_VERSION"/>“, ali instalirana je samo verzija „<ph name="INSTALLED_VERSION"/>“</translation>
 <translation id="4660476621274971848">Očekivala se verzija „<ph name="EXPECTED_VERSION"/>“, ali je verzija bila „<ph name="NEW_ID"/>“</translation>
 <translation id="471800408830181311">Formiranje izlaznih rezultata privatnog ključa nije uspelo.</translation>
-<translation id="5792597703870189834">Instaliranje paketa nije uspelo zato što je uslužni proces otkazao. Probajte da ponovo pokrenete Brave i pokušajte ponovo.</translation>
+<translation id="5792597703870189834">Instaliranje paketa nije uspelo zato što je uslužni proces otkazao. Probajte da ponovo pokrenete Growser i pokušajte ponovo.</translation>
 <translation id="4988792151665380515">Izvoz javnog ključa nije uspeo.</translation>
 <translation id="501057610015570208">Aplikacija sa atributom manifesta „kiosk_only“ mora da se instalira u režimu kioska u Chrome OS Flex-u</translation>
 <translation id="5026754133087629784">Veb-prikaz: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">Najnovija verzija dodatka „<ph name="EXTENSION_NAME"/>“ je onemogućena jer zahteva još dozvola.</translation>
 <translation id="5242724311594467048">Želite li da omogućite „<ph name="EXTENSION_NAME"/>“?</translation>
 <translation id="5356315618422219272">Prikaz aplikacije: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Ukloni iz Brave-a</translation>
+<translation id="5267531627648004734">Ukloni iz Growser-a</translation>
 <translation id="5456409301717116725">Ovaj dodatak sadrži datoteku ključa „<ph name="KEY_PATH"/>“. Verovatno to ne želite.</translation>
 <translation id="5485102783864353244">Dodaj aplikaciju</translation>
 <translation id="5486326529110362464">Ulazna vrednost privatnog ključa mora da postoji.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">Administrator ovog računara zahteva da dodatak <ph name="EXTENSION_NAME"/> bude instaliran. Ne možete da ga deinstalirate.</translation>
 <translation id="6027032947578871493">Nepoznati proizvod <ph name="PRODUCT_ID"/> prodavca <ph name="VENDOR_NAME"/> (serijski broj <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> prodavca <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">Drugi program na računaru je dodao aplikaciju koja može da promeni način na koji Brave funkcioniše.
+<translation id="3038354906709778538">Drugi program na računaru je dodao aplikaciju koja može da promeni način na koji Growser funkcioniše.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Greška pri učitavanju dodatka</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Odobri</translation>
 <translation id="8035920974645200807">Prednja</translation>
 <translation id="8047248493720652249">Ovaj dodatak nije uspeo da preuzetoj datoteci dâ naziv „<ph name="ATTEMPTED_FILENAME"/>“ zato što je jedan drugi dodatak (<ph name="EXTENSION_NAME"/>) odredio drugačiji naziv datoteke „<ph name="ACTUAL_FILENAME"/>“.</translation>
-<translation id="3009487527589249344">Brave je označio dodatak „<ph name="EXTENSION_NAME"/>“ kao zlonameran i instalacija je sprečena</translation>
+<translation id="3009487527589249344">Growser je označio dodatak „<ph name="EXTENSION_NAME"/>“ kao zlonameran i instalacija je sprečena</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> prodavca <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Može da:</translation>
 <translation id="8517576857589387417">Datoteka manifesta nedostaje ili nije mogla da se čita</translation>

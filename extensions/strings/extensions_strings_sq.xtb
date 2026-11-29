@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="sq">
 <translation id="10146536653536065">Instalo "<ph name="EXTENSION_NAME"/>"</translation>
-<translation id="6654312501894761082">Një program tjetër në kompjuterin tënd shtoi një shtesë që mund të ndryshojë mënyrën e funksionimit të Brave.
+<translation id="6654312501894761082">Një program tjetër në kompjuterin tënd shtoi një shtesë që mund të ndryshojë mënyrën e funksionimit të Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Aktivizo temën</translation>
 <translation id="1135328998467923690">Paketa është e pavlefshme: "<ph name="ERROR_CODE"/>".</translation>
 <translation id="1140871961407805696">Drejtuar drejt mjedisit</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ka shtuar një shtesë që mund të ndryshojë mënyrën se si funksionon Brave.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ka shtuar një shtesë që mund të ndryshojë mënyrën se si funksionon Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Eksportimi i çelësit privat dështoi.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Dërgo</translation>
 <translation id="1485015260175968628">Tani mundet:</translation>
 <translation id="1556537182262721003">Direktoria e shtesës nuk mund të zhvendoset te profili.</translation>
-<translation id="3225882094369124157">Një program tjetër në kompjuterin tënd shtoi një temë që mund të ndryshojë mënyrën e funksionimit të Brave.
+<translation id="3225882094369124157">Një program tjetër në kompjuterin tënd shtoi një temë që mund të ndryshojë mënyrën e funksionimit të Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Kodi CSS "<ph name="RELATIVE_PATH"/>" nuk mund të ngarkohej për skriptin.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Aktivizo aplikacionin</translation>
 <translation id="2350172092385603347">U përdor lokalizimi, por gjuha default_locale nuk ishte e specifikuar në manifest.</translation>
 <translation id="2576842806987913196">Ekziston një skedar CRX me këtë emër.</translation>
-<translation id="8808478386290700967">Dyqani i uebit i Brave</translation>
+<translation id="8808478386290700967">Dyqani i uebit i Growser</translation>
 <translation id="2678063897982469759">Aktivizoje përsëri</translation>
 <translation id="2743583586211388067">Qasja në këtë shtesë është bllokuar sipas politikës së rrezikut të shtesave të organizatës sate.</translation>
 <translation id="2766161002040448006">Pyet një prind</translation>
@@ -73,9 +73,9 @@
 <translation id="4633003931260532286">Shtesa kërkon "<ph name="IMPORT_NAME"/>" me një version minimal "<ph name="IMPORT_VERSION"/>", por është instaluar vetëm versioni "<ph name="INSTALLED_VERSION"/>"</translation>
 <translation id="4660476621274971848">Versioni i pritur ishte "<ph name="EXPECTED_VERSION"/>", por versioni rezultoi "<ph name="NEW_ID"/>".</translation>
 <translation id="471800408830181311">Dështoi të nxjerrë çelësin privat.</translation>
-<translation id="5792597703870189834">Nuk mundi të instalonte paketën sepse një vegël pësoi ndërprerje aksidentale. Provo rifillimin e Brave dhe provo sërish.</translation>
+<translation id="5792597703870189834">Nuk mundi të instalonte paketën sepse një vegël pësoi ndërprerje aksidentale. Provo rifillimin e Growser dhe provo sërish.</translation>
 <translation id="4988792151665380515">Eksportimi i çelësit publik dështoi.</translation>
-<translation id="501057610015570208">Aplikacioni me atributin e manifestimit "kiosk_only" duhet të instalohet në modalitetin "kioskë" të Brave OS Flex</translation>
+<translation id="501057610015570208">Aplikacioni me atributin e manifestimit "kiosk_only" duhet të instalohet në modalitetin "kioskë" të Growser OS Flex</translation>
 <translation id="5026754133087629784">Pamja e uebit: <ph name="WEBVIEW_TAG_NAME"/></translation>
 <translation id="5027562294707732951">Shto një shtesë</translation>
 <translation id="5039804452771397117">Lejo</translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">Versioni më i ri i "<ph name="EXTENSION_NAME"/>" është çaktivizuar, sepse kërkon më shumë leje.</translation>
 <translation id="5242724311594467048">Të aktivizohet "<ph name="EXTENSION_NAME"/>"?</translation>
 <translation id="5356315618422219272">Pamja e aplikacionit: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Hiq nga Brave</translation>
+<translation id="5267531627648004734">Hiq nga Growser</translation>
 <translation id="5456409301717116725">Kjo shtesë përfshin skedarin e çelësit "<ph name="KEY_PATH"/>". Nuk mendoj se dëshiron ta bësh këtë.</translation>
 <translation id="5485102783864353244">Shto një aplikacion</translation>
 <translation id="5486326529110362464">Duhet të ekzistojë një vlerë hyrëse për çelësin privat.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">Administratori i kësaj makinerie kërkon instalimin e <ph name="EXTENSION_NAME"/> dhe ajo nuk mund të çinstalohet.</translation>
 <translation id="6027032947578871493">Produkt i panjohur <ph name="PRODUCT_ID"/> nga <ph name="VENDOR_NAME"/> (numri i serisë <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> nga shitësi <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">Një program tjetër në kompjuterin tënd shtoi një aplikacion që mund të ndryshojë mënyrën se si funksionon Brave.
+<translation id="3038354906709778538">Një program tjetër në kompjuterin tënd shtoi një aplikacion që mund të ndryshojë mënyrën se si funksionon Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Gabim në ngarkimin e shtesës</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Mirato</translation>
 <translation id="8035920974645200807">Drejtuar për nga përdoruesi</translation>
 <translation id="8047248493720652249">Kjo shtesë nuk arriti ta emërtonte shkarkimin "<ph name="ATTEMPTED_FILENAME"/>" sepse një shtesë tjetër (<ph name="EXTENSION_NAME"/>) përcaktoi një emër tjetër të skedarit "<ph name="ACTUAL_FILENAME"/>".</translation>
-<translation id="3009487527589249344">Brave e ka raportuar "<ph name="EXTENSION_NAME"/>" si keqdashës dhe instalimi është penguar</translation>
+<translation id="3009487527589249344">Growser e ka raportuar "<ph name="EXTENSION_NAME"/>" si keqdashës dhe instalimi është penguar</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> nga <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Ai mundet:</translation>
 <translation id="8517576857589387417">Skedari i manifestit mungon ose është i palexueshëm</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">Aktivizo shtesën</translation>
 <translation id="93766956588638423">Riparo shtesën</translation>
 <translation id="941543339607623937">Çelës privat i pavlefshëm.</translation>
-<translation id="7585049347425084436">Një program tjetër në kompjuterin tënd shtoi një aplikacion që mund të ndryshojë mënyrën se si funksionon Brave.
+<translation id="7585049347425084436">Një program tjetër në kompjuterin tënd shtoi një aplikacion që mund të ndryshojë mënyrën se si funksionon Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Një program tjetër në kompjuterin tënd shtoi një shtesë që mund të ndryshojë mënyrën e funksionimit të Brave.
+<translation id="4240422259568136632">Një program tjetër në kompjuterin tënd shtoi një shtesë që mund të ndryshojë mënyrën e funksionimit të Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Një program tjetër në kompjuterin tënd shtoi një temë që mund të ndryshojë mënyrën e funksionimit të Brave.
+<translation id="4587559121279011963">Një program tjetër në kompjuterin tënd shtoi një temë që mund të ndryshojë mënyrën e funksionimit të Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ka shtuar një shtesë që mund të ndryshojë mënyrën se si funksionon Brave.
+<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ka shtuar një shtesë që mund të ndryshojë mënyrën se si funksionon Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">Hiq nga Brave</translation>
-<translation id="8906430058482307525">Brave e ka raportuar "<ph name="EXTENSION_NAME"/>" si keqdashës dhe instalimi është penguar</translation>
-<translation id="271044259660270316">Nuk mundi të instalonte paketën sepse një vegël pësoi ndërprerje aksidentale. Provo rifillimin e Brave dhe provo sërish.</translation>
+<translation id="4498223799912841817">Hiq nga Growser</translation>
+<translation id="8906430058482307525">Growser e ka raportuar "<ph name="EXTENSION_NAME"/>" si keqdashës dhe instalimi është penguar</translation>
+<translation id="271044259660270316">Nuk mundi të instalonte paketën sepse një vegël pësoi ndërprerje aksidentale. Provo rifillimin e Growser dhe provo sërish.</translation>
 </translationbundle>

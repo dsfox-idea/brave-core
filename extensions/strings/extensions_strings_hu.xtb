@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="hu">
 <translation id="10146536653536065">Telepíti a(z) „<ph name="EXTENSION_NAME"/>” bővítményt?</translation>
-<translation id="6654312501894761082">A számítógépén lévő egyik program olyan bővítményt adott hozzá, amely megváltoztathatja a Brave működését.
+<translation id="6654312501894761082">A számítógépén lévő egyik program olyan bővítményt adott hozzá, amely megváltoztathatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Téma engedélyezése</translation>
 <translation id="1135328998467923690">A következő csomag érvénytelen: "<ph name="ERROR_CODE"/>".</translation>
 <translation id="1140871961407805696">Hátlapi</translation>
-<translation id="7813580490378477695">A(z) <ph name="PARTNER_NAME"/> olyan bővítményt adott hozzá, amely módosíthatja a Brave működését.
+<translation id="7813580490378477695">A(z) <ph name="PARTNER_NAME"/> olyan bővítményt adott hozzá, amely módosíthatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/>.</translation>
 <translation id="1196338895211115272">A privát kulcs exportálása sikertelen.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Küldés</translation>
 <translation id="1485015260175968628">Most már megteheti a következőket:</translation>
 <translation id="1556537182262721003">Nem sikerült áthelyezni a bővítménykönyvtárat a profilba.</translation>
-<translation id="3225882094369124157">A számítógépén lévő egyik program olyan témát adott hozzá, amely megváltoztathatja a Brave működését.
+<translation id="3225882094369124157">A számítógépén lévő egyik program olyan témát adott hozzá, amely megváltoztathatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">A(z) „<ph name="RELATIVE_PATH"/>” css nem tölthető be a szkripthez.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Alkalmazás engedélyezése</translation>
 <translation id="2350172092385603347">Fordítás használatban, de a default_locale (alapértelmezett nyelv- és országkód) nincs megadva a jegyzékfájlban.</translation>
 <translation id="2576842806987913196">Már van egy CRX-fájl ilyen névvel.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Újraengedélyezés</translation>
 <translation id="2743583586211388067">A szervezete bővítménykockázati házirendje tiltja a bővítményhez való hozzáférést.</translation>
 <translation id="2766161002040448006">Szülő megkérdezése</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">A bővítmény a(z) „<ph name="IMPORT_NAME"/>” legalább „<ph name="IMPORT_VERSION"/>” verzióját igényli, ám csak a(z) „<ph name="INSTALLED_VERSION"/>” verzió van telepítve</translation>
 <translation id="4660476621274971848">A várt verzió „<ph name="EXPECTED_VERSION"/>”, de a kapott verzió „<ph name="NEW_ID"/>”</translation>
 <translation id="471800408830181311">Nem sikerült a privát kulcs kiírása.</translation>
-<translation id="5792597703870189834">Nem lehetett telepíteni a csomagot, mert egy segédprogram-folyamat összeomlott. Indítsa újra a Brave-ot, majd próbálja újra.</translation>
+<translation id="5792597703870189834">Nem lehetett telepíteni a csomagot, mert egy segédprogram-folyamat összeomlott. Indítsa újra a Growser-ot, majd próbálja újra.</translation>
 <translation id="4988792151665380515">Nem sikerült a nyilvános kulcs exportálása.</translation>
 <translation id="501057610015570208">A „kiosk_only” jegyzékattribútummal rendelkező alkalmazást kioszk módban kell telepíteni a ChromeOS Flex rendszeren.</translation>
 <translation id="5026754133087629784">Webview: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">A számítógép adminisztrátorának szüksége van arra, hogy a(z) <ph name="EXTENSION_NAME"/> telepítve legyen. Nem lehet eltávolítani.</translation>
 <translation id="6027032947578871493">Ismeretlen termék (<ph name="PRODUCT_ID"/>) a következő szolgáltatótól: <ph name="VENDOR_NAME"/> (sorozatszám: <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/>, forgalmazó: <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">A számítógépen lévő egyik program olyan alkalmazást adott hozzá, amely módosíthatja a Brave működését.
+<translation id="3038354906709778538">A számítógépen lévő egyik program olyan alkalmazást adott hozzá, amely módosíthatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Hiba a bővítmény betöltésekor</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Jóváhagyás</translation>
 <translation id="8035920974645200807">Előlapi</translation>
 <translation id="8047248493720652249">Ez a bővítmény nem tudta elnevezni a(z) „<ph name="ATTEMPTED_FILENAME"/>” letöltést, mert egy másik bővítmény (<ph name="EXTENSION_NAME"/>) eltérő fájlnevet határozott meg: „<ph name="ACTUAL_FILENAME"/>”.</translation>
-<translation id="3009487527589249344">A Brave rosszindulatúként jelölte meg a(z) „<ph name="EXTENSION_NAME"/>” bővítményt, és megakadályozta a telepítést</translation>
+<translation id="3009487527589249344">A Growser rosszindulatúként jelölte meg a(z) „<ph name="EXTENSION_NAME"/>” bővítményt, és megakadályozta a telepítést</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> (<ph name="VENDOR_NAME"/>)</translation>
 <translation id="8353683614194668312">Megteheti a következőket:</translation>
 <translation id="8517576857589387417">A jegyzékfájl hiányzik vagy nem olvasható</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">Bővítmény engedélyezése</translation>
 <translation id="93766956588638423">Bővítmény javítása</translation>
 <translation id="941543339607623937">Érvénytelen privát kulcs.</translation>
-<translation id="7585049347425084436">A számítógépen lévő egyik program olyan alkalmazást adott hozzá, amely módosíthatja a Brave működését.
+<translation id="7585049347425084436">A számítógépen lévő egyik program olyan alkalmazást adott hozzá, amely módosíthatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">A számítógépén lévő egyik program olyan bővítményt adott hozzá, amely megváltoztathatja a Brave működését.
+<translation id="4240422259568136632">A számítógépén lévő egyik program olyan bővítményt adott hozzá, amely megváltoztathatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">A számítógépén lévő egyik program olyan témát adott hozzá, amely megváltoztathatja a Brave működését.
+<translation id="4587559121279011963">A számítógépén lévő egyik program olyan témát adott hozzá, amely megváltoztathatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850">A(z) <ph name="PARTNER_NAME"/> olyan bővítményt adott hozzá, amely módosíthatja a Brave működését.
+<translation id="7481954203564706850">A(z) <ph name="PARTNER_NAME"/> olyan bővítményt adott hozzá, amely módosíthatja a Growser működését.
 
 <ph name="EXTENSION_NAME"/>.</translation>
 <translation id="4498223799912841817">Eltávolítás a Braveból</translation>
-<translation id="8906430058482307525">A Brave rosszindulatúként jelölte meg a(z) „<ph name="EXTENSION_NAME"/>” bővítményt, és megakadályozta a telepítést</translation>
-<translation id="271044259660270316">Nem lehetett telepíteni a csomagot, mert egy segédprogram-folyamat összeomlott. Indítsa újra a Brave-ot, majd próbálja újra.</translation>
+<translation id="8906430058482307525">A Growser rosszindulatúként jelölte meg a(z) „<ph name="EXTENSION_NAME"/>” bővítményt, és megakadályozta a telepítést</translation>
+<translation id="271044259660270316">Nem lehetett telepíteni a csomagot, mert egy segédprogram-folyamat összeomlott. Indítsa újra a Growser-ot, majd próbálja újra.</translation>
 </translationbundle>

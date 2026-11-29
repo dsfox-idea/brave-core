@@ -2,7 +2,7 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="sl">
 <translation id="10146536653536065">Namestitev razširitve »<ph name="EXTENSION_NAME"/>«</translation>
-<translation id="6654312501894761082">Drug program v računalniku je dodal razširitev, ki lahko spremeni način delovanja Brave.
+<translation id="6654312501894761082">Drug program v računalniku je dodal razširitev, ki lahko spremeni način delovanja Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Omogoči temo</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Pošlji</translation>
 <translation id="1485015260175968628">Zdaj lahko:</translation>
 <translation id="1556537182262721003">Imenika razširitve ni bilo mogoče premakniti v profil.</translation>
-<translation id="3225882094369124157">Drug program v računalniku je dodal temo, ki lahko spremeni način delovanja Brave.
+<translation id="3225882094369124157">Drug program v računalniku je dodal temo, ki lahko spremeni način delovanja Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Ni bilo mogoče naložiti CSS-ja »<ph name="RELATIVE_PATH"/>« za skript.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Omogoči aplikacijo</translation>
 <translation id="2350172092385603347">Uporabljena je bila lokalizacija, vendar v manifestu ni bil naveden parameter default_locale.</translation>
 <translation id="2576842806987913196">Datoteka CRX s tem imenom že obstaja.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Znova omogoči</translation>
 <translation id="2743583586211388067">Dostop do te razširitve je blokiran v skladu s pravilnikom o tveganjih za razširitve vaše organizacije.</translation>
 <translation id="2766161002040448006">Prosi starša</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">Razširitev zahteva »<ph name="IMPORT_NAME"/>« z najmanjšo številko različice »<ph name="IMPORT_VERSION"/>«, vendar je nameščena samo različica »<ph name="INSTALLED_VERSION"/>«</translation>
 <translation id="4660476621274971848">Pričakovana različica je »<ph name="EXPECTED_VERSION"/>«, toda različica je bila »<ph name="NEW_ID"/>«</translation>
 <translation id="471800408830181311">Zasebnega ključa ni bilo mogoče izdati.</translation>
-<translation id="5792597703870189834">Paketa ni bilo mogoče namestiti, ker se je pomožni proces zrušil. Znova zaženite Brave in poskusite znova.</translation>
+<translation id="5792597703870189834">Paketa ni bilo mogoče namestiti, ker se je pomožni proces zrušil. Znova zaženite Growser in poskusite znova.</translation>
 <translation id="4988792151665380515">Javnega ključa ni bilo mogoče izvoziti.</translation>
 <translation id="501057610015570208">Aplikacijo z atributom manifesta »kiosk_only« je treba namestiti v načinu kioska sistema ChromeOS Flex.</translation>
 <translation id="5026754133087629784">Spletni pogled: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Odobri</translation>
 <translation id="8035920974645200807">Sprednji</translation>
 <translation id="8047248493720652249">Ta razširitev ni mogla prenosa poimenovati »<ph name="ATTEMPTED_FILENAME"/>«, ker je druga razširitev (<ph name="EXTENSION_NAME"/>) določila drugo ime datoteke: »<ph name="ACTUAL_FILENAME"/>«.</translation>
-<translation id="3009487527589249344">Brave je z zastavico označil razširitev »<ph name="EXTENSION_NAME"/>« kot zlonamerno in preprečil namestitev</translation>
+<translation id="3009487527589249344">Growser je z zastavico označil razširitev »<ph name="EXTENSION_NAME"/>« kot zlonamerno in preprečil namestitev</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> proizvajalca <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Lahko:</translation>
 <translation id="8517576857589387417">Datoteka manifesta manjka ali pa je ni mogoče prebrati</translation>
@@ -139,16 +139,16 @@
 <translation id="7585049347425084436">Drug program v računalniku je dodal aplikacijo, ki lahko morda spremeni način delovanja Bravea.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Drug program v računalniku je dodal razširitev, ki lahko spremeni način delovanja Brave.
+<translation id="4240422259568136632">Drug program v računalniku je dodal razširitev, ki lahko spremeni način delovanja Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Drug program v računalniku je dodal temo, ki lahko spremeni način delovanja Brave.
+<translation id="4587559121279011963">Drug program v računalniku je dodal temo, ki lahko spremeni način delovanja Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="7481954203564706850">Partner <ph name="PARTNER_NAME"/> je dodal razširitev, ki lahko morda spremeni način delovanja Bravea.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="4498223799912841817">Odstrani iz Bravea</translation>
-<translation id="8906430058482307525">Brave je z zastavico označil razširitev »<ph name="EXTENSION_NAME"/>« kot zlonamerno in preprečil namestitev</translation>
-<translation id="271044259660270316">Paketa ni bilo mogoče namestiti, ker se je pomožni proces zrušil. Znova zaženite Brave in poskusite znova.</translation>
+<translation id="8906430058482307525">Growser je z zastavico označil razširitev »<ph name="EXTENSION_NAME"/>« kot zlonamerno in preprečil namestitev</translation>
+<translation id="271044259660270316">Paketa ni bilo mogoče namestiti, ker se je pomožni proces zrušil. Znova zaženite Growser in poskusite znova.</translation>
 </translationbundle>

@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="es-419">
 <translation id="10146536653536065">Instalar "<ph name="EXTENSION_NAME"/>"</translation>
-<translation id="6654312501894761082">Otro programa en tu computadora agregó una extensión que puede cambiar el funcionamiento de Brave.
+<translation id="6654312501894761082">Otro programa en tu computadora agregó una extensión que puede cambiar el funcionamiento de Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Habilitar tema</translation>
 <translation id="1135328998467923690">El paquete no es válido: '<ph name="ERROR_CODE"/>'.</translation>
 <translation id="1140871961407805696">Cámara posterior</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> agregó una extensión que puede cambiar el funcionamiento de Brave.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> agregó una extensión que puede cambiar el funcionamiento de Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Error al exportar la clave privada.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Enviar</translation>
 <translation id="1485015260175968628">Ahora puede:</translation>
 <translation id="1556537182262721003">No se pudo mover el directorio de extensiones al perfil</translation>
-<translation id="3225882094369124157">Otro programa en tu computadora agregó un tema que puede cambiar el funcionamiento de Brave.
+<translation id="3225882094369124157">Otro programa en tu computadora agregó un tema que puede cambiar el funcionamiento de Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">No se pudo cargar <ph name="RELATIVE_PATH"/> de CSS para la secuencia de comandos.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Habilitar aplicación</translation>
 <translation id="2350172092385603347">Se utiliza localización, pero default_locale no se especificó en el manifiesto.</translation>
 <translation id="2576842806987913196">Ya existe una archivo CRX con este nombre.</translation>
-<translation id="8808478386290700967">Tienda virtual de Brave</translation>
+<translation id="8808478386290700967">Tienda virtual de Growser</translation>
 <translation id="2678063897982469759">Permitir nuevamente</translation>
 <translation id="2743583586211388067">El acceso a esta extensión está bloqueado conforme a la política de riesgo de extensiones de tu organización.</translation>
 <translation id="2766161002040448006">Preguntarles a tus padres</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">La extensión requiere "<ph name="IMPORT_NAME"/>" con la versión "<ph name="IMPORT_VERSION"/>" como mínimo, pero solo está instalada la versión "<ph name="INSTALLED_VERSION"/>"</translation>
 <translation id="4660476621274971848">Se esperaba la versión "<ph name="EXPECTED_VERSION"/>", pero la versión fue "<ph name="NEW_ID"/>"</translation>
 <translation id="471800408830181311">Error al emitir clave privada.</translation>
-<translation id="5792597703870189834">No se pudo instalar el paquete porque falló el proceso de ejecución de una utilidad. Prueba a reiniciar Brave y vuelve a intentarlo.</translation>
+<translation id="5792597703870189834">No se pudo instalar el paquete porque falló el proceso de ejecución de una utilidad. Prueba a reiniciar Growser y vuelve a intentarlo.</translation>
 <translation id="4988792151665380515">Error al exportar la clave pública.</translation>
 <translation id="501057610015570208">La aplicación con el atributo del manifiesto "kiosk_only" se debe instalar en el modo kiosco de ChromeOS Flex.</translation>
 <translation id="5026754133087629784">Vista web: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">Se ha desactivado la versión más reciente de "<ph name="EXTENSION_NAME"/>" porque requiere más permisos.</translation>
 <translation id="5242724311594467048">¿Habilitar "<ph name="EXTENSION_NAME"/>"?</translation>
 <translation id="5356315618422219272">Appview: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Eliminar de Brave</translation>
+<translation id="5267531627648004734">Eliminar de Growser</translation>
 <translation id="5456409301717116725">Esta extensión incluye el archivo de clave "<ph name="KEY_PATH"/>". Probablemente no desees incluir ese archivo.</translation>
 <translation id="5485102783864353244">Agregar app</translation>
 <translation id="5486326529110362464">Debe existir un valor de entrada para la clave privada.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">El administrador de esta computadora requiere que <ph name="EXTENSION_NAME"/> esté instalada. No se puede desinstalar.</translation>
 <translation id="6027032947578871493">Producto desconocido <ph name="PRODUCT_ID"/> de <ph name="VENDOR_NAME"/> (número de serie <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> del proveedor <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">Otro programa en tu computadora agregó una app que puede cambiar el funcionamiento de Brave.
+<translation id="3038354906709778538">Otro programa en tu computadora agregó una app que puede cambiar el funcionamiento de Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Error al cargar la extensión</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Aprobar</translation>
 <translation id="8035920974645200807">Cámara frontal</translation>
 <translation id="8047248493720652249">Esta extensión no pudo asignar el nombre "<ph name="ATTEMPTED_FILENAME"/>" a la descarga porque otra extensión (<ph name="EXTENSION_NAME"/>) determinó un nombre de archivo diferente: "<ph name="ACTUAL_FILENAME"/>".</translation>
-<translation id="3009487527589249344">Brave marcó <ph name="EXTENSION_NAME"/> como extensión maliciosa y se canceló la instalación</translation>
+<translation id="3009487527589249344">Growser marcó <ph name="EXTENSION_NAME"/> como extensión maliciosa y se canceló la instalación</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> en <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Puede:</translation>
 <translation id="8517576857589387417">Falta el archivo de manifiesto o no se puede leer</translation>

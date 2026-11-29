@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="ka">
 <translation id="10146536653536065">„<ph name="EXTENSION_NAME"/>“-ის ინსტალაცია</translation>
-<translation id="6654312501894761082">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა გაფართოება, რომელსაც Brave-ის მუშაობის შეცვლა შეუძლია.
+<translation id="6654312501894761082">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა გაფართოება, რომელსაც Growser-ის მუშაობის შეცვლა შეუძლია.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">თემის ჩართვა</translation>
 <translation id="1135328998467923690">პაკეტი არასწორია: „<ph name="ERROR_CODE"/>“.</translation>
 <translation id="1140871961407805696">უკანა</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/>-მა დაამატა გაფართოება, რომელმაც შეიძლება შეცვალოს Brave-ის მუშაობის პრინციპი.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/>-მა დაამატა გაფართოება, რომელმაც შეიძლება შეცვალოს Growser-ის მუშაობის პრინციპი.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">პირადი გასაღები ვერ დაექსპორტდა.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">გაგზავნა</translation>
 <translation id="1485015260175968628">ახლა შეუძლია შემდეგის გაკეთება:</translation>
 <translation id="1556537182262721003">გაფართოების დირექტორიის გადატანა პროფილში ვერ მოხერხდა.</translation>
-<translation id="3225882094369124157">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა თემა, რომელსაც Brave-ის მუშაობის შეცვლა შეუძლია.
+<translation id="3225882094369124157">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა თემა, რომელსაც Growser-ის მუშაობის შეცვლა შეუძლია.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">css „<ph name="RELATIVE_PATH"/>“ ვერ ჩაიტვირთა სცენარისთვის.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">პროგრამის ჩართვა</translation>
 <translation id="2350172092385603347">გამოყენებულია ლოკალიზაცია, მაგრამ ნაგულისხმევი ლოკალი არ არის მითითებული მანიფესტში.</translation>
 <translation id="2576842806987913196">უკვე არსებობს CRX ფაილი ამ სახელით.</translation>
-<translation id="8808478386290700967">Brave-ის ვებ მაღაზია</translation>
+<translation id="8808478386290700967">Growser-ის ვებ მაღაზია</translation>
 <translation id="2678063897982469759">ხელახლა ჩართვა</translation>
 <translation id="2743583586211388067">ამ გაფართოებაზე წვდომა დაბლოკილია თქვენი ორგანიზაციის გაფართოების რისკის წესების მიხედვით.</translation>
 <translation id="2766161002040448006">მშობლისთვის თხოვნა</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">გაფართოებას სჭირდება „<ph name="IMPORT_NAME"/>“ მინიმალური ვერსიით „<ph name="IMPORT_VERSION"/>“, თუმცა დაინსტალირებულია მხოლოდ ვერსია „<ph name="INSTALLED_VERSION"/>“</translation>
 <translation id="4660476621274971848">მოსალოდნელი ვერსია: „<ph name="EXPECTED_VERSION"/>“, მიღებული ვერსია: „<ph name="NEW_ID"/>“</translation>
 <translation id="471800408830181311">პირადი კოდის მიღება ვერ მოხერხდა.</translation>
-<translation id="5792597703870189834">არ ხერხდება პაკეტის დაყენება, რადგან უტილიტი პროცესი შეწყდა. Brave-ი გადატვირთეთ და კიდევ ერთხელ სცადეთ.</translation>
+<translation id="5792597703870189834">არ ხერხდება პაკეტის დაყენება, რადგან უტილიტი პროცესი შეწყდა. Growser-ი გადატვირთეთ და კიდევ ერთხელ სცადეთ.</translation>
 <translation id="4988792151665380515">საჯარო გასაღების ექსპორტი ვერ განხორციელდა.</translation>
 <translation id="501057610015570208">პროგრამა „მხოლოდ_კიოსკი“ მანიფესტის ატრიბუტით უნდა დაინსტალირდეს ChromeOS Flex კიოსკის რეჟიმში</translation>
 <translation id="5026754133087629784">ვებგვერდის ხედი: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">„<ph name="EXTENSION_NAME"/>“-ის უახლესი ვერსია გამორთულია, რადგან იგი მოითხოვს დამატებით ნებართვებს.</translation>
 <translation id="5242724311594467048">ჩავრთოთ "<ph name="EXTENSION_NAME"/>"?</translation>
 <translation id="5356315618422219272">პროგრამის ხედი: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Brave-იდან ამოღება</translation>
+<translation id="5267531627648004734">Growser-იდან ამოღება</translation>
 <translation id="5456409301717116725">ეს გაფართოება შეიცავს მთვარ ფაილს „<ph name="KEY_PATH"/>“. თქვენ ალბათ არ გსურთ ამის გაკეთება.</translation>
 <translation id="5485102783864353244">აპის დამატება</translation>
 <translation id="5486326529110362464">უნდა არსებობდეს შეყვანის მნიშვნელობა პირადი გასაღებისთვის.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">ამ მოწყობილობის ადმინისტრირებისთვის საჭიროა <ph name="EXTENSION_NAME"/>-ის ინსტალაცია. მისი წაშლა დაუშვებელია.</translation>
 <translation id="6027032947578871493">უცნობი პროდუქტი – <ph name="PRODUCT_ID"/> მომწოდებლისგან: <ph name="VENDOR_NAME"/> (სერიული ნომერი: <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> მომწოდებლისგან: <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">სხვა პროგრამამ თქვენს კომპიუტერში დაამატა აპი, რომელმაც შეიძლება შეცვალოს Brave-ის მუშაობის პრინციპი.
+<translation id="3038354906709778538">სხვა პროგრამამ თქვენს კომპიუტერში დაამატა აპი, რომელმაც შეიძლება შეცვალოს Growser-ის მუშაობის პრინციპი.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">გაფართოვების ჩატვირთვის ხარვეზი</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">დადასტურება</translation>
 <translation id="8035920974645200807">წინა</translation>
 <translation id="8047248493720652249">ეს გაფართოება ვერ ახერხებს ჩამოტვირთვის დასახელებას „<ph name="ATTEMPTED_FILENAME"/>“ იმიტომ, რომ კიდევ ერთმა გაფართოებამ (<ph name="EXTENSION_NAME"/>) განსაზღვრა განსხვავებული ფაილის სახელი „<ph name="ACTUAL_FILENAME"/>“.</translation>
-<translation id="3009487527589249344">Brave-მა მონიშნა „<ph name="EXTENSION_NAME"/>“, როგორც საზიანო და აკრძალა მისი ინსტალაცია</translation>
+<translation id="3009487527589249344">Growser-მა მონიშნა „<ph name="EXTENSION_NAME"/>“, როგორც საზიანო და აკრძალა მისი ინსტალაცია</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/>-დან <ph name="VENDOR_NAME"/>-ი</translation>
 <translation id="8353683614194668312">მას შეუძლია:</translation>
 <translation id="8517576857589387417">მანიფესტის ფაილი მიუწვდომელია ან მისი წაკითხვა შეუძლებელია</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">გაფართოების ჩართვა</translation>
 <translation id="93766956588638423">გაფართოების აღდგენა</translation>
 <translation id="941543339607623937">არასწორი პირადი გასაღები.</translation>
-<translation id="7585049347425084436">სხვა პროგრამამ თქვენს კომპიუტერში დაამატა აპი, რომელმაც შეიძლება შეცვალოს Brave-ის მუშაობის პრინციპი.
+<translation id="7585049347425084436">სხვა პროგრამამ თქვენს კომპიუტერში დაამატა აპი, რომელმაც შეიძლება შეცვალოს Growser-ის მუშაობის პრინციპი.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა გაფართოება, რომელსაც Brave-ის მუშაობის შეცვლა შეუძლია.
+<translation id="4240422259568136632">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა გაფართოება, რომელსაც Growser-ის მუშაობის შეცვლა შეუძლია.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა თემა, რომელსაც Brave-ის მუშაობის შეცვლა შეუძლია.
+<translation id="4587559121279011963">თქვენს კომპიუტერში არსებულმა სხვა პროგრამამ დაამატა თემა, რომელსაც Growser-ის მუშაობის შეცვლა შეუძლია.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850"><ph name="PARTNER_NAME"/>-მა დაამატა გაფართოება, რომელმაც შეიძლება შეცვალოს Brave-ის მუშაობის პრინციპი.
+<translation id="7481954203564706850"><ph name="PARTNER_NAME"/>-მა დაამატა გაფართოება, რომელმაც შეიძლება შეცვალოს Growser-ის მუშაობის პრინციპი.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">Brave-იდან ამოღება</translation>
-<translation id="8906430058482307525">Brave-მა მონიშნა „<ph name="EXTENSION_NAME"/>“, როგორც საზიანო და აკრძალა მისი ინსტალაცია</translation>
-<translation id="271044259660270316">არ ხერხდება პაკეტის დაყენება, რადგან უტილიტი პროცესი შეწყდა. Brave-ი გადატვირთეთ და კიდევ ერთხელ სცადეთ.</translation>
+<translation id="4498223799912841817">Growser-იდან ამოღება</translation>
+<translation id="8906430058482307525">Growser-მა მონიშნა „<ph name="EXTENSION_NAME"/>“, როგორც საზიანო და აკრძალა მისი ინსტალაცია</translation>
+<translation id="271044259660270316">არ ხერხდება პაკეტის დაყენება, რადგან უტილიტი პროცესი შეწყდა. Growser-ი გადატვირთეთ და კიდევ ერთხელ სცადეთ.</translation>
 </translationbundle>

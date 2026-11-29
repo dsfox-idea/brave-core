@@ -2,13 +2,13 @@
 <!DOCTYPE translationbundle>
 <translationbundle lang="it">
 <translation id="10146536653536065">Installa "<ph name="EXTENSION_NAME"/>"</translation>
-<translation id="6654312501894761082">Un altro programma sul computer ha aggiunto un'estensione che potrebbe modificare il funzionamento di Brave.
+<translation id="6654312501894761082">Un altro programma sul computer ha aggiunto un'estensione che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1076698951459398590">Attiva tema</translation>
 <translation id="1135328998467923690">Il pacchetto non è valido: "<ph name="ERROR_CODE"/>".</translation>
 <translation id="1140871961407805696">Fotocamera posteriore</translation>
-<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ha aggiunto un'estensione che potrebbe modificare il funzionamento di Brave.
+<translation id="7813580490378477695"><ph name="PARTNER_NAME"/> ha aggiunto un'estensione che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1196338895211115272">Operazione di esportazione della chiave privata non riuscita.</translation>
@@ -19,7 +19,7 @@
 <translation id="1483493594462132177">Invia</translation>
 <translation id="1485015260175968628">Ora può:</translation>
 <translation id="1556537182262721003">Impossibile spostare la directory dell'estensione nel profilo.</translation>
-<translation id="3225882094369124157">Un altro programma sul computer ha aggiunto un tema che potrebbe modificare il funzionamento di Brave.
+<translation id="3225882094369124157">Un altro programma sul computer ha aggiunto un tema che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="1610570795592207282">Impossibile caricare il CSS "<ph name="RELATIVE_PATH"/>" per lo script.</translation>
@@ -37,7 +37,7 @@
 <translation id="2327492829706409234">Attiva applicazione</translation>
 <translation id="2350172092385603347">Localizzazione utilizzata, ma default_locale non era specificato nel file manifest.</translation>
 <translation id="2576842806987913196">Esiste già un file CRX con questo nome.</translation>
-<translation id="8808478386290700967">Brave Web Store</translation>
+<translation id="8808478386290700967">Web Store</translation>
 <translation id="2678063897982469759">Riattiva</translation>
 <translation id="2743583586211388067">L'accesso a questa estensione è bloccato in base alla policy sui rischi delle estensioni della tua organizzazione.</translation>
 <translation id="2766161002040448006">Rivolgiti a un genitore</translation>
@@ -73,7 +73,7 @@
 <translation id="4633003931260532286">L'estensione richiede "<ph name="IMPORT_NAME"/>" con la versione minima "<ph name="IMPORT_VERSION"/>", ma è installata soltanto la versione "<ph name="INSTALLED_VERSION"/>"</translation>
 <translation id="4660476621274971848">Versione prevista: "<ph name="EXPECTED_VERSION"/>", versione rilevata: "<ph name="NEW_ID"/>"</translation>
 <translation id="471800408830181311">Operazione di output della chiave privata non riuscita.</translation>
-<translation id="5792597703870189834">Impossibile installare il pacchetto perché un processo dell'utility si è arrestato in modo anomalo. Riavvia Brave e riprova.</translation>
+<translation id="5792597703870189834">Impossibile installare il pacchetto perché un processo dell'utility si è arrestato in modo anomalo. Riavvia Growser e riprova.</translation>
 <translation id="4988792151665380515">Operazione di esportazione della chiave pubblica non riuscita.</translation>
 <translation id="501057610015570208">L'app con l'attributo del file manifest "kiosk_only" deve essere installata in modalità kiosk di ChromeOS Flex</translation>
 <translation id="5026754133087629784">Visualizzazione web: <ph name="WEBVIEW_TAG_NAME"/></translation>
@@ -84,7 +84,7 @@
 <translation id="5185386675596372454">La versione più recente di "<ph name="EXTENSION_NAME"/>" è stata disattivata perché richiede altre autorizzazioni.</translation>
 <translation id="5242724311594467048">Attivare "<ph name="EXTENSION_NAME"/>"?</translation>
 <translation id="5356315618422219272">Appview: <ph name="APPVIEW_TAG_NAME"/></translation>
-<translation id="5267531627648004734">Rimuovi da Brave</translation>
+<translation id="5267531627648004734">Rimuovi da Growser</translation>
 <translation id="5456409301717116725">Questa estensione include il file di chiave "<ph name="KEY_PATH"/>". Probabilmente preferiresti che non l'includesse.</translation>
 <translation id="5485102783864353244">Aggiungi app</translation>
 <translation id="5486326529110362464">Il valore di input per la chiave privata deve essere esistente.</translation>
@@ -94,7 +94,7 @@
 <translation id="5972529113578162692">L'amministratore di questo computer richiede che l'estensione <ph name="EXTENSION_NAME"/> sia installata. Non è possibile disinstallarla.</translation>
 <translation id="6027032947578871493">Prodotto sconosciuto <ph name="PRODUCT_ID"/> di <ph name="VENDOR_NAME"/> (numero di serie <ph name="SERIAL_NUMBER"/>)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME"/> del fornitore <ph name="VENDOR_ID"/></translation>
-<translation id="3038354906709778538">Un altro programma sul computer ha aggiunto un'app che potrebbe modificare il funzionamento di Brave.
+<translation id="3038354906709778538">Un altro programma sul computer ha aggiunto un'app che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
 <translation id="6220413761270491930">Errore di caricamento dell'estensione</translation>
@@ -121,7 +121,7 @@
 <translation id="8030852056903932865">Approva</translation>
 <translation id="8035920974645200807">Fotocamera anteriore</translation>
 <translation id="8047248493720652249">Questa estensione non è riuscita a denominare il download "<ph name="ATTEMPTED_FILENAME"/>" perché un'altra estensione (<ph name="EXTENSION_NAME"/>) ha determinato un nome di file diverso "<ph name="ACTUAL_FILENAME"/>".</translation>
-<translation id="3009487527589249344">Brave ha contrassegnato l'estensione "<ph name="EXTENSION_NAME"/>" come dannosa ed è stata impedita l'installazione</translation>
+<translation id="3009487527589249344">Growser ha contrassegnato l'estensione "<ph name="EXTENSION_NAME"/>" come dannosa ed è stata impedita l'installazione</translation>
 <translation id="8284835137979141223"><ph name="PRODUCT_NAME"/> di <ph name="VENDOR_NAME"/></translation>
 <translation id="8353683614194668312">Può:</translation>
 <translation id="8517576857589387417">File manifest mancante o illeggibile</translation>
@@ -136,19 +136,19 @@
 <translation id="9102610709270966160">Attiva estensione</translation>
 <translation id="93766956588638423">Ripara estensione</translation>
 <translation id="941543339607623937">Chiave privata non valida.</translation>
-<translation id="7585049347425084436">Un altro programma sul computer ha aggiunto un'app che potrebbe modificare il funzionamento di Brave.
+<translation id="7585049347425084436">Un altro programma sul computer ha aggiunto un'app che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4240422259568136632">Un altro programma sul computer ha aggiunto un'estensione che potrebbe modificare il funzionamento di Brave.
+<translation id="4240422259568136632">Un altro programma sul computer ha aggiunto un'estensione che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4587559121279011963">Un altro programma sul computer ha aggiunto un tema che potrebbe modificare il funzionamento di Brave.
+<translation id="4587559121279011963">Un altro programma sul computer ha aggiunto un tema che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ha aggiunto un'estensione che potrebbe modificare il funzionamento di Brave.
+<translation id="7481954203564706850"><ph name="PARTNER_NAME"/> ha aggiunto un'estensione che potrebbe modificare il funzionamento di Growser.
 
 <ph name="EXTENSION_NAME"/></translation>
-<translation id="4498223799912841817">Rimuovi da Brave</translation>
-<translation id="8906430058482307525">Brave ha contrassegnato l'estensione "<ph name="EXTENSION_NAME"/>" come dannosa ed è stata impedita l'installazione</translation>
-<translation id="271044259660270316">Impossibile installare il pacchetto perché un processo dell'utility si è arrestato in modo anomalo. Riavvia Brave e riprova.</translation>
+<translation id="4498223799912841817">Rimuovi da Growser</translation>
+<translation id="8906430058482307525">Growser ha contrassegnato l'estensione "<ph name="EXTENSION_NAME"/>" come dannosa ed è stata impedita l'installazione</translation>
+<translation id="271044259660270316">Impossibile installare il pacchetto perché un processo dell'utility si è arrestato in modo anomalo. Riavvia Growser e riprova.</translation>
 </translationbundle>
