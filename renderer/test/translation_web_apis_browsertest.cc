@@ -41,5 +41,7 @@ IN_PROC_BROWSER_TEST_F(TranslationWebAPIsBrowserTest, NotExposedToPages) {
       browser()->tab_strip_model()->GetActiveWebContents();
 
   EXPECT_EQ(false, content::EvalJs(web_contents, "'LanguageDetector' in self"));
-  EXPECT_EQ(false, content::EvalJs(web_contents, "'Translator' in self"));
+  // Growser-70: on. Our translate element asks Translator.availability() in
+  // the page to translate on the device; the json5 recipe explains.
+  EXPECT_EQ(true, content::EvalJs(web_contents, "'Translator' in self"));  // Growser-424
 }

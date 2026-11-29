@@ -342,7 +342,7 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadRecapBrowserTest,
   EXPECT_FALSE(IsURLAllowedInIncognito(GURL("chrome://recap")));
   // Opening brave://recap from a private window adds a tab showing it to the
   // normal window and leaves the private window on about:blank.
-  TestURLIsNotLoadedInPrivateWindow("brave://recap");
+  TestURLIsNotLoadedInPrivateWindow("growser://recap");  // Growser-424
 }
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
