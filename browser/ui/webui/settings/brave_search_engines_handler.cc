@@ -102,10 +102,10 @@ GURL GetProxiedFaviconURL(const TemplateURL& template_url) {
   }
   // Growser-424: through our own backend, as static_redirect_helper sends
   // faviconV2 (#45), not Brave's favicons.proxy.brave.com. Empty means no
-  // proxy, and then no icon rather than a request to Google.
-  constexpr std::string_view kFaviconsProxy =
-      BUILDFLAG(BRAVE_REDIRECTOR_ENDPOINT);
-  if (kFaviconsProxy.empty()) {
+  // proxy, and then no icon rather than a request to Google. Not constexpr:
+  // a compile-time empty() makes one branch unreachable-code under -Werror.
+  std::string_view favicons_proxy = BUILDFLAG(BRAVE_REDIRECTOR_ENDPOINT);
+  if (favicons_proxy.empty()) {
     return GURL();
   }
   page_url = page_url.DeprecatedGetOriginAsURL();
@@ -116,7 +116,7 @@ GURL GetProxiedFaviconURL(const TemplateURL& template_url) {
     page_url = page_url.ReplaceComponents(replacements);
   }
   return GURL(base::StrCat(
-      {url::kHttpsScheme, url::kStandardSchemeSeparator, kFaviconsProxy,
+      {url::kHttpsScheme, url::kStandardSchemeSeparator, favicons_proxy,
        "/faviconV2?client=chrome&nfrp=2&check_seen=true&size=32&min_size=16"
        "&max_size=256&fallback_opts=TYPE,SIZE,URL&url=",
        base::EscapeQueryParamValue(page_url.spec(), /*use_plus=*/false)}));
