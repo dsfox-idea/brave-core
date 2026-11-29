@@ -287,8 +287,10 @@ public class OnboardingStepAdapterTest {
                 createViewHolder(adapter, MAKE_BRAVE_BETTER);
         MaterialCheckBox crashReports = holder.itemView.findViewById(R.id.send_crash_reports);
         MaterialCheckBox p3aReports = holder.itemView.findViewById(R.id.send_p3a_reports);
+        // Growser-319: a managed P3A row goes whole, not just its checkbox.
+        View p3aRow = holder.itemView.findViewById(R.id.send_p3a_reports_container);
         assertEquals(View.INVISIBLE, crashReports.getVisibility());
-        assertEquals(View.INVISIBLE, p3aReports.getVisibility());
+        assertEquals(View.GONE, p3aRow.getVisibility());
 
         adapter.setCrashReportingManaged(false);
         adapter.setCrashReportingChecked(true);
@@ -298,6 +300,7 @@ public class OnboardingStepAdapterTest {
 
         assertEquals(View.VISIBLE, crashReports.getVisibility());
         assertTrue(crashReports.isChecked());
+        assertEquals(View.VISIBLE, p3aRow.getVisibility()); // Growser-319
         assertEquals(View.VISIBLE, p3aReports.getVisibility());
         assertTrue(p3aReports.isChecked());
     }
