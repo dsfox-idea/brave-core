@@ -7,6 +7,7 @@ package org.chromium.chrome.browser.ntp;
 
 import static org.chromium.build.NullUtil.assertNonNull;
 import static org.chromium.build.NullUtil.assumeNonNull;
+import static org.chromium.ui.base.ViewUtils.dpToPx;
 import static org.chromium.ui.base.ViewUtils.getRelativeLayoutPosition;
 
 import android.app.Activity;
@@ -21,7 +22,6 @@ import android.os.Looper;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.Display;
-import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -46,13 +46,6 @@ import org.chromium.build.annotations.NullMarked;
 import org.chromium.build.annotations.Nullable;
 import org.chromium.chrome.R;
 import org.chromium.chrome.browser.app.BraveActivity;
-import org.chromium.chrome.browser.brave_news.BraveNewsControllerFactory;
-import org.chromium.chrome.browser.brave_news.BraveNewsUtils;
-import org.chromium.chrome.browser.brave_news.CardBuilderFeedCard;
-import org.chromium.chrome.browser.brave_news.LinearLayoutManagerWrapper;
-import org.chromium.chrome.browser.brave_news.models.FeedItemCard;
-import org.chromium.chrome.browser.brave_news.models.FeedItemsCard;
-import org.chromium.chrome.browser.brave_stats.BraveStatsUtil;
 import org.chromium.chrome.browser.custom_layout.popup_window_tooltip.PopupWindowTooltip;
 import org.chromium.chrome.browser.ntp_background_images.NTPBackgroundImagesBridge;
 import org.chromium.chrome.browser.ntp_background_images.model.NTPImage;
@@ -71,7 +64,6 @@ import org.chromium.chrome.browser.tab.Tab;
 import org.chromium.chrome.browser.tab.TabAttributes;
 import org.chromium.chrome.browser.tabmodel.TabModelSelector;
 import org.chromium.chrome.browser.tabmodel.TabModelUtils;
-import org.chromium.components.browser_ui.settings.SettingsNavigation;
 import org.chromium.components.browser_ui.styles.SemanticColorUtils;
 import org.chromium.components.user_prefs.UserPrefs;
 import org.chromium.ui.base.WindowAndroid;
@@ -83,8 +75,6 @@ import java.util.function.Supplier;
 // Growser-272/305: no news controller, and no stats card to listen to.
 public class BraveNewTabPageLayout extends NewTabPageLayout {
     private static final String TAG = "BraveNewTabPage";
-
-    private static final int HOUR_MS = 3_600_000;
 
     private static final long TOOLTIP_FADE_OUT_DURATION_MS = 300;
 
@@ -121,8 +111,6 @@ public class BraveNewTabPageLayout extends NewTabPageLayout {
     private ViewTreeObserver.@Nullable OnGlobalLayoutListener mTopSitesVisibilityListener;
     private ViewTreeObserver.@Nullable OnGlobalLayoutListener mTopSitesTooltipCheckListener;
 
-    private CopyOnWriteArrayList<FeedItemsCard> mNewsItemsFeedCard =
-            new CopyOnWriteArrayList<FeedItemsCard>();
     private @Nullable RecyclerView mRecyclerView;
 
     private @Nullable NTPImage mNtpImageGlobal;

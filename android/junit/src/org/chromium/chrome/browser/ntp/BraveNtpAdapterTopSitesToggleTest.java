@@ -26,7 +26,6 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.Robolectric;
 
 import org.chromium.base.test.BaseRobolectricTestRunner;
-import org.chromium.chrome.browser.brave_news.models.FeedItemsCard;
 import org.chromium.chrome.browser.preferences.BravePref;
 import org.chromium.chrome.browser.profiles.Profile;
 import org.chromium.chrome.browser.profiles.ProfileManager;
@@ -34,8 +33,6 @@ import org.chromium.components.prefs.PrefService;
 import org.chromium.components.user_prefs.UserPrefs;
 import org.chromium.components.user_prefs.UserPrefsJni;
 import org.chromium.ui.base.ViewUtils;
-
-import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Regression test for a RecyclerView crash ({@code IllegalArgumentException}, either "Added View
@@ -73,25 +70,19 @@ public class BraveNtpAdapterTopSitesToggleTest {
 
         mActivity = Robolectric.buildActivity(Activity.class).setup().get();
 
+        // Growser-424: our adapter has no news feed or stats card (Growser-272/305), so
+        // its constructor takes none of their arguments.
         mAdapter =
                 new BraveNtpAdapter(
                         mActivity,
-                        /* onBraveNtpListener= */ null,
-                        /* glide= */ null,
-                        new CopyOnWriteArrayList<FeedItemsCard>(),
-                        /* braveNewsController= */ null,
                         new View(mActivity),
                         /* ntpImage= */ null,
                         /* sponsoredTab= */ null,
                         /* wallpaper= */ null,
                         /* sponsoredLogo= */ null,
                         /* nTPBackgroundImagesBridge= */ null,
-                        /* isNewsLoading= */ false,
                         /* recyclerViewHeight= */ 0,
-                        /* isTopSitesEnabled= */ true,
-                        /* isBraveStatsEnabled= */ false,
-                        /* isDisplayNewsFeed= */ false,
-                        /* isDisplayNewsOptin= */ false);
+                        /* isTopSitesEnabled= */ true);
 
         mRecyclerView = new RecyclerView(mActivity);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(mActivity));
