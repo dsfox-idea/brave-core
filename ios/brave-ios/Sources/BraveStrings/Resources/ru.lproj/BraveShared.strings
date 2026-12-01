@@ -1379,19 +1379,19 @@
 "privacyHub.allTimeListsWebsitesView" = "Сайты";
 
 /* Header title for a list of most frequent ads and trackers detected. */
-"privacyHub.allTimeListTrackersHeaderTitle" = "Вы можете использовать Growser VPN максимум на пяти устройствах Android, iOS и компьютерах. Для этого привяжите подписку App Store к аккаунту Growser.";
+"privacyHub.allTimeListTrackersHeaderTitle" = "Самые частые трекеры и реклама на посещаемых вами сайтах";
 
 /* Header title for a list of websites with ads and trackers. */
-"privacyHub.allTimeListWebsitesHeaderTitle" = "Наиболее часто встречающиеся трекеры и реклама на сайтах, которые ты посещаешь.";
+"privacyHub.allTimeListWebsitesHeaderTitle" = "Сайты с наибольшим количеством трекеров и рекламы";
 
 /* Displays a number of websites on which we blocked trackers, example usage: '23 sites' */
 "privacyHub.allTimeSitesCount" = "Сайтов: %lld";
 
 /* Displays a number of trackers we blocked on a particular website, example usage: '23 trackers & ads' */
-"privacyHub.allTimeTrackersCount" = "%lld трекеры и реклама";
+"privacyHub.allTimeTrackersCount" = "Трекеров и рекламы: %lld";
 
 /* Title under which we display most name of the most blocked tracker or ad. */
-"privacyHub.allTimeTrackerTitle" = "Трекер & Реклама";
+"privacyHub.allTimeTrackerTitle" = "Трекер или реклама";
 
 /* Title under which we display a website on which there's the highest number of trackers or ads. */
 "privacyHub.allTimeWebsiteTitle" = "Сайт";
@@ -1409,7 +1409,7 @@
 "privacyHub.clearAllDataAccessibility" = "Удалить данные центра конфиденциальности";
 
 /* A prompt message we show to the user if they want to clear all data gathered by the Privacy Reports Feature */
-"privacyHub.clearAllDataPrompt" = "Удалить все данные Щита?";
+"privacyHub.clearAllDataPrompt" = "Удалить все данные центра конфиденциальности?";
 
 /* Hide Privacy Hub Alert Hide Button */
 "privacyHub.hidePrivacyHubWidgetActionButtonTitle" = "Скрыть";
@@ -1424,10 +1424,10 @@
 "privacyHub.lastWeekHeader" = "За неделю";
 
 /* Do NOT localize asterisk('*') characters, they are used to make the text bold in the app. It says which tracker was blocked on how many websites, example usage: 'Google Analytics was blocked by Brave Shields on 42 sites' */
-"privacyHub.mostFrequentTrackerAndAdBody" = "Сайтов, на которых Growser Щит заблокировал **%1$@**: **%2$lld**";
+"privacyHub.mostFrequentTrackerAndAdBody" = "Сайтов, на которых Shields заблокировали **%@**: **%lld**";
 
 /* Title under which we display a tracker which was most frequently detected by our ad blocking mechanism. */
-"privacyHub.mostFrequentTrackerAndAdTitle" = "Наиболее часто встречающийся трекер & Реклама";
+"privacyHub.mostFrequentTrackerAndAdTitle" = "Самый частый трекер или реклама";
 
 /* Text of a callout that tell user they need to browser some websites first in order to see privacy stats data */
 "privacyHub.noDataCalloutBody" = "Для отображения данных в этом разделе необходимо посетить несколько сайтов.";
@@ -1463,10 +1463,10 @@
 "privacyHub.riskiestWebsiteTitle" = "Сайт с наибольшим количеством трекеров";
 
 /* This text explains a setting that lets Brave monitor blocked network requests */
-"privacyHub.settingsEnableShieldsFooter" = "В центре конфиденциальности отображаются количественные данные по блокировке, выполненной Щитом. Настройка не влияет на счетчик Щита на новой вкладке. Данные Щита не учитываются при работе в приватных окнах.";
+"privacyHub.settingsEnableShieldsFooter" = "В центре конфиденциальности отображаются количественные данные по блокировке, выполненной Shields. Настройка не влияет на счетчик Shields на новой вкладке. Данные Shields не учитываются при работе в приватных окнах.";
 
 /* Title of a setting that lets Brave monitor blocked network requests */
-"privacyHub.settingsEnableShieldsTitle" = "Отображение данных Щита";
+"privacyHub.settingsEnableShieldsTitle" = "Отображение данных Shields";
 
 /* This text explains a setting that lets Brave monitor blocked network requests captured by Brave VPN */
 "privacyHub.settingsEnableVPNAlertsFooter" = "Настройка применяется только при покупке подписки на VPN.";
@@ -1481,7 +1481,7 @@
 "privacyHub.settingsSlearDataTitle" = "Удалить данные Щита";
 
 /* This label says shields, as a source of by what a resource was blocked. Think of it in context of 'Blocked by Shields' */
-"privacyHub.shieldsLabel" = "Защита";
+"privacyHub.shieldsLabel" = "Shields";
 
 /* Text of a callout that tells the user they shields tracking data is disabled. The %@ placeholder will name the setting that needs to be enabled */
 "privacyHub.trackingDisabledCalloutBody" = "Чтобы увидеть данные, включите настройку «%@»";
@@ -1499,7 +1499,7 @@
 "privacyHub.vpnAlertLocationTrackerTypeSingular" = "Запрос местоположения";
 
 /* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
-"privacyHub.vpnAlertRegularTrackerTypePlural" = "За одно посещение сайта **%1$@** в среднем блокируется трекеров и рекламных объявлений: **%2$lld**";
+"privacyHub.vpnAlertRegularTrackerTypePlural" = "Трекеры и реклама";
 
 /* Type of tracker blocked by the VPN, it's a regular tracker or an ad. */
 "privacyHub.vpnAlertRegularTrackerTypeSingular" = "Трекер или реклама";
@@ -3014,7 +3014,7 @@
 "ReportBrokenSiteBody1" = "Сообщите разработчикам Growser, что этот сайт некорректно работает с системой Brave Shields:";
 
 /* This is the info text that is presented when a user is submitting a web-compatibility report. */
-"ReportBrokenSiteBody2" = "Примечание. В отчете, который вы отправите на серверы Growser, будет указан адрес сайта, версия Growser, настройки Щита, статус VPN и языковые параметры.";
+"ReportBrokenSiteBody2" = "Примечание. В отчете, который вы отправите на серверы Growser, будут указаны адрес сайта, версия Growser, настройки Shields, статус VPN и языковые параметры.";
 
 "ntp.settingsSponsoredImagesAndVideosSelection" = "Спонсированные изображения & видео";
 
