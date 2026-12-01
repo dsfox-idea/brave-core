@@ -11,6 +11,7 @@
 #include <memory>
 #include <string>
 
+#include "base/auto_reset.h"  // Growser-430
 #include "base/check.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
@@ -35,6 +36,7 @@
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/autocomplete_match_type.h"
 #include "components/omnibox/browser/autocomplete_provider.h"
+#include "components/omnibox/browser/omnibox_field_trial.h"  // Growser-430
 #include "components/omnibox/browser/remote_suggestions_service.h"
 #include "components/omnibox/browser/search_provider.h"
 #include "components/search_engines/template_url_id.h"
@@ -224,6 +226,13 @@ class BraveSearchProviderTest : public testing::Test {
 
   base::Time last_added_time_;
 
+  // Growser-430: a suggest query sent within the polling interval of the
+  // previous one waits on a delayed timer, which RunUntilIdle() never runs, so
+  // "not sent" would hold by timing. Upstream's SearchProviderTest zeroes the
+  // interval the same way.
+  base::AutoReset<int> no_suggest_delay_{
+      &OmniboxFieldTrial::kDefaultMinimumTimeBetweenSuggestQueriesMs, 0};
+
   content::BrowserTaskEnvironment task_environment_;
 
   std::unique_ptr<TestingProfile> profile_;
@@ -278,16 +287,28 @@ TEST_F(BraveSearchProviderTest, DontSendClipboardTextToSuggest) {
   EXPECT_TRUE(test_url_loader_factory_.IsPending(
       base::StrCat({kSuggestionUrlHost, "brave"})));
 
-  // Blocked when clipboard content is the same.
-  test_clipboard_->WriteText("brave_private");
-  ASSERT_NO_FATAL_FAILURE(QueryForInput(u"brave_private"));
-  EXPECT_FALSE(test_url_loader_factory_.IsPending(
-      base::StrCat({kSuggestionUrlHost, "brave_private"})));
+  // Growser-430: the provider reads only the paste flag the omnibox edit model
+  // sets on a paste (brave-core #31253), never the clipboard itself.
+  {
+    const auto pasted = provider_->SetInputIsPastedFromClipboard(true);
 
-  // Blocked when clipboard content is the same after sanitizing.
-  test_clipboard_->WriteText(" brave_private ");
-  ASSERT_NO_FATAL_FAILURE(QueryForInput(u"brave_private "));
-  EXPECT_FALSE(test_url_loader_factory_.IsPending(
+    // Blocked when clipboard content is the same.
+    test_clipboard_->WriteText("brave_private");
+    ASSERT_NO_FATAL_FAILURE(QueryForInput(u"brave_private"));
+    EXPECT_FALSE(test_url_loader_factory_.IsPending(
+        base::StrCat({kSuggestionUrlHost, "brave_private"})));
+
+    // Blocked when clipboard content is the same after sanitizing.
+    test_clipboard_->WriteText(" brave_private ");
+    ASSERT_NO_FATAL_FAILURE(QueryForInput(u"brave_private "));
+    EXPECT_FALSE(test_url_loader_factory_.IsPending(
+        base::StrCat({kSuggestionUrlHost, "brave_private"})));
+  }
+
+  // Growser-430: the same text typed rather than pasted is sent, so the flag
+  // is what blocked it above.
+  ASSERT_NO_FATAL_FAILURE(QueryForInput(u"brave_private"));
+  EXPECT_TRUE(test_url_loader_factory_.IsPending(
       base::StrCat({kSuggestionUrlHost, "brave_private"})));
 }
 #endif
@@ -374,10 +395,16 @@ TEST_F(BraveSearchProviderTest, SearchSuggestionsSendTest) {
       // Block irc scheme.
       {"irc://bravenet", false},
       // Invalid html url.
-      {"http://a asdfasdfasdfasdf", false},
+      // Growser-430: sent, and always was - "false" held only while the query
+      // waited out the polling delay. It does not parse as a URL, so
+      // IsSafeQueryUrl() calls it safe, IsSuspiciousQueryTest lists it as ok,
+      // and SearchProvider sends http-scheme QUERY input that has no username,
+      // port or query.
+      {"http://a asdfasdfasdfasdf", true},
   };
 
   for (auto& value : cases) {
+    SCOPED_TRACE(value.input);  // Growser-430
     ASSERT_NO_FATAL_FAILURE(QueryForInput(base::ASCIIToUTF16(value.input)));
     EXPECT_EQ(value.expect_to_send_to_default_provider,
               test_url_loader_factory_.IsPending(base::StrCat(
