@@ -7388,7 +7388,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <message name="IDS_NTP_CUSTOMIZE_CHROME_COLOR_SCHEME_MODE_SYSTEM_LABEL" desc="A color scheme mode option for browser system mode, which follows the OS color scheme mode in customize chrome side panel.">
         Device
       </message>
-      <message name="IDS_NTP_CUSTOMIZE_CHROME_WEBSTORE_LABEL" desc="The message that prompts user to customize Growser with Growser webstore.">
+      <message name="IDS_NTP_CUSTOMIZE_CHROME_WEBSTORE_LABEL" desc="The message that prompts user to customize Growser with Chrome webstore.">
         Customize your browser even more with extensions from the <ph name="BEGIN_LINK1">&lt;a href="#" id="chromeWebstoreLink"&gt;</ph>Web Store<ph name="END_LINK1">&lt;/a&gt;</ph>
       </message>
       <message name="IDS_NTP_SHOW_MORE_BUTTON_LABEL" desc="Label for a button that allows the user to see more most visited tiles on the New Tab Page.">
@@ -7406,16 +7406,16 @@ Keep your key file in a safe place. You will need it to create new versions of y
       <message name="IDS_NTP_THREADS_NEW_SEARCH_LABEL" desc="Label for starting a new AI Mode query.">
         Start new search
       </message>
-      <message name="IDS_NTP_WEBSTORE_SHOPPING_CATEOGRY_LABEL" desc="The message displayed on the button that redirects users to the 'shopping' category page of the Growser webstore.">
+      <message name="IDS_NTP_WEBSTORE_SHOPPING_CATEOGRY_LABEL" desc="The message displayed on the button that redirects users to the 'shopping' category page of the Chrome webstore.">
         Find coupons
       </message>
-      <message name="IDS_NTP_WEBSTORE_WRITTING_HELP_COLLECTION_LABEL" desc="The message displayed on the button that redirects users to the 'writing help' collection page of the Growser webstore.">
+      <message name="IDS_NTP_WEBSTORE_WRITTING_HELP_COLLECTION_LABEL" desc="The message displayed on the button that redirects users to the 'writing help' collection page of the Chrome webstore.">
         Get writing help
       </message>
-       <message name="IDS_NTP_WEBSTORE_PRODUCTIVITY_CATEOGRY_LABEL" desc="The message displayed on the button that redirects users to the 'productivity' category page of the Growser webstore.">
+       <message name="IDS_NTP_WEBSTORE_PRODUCTIVITY_CATEOGRY_LABEL" desc="The message displayed on the button that redirects users to the 'productivity' category page of the Chrome webstore.">
         Increase your productivity
       </message>
-      <message name="IDS_NTP_WEBSTORE_TOAST_MESSAGE" desc="The message displayed on the New Tab Page toast that directs users to the Growser webstore themes.">
+      <message name="IDS_NTP_WEBSTORE_TOAST_MESSAGE" desc="The message displayed on the New Tab Page toast that directs users to the Chrome webstore themes.">
         You can find older colors in the Web Store
       </message>
       <message name="IDS_NTP_WEBSTORE_TOAST_BUTTON_TEXT" desc="The text displayed in the New Tab Page webstore themes toast button">

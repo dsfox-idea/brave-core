@@ -1949,7 +1949,7 @@ Farðu í <ph name="BEGIN_LINK"/>greiðslustillingar<ph name="END_LINK"/> til a�
 <translation id="4269599248168651462">Þjónsvottorð er gefið út á heiti sem ekki er einkvæmt.</translation>
 <translation id="4270541775497538019">Staflari 6</translation>
 <translation id="4271311252511481365">{NUM_REVIEWS,plural, =0{Engar umsagnir. Meðaleinkunn er <ph name="STARS"/> stjörnur.}=1{Sjá eina umsögn. Meðaleinkunn er <ph name="STARS"/> stjörnur.}one{Sjá # umsögn. Meðaleinkunn er <ph name="STARS"/> stjörnur.}other{Sjá # umsagnir. Meðaleinkunn er <ph name="STARS"/> stjörnur.}}</translation>
-<translation id="896703648578722320">Þegar viðbótum er bætt við Growser eru viðeigandi gögn um þær sendar til þriðju aðila til greiningar og kunna að vera sýnilegar kerfisstjóranum þínum. Gögnin fela í sér upplýsingar um viðbæturnar, t.d. heiti, uppsetningartíma, uppruna uppsetningar og virkni sem tengist þeim (t.d. þegar flipum er breytt, samband haft við vefsvæði eða aðgangur fenginn að fótsporum). Gögnunum er safnað fyrir viðbætur sem sóttar eru í Vefverslun Growser eða aðrar verslanir.</translation>
+<translation id="896703648578722320">Þegar viðbótum er bætt við Growser eru viðeigandi gögn um þær sendar til þriðju aðila til greiningar og kunna að vera sýnilegar kerfisstjóranum þínum. Gögnin fela í sér upplýsingar um viðbæturnar, t.d. heiti, uppsetningartíma, uppruna uppsetningar og virkni sem tengist þeim (t.d. þegar flipum er breytt, samband haft við vefsvæði eða aðgangur fenginn að fótsporum). Gögnunum er safnað fyrir viðbætur sem sóttar eru í Vefverslun Chrome eða aðrar verslanir.</translation>
 <translation id="4275788652681621337">Loka hliðarglugga</translation>
 <translation id="4275830172053184480">Endurræstu tækið</translation>
 <translation id="4276974990916607331">Nei takk</translation>
@@ -2002,7 +2002,7 @@ Farðu í <ph name="BEGIN_LINK"/>greiðslustillingar<ph name="END_LINK"/> til a�
 <translation id="1509594448174161374">Í Growser-ferli getur þú séð helstu aðgerðirnar sem Gemini lauk við á meðan það vafraði fyrir þig</translation>
 <translation id="5792122559159836842">Growser fjarlægði þessa auglýsingu vegna þess að hún notaði of mikið af gögnum fyrir tækið þitt.</translation>
 <translation id="4340810192899866471">Flytja inn úr JSON</translation>
-<translation id="6116812392674177288">Tölvunni virðist ekki vera stýrt af fyrirtæki og því getur reglan aðeins sett sjálfkrafa upp viðbætur sem hýstar eru í vefverslun Growser. Uppfærsluvefslóð vefverslunar Growser er „<ph name="CWS_UPDATE_URL"/>“.</translation>
+<translation id="6116812392674177288">Tölvunni virðist ekki vera stýrt af fyrirtæki og því getur reglan aðeins sett sjálfkrafa upp viðbætur sem hýstar eru í vefverslun Chrome. Uppfærsluvefslóð vefverslunar Chrome er „<ph name="CWS_UPDATE_URL"/>“.</translation>
 <translation id="4346670990181948854">Ferðaupplýsingar · Ökutæki</translation>
 <translation id="4348834659292907206">Tengingin við <ph name="SITE"/> er ekki örugg</translation>
 <translation id="4349365535725594680">Ekki er hægt að deila trúnaðarupplýsingum</translation>
@@ -5926,7 +5926,7 @@ Farðu í <ph name="BEGIN_LINK"/>greiðslustillingar<ph name="END_LINK"/> til a�
 <translation id="8093064659938114648">Þessi vafri er ekki í umsjón fyrirtækis eða annarrar stofnunar. Hægt er að hafa umsjón með aðgerðum í þessu tæki utan Growser. <ph name="BEGIN_LINK"/>Frekari upplýsingar<ph name="END_LINK"/></translation>
 <translation id="3180685094108491512">Notandanafn tækisins og notandanafn í Growser</translation>
 <translation id="9383261434423554">Nánar um Growser Enterprise Connectors</translation>
-<translation id="7998714759612158367">Þegar viðbótum er bætt við Growser eru viðeigandi gögn um þær sendar til þriðju aðila til greiningar og kunna að vera sýnilegar kerfisstjóranum þínum. Gögnin fela í sér upplýsingar um viðbæturnar, t.d. heiti, uppsetningartíma, uppruna uppsetningar og virkni sem tengist þeim (t.d. þegar flipum er breytt, samband haft við vefsvæði eða aðgangur fenginn að fótsporum). Gögnunum er safnað fyrir viðbætur sem sóttar eru í Vefverslun Growser eða aðrar verslanir.</translation>
+<translation id="7998714759612158367">Þegar viðbótum er bætt við Growser eru viðeigandi gögn um þær sendar til þriðju aðila til greiningar og kunna að vera sýnilegar kerfisstjóranum þínum. Gögnin fela í sér upplýsingar um viðbæturnar, t.d. heiti, uppsetningartíma, uppruna uppsetningar og virkni sem tengist þeim (t.d. þegar flipum er breytt, samband haft við vefsvæði eða aðgangur fenginn að fótsporum). Gögnunum er safnað fyrir viðbætur sem sóttar eru í Vefverslun Chrome eða aðrar verslanir.</translation>
 <translation id="3521646565402740725">Growser Enterprise Connectors</translation>
 <translation id="7942345451754009257">Kerfisstjórinn þinn hefur kveikt á Growser Enterprise Connectors í vafranum þínum. Þessi tengi hafa aðgang að sumum af gögnunum þínum.</translation>
 <translation id="3746573589930979016"><ph name="ENROLLMENT_DOMAIN"/> kveikti á Growser Enterprise Connectors í vafranum. Þessi tengi hafa aðgang að sumum af gögnunum þínum.</translation>
@@ -6107,7 +6107,7 @@ Farðu í <ph name="BEGIN_LINK"/>greiðslustillingar<ph name="END_LINK"/> til a�
 <translation id="5748742097310495951">Kort og heimilisföng eru fengin úr Growser og Growser reikningnum þínum (<ph name="ACCOUNT_EMAIL"/>). Þú getur haft umsjón með þeim í <ph name="BEGIN_LINK"/>stillingunum<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">Spjöld og heimilisföng eru úr Growser. Þú getur haft umsjón með þeim í <ph name="BEGIN_LINK"/>stillingunum<ph name="END_LINK"/>.</translation>
 <translation id="7934414805353235750"><ph name="URL"/> vill spila varið efni. Auðkenni tækisins verður staðfest af Growser.</translation>
-<translation id="7142561893113115357">Tölvunni virðist ekki vera stýrt af fyrirtæki og því getur reglan aðeins sett sjálfkrafa upp viðbætur sem hýstar eru í vefverslun Growser. Uppfærsluvefslóð vefverslunar Growser er „<ph name="CWS_UPDATE_URL"/>“.</translation>
+<translation id="7142561893113115357">Tölvunni virðist ekki vera stýrt af fyrirtæki og því getur reglan aðeins sett sjálfkrafa upp viðbætur sem hýstar eru í vefverslun Chrome. Uppfærsluvefslóð vefverslunar Chrome er „<ph name="CWS_UPDATE_URL"/>“.</translation>
 <translation id="6272383483618007430">Growser uppfærslur</translation>
 <translation id="885730110891505394">Deilir með Growser</translation>
 <translation id="2867186026859663748">Ekki er hægt að stilla þessa reglu á prófílstigi Growser og hún verður hunsuð.</translation>
@@ -6230,4 +6230,5 @@ Farðu í <ph name="BEGIN_LINK"/>greiðslustillingar<ph name="END_LINK"/> til a�
 <translation id="8091531337360854594">Til að nota Aðgangsorðastjórnun með macOS Keychain skaltu endurræsa Growser og veita Keychain aðgang. Fliparnir þínir opnast aftur eftir endurræsingu.</translation>
 <translation id="5355906654071803286">Endurræsa Growser</translation>
 <translation id="7913985008041244680">Leitarvélin þín í Growser</translation>
+<translation id="4340982228985273705">Tölvunni virðist ekki vera stýrt af fyrirtæki og því getur reglan aðeins sett sjálfkrafa upp viðbætur sem hýstar eru í vefverslun Chrome. Uppfærsluvefslóð vefverslunar Chrome er „<ph name="CWS_UPDATE_URL"/>“.</translation>
 </translationbundle>
