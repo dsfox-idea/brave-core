@@ -46,6 +46,10 @@ using net::test_server::HttpResponse;
 
 constexpr int kEventSourcesPoolLimit = 250;
 
+// Growser-425: only a CLOSED source has been refused. The pool limit aborts
+// the attempt (AbortConnectionAttempt -> CLOSED); a failed connection
+// (WSAENOBUFS on a Windows loopback connect) also fires "error" but stays
+// CONNECTING and reconnects after the default 3 s, so it is waited out.
 constexpr char kEventSourcesOpenScript[] = R"(
   if (typeof sources === "undefined") {
     sources = [];
@@ -57,7 +61,9 @@ constexpr char kEventSourcesOpenScript[] = R"(
       resolve('open');
     });
     source.addEventListener('error', () => {
-      resolve('error');
+      if (source.readyState === EventSource.CLOSED) {
+        resolve('error');
+      }
     });
   });
 )";
@@ -141,6 +147,7 @@ class EventSourcePoolLimitBrowserTest : public InProcessBrowserTest {
     const std::string& es_open_script =
         content::JsReplace(script_template, es_url_);
     for (int i = 0; i < count; ++i) {
+      SCOPED_TRACE(testing::Message() << "source " << i);  // Growser-425
       EXPECT_EQ("open", content::EvalJs(rfh, es_open_script,
                                         content::EXECUTE_SCRIPT_DEFAULT_OPTIONS,
                                         world_id));

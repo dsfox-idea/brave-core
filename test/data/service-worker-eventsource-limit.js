@@ -28,6 +28,11 @@ addEventListener('message', async event => {
       removeEventListeners();
     };
     errorEventListener = (event) => {
+      // Growser-425: a failed connection stays CONNECTING and reconnects;
+      // only the pool limit leaves the source CLOSED.
+      if (event.target.readyState !== EventSource.CLOSED) {
+        return;
+      }
       client.postMessage('error');
       removeEventListeners();
     };
