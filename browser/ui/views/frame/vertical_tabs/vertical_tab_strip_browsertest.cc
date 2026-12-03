@@ -4,6 +4,7 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 #include <algorithm>
+#include <cmath>  // Growser-439
 #include <vector>
 
 #include "base/command_line.h"
@@ -2654,14 +2655,27 @@ IN_PROC_BROWSER_TEST_F(UpstreamVerticalTabsPositionTest, PositionFollowsPref) {
   EXPECT_GT(region->width(), 0);
 
   // Contents must sit beside the strip, not under it.
+  // Growser-439: except the 1 DIP upstream overlaps on Windows and Linux at a
+  // fractional scale to hide subpixel seams
+  // (BrowserViewTabbedLayoutImpl::GetVerticalTabStripContentOverlap).
+  int overlap = 0;  // Growser-439
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)  // Growser-439
+  const float scale = brave_browser_view()  // Growser-439
+                          ->GetWidget()
+                          ->GetNearestDisplay()
+                          ->device_scale_factor();
+  overlap = scale != std::floor(scale) ? 1 : 0;  // Growser-439
+#endif  // Growser-439
   auto* contents = brave_browser_view()->contents_container();
-  EXPECT_LE(contents->bounds().right(), region->bounds().x());
+  EXPECT_LE(contents->bounds().right() - overlap,  // Growser-439
+            region->bounds().x());
   ExpectFloatingCornersAreOnTrailingSide(/*trailing=*/true);
 
   SetOnRight(false);
   EXPECT_TRUE(region->IsVerticalTabStripLeading());
   EXPECT_EQ(0, region->bounds().x());
-  EXPECT_GE(contents->bounds().x(), region->bounds().right());
+  EXPECT_GE(contents->bounds().x() + overlap,  // Growser-439
+            region->bounds().right());
   ExpectFloatingCornersAreOnTrailingSide(/*trailing=*/false);
 }
 
