@@ -91,6 +91,9 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="2638041073279639246">Otvori poveznicu u privatnom prozoru s funkcijom Tor</translation>
 <translation id="3425600262621021599">Otvori poveznicu u privatnom prozoru preglednika Growser s funkcijom Tor</translation>
 <translation id="474217410105706308">Isključi zvuk kartice</translation>
+<translation id="9157697743260533322">Postavljanje automatskih ažuriranja za sve korisnike nije uspjelo (pogreška prilikom pokretanja pripremne provjere: <ph name="ERROR_NUMBER"/>)</translation>
+<translation id="6828860976882136098">Postavljanje automatskih ažuriranja za sve korisnike nije uspjelo (pogreška prilikom izvršavanja pripremne provjere: <ph name="ERROR_NUMBER"/>)</translation>
+<translation id="6361850914223837199">Detalji pogreške:</translation>
 <translation id="2804710924397009224">Sakrij ikonu nagrada Growser</translation>
 <translation id="5029193871181468990">Sakrij ikonu Nagrada Growser</translation>
 <translation id="2808103541110899519">Sakrij ikonu novčanika Growser</translation>
@@ -416,6 +419,8 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="3718176486689879621">Kontejneri su preglednikove kartice označene bojom koje izoliraju vaše podatke o pregledavanju, kao što su kolačići, predmemorija i pohrana web-mjesta, u zasebne kontekste. <ph name="BEGIN_LINK"/>Saznaj više<ph name="END_LINK"/></translation>
 <translation id="3721778624267551248">Omogući Kontejnere</translation>
 <translation id="4858772568604670131">Uvijek koristi mini ikonu za spremnike</translation>
+<translation id="2150010384574112029">Otvori nove kartice u</translation>
+<translation id="6240821072888636753">Pitaj svaki put</translation>
 <translation id="7773735778926921278">Dodaj novi kontejner</translation>
 <translation id="8900907990448657776">Uredi kontejner</translation>
 <translation id="7900511996284443779">Izbriši kontejner</translation>
@@ -626,7 +631,7 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="933652931229970927">Automatski šalji dijagnostička izvješća</translation>
 <translation id="8868426106596092089">Pomozite unaprijediti stabilnost proizvoda marke Growser automatskim slanjem dijagnostičkih izvješća kada se preglednik Growser sruši ili zamrzne</translation>
 <translation id="4891600875049212418">Pređite u privatni način kada pregledate osjetljiva mrežna mjesta</translation>
-<translation id="1022603984240541480">Prikaži obavijest o podešavanju postavki privatnosti na kompatibilnim web-lokacijama</translation>
+<translation id="377654578483958889">Prikaži obavijest o podešavanju postavki privatnosti na kompatibilnim web-lokacijama</translation>
 <translation id="3528176629974273019">Omogućuje društvu Growser da automatski predloži (i podesi) postavke privatnosti specifične za web-lokaciju.</translation>
 <translation id="2740687181110647855">Alat za podešavanje postavki privatnosti</translation>
 <translation id="509873765238158442">Blokiraj Microsoft Recall</translation>
@@ -793,8 +798,6 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="811745063252080651">Riješite CAPTCHA kako biste zatražili most.</translation>
 <translation id="6936835573742749135">Ne mogu zatražiti CAPTCHA-u. Pokušajte ponovno kasnije.</translation>
 <translation id="2653659639078652383">Pošalji</translation>
-<translation id="1294350054292274934">Riješite samo adrese .onion u prozorima Tor</translation>
-<translation id="4745128937437681681">Usluge Onion neće biti dostupne izvan prozora Tor</translation>
 <translation id="6305528566126073902">Upotrijebite komponentu Widevine za upravljanje digitalnim pravima (DRM) radi pregledavanja zaštićenog strujanja videozapisa i drugog sadržaja u pregledniku</translation>
 <translation id="1314131187310290315">Proširenja Manifesta V2</translation>
 <translation id="2488433650767270565">Sljedeća proširenja Manifesta V2 bit će uklonjena iz Chrome web-trgovine, ali su i dalje podržana na pregledniku Growser. Prebacite za preuzimanje i instalaciju ili za deinstalaciju.</translation>
@@ -816,7 +819,6 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="6942354363301686374">Proširenja (bez sigurnosnog kopiranja)</translation>
 <translation id="702381242110464396">Proširenja (sigurnosno kopiranje Novčanika Growser)</translation>
 <translation id="4718664830805652430">Zadana osnovna valuta</translation>
-<translation id="7992507032049865603">Zadana osnovna kriptovaluta</translation>
 <translation id="3044369626313583722">Pokaži gumb Novčanik Growser</translation>
 <translation id="7568430944629653319">Omogući otkrivanje NFT-ova</translation>
 <translation id="970496996377628529">Automatski dodajte NFT-ove koje posjedujete u Novčanik pomoću API-ja treće strane.</translation>
@@ -1021,6 +1023,15 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="6578040791557152233">Prenesi prilagođenu sliku profila</translation>
 <translation id="9222124079546967592">Ukloni prilagođenu sliku profila</translation>
 <translation id="6058660912941570282">Growser ne može upotrijebiti tu datoteku. Odaberite drugu sliku i pokušajte ponovno.</translation>
+<translation id="378611282717571199">Najbolja podudaranja za upit "<ph name="SEARCH_QUERY"/>"</translation>
+<translation id="4785998536350006000">Pretraživanje upita "<ph name="SEARCH_QUERY"/>"</translation>
+<translation id="4445964943162061557">Ovo je eksperimentalna značajka i neće uvijek biti bez pogrešaka.</translation>
+<translation id="1755255740225670707">najbolji rezultat</translation>
+<translation id="8445477278091207244">najbolji rezultati</translation>
+<translation id="1022603984240541480">Prikaži obavijest o podešavanju postavki privatnosti na kompatibilnim web-lokacijama</translation>
+<translation id="1294350054292274934">Riješite samo adrese .onion u prozorima Tor</translation>
+<translation id="4745128937437681681">Usluge Onion neće biti dostupne izvan prozora Tor</translation>
+<translation id="7992507032049865603">Zadana osnovna kriptovaluta</translation>
 <translation id="859506441384380749">Ovaj kôd generirao se zastarjelom inačicom preglednika Growser, prvo nadogradite drugi uređaj</translation>
 <translation id="4678672101289648246">Samo na stranici Nova kartica</translation>
 <translation id="8294286161128352783">Samo na stranici Nova kartica</translation>
@@ -1143,18 +1154,11 @@ Ili promijenite kasnije putem <ph name="SETTINGS_EXTENIONS_LINK"/>.</translation
 <translation id="9194561096821877683">Growser</translation>
 <translation id="6132163760114048767">Izgleda da je ovaj kȏd nastao na uređaju s instaliranom starijom inačicom preglednika Growser. Ažurirajte na najnoviju inačicu preglednika Growser na svom drugom uređaju, a zatim stvorite novi kȏd za sinkronizaciju.</translation>
 <translation id="2894616471536253971">Saznajte više o tome kako vas Socket u Braveu štiti</translation>
-<translation id="6240821072888636753">Pitaj svaki put</translation>
-<translation id="378611282717571199">Najbolja podudaranja za upit "<ph name="SEARCH_QUERY"/>"</translation>
-<translation id="4785998536350006000">Pretraživanje upita "<ph name="SEARCH_QUERY"/>"</translation>
-<translation id="4445964943162061557">Ovo je eksperimentalna značajka i neće uvijek biti bez pogrešaka.</translation>
 <translation id="7821101460488029023">Growser je već na Docku</translation>
 <translation id="177378493765888470">Otvori poveznicu u privatnom prozoru preglednika Growser s funkcijom Tor</translation>
 <translation id="7206185887333171799">Sakrij ikonu nagrada Growser</translation>
 <translation id="505938679858563607">Sakrij ikonu novčanika Growser</translation>
 <translation id="1535600404618682285">Ako kliknete na U redu, prihvaćate da vaša instalacija preglednika Growser NEĆE primiti kritičke sigurnosne ispravke dok ne ažurirate na macOS 13 ili novije. Ovo se upozorenje NEĆE ponovno prikazati.</translation>
-<translation id="9157697743260533322">Postavljanje automatskih ažuriranja za sve korisnike nije uspjelo (pogreška prilikom pokretanja pripremne provjere: <ph name="ERROR_NUMBER"/>)</translation>
-<translation id="6828860976882136098">Postavljanje automatskih ažuriranja za sve korisnike nije uspjelo (pogreška prilikom izvršavanja pripremne provjere: <ph name="ERROR_NUMBER"/>)</translation>
-<translation id="6361850914223837199">Detalji pogreške:</translation>
 <translation id="3436740634999437477">Aplikacije sustava Growser</translation>
 <translation id="2375391460087228850">Aplikacije sustava Growser</translation>
 </translationbundle>

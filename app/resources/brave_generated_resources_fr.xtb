@@ -91,6 +91,9 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="2638041073279639246">Ouvrir le lien dans une fenêtre de navigation privée avec Tor</translation>
 <translation id="3425600262621021599">Ouvrir le lien dans une fenêtre de navigation privée Growser avec Tor</translation>
 <translation id="474217410105706308">Couper le son de l'onglet</translation>
+<translation id="9157697743260533322">Échec de la configuration des mises à jour automatiques pour tous les utilisateurs (erreur de lancement avant la période de diffusion : <ph name="ERROR_NUMBER"/>)</translation>
+<translation id="6828860976882136098">Échec de la configuration des mises à jour automatiques pour tous les utilisateurs (erreur d'exécution avant la période de diffusion : <ph name="ERROR_NUMBER"/>)</translation>
+<translation id="6361850914223837199">Informations sur l'erreur :</translation>
 <translation id="2804710924397009224">Masquer l'icône des récompenses Growser</translation>
 <translation id="5029193871181468990">Masquer l'icône des récompenses Growser</translation>
 <translation id="2808103541110899519">Masquer l'icône du portefeuille Growser</translation>
@@ -416,6 +419,8 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="3718176486689879621">Les dossiers sont des onglets de navigateur à code couleur qui isolent vos données de navigation, telles que les cookies, le cache et le stockage des sites, dans des contextes distincts. <ph name="BEGIN_LINK"/>En savoir plus<ph name="END_LINK"/></translation>
 <translation id="3721778624267551248">Activer les dossiers</translation>
 <translation id="4858772568604670131">Toujours utiliser une mini icône pour les conteneurs</translation>
+<translation id="2150010384574112029">Ouvrir les nouveaux onglets dans</translation>
+<translation id="6240821072888636753">Toujours demander</translation>
 <translation id="7773735778926921278">Ajouter un dossier</translation>
 <translation id="8900907990448657776">Modifier le dossier</translation>
 <translation id="7900511996284443779">Supprimer le dossier</translation>
@@ -626,7 +631,7 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="933652931229970927">Envoyer automatiquement les rapports de diagnostic</translation>
 <translation id="8868426106596092089">Contribuez à améliorer la stabilité des produits de Growser en envoyant automatiquement des rapports de diagnostic lorsque le navigateur Growser plante ou se bloque</translation>
 <translation id="4891600875049212418">Protégez votre vie privée lorsque vous consultez des sites sensibles</translation>
-<translation id="1022603984240541480">Afficher la notification de réglage des paramètres de confidentialité sur les sites compatibles</translation>
+<translation id="377654578483958889">Afficher la notification d’ajustement des paramètres de confidentialité sur les sites compatibles</translation>
 <translation id="3528176629974273019">Permet à Growser de suggérer (et d'ajuster) automatiquement les paramètres de confidentialité propres à chaque site.</translation>
 <translation id="2740687181110647855">Outil de réglage des paramètres de confidentialité</translation>
 <translation id="509873765238158442">Bloquer la fonctionnalité Recall de Microsoft</translation>
@@ -793,8 +798,6 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="811745063252080651">Résolvez le CAPTCHA pour demander un pont.</translation>
 <translation id="6936835573742749135">Impossible de demander un CAPTCHA. Réessayez plus tard.</translation>
 <translation id="2653659639078652383">Valider</translation>
-<translation id="1294350054292274934">Résoudre uniquement les adresses .onion dans les fenêtres Tor</translation>
-<translation id="4745128937437681681">Les services onion ne seront pas disponibles en dehors des fenêtres Tor</translation>
 <translation id="6305528566126073902">Utilisez le composant de gestion des droits numériques (DRM) Widevine pour voir des vidéos en streaming protégées et d'autres contenus dans le navigateur</translation>
 <translation id="1314131187310290315">Extensions Manifest V2</translation>
 <translation id="2488433650767270565">Les extensions Manifest V2 seront supprimées du Chrome Web Store, mais sont toujours prises en charge dans Growser. Activez/Désactivez pour télécharger et installer, ou pour désinstaller.</translation>
@@ -816,7 +819,6 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="6942354363301686374">Extensions (aucun portefeuille alternatif)</translation>
 <translation id="702381242110464396">Extensions (portefeuille alternatif : Growser)</translation>
 <translation id="4718664830805652430">Devise de base par défaut</translation>
-<translation id="7992507032049865603">Cryptomonnaie de base par défaut</translation>
 <translation id="3044369626313583722">Afficher le bouton Portefeuille Growser</translation>
 <translation id="7568430944629653319">Activer la détection des NFT</translation>
 <translation id="970496996377628529">Ajoutez automatiquement les NFT que vous possédez au portefeuille à l'aide d'API tierces.</translation>
@@ -1021,6 +1023,15 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="6578040791557152233">Importer une image de profil personnalisée</translation>
 <translation id="9222124079546967592">Supprimer l'image de profil personnalisée</translation>
 <translation id="6058660912941570282">Growser ne peut pas utiliser ce fichier. Choisissez une autre image et réessayez.</translation>
+<translation id="378611282717571199">Meilleurs résultats pour "<ph name="SEARCH_QUERY"/>"</translation>
+<translation id="4785998536350006000">Recherche de "<ph name="SEARCH_QUERY"/>"</translation>
+<translation id="4445964943162061557">Il s'agit d'une fonctionnalité expérimentale qui n'est pas infaillible.</translation>
+<translation id="1755255740225670707">meilleure correspondance</translation>
+<translation id="8445477278091207244">meilleures correspondances</translation>
+<translation id="1022603984240541480">Afficher la notification de réglage des paramètres de confidentialité sur les sites compatibles</translation>
+<translation id="1294350054292274934">Résoudre uniquement les adresses .onion dans les fenêtres Tor</translation>
+<translation id="4745128937437681681">Les services onion ne seront pas disponibles en dehors des fenêtres Tor</translation>
+<translation id="7992507032049865603">Cryptomonnaie de base par défaut</translation>
 <translation id="859506441384380749">Ce code a été généré par une version obsolète de Growser. Commencez par mettre à jour l'autre appareil</translation>
 <translation id="4678672101289648246">Uniquement sur la page Nouvel onglet</translation>
 <translation id="8294286161128352783">Uniquement sur la page Nouvel onglet</translation>
@@ -1143,18 +1154,11 @@ Ou modifiez les autorisations plus tard à l'adresse <ph name="SETTINGS_EXTENION
 <translation id="9194561096821877683">Growser</translation>
 <translation id="6132163760114048767">Ce code semble avoir été créé sur un appareil exécutant une ancienne version de Growser. Veuillez passer à la dernière version de Growser sur l’autre appareil, puis créez un nouveau code de synchronisation.</translation>
 <translation id="2894616471536253971">En savoir plus sur la façon dont Socket dans Growser vous protège</translation>
-<translation id="6240821072888636753">Toujours demander</translation>
-<translation id="378611282717571199">Meilleurs résultats pour "<ph name="SEARCH_QUERY"/>"</translation>
-<translation id="4785998536350006000">Recherche de "<ph name="SEARCH_QUERY"/>"</translation>
-<translation id="4445964943162061557">Il s'agit d'une fonctionnalité expérimentale qui n'est pas infaillible.</translation>
 <translation id="7821101460488029023">Growser est déjà épinglé dans le Dock</translation>
 <translation id="177378493765888470">Ouvrir le lien dans une fenêtre de navigation privée Growser avec Tor</translation>
 <translation id="7206185887333171799">Masquer l'icône des récompenses Growser</translation>
 <translation id="505938679858563607">Masquer l'icône du portefeuille Growser</translation>
 <translation id="1535600404618682285">En cliquant sur OK, vous convenez que votre installation de Growser ne recevra PAS de mises à jour de sécurité essentielles tant que vous ne serez pas passé à macOS 13 ou à une version ultérieure. Cet avertissement ne s'affichera PAS une nouvelle fois.</translation>
-<translation id="9157697743260533322">Échec de la configuration des mises à jour automatiques pour tous les utilisateurs (erreur de lancement avant la période de diffusion : <ph name="ERROR_NUMBER"/>)</translation>
-<translation id="6828860976882136098">Échec de la configuration des mises à jour automatiques pour tous les utilisateurs (erreur d'exécution avant la période de diffusion : <ph name="ERROR_NUMBER"/>)</translation>
-<translation id="6361850914223837199">Informations sur l'erreur :</translation>
 <translation id="3436740634999437477">Applications Growser</translation>
 <translation id="2375391460087228850">Applications Growser</translation>
 </translationbundle>

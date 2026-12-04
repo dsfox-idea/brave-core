@@ -3,6 +3,7 @@
 <translationbundle lang="cs">
 <translation id="1008557486741366299">Teď ne</translation>
 <translation id="100957008357583611">Použít určování polohy?</translation>
+<translation id="4219442846556500284">Váš účet Brave může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například <ph name="BEGIN_LINK_GAA"/>Historii Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1010200102790553230">Načíst stránku později</translation>
 <translation id="1010225406377140704">Kontaktujte odesílatele a požádejte ho o nový odkaz</translation>
 <translation id="1011206368273183593">Příprava souborů</translation>
@@ -10,6 +11,7 @@
 <translation id="1015730422737071372">Zadejte další podrobnosti</translation>
 <translation id="1016671033299705843">Bezpečné přidání řidičského průkazu</translation>
 <translation id="1019413721762100891">Vypnuto</translation>
+<translation id="3898257577441589237">K tomuto problému dochází kvůli certifikátu, který jste vy nebo někdo jiný nainstalovali do zařízení. O certifikátu je známo, že se používá ke sledování a zachytávání provozu v sítích, a Growser mu nedůvěřuje. Ačkoliv sledování v některých případech (například ve školní nebo firemní síti) může být legitimní a nemůžete mu zabránit, Growser se chce ujistit, že o něm víte. Ke sledování může docházet v kterémkoliv prohlížeči nebo aplikaci, které přistupují k webu.</translation>
 <translation id="1024111578869940408">Útočníci někdy weby napodobují provedením snadno přehlédnutelných změn ve webové adrese.</translation>
 <translation id="102916930470544692">Přístupový klíč</translation>
 <translation id="1030706264415084469">Stránka <ph name="URL"/> chce v zařízení trvale ukládat velké množství dat</translation>
@@ -149,7 +151,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="1247030632403369975">Hliník</translation>
 <translation id="1249643768796040660">Odstranit tyto informace</translation>
 <translation id="1253846494229886276">Ukládání snímku obrazovky</translation>
-<translation id="1253921432148366685"><ph name="TYPE_1"/>, <ph name="TYPE_2"/> (synchronizováno)</translation>
 <translation id="1255931290436977164">Pas</translation>
 <translation id="1256368399071562588">&lt;p&gt;Pokud se pokoušíte navštívit konkrétní web, ale ten se neotevírá, nejdříve chybu zkuste opravit provedením těchto kroků:&lt;/p&gt;
     &lt;ol&gt;
@@ -212,6 +213,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="1353546633704510580">Vybraná oblast</translation>
 <translation id="1357195169723583938">Kdo zařízení v poslední době používal a kdy</translation>
 <translation id="1358187717814494928">Vytvořit tabulku</translation>
+<translation id="5035989418943891979">Váš vyhledávač v Chromu</translation>
 <translation id="1361528602584216624">Limit platby Pix je <ph name="TRANSACTION_LIMIT"/> R$</translation>
 <translation id="1363015776076529485">Dostupné platební metody k provedení platby jsou otevřené na celou výšku.</translation>
 <translation id="1363028406613469049">Stopa</translation>
@@ -454,6 +456,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="1746531169546376413">0°</translation>
 <translation id="1747777564644667857">Let</translation>
 <translation id="1748225549612934682">Pokud chcete získat pomoc s psaním, zkraťte svůj text</translation>
+<translation id="1748985883817578907"><ph name="FULL_NAME"/> – <ph name="EMAIL"/></translation>
 <translation id="1752021286346845558">Schránka 8</translation>
 <translation id="1753706481035618306">Číslo stránky</translation>
 <translation id="1756026472674246267">Otevřít odkaz na nové kartě</translation>
@@ -556,6 +559,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="1940441167050915935">Vymazat uložené bezpečnostní kódy</translation>
 <translation id="1940937679128415504">Jsou dnes večer v restauracích v okolí volné stoly?</translation>
 <translation id="194174710521904357">Dočasně jste tomuto webu povolili používat soubory cookie třetích stran, což znamená, že při procházení budete méně chráněni, ale funkce webů budou s větší pravděpodobností fungovat správně.</translation>
+<translation id="8515152881111950319">Mohli byste ztratit přístup k účtu organizace nebo by mohlo dojít k odcizení vaší identity. Growser doporučuje okamžitě změnit heslo.</translation>
 <translation id="1946849748901605102">12 × 15″</translation>
 <translation id="1947454675006758438">Sponka vpravo nahoře</translation>
 <translation id="1954847915560574887">A3x3</translation>
@@ -576,7 +580,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="1978555033938440688">Verze firmwaru</translation>
 <translation id="1979156660928743046">Informace o médiu</translation>
 <translation id="1980625250417123895">Brainstormuj se mnou</translation>
-<translation id="8152900367508796729">Vaše vyhledávání, nejlepší shody a obsah stránek se odesílají do Googlu. Nebudou je používat kontroloři, kteří pomáhají vylepšovat AI. Vaše organizace může tato nastavení kdykoli změnit.</translation>
 <translation id="1988881251331415125">Pokud je adresa zadána správně, <ph name="BEGIN_LINK"/>zkuste spustit Diagnostiku připojení<ph name="END_LINK"/>.</translation>
 <translation id="1991370806334788445">Zkuste povolit soubory cookie třetích stran – budete při procházení méně chráněni, ale funkce webu budou s větší pravděpodobností fungovat správně.</translation>
 <translation id="1992331125980284532">JIS B3</translation>
@@ -613,6 +616,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2048261947532620704">Překlad stránky</translation>
 <translation id="2055016614992422886">Konverzace</translation>
 <translation id="2057654338925604102">Doména dopravce</translation>
+<translation id="4272901805803707638">Vyhledávač si můžete v nastavení Chromia kdykoli změnit. Pokud svůj preferovaný vyhledávač nevidíte, můžete vyhledávat na jeho webu. V nastavení Chromia pak bude k dispozici v seznamu nedávno navštívených vyhledávačů a budete ho moct nastavit jako výchozí.</translation>
 <translation id="2059166748188874810">Samosprávná oblast</translation>
 <translation id="2059202684901022309">22 × 34 palců</translation>
 <translation id="2063929825539050431">Podržením adresního řádku můžete tuto stránku rychle odeslat do jiného zařízení</translation>
@@ -644,7 +648,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2102134110707549001">Navrhnout silné heslo…</translation>
 <translation id="2102495993840063010">Aplikace Android</translation>
 <translation id="2103210856015238101">Věrnostní karty k vyplnění dotykem otevřené na plnou výšku.</translation>
-<translation id="2104739941682874393">Vylepšené automatické vyplňování lépe rozumí formulářům a dokáže je automaticky vyplňovat rychleji</translation>
 <translation id="2105237910269166838">Zeptat se ohledně této stránky</translation>
 <translation id="2107021941795971877">Podpora tisku</translation>
 <translation id="2108755909498034140">Restartujte počítač</translation>
@@ -742,6 +745,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2236949375853147973">Moje aktivita</translation>
 <translation id="2239100178324503013">Odeslat</translation>
 <translation id="223921069122391343">Uložená nabídka bude k dispozici při placení pomocí automatického vyplňování. <ph name="BEGIN_LINK"/>Zobrazit smluvní podmínky<ph name="END_LINK"/></translation>
+<translation id="2241152885794021133">Odhlásit se z google.com</translation>
 <translation id="224130779555573777">Přidat nápravné číslo</translation>
 <translation id="2241693394036365668">Stažení souboru</translation>
 <translation id="2242389809734574253">Uložení čísla IBAN je zavřené.</translation>
@@ -793,6 +797,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2318594867107319532">Poslední časové razítko zásad:</translation>
 <translation id="2321291402658100099">Spravovat informace</translation>
 <translation id="2322254345061973671">{COUNT,plural, =1{1 okno}few{# okna}many{# okna}other{# oken}}</translation>
+<translation id="8100082401435090746">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená k použití s Google Pay</translation>
 <translation id="2325722389016720813">Stisknutím šipky nahoru nebo dolů lze vybrat návrhy automatického dokončení. Něco zadejte a text se automaticky dokončí.</translation>
 <translation id="2326283484705860548">Teď můžete automaticky vyplňovat více informací z Peněženky Growser</translation>
 <translation id="2326747055382936979">Spravovat vylepšené automatické vyplňování</translation>
@@ -808,12 +813,14 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2348509731468399833">Sledování ceny bylo ukončeno.</translation>
 <translation id="2348836501965732644">Své informace můžete spravovat nebo tyto návrhy vypnout v Nastavení</translation>
 <translation id="2350796302381711542">Chcete obslužnému nástroji <ph name="HANDLER_HOSTNAME"/> povolit otevírat všechny odkazy s protokolem <ph name="PROTOCOL"/> (namísto obslužného nástroje <ph name="REPLACED_HANDLER_TITLE"/>)?</translation>
+<translation id="6484547507342500969">Tento server nemohl prokázat, že patří do domény <ph name="DOMAIN"/>, protože používá bezpečnostní certifikát, kterému Growser ani konfigurace vašeho systému pro šifrování webového provozu nedůvěřují. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník.</translation>
 <translation id="2353297238722298836">Kamera a mikrofon jsou povoleny</translation>
 <translation id="2354001756790975382">Ostatní záložky</translation>
 <translation id="2355395290879513365">Útočníci mohou vidět obrázky, které si na tomto webu prohlížíte, a oklamat vás tím, že tyto obrázky upraví.</translation>
 <translation id="2356941001189392209">Omezený seznam navštívených adres URL stránek, na kterých dochází k událostem starších technologií</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{Bude sdílena 1 karta}few{Budou sdíleny {NUM_TABS} karty}many{Bude sdíleno {NUM_TABS} karty}other{Bude sdíleno {NUM_TABS} karet}}</translation>
 <translation id="2357481397660644965">Vaše zařízení spravuje doména <ph name="DEVICE_MANAGER"/> a váš účet spravuje doména <ph name="ACCOUNT_MANAGER"/>.</translation>
+<translation id="3873386935291974050">Na téhle kartě najdete odpověď ona vyhledávání od Brave AI</translation>
 <translation id="2359629602545592467">Několik</translation>
 <translation id="2359808026110333948">Pokračovat</translation>
 <translation id="236000571258713023">Vozidla</translation>
@@ -825,9 +832,9 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2367025302166767427">Při vyplňování údajů došlo k potížím</translation>
 <translation id="2367567093518048410">Úroveň</translation>
 <translation id="2370368710215137370">Nahrávání souborů</translation>
-<translation id="2370739752330685659">Možná později</translation>
 <translation id="2371084566192454134">Karty a skupiny karet</translation>
 <translation id="237379235388498999">Video se uložilo na OneDrive</translation>
+<translation id="776356972507701422">V souladu s právními předpisy ve vaší oblasti vás Growser žádá, abyste si vybrali výchozí vyhledávač. Tyto vyhledávače jsou ve vašem regionu oblíbené a zobrazují se v náhodném pořadí.</translation>
 <translation id="2378084239755710604">Uložení karty je zavřeno.</translation>
 <translation id="2380886658946992094">Legal</translation>
 <translation id="5475992123321966556">Přizpůsobte si v nastavení Chromu nástroje pro usnadnění přístupu</translation>
@@ -839,6 +846,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="239429038616798445">Tento způsob dopravy není k dispozici. Zkuste použít jiný způsob.</translation>
 <translation id="2396249848217231973">&amp;Vrátit smazání zpět</translation>
 <translation id="4124760202519850347">Tento kód IBAN je uložen ve vašem účtu Growser, abyste ho mohli používat v různých službách Growser.</translation>
+<translation id="336808635693308470">Growser se pokouší upravit platební metody.</translation>
 <translation id="2400263725572336749">Přidání pasu</translation>
 <translation id="2400271059665846158">Spravovat věrnostní karty v Peněžence Growser</translation>
 <translation id="2400600116338235695">Může žádat o připojení k sériovým portům</translation>
@@ -856,6 +864,12 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="4819123264415400027">Tuto kartu se nepodařilo uložit do vašeho účtu Growser. Místo toho je uložena v Chromu na tomto zařízení.</translation>
 <translation id="2438874542388153331">Čtyři otvory vpravo</translation>
 <translation id="2442033148418774391">Oznámení o chytřejším automatickém vyplňování se zachováním soukromí bylo zavřeno</translation>
+<translation id="8517215617486022589">Growser <ph name="BEGIN_EMPHASIS"/>nebude ukládat<ph name="END_EMPHASIS"/>:
+          <ph name="BEGIN_LIST"/>
+            <ph name="LIST_ITEM"/>vaši historii prohlížení,
+            <ph name="LIST_ITEM"/>soubory cookie a data webů,
+            <ph name="LIST_ITEM"/>údaje zadané do formulářů.
+          <ph name="END_LIST"/></translation>
 <translation id="2448295565072560657">Periferní zařízení připojená k tomuto zařízení, když jste přihlášeni</translation>
 <translation id="2450019289047528273">Platební metody a další informace z Peněženky Growser</translation>
 <translation id="2451201933352935301">Web <ph name="URL"/> chce spravovat okna na všech obrazovkách</translation>
@@ -903,7 +917,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="251033673027346551">Pokud chcete spravovat <ph name="BEGIN_LINK"/>předvolby dat a ochrany soukromí<ph name="END_LINK"/>, přejděte do Peněženky Growser.</translation>
 <translation id="2512101340618156538">Nepovoleno (výchozí)</translation>
 <translation id="3233967599412104589">Tlačítko nastavení Chromu jako výchozího prohlížeče: Stisknutím klávesy Enter nastavíte Growser jako výchozí prohlížeč v nastavení iOS</translation>
-<translation id="4720335700993112610">Váš účet Growser může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například automatické návštěvy v rámci <ph name="BEGIN_LINK_GAA"/>aktivity v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="2515629240566999685">Zkontrolovat, zda máte dostatečně silný signál</translation>
 <translation id="2518584823165598232">Tato karta není k dispozici. Kontaktujte poskytovatele karty.</translation>
 <translation id="2521385132275182522">Sponka vpravo dole</translation>
@@ -917,6 +930,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2530042584066815841">Zámek a používání myši</translation>
 <translation id="2535659140340599600">{COUNT,plural, =1{a 1 další}few{a # další}many{a # další}other{a # dalších}}</translation>
 <translation id="2536110899380797252">Přidat adresu</translation>
+<translation id="2536852576044236667">Předchozí mimo zobrazení</translation>
 <translation id="3140033400151786080">Ostatní uživatelé tohoto zařízení neuvidí vaši aktivitu, takže při procházení budete mít větší soukromí. Weby, které navštívíte, a služby, které použijete (včetně Googlu), budou data shromažďovat stále stejně. Stažené soubory a záložky budou uloženy.</translation>
 <translation id="775913688704272900">Pokud chcete získat historii ze svých ostatních zařízení, ověřte svou totožnost. Synchronizaci můžete v nastavení kdykoli zastavit. Growser může personalizovat Vyhledávání a další služby na základě vaší historie.</translation>
 <translation id="2543236854123609690"><ph name="ORIGIN"/> – Pokud chcete ukončit režim celé obrazovky, podržte |<ph name="ACCELERATOR"/>|</translation>
@@ -954,8 +968,8 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2593272815202181319">Neproporcionální</translation>
 <translation id="2594318783181750337">Rychlé zobrazování z webu:</translation>
 <translation id="2595719060046994702">Toto zařízení a účet nespravuje žádná společnost ani organizace.</translation>
+<translation id="6326805297893828864">Aby bylo možné navázat zabezpečené spojení, hodiny musejí být nastaveny správně. Důvodem je, že certifikáty, pomocí kterých se weby identifikují, platí pouze pro pevně daná období. Jelikož hodiny v zařízení nejsou nastaveny správně, prohlížeč Growser tyto certifikáty nemůže ověřit.</translation>
 <translation id="2597378329261239068">Tento dokument je chráněn heslem. Zadejte prosím heslo.</translation>
-<translation id="8100082401435090746">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená k použití s Google Pay</translation>
 <translation id="2602283642570832995">Tato akce by mohla být v rozporu se zásadami organizace <ph name="DOMAIN"/></translation>
 <translation id="2605979593348332811">Jméno (foneticky)</translation>
 <translation id="2606760465469169465">Automatické ověření</translation>
@@ -971,7 +985,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2625385379895617796">Vaše hodiny jdou napřed</translation>
 <translation id="262745152991669301">Může žádat o připojení k zařízením USB</translation>
 <translation id="2627847595568876492">Extrahování textu z PDF…</translation>
-<translation id="6484547507342500969">Tento server nemohl prokázat, že patří do domény <ph name="DOMAIN"/>, protože používá bezpečnostní certifikát, kterému Growser ani konfigurace vašeho systému pro šifrování webového provozu nedůvěřují. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník.</translation>
 <translation id="2628224721443278970">Přihlásit se k Microsoft OneDrive</translation>
 <translation id="2631059741268498165">Váš administrátor toto zařízení lokalizoval, když bylo deaktivované. Bylo znovu aktivováno a je připravené k použití.</translation>
 <translation id="2634124572758952069">IP adresa serveru <ph name="HOST_NAME"/> nebyla nalezena.</translation>
@@ -1005,7 +1018,6 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2687555958734450033">Přizpůsobit</translation>
 <translation id="2688186765492306706">500 × 760 mm</translation>
 <translation id="2688969097326701645">Ano, pokračovat</translation>
-<translation id="2690699652723742414">Posledních 30 dní</translation>
 <translation id="2691385045260836588">Model</translation>
 <translation id="2691924980723297736">Bezpečnostní upozornění</translation>
 <translation id="8451337154958182027">Growser Enterprise Core umožňuje spravovat zásady, aplikace a rozšíření prohlížeče z cloudu</translation>
@@ -1036,6 +1048,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2728127805433021124">Certifikát serveru je podepsán slabým algoritmem.</translation>
 <translation id="272937284275742856">Bezpečné ověřování vašich platebních údajů…</translation>
 <translation id="2730326759066348565"><ph name="BEGIN_LINK"/>Spustit Diagnostiku připojení<ph name="END_LINK"/></translation>
+<translation id="5887670611153282204">Další informace o vyhledávači v Chromu</translation>
 <translation id="2731382536835015353">44 × 68 palců</translation>
 <translation id="2734797989819862638">Nekopírovat</translation>
 <translation id="2738771556149464852">Nikoli po</translation>
@@ -1051,6 +1064,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="277133753123645258">Způsob dopravy</translation>
 <translation id="277499241957683684">Chybějící záznam zařízení</translation>
 <translation id="2775884851269838147">První tisková stránka</translation>
+<translation id="3173824377856109157">Growser dokáže automaticky vyplnit i obtížná pole, se kterými si standardní automatické vyplňování nemusí poradit</translation>
 <translation id="2781692009645368755">Google Pay</translation>
 <translation id="2781799097551205934">Příprava na platbu</translation>
 <translation id="2784474685437057136">B5 Extra</translation>
@@ -1069,12 +1083,14 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2826760142808435982">Připojení je šifrováno a ověřeno pomocí šifry <ph name="CIPHER"/> a jako mechanismus výměny klíčů používá <ph name="KX"/>.</translation>
 <translation id="2828797285817981634">Senzory pohybu jsou pro tentokrát povoleny</translation>
 <translation id="2835907903001172712">Přehled prohlížeče</translation>
+<translation id="2836653778330912701">Další mimo zobrazení</translation>
 <translation id="2837891525090413132">Může žádat o zamknutí a používání klávesnice</translation>
 <translation id="2839032553903800133">Byla zablokována oznámení</translation>
 <translation id="2839501879576190149">Chystáte se navštívit falešný web</translation>
 <translation id="844810198869599189">Aby bylo možné nabízet tyto možnosti, sdílí se obsah stránky placení s Bravem. Platební tarify jsou závislé na způsobilosti. Pokud chcete možnosti uhrazení na splátky v automatickém vyplňování skrýt, přejděte na <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
 <translation id="2843623755398178332">Posouvat a přibližovat sdílenou kartu?</translation>
 <translation id="2849936225196189499">Kritické</translation>
+<translation id="2850376380414956858">Odhlásit se ze všech účtů</translation>
 <translation id="2851291081585704741">Nemáte připojení k internetu</translation>
 <translation id="7250620099767663516">Spravovat, které informace z Chromu se ukládají do vašeho účtu Growser</translation>
 <translation id="2858134430383535011">200 × 300 mm</translation>
@@ -1091,6 +1107,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2881276955470682203">Uložit kartu?</translation>
 <translation id="2882280148032777436">Smazat číslo prověřeného cestujícího</translation>
 <translation id="2882949212241984732">Dvojité otevírací přeložení</translation>
+<translation id="5539282829066374332">Váš vyhledávač v prohlížeči Growser</translation>
 <translation id="2893773853358652045">Čtvrtá role</translation>
 <translation id="2894137550885451583">Toto jsou ceny produktu <ph name="PRODUCT"/> v měně <ph name="CURRENCY"/></translation>
 <translation id="2895244606836384727">Připomenutí: Vaše skupiny karet</translation>
@@ -1106,6 +1123,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2910062169995917863">Platnost relace vypršela</translation>
 <translation id="7165817952874613339">Na informace uložené z Chromu se vztahují nastavení Peněženky Growser</translation>
 <translation id="2911973620368911614">ID uživatele účtování úlohy</translation>
+<translation id="6373940988468425649">Web <ph name="SITE"/> vaše informace běžně chrání šifrováním. Když se prohlížeč Growser k webu <ph name="SITE"/> pokusil připojit tentokrát, web vrátil neobvyklé a nesprávné identifikační údaje. K tomuto problému může dojít, pokud se za web <ph name="SITE"/> pokouší vydávat nějaký útočník nebo pokud bylo připojení přerušeno přihlašovací obrazovkou sítě Wi-Fi. Vaše informace jsou i nadále v bezpečí, protože prohlížeč Growser připojení přerušil dříve, než došlo k odeslání jakýchkoliv dat.</translation>
 <translation id="2915068235268646559">Selhání z: <ph name="CRASH_TIME"/></translation>
 <translation id="291568339791418558">Všechna zařízení</translation>
 <translation id="2916038427272391327">Zavřete ostatní programy</translation>
@@ -1115,6 +1133,7 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2925032407415783182">Uložte si vstupenku na akci do Peněženky</translation>
 <translation id="2039679058572892861">Tlačítko Vytvořit dokument, aktivací rychle vytvoříte nový Dokument Growser</translation>
 <translation id="2925673989565098301">Způsob doručení</translation>
+<translation id="2927328994673424423">Před 2 týdny</translation>
 <translation id="2928426578619531300">Přidružený uživatel</translation>
 <translation id="2929525460561903222">{SHIPPING_ADDRESS,plural, =0{<ph name="SHIPPING_ADDRESS_PREVIEW"/>}=1{<ph name="SHIPPING_ADDRESS_PREVIEW"/> a <ph name="NUMBER_OF_ADDITIONAL_ADDRESSES"/> další}few{<ph name="SHIPPING_ADDRESS_PREVIEW"/> a <ph name="NUMBER_OF_ADDITIONAL_ADDRESSES"/> další}many{<ph name="SHIPPING_ADDRESS_PREVIEW"/> a <ph name="NUMBER_OF_ADDITIONAL_ADDRESSES"/> další}other{<ph name="SHIPPING_ADDRESS_PREVIEW"/> a <ph name="NUMBER_OF_ADDITIONAL_ADDRESSES"/> dalších}}</translation>
 <translation id="2930531075747147366">Karta z jiného vašeho zařízení</translation>
@@ -1148,12 +1167,14 @@ Jinak to vaše nastavení ochrany soukromí bude blokovat. Povolením umožníte
 <translation id="2977665033722899841">Aktuálně je vybrán řádek <ph name="ROW_NAME"/>. <ph name="ROW_CONTENT"/></translation>
 <translation id="6172169316494799304">Kód CVC této karty bude zašifrován a uložen ve vašem účtu Growser pro rychlejší placení</translation>
 <translation id="2985398929374701810">Zadejte platnou adresu</translation>
+<translation id="2985848978986605722">Pomocí kláves se šipkami vlevo a vpravo můžete procházet odkazy na zdroje.</translation>
 <translation id="2986485254770343131">Ukládání souborů z fotoaparátu</translation>
 <translation id="2987034854559945715">Žádné funkce neodpovídají</translation>
 <translation id="2989742184762224133">Dvě sponky nahoře</translation>
 <translation id="2991174974383378012">Sdílení s weby</translation>
 <translation id="299122504639061328">Spravovat výchozí vyhledávač a vyhledávání na webu</translation>
 <translation id="2991571918955627853">Web <ph name="SITE"/> teď nemůžete navštívit, protože používá zabezpečení HSTS. Síťové chyby a útoky jsou obvykle dočasné, tato stránka pravděpodobně později bude fungovat.</translation>
+<translation id="288933326661929857">Ověřte svou totožnost, aby prohlížeč Growser mohl vyplnit vaše platební údaje.</translation>
 <translation id="2995121550202354573">Použít pro všechny profily hostů</translation>
 <translation id="2995517112308048736">Velikost souboru:</translation>
 <translation id="3001783404098700732">Pokud chcete automaticky vyplnit uloženou platební metodu, vyberte tlačítko Automaticky vyplnit platbu.</translation>
@@ -1233,7 +1254,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="31207688938192855"><ph name="BEGIN_LINK"/>Zkuste spustit Diagnostiku připojení<ph name="END_LINK"/>.</translation>
 <translation id="3120807611504813890">Obálka (lehká)</translation>
 <translation id="3121994479408824897">Přejít na web <ph name="DOMAIN"/></translation>
-<translation id="3122696783148405307">Zobrazit výsledky z posledních 30 dní</translation>
 <translation id="3126023634486644099">Štítky (permanentní)</translation>
 <translation id="3131746543143948171">Tenhle web se podobá jiným webům spojeným s phishingem, malwarem a podvody. <ph name="BEGIN_LEARN_MORE_LINK"/>Další informace<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="3132345256151444894">Uložení nápravného čísla</translation>
@@ -1246,11 +1266,13 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3141337053413339205">Přepnout na tuto kartu.</translation>
 <translation id="3144458715650412431">Byly použity testovací zásady. Můžete si je prohlédnout na adrese chrome://policy/test, kde je také můžete resetovat. Zásady administrátora nebudou použity.</translation>
 <translation id="3145945101586104090">Dekódování odpovědi se nezdařilo</translation>
+<translation id="479428530563775053">Uložte si své údaje do služby <ph name="GOOGLE_WALLET_TITLE"/>, ať můžete ve službách Brave pracovat rychleji, například rychleji vyplňovat formuláře. <ph name="HOW_INFO_IS_USED_LINK"/> můžete ovládat v nastavení soukromých karet pro účet <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">Dočasná chyba serveru</translation>
 <translation id="6312561205154152917">Tlačítko Vytvořit tabulku, aktivací rychle vytvoříte novou Tabulku Growser</translation>
 <translation id="3154506275960390542">Tato stránka obsahuje formulář, který zřejmě nebude možné bezpečně odeslat. Odeslaná data mohou při přenosu zobrazit jiní uživatelé a případný útočník je může změnit, a server tudíž přijme něco jiného, než jste odeslali.</translation>
 <translation id="3154987252551138431">Během používání sdílení nablízko se něco pokazilo</translation>
 <translation id="315504272643575312">Váš účet je spravován doménou <ph name="MANAGER"/>.</translation>
+<translation id="4805806622840861220">Znovu spustit Growser</translation>
 <translation id="3156511682997763015">O 10 sekund vpřed</translation>
 <translation id="3157931365184549694">Obnovit</translation>
 <translation id="3158539265159265653">Disk</translation>
@@ -1312,6 +1334,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3248329428895535435">Na tomto webu nezobrazovat</translation>
 <translation id="3249102948665905108">Nahrávání souboru do úložiště <ph name="CLOUD_PROVIDER"/> bylo dokončeno s chybami</translation>
 <translation id="3254301855501243548">18 × 22″</translation>
+<translation id="907470742420136113">Growser se pokouší upravit nastavení vyplňování platebních metod.</translation>
 <translation id="6900454207575412115"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím klávesy Tab a poté Enter rychle vytvoříte novou událost v Kalendáři Growser</translation>
 <translation id="3261180263071638338">Oznámení o automatickém vyplňování z Gmailu a dalších služeb bylo zavřeno</translation>
 <translation id="3261488570342242926">Informace o virtuálních kartách</translation>
@@ -1349,6 +1372,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="33073482541490531">Právě použité heslo bylo nalezeno na seznamu hesel uniklých při incidentu porušení zabezpečení údajů. Správce hesel doporučuje ihned toto heslo změnit.</translation>
 <translation id="4731386748664539266">Tlačítko přizpůsobení Chromu, aktivací si můžete přizpůsobit vzhled prohlížeče</translation>
 <translation id="3308006649705061278">Organizační jednotka (OU)</translation>
+<translation id="2679746641101586196">Growser se pokouší vyplnit vaše citlivé údaje na webu <ph name="APP_NAME"/>.</translation>
 <translation id="3312952471765023168">Nahrání bylo úspěšné</translation>
 <translation id="3323135197619890621">Zapněte automatické vyplňování a nakupujte snáz</translation>
 <translation id="3324687287337751929">4 × 6″</translation>
@@ -1405,6 +1429,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3423742043356668186">Určeno systémem</translation>
 <translation id="3426672782316020729">Aktualizace pasu v Peněžence Growser</translation>
 <translation id="3427342743765426898">&amp;Opakovat úpravy</translation>
+<translation id="3006790309890592320">Pokud jste heslo použili na jiném webu, doporučujeme vám ho resetovat.</translation>
 <translation id="3428151540071562330">Některé identifikátory URI šablon serverů DnsOverHttpsTemplates jsou neplatné a nebudou použity.</translation>
 <translation id="3432601291244612633">Zavřít stránku</translation>
 <translation id="3044702330949941099">Správce hesel Growser potřebuje širší přístupová oprávnění</translation>
@@ -1433,6 +1458,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3478033058537426179">Podle skupiny</translation>
 <translation id="3479552764303398839">Teď ne</translation>
 <translation id="3481315707647070701">Vizualizovat a upravit</translation>
+<translation id="7486559383537872796">Mohli byste ztratit přístup k účtu Growser. Growser doporučuje okamžitě změnit heslo. Budete vyzváni k přihlášení.</translation>
 <translation id="3569096371291033687">Pokud chcete používat hesla a další položky uložené ve vašem účtu Growser, ověřte svou totožnost</translation>
 <translation id="3487845404393360112">Přihrádka 4</translation>
 <translation id="3493881266323043047">Platnost</translation>
@@ -1530,6 +1556,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3632503704576938756">Sdílení obrazovky bylo obnoveno</translation>
 <translation id="3632892046558972264">Sdílení obrazovky je pozastaveno</translation>
 <translation id="3634530185120165534">Přihrádka 5</translation>
+<translation id="1015173303159845845">Právě jste své heslo zadali na klamavém webu. Pokud chcete zabezpečit své účty, Growser vám doporučuje zkontrolovat uložená hesla.</translation>
 <translation id="3638102297696182302">Obnovit nástroj Pomozte mi s psaním. Procházejte položky tabulátorem a stisknutím klávesy Enter je otevřete</translation>
 <translation id="5164471176749888807">Tento kód IBAN je uložen ve vaší Peněžence Growser, aby vám byl k dispozici v různých službách Growser.</translation>
 <translation id="3642196846309122856">Zkuste soubory stáhnout znovu</translation>
@@ -1553,6 +1580,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3671540257457995106">Povolit změnu velikosti?</translation>
 <translation id="3672568546897166916">Chyba v cestě <ph name="ERROR_PATH"/>: <ph name="ERROR_MESSAGE"/></translation>
 <translation id="3675563144891642599">Třetí role</translation>
+<translation id="3675778643732456976"><ph name="SUGGESTION_TEXT"/>, otevře se na bočním panelu</translation>
 <translation id="3676592649209844519">ID zařízení:</translation>
 <translation id="3677008721441257057">Měli jste na mysli &lt;a href="#" id="dont-proceed-link"&gt;<ph name="DOMAIN"/>&lt;/a&gt;?</translation>
 <translation id="3678029195006412963">Požadavek nebylo možné podepsat</translation>
@@ -1599,14 +1627,17 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3738166223076830879">Váš prohlížeč spravuje administrátor.</translation>
 <translation id="3739842843727261045">Palec nahoru odešle zpětnou vazbu, že se vám tyto výsledky líbí</translation>
 <translation id="3740447166056383374">Před zkopírováním je vyžadována kontrola</translation>
+<translation id="6357650538613458024">Pomozte Chromu lépe porozumět složitým formulářům a vyplňovat je tím, že data necháte bezpečně zpracovávat na serverech Growser. Vaše údaje zůstávají soukromé a nikdo je nekontroluje.</translation>
 <translation id="3744111561329211289">Synchronizace na pozadí</translation>
 <translation id="3744212718085287312">Chcete příště zvýšit zabezpečení pomocí virtuální karty?</translation>
+<translation id="8896585555528145662">Web <ph name="SITE"/> teď nemůžete navštívit, protože webové stránky odeslaly zakódované identifikační údaje, které Growser nedokáže zpracovat. Síťové chyby a útoky jsou obvykle dočasné, tato stránka pravděpodobně později bude fungovat.</translation>
 <translation id="8500803517201014627">Váš text a obsah a adresa URL stránky, na které píšete, se odešlou do Googlu a budou zkontrolovány lidmi a použity k vylepšení této funkce. Nezadávejte osobních údaje (jako jsou zdravotní nebo finanční údaje) a nepoužívejte tento nástroj na webech, které obsahují soukromé nebo citlivé údaje.</translation>
 <translation id="3748009735914587286">Kov (vysoký lesk)</translation>
 <translation id="3748647055058832337">U tohoto obchodníka není k dispozici</translation>
 <translation id="4084353961109487742">Pro tuto platbu lze použít uloženou metodu automatické platby. Pokud chcete v Chromu elektronické peněženky nebo platební aplikaci vypnout, přejděte do <ph name="BEGIN_LINK1"/>nastavení plateb<ph name="END_LINK1"/></translation>
 <translation id="3752181611900535304">Uložit adresu do účtu?</translation>
 <translation id="3752543821772132562">Ignorováno, protože není nastavena zásada <ph name="POLICY_NAME"/>.</translation>
+<translation id="3753412199586870466">Otevřít postranní panel</translation>
 <translation id="3754210790023674521">Ukončit režim obrazu v obraze</translation>
 <translation id="3757511311058373406">Filtry automatického procházení</translation>
 <translation id="3759461132968374835">Nemáte žádná nedávno hlášená selhání. Selhání, ke kterým došlo, když byla služba hlášení o selháních vypnutá, se zde nezobrazují.</translation>
@@ -1624,7 +1655,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3783418713923659662">Mastercard</translation>
 <translation id="3784372983762739446">Zařízení Bluetooth</translation>
 <translation id="3243782951628874989">K webům se obvykle připojujete zabezpečeně, ale tentokrát Growser zabezpečené připojení použít nemohl. Je možné, že se nějaký útočník pokouší sledovat nebo upravovat vaše připojení k síti. <ph name="LEARN_MORE"/></translation>
-<translation id="378611282717571199">Nejlepší shody pro dotaz „<ph name="SEARCH_QUERY"/>“</translation>
 <translation id="3787429331139352881">Přepiš následující text tak, aby zněl profesionálně, zdvořile a jasně pro pracovní prostředí. Zachovej původní sdělení, ale uprav tón, aby byl vhodný pro vedoucí pracovníky: [Sem vložte text]</translation>
 <translation id="3787887386289385215"><ph name="ISSUER_1_NAME"/>, <ph name="ISSUER_2_NAME"/> nebo <ph name="ISSUER_3_NAME"/></translation>
 <translation id="3789841737615482174">Instalovat</translation>
@@ -1666,8 +1696,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="3831915413245941253">Z domény <ph name="ENROLLMENT_DOMAIN"/>do tohoto zařízení byla nainstalována rozšíření pro dodatečné funkce. Rozšíření mají přístup k některým vašim datům.</translation>
 <translation id="3832522519263485449">Několik děr vlevo</translation>
 <translation id="3835233591525155343">Využití vašeho zařízení</translation>
-<translation id="383710924053593293">Vyplňujte více polí rychleji</translation>
-<translation id="3841356782900714251">Čtečky čipových karet</translation>
 <translation id="3843447501960446468">Spravovat věrnostní karty…</translation>
 <translation id="3844725157150297127">RA1</translation>
 <translation id="5749930378398424146"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím klávesy Tab a poté Enter rychle vytvoříte nový Dokument Growser</translation>
@@ -1774,7 +1802,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4047351652147966654">18 × 24 palců</translation>
 <translation id="404831776305217138">Adresa URL pro aktualizace rozšíření s ID <ph name="EXTENSION_ID"/> není platná nebo používá nepodporované schéma. Jsou podporována tato schémata: <ph name="HTTP_SCHEME"/>, <ph name="HTTPS_SCHEME"/> a <ph name="FILE_SCHEME"/>.</translation>
 <translation id="2635033286761217583">Budete ji moci používat ve všech službách Growser</translation>
-<translation id="336808635693308470">Growser se pokouší upravit platební metody.</translation>
 <translation id="4051369790469504434">Automatické vyplňování pomocí uložené platební metody</translation>
 <translation id="4052683751389375539">Upravit, otevře nové okno</translation>
 <translation id="4056223980640387499">Sépie</translation>
@@ -1826,7 +1853,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4116701314593212016">JIS B7</translation>
 <translation id="4116798170070772848">RA2</translation>
 <translation id="4117700440116928470">Rozsah zásady není podporován.</translation>
-<translation id="411918202192379658">Automatické vyplňování je teď lepší</translation>
 <translation id="4121428309786185360">Konec platnosti</translation>
 <translation id="4123572138124678573">Tři otvory dole</translation>
 <translation id="412601465078863288">Časový limit nahrávání vypršel</translation>
@@ -1935,6 +1961,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4297937944457164390">Byl aktualizován atribut <ph name="ATTRIBUTE_NAME"/></translation>
 <translation id="4298148761711700950">Plaťte okamžitě bez nahrávání QR kódu</translation>
 <translation id="4298925811540301889">Soubory cookie pro tento web se synchronizují mezi vašimi zařízeními se systémem ChromeOS. Synchronizované položky můžete spravovat v sekci <ph name="SYNC_SETTINGS"/>.</translation>
+<translation id="4299360487321267760"><ph name="APP_NAME"/> zdroj <ph name="SOURCE_INDEX"/></translation>
 <translation id="4299919199185766032">Název zkratky překračuje maximální povolenou délku <ph name="MAX_LENGTH"/> znaků.</translation>
 <translation id="4300272766492248925">Do aplikace</translation>
 <translation id="4300675098767811073">Několik děr vpravo</translation>
@@ -1979,6 +2006,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4357577888320640139">Automaticky sdílet relevantní karty v každém vlákně?</translation>
 <translation id="4358059973562876591">Zadané šablony kvůli chybě v zásadě DnsOverHttpsMode nelze použít.</translation>
 <translation id="4358461427845829800">Spravovat platební metody...</translation>
+<translation id="5442778523450464826">Právě jste své heslo zadali na klamavém webu. Growser vám může pomoci. Chcete-li změnit heslo a oznámit Googlu, že váš účet může být ohrožen, klikněte na Ochránit účet.</translation>
 <translation id="4366943895537458493">Deska</translation>
 <translation id="4369179505195332608">Úprava řidičského průkazu</translation>
 <translation id="437040971055499437">Událost týkající se zabezpečení</translation>
@@ -1994,6 +2022,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4387362115623213806">Pomoz mi navrhnout zdvořilou odpověď k odmítnutí navrhované schůzky</translation>
 <translation id="4387692837058041921">Nahrávání souborů na Microsoft OneDrive bylo pozastaveno</translation>
 <translation id="4390472908992056574">Brim</translation>
+<translation id="4394980935660306080">Dříve tento týden</translation>
 <translation id="4395550503472021297">Tato zásada určuje výchozí chování následujících zásad: <ph name="POLICIES"/></translation>
 <translation id="4396554829965096368">Řidičský průkaz</translation>
 <translation id="4397978002248035985">Otevře vyskakovací okno k ověření na webu vaší banky</translation>
@@ -2008,10 +2037,12 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4412377069090572315">Co říkají ostatní</translation>
 <translation id="4414515549596849729">soubory cookie a data webů</translation>
 <translation id="4415156962929755728">Plast (vysoký lesk)</translation>
+<translation id="5749788945734786627">Spravovat účet Brave</translation>
 <translation id="4415426530740016218">Adresa vyzvednutí</translation>
 <translation id="4415748029120993980">Eliptická křivka SECG secp384r1 (neboli NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
 <translation id="4419287616181386201">Hesla lze smazat v nastavení jejich správy</translation>
+<translation id="4906192414477726331">Server nedokázal prokázat, že patří doméně <ph name="DOMAIN"/>. Growser jeho bezpečnostnímu certifikátu nedůvěřuje. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník.</translation>
 <translation id="4425137053900958839">Užívejte si pohodlí a bezpečnost, na které se s Pix můžete spolehnout.</translation>
 <translation id="443121186588148776">Sériový port</translation>
 <translation id="6820946380501615505">Odstranit z Chromu?</translation>
@@ -2024,7 +2055,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4439665841041786039">Můžeš mi pomoct brainstormovat a vyřešit můj problém?</translation>
 <translation id="4441832193888514600">Ignorováno, protože zásadu lze nastavit pouze jako zásadu cloudového uživatele.</translation>
 <translation id="3741072729587003870">Už odesláno do Chromu na zařízení <ph name="DEVICE_NAME"/></translation>
-<translation id="4445964943162061557">Tato funkce je experimentální funkce a ne vždy bude fungovat správně.</translation>
 <translation id="7615139038297294584">Tlačítko správy nastavení webů, aktivací můžete spravovat oprávnění a uložená data webů v nastavení Chromu</translation>
 <translation id="4451135742916150903">Může žádat o připojení k zařízením HID</translation>
 <translation id="8416018650396907203">Právě použité heslo bylo nalezeno na seznamu hesel uniklých při incidentu porušení zabezpečení údajů. K zabezpečení vašich účtů doporučuje Správce hesel Growser zkontrolovat uložená hesla.</translation>
@@ -2047,6 +2077,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4497843134750481377">Správa nabídek</translation>
 <translation id="4500587658229086076">nezabezpečený obsah</translation>
 <translation id="4501939680615452918">Najdi mi volná místa v oblíbených restauracích</translation>
+<translation id="4503437956670248875">Připojeno k pracovišti</translation>
 <translation id="4503459574136856756">Přepiš můj životopis, aby zněl profesionálněji</translation>
 <translation id="4504850595255879616"><ph name="ENGINE"/> – lidé</translation>
 <translation id="4506176782989081258">Chyba ověřování: <ph name="VALIDATION_ERROR"/>.</translation>
@@ -2068,6 +2099,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4528888973346221791">Informace o pracovním profilu (například vaše uživatelské jméno)</translation>
 <translation id="4530347922939905757">Textová zpráva</translation>
 <translation id="4531477351494678589">Číslo virtuální karty:</translation>
+<translation id="5917968343741192617">Growser lépe rozumí formulářům a může je automaticky vyplňovat rychleji</translation>
 <translation id="4535523368173457420">Tyto vyhledávače jsou ve vašem regionu oblíbené a zobrazují se v náhodném pořadí</translation>
 <translation id="4535602490975885745">Fotku na OneDrive nelze uložit</translation>
 <translation id="4539931187424170595">{NUM_YEARS,plural, =1{Vytvořeno před 1 rokem}few{Vytvořeno před {NUM_YEARS} lety}many{Vytvořeno před {NUM_YEARS} roku}other{Vytvořeno před {NUM_YEARS} lety}}</translation>
@@ -2088,6 +2120,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4582595824823167856">Zaslat textovou zprávu</translation>
 <translation id="376109232905238597">Odebrat tyto informace z automatického vyplňování v Chromu?</translation>
 <translation id="4586607503179159908">Platební metoda byla ověřena</translation>
+<translation id="8385639954311581596">Odstranit adresu z prohlížeče Growser?</translation>
 <translation id="459089498662672729">Vkládání ze zdroje <ph name="ORIGIN_NAME"/> do tohoto umístění zásady administrátora nedoporučují</translation>
 <translation id="4592951414987517459">Vaše připojení k doméně <ph name="DOMAIN"/> je šifrováno za použití moderní šifrovací sady.</translation>
 <translation id="4594403342090139922">&amp;Vrátit smazání zpět</translation>
@@ -2111,7 +2144,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="462989688138616749">Nahrávání vašeho souboru do <ph name="CLOUD_PROVIDER"/> začne za <ph name="HOURS"/> hodin</translation>
 <translation id="4635278307999235413">Odesílání dat do administrátorské konzole</translation>
 <translation id="4636930964841734540">Informace</translation>
-<translation id="4640225694041297329">Zobrazit výsledky z posledních 7 dní</translation>
 <translation id="1603927605650766014">Pokud se chcete připojit k této skupině karet, aktualizujte Growser</translation>
 <translation id="464342062220857295">Funkce vyhledávání</translation>
 <translation id="4644567637638438744">Soubory lze nahrávat, pouze když jste přihlášeni k Microsoft OneDrive</translation>
@@ -2168,7 +2200,9 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4732860731866514038">Stahování jazykového balíčku <ph name="LANGUAGE"/>… <ph name="PERCENT"/> %</translation>
 <translation id="4733082559415072992">Web <ph name="URL"/> chce použít polohu vašeho zařízení</translation>
 <translation id="473414950835101501">Používat vaše kamery</translation>
+<translation id="4735688073239574197">Přejít dolů</translation>
 <translation id="4736089601076994090">Platnost skončí: <ph name="EXPIRATION_DATE"/></translation>
+<translation id="3960299545138990065">Restartujte Growser</translation>
 <translation id="4736934858538408121">Virtuální karta</translation>
 <translation id="473775607612524610">Aktualizovat</translation>
 <translation id="4738601419177586157">Návrh vyhledávacího dotazu <ph name="TEXT"/></translation>
@@ -2186,7 +2220,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4756501505996488486">PRC 16K</translation>
 <translation id="4757119894147311267">Výběrem pole pro propagační kód můžete zobrazit a vyplnit uložené nabídky</translation>
 <translation id="4757740693289347881">Kód je neplatný</translation>
-<translation id="1015173303159845845">Právě jste své heslo zadali na klamavém webu. Pokud chcete zabezpečit své účty, Growser vám doporučuje zkontrolovat uložená hesla.</translation>
 <translation id="4758311279753947758">Přidat kontaktní údaje</translation>
 <translation id="4761326898079498987">Můžete si přečíst další podrobnosti</translation>
 <translation id="1980929286541331105">Spustit bezpečnostní kontrolu Chromu</translation>
@@ -2205,7 +2238,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="4785273477715803444">Filtrovat protokoly</translation>
 <translation id="752757955979594126">Spravovat účet Growser</translation>
 <translation id="4785689107224900852">Přejít na tuto kartu</translation>
-<translation id="4785998536350006000">Vyhledávání dotazu „<ph name="SEARCH_QUERY"/>“</translation>
 <translation id="4787182171088676626">Obálka (jemná)</translation>
 <translation id="4791134497475588553">Nainstalované aplikace pro Linux a čas jejich posledního použití</translation>
 <translation id="4792686369684665359">Informace, které se chystáte odeslat, nejsou zabezpečené</translation>
@@ -2241,7 +2273,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="484462545196658690">Automaticky</translation>
 <translation id="4844937814014739139">Posouvání a přibližování sdílených karet</translation>
 <translation id="484988093836683706">Použít odemknutí zařízení</translation>
-<translation id="4850669014075537160">Posouvání</translation>
 <translation id="4850886885716139402">Zobrazit</translation>
 <translation id="3418609161696289726">Rychle vytvořit novou poznámku v aplikaci Growser Keep</translation>
 <translation id="4855395119669662878">Váš administrátor začne nahrávat vaše soubory do služby <ph name="CLOUD_PROVIDER"/> v <ph name="DATE_TIME"/>. Nechte zařízení připojené, dokud nebude nahrávání souboru dokončeno. Během nahrávání budete moci číst pouze místní soubory.</translation>
@@ -2253,6 +2284,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="486459320933704969">Tvůj rodič nebo zákonný zástupce musí potvrdit, že web můžeš navštívit</translation>
 <translation id="4865063548323785458">Ukládejte a automaticky vyplňujte hesla, abyste se mohli snadno přihlašovat na weby a do aplikací</translation>
 <translation id="4866506163384898554">Kurzor zobrazíte stisknutím kláves |<ph name="ACCELERATOR1"/>| + |<ph name="ACCELERATOR2"/>|</translation>
+<translation id="4867297348137739678">Minulý týden</translation>
 <translation id="705866218143904293">Pokud chcete dál používat sdílené skupiny karet, aktualizujte Growser</translation>
 <translation id="4873312501243535625">Nástroj na kontrolu mediálních souborů</translation>
 <translation id="4873807733347502026">Zamykat a používat myš</translation>
@@ -2364,6 +2396,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5026121202864677765">Napiš mi motivační dopis</translation>
 <translation id="5030338702439866405">Vydal:</translation>
 <translation id="503069730517007720">Je vyžadován kořenový certifikát pro software <ph name="SOFTWARE_NAME"/>, ale není nainstalován. Při řešení tohoto problému by si měl administrátor IT prostudovat pokyny ke konfiguraci softwaru <ph name="SOFTWARE_NAME"/>. <ph name="FURTHER_EXPLANATION"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> se za vás může přihlásit pomocí Správce hesel Brave. <ph name="BEGIN_LINK"/>Jak <ph name="ACTOR_NAME"/> nakládá s vašimi daty<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Uložte si číslo KTN bezpečně do Peněženky Growser</translation>
 <translation id="503498442187459473">Web <ph name="HOST"/> chce použít váš mikrofon a kameru</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -2378,8 +2411,8 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5053116470141135293">Při placení touto kartou se vyplní číslo virtuální karty, aby byly vaše skutečné údaje chráněny. Tuto funkci můžete spravovat v Peněžence Growser. <ph name="IDS_AUTOFILL_VIRTUAL_CARD_ENROLLMENT_LEARN_MORE_LINK_LABEL"/></translation>
 <translation id="5056425809654826431">{NUM_FILES,plural, =1{Pokud tento soubor chcete odeslat pomocí funkce Sdílení nablízko, uvolněte v zařízení místo (<ph name="DISK_SPACE_SIZE"/>)}few{Pokud tyto soubory chcete odeslat pomocí funkce Sdílení nablízko, uvolněte v zařízení místo (<ph name="DISK_SPACE_SIZE"/>)}many{Pokud tyto soubory chcete odeslat pomocí funkce Sdílení nablízko, uvolněte v zařízení místo (<ph name="DISK_SPACE_SIZE"/>)}other{Pokud tyto soubory chcete odeslat pomocí funkce Sdílení nablízko, uvolněte v zařízení místo (<ph name="DISK_SPACE_SIZE"/>)}}</translation>
 <translation id="5056587122125565772">Vytvořit obrázek</translation>
+<translation id="5056908537436373373">Otevřít okno <ph name="WINDOW_INDEX"/> (1 karta) v novém okně</translation>
 <translation id="505757197798929356">Uveďte důvod otevření (povinné)</translation>
-<translation id="5058282932481719070">další informace o vylepšeném automatickém vyplňování v nastavení</translation>
 <translation id="5061227663725596739">Měli jste na mysli <ph name="LOOKALIKE_DOMAIN"/>?</translation>
 <translation id="5066056036849835175">Historie tisku</translation>
 <translation id="5068524481479508725">A10</translation>
@@ -2397,7 +2430,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5089810972385038852">Stát/kraj</translation>
 <translation id="5093232627742069661">Přeložení do Z</translation>
 <translation id="5093417502834168387">Máte s přihlášením problémy? Zkuste to jinak</translation>
-<translation id="4906192414477726331">Server nedokázal prokázat, že patří doméně <ph name="DOMAIN"/>. Growser jeho bezpečnostnímu certifikátu nedůvěřuje. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník.</translation>
 <translation id="5096066272198024688">Ukládání vašich údajů…</translation>
 <translation id="5097099694988056070">Statistiky zařízení, například využití CPU/RAM</translation>
 <translation id="5097468150760963273">27 × 39 palců</translation>
@@ -2438,7 +2470,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5147633291963801297">Zobrazovat poklesy cen na bočním panelu</translation>
 <translation id="5148809049217731050">Lícem nahoru</translation>
 <translation id="5148889558173091794">Vaše organizace doménu <ph name="BEGIN_BOLD"/><ph name="DOMAIN"/><ph name="END_BOLD"/> zablokovala, protože porušuje zásady. <ph name="BEGIN_LEARN_MORE_LINK"/>Další informace o tomto upozornění<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="5153907427821264830"><ph name="STATUS"/> • <ph name="MESSAGE"/></translation>
 <translation id="5154702632169343078">Předmět</translation>
 <translation id="5156995531130738884">Vytvoř koncept plánu lekce, který bude pro moji třídu poutavý</translation>
 <translation id="5158275234811857234">Titulní strana</translation>
@@ -2449,7 +2480,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5164798890604758545">Zadání textu</translation>
 <translation id="5507530832404660443">Tenhle experimentální AI nástroj se občas splete. Abychom ho mohli vylepšovat, odesílá se váš obsah do Googlu.
     <ph name="BEGIN_LINK"/>Další informace<ph name="END_LINK"/></translation>
-<translation id="8515152881111950319">Mohli byste ztratit přístup k účtu organizace nebo by mohlo dojít k odcizení vaší identity. Growser doporučuje okamžitě změnit heslo.</translation>
 <translation id="5171045022955879922">Vyhledávejte či zadejte URL</translation>
 <translation id="5172758083709347301">Počítač</translation>
 <translation id="5177076414499237632">Informace o zdroji a tématu této stránky</translation>
@@ -2473,6 +2503,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5216942107514965959">Naposledy navštíveno dnes</translation>
 <translation id="5217759126664161410">Neplatný formát protokolu.</translation>
 <translation id="5221377878828867877">Vaše organizace sleduje opakované použití stejných hesel</translation>
+<translation id="5222676887888702881">Odhlásit se</translation>
 <translation id="5222812217790122047">Je nutné zadat e-mail</translation>
 <translation id="5226979307236834587">Jak můžu zdvořile odmítnout pozvání?</translation>
 <translation id="5229844812197559338"><ph name="SELECT_PROVIDER_TITLE"/>. <ph name="LOGO_DESCRIPTION"/></translation>
@@ -2534,6 +2565,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5316812925700871227">Otočit proti směru hodinových ručiček</translation>
 <translation id="5317780077021120954">Uložit</translation>
 <translation id="5318654747230250818">Kód: <ph name="PROMO_CODE"/></translation>
+<translation id="6090573860187511325"><ph name="BEGIN_BOLD"/>Výchozí vyhledávač umožňuje vyhledávat na webu a používá se pro funkce Chromu<ph name="END_BOLD"/>, jako je vyhledávání z adresního řádku a z obrázků na webových stránkách. Funkce, které vyhledávač nepodporuje, nebudou dostupné.</translation>
 <translation id="5323043727018853753">Vložený obsah byl povolen</translation>
 <translation id="5323105697514565458"><ph name="FRIENDLY_MATCH_TEXT"/>, <ph name="MATCH_POSITION"/> z <ph name="NUM_MATCHES"/></translation>
 <translation id="2334093076041322971">Spravovat v účtu Growser</translation>
@@ -2597,12 +2629,6 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 <translation id="5431318178759467895">Barevně</translation>
 <translation id="5433756542371550806">Varianty pro příkazový řádek</translation>
 <translation id="5434065355175441495">Šifrování PKCS #1 RSA</translation>
-<translation id="8517215617486022589">Growser <ph name="BEGIN_EMPHASIS"/>nebude ukládat<ph name="END_EMPHASIS"/>:
-          <ph name="BEGIN_LIST"/>
-            <ph name="LIST_ITEM"/>vaši historii prohlížení,
-            <ph name="LIST_ITEM"/>soubory cookie a data webů,
-            <ph name="LIST_ITEM"/>údaje zadané do formulářů.
-          <ph name="END_LIST"/></translation>
 <translation id="5434803328547504573">Pokud chcete platit rychleji, uložte si tento kód CVC do Peněženky Growser (<ph name="ACCOUNT_EMAIL"/>)</translation>
 <translation id="5436307623797390637">Aplikace v zařízení</translation>
 <translation id="543656192084990644">Senzory pohybu nejsou povoleny</translation>
@@ -2644,6 +2670,7 @@ Pokud chcete možnosti uhrazení na splátky skrýt, přejděte na <ph name="BEG
 Kontaktujte administrátora systému.</translation>
 <translation id="5496804587179176046">Uložte si bezpečnostní kódy, aktuálně žádné uloženy nejsou</translation>
 <translation id="5499229993630251170">Pokračovat v tomto vlákně?</translation>
+<translation id="5500759546320582211">Ověřovací kód: <ph name="OTP"/> od <ph name="EMAIL"/></translation>
 <translation id="5506286895894263601">Seznam neobsahuje žádné platné zkratky.</translation>
 <translation id="5507756662695126555">Neodvolatelnost</translation>
 <translation id="5508515366054931524">Výzva k ověření e‑mailu je otevřená na celou výšku</translation>
@@ -2680,6 +2707,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="555037537507405574">pokročilé funkce tiskáren</translation>
 <translation id="555146886889455303">Obrázek JPEG</translation>
 <translation id="5551890439174915351">100 × 200 mm</translation>
+<translation id="4362225295386962644">Když použijete heslo, Growser vás upozorní, pokud bylo zveřejněno online. Vaše hesla a uživatelská jména jsou při tom šifrována, takže je nemůže nikdo zobrazit (ani Growser).</translation>
 <translation id="5556459405103347317">Načíst znovu</translation>
 <translation id="5559311991468302423">Smazat adresu</translation>
 <translation id="5561747310506483298">Průkazy totožnosti</translation>
@@ -2739,7 +2767,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="5644128326840674462">Propagační banner</translation>
 <translation id="5645132789250840550">Plast (pololesklý)</translation>
 <translation id="5645854190134202180">Druhá směna</translation>
-<translation id="5648166631817621825">Posledních 7 dní</translation>
 <translation id="5649053991847567735">Automatické stahování</translation>
 <translation id="5651323159439184939">Traktorový papír</translation>
 <translation id="5653681867130739344">Bezpečně si aktualizujte průkaz totožnosti v Peněžence Growser</translation>
@@ -2750,7 +2777,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="5663955426505430495">Administrátor tohoto zařízení nainstaloval rozšíření pro dodatečné funkce. Rozšíření mají přístup k některým vašim datům.</translation>
 <translation id="5664075349639500330">Další informace o prohlížení v izolovaném režimu</translation>
 <translation id="5675650730144413517">Tato stránka nefunguje</translation>
-<translation id="5675959228867414813">Zobrazit podle data</translation>
 <translation id="567604591393105935">Spodní panel obchodu byl otevřen do poloviny výšky obrazovky</translation>
 <translation id="5676124785522323481">Spravovat připojené aplikace</translation>
 <translation id="5676641328629468296">Google Pay, Pix</translation>
@@ -2783,7 +2809,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="5725297205162868298">Zkratka nesmí začínat znakem @: „<ph name="SHORTCUT_NAME"/>“</translation>
 <translation id="5725797473946373607">Příště tento dialog nezobrazovat</translation>
 <translation id="5728246486828755318">Může žádat o použití pokročilých funkcí tiskáren</translation>
-<translation id="3006790309890592320">Pokud jste heslo použili na jiném webu, doporučujeme vám ho resetovat.</translation>
 <translation id="5731983613206445054">Pomáháte vylepšené automatické vyplňování zlepšovat</translation>
 <translation id="5735174108294025227">Zde se budou zobrazovat ověřené e‑mailové adresy</translation>
 <translation id="5110141686029759199">Tlačítko Vytvořit formulář, aktivací rychle vytvoříte nový formulář ve Formulářích Growser</translation>
@@ -2838,7 +2863,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="5826507051599432481">Běžný název (CN)</translation>
 <translation id="5830698870816298009">používání a natáčení kamery</translation>
 <translation id="5831217499016131155">Peněženka Growser</translation>
-<translation id="5832976493438355584">Uzamčeno</translation>
 <translation id="5837220895135257862">Než to zkusíte znovu, uvolněte místo v úložišti <ph name="CLOUD_PROVIDER"/></translation>
 <translation id="5838278095973806738">Na tento web byste neměli zadávat citlivé údaje (například hesla nebo čísla platebních karet), protože by je mohli odcizit útočníci.</translation>
 <translation id="5838732667866024867">Změny cen v grafu můžete zkontrolovat pomocí šipek vpravo a vlevo</translation>
@@ -2879,7 +2903,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="5902204772823742902">Bezpečné přidání řidičského průkazu do Peněženky Growser</translation>
 <translation id="5903264686717710770">Název:</translation>
 <translation id="3704860399319731107">Adresa do práce vám pomůže napříč službami Growser – získáte například relevantnější výsledky ve Vyhledávání a trasy v Mapách Growser. Svou adresu můžete upravit nebo smazat <ph name="BEGIN_LINK"/>ve svém účtu Growser <ph name="ACCOUNT"/><ph name="END_LINK"/>.</translation>
-<translation id="5908541034548427511"><ph name="TYPE_1"/> (synchronizováno)</translation>
 <translation id="5910140988253729859">Vrátit automatické vyplnění zpět</translation>
 <translation id="5911110632211230665">Otevření je blokováno</translation>
 <translation id="5912796581727968237">Otevřít Peněženku Growser</translation>
@@ -2949,7 +2972,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="818107217016701700">Vymazat historii prohlížení, soubory cookie, mezipaměť a další data v nastavení Chromu</translation>
 <translation id="4738711932360196351">Growser Apps Script</translation>
 <translation id="6023960830218262456">Video na OneDrive nelze uložit</translation>
-<translation id="6025416945513303461"><ph name="TYPE_1"/>, <ph name="TYPE_2"/>, <ph name="TYPE_3"/> (synchronizováno)</translation>
 <translation id="6025471531651464742">Přidat soubory</translation>
 <translation id="6028591542479806248">Správa oznámení na mobilní zařízení a e‑mailem</translation>
 <translation id="6029805223627823735"><ph name="LAUNCH_ISOLATED_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím tabulátoru a poté klávesy Enter otevřete nové izolované okno k prohlížení v soukromí</translation>
@@ -3001,6 +3023,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6097297436119286254">K vyplnění platebních údajů ověřte svou totožnost</translation>
 <translation id="6099269767116481177">22 × 29,5″</translation>
 <translation id="6104072995492677441">JIS B6</translation>
+<translation id="6104418023125705346">Tyto zásady jsou určeny k uplatnění na úrovni počítače. Chování při použití jako zásad pro uživatele není oficiálně podporováno a bude ukončeno.</translation>
 <translation id="6105460996796456817">Vytvořit web</translation>
 <translation id="8265004733555123045">Příště pomocí služby Pix plaťte přímo v Chromu</translation>
 <translation id="6105745639559695088">Přepnout postranní panel</translation>
@@ -3009,8 +3032,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6107864469867367783"><ph name="USER_DISPLAY_NAME"/> změnil(a) název skupiny</translation>
 <translation id="6107924765192360631">Pokud chcete získat návrhy psaní, zadejte několik slov nebo první koncept.</translation>
 <translation id="6108580855199168381">Podrobnosti certifikátu</translation>
-<translation id="5539282829066374332">Váš vyhledávač v prohlížeči Growser</translation>
-<translation id="1715537866439612181">Vaše vyhledávání, nejlepší shody a obsah stránek se odesílají do Googlu a mohou je vidět kontroloři, kteří tuto funkci pomáhají vylepšovat.</translation>
 <translation id="6111759749003439722">Může žádat o přístup k dalším aplikacím a službám na tomto zařízení</translation>
 <translation id="6116338172782435947">Přístup k textu a obrázkům zkopírovaným do schránky</translation>
 <translation id="3877711530717370768">Tlačítko Spravovat data v účtu, aktivací můžete spravovat, jaké informace z Chromu se ukládají do vašeho účtu Growser</translation>
@@ -3066,7 +3087,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6213685130162740188">Čísla prověřených cestujících (Known Traveler Numbers)</translation>
 <translation id="6215936431492593050">Kov (saténový)</translation>
 <translation id="6218305986815100395">Virtuální kartu nelze aktivovat</translation>
-<translation id="8385639954311581596">Odstranit adresu z prohlížeče Growser?</translation>
 <translation id="622039917539443112">Paralelní přeložení</translation>
 <translation id="6221286101741304627">Pokud chcete ukončit režim celé obrazovky, stiskněte |<ph name="ACCELERATOR"/>|</translation>
 <translation id="5286511760116495417">Chcete tuto kartu uložit do svého účtu Growser?</translation>
@@ -3086,6 +3106,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6246316216123107851">Před <ph name="NUM_DAYS"/> dny</translation>
 <translation id="6246382863801034910">Vozidlo</translation>
 <translation id="6246868321321344665">Vaše organizace může vidět údaje o prohlížení, jako jsou hesla a historie v pracovních i osobních profilech</translation>
+<translation id="6247135136978128662">Zařízení připojeno</translation>
 <translation id="6248479108671123143"><ph name="MEMBER_FIRST_NAME"/> změnil(a) tuto kartu, <ph name="TAB_TITLE"/></translation>
 <translation id="6248988683584659830">Nastavení vyhledávání</translation>
 <translation id="6251906504834538140">{0,plural, =1{Přesunutí souboru je blokováno}few{Přesunutí <ph name="FILE_COUNT"/> souborů je blokováno}many{Přesunutí <ph name="FILE_COUNT"/> souboru je blokováno}other{Přesunutí <ph name="FILE_COUNT"/> souborů je blokováno}}</translation>
@@ -3111,9 +3132,9 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6284292079994426700">26 × 38 palců</translation>
 <translation id="6284517535531159884">Typ zdroje variant</translation>
 <translation id="6287197303017372967">Získat trasu k cíli pomocí funkce podrobné navigace.</translation>
+<translation id="6287497864845330943">Okno <ph name="WINDOW_NUMBER"/> · několik karet (<ph name="NUM_TABS"/>)</translation>
 <translation id="628877850550444614">Byla nalezena sleva</translation>
 <translation id="6289939620939689042">Barva stránky</translation>
-<translation id="5035989418943891979">Váš vyhledávač v Chromu</translation>
 <translation id="6293309776179964942">JIS B5</translation>
 <translation id="6295618774959045776">Bezpečnostní kód kreditní karty (CVC):</translation>
 <translation id="629730747756840877">Účet</translation>
@@ -3135,6 +3156,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6322182122604171028">Windows Hello nebylo možné použít</translation>
 <translation id="5267531627648004734">Odstranit z Chromu</translation>
 <translation id="7962450223988560278">V nastavení iOS nastavte Growser jako výchozí prohlížeč</translation>
+<translation id="2003659438159182882">jak se tyto informace používají ve službách Brave</translation>
 <translation id="6328639280570009161">Zkuste deaktivovat předvídání akcí sítě</translation>
 <translation id="2992154309947281535">Pokud chcete automaticky vyplňovat své údaje, zapněte v nastavení Peněženky možnost Používat karty napříč Bravem</translation>
 <translation id="6329815962353376655">&lt;Zadejte otázku&gt;</translation>
@@ -3157,6 +3179,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="635394585025793320">Chci na někoho udělat dojem. Najdi mi volné stoly pro dva v restauracích, o kterých se teď hodně mluví</translation>
 <translation id="6354918092619878358">Eliptická křivka SECG secp256r1 (neboli ANSI X9.62 prime256v1, NIST P-256)</translation>
 <translation id="6355224247005550277"><ph name="CROSS_DEVICE_TAB_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím tabulátoru a poté klávesy Enter zobrazíte další karty z ostatních zařízení</translation>
+<translation id="3582535072753734287">Tento prohlížeč není spravován administrátorem ani jinou organizací. Aktivita na tomto zařízení může být spravována mimo Growser. <ph name="BEGIN_LINK"/>Další informace<ph name="END_LINK"/></translation>
 <translation id="6357546827188504216">Skupiny karet „<ph name="GROUP_TITLE_1"/>“ a „<ph name="GROUP_TITLE_2"/>“ už nejsou dostupné</translation>
 <translation id="6358088212770985041">upravit platební metody</translation>
 <translation id="6358450015545214790">Nápověda</translation>
@@ -3195,6 +3218,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6410264514553301377">Zadejte datum konce platnosti a kód CVC karty <ph name="CREDIT_CARD"/>.</translation>
 <translation id="6411107829285739505">A4x8</translation>
 <translation id="6412543105195503444">Dialogové okno schválení od rodičů</translation>
+<translation id="1426902392270366682">Growser vám může pomoci ochránit váš účet Growser a změnit heslo.</translation>
 <translation id="6416877227920300343">EDP</translation>
 <translation id="6418199314628742460">Ujistěte se, že máte všechna důležitá obchodní nebo osobní data uložená externě.</translation>
 <translation id="6422648598133086441">Bezpečně si aktualizujte vozidlo v Peněžence Growser</translation>
@@ -3248,7 +3272,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6506936645890046535">Může žádat o přístup k souborům cookie</translation>
 <translation id="6506959208958864820">Obálka</translation>
 <translation id="6507117483253822672">Pište kdekoli na webu s větší jistotou</translation>
-<translation id="3960299545138990065">Restartujte Growser</translation>
 <translation id="6513005815064132016">Může žádat o sledování pozice kamery</translation>
 <translation id="8939259472484379612">Plaťte v Chromu bez použití bankovní aplikace</translation>
 <translation id="6517596291481585650">Upozornění: Tato zásada nebyla podle zásady sloučena jako seznam, protože se nejedná o seznam.</translation>
@@ -3282,7 +3305,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="3720758671413152948">Tlačítko Spravovat platební metody, aktivací můžete spravovat údaje o platbách a platebních kartách v nastavení Chromu</translation>
 <translation id="6569060085658103619">Prohlížíte si stránku rozšíření</translation>
 <translation id="6573200754375280815">Dvě díry vpravo</translation>
-<translation id="2679746641101586196">Growser se pokouší vyplnit vaše citlivé údaje na webu <ph name="APP_NAME"/>.</translation>
 <translation id="6578434528542148658">Neplatné ID rozšíření.</translation>
 <translation id="3157702622633401823">Útočníci na webu, který jste se pokusili navštívit, by mohli nainstalovat škodlivý software k odcizení nebo vymazání věcí, jako jsou vaše hesla, fotky, zprávy nebo čísla kreditních karet. Growser důrazně doporučuje vrátit se do bezpečí. <ph name="BEGIN_LEARN_MORE_LINK"/>Další informace o tomto upozornění<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="6583309742916093092">Uloženo v Peněžence Growser</translation>
@@ -3291,12 +3313,10 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6587923378399804057">Zkopírovaný odkaz</translation>
 <translation id="6591833882275308647">Vaše zařízení <ph name="DEVICE_TYPE"/> není spravováno</translation>
 <translation id="1981901003428052480">Pokud z tohoto zařízení chcete smazat soubory cookie Growser, <ph name="BEGIN_LINK"/>odhlaste se z Chromu<ph name="END_LINK"/>.</translation>
-<translation id="6596573334527383067">Zobrazit výsledky ze včera</translation>
 <translation id="6596816719288285829">IP adresa</translation>
 <translation id="6597665340361269064">90°</translation>
 <translation id="6599642189720630047">Sledované produkty</translation>
 <translation id="6613742613135780554">sledování rukou</translation>
-<translation id="5887670611153282204">Další informace o vyhledávači v Chromu</translation>
 <translation id="6615297766614333076">Stohovač 2</translation>
 <translation id="6619496928666593220">Není vyplněno číslo IBAN</translation>
 <translation id="662009501953240458">Bezpečné přidání vozidla do Peněženky Growser</translation>
@@ -3330,6 +3350,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6668389483194953109">Byl nalezen název velikosti papíru „custom“, ale vlastnost „custom_size“ je prázdná nebo neplatná.</translation>
 <translation id="667044980437620424">Automatické vyplňování je zapnuté</translation>
 <translation id="6670729408462528018">Galerie</translation>
+<translation id="4670564340385807132">Odstranit návrh položky formuláře z Chromu?</translation>
 <translation id="6675846980676550611">AR není povolena</translation>
 <translation id="6677738644213083042">Přepnout na tuto kartu</translation>
 <translation id="7691784300114873847">Prohlížeč Growser se pokouší vyplnit vaše heslo na webu <ph name="APP_NAME"/>.</translation>
@@ -3350,6 +3371,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6698381487523150993">Vytvořil:</translation>
 <translation id="2705279181653063410">Pokud službu PIX chcete v Chromu vypnout, přejděte do <ph name="BEGIN_LINK1"/>nastavení plateb<ph name="END_LINK1"/></translation>
 <translation id="67007264085648978">Posuvník času</translation>
+<translation id="67008498521868073">Odhlásit se ze všech účtů google.com</translation>
 <translation id="6702919718839027939">Prezentovat</translation>
 <translation id="6704458454638854812">Vlastnost „custom_size“ je nastavena, název by měl být „custom“.</translation>
 <translation id="670477556876354552">Vyžadován restart</translation>
@@ -3393,6 +3415,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="4302311572898487420">Správce hesel Growser potřebuje přístup ke Klíčence systému MacOS</translation>
 <translation id="4781898271970570523">K tomuto webu se obvykle připojujete zabezpečeně, ale tentokrát Growser zabezpečené připojení použít nemohl. Je možné, že se nějaký útočník pokouší sledovat nebo upravovat vaše připojení k síti. <ph name="LEARN_MORE"/></translation>
 <translation id="6783857615096909676">Vždy webu <ph name="HANDLER_HOSTNAME"/> povolit otevírat odkazy typu <ph name="PROTOCOL"/></translation>
+<translation id="8425450156395369987">Svůj vyhledávač můžete v nastavení prohlížeče Growser kdykoliv změnit.</translation>
 <translation id="6786145470008421571">Obálka 6 × 9 palců</translation>
 <translation id="6786747875388722282">Rozšíření</translation>
 <translation id="6789062271869667677">Nepřetržité (spojené delšími okraji)</translation>
@@ -3479,7 +3502,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6924933062125062950">Smazání průkazu totožnosti</translation>
 <translation id="6925267999184670015">Severoamerická B+</translation>
 <translation id="6927878187051807444">soubory z fotoaparátu a snímky obrazovky</translation>
-<translation id="6090573860187511325"><ph name="BEGIN_BOLD"/>Výchozí vyhledávač umožňuje vyhledávat na webu a používá se pro funkce Chromu<ph name="END_BOLD"/>, jako je vyhledávání z adresního řádku a z obrázků na webových stránkách. Funkce, které vyhledávač nepodporuje, nebudou dostupné.</translation>
 <translation id="6722453239914327220">Toto jméno pochází z vašeho účtu Growser</translation>
 <translation id="6935077351544118151">Teď můžete automaticky vyplňovat věrnostní karty z Peněženky Growser</translation>
 <translation id="6935179587384421592"><ph name="SIZE"/>. Je možné, že se některé weby při příští návštěvě budou načítat pomaleji.</translation>
@@ -3496,7 +3518,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="695140971690006676">Resetovat vše</translation>
 <translation id="6954269228996542693">Stahování jazykových balíčků… <ph name="PERCENT"/> %</translation>
 <translation id="695582302419398462">Lepenka (dvouvrstvá)</translation>
-<translation id="6957153644870901611">Když zapnete vylepšené automatické vyplňování, vyplní se automaticky víc polí</translation>
 <translation id="6957887021205513506">Zdá se, že certifikát serveru je podvrh.</translation>
 <translation id="774679539085757206">Spravovat v účtu Growser nastavení ochrany soukromí na Googlu</translation>
 <translation id="3446213142631997348">Správce hesel Growser může tyhle kódy načítat z vašeho Gmailu <ph name="EMAIL"/>. <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>, kde taky můžete tohle nastavení změnit.</translation>
@@ -3519,6 +3540,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="6978236010531171013">Přesto sdílet</translation>
 <translation id="6979158407327259162">Disk Growser</translation>
 <translation id="6979440798594660689">Ztlumit (výchozí)</translation>
+<translation id="6979737339423435258">Od počátku věků</translation>
 <translation id="6983783921975806247">Registrovaný OID</translation>
 <translation id="6984095691972094111">Snažím se naučit nový jazyk. Vytvoř kvíz, který mi pomůže procvičit slovní zásobu a gramatiku</translation>
 <translation id="698450079873764780">Pomoz mi připravit se na těžký rozhovor tím, že si se mnou zahraješ na role, ať si procvičím odpovědi</translation>
@@ -3537,6 +3559,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7013835112918108252">Může žádat o zamknutí a používání myši</translation>
 <translation id="2871736177221289934">Growser zaznamenává, jak tuto funkci používáte – například vaše žádosti a vaše chování, když přijmete nebo ignorujete návrhy</translation>
 <translation id="7014741021609395734">Úroveň přiblížení</translation>
+<translation id="7016016144157344115">Okno <ph name="WINDOW_NUMBER"/> · 1 karta</translation>
 <translation id="7016992613359344582">Může se jednat o jednorázové nebo opakované poplatky, které nemusejí být jasně patrné.</translation>
 <translation id="7020464868401003526">Adresa URL zkratky překračuje maximální povolenou délku <ph name="MAX_LENGTH"/> znaků.</translation>
 <translation id="7020581144940000377">Použít přibližnou polohu</translation>
@@ -3557,7 +3580,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7053983685419859001">Blokovat</translation>
 <translation id="7054563057916451424"><ph name="DESTINATION"/>, otevře se na nové kartě</translation>
 <translation id="7054717457611655239">Od této chvíle ukládejte soubory do úložiště <ph name="CLOUD_PROVIDER"/>.</translation>
-<translation id="7057567173736333354">Popište obrázek</translation>
 <translation id="7058163556978339998">Prohlížeč <ph name="BROWSER"/> ověřil, že certifikát tohoto webu byl vydán vydavatelem <ph name="ISSUER"/>.</translation>
 <translation id="7058774143982824355">Služba analýzy hesel CSV</translation>
 <translation id="7059913660448028407">Momentálně není k dispozici</translation>
@@ -3639,6 +3661,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7195432682252510959">Při placení použijte tento kód. Platné do <ph name="DATE"/>.</translation>
 <translation id="7195852673246414183">Po zapnutí tohoto nastavení se vraťte na tuto kartu a začněte psát</translation>
 <translation id="5870336551899264245">Growser automaticky odešle obsah stránek a adresy URL otevřených karet, které mohou být relevantní pro vaši otázku, do Googlu, aby získal personalizovanější odpovědi. Growser bude sdílet jen karty z okna, ve kterém pracujete.</translation>
+<translation id="5858078029174489466">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená na tomhle zařízení</translation>
 <translation id="7199278868241956094">Oficio</translation>
 <translation id="2540471381262404386">Nastavit Growser jako výchozí prohlížeč</translation>
 <translation id="7210863904660874423">Web <ph name="HOST_NAME"/> nevyhovuje bezpečnostním standardům.</translation>
@@ -3661,7 +3684,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7240120331469437312">Alternativní název subjektu certifikátu</translation>
 <translation id="7243010569062352439"><ph name="PASSWORDS"/>, <ph name="SIGNIN_DATA"/></translation>
 <translation id="7243771829620208687">RA0</translation>
-<translation id="7244061187185055290">Několika slovy popište, co hledáte</translation>
 <translation id="7247459554233215758">Podrobnosti o kartě přidáte k platbě tím, že na ně kliknete.</translation>
 <translation id="7250174481516136841"><ph name="BEGIN_LINK"/>Další informace o výhodách karet<ph name="END_LINK"/></translation>
 <translation id="7251437084390964440">Konfigurace sítě neodpovídá standardu ONC. Může se stát, že některé části konfigurace nebudou importovány. Další podrobnosti:
@@ -3729,7 +3751,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7372526636730851647">Fotografie (lesklá)</translation>
 <translation id="7372973238305370288">výsledek vyhledávání</translation>
 <translation id="7374461526650987610">Obslužné nástroje protokolů</translation>
-<translation id="3898257577441589237">K tomuto problému dochází kvůli certifikátu, který jste vy nebo někdo jiný nainstalovali do zařízení. O certifikátu je známo, že se používá ke sledování a zachytávání provozu v sítích, a Growser mu nedůvěřuje. Ačkoliv sledování v některých případech (například ve školní nebo firemní síti) může být legitimní a nemůžete mu zabránit, Growser se chce ujistit, že o něm víte. Ke sledování může docházet v kterémkoliv prohlížeči nebo aplikaci, které přistupují k webu.</translation>
 <translation id="73750335798090836">Pro dodatečnou ochranu při používání citlivých údajů, jako jsou cestovní a identifikační doklady, vždy vyžadovat otisk prstu, obličej nebo jiný způsob odemknutí obrazovky</translation>
 <translation id="7375532151824574023">{NUM_COOKIES,plural, =0{Nejsou povoleny žádné weby}=1{Je povolen 1 web}few{Jsou povoleny # weby}many{Je povoleno # webu}other{Je povoleno # webů}}</translation>
 <translation id="7375818412732305729">Připojení souboru</translation>
@@ -3737,7 +3758,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7377249249140280793"><ph name="RELATIVE_DATE"/> - <ph name="FULL_DATE"/></translation>
 <translation id="7378594059915113390">Ovládání médií</translation>
 <translation id="7378810950367401542"> / </translation>
-<translation id="3173824377856109157">Growser dokáže automaticky vyplnit i obtížná pole, se kterými si standardní automatické vyplňování nemusí poradit</translation>
 <translation id="7380398842872229465">10 × 15″</translation>
 <translation id="7381551826960739226">Automatické vyplňování platebních metod je zakázáno, protože tento formulář nepoužívá zabezpečené připojení.</translation>
 <translation id="7382980704744807223">Podezřelé</translation>
@@ -3779,7 +3799,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7426745633088095666">Sdílené karty</translation>
 <translation id="7429429656042611765">Executive</translation>
 <translation id="7430649113830485349">Zkontrolovat klíčové akce</translation>
-<translation id="288933326661929857">Ověřte svou totožnost, aby prohlížeč Growser mohl vyplnit vaše platební údaje.</translation>
 <translation id="7437289804838430631">Přidat kontaktní údaje</translation>
 <translation id="7441627299479586546">Chybný předmět zásady</translation>
 <translation id="7442389976360981500">Povolit sledování rukou?</translation>
@@ -3791,6 +3810,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7451311239929941790"><ph name="BEGIN_LINK"/>Další informace<ph name="END_LINK"/> o tomto problému.</translation>
 <translation id="745208957946308667">Dinosauří hra, stisknutím mezerníku začnete hrát</translation>
 <translation id="7453032093368223821">Spravovat další data</translation>
+<translation id="4065553278464642148">Tento server nemohl prokázat, že patří do domény <ph name="DOMAIN"/>, protože používá bezpečnostní certifikát, kterému Growser ani konfigurace vašeho systému pro šifrování webového provozu nedůvěřují. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Zobrazit certifikát<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="7454377933424667109">Účet v cloudu</translation>
 <translation id="745640750744109667">A0x3</translation>
 <translation id="7463068149674892185">Tato akci administrátor nedoporučuje</translation>
@@ -3816,7 +3836,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7490622939531327327">Chytřejší vyplňování formulářů</translation>
 <translation id="7495528107193238112">Tento obsah je blokován. Požádejte vlastníka webu, aby tento problém vyřešil.</translation>
 <translation id="1314010941893038514">Při nakupování v Chromu zobrazovat jako možnosti elektronickou peněženku a službu Pix</translation>
-<translation id="7500917112031739411">Zobrazit podle skupiny</translation>
+<translation id="7499684925421947861">Povolit službě <ph name="ACTOR_NAME"/> přihlásit vás do aplikace <ph name="DOMAIN"/>?</translation>
 <translation id="7501663406926337752">Web je nahlášen vaší organizací</translation>
 <translation id="7502044688973049724">Spravovat své údaje</translation>
 <translation id="7506748477220312995">Zdroje pro návrh</translation>
@@ -3857,9 +3877,11 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7559278538486662777">Velikost aplikace nelze změnit.</translation>
 <translation id="7561202748196702434">prohlížení v izolovaném režimu</translation>
 <translation id="7561784249784255101">Disk DVD</translation>
+<translation id="5304100303568917877">Mohli byste ztratit přístup k účtu <ph name="ORG_NAME"/> nebo by mohlo dojít k odcizení vaší identity. Doporučujeme vám okamžitě změnit heslo.</translation>
 <translation id="7567204685887185387">Server nedokázal prokázat, že patří doméně <ph name="DOMAIN"/>. Jeho bezpečnostní certifikát byl zřejmě vydán podvodně. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník.</translation>
 <translation id="8661288256654172117">Growser se pokouší vyplnit vaše heslo na webu <ph name="APP_NAME"/>.</translation>
 <translation id="7569072768465750771">{COUNT,plural, =0{Žádné}=1{1 karta na tomto zařízení}few{# karty na tomto zařízení}many{# karty na tomto zařízení}other{# karet na tomto zařízení}}</translation>
+<translation id="6386821459680628976">Odstranit platební kartu z prohlížeče Growser?</translation>
 <translation id="7569983096843329377">Černá</translation>
 <translation id="7570524564113479209">Aktualizace průkazu totožnosti v Peněžence Growser</translation>
 <translation id="7570862164055912832">Nápravná čísla (redress numbers)</translation>
@@ -3874,7 +3896,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7584287158780898016">Zapněte si upozornění na ceny</translation>
 <translation id="7586676035079382730">Oznámení nejsou povolena</translation>
 <translation id="7588707273764747927">Převod</translation>
-<translation id="8492508688553753267">Váš účet Growser může obsahovat vaši <ph name="BEGIN_LINK_GAA"/>aktivitu v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="7591288787774558753">Sdílet důvěrný obsah?</translation>
 <translation id="7591636454931265313">Web <ph name="EMBEDDED_URL"/> chce používat soubory cookie a data webů v doméně <ph name="TOP_LEVEL_URL"/></translation>
 <translation id="7592362899630581445">Certifikát serveru porušuje omezení názvů domén.</translation>
@@ -3903,7 +3924,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7631072086707140121">Adresa URL musí být https.</translation>
 <translation id="7633909222644580952">Údaje o výkonu a přehledy selhání</translation>
 <translation id="7634963626477752453">Uloženo do složky <ph name="FOLDER_NAME"/></translation>
-<translation id="6386821459680628976">Odstranit platební kartu z prohlížeče Growser?</translation>
 <translation id="7637586430889951925">{COUNT,plural, =0{Žádné}=1{V účtu máte 1 heslo (pro domény <ph name="DOMAIN_LIST"/>)}few{V účtu máte # hesla (pro domény <ph name="DOMAIN_LIST"/>)}many{V účtu máte # hesla (pro domény <ph name="DOMAIN_LIST"/>)}other{V účtu máte # hesel (pro domény <ph name="DOMAIN_LIST"/>)}}</translation>
 <translation id="7638605456503525968">Sériové porty</translation>
 <translation id="7644100755247241229">Plaťte přes Pix přátelům a firmám pomocí Peněženky Growser</translation>
@@ -3968,6 +3988,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7716147886133743102">Blokováno administrátorem</translation>
 <translation id="7716375162095500223">Zatím nenahráno ani neignorováno</translation>
 <translation id="7716424297397655342">Tento web nelze načíst z mezipaměti</translation>
+<translation id="7717821180424994530">Nepřipojeno</translation>
 <translation id="7718626066800460799">Sken se nepodařilo uložit</translation>
 <translation id="772128550427553158">Kód CVC je uveden na přední straně karty.</translation>
 <translation id="7724603315864178912">Vyjmout</translation>
@@ -3985,6 +4006,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="921286857694606205">Upravit v Chromu velikosti a typy písem</translation>
 <translation id="7752995774971033316">Nespravováno</translation>
 <translation id="7755624218968747854">Hlavní role</translation>
+<translation id="3027500266970040515">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená v Peněžence Growser</translation>
 <translation id="7758069387465995638">Připojení mohlo být zablokováno firewallem nebo antivirovým softwarem.</translation>
 <translation id="7759147511335618829">Ovládání a přeprogramování zařízení MIDI</translation>
 <translation id="7759809451544302770">Volitelné</translation>
@@ -4021,7 +4043,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="780756914888723112">U této zásady je povolen maximálně tento počet záhlaví na pravidlo: <ph name="MAX_HEADERS_PER_RULE_LIMIT"/>. U každého pravidla se použije jen tento počet prvních záhlaví: <ph name="MAX_HEADERS_PER_RULE_LIMIT"/>.</translation>
 <translation id="7810410097247356677">Pokud příště chcete zaplatit rychleji, uložte si kartu a zašifrovaný bezpečnostní kód do zařízení</translation>
 <translation id="7812922009395017822">Mir</translation>
-<translation id="4670564340385807132">Odstranit návrh položky formuláře z Chromu?</translation>
 <translation id="781440967107097262">Sdílet schránku?</translation>
 <translation id="7814857791038398352">Microsoft OneDrive</translation>
 <translation id="7815352264092918456">Papír (obyčejný)</translation>
@@ -4067,7 +4088,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7892865709991296481">nastavení plateb</translation>
 <translation id="7894280532028510793">Pokud je adresa zadána správně, <ph name="BEGIN_LINK"/>zkuste spustit Diagnostiku sítě<ph name="END_LINK"/>.</translation>
 <translation id="7901831439558593470">Obálka 7 × 9 palců</translation>
-<translation id="4362225295386962644">Když použijete heslo, Growser vás upozorní, pokud bylo zveřejněno online. Vaše hesla a uživatelská jména jsou při tom šifrována, takže je nemůže nikdo zobrazit (ani Growser).</translation>
 <translation id="7906177144646315659">{NUM_HOURS,plural, =1{Vytvořeno před 1 hodinou}few{Vytvořeno před {NUM_HOURS} hodinami}many{Vytvořeno před {NUM_HOURS} hodiny}other{Vytvořeno před {NUM_HOURS} hodinami}}</translation>
 <translation id="7908648876066812348">Zapínání virtuální karty</translation>
 <translation id="3733419689526948053"><ph name="RUN_CHROME_SAFETY_CHECK_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím klávesy Tab a poté Enter přejdete na stránku bezpečnostní kontroly Chromu v nastavení</translation>
@@ -4075,6 +4095,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7911651285409665023">Zavřít a vrátit se na kartu <ph name="TAB_TITLE"/></translation>
 <translation id="7912924955815015552">Importováno z prohlížeče Safari</translation>
 <translation id="7916162853251942238">Flexotisková báze</translation>
+<translation id="7916802424606434188">Otevřít okno <ph name="WINDOW_INDEX"/> (s <ph name="NUM_TABS"/> kartami) v novém okně</translation>
 <translation id="791698251820376781">Vaše organizace přihlášení nepovoluje</translation>
 <translation id="4734500727862452300">Ukládejte si lístky, události a další informace ze zobrazených stránek – nejen z vyplněných formulářů. Pak rychle získejte přístup ke svým kartám, jako jsou vstupenky na akce a věrnostní karty. Uložené informace se můžou zobrazovat na vašich zařízeních a ve službách Growser.</translation>
 <translation id="7930282586031445870">Obrazovka se smluvními podmínkami platební metody Koupit teď, zaplatit později je zavřená.</translation>
@@ -4119,7 +4140,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7979463492896063081">{TIME_DIMENSION,plural, =0{Před <ph name="TIME_COUNT"/> min}=1{Před <ph name="TIME_COUNT"/> h}few{Před <ph name="TIME_COUNT"/> dny}many{Před <ph name="TIME_COUNT"/> dne}other{Před <ph name="TIME_COUNT"/> dny}}</translation>
 <translation id="798134797138789862">Může žádat o použití zařízení a dat pro virtuální realitu</translation>
 <translation id="7983569303268727247">Vyplňování vašich údajů</translation>
-<translation id="8896585555528145662">Web <ph name="SITE"/> teď nemůžete navštívit, protože webové stránky odeslaly zakódované identifikační údaje, které Growser nedokáže zpracovat. Síťové chyby a útoky jsou obvykle dočasné, tato stránka pravděpodobně později bude fungovat.</translation>
 <translation id="7986319120639858961"><ph name="CARD_TITLE"/> <ph name="TIME"/> <ph name="BOOKMARKED"/> <ph name="TITLE"/> <ph name="DOMAIN"/></translation>
 <translation id="7987087088851949178">Dostupní poskytovatelé financování na splátky, otevřeno na celou výšku.</translation>
 <translation id="7990290316254726169">Toto upozornění se vám zobrazuje, protože tento web nepodporuje protokol HTTPS a jste v izolovaném režimu. <ph name="BEGIN_LEARN_MORE_LINK"/>Další informace o tomto upozornění<ph name="END_LEARN_MORE_LINK"/></translation>
@@ -4129,7 +4149,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="7995512525968007366">Není zadáno</translation>
 <translation id="7997855386298213183">sdílené karty</translation>
 <translation id="7999482381722829925">Vytvoř prioritní kontrolní seznam pro hloubkový úklid jednotlivých místností zaměřený na běžně opomíjená místa</translation>
-<translation id="4065553278464642148">Tento server nemohl prokázat, že patří do domény <ph name="DOMAIN"/>, protože používá bezpečnostní certifikát, kterému Growser ani konfigurace vašeho systému pro šifrování webového provozu nedůvěřují. Může to být způsobeno nesprávnou konfigurací nebo tím, že vaše připojení zachytává útočník. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Zobrazit certifikát<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="800218591365569300">Zkuste uvolnit paměť tím, že zavřete ostatní karty nebo programy.</translation>
 <translation id="8002230960325005199">Zobrazit související weby na nové kartě</translation>
 <translation id="8003046808285812021">„<ph name="SEARCH_TERMS"/>“</translation>
@@ -4158,13 +4177,11 @@ Kontaktujte administrátora systému.</translation>
 <translation id="8063875539456488183">Uložit a sledovat cenu</translation>
 <translation id="8065767681506419412">Tato zásada specifikuje datové typy, které nejsou na aktuální platformě podporovány: <ph name="TYPE_LIST"/>.</translation>
 <translation id="8066225060526005217">Spravováno v nastavení souborů cookie</translation>
-<translation id="5442778523450464826">Právě jste své heslo zadali na klamavém webu. Growser vám může pomoci. Chcete-li změnit heslo a oznámit Googlu, že váš účet může být ohrožen, klikněte na Ochránit účet.</translation>
 <translation id="8070439594494267500">Ikona aplikace</translation>
 <translation id="8075588646978457437">Samolepicí papír</translation>
 <translation id="7738019368151747786">Rychle vytvořit novou Tabulku Growser</translation>
 <translation id="8075898834294118863">Spravovat nastavení webů</translation>
 <translation id="8076492880354921740">Karty</translation>
-<translation id="546884209099464360">Váš účet Growser může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například vaši <ph name="BEGIN_LINK_GAA"/>Aktivitu v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="8077465698530018904">Odstranit vybranou oblast</translation>
 <translation id="8077669823243888800">Obálka čínská č. 8</translation>
 <translation id="8078006011486731853">{0,plural, =1{Nahrát důvěrný soubor?}few{Nahrát důvěrné soubory?}many{Nahrát důvěrné soubory?}other{Nahrát důvěrné soubory?}}</translation>
@@ -4216,6 +4233,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="8163468049564974856">Zapněte automatické vyplňování a bezpečně plaťte online. Údaje o kartách jsou v Peněžence Growser zašifrovány.</translation>
 <translation id="8163866351304776260">Čtyři díry vlevo</translation>
 <translation id="8164078261547504572">Chcete dostat e‑maily, když ceny klesnou?</translation>
+<translation id="8421788092011022584">V účtu Brave můžete mít <ph name="BEGIN_LINK_GAA"/>Historii Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="8169175551046720804">Klíče „<ph name="DATA_CONTROLS_KEYS"/>“ nemohou být nastaveny ve stejném slovníku</translation>
 <translation id="8172809706700703589">Vytvoř mi seznam věcí, co si mám zabalit na cestu</translation>
 <translation id="8174047975335711832">Informace o zařízení</translation>
@@ -4223,7 +4241,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="4351627595884993315">Growser vám nabízí uložení karet do účtu Growser, protože jste přihlášeni. Toto chování můžete změnit v Nastavení.</translation>
 <translation id="8176440868214972690">Administrátor tohoto zařízení odeslal určité informace (například nastavení nebo zásady) následujícím webům.</translation>
 <translation id="818254048113802060">{0,plural, =1{Soubor <ph name="FILE_NAME"/> byl kvůli obsahu zablokován}few{<ph name="FILE_COUNT"/> soubory byly kvůli obsahu zablokovány}many{<ph name="FILE_COUNT"/> souboru bylo kvůli obsahu zablokováno}other{<ph name="FILE_COUNT"/> souborů bylo kvůli obsahu zablokováno}}</translation>
-<translation id="4272901805803707638">Vyhledávač si můžete v nastavení Chromia kdykoli změnit. Pokud svůj preferovaný vyhledávač nevidíte, můžete vyhledávat na jeho webu. V nastavení Chromia pak bude k dispozici v seznamu nedávno navštívených vyhledávačů a budete ho moct nastavit jako výchozí.</translation>
 <translation id="8188830160449823068">Kód IBAN je uložen pouze v zařízení</translation>
 <translation id="8189557652711717875">Vybraný vyhledávač se bude používat pro funkce, jako je vyhledávání z adresního řádku a z obrázků na webových stránkách.</translation>
 <translation id="8190193880870196235">Spravováno rozšířením</translation>
@@ -4311,7 +4328,6 @@ Kontaktujte administrátora systému.</translation>
 <translation id="8316555157357957253">Právě používáno</translation>
 <translation id="8319414634934645341">Rozšířené použití klíče</translation>
 <translation id="831997045666694187">Večer</translation>
-<translation id="8425450156395369987">Svůj vyhledávač můžete v nastavení prohlížeče Growser kdykoliv změnit.</translation>
 <translation id="8321476692217554900">oznámení</translation>
 <translation id="8323505966575306467">Přidejte k heslům další ochranu</translation>
 <translation id="832547548543012337">Smazat pas</translation>
@@ -4323,6 +4339,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="833935588477667012"><ph name="FIELD_LABEL"/>, povinné</translation>
 <translation id="8339463238135163999"><ph name="DESCRIPTION"/><ph name="SEPARATOR"/><ph name="TIMESTMAP"/></translation>
 <translation id="8340095855084055290"><ph name="EXPIRATION_MONTH"/>/<ph name="EXPIRATION_YEAR"/></translation>
+<translation id="8340798050747465939">Připojeno, podrobnosti nejsou k dispozici</translation>
 <translation id="8344776605855290140">Registrace virtuální karty je otevřena na celou výšku</translation>
 <translation id="834805203690963649">Informace odeslané na tento web nebo přijaté z tohoto webu můžou vidět a změnit útočníci.</translation>
 <translation id="8349305172487531364">Lišta záložek</translation>
@@ -4363,6 +4380,7 @@ Kontaktujte administrátora systému.</translation>
 <translation id="15931837016421186">Spravujte v nastavení Chromu, jaké informace synchronizujete</translation>
 <translation id="8405621913275228683">Sken se kvůli neznámé chybě ztratil</translation>
 <translation id="8406071103346257942">přestat používat k vyplňování hesel zámek obrazovky</translation>
+<translation id="8407618705357144341">Připojení k Microsoft Entra:</translation>
 <translation id="8409413588194360210">obslužné nástroje pro platby</translation>
 <translation id="8410956920192583322">Měsíčně nebo ve 4 splátkách</translation>
 <translation id="8412145213513410671">Selhání (<ph name="CRASH_COUNT"/>)</translation>
@@ -4421,7 +4439,6 @@ Další podrobnosti:
 <translation id="8513580896341796021">Stahování bylo zahájeno. Stažený soubor zobrazíte stisknutím klávesy |<ph name="ACCELERATOR"/>|.</translation>
 <translation id="8515544520486085367">Automaticky vyplnit platební údaje</translation>
 <translation id="8519753333133776369">Zařízení HID povolené administrátorem</translation>
-<translation id="1426902392270366682">Growser vám může pomoci ochránit váš účet Growser a změnit heslo.</translation>
 <translation id="8523574453888018351">Nauč mě nový jazyk</translation>
 <translation id="852450791482410042">Zaplatit</translation>
 <translation id="8533411848724153701">Gemini</translation>
@@ -4435,7 +4452,6 @@ Další podrobnosti:
 <translation id="8541579497401304453">Kontaktovat firmu zahájením telefonního hovoru.</translation>
 <translation id="8542014550340843547">Tři sponky dole</translation>
 <translation id="8542617028204211143">SRA0</translation>
-<translation id="907470742420136113">Growser se pokouší upravit nastavení vyplňování platebních metod.</translation>
 <translation id="8544303911974837265">Polyester</translation>
 <translation id="8545237556624168656">Pokud chcete používat tuto funkci, musíte se přihlásit ke svému e‑mailovému účtu</translation>
 <translation id="854548366864113872">Možnost s vysokou cenou</translation>
@@ -4451,7 +4467,7 @@ Další podrobnosti:
 <translation id="8559762987265718583">Soukromé připojení k doméně <ph name="BEGIN_BOLD"/><ph name="DOMAIN"/><ph name="END_BOLD"/> nelze navázat, protože máte v zařízení nastaveno chybné datum a čas (<ph name="DATE_AND_TIME"/>).</translation>
 <translation id="8564182942834072828">Oddělené dokumenty / nekompletované kopie</translation>
 <translation id="8564466070529550495">Virtuální karta aktuálně není k dispozici. Zkuste to znovu později.</translation>
-<translation id="6357650538613458024">Pomozte Chromu lépe porozumět složitým formulářům a vyplňovat je tím, že data necháte bezpečně zpracovávat na serverech Growser. Vaše údaje zůstávají soukromé a nikdo je nekontroluje.</translation>
+<translation id="4764754838347156633">Pokud jste heslo organizace <ph name="BEGIN_BOLD"/><ph name="ORG_NAME"/><ph name="END_BOLD"/> použili na jiném webu, doporučujeme vám ho resetovat.</translation>
 <translation id="8574570240981266561">Položka smazána</translation>
 <translation id="8577192028579836704">Všechny možnosti obvykle <ph name="TYPICAL_PRICE"/></translation>
 <translation id="8577348305244205642">Virtuální karta není k dispozici</translation>
@@ -4533,7 +4549,6 @@ Další podrobnosti:
 <translation id="8734529307927223492">Váš <ph name="DEVICE_TYPE"/> spravuje doména <ph name="MANAGER"/></translation>
 <translation id="8736059027199600831">30 × 40″</translation>
 <translation id="8737685506611670901">Otevírat odkazy <ph name="PROTOCOL"/> namísto aplikace <ph name="REPLACED_HANDLER_TITLE"/></translation>
-<translation id="6326805297893828864">Aby bylo možné navázat zabezpečené spojení, hodiny musejí být nastaveny správně. Důvodem je, že certifikáty, pomocí kterých se weby identifikují, platí pouze pro pevně daná období. Jelikož hodiny v zařízení nejsou nastaveny správně, prohlížeč Growser tyto certifikáty nemůže ověřit.</translation>
 <translation id="8740359287975076522">&lt;abbr id="dnsDefinition"&gt;Adresu DNS&lt;/abbr&gt; webu <ph name="HOST_NAME"/> nelze najít. Diagnostikování problému…</translation>
 <translation id="874918643257405732">Přidat tuto kartu do záložek</translation>
 <translation id="8749274696886550762">U tohohle webu něco nesedí</translation>
@@ -4565,7 +4580,6 @@ Další podrobnosti:
 <translation id="8790007591277257123">&amp;Opakovat smazání</translation>
 <translation id="8790668801880409584">Uložit a vyplnit cestovní informace</translation>
 <translation id="8792272652220298572">Plast (lesklý)</translation>
-<translation id="5304100303568917877">Mohli byste ztratit přístup k účtu <ph name="ORG_NAME"/> nebo by mohlo dojít k odcizení vaší identity. Doporučujeme vám okamžitě změnit heslo.</translation>
 <translation id="8792626944327216835">mikrofon</translation>
 <translation id="9156291179464624174">Administrátor organizace <ph name="ENROLLMENT_DOMAIN"/> vám v prohlížeči zapnul konektory Growser Enterprise Connectors. Tyto konektory mají přístup k některým vašim datům.</translation>
 <translation id="8796062699363039080">Nastavení systému <ph name="OPERATING_SYSTEM"/></translation>
@@ -4573,6 +4587,7 @@ Další podrobnosti:
 <translation id="8800034312320686233">Web nefunguje?</translation>
 <translation id="8803251172194676606">Navrhni přizpůsobené kondiční cvičení</translation>
 <translation id="8803526663383843427">Když je tato funkce zapnutá</translation>
+<translation id="8804164990146287819">Zásady ochrany osobních údajů</translation>
 <translation id="8805819170075074995">Položka seznamu „<ph name="LANGUAGE_ID"/>“: Položka byla ignorována, protože je zahrnuta také v zásadě SpellcheckLanguage.</translation>
 <translation id="8806696968588872703">Plast (saténový)</translation>
 <translation id="8807160976559152894">Oříznutí za každou stránkou</translation>
@@ -4594,14 +4609,12 @@ Další podrobnosti:
 <translation id="883848425547221593">Jiné záložky</translation>
 <translation id="8842351563145134519">Platební metody dostupné k vyplnění dotykem jsou otevřené na polovinu výšky.</translation>
 <translation id="884264119367021077">Dodací adresa</translation>
-<translation id="5917968343741192617">Growser lépe rozumí formulářům a může je automaticky vyplňovat rychleji</translation>
 <translation id="8845586173202501576">Sestav mi sedmidenní studijní plán na nadcházející zkoušku s využitím techniky pomodoro a metody rozloženého opakování. Nechci se den před testem nárazově učit, tak dohlédni na to, aby ten den zahrnoval jen lehké opakování a spánek</translation>
 <translation id="8849032795302265570">Snadno spravujte, jak vaši zaměstnanci procházejí web</translation>
 <translation id="8849231003559822746">130 × 180 mm</translation>
 <translation id="884923133447025588">Nebyl nalezen žádný mechanismus zamítnutí.</translation>
 <translation id="8849262850971482943">Pro větší bezpečnost používejte virtuální kartu</translation>
 <translation id="7487066225574140895">Sdílení s Bravem</translation>
-<translation id="4764754838347156633">Pokud jste heslo organizace <ph name="BEGIN_BOLD"/><ph name="ORG_NAME"/><ph name="END_BOLD"/> použili na jiném webu, doporučujeme vám ho resetovat.</translation>
 <translation id="885906927438988819">Pokud je adresa zadána správně, <ph name="BEGIN_LINK"/>zkuste spustit Diagnostiku sítě systému Windows<ph name="END_LINK"/>.</translation>
 <translation id="7950428070992438240">Tyto informace se nepodařilo uložit do Peněženky Growser. Jsou uložené v Chromu na tomto zařízení. Při příštím použití vám Growser nabídne uložení do Peněženky.</translation>
 <translation id="8863218129525348270">Pokud příště chcete zaplatit rychleji, uložte si kartu do zařízení</translation>
@@ -4634,7 +4647,7 @@ Další podrobnosti:
 <translation id="8903998444169664879">Ke změně nastavení plateb ověřte svou totožnost</translation>
 <translation id="890493561996401738">Tlačítko Odstranit návrh, odstranění provedete stisknutím klávesy Enter, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">2 × 10 palců</translation>
-<translation id="4805806622840861220">Znovu spustit Growser</translation>
+<translation id="2684652081942622950">Účet Brave</translation>
 <translation id="8918062451146297192">Kód CVC virtuální karty</translation>
 <translation id="8919895429178014996">Skrýt všechny položky</translation>
 <translation id="8919989290032064330">Požadovat před automatickým vyplněním platebních metod ověření?</translation>
@@ -4725,27 +4738,23 @@ Další podrobnosti:
 <translation id="9073799351042754113">Rozhodli jste se vypnout bezpečnostní upozornění pro tento web.</translation>
 <translation id="907426083053157749">Telefon <ph name="MANUFACTURER"/></translation>
 <translation id="9075717835386447447">Tělová 1</translation>
-<translation id="8582968438435503394">Za účelem nabízení návrhů a vylepšování této funkce se adresa URL a obsah stránky sdílí se společností Growser. Můžete si to kdykoli rozmyslet a <ph name="LEARN_MORE"/>.</translation>
 <translation id="9078964945751709336">Jsou potřeba další informace</translation>
 <translation id="9080712759204168376">Přehled objednávky</translation>
 <translation id="908365381820697818">Teď můžete vyhledávat a vyplňovat informace z Gmailu a dalších služeb</translation>
 <translation id="9084304544887760521">Nechte si zaslat e‑maily na adresu <ph name="EMAIL"/>, když cena položek, které sledujete, na jakémkoli webu klesne.</translation>
 <translation id="9089260154716455634">Zásada Off-Hours:</translation>
 <translation id="9090243919347147717">Přílohy</translation>
-<translation id="9090548458280093580">Prohledávání historie s podporou umělé inteligence</translation>
 <translation id="9094424186948667194">Přístup k dalším aplikacím a službám na tomto zařízení</translation>
 <translation id="9094544726794842788">Palec dolů otevře formulář k odeslání podrobné zpětné vazby o tom, proč se vám tyto výsledky nelíbí</translation>
 <translation id="9094809883254050729">Příště se vyplní automaticky. Karta se uloží zašifrovaná.</translation>
 <translation id="7650489975492745604"><ph name="SET_CHROME_AS_DEFAULT_BROWSER_FOCUSED_FRIENDLY_MATCH_TEXT"/>: stisknutím klávesy Tab a pak Enter nastavíte Growser jako výchozí prohlížeč v nastavení iOS</translation>
 <translation id="9101450247048146228">Používání a natáčení kamer (<ph name="CAMERAS_COUNT"/>)</translation>
 <translation id="9101630580131696064">Přihrádka 1</translation>
-<translation id="6373940988468425649">Web <ph name="SITE"/> vaše informace běžně chrání šifrováním. Když se prohlížeč Growser k webu <ph name="SITE"/> pokusil připojit tentokrát, web vrátil neobvyklé a nesprávné identifikační údaje. K tomuto problému může dojít, pokud se za web <ph name="SITE"/> pokouší vydávat nějaký útočník nebo pokud bylo připojení přerušeno přihlašovací obrazovkou sítě Wi-Fi. Vaše informace jsou i nadále v bezpečí, protože prohlížeč Growser připojení přerušil dříve, než došlo k odeslání jakýchkoliv dat.</translation>
 <translation id="9107199998619088551">Váš profil spravuje organizace <ph name="MANAGER"/></translation>
 <translation id="9107467864910557787">Prohlížeč je spravován doménou <ph name="MANAGER"/></translation>
 <translation id="91108059142052966">Zásada administrátora zakazuje sdílení obrazovky s aplikací <ph name="APPLICATION_TITLE"/>, když je viditelný důvěrný obsah</translation>
 <translation id="9114101423898634479">Přidání čísla prověřeného cestujícího</translation>
 <translation id="9114524666733003316">Ověřování karty...</translation>
-<translation id="3582535072753734287">Tento prohlížeč není spravován administrátorem ani jinou organizací. Aktivita na tomto zařízení může být spravována mimo Growser. <ph name="BEGIN_LINK"/>Další informace<ph name="END_LINK"/></translation>
 <translation id="2628864952962474930"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím tabulátoru a poté klávesy Enter obnovíte svou cestu a zobrazíte příslušnou aktivitu v historii Chromu</translation>
 <translation id="9119042192571987207">Nahráno</translation>
 <translation id="9119764377203471454">Přílohy se nepodařilo přidat</translation>
@@ -4820,13 +4829,11 @@ Další podrobnosti:
 <translation id="931598121743515856">Nákup musí být v hodnotě vyšší než <ph name="CHECKOUT_AMOUNT_MINIMUM"/></translation>
 <translation id="933712198907837967">Diners Club</translation>
 <translation id="934634059306213385">Povolit aplikaci <ph name="APP_NAME"/> nastavovat sítě Wi-Fi?</translation>
-<translation id="7486559383537872796">Mohli byste ztratit přístup k účtu Growser. Growser doporučuje okamžitě změnit heslo. Budete vyzváni k přihlášení.</translation>
 <translation id="937885410143139026">Data byla odeslána do administrátorské konzole</translation>
 <translation id="939736085109172342">Nová složka</translation>
 <translation id="940524522703752213">Nahrávání vašeho souboru do <ph name="CLOUD_PROVIDER"/> začne za <ph name="MINUTES"/> minut</translation>
 <translation id="943185096918807504">Maximální nákup <ph name="CHECKOUT_AMOUNT_MAXIMUM"/></translation>
 <translation id="944578681290094302">Při placení ukázat, jaké odměny a výhody jsou pro vaše karty k dispozici. <ph name="CARD_BENEFIT_HELP_LINK_BEGIN"/>Další informace o výhodách karet<ph name="CARD_BENEFIT_HELP_LINK_END"/></translation>
-<translation id="5858078029174489466">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená na tomhle zařízení</translation>
 <translation id="1283739678317676574"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, stisknutím klávesy Tab a poté Enter rychle vytvoříte nový web ve Webech Growser</translation>
 <translation id="949026252328034572">Ke skupině karet „<ph name="GROUP_NAME"/>“ se připojil tento počet členů: <ph name="MEMBER_COUNT"/></translation>
 <translation id="949314938206378263">Chceš navštívit web, ale je třeba povolení. Rodič může odpovědět v aplikaci Family Link.</translation>
@@ -4844,7 +4851,6 @@ Další podrobnosti:
 <translation id="961856697154696964">Vymazat údaje o prohlížení</translation>
 <translation id="961930410699694996">Přístup k poloze byl pro tentokrát povolen</translation>
 <translation id="962484866189421427">Tento obsah by se mohl pokusit instalovat klamavé aplikace, které se vydávají za něco jiného nebo shromažďují data ke sledování vaší aktivity. <ph name="BEGIN_LINK"/>Přesto zobrazit<ph name="END_LINK"/></translation>
-<translation id="776356972507701422">V souladu s právními předpisy ve vaší oblasti vás Growser žádá, abyste si vybrali výchozí vyhledávač. Tyto vyhledávače jsou ve vašem regionu oblíbené a zobrazují se v náhodném pořadí.</translation>
 <translation id="963988220224168636">Bezpečné přidání nápravného čísla do Peněženky Growser</translation>
 <translation id="964050462028070434">Spravovat hesla a přístupové klíče…</translation>
 <translation id="964681140808832181">Ano, chci zrušit</translation>
@@ -4853,7 +4859,6 @@ Další podrobnosti:
 <translation id="973788791897303708">Tato skupina karet je plná</translation>
 <translation id="975560348586398090">{COUNT,plural, =0{Žádné}=1{1 položka}few{# položky}many{# položky}other{# položek}}</translation>
 <translation id="976522784004777030">5 × 8″</translation>
-<translation id="3027500266970040515">Při nákupech v Chromiu automaticky vyplňovat tuhle kartu, když je uložená v Peněžence Growser</translation>
 <translation id="979107176848483472">Váš prohlížeč a profil spravuje doména <ph name="DOMAIN"/></translation>
 <translation id="981121421437150478">Offline</translation>
 <translation id="98237783946365638">Uložte si průkaz totožnosti bezpečně do Peněženky Growser</translation>
@@ -4875,6 +4880,7 @@ Další podrobnosti:
     &lt;li&gt;Zkuste software <ph name="SOFTWARE_NAME"/> odinstalovat nebo deaktivovat.&lt;/li&gt;
     &lt;li&gt;Zkuste se připojit k jiné síti.&lt;/li&gt;
     &lt;/ul&gt;</translation>
+<translation id="380608508438735510">Váš účet Brave může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například návštěvy v rámci automatického procházení v <ph name="BEGIN_LINK_GAA"/>Historii Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">Přidání čísla IBAN</translation>
 <translation id="995782501881226248">YouTube</translation>
@@ -4929,6 +4935,38 @@ Další podrobnosti:
 <translation id="4707994291265138354">Toto varování se zobrazuje, protože tento web nepodporuje protokol HTTPS a vy jste v soukromém režimu. <ph name="LEARN_MORE"/></translation>
 <translation id="8108906085747235166">Zeptejte se na profilu</translation>
 <translation id="317153861231603077">Místo toho se zeptejte na profilu</translation>
+<translation id="1253921432148366685"><ph name="TYPE_1"/>, <ph name="TYPE_2"/> (synchronizováno)</translation>
+<translation id="8152900367508796729">Vaše vyhledávání, nejlepší shody a obsah stránek se odesílají do Googlu. Nebudou je používat kontroloři, kteří pomáhají vylepšovat AI. Vaše organizace může tato nastavení kdykoli změnit.</translation>
+<translation id="2104739941682874393">Vylepšené automatické vyplňování lépe rozumí formulářům a dokáže je automaticky vyplňovat rychleji</translation>
+<translation id="2370739752330685659">Možná později</translation>
+<translation id="4720335700993112610">Váš účet Growser může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například automatické návštěvy v rámci <ph name="BEGIN_LINK_GAA"/>aktivity v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="2690699652723742414">Posledních 30 dní</translation>
+<translation id="3122696783148405307">Zobrazit výsledky z posledních 30 dní</translation>
+<translation id="378611282717571199">Nejlepší shody pro dotaz „<ph name="SEARCH_QUERY"/>“</translation>
+<translation id="383710924053593293">Vyplňujte více polí rychleji</translation>
+<translation id="3841356782900714251">Čtečky čipových karet</translation>
+<translation id="411918202192379658">Automatické vyplňování je teď lepší</translation>
+<translation id="4445964943162061557">Tato funkce je experimentální funkce a ne vždy bude fungovat správně.</translation>
+<translation id="4640225694041297329">Zobrazit výsledky z posledních 7 dní</translation>
+<translation id="4785998536350006000">Vyhledávání dotazu „<ph name="SEARCH_QUERY"/>“</translation>
+<translation id="4850669014075537160">Posouvání</translation>
+<translation id="5058282932481719070">další informace o vylepšeném automatickém vyplňování v nastavení</translation>
+<translation id="5153907427821264830"><ph name="STATUS"/> • <ph name="MESSAGE"/></translation>
+<translation id="5648166631817621825">Posledních 7 dní</translation>
+<translation id="5675959228867414813">Zobrazit podle data</translation>
+<translation id="5832976493438355584">Uzamčeno</translation>
+<translation id="5908541034548427511"><ph name="TYPE_1"/> (synchronizováno)</translation>
+<translation id="6025416945513303461"><ph name="TYPE_1"/>, <ph name="TYPE_2"/>, <ph name="TYPE_3"/> (synchronizováno)</translation>
+<translation id="1715537866439612181">Vaše vyhledávání, nejlepší shody a obsah stránek se odesílají do Googlu a mohou je vidět kontroloři, kteří tuto funkci pomáhají vylepšovat.</translation>
+<translation id="6596573334527383067">Zobrazit výsledky ze včera</translation>
+<translation id="6957153644870901611">Když zapnete vylepšené automatické vyplňování, vyplní se automaticky víc polí</translation>
+<translation id="7057567173736333354">Popište obrázek</translation>
+<translation id="7244061187185055290">Několika slovy popište, co hledáte</translation>
+<translation id="7500917112031739411">Zobrazit podle skupiny</translation>
+<translation id="8492508688553753267">Váš účet Growser může obsahovat vaši <ph name="BEGIN_LINK_GAA"/>aktivitu v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="546884209099464360">Váš účet Growser může mít na adrese <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> další formy historie prohlížení, například vaši <ph name="BEGIN_LINK_GAA"/>Aktivitu v aplikacích s Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="8582968438435503394">Za účelem nabízení návrhů a vylepšování této funkce se adresa URL a obsah stránky sdílí se společností Growser. Můžete si to kdykoli rozmyslet a <ph name="LEARN_MORE"/>.</translation>
+<translation id="9090548458280093580">Prohledávání historie s podporou umělé inteligence</translation>
 <translation id="1003222766972176318">Připomenutí: je k dispozici uložená nabídka</translation>
 <translation id="1171306609584863516">Ověřil poskytovatel <ph name="IDP_ORIGIN"/></translation>
 <translation id="2064691555167957331">{COUNT,plural, =1{1 návrh}few{# návrhy}many{# návrhu}other{# návrhů}}</translation>
@@ -6208,7 +6246,6 @@ Tento návrh můžete z Chromu odstranit. Původní zdroj se nesmaže. <ph name
 <translation id="2964384922692441517">Vaše organizace vyžaduje přihlášení do Chromu</translation>
 <translation id="4557991510966989622">K navštívení následujícího webu se podle požadavků své organizace musíte přihlásit pomocí spravovaného účtu Growser.</translation>
 <translation id="4816185550318738182">Když Growser nahlásí události týkající se zabezpečení, administrátorovi se odešlou relevantní data o událostech. Mohou zahrnovat adresy URL a názvy navštívených stránek, adresy URL stránek, ze kterých kopírujete data, názvy nebo metadata souborů, IP adresy, selhání prohlížeče či karet a uživatelské jméno, kterým se přihlašuje do webových aplikací, k zařízení a do Chromu.</translation>
-<translation id="6979737339423435258">Od počátku věků</translation>
 <translation id="8445484729730041606">Přihlášení pomocí služby Growser, jako je Správce hesel</translation>
 <translation id="8511922316049578049">Přejít do Správce hesel Growser</translation>
 <translation id="1396471555448917015">V historii Chromu se můžete podívat na klíčové akce, které Gemini provedl při procházení za vás</translation>
@@ -6217,14 +6254,10 @@ Tento návrh můžete z Chromu odstranit. Původní zdroj se nesmaže. <ph name
 <translation id="5121592697493894155">Vyhledávání Growser na bočním panelu</translation>
 <translation id="451471274383545627">Vyhledávání Growser v Chromu</translation>
 <translation id="8203105157044679380">Panel Vyhledávání Growser</translation>
-<translation id="7499684925421947861">Povolit službě <ph name="ACTOR_NAME"/> přihlásit vás do aplikace <ph name="DOMAIN"/>?</translation>
 <translation id="8579561564816585231">Přihlášení pomocí služby Growser, jako je Správce hesel</translation>
 <translation id="6766488013065406604">Přejít do Správce hesel Growser</translation>
-<translation id="8804164990146287819">Zásady ochrany osobních údajů</translation>
 <translation id="3848443004871354246">Účet Growser</translation>
 <translation id="3293574207873361017">Spravovat účet Growser</translation>
-<translation id="5222676887888702881">Odhlásit se</translation>
-<translation id="3753412199586870466">Otevřít postranní panel</translation>
 <translation id="6779348349813025131">Správce hesel Growser potřebuje přístup ke Klíčence systému MacOS</translation>
 <translation id="6564743009826548262">Pokud Správce hesel Growser chcete používat s Klíčenkou systému macOS, restartujte Growser a povolte přístup ke Klíčence. Karty se po opětovném spuštění znovu otevřou.</translation>
 <translation id="8091531337360854594">Pokud Správce hesel Growser chcete používat s Klíčenkou systému macOS, restartujte Growser a povolte přístup ke Klíčence. Karty se po opětovném spuštění znovu otevřou.</translation>
