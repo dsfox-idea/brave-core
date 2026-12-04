@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/policy/BUILD.gn b/chrome/browser/policy/BUILD.gn
-index 2034c09078df14d90c9e9ce705da1d0205a07bdf..7a9e3df1eae772997d5cc2b5e91ad82a6e18fb38 100644
+index 0bfc18fe22d654f575a75394e738b85729399f1c..fa7b1be67ae25cb35ccfe0740d87f7236b4530d6 100644
 --- a/chrome/browser/policy/BUILD.gn
 +++ b/chrome/browser/policy/BUILD.gn
 @@ -1349,6 +1349,8 @@ source_set("impl") {

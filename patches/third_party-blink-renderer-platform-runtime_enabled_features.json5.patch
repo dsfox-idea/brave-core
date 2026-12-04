@@ -1,5 +1,5 @@
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb9b418824 100644
+index 4a254ce2672c819d0f66311540cb6467b745de86..c2fa5d30b4ee96e9542e61e7d020151c3aff9e9b 100644
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
 @@ -185,6 +185,14 @@
@@ -165,7 +165,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: {"default": "stable"},
      },
      {
-@@ -4050,6 +4082,8 @@
+@@ -4060,6 +4092,8 @@
      {
        // https://chromestatus.com/feature/5152834368700416
        name: "InstallElement",
@@ -174,7 +174,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: {
          "Android": "",
          "iOS": "",
-@@ -4149,7 +4183,8 @@
+@@ -4159,7 +4193,8 @@
          "Android": "stable",
          "default": "",
        },
@@ -184,7 +184,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        copied_from_base_feature_if: "overridden",
      },
      {
-@@ -5302,6 +5337,8 @@
+@@ -5305,6 +5340,8 @@
        //
        // It also has some feature params defined throughout the codebase.
        name: "Prerender2",
@@ -193,7 +193,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: "stable",
      },
      {
-@@ -5376,6 +5413,8 @@
+@@ -5379,6 +5416,8 @@
      },
      {
        name: "ProfilerAPI",
@@ -202,7 +202,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: "stable",
      },
      {
-@@ -5518,6 +5557,8 @@
+@@ -5521,6 +5560,8 @@
      // but we still keep this flag for future phase tests.
      {
        name: "ReduceUserAgentMinorVersion",
@@ -211,7 +211,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: "stable",
      },
      {
-@@ -7309,6 +7350,8 @@
+@@ -7325,6 +7366,8 @@
      },
      {
        name: "UserMediaElement",
@@ -220,7 +220,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: "stable",
        public: true,
      },
-@@ -7451,6 +7494,8 @@
+@@ -7467,6 +7510,8 @@
      {
        // https://chromestatus.com/feature/5183481574850560
        name: "WebAppInstallation",
@@ -229,7 +229,7 @@ index 62c811fd9675eda3821c2d46eacece2cbda9ebe1..c4ed00bb20da62f8db4ce3547bbb69fb
        status: {
          "Android": "",
          "iOS": "",
-@@ -8244,5 +8289,10 @@
+@@ -8265,5 +8310,10 @@
        // crbug.com/435623334.
        name: "XSLTSpecialTrial",
      },
