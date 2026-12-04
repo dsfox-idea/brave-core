@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - Kichupo Kimoja}other{<ph name="GROUP_TITLE"/> - Vichupo #}}</translation>
 <translation id="1082214733466244292">Msimamizi wako amezuia baadhi ya vipengele kwenye kifaa hiki</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> inataka kurejesha Mipangilio yako ya Growser katika hali yake ya chaguomsingi. Hii itaweka upya ukurasa wako wa kwanza, ukurasa mpya wa kichupo na mtambo wa kutafuta, izime viendelezi vyako na kubanua vichupo vyote. Pia itafuta data nyingine iliyohifadhiwa kwa muda na iliyoakibishwa, kama vile vidakuzi, maudhui na data ya tovuti.</translation>
-<translation id="1082423423253606499">Tembelea Pochi ya Brave ili uweke au udhibiti <ph name="BEGIN_LINK_PAYMENT_METHODS"/>njia za kulipa<ph name="END_LINK_PAYMENT_METHODS"/> na <ph name="BEGIN_LINK_PASSES"/>pasi<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Tembelea Pochi ya Growser ili uweke au udhibiti <ph name="BEGIN_LINK_PAYMENT_METHODS"/>njia za kulipa<ph name="END_LINK_PAYMENT_METHODS"/> na <ph name="BEGIN_LINK_PASSES"/>pasi<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Faili za nje ya mtandao</translation>
 <translation id="1083050113196701330">Imekamilisha ukaguzi wa upatikanaji wa sasisho. Hakuna sasisho lililopatikana</translation>
 <translation id="7867676784813107552">Vidirisha vya Growser</translation>
@@ -273,7 +273,7 @@ Kagua manenosiri yako wakati wowote katika <ph name="GOOGLE_PASSWORD_MANAGER"/>.
 <translation id="121586831132481915">Zima kipengele cha kupanua vichupo kiotomatiki</translation>
 <translation id="1216542092748365687">Ondoa alama ya kidole</translation>
 <translation id="1216628023580643945">Upe ujuzi wako jina</translation>
-<translation id="6447656469576680297">Unaweza kuendelea kutumia Gemini kwenye Brave, lakini haitatafuta au kurejelea tena maelezo yanayodhibitiwa na shirika lako. Huenda historia yako ya gumzo isihamishwe.</translation>
+<translation id="6447656469576680297">Unaweza kuendelea kutumia Gemini kwenye Growser, lakini haitatafuta au kurejelea tena maelezo yanayodhibitiwa na shirika lako. Huenda historia yako ya gumzo isihamishwe.</translation>
 <translation id="1216891999012841486">Pata maelezo zaidi kuhusu kurekebisha hitilafu za sasisho</translation>
 <translation id="1217117837721346030">Pakua faili inayotiliwa shaka</translation>
 <translation id="1217437913373100941">Kichupo kipya katika <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Kagua manenosiri yako wakati wowote katika <ph name="GOOGLE_PASSWORD_MANAGER"/>.
 <translation id="7823526956728613125">Dhibiti muunganisho kati ya huduma za Utafutaji na programu za Growser Workspace, kama vile Hifadhi ya Growser</translation>
 <translation id="1274997165432133392">Vidakuzi na data ya tovuti nyingine</translation>
 <translation id="1277020343994096713">Tunga PIN mpya ambayo ni tofauti na PIN yako ya sasa</translation>
-<translation id="8544788888447489940">Angalia kwenye Kidhibiti cha Manenosiri cha Brave</translation>
+<translation id="8544788888447489940">Angalia kwenye Kidhibiti cha Manenosiri cha Growser</translation>
 <translation id="1279024913354609713">Usiruhusu</translation>
 <translation id="127946606521051357">Kifaa kilicho karibu nawe kinashiriki data</translation>
 <translation id="1280332775949918163">Sogeza dirisha</translation>
@@ -812,7 +812,7 @@ Kagua manenosiri yako wakati wowote katika <ph name="GOOGLE_PASSWORD_MANAGER"/>.
 <translation id="1703666494654169921">Usiruhusu tovuti zitumie data au vifaa vya uhalisia pepe</translation>
 <translation id="1704097193565924901">Weka herufi ya kwanza iwe kubwa</translation>
 <translation id="1704230497453185209">Usiruhusu tovuti zicheze sauti</translation>
-<translation id="127406386923401584">Mazungumzo yako na Gemini wala <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data yako kwenye Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> havitahakikiwa au kutumiwa kufunza mifumo ya AI zalishi. Gemini ni AI na inaweza kukosea.</translation>
+<translation id="127406386923401584">Mazungumzo yako na Gemini wala <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data yako kwenye Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> havitahakikiwa au kutumiwa kufunza mifumo ya AI zalishi. Gemini ni AI na inaweza kukosea.</translation>
 <translation id="2330259386430751078">Toleo lako la Growser, toleo la mfumo wa uendeshaji, mipangilio ya Growser Cast,
     takwimu za utendaji wa kipengele cha kuakisi na kumbukumbu za uchunguzi wa vituo vya
     mawasiliano zitawasilishwa pamoja na maelezo yoyote utakayochagua
@@ -1007,7 +1007,7 @@ Kagua manenosiri yako wakati wowote katika <ph name="GOOGLE_PASSWORD_MANAGER"/>.
 <translation id="1871615898038944731">Kifaa chako cha <ph name="DEVICE_TYPE"/> kimesasishwa</translation>
 <translation id="5369933703006241908">Wakati wa kubadilisha nenosiri, maudhui kutoka kwenye kurasa za manenosiri na maelezo yanayohusiana hutumwa kwa Growser na yanaweza kuhakikiwa na wanadamu ili kuboresha kipengele hiki</translation>
 <translation id="1873513359268939357">Kalenda ya Outlook</translation>
-<translation id="2304359980991516846">Shirika lako limesasisha sera na linahitaji ufungue Brave tena ili uendelee kutumia Gemini Enterprise kwenye Brave</translation>
+<translation id="2304359980991516846">Shirika lako limesasisha sera na linahitaji ufungue Growser tena ili uendelee kutumia Gemini Enterprise kwenye Growser</translation>
 <translation id="1873920700418191231">Ipatie tena ruhusa tovuti ya <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Zinazoruhusiwa kuonyesha matangazo yoyote</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Hamishia kichupo kwenye dirisha jingine}other{Hamishia vichupo kwenye dirisha jingine}}</translation>
@@ -1895,7 +1895,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="2642206811783203764">Ruhusu kifikiwe kila wakati kwenye <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Growser ikipata mojawapo ya manenosiri yako katika ufichuzi haramu wa data kwa umma, inaweza kupendekeza kukubadilishia nenosiri lako ikiwa umeingia katika akaunti</translation>
 <translation id="2643698698624765890">Dhibiti viendelezi vyako kwa kubofya Viendelezi katika menyu ya Window.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi.<ph name="END_BOLD"/> Brave hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi.<ph name="END_BOLD"/> Growser hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote.</translation>
 <translation id="2643967675101729581">Tarehe ya Mwisho:</translation>
 <translation id="2645047101481282803">Kifaa chako kinadhibitiwa na <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Kutuma kichupo hiki kwenye <ph name="DEVICE_NAME"/></translation>
@@ -2075,7 +2075,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Sawa</translation>
-<translation id="7371375370368819746">Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi. Brave hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote. Data ya shirika lako ni ya faragha na salama. Haitatumiwa kuboresha mifumo ya AI zalishi.</translation>
+<translation id="7371375370368819746">Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi. Growser hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote. Data ya shirika lako ni ya faragha na salama. Haitatumiwa kuboresha mifumo ya AI zalishi.</translation>
 <translation id="2790112944253231361">Amebadilisha kichupo hiki</translation>
 <translation id="2791529110887957050">Ondoa Linux</translation>
 <translation id="8362529892310367860">Washa Usawazishaji wa Growser ili uweze kuangalia vichupo vya Growser vya hivi majuzi kwenye simu yako</translation>
@@ -2583,7 +2583,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="3223531857777746191">Kitufe cha Kuweka Upya</translation>
 <translation id="8378133444807140108">Growser itaona tu kile unachokiona</translation>
 <translation id="3225084153129302039">Ishara chaguomsingi ya zambarau</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi.<ph name="END_BOLD_1"/> Brave hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote. <ph name="BEGIN_BOLD_2"/>Data ya shirika lako ni ya faragha na salama.<ph name="END_BOLD_2"/> Haitatumiwa kuboresha mifumo ya AI zalishi.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi.<ph name="END_BOLD_1"/> Growser hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote. <ph name="BEGIN_BOLD_2"/>Data ya shirika lako ni ya faragha na salama.<ph name="END_BOLD_2"/> Haitatumiwa kuboresha mifumo ya AI zalishi.</translation>
 <translation id="3226249862705569834">Vitambuzi vinavyotumika</translation>
 <translation id="3227137524299004712">Maikrofoni</translation>
 <translation id="3227701057281907159">Inarekebisha</translation>
@@ -2591,7 +2591,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="3229254977651514276">Angalia tarehe</translation>
 <translation id="3230539834943294477">Angalia makala ya usaidizi au utafute usaidizi kuhusu kifaa</translation>
 <translation id="3232168089952388105">Ungependa kushiriki maelezo kuhusu kifaa chako?</translation>
-<translation id="3490712790020660520">Kwa sasa, matunzio ya ujuzi wa Brave hayatumiki kwenye Gemini Enterprise. Bado unaweza kubuni ujuzi na kupekua ujuzi unaodhibitiwa na shirika lako katika programu ya Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Kwa sasa, matunzio ya ujuzi wa Growser hayatumiki kwenye Gemini Enterprise. Bado unaweza kubuni ujuzi na kupekua ujuzi unaodhibitiwa na shirika lako katika programu ya Gemini Enterprise.</translation>
 <translation id="323251815203765852">Bunifu</translation>
 <translation id="323262942975422760">Chaguo zaidi za kubadilisha au kufuta <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Programu ya Wavuti</translation>
@@ -2790,7 +2790,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="3402255108239926910">Chagua ishara</translation>
 <translation id="3402276740728396499">Onyesha katika mwonekano wa Kupanga kwa Rafu</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Kwa sasa, matunzio ya ujuzi wa Brave hayatumiki kwenye Gemini Enterprise. Bado unaweza kubuni ujuzi na kupekua ujuzi unaodhibitiwa na shirika lako katika <ph name="BEGIN_LINK"/>programu ya Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Kwa sasa, matunzio ya ujuzi wa Growser hayatumiki kwenye Gemini Enterprise. Bado unaweza kubuni ujuzi na kupekua ujuzi unaodhibitiwa na shirika lako katika <ph name="BEGIN_LINK"/>programu ya Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Hakuna manenosiri ya tovuti hii yaliyohifadhiwa</translation>
 <translation id="3405664148539009465">Badilisha fonti zikufae</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3232,7 +3232,7 @@ Unaweza kudhibiti mipangilio ya akaunti hii kwa kusakinisha programu ya Family L
 <translation id="3748424433435232460">Nenosiri la akaunti hii limeshahifadhiwa kwenye kifaa hiki</translation>
 <translation id="3748466028423001972">Badilisha utumie mwonekano wa chini</translation>
 <translation id="3748706263662799310">Ripoti hitilafu</translation>
-<translation id="7788008975628811486">Maudhui na URL ya ukurasa uliofungua pamoja na maandishi yaliyoangaziwa hutumwa kwa Brave ili kutayarisha ufafanuzi</translation>
+<translation id="7788008975628811486">Maudhui na URL ya ukurasa uliofungua pamoja na maandishi yaliyoangaziwa hutumwa kwa Growser ili kutayarisha ufafanuzi</translation>
 <translation id="3752115502500640407">Shiriki nakala ya nenosiri lako la <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Fungua kidirisha cha pembeni</translation>
 <translation id="3753585830134123417">Vidirisha vimebadilishwa ukubwa upande wa kushoto</translation>
@@ -3723,7 +3723,7 @@ Ungependa kuanza <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="4193575319002689239">Onyesha kadi</translation>
 <translation id="4195643157523330669">Fungua katika kichupo kipya</translation>
 <translation id="4195814663415092787">Endelea kutoka ulipoachia</translation>
-<translation id="8801577255132169925">Mazungumzo yako na Gemini wala <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data yako kwenye Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> havitahakikiwa au kutumiwa kufunza mifumo ya AI zalishi. Gemini ni AI na inaweza kukosea. Huenda baadhi ya maudhui yasifae kwa kila mtu.</translation>
+<translation id="8801577255132169925">Mazungumzo yako na Gemini wala <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data yako kwenye Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> havitahakikiwa au kutumiwa kufunza mifumo ya AI zalishi. Gemini ni AI na inaweza kukosea. Huenda baadhi ya maudhui yasifae kwa kila mtu.</translation>
 <translation id="4198268995694216131">Tovuti za ziada</translation>
 <translation id="4200609364258658652">Nakili fremu ya video</translation>
 <translation id="4200689466366162458">Maneno maalum</translation>
@@ -4053,7 +4053,7 @@ Ungependa kuanza <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="4481467543947557978">kitoa huduma</translation>
 <translation id="4482990632723642375">Kichupo Kilichofungwa Hivi Karibuni</translation>
 <translation id="4486333480498805415">Usahihi wa mahali</translation>
-<translation id="4487416356987296988">Tembelea Pochi ya Brave ili udhibiti <ph name="BEGIN_LINK1"/>mapendeleo ya faragha na data<ph name="END_LINK1"/> au udhibiti <ph name="BEGIN_LINK2"/>njia za kulipa<ph name="END_LINK2"/> na <ph name="BEGIN_LINK3"/>pasi<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Tembelea Pochi ya Growser ili udhibiti <ph name="BEGIN_LINK1"/>mapendeleo ya faragha na data<ph name="END_LINK1"/> au udhibiti <ph name="BEGIN_LINK2"/>njia za kulipa<ph name="END_LINK2"/> na <ph name="BEGIN_LINK3"/>pasi<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Zinazoruhusiwa kutumia kamera</translation>
 <translation id="4490798467014431984">Viendelezi haviruhusiwi kwenye tovuti hii</translation>
 <translation id="3966104135245031874">Simba kwa njia fiche manenosiri yaliyosawazishwa ukitumia vitambulisho vya Akaunti yako ya Growser</translation>
@@ -5061,7 +5061,7 @@ Ungependa kuanza <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="5379140238605961210">Endelea kuzuia ufikiaji wa maikrofoni</translation>
 <translation id="5382591305415226340">Dhibiti viungo vinavyotumika</translation>
 <translation id="5384401776498845256">Wanaoweza kukuruhusu ufikie</translation>
-<translation id="5386856927586721327">Uliza kuhusu kilicho kwenye skrini yako ukitumia <ph name="LENS_ICON"/>Lenzi ya Brave</translation>
+<translation id="5386856927586721327">Uliza kuhusu kilicho kwenye skrini yako ukitumia <ph name="LENS_ICON"/>Lenzi ya Growser</translation>
 <translation id="5387116558048951800">Badilisha <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Sera ya biashara imebadilishwa. Kitufe cha majaribio kimewekwa kwenye upau wa vidhibiti. Bofya kitufe ili ufungue kidirisha cha kuwasha majaribio.</translation>
 <translation id="5388436023007579456">Programu na wavuti zilizo na ruhusa ya kamera, pamoja na huduma za mfumo, zinaweza kutumia kamera yako. Ili utumie kamera, huenda ukahitaji kuzima kisha uwashe programu au uonyeshe upya ukurasa.</translation>
@@ -5874,7 +5874,7 @@ Ungependa kuanza <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="6135826623269483856">Zimezuiwa kudhibiti madirisha kwenye skrini zako zote</translation>
 <translation id="6136287496450963112">Ufunguo wako wa usalama haujalindwa kwa PIN. Ili uweze kudhibiti alama za vidole, kwanza weka PIN.</translation>
 <translation id="6136637346277431354">Weka vichupo na zaidi</translation>
-<translation id="94176528424013246">Gemini Enterprise kwenye Brave haipatikani kutokana na sera za shirika lako.</translation>
+<translation id="94176528424013246">Gemini Enterprise kwenye Growser haipatikani kutokana na sera za shirika lako.</translation>
 <translation id="6140948187512243695">Onyesha maelezo</translation>
 <translation id="6141988275892716286">Thibitisha upakuaji</translation>
 <translation id="6142784636114866877">Panua Vichupo (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6915,7 +6915,7 @@ Una manenosiri # zaidi yaliyoathiriwa. Kidhibiti cha Manenosiri cha Growser kina
 <translation id="7015135594296285641">Ruhusu viendelezi</translation>
 <translation id="7017219178341817193">Ongeza ukurasa mpya</translation>
 <translation id="7017354871202642555">Haiwezi kuweka modi baada ya kuweka dirisha.</translation>
-<translation id="970734504203886564">Unahitaji kufungua Brave tena ili ubadili.</translation>
+<translation id="970734504203886564">Unahitaji kufungua Growser tena ili ubadili.</translation>
 <translation id="7020810150082302220">Kivinjari chako chaguomsingi kimebadilishwa</translation>
 <translation id="7020961208013161090">Viendelezi na ujuzi</translation>
 <translation id="7021524108486027008">Tumia zana, vihariri na Mazingira Jumlishi ya Maendeleo katika mazingira yanayodhibitiwa na shirika lako kwenye <ph name="DEVICE_TYPE"/> yako.</translation>
@@ -7884,7 +7884,7 @@ Hii inaweza kujumuisha maelezo kuhusu programu ulizoweka kwenye kifaa, faili, ki
 <translation id="7876243839304621966">Ondoa yote</translation>
 <translation id="7877212753140190672">Uliza kuhusu picha hii</translation>
 <translation id="7877451762676714207">Hitilafu ya seva isiyojulikana. Tafadhali jaribu tena, au uwasiliane na msimamizi wa seva.</translation>
-<translation id="175938609412326877">Gemini Enterprise haipatikani katika Gemini kwenye Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise haipatikani katika Gemini kwenye Growser</translation>
 <translation id="7879172417209159252">Huwezi kutumia kiendelezi</translation>
 <translation id="7879631849810108578">Njia ya mkato imewekwa: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Data ya kifaa itafutwa utakapozima kifaa kisha ukiwashe tena</translation>
@@ -8010,7 +8010,7 @@ Hii inaweza kujumuisha maelezo kuhusu programu ulizoweka kwenye kifaa, faili, ki
 <translation id="797394244396603170">Chagua kifaa ambacho ungependa kushiriki faili nacho</translation>
 <translation id="7974713334845253259">Rangi chaguomsingi</translation>
 <translation id="7977029776654598145">Kinapotumika</translation>
-<translation id="2029785730697769117">Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi. Brave hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote.</translation>
+<translation id="2029785730697769117">Ufikiaji wa vichupo unaruhusiwa ili upate majibu yanayokufaa zaidi. Growser hutumia maudhui na URL ya vichupo unavyoruhusu vifikiwe. Umeruhusu kichupo unachotumia sasa kifikiwe katika magumzo mapya. Unaweza kubadilisha mipangilio hii wakati wowote.</translation>
 <translation id="7978412674231730200">Ufunguo binafsi</translation>
 <translation id="6417033266065686942">Hatua hii itakuondoa kwenye Akaunti za Growser. Alamisho, historia, manenosiri yako na mengineyo hayatasawazishwa tena.</translation>
 <translation id="7980066177668669492">ASCII iliyosimbwa kwa Base64, vyeti vingi</translation>
@@ -8109,7 +8109,7 @@ Weka faili yako ya funguo mahali salama. Utaihitaji kuunda matoleo mapya ya kien
 <translation id="8050191834453426339">Thibitisha tena</translation>
 <translation id="8051193500142930381">Vipengele vinavyohitaji kamera havitafanya kazi</translation>
 <translation id="8052218774860457016">Dhibiti usawazishaji wa data ya kivinjari</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Masharti ya Brave<ph name="END_LINK1"/> pamoja na <ph name="BEGIN_LINK2"/>Ilani ya Faragha ya Programu za Gemini<ph name="END_LINK2"/> vinatumika.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Masharti ya Growser<ph name="END_LINK1"/> pamoja na <ph name="BEGIN_LINK2"/>Ilani ya Faragha ya Programu za Gemini<ph name="END_LINK2"/> vinatumika.</translation>
 <translation id="8052898407431791827">Imewekwa kwenye ubao wa kunakili</translation>
 <translation id="8052944601017749068">Pakia kwenye <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Pakia Ukurasa Huu Upya</translation>

@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Да не се предлага превод на тези сайтове</translation>
 <translation id="1143193470214071120">Затворете прозорец или управлявайте прозорците</translation>
 <translation id="1143486892058798649">Запазване на връзката като…</translation>
-<translation id="738393714577080438">Запазване на паролите в Brave</translation>
+<translation id="738393714577080438">Запазване на паролите в Growser</translation>
 <translation id="1149725087019908252">„<ph name="FILE_NAME"/>“ се сканира</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> ще се отвори в Growser. С продължаването си приемате <ph name="BEGIN_LINK1"/>Общите условия на Growser<ph name="END_LINK1"/> и <ph name="BEGIN_LINK2"/>Допълнителните общи условия на Growser и Chrome OS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Нямате запазени пароли в Growser Мениджър на пароли.</translation>
@@ -163,7 +163,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/> – раздел, който споделя</translation>
 <translation id="1601378265092360672">Данните за сърфирането включват историята на сърфиране, „бисквитките“ и други данни за сайтовете, кешираните изображения и файлове и отворените раздели</translation>
 <translation id="1851107663393500801">Когато настройката е включена, ще се използват и запазват данни в профила ви в Growser. Ако е изключена, те ще се запазват само на това устройство.</translation>
-<translation id="7206159703314941733">Добре дошли в Brave – най-безопасния браузър на света</translation>
+<translation id="7206159703314941733">Добре дошли в Growser – най-безопасния браузър на света</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Премахване на 1 избран елемент}other{Премахване на # избрани елемента}}</translation>
 <translation id="1639239467298939599">Зарежда се</translation>
 <translation id="1641113438599504367">Безопасно сърфиране</translation>
@@ -294,7 +294,7 @@
 <translation id="2190355936436201913">(празно)</translation>
 <translation id="219283042927675668">Раздели в групата</translation>
 <translation id="2194856509914051091">Обмислете следните неща</translation>
-<translation id="3842811252050200766">Получете най-високото ниво на сигурност на Brave</translation>
+<translation id="3842811252050200766">Получете най-високото ниво на сигурност на Growser</translation>
 <translation id="2196695604589508993">Отваряне на историята</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/> – фиксиран раздел, който споделя</translation>
 <translation id="22091350895006575">Добавяне на потребителското име</translation>
@@ -798,7 +798,7 @@
 <translation id="6553929648301062677">Организацията ви <ph name="MANAGED_DOMAIN"/> управлява профила, в който влизате, и начина на използване на Growser. Администраторът ви може да настройва или ограничава определени функции.</translation>
 <translation id="4285498937028063278">Освобождаване</translation>
 <translation id="4285846616383034558">„Бисквитки“, кеш и други данни за сайтовете</translation>
-<translation id="1221676301856788957">Избраната от вас търсеща машина ще се използва по подразбиране в Brave</translation>
+<translation id="1221676301856788957">Избраната от вас търсеща машина ще се използва по подразбиране в Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Включете заключването на екрана от настройките на Android<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">телефона ви</translation>
 <translation id="6832281010376434074">Разширенията ви са запазени в профила ви в Growser, но данните, които са запазили само на това устройство, може да бъдат изтрити</translation>
@@ -878,7 +878,7 @@
 <translation id="4585751637295612750">Отворете нов раздел, за да го добавите към въпроса си</translation>
 <translation id="4585793705637313973">Редактиране на страницата</translation>
 <translation id="4587589328781138893">Сайтове</translation>
-<translation id="248909535888660225">Brave има нова лента с инструменти в долната част, създадена с цел удобство. Можете да превключите обратно по всяко време от <ph name="BEGIN_LINK"/>настройките<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Growser има нова лента с инструменти в долната част, създадена с цел удобство. Можете да превключите обратно по всяко време от <ph name="BEGIN_LINK"/>настройките<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Тази офлайн страница е от <ph name="CREATION_TIME"/> и може да се различава от онлайн версията.</translation>
 <translation id="4595237294768457124">Отворете нов раздел в браузъра.</translation>
 <translation id="4595276580892809760">Прикачване на изображения от галерията</translation>
@@ -1238,7 +1238,7 @@
 <translation id="4726571606794511368">Ако Growser е и търсещата ви машина по подразбиране, ще виждате по-добри и контекстуално уместни предложения</translation>
 <translation id="6104768972315313991">Генериран QR код</translation>
 <translation id="610630277578876674">Бързо отваряйте връзки в съобщения и др.</translation>
-<translation id="1938645193923819024">Въз основа на законодателството в региона ви трябва да изберете търсеща машина за Brave</translation>
+<translation id="1938645193923819024">Въз основа на законодателството в региона ви трябва да изберете търсеща машина за Growser</translation>
 <translation id="6112702117600201073">Опресняване на страницата</translation>
 <translation id="612221930823678863">URL адрес с(ъс) <ph name="QUERY"/> вместо заявка</translation>
 <translation id="6122831415929794347">Да се изключи ли „Безопасно сърфиране“?</translation>
@@ -1582,7 +1582,7 @@
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/> – избран фиксиран раздел, който споделя</translation>
 <translation id="7311244614769792472">Няма намерени резултати</translation>
 <translation id="7314734791127433392">Паролите не могат да бъдат проверени</translation>
-<translation id="4772371993855445159">Brave има нов облик, създаден с цел удобство. Можете да превключите обратно по всяко време от <ph name="BEGIN_LINK"/>настройките<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Growser има нов облик, създаден с цел удобство. Можете да превключите обратно по всяко време от <ph name="BEGIN_LINK"/>настройките<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Изпращане на заявка Do Not Track</translation>
 <translation id="7333041109965360609">Отписахте се от известията</translation>
 <translation id="7335766481146072567">Натиснете „Напред“</translation>
@@ -1921,7 +1921,7 @@
 <translation id="8570677896027847510">Файлът не може да бъде изтеглен по сигурен начин</translation>
 <translation id="8571213806525832805">Последните 4 седмици</translation>
 <translation id="8580435650274205305">Дата на валидност, задължителна</translation>
-<translation id="4225342398716799895">Вземете Brave със себе си</translation>
+<translation id="4225342398716799895">Вземете Growser със себе си</translation>
 <translation id="8585103689515290060">Услуги за автоматично попълване</translation>
 <translation id="3154071202318585486">Докоснете, за да изтриете данните за сърфирането в Growser</translation>
 <translation id="859046281437143747">Проследявайте цени от бутона „Още опции“</translation>
@@ -1974,7 +1974,7 @@
 <translation id="8803526663383843427">Когато е включено</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Елементът е запазен в профила ви в Growser (<ph name="ACCOUNT_EMAIL"/>).}other{Елементите са запазени в профила ви в Growser (<ph name="ACCOUNT_EMAIL"/>).}}</translation>
 <translation id="8804742093141782941">Запазване на групата</translation>
-<translation id="6178101000321348499">Към настройките на Brave</translation>
+<translation id="6178101000321348499">Към настройките на Growser</translation>
 <translation id="8812260976093120287">На някои уебсайтове можете да извършвате плащания чрез посочените по-горе поддържани приложения за плащане на устройството ви.</translation>
 <translation id="8816556050903368450">Включително връзката: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Не е възможна визуализация на съдържанието на раздела.</translation>
@@ -2138,7 +2138,7 @@
 <translation id="4387073100687705486">Заключен поверителен режим</translation>
 <translation id="8224394968561330811">Заключете Вашите поверителни раздели</translation>
 <translation id="424731118689975449">Защитете Вашите поверителни раздели</translation>
-<translation id="7835353451378309821">Включете „Заключване на поверителни раздели при излизане от Brave“</translation>
+<translation id="7835353451378309821">Включете „Заключване на поверителни раздели при излизане от Growser“</translation>
 <translation id="4167670741834902166">Нов поверителен раздел</translation>
 <translation id="5760418762676108038">Нов поверителен прозорец</translation>
 <translation id="8120164982795455341">Нов поверителен раздел</translation>

@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Không đề xuất dịch những trang web này</translation>
 <translation id="1143193470214071120">Đóng một cửa sổ hoặc quản lý các cửa sổ</translation>
 <translation id="1143486892058798649">Lưu đường liên kết dưới dạng…</translation>
-<translation id="738393714577080438">Lưu mật khẩu trong Brave</translation>
+<translation id="738393714577080438">Lưu mật khẩu trong Growser</translation>
 <translation id="1149725087019908252">Đang quét <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> sẽ mở trong Growser. Bằng việc tiếp tục, bạn đồng ý với <ph name="BEGIN_LINK1"/>Điều khoản dịch vụ của Growser<ph name="END_LINK1"/> cũng như <ph name="BEGIN_LINK2"/>Điều khoản dịch vụ bổ sung của Growser và ChromeOS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Bạn chưa lưu mật khẩu nào vào Trình quản lý mật khẩu của Growser.</translation>
@@ -163,7 +163,7 @@ Chỉ những người có cụm mật khẩu mới đọc được dữ liệu 
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, Thẻ đang chia sẻ</translation>
 <translation id="1601378265092360672">Dữ liệu duyệt web bao gồm nhật ký duyệt web, cookie và dữ liệu khác của trang web, tệp và hình ảnh được lưu vào bộ nhớ đệm, cũng như các thẻ đang mở</translation>
 <translation id="1851107663393500801">Khi bật, bạn có thể sử dụng và lưu dữ liệu trên Growser vào Tài khoản Growser của mình. Khi tắt, dữ liệu trên Growser sẽ chỉ được lưu trên thiết bị này.</translation>
-<translation id="7206159703314941733">Chào mừng bạn đến với Brave, trình duyệt web an toàn nhất thế giới</translation>
+<translation id="7206159703314941733">Chào mừng bạn đến với Growser, trình duyệt web an toàn nhất thế giới</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Xóa 1 mục đã chọn}other{Xóa # mục đã chọn}}</translation>
 <translation id="1639239467298939599">Đang tải</translation>
 <translation id="1641113438599504367">Duyệt web an toàn</translation>
@@ -294,7 +294,7 @@ Chỉ những người có cụm mật khẩu mới đọc được dữ liệu 
 <translation id="2190355936436201913">(trống)</translation>
 <translation id="219283042927675668">Các thẻ trong nhóm</translation>
 <translation id="2194856509914051091">Những yếu tố cần xem xét</translation>
-<translation id="3842811252050200766">Tận dụng mức bảo mật mạnh nhất của Brave</translation>
+<translation id="3842811252050200766">Tận dụng mức bảo mật mạnh nhất của Growser</translation>
 <translation id="2196695604589508993">Mở trang Nhật ký</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, Thẻ đang chia sẻ và được ghim</translation>
 <translation id="22091350895006575">Thêm tên người dùng</translation>
@@ -798,7 +798,7 @@ Chỉ những người có cụm mật khẩu mới đọc được dữ liệu 
 <translation id="6553929648301062677">Tổ chức <ph name="MANAGED_DOMAIN"/> của bạn quản lý tài khoản mà bạn hiện đang đăng nhập và cách bạn sử dụng Growser. Quản trị viên có thể thiết lập hoặc hạn chế một số tính năng.</translation>
 <translation id="4285498937028063278">Bỏ ghim</translation>
 <translation id="4285846616383034558">Cookie, bộ nhớ đệm và dữ liệu trang web khác</translation>
-<translation id="1221676301856788957">Công cụ tìm kiếm mà bạn chọn sẽ được dùng theo mặc định trong Brave</translation>
+<translation id="1221676301856788957">Công cụ tìm kiếm mà bạn chọn sẽ được dùng theo mặc định trong Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Bật phương thức khóa màn hình trong phần cài đặt Android<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">điện thoại của bạn</translation>
 <translation id="6832281010376434074">Các tiện ích được lưu trong Tài khoản Growser của bạn, nhưng mọi dữ liệu mà các tiện ích này chỉ lưu trên thiết bị bạn đang sử dụng có thể sẽ bị xoá</translation>
@@ -878,7 +878,7 @@ Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt we
 <translation id="4585751637295612750">Mở một thẻ mới để thêm vào câu hỏi của bạn</translation>
 <translation id="4585793705637313973">Chỉnh sửa trang</translation>
 <translation id="4587589328781138893">Trang web</translation>
-<translation id="248909535888660225">Brave vừa có thanh công cụ mới ở dưới cùng, được thiết kế để bạn dùng thuận tiện hơn. Bạn có thể chuyển về giao diện cũ bất cứ lúc nào trong phần <ph name="BEGIN_LINK"/>cài đặt<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Growser vừa có thanh công cụ mới ở dưới cùng, được thiết kế để bạn dùng thuận tiện hơn. Bạn có thể chuyển về giao diện cũ bất cứ lúc nào trong phần <ph name="BEGIN_LINK"/>cài đặt<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Trang ngoại tuyến này được tạo từ lúc <ph name="CREATION_TIME"/> và có thể khác với phiên bản trực tuyến.</translation>
 <translation id="4595237294768457124">Mở trang Thẻ mới</translation>
 <translation id="4595276580892809760">Đính kèm hình ảnh từ thư viện</translation>
@@ -1238,7 +1238,7 @@ Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt we
 <translation id="4726571606794511368">Nếu bạn cũng dùng Growser làm công cụ tìm kiếm mặc định, thì bạn sẽ nhận được các nội dung đề xuất phù hợp và có liên quan đến ngữ cảnh hơn</translation>
 <translation id="6104768972315313991">Đã tạo mã QR</translation>
 <translation id="610630277578876674">Mở nhanh đường liên kết trong thông báo và nhiều tính năng khác</translation>
-<translation id="1938645193923819024">Dựa trên luật pháp ở khu vực của bạn, bạn cần chọn công cụ tìm kiếm cho Brave</translation>
+<translation id="1938645193923819024">Dựa trên luật pháp ở khu vực của bạn, bạn cần chọn công cụ tìm kiếm cho Growser</translation>
 <translation id="6112702117600201073">Làm mới trang</translation>
 <translation id="612221930823678863">URL chứa <ph name="QUERY"/> thay cho truy vấn</translation>
 <translation id="6122831415929794347">Tắt tính năng Duyệt web an toàn?</translation>
@@ -1582,7 +1582,7 @@ Ví dụ: một số trang web có thể phản hồi yêu cầu này bằng cá
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, Thẻ đang chia sẻ, được chọn và được ghim</translation>
 <translation id="7311244614769792472">Không tìm thấy kết quả nào</translation>
 <translation id="7314734791127433392">Không thể kiểm tra mật khẩu</translation>
-<translation id="4772371993855445159">Brave vừa có giao diện mới, được thiết kế để bạn dùng thuận tiện hơn. Bạn có thể chuyển về giao diện cũ bất cứ lúc nào trong phần <ph name="BEGIN_LINK"/>cài đặt<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Growser vừa có giao diện mới, được thiết kế để bạn dùng thuận tiện hơn. Bạn có thể chuyển về giao diện cũ bất cứ lúc nào trong phần <ph name="BEGIN_LINK"/>cài đặt<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Gửi yêu cầu "Không theo dõi"</translation>
 <translation id="7333041109965360609">Đã huỷ đăng ký nhận thông báo</translation>
 <translation id="7335766481146072567">Nhấn vào Tiếp tục</translation>
@@ -1921,7 +1921,7 @@ Ví dụ: một số trang web có thể phản hồi yêu cầu này bằng cá
 <translation id="8570677896027847510">Không thể tải tệp xuống một cách an toàn</translation>
 <translation id="8571213806525832805">4 tuần qua</translation>
 <translation id="8580435650274205305">Bạn cần điền ngày hết hạn</translation>
-<translation id="4225342398716799895">Sử dụng Brave trên mọi thiết bị</translation>
+<translation id="4225342398716799895">Sử dụng Growser trên mọi thiết bị</translation>
 <translation id="8585103689515290060">Dịch vụ tự động điền</translation>
 <translation id="3154071202318585486">Nhấn để xoá dữ liệu duyệt web trong Growser</translation>
 <translation id="859046281437143747">Theo dõi giá trong nút Tuỳ chọn khác</translation>
@@ -1974,7 +1974,7 @@ Ví dụ: một số trang web có thể phản hồi yêu cầu này bằng cá
 <translation id="8803526663383843427">Khi bật</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Đã lưu mục vào Tài khoản Growser <ph name="ACCOUNT_EMAIL"/> của bạn.}other{Đã lưu các mục vào Tài khoản Growser <ph name="ACCOUNT_EMAIL"/> của bạn.}}</translation>
 <translation id="8804742093141782941">Giữ lại nhóm</translation>
-<translation id="6178101000321348499">Chuyển đến phần cài đặt Brave</translation>
+<translation id="6178101000321348499">Chuyển đến phần cài đặt Growser</translation>
 <translation id="8812260976093120287">Trên một số trang web, bạn có thể thanh toán bằng các ứng dụng thanh toán được hỗ trợ bên trên trên thiết bị của bạn.</translation>
 <translation id="8816556050903368450">Bao gồm đường liên kết: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Không thể xem nội dung trên thẻ Xem trước.</translation>
@@ -2138,7 +2138,7 @@ Ví dụ: một số trang web có thể phản hồi yêu cầu này bằng cá
 <translation id="4387073100687705486">Chế độ riêng tư đã khóa</translation>
 <translation id="8224394968561330811">Khóa các tab Riêng tư của bạn</translation>
 <translation id="424731118689975449">Bảo mật các tab Riêng tư của bạn</translation>
-<translation id="7835353451378309821">Bật tùy chọn Khóa các tab Riêng tư khi bạn rời Brave</translation>
+<translation id="7835353451378309821">Bật tùy chọn Khóa các tab Riêng tư khi bạn rời Growser</translation>
 <translation id="4167670741834902166">Tab Riêng tư mới</translation>
 <translation id="5760418762676108038">Cửa sổ Riêng tư mới</translation>
 <translation id="8120164982795455341">Tab Riêng tư mới</translation>

@@ -273,7 +273,7 @@ Du kan kontrollera dina lösenord när du vill i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="121586831132481915">Inaktivera automatiskt utökade flikar</translation>
 <translation id="1216542092748365687">Ta bort fingeravtryck</translation>
 <translation id="1216628023580643945">Ge färdigheten ett namn</translation>
-<translation id="6447656469576680297">Du kan fortsätta använda Gemini i Brave, men den hittar eller refererar inte längre till information som hanteras av organisationen. Chatthistoriken kanske inte överförs.</translation>
+<translation id="6447656469576680297">Du kan fortsätta använda Gemini i Growser, men den hittar eller refererar inte längre till information som hanteras av organisationen. Chatthistoriken kanske inte överförs.</translation>
 <translation id="1216891999012841486">Läs mer om hur du åtgärdar uppdateringsfel</translation>
 <translation id="1217117837721346030">Ladda ned misstänkt fil</translation>
 <translation id="1217437913373100941">Ny flik i <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Du kan kontrollera dina lösenord när du vill i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="7823526956728613125">Hantera anslutningen mellan söktjänster och Growser Workspace-appar, till exempel Google Drive</translation>
 <translation id="1274997165432133392">Cookies och annan webbplatsdata</translation>
 <translation id="1277020343994096713">Den nya pinkoden du skapar får inte vara samma som den gamla</translation>
-<translation id="8544788888447489940">Visa i Brave Lösenordshantering</translation>
+<translation id="8544788888447489940">Visa i Growser Lösenordshantering</translation>
 <translation id="1279024913354609713">Tillåt inte</translation>
 <translation id="127946606521051357">En enhet i närheten delar filer</translation>
 <translation id="1280332775949918163">Fäst fönster</translation>
@@ -812,7 +812,7 @@ Du kan kontrollera dina lösenord när du vill i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1703666494654169921">Tillåt inte att webbplatser använder VR-enheter eller VR-data</translation>
 <translation id="1704097193565924901">Använd versaler</translation>
 <translation id="1704230497453185209">Tillåt inte att webbplatser spelar upp ljud</translation>
-<translation id="127406386923401584">Varken dina konversationer med Gemini eller din <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> granskas eller används för att träna generativa AI-modeller. Gemini är AI och den kan göra misstag.</translation>
+<translation id="127406386923401584">Varken dina konversationer med Gemini eller din <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> granskas eller används för att träna generativa AI-modeller. Gemini är AI och den kan göra misstag.</translation>
 <translation id="2330259386430751078">Growser-versionen, operativsystemversionen, Cast-inställningar,
     statistik över speglingsprestationer och diagnostiseringsloggar för kommunikationskanaler
     skickas in tillsammans med den övriga informationen
@@ -1008,7 +1008,7 @@ Du kan kontrollera dina lösenord när du vill i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> är uppdaterad</translation>
 <translation id="5369933703006241908">När lösenordet ändras skickas innehåll från lösenordssidor och relaterad information till Growser och kan granskas av människor för att förbättra kvaliteten på den här funktionen</translation>
 <translation id="1873513359268939357">Outlook Kalender</translation>
-<translation id="2304359980991516846">Organisationen har uppdaterat policyerna och kräver att du startar om Brave för att fortsätta använda Gemini Enterprise i Brave</translation>
+<translation id="2304359980991516846">Organisationen har uppdaterat policyerna och kräver att du startar om Growser för att fortsätta använda Gemini Enterprise i Growser</translation>
 <translation id="1873920700418191231">Tillåt behörigheter igen för <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Får visa alla annonser</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Flytta fliken till ett annat fönster}other{Flytta flikarna till ett annat fönster}}</translation>
@@ -1896,7 +1896,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="2642206811783203764">Alltid på <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Om Growser upptäcker att ett av dina lösenord har läckt ut vid ett offentligt dataintrång kan du erbjudas att ändra lösenordet om du är inloggad</translation>
 <translation id="2643698698624765890">Hantera tillägg genom att klicka på Tillägg på menyn Fönster.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Flikar delas för mer relevanta svar.<ph name="END_BOLD"/> Brave använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Flikar delas för mer relevanta svar.<ph name="END_BOLD"/> Growser använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst.</translation>
 <translation id="2643967675101729581">Slutdatum:</translation>
 <translation id="2645047101481282803">Enheten hanteras av <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Castar den här fliken till <ph name="DEVICE_NAME"/></translation>
@@ -2076,7 +2076,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Flikar delas för mer relevanta svar. Brave använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst. Organisationens data hålls privat och säker. Den används inte för att förbättra generativa AI-modeller.</translation>
+<translation id="7371375370368819746">Flikar delas för mer relevanta svar. Growser använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst. Organisationens data hålls privat och säker. Den används inte för att förbättra generativa AI-modeller.</translation>
 <translation id="2790112944253231361">Ändrade den här fliken</translation>
 <translation id="2791529110887957050">Ta bort Linux</translation>
 <translation id="8362529892310367860">Aktivera Growser Sync för att se de senaste flikarna i Growser från telefonen</translation>
@@ -2584,7 +2584,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="3223531857777746191">Återställningsknapp</translation>
 <translation id="8378133444807140108">Growser ser bara det som är synligt för dig</translation>
 <translation id="3225084153129302039">Lila standardavatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Flikar delas för mer relevanta svar.<ph name="END_BOLD_1"/> Brave använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst. <ph name="BEGIN_BOLD_2"/>Organisationens data hålls privat och säker.<ph name="END_BOLD_2"/> Den används inte för att förbättra generativa AI-modeller.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Flikar delas för mer relevanta svar.<ph name="END_BOLD_1"/> Growser använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst. <ph name="BEGIN_BOLD_2"/>Organisationens data hålls privat och säker.<ph name="END_BOLD_2"/> Den används inte för att förbättra generativa AI-modeller.</translation>
 <translation id="3226249862705569834">Sensorer som används</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Programkorrigering</translation>
@@ -3233,7 +3233,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="3748424433435232460">Ett lösenord för det här kontot har redan sparats på den här enheten</translation>
 <translation id="3748466028423001972">Byt med den nedre vyn</translation>
 <translation id="3748706263662799310">Rapportera ett fel</translation>
-<translation id="7788008975628811486">Innehållet och webbadressen till sidan du besöker och den markerade texten skickas till Brave för att generera en förklaring</translation>
+<translation id="7788008975628811486">Innehållet och webbadressen till sidan du besöker och den markerade texten skickas till Growser för att generera en förklaring</translation>
 <translation id="3752115502500640407">Dela en kopia av lösenordet till <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Öppna sidopanel</translation>
 <translation id="3753585830134123417">Avdelaren mellan fönster flyttades åt vänster</translation>
@@ -3726,7 +3726,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="4193575319002689239">Visa kort</translation>
 <translation id="4195643157523330669">Öppna i ny flik</translation>
 <translation id="4195814663415092787">Fortsätt där du slutade</translation>
-<translation id="8801577255132169925">Varken dina konversationer med Gemini eller din <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> granskas eller används för att träna generativa AI-modeller. Gemini är AI och den kan göra misstag. Visst innehåll kanske inte är lämpligt för alla.</translation>
+<translation id="8801577255132169925">Varken dina konversationer med Gemini eller din <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> granskas eller används för att träna generativa AI-modeller. Gemini är AI och den kan göra misstag. Visst innehåll kanske inte är lämpligt för alla.</translation>
 <translation id="4198268995694216131">Ytterligare webbplatser</translation>
 <translation id="4200609364258658652">Kopiera videobildrutan</translation>
 <translation id="4200689466366162458">Anpassade ord</translation>
@@ -5877,7 +5877,7 @@ Du kan hantera inställningarna för det här kontot genom att installera Family
 <translation id="6135826623269483856">Tillåts inte hantera fönster på alla skärmar</translation>
 <translation id="6136287496450963112">Säkerhetsnyckeln skyddas inte av en pinkod. Skapa en pinkod först om du vill använda fingeravtryck.</translation>
 <translation id="6136637346277431354">Lägg till flikar och annat</translation>
-<translation id="94176528424013246">Gemini Enterprise i Brave är inte tillgänglig på grund av organisationens policyer.</translation>
+<translation id="94176528424013246">Gemini Enterprise i Growser är inte tillgänglig på grund av organisationens policyer.</translation>
 <translation id="6140948187512243695">Visa detaljerad information</translation>
 <translation id="6141988275892716286">Bekräfta nedladdning</translation>
 <translation id="6142784636114866877">Utöka flikar (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6918,7 +6918,7 @@ Det finns # utsatta lösenord till. Du rekommenderas av Growser Lösenordshanter
 <translation id="7015135594296285641">Tillåt tillägg</translation>
 <translation id="7017219178341817193">Lägg till ny sida</translation>
 <translation id="7017354871202642555">Det går inte att ange läge när fönstret har skapats.</translation>
-<translation id="970734504203886564">Du måste starta om Brave för att byta.</translation>
+<translation id="970734504203886564">Du måste starta om Growser för att byta.</translation>
 <translation id="7020810150082302220">Din standardwebbläsare har ändrats</translation>
 <translation id="7020961208013161090">Tillägg och färdigheter</translation>
 <translation id="7021524108486027008">Kör verktyg, redigerare och IDE:er i en miljö som hanteras av företaget på din <ph name="DEVICE_TYPE"/>.</translation>
@@ -7887,7 +7887,7 @@ Detta kan omfatta information om installerad mjukvara, filer, webbläsaren, enhe
 <translation id="7876243839304621966">Ta bort alla</translation>
 <translation id="7877212753140190672">Fråga om den här bilden</translation>
 <translation id="7877451762676714207">Okänt serverfel. Försök igen eller kontakta serveradministratören.</translation>
-<translation id="175938609412326877">Gemini Enterprise är inte tillgängligt för Gemini i Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise är inte tillgängligt för Gemini i Growser</translation>
 <translation id="7879172417209159252">Det går inte att använda tillägget</translation>
 <translation id="7879631849810108578">Kortkommandot har ställts in: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Lokal data raderas när du startar om</translation>
@@ -8013,7 +8013,7 @@ Detta kan omfatta information om installerad mjukvara, filer, webbläsaren, enhe
 <translation id="797394244396603170">Välj den enhet som du vill dela filer med</translation>
 <translation id="7974713334845253259">Standardfärg</translation>
 <translation id="7977029776654598145">När funktionen används</translation>
-<translation id="2029785730697769117">Flikar delas för mer relevanta svar. Brave använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst.</translation>
+<translation id="2029785730697769117">Flikar delas för mer relevanta svar. Growser använder innehållet och webbadressen på delade flikar. Din aktuella flik delas i nya chattar. Du kan ändra den här inställningen när som helst.</translation>
 <translation id="7978412674231730200">Privat nyckel</translation>
 <translation id="6417033266065686942">Du loggas ut från dina Growser-konton. Bokmärken, historik, lösenord och annan information synkroniseras inte längre.</translation>
 <translation id="7980066177668669492">Base64-kodad ASCII, flera certifikat</translation>

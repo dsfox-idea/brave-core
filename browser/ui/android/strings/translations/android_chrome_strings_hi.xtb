@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">इन साइटों का अनुवाद करने की सुविधा न दें</translation>
 <translation id="1143193470214071120">विंडो बंद करें या मैनेज करें</translation>
 <translation id="1143486892058798649">लिंक को इस नाम से सेव करें…</translation>
-<translation id="738393714577080438">Brave में पासवर्ड सेव करें</translation>
+<translation id="738393714577080438">Growser में पासवर्ड सेव करें</translation>
 <translation id="1149725087019908252"><ph name="FILE_NAME"/> स्कैन हो रही है</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/>, Growser में खुलेगा. जारी रखने का मतलब है कि आप <ph name="BEGIN_LINK1"/>Growser की सेवा की शर्तों<ph name="END_LINK1"/> के साथ-साथ <ph name="BEGIN_LINK2"/>Growser और ChromeOS की सेवा की अन्य शर्तों<ph name="END_LINK2"/> से सहमत हैं.</translation>
 <translation id="7443574521624544928">आपने Growser Password Manager में कोई पासवर्ड सेव नहीं किया है.</translation>
@@ -163,7 +163,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, ऐसा टैब जिसका कॉन्टेंट शेयर किया जा रहा है</translation>
 <translation id="1601378265092360672">इसमें ये डेटा शामिल होता है: आपका ब्राउज़िंग इतिहास, साइट का अन्य डेटा और कुकी, कैश मेमोरी में सेव की गई इमेज और फ़ाइलें, और खुले हुए टैब</translation>
 <translation id="1851107663393500801">इसके चालू होने पर, अपने Growser खाते के डेटा को इस्तेमाल करें और उसे सेव करें. इसके बंद होने पर, डेटा सिर्फ़ इस डिवाइस पर सेव किया जाता है.</translation>
-<translation id="7206159703314941733">दुनिया के सबसे सुरक्षित ब्राउज़र, Brave में आपका स्वागत है</translation>
+<translation id="7206159703314941733">दुनिया के सबसे सुरक्षित ब्राउज़र, Growser में आपका स्वागत है</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{1 चयनित आइटम निकालें}one{# चयनित आइटम निकालें}other{# चयनित आइटम निकालें}}</translation>
 <translation id="1639239467298939599">लोड हो रही है</translation>
 <translation id="1641113438599504367">सुरक्षित ब्राउज़िंग</translation>
@@ -294,7 +294,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="2190355936436201913">(खाली)</translation>
 <translation id="219283042927675668">ग्रुप में मौजूद टैब</translation>
 <translation id="2194856509914051091">इन बातों का ध्यान रखें</translation>
-<translation id="3842811252050200766">Brave की सबसे मज़बूत सुरक्षा पाएं</translation>
+<translation id="3842811252050200766">Growser की सबसे मज़बूत सुरक्षा पाएं</translation>
 <translation id="2196695604589508993">इतिहास वाला पेज खोलें</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, पिन किया गया ऐसा टैब जिसका कॉन्टेंट शेयर किया जा रहा है</translation>
 <translation id="22091350895006575">उपयोगकर्ता नाम जोड़ें</translation>
@@ -798,7 +798,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="6553929648301062677">आपका संगठन <ph name="MANAGED_DOMAIN"/>, उस खाते को मैनेज करता है जिसमें साइन इन किया जा रहा है. साथ ही, आपका संगठन Growser इस्तेमाल करने के तरीके को भी मैनेज करता है. आपका एडमिन कुछ सुविधाओं को सेट अप कर सकता है या उन पर पाबंदी लगा सकता है.</translation>
 <translation id="4285498937028063278">अनपिन करें</translation>
 <translation id="4285846616383034558">कुकी, कैश मेमोरी, और अन्य साइट डेटा</translation>
-<translation id="1221676301856788957">आपका चुना हुआ सर्च इंजन, Brave में डिफ़ॉल्ट रूप से इस्तेमाल किया जाएगा</translation>
+<translation id="1221676301856788957">आपका चुना हुआ सर्च इंजन, Growser में डिफ़ॉल्ट रूप से इस्तेमाल किया जाएगा</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Android सेटिंग में, स्क्रीन लॉक चालू करें<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">फ़ोन</translation>
 <translation id="6832281010376434074">ये एक्सटेंशन आपके Growser खाते में सेव हैं. हालांकि, इन एक्सटेंशन की मदद से सिर्फ़ इस डिवाइस में सेव किया गया डेटा मिटाया जा सकता है</translation>
@@ -878,7 +878,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="4585751637295612750">सवाल में जोड़ने के लिए, नया टैब खोलें</translation>
 <translation id="4585793705637313973">पेज में बदलाव करें</translation>
 <translation id="4587589328781138893">साइटें</translation>
-<translation id="248909535888660225">आपकी सुविधा के लिए, Brave में अब सबसे नीचे एक नया टूलबार शामिल किया गया है. <ph name="BEGIN_LINK"/>सेटिंग<ph name="END_LINK"/> में जाकर, पिछले लेआउट पर कभी भी वापस स्विच किया जा सकता है.</translation>
+<translation id="248909535888660225">आपकी सुविधा के लिए, Growser में अब सबसे नीचे एक नया टूलबार शामिल किया गया है. <ph name="BEGIN_LINK"/>सेटिंग<ph name="END_LINK"/> में जाकर, पिछले लेआउट पर कभी भी वापस स्विच किया जा सकता है.</translation>
 <translation id="4594952190837476234">यह पेज <ph name="CREATION_TIME"/> का है और यह ऑनलाइन वर्शन से अलग हो सकता है.</translation>
 <translation id="4595237294768457124">'नया टैब' पेज खोलें</translation>
 <translation id="4595276580892809760">गैलरी से इमेज अटैच करें</translation>
@@ -1238,7 +1238,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="4726571606794511368">अगर Growser आपका डिफ़ॉल्ट सर्च इंजन भी है, तो आपको बेहतर और संदर्भ के हिसाब से ज़्यादा काम के सुझाव मिलेंगे</translation>
 <translation id="6104768972315313991">जनरेट किया गया क्यूआर कोड</translation>
 <translation id="610630277578876674">मैसेज में लिंक को तेज़ी से खोलें और अन्य सुविधाएं पाएं</translation>
-<translation id="1938645193923819024">आपके देश/इलाके के कानून के आधार पर, आपको Brave के लिए अपना सर्च इंजन चुनना होगा</translation>
+<translation id="1938645193923819024">आपके देश/इलाके के कानून के आधार पर, आपको Growser के लिए अपना सर्च इंजन चुनना होगा</translation>
 <translation id="6112702117600201073">पृष्‍ठ रीफ्रेश किया जा रहा है</translation>
 <translation id="612221930823678863">क्वेरी की जगह <ph name="QUERY"/> वाला यूआरएल</translation>
 <translation id="6122831415929794347">क्या आप सुरक्षित ब्राउज़िंग की सुविधा का इस्तेमाल बंद करना चाहते हैं?</translation>
@@ -1582,7 +1582,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, चुना गया ऐसा टैब जिसे पिन किया गया है और जिसका कॉन्टेंट शेयर किया जा रहा है</translation>
 <translation id="7311244614769792472">कोई नतीजा नहीं मिला</translation>
 <translation id="7314734791127433392">पासवर्ड की जांच नहीं की जा सकी</translation>
-<translation id="4772371993855445159">आपकी सुविधा के लिए, Brave को एक नया लुक दिया गया है. <ph name="BEGIN_LINK"/>सेटिंग<ph name="END_LINK"/> में जाकर, पिछले लेआउट पर कभी भी वापस स्विच किया जा सकता है.</translation>
+<translation id="4772371993855445159">आपकी सुविधा के लिए, Growser को एक नया लुक दिया गया है. <ph name="BEGIN_LINK"/>सेटिंग<ph name="END_LINK"/> में जाकर, पिछले लेआउट पर कभी भी वापस स्विच किया जा सकता है.</translation>
 <translation id="7324354302972299151">“नज़र न रखें” अनुरोध भेजें</translation>
 <translation id="7333041109965360609">सूचनाएं पाने की सुविधा बंद की गई</translation>
 <translation id="7335766481146072567">'जारी रखें' दबाएं</translation>
@@ -1921,7 +1921,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="8570677896027847510">फ़ाइल सुरक्षित तरीके से डाउनलोड नहीं की जा सकी</translation>
 <translation id="8571213806525832805">पिछले चार हफ़्ते</translation>
 <translation id="8580435650274205305">खत्म होने की तारीख डालना ज़रूरी है</translation>
-<translation id="4225342398716799895">Brave को कभी भी, कहीं भी इस्तेमाल करें</translation>
+<translation id="4225342398716799895">Growser को कभी भी, कहीं भी इस्तेमाल करें</translation>
 <translation id="8585103689515290060">जानकारी अपने-आप भरने वाली सेवाएं</translation>
 <translation id="3154071202318585486">Growser में ब्राउज़िंग डेटा मिटाने के लिए टैप करें</translation>
 <translation id="859046281437143747">'ज़्यादा विकल्प' बटन से कीमत ट्रैक करें</translation>
@@ -1974,7 +1974,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="8803526663383843427">यह सुविधा चालू होने पर</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{आइटम को आपके Growser खाते <ph name="ACCOUNT_EMAIL"/> में सेव किया गया.}one{आइटम को आपके Growser खाते <ph name="ACCOUNT_EMAIL"/> में सेव किया गया.}other{आइटम आपके Growser खाते <ph name="ACCOUNT_EMAIL"/> में सेव किए गए.}}</translation>
 <translation id="8804742093141782941">ग्रुप को बनाए रखें</translation>
-<translation id="6178101000321348499">Brave की सेटिंग में जाएं</translation>
+<translation id="6178101000321348499">Growser की सेटिंग में जाएं</translation>
 <translation id="8812260976093120287">कुछ वेबसाइटों पर, ऊपर दिए गए सपोर्ट किए जाने वाले पेमेंट ऐप्लिकेशन के ज़रिए अपने डिवाइस से पेमेंट किया जा सकता है.</translation>
 <translation id="8816556050903368450">यह लिंक भी शामिल है: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">टैब कॉन्टेंट की झलक देखी नहीं जा सकती.</translation>
@@ -2138,7 +2138,7 @@ Growser के अनुभव को बेहतर बनाने के ल
 <translation id="4387073100687705486">लॉक किया गया प्राइवेट मोड</translation>
 <translation id="8224394968561330811">अपने प्राइवेट टैब लॉक करें</translation>
 <translation id="424731118689975449">अपने प्राइवेट टैब सुरक्षित करें</translation>
-<translation id="7835353451378309821">"जब आप Brave से बाहर निकलें, तो प्राइवेट टैब को लॉक कर दें" को चालू करें</translation>
+<translation id="7835353451378309821">"जब आप Growser से बाहर निकलें, तो प्राइवेट टैब को लॉक कर दें" को चालू करें</translation>
 <translation id="4167670741834902166">नया निजी टैब</translation>
 <translation id="5760418762676108038">नई  प्राइवेट विंडो</translation>
 <translation id="8120164982795455341">नया निजी टैब</translation>

@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">Ylläpidä Hakupalveluiden ja Growser Workspace ‐sovellusten (esim. Google Driven) välistä yhteyttä</translation>
 <translation id="1274997165432133392">Evästeet ja muu sivustodata</translation>
 <translation id="1277020343994096713">Luo uusi PIN-koodi, joka eroaa nykyisestä PIN-koodistasi</translation>
-<translation id="8544788888447489940">Näytä Brave Salasanoissa</translation>
+<translation id="8544788888447489940">Näytä Growser Salasanoissa</translation>
 <translation id="1279024913354609713">Älä salli</translation>
 <translation id="127946606521051357">Lähellä olevalla laitteella on jakaminen käytössä</translation>
 <translation id="1280332775949918163">Siirrä ikkuna automaattisesti</translation>
@@ -812,7 +812,7 @@
 <translation id="1703666494654169921">Älä salli sivustojen käyttää virtuaalitodellisuuslaitteita tai ‑dataa</translation>
 <translation id="1704097193565924901">Muuta alkukirjain isoksi</translation>
 <translation id="1704230497453185209">Älä salli sivustojen toistaa ääntä</translation>
-<translation id="127406386923401584">Geminin kanssa käymiäsi keskusteluita tai <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace ‑dataasi<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ei tarkasteta eikä käytetä generatiivisten tekoälymallien kouluttamiseen. Gemini on tekoäly ja voi tehdä virheitä.</translation>
+<translation id="127406386923401584">Geminin kanssa käymiäsi keskusteluita tai <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace ‑dataasi<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ei tarkasteta eikä käytetä generatiivisten tekoälymallien kouluttamiseen. Gemini on tekoäly ja voi tehdä virheitä.</translation>
 <translation id="2330259386430751078">Growser-versiosi, käyttöjärjestelmäsi versio, Cast-asetuksesi,
     peilautuvat suoritustilastosi ja viestintäkanaviesi diagnostiikkalokit lähetetään
     yllä mainitsemiesi tietojen lisäksi. Tätä palautetta käytetään ongelmien
@@ -1895,7 +1895,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="2642206811783203764">Aina: <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Jos Growser löytää yhden salasanoistasi julkisesta tietosuojaloukkauksesta, se voi tarjota salasanan vaihtamista ollessasi sisäänkirjautuneena</translation>
 <translation id="2643698698624765890">Hallinnoi laajennuksiasi valitsemalla Ikkuna-valikosta Laajennukset.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Välilehdet jaetaan, jotta saat relevantimpia vastauksia.<ph name="END_BOLD"/> Brave käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Välilehdet jaetaan, jotta saat relevantimpia vastauksia.<ph name="END_BOLD"/> Growser käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa.</translation>
 <translation id="2643967675101729581">Päättyy</translation>
 <translation id="2645047101481282803"><ph name="PROFILE_NAME"/> ylläpitää laitettasi</translation>
 <translation id="2645388244376970260">Välilehteä striimataan tänne: <ph name="DEVICE_NAME"/></translation>
@@ -2075,7 +2075,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Välilehdet jaetaan, jotta saat relevantimpia vastauksia. Brave käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa. Organisaation data pysyy yksityisenä ja suojattuna. Sitä ei käytetä generatiivisten tekoälymallien parantamiseen.</translation>
+<translation id="7371375370368819746">Välilehdet jaetaan, jotta saat relevantimpia vastauksia. Growser käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa. Organisaation data pysyy yksityisenä ja suojattuna. Sitä ei käytetä generatiivisten tekoälymallien parantamiseen.</translation>
 <translation id="2790112944253231361">Muutti tätä välilehteä</translation>
 <translation id="2791529110887957050">Poista Linux</translation>
 <translation id="8362529892310367860">Laita Braven synkronointi päälle, jotta voit nähdä viimeaikaiset Growser-välilehdet puhelimellasi</translation>
@@ -2583,7 +2583,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="3223531857777746191">Palautuspainike</translation>
 <translation id="8378133444807140108">Growser näkee vain sen, mitä sinä näet</translation>
 <translation id="3225084153129302039">Violetti oletusavatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Välilehdet jaetaan, jotta saat relevantimpia vastauksia.<ph name="END_BOLD_1"/> Brave käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa. <ph name="BEGIN_BOLD_2"/>Organisaation data pysyy yksityisenä ja suojattuna.<ph name="END_BOLD_2"/> Sitä ei käytetä generatiivisten tekoälymallien parantamiseen.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Välilehdet jaetaan, jotta saat relevantimpia vastauksia.<ph name="END_BOLD_1"/> Growser käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa. <ph name="BEGIN_BOLD_2"/>Organisaation data pysyy yksityisenä ja suojattuna.<ph name="END_BOLD_2"/> Sitä ei käytetä generatiivisten tekoälymallien parantamiseen.</translation>
 <translation id="3226249862705569834">Käytössä olevat anturit</translation>
 <translation id="3227137524299004712">Mikrofoni</translation>
 <translation id="3227701057281907159">Korjataan</translation>
@@ -2591,7 +2591,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="3229254977651514276">Tarkista päivämäärä</translation>
 <translation id="3230539834943294477">Katso ohjeartikkeleita tai etsi laitetukea</translation>
 <translation id="3232168089952388105">Jaetaanko laitteen tiedot?</translation>
-<translation id="3490712790020660520">Brave-taitojen galleriaa ei tällä hetkellä tueta Gemini Enterprisessa. Voit edelleen luoda taitoja ja tutustua organisaation hallinnoimiin taitoihin Gemini Enterprise ‑sovelluksessa.</translation>
+<translation id="3490712790020660520">Growser-taitojen galleriaa ei tällä hetkellä tueta Gemini Enterprisessa. Voit edelleen luoda taitoja ja tutustua organisaation hallinnoimiin taitoihin Gemini Enterprise ‑sovelluksessa.</translation>
 <translation id="323251815203765852">Luova</translation>
 <translation id="323262942975422760">Lisää vaihtoehtoja muokata tai poistaa näitä: <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Verkkosovellus</translation>
@@ -2790,7 +2790,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="3402255108239926910">Valitse avatar</translation>
 <translation id="3402276740728396499">Näytä pinottuna</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave-taitojen galleriaa ei tällä hetkellä tueta Gemini Enterprisessa. Voit edelleen luoda taitoja ja tutustua organisaation hallinnoimiin taitoihin <ph name="BEGIN_LINK"/>Gemini Enterprise ‑sovelluksessa<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Growser-taitojen galleriaa ei tällä hetkellä tueta Gemini Enterprisessa. Voit edelleen luoda taitoja ja tutustua organisaation hallinnoimiin taitoihin <ph name="BEGIN_LINK"/>Gemini Enterprise ‑sovelluksessa<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Tämän sivuston salasanoja ei ole tallennettu</translation>
 <translation id="3405664148539009465">Muokkaa kirjasimia</translation>
 <translation id="3405763860805964263">…</translation>
@@ -3722,7 +3722,7 @@ Voit ylläpitää tilin asetuksia asentamalla laitteellesi Family Link ‑sovell
 <translation id="4193575319002689239">Näytä kortit</translation>
 <translation id="4195643157523330669">Avaa uudelle välilehdelle</translation>
 <translation id="4195814663415092787">Jatka siitä, mihin jäit</translation>
-<translation id="8801577255132169925">Geminin kanssa käymiäsi keskusteluita tai <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace ‑dataasi<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ei tarkasteta eikä käytetä generatiivisten tekoälymallien kouluttamiseen. Gemini on tekoäly ja voi tehdä virheitä. Osa sisällöstä ei välttämättä sovi kaikille.</translation>
+<translation id="8801577255132169925">Geminin kanssa käymiäsi keskusteluita tai <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace ‑dataasi<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ei tarkasteta eikä käytetä generatiivisten tekoälymallien kouluttamiseen. Gemini on tekoäly ja voi tehdä virheitä. Osa sisällöstä ei välttämättä sovi kaikille.</translation>
 <translation id="4198268995694216131">Lisää sivustoja</translation>
 <translation id="4200609364258658652">Kopio&amp;i videon yksittäiskehys</translation>
 <translation id="4200689466366162458">Muokatut sanat</translation>
@@ -5873,7 +5873,7 @@ Julkinen eksponentti (<ph name="PUBLIC_EXPONENT_NUM_BITS"/> bittiä):
 <translation id="6135826623269483856">Ikkunoiden hallinnointi kielletty kaikilla näytöillä</translation>
 <translation id="6136287496450963112">Suojausavaintasi ei ole suojattu PIN-koodilla. Luo PIN-koodi, jotta voit ylläpitää sormenjälkiä.</translation>
 <translation id="6136637346277431354">Lisää välilehtiä ja muuta sisältöä</translation>
-<translation id="94176528424013246">Gemini Enterprise in Brave ei ole käytettävissä organisaation käytäntöjen vuoksi.</translation>
+<translation id="94176528424013246">Gemini Enterprise in Growser ei ole käytettävissä organisaation käytäntöjen vuoksi.</translation>
 <translation id="6140948187512243695">Näytä lisätiedot</translation>
 <translation id="6141988275892716286">Vahvista lataus</translation>
 <translation id="6142784636114866877">Laajenna välilehdet (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -8009,7 +8009,7 @@ Tällaisia tietoja voivat olla esimerkiksi asennetut ohjelmistot, tiedostot, sel
 <translation id="797394244396603170">Valitse laite, jolle haluat jakaa tiedostoja</translation>
 <translation id="7974713334845253259">Oletusväri</translation>
 <translation id="7977029776654598145">Käyttö</translation>
-<translation id="2029785730697769117">Välilehdet jaetaan, jotta saat relevantimpia vastauksia. Brave käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa.</translation>
+<translation id="2029785730697769117">Välilehdet jaetaan, jotta saat relevantimpia vastauksia. Growser käyttää jaettujen välilehtien sisältöä ja URL-osoitteita. Nykyinen välilehti jaetaan uusissa keskusteluissa. Voit muuttaa asetusta milloin tahansa.</translation>
 <translation id="7978412674231730200">Yksityinen avain</translation>
 <translation id="6417033266065686942">Tämä kirjaa sinut ulos Growser-tileiltäsi. Kirjanmerkkejä, historiaa, salasanoja tai muita ei enää synkronoida.</translation>
 <translation id="7980066177668669492">Base64-koodattu ASCII, useita varmenteita</translation>

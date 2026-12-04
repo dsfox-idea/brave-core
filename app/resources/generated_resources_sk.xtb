@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – 1 karta}few{<ph name="GROUP_TITLE"/> – # karty}many{<ph name="GROUP_TITLE"/> - # Tabs}other{<ph name="GROUP_TITLE"/> – # kariet}}</translation>
 <translation id="1082214733466244292">Váš správca niektoré funkcie tohto zariadenia zablokoval</translation>
 <translation id="8073477228424628709">Nástroj <ph name="THIRD_PARTY_TOOL_NAME"/> chce obnoviť vaše nastavenia prehliadača Growser na predvolené hodnoty. Týmto sa obnoví domovská stránka, stránka na novej karte a vyhľadávač, zakážu sa rozšírenia a odopnú všetky karty. Vymažú sa tiež ďalšie dočasné údaje a údaje vyrovnávacej pamäte, ako sú napríklad súbory cookie či údaje obsahu a stránok.</translation>
-<translation id="1082423423253606499">Ak chcete pridať či spravovať <ph name="BEGIN_LINK_PAYMENT_METHODS"/>spôsoby platby<ph name="END_LINK_PAYMENT_METHODS"/> a <ph name="BEGIN_LINK_PASSES"/>karty<ph name="END_LINK_PASSES"/>, prejdite do Peňaženky Brave.</translation>
+<translation id="1082423423253606499">Ak chcete pridať či spravovať <ph name="BEGIN_LINK_PAYMENT_METHODS"/>spôsoby platby<ph name="END_LINK_PAYMENT_METHODS"/> a <ph name="BEGIN_LINK_PASSES"/>karty<ph name="END_LINK_PASSES"/>, prejdite do Peňaženky Growser.</translation>
 <translation id="1082725763867769612">Offline súbory</translation>
 <translation id="1083050113196701330">Kontrola aktualizácií bola úspešne dokončená. Nebola k dispozícii žiadna aktualizácia.</translation>
 <translation id="7867676784813107552">Panely Chromu</translation>
@@ -273,7 +273,7 @@ Heslá si môžete kedykoľvek skontrolovať v službe <ph name="GOOGLE_PASSWOR
 <translation id="121586831132481915">Vypnúť automaticky rozbaľované karty</translation>
 <translation id="1216542092748365687">Odstrániť odtlačok prsta</translation>
 <translation id="1216628023580643945">Pomenujte svoju zručnosť</translation>
-<translation id="6447656469576680297">Gemini v Brave môžete ďalej používať, už však nebude vyhľadávať informácie spravované vašou organizáciou ani na ne odkazovať. Vaša história četu sa nemusí preniesť.</translation>
+<translation id="6447656469576680297">Gemini v Growser môžete ďalej používať, už však nebude vyhľadávať informácie spravované vašou organizáciou ani na ne odkazovať. Vaša história četu sa nemusí preniesť.</translation>
 <translation id="1216891999012841486">Ďalšie informácie o oprave chýb aktualizácie</translation>
 <translation id="1217117837721346030">Stiahnuť podozrivý súbor</translation>
 <translation id="1217437913373100941">Nová karta v skupine <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Heslá si môžete kedykoľvek skontrolovať v službe <ph name="GOOGLE_PASSWOR
 <translation id="7823526956728613125">Spravujte pripojenie medzi vyhľadávacími službami a aplikáciami Growser Workspace, ako je Disk Growser</translation>
 <translation id="1274997165432133392">Súbory cookie a ďalšie dáta webov</translation>
 <translation id="1277020343994096713">Vytvorte si nový PIN, ktorý je odlišný od vášho súčasného</translation>
-<translation id="8544788888447489940">Zobraziť v Správcovi hesiel Brave</translation>
+<translation id="8544788888447489940">Zobraziť v Správcovi hesiel Growser</translation>
 <translation id="1279024913354609713">Nepovoliť</translation>
 <translation id="127946606521051357">Zariadenie v okolí chce zdieľať obsah</translation>
 <translation id="1280332775949918163">Prichytiť okno</translation>
@@ -811,7 +811,7 @@ Heslá si môžete kedykoľvek skontrolovať v službe <ph name="GOOGLE_PASSWOR
 <translation id="1703666494654169921">Nepovoliť webom používať zariadenia alebo údaje virtuálnej reality</translation>
 <translation id="1704097193565924901">Veľkosť písmen</translation>
 <translation id="1704230497453185209">Nepovoliť webom prehrávať zvuk</translation>
-<translation id="127406386923401584">Vaše konverzácie s Gemini ani <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>údaje v službe Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sa nebudú kontrolovať ani používať na cvičenie modelov generatívnej umelej inteligencie. Gemini je umelá inteligencia a môže robiť chyby.</translation>
+<translation id="127406386923401584">Vaše konverzácie s Gemini ani <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>údaje v službe Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sa nebudú kontrolovať ani používať na cvičenie modelov generatívnej umelej inteligencie. Gemini je umelá inteligencia a môže robiť chyby.</translation>
 <translation id="2330259386430751078">Okrem všetkých údajov, ktoré vyberiete vyššie, budú odoslané aj tieto údaje: verzia prehliadača Growser, verzia operačného systému, nastavenia prenosu, štatistiky výkonnosti zrkadlenia a diagnostické denníky komunikačného kanála. Túto spätnú väzbu použijeme pri diagnostike problémov a zlepšovaní funkcií. Všetky úmyselne alebo náhodne odoslané osobné údaje budú chránené v súlade s našimi pravidlami ochrany súkromia. Odoslaním tejto spätnej väzby súhlasíte s tým, že Growser môže pomocou poskytnutej spätnej väzby zlepšovať akékoľvek produkty alebo služby Googlu.</translation>
 <translation id="170825127491242914">Uložiť do cloudového priestoru</translation>
 <translation id="1708291623166985230">Hotspot je deaktivovaný</translation>
@@ -998,7 +998,7 @@ Heslá si môžete kedykoľvek skontrolovať v službe <ph name="GOOGLE_PASSWOR
 <translation id="1871615898038944731">Vaše zariadenie <ph name="DEVICE_TYPE"/> je aktuálne</translation>
 <translation id="5369933703006241908">Počas zmeny hesla sa obsah zo stránok s heslami a súvisiace informácie odosielajú Googlu a môžu ich kontrolovať ľudia s cieľom zlepšiť kvalitu tejto funkcie</translation>
 <translation id="1873513359268939357">Kalendár Outlook</translation>
-<translation id="2304359980991516846">Vaša organizácia aktualizovala pravidlá. Ak chcete v prehliadači Brave naďalej používať Gemini Enterprise, musíte ho znova spustiť.</translation>
+<translation id="2304359980991516846">Vaša organizácia aktualizovala pravidlá. Ak chcete v prehliadači Growser naďalej používať Gemini Enterprise, musíte ho znova spustiť.</translation>
 <translation id="1873920700418191231">Znova udeľte povolenia pre <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Môže zobrazovať ľubovoľné reklamy</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Presunúť kartu do iného okna}few{Presunúť karty do iného okna}many{Presunúť karty do iného okna}other{Presunúť karty do iného okna}}</translation>
@@ -1883,7 +1883,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="2642206811783203764">Vždy povoliť na <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Ak Growser zistí, že niektoré vaše heslo bolo odhalené pri verejnom porušení ochrany údajov a máte aktívne prihlásenie, môže vám ponúknuť zmenu hesla</translation>
 <translation id="2643698698624765890">Ak chcete spravovať rozšírenia, kliknite na možnosť Rozšírenia v ponuke Okno.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede.<ph name="END_BOLD"/> Brave používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede.<ph name="END_BOLD"/> Growser používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť.</translation>
 <translation id="2643967675101729581">Dátum ukončenia:</translation>
 <translation id="2645047101481282803">Vaše zariadenie spravuje <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">Táto karta sa prenáša do zariadenia <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede. Brave používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť. Údaje vašej organizácie sú súkromné a zabezpečené. Nebudú sa používať na zlepšovanie modelov generatívnej umelej inteligencie.</translation>
+<translation id="7371375370368819746">Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede. Growser používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť. Údaje vašej organizácie sú súkromné a zabezpečené. Nebudú sa používať na zlepšovanie modelov generatívnej umelej inteligencie.</translation>
 <translation id="2790112944253231361">Táto karta bola zmenená</translation>
 <translation id="2791529110887957050">Odstrániť Linux</translation>
 <translation id="8362529892310367860">Ak si chcete v telefóne zobraziť nedávne karty Chromu, zapnite synchronizáciu Chromu</translation>
@@ -2571,7 +2571,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="3223531857777746191">Tlačidlo obnovenia</translation>
 <translation id="8378133444807140108">Growser uvidí iba to, čo vidíte vy</translation>
 <translation id="3225084153129302039">Predvolený fialový avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede.<ph name="END_BOLD_1"/> Brave používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť. <ph name="BEGIN_BOLD_2"/>Údaje vašej organizácie sú súkromné a zabezpečené.<ph name="END_BOLD_2"/> Nebudú sa používať na zlepšovanie modelov generatívnej umelej inteligencie.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede.<ph name="END_BOLD_1"/> Growser používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť. <ph name="BEGIN_BOLD_2"/>Údaje vašej organizácie sú súkromné a zabezpečené.<ph name="END_BOLD_2"/> Nebudú sa používať na zlepšovanie modelov generatívnej umelej inteligencie.</translation>
 <translation id="3226249862705569834">Senzory sa používajú</translation>
 <translation id="3227137524299004712">Mikrofón</translation>
 <translation id="3227701057281907159">Opravuje sa</translation>
@@ -3713,7 +3713,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="4193575319002689239">Zobraziť karty</translation>
 <translation id="4195643157523330669">Otvoriť na novej karte</translation>
 <translation id="4195814663415092787">Pokračujte tam, kde ste prestali</translation>
-<translation id="8801577255132169925">Vaše konverzácie s Gemini ani <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>údaje v službe Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sa nebudú kontrolovať ani používať na cvičenie modelov generatívnej umelej inteligencie. Gemini je umelá inteligencia a môže robiť chyby. Niektorý obsah nemusí byť vhodný pre všetkých.</translation>
+<translation id="8801577255132169925">Vaše konverzácie s Gemini ani <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>údaje v službe Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sa nebudú kontrolovať ani používať na cvičenie modelov generatívnej umelej inteligencie. Gemini je umelá inteligencia a môže robiť chyby. Niektorý obsah nemusí byť vhodný pre všetkých.</translation>
 <translation id="4198268995694216131">Ďalšie weby</translation>
 <translation id="4200609364258658652">Kopírovať snímku videa</translation>
 <translation id="4200689466366162458">Vlastné slová</translation>
@@ -4043,7 +4043,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="4481467543947557978">obsluha</translation>
 <translation id="4482990632723642375">Nedávno zavretá karta</translation>
 <translation id="4486333480498805415">Presnosť určovania polohy</translation>
-<translation id="4487416356987296988">Ak chcete ovládať <ph name="BEGIN_LINK1"/>predvoľby údajov a ochrany súkromia<ph name="END_LINK1"/> alebo spravovať <ph name="BEGIN_LINK2"/>spôsoby platby<ph name="END_LINK2"/> a <ph name="BEGIN_LINK3"/>karty<ph name="END_LINK3"/>, prejdite do Peňaženky Brave</translation>
+<translation id="4487416356987296988">Ak chcete ovládať <ph name="BEGIN_LINK1"/>predvoľby údajov a ochrany súkromia<ph name="END_LINK1"/> alebo spravovať <ph name="BEGIN_LINK2"/>spôsoby platby<ph name="END_LINK2"/> a <ph name="BEGIN_LINK3"/>karty<ph name="END_LINK3"/>, prejdite do Peňaženky Growser</translation>
 <translation id="4488257340342212116">Môže používať vašu kameru</translation>
 <translation id="4490798467014431984">Rozšírenia nie sú na tomto webe povolené</translation>
 <translation id="3966104135245031874">Šifrovať synchronizované heslá pomocou účtu Growser</translation>
@@ -5862,7 +5862,7 @@ Ak chcete spravovať nastavenia tohto účtu, nainštalujte si do zariadenia apl
 <translation id="6135826623269483856">Nemôže spravovať okná na všetkých obrazovkách</translation>
 <translation id="6136287496450963112">Váš bezpečnostný kľúč nie je chránený kódom PIN. Ak chcete spravovať odtlačky prsta, najprv vytvorte PIN.</translation>
 <translation id="6136637346277431354">Pridajte karty a ďalší obsah</translation>
-<translation id="94176528424013246">Gemini Enterprise v Brave nie je k dispozícii, pretože to neumožňujú pravidlá vašej organizácie.</translation>
+<translation id="94176528424013246">Gemini Enterprise v Growser nie je k dispozícii, pretože to neumožňujú pravidlá vašej organizácie.</translation>
 <translation id="6140948187512243695">Zobraziť podrobnosti</translation>
 <translation id="6141988275892716286">Potvrdenie sťahovania</translation>
 <translation id="6142784636114866877">Rozbaliť karty (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6907,7 +6907,7 @@ Máte ešte # ďalších. Správca hesiel Growser odporúča okamžite dané he
 <translation id="7015135594296285641">Povoliť rozšírenia</translation>
 <translation id="7017219178341817193">Pridať novú stránku</translation>
 <translation id="7017354871202642555">Po nastavení okna nie je možné nastaviť režim.</translation>
-<translation id="970734504203886564">Na prepnutie je potrebné znova spustiť Brave.</translation>
+<translation id="970734504203886564">Na prepnutie je potrebné znova spustiť Growser.</translation>
 <translation id="7020810150082302220">Váš predvolený prehliadač bol zmenený</translation>
 <translation id="7020961208013161090">Rozšírenia a zručnosti</translation>
 <translation id="7021524108486027008">Spúšťajte si v zariadení <ph name="DEVICE_TYPE"/> nástroje, editory a integrované vývojové prostredia v prostredí spravovanom podnikom.</translation>
@@ -7876,7 +7876,7 @@ Môže to zahŕňať informácie o nainštalovanom softvéri, súboroch, prehli
 <translation id="7876243839304621966">Odstrániť všetko</translation>
 <translation id="7877212753140190672">Spýtať sa otázku o tomto obrázku</translation>
 <translation id="7877451762676714207">Neznáma chyba servera. Skúste to znova alebo sa obráťte na správcu servera.</translation>
-<translation id="175938609412326877">Gemini Enterprise nie je k dispozícii pre Gemini v Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise nie je k dispozícii pre Gemini v Growser</translation>
 <translation id="7879172417209159252">Rozšírenie sa nedá použiť</translation>
 <translation id="7879631849810108578">Nastavená skratka: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Pri reštartovaní sa odstránia miestne údaje</translation>
@@ -8002,7 +8002,7 @@ Môže to zahŕňať informácie o nainštalovanom softvéri, súboroch, prehli
 <translation id="797394244396603170">Vyberte zariadenie, s ktorým chcete zdieľať súbory</translation>
 <translation id="7974713334845253259">Predvolená farba</translation>
 <translation id="7977029776654598145">Keď sa používa</translation>
-<translation id="2029785730697769117">Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede. Brave používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť.</translation>
+<translation id="2029785730697769117">Karty sa zdieľajú, aby ste dostávali relevantnejšie odpovede. Growser používa obsah a webovú adresu zdieľaných kariet. Vaša aktuálna karta sa zdieľa v nových četoch. Toto nastavenie môžete kedykoľvek zmeniť.</translation>
 <translation id="7978412674231730200">Súkromný kľúč</translation>
 <translation id="6417033266065686942">Táto možnosť vás odhlási z účtov Growser. Záložky, história, heslá a ďalší obsah sa prestanú synchronizovať.</translation>
 <translation id="7980066177668669492">ASCII s kódovaním Base64, viacero certifikátov</translation>
@@ -8101,7 +8101,7 @@ Súbor kľúča uložte na bezpečné miesto. Budete ho potrebovať na vytvoreni
 <translation id="8050191834453426339">Znova overiť</translation>
 <translation id="8051193500142930381">Funkcie vyžadujúce kameru nebudú fungovať</translation>
 <translation id="8052218774860457016">Správa synchronizácie prehliadača</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Platia <ph name="BEGIN_LINK1"/>zmluvné podmienky spoločnosti Brave<ph name="END_LINK1"/> a <ph name="BEGIN_LINK2"/>oznámenie o ochrane súkromia v aplikáciách Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Platia <ph name="BEGIN_LINK1"/>zmluvné podmienky spoločnosti Growser<ph name="END_LINK1"/> a <ph name="BEGIN_LINK2"/>oznámenie o ochrane súkromia v aplikáciách Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Skopírované do schránky</translation>
 <translation id="8052944601017749068">Importovať do skupiny <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Obnoviť túto stránku</translation>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – 1 kartica}one{<ph name="GROUP_TITLE"/> – # kartica}few{<ph name="GROUP_TITLE"/> – # kartice}other{<ph name="GROUP_TITLE"/> – # kartica}}</translation>
 <translation id="1082214733466244292">Vaš administrator je blokirao određene funkcije za ovaj uređaj</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> želi vratiti vaše postavke iz Bravea na njihove zadane vrijednosti. Ovo će poništiti vašu početnu stranicu, stranicu nove kartice i pretraživač, onemogućiti ekstenzije i otkačiti sve kartice. Ovaj alat će također obrisati ostale privremene podatke i keš memoriju, kao i sadržaj i podatke web lokacija.</translation>
-<translation id="1082423423253606499">Posjetite Brave Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>propusnice<ph name="END_LINK_PASSES"/> ili upravljate njima</translation>
+<translation id="1082423423253606499">Posjetite Growser Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>propusnice<ph name="END_LINK_PASSES"/> ili upravljate njima</translation>
 <translation id="1082725763867769612">Fajlovi van mreže</translation>
 <translation id="1083050113196701330">Provjera ažuriranja je uspješno završena. Ažuriranje nije bilo dostupno</translation>
 <translation id="7867676784813107552">Ploče Bravea</translation>
@@ -344,7 +344,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="7823526956728613125">Upravljajte vezom između usluga pretraživanja i aplikacija Growser Workspacea, kao što je Growser Disk</translation>
 <translation id="1274997165432133392">Kolačići i drugi podaci o web lokaciji</translation>
 <translation id="1277020343994096713">Kreirajte novi PIN koji se razlikuje od vašeg trenutnog PIN-a</translation>
-<translation id="8544788888447489940">Pregledajte u Brave Upravitelju lozinki</translation>
+<translation id="8544788888447489940">Pregledajte u Growser Upravitelju lozinki</translation>
 <translation id="1279024913354609713">Nemoj dozvoliti</translation>
 <translation id="127946606521051357">Uređaj u blizini dijeli sadržaj</translation>
 <translation id="1280332775949918163">Premjesti prozor</translation>
@@ -812,7 +812,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="1703666494654169921">Nemoj dozvoliti web lokacijama korištenje uređaja ili podataka virtuelne realnosti</translation>
 <translation id="1704097193565924901">Veliko početno slovo</translation>
 <translation id="1704230497453185209">Nemoj dozvoliti web lokacijama reproduciranje zvuka</translation>
-<translation id="127406386923401584">Razgovori s Geminijem i <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podaci Brave Workspacea<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> se neće pregledati ni koristiti za obuku generativnih AI modela. Gemini je AI i može pogriješiti.</translation>
+<translation id="127406386923401584">Razgovori s Geminijem i <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podaci Growser Workspacea<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> se neće pregledati ni koristiti za obuku generativnih AI modela. Gemini je AI i može pogriješiti.</translation>
 <translation id="2330259386430751078">Osim informacija koje odaberete iznad, poslat će se i podaci o verziji vašeg Bravea, verziji operativnog sistema, postavke Cast-a, statistika o performansama preslikavanja i zapisnici dijagnostike komunikacijskih kanala. Ove povratne informacije se koriste za dijagnosticiranje problema i
     pomažu u poboljšanju funkcije. Sve lične informacije koje pošaljete,
     bilo izričito ili slučajno, bit će zaštićene
@@ -1005,7 +1005,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="1871615898038944731">Vaš uređaj <ph name="DEVICE_TYPE"/> je ažuriran</translation>
 <translation id="5369933703006241908">Tokom promjene lozinke sadržaj sa stranica lozinki i povezane informacije se šalju Braveu i mogu ih pregledati osobe koje vrše pregled radi poboljšavanja kvaliteta ove funkcije</translation>
 <translation id="1873513359268939357">Kalendar u Outlooku</translation>
-<translation id="2304359980991516846">Vaša organizacija je ažurirala pravila i zahtijeva da ponovo pokrenete Brave da nastavite koristiti Gemini Enterprise u Braveu</translation>
+<translation id="2304359980991516846">Vaša organizacija je ažurirala pravila i zahtijeva da ponovo pokrenete Growser da nastavite koristiti Gemini Enterprise u Braveu</translation>
 <translation id="1873920700418191231">Ponovno dozvoljavanje odobrenja za <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Dozvoljeno je prikazivanje svih oglasa</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Premjesti karticu u drugi prozor}one{Premjesti kartice u drugi prozor}few{Premjesti kartice u drugi prozor}other{Premjesti kartice u drugi prozor}}</translation>
@@ -1893,7 +1893,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="2642206811783203764">Uvijek na <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, može vam ponuditi da promijeni lozinku za vas ako ste prijavljeni</translation>
 <translation id="2643698698624765890">Upravljajte svojim ekstenzijama klikom na stavku Ekstenzije u meniju Prozor.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Kartice se dijele radi relevantnijih odgovora.<ph name="END_BOLD"/> Brave koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Kartice se dijele radi relevantnijih odgovora.<ph name="END_BOLD"/> Growser koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
 <translation id="2643967675101729581">Datum završetka:</translation>
 <translation id="2645047101481282803">Vašim uređajem upravlja <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Emitiranje ove kartice na uređaju <ph name="DEVICE_NAME"/></translation>
@@ -2073,7 +2073,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Uredu</translation>
-<translation id="7371375370368819746">Kartice se dijele radi relevantnijih odgovora. Brave koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada. Podaci vaše organizacije su privatni i zaštićeni. Neće se koristiti za poboljšavanje generativnih AI modela.</translation>
+<translation id="7371375370368819746">Kartice se dijele radi relevantnijih odgovora. Growser koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada. Podaci vaše organizacije su privatni i zaštićeni. Neće se koristiti za poboljšavanje generativnih AI modela.</translation>
 <translation id="2790112944253231361">Promijenio/la je karticu</translation>
 <translation id="2791529110887957050">Uklonite Linux</translation>
 <translation id="8362529892310367860">Uključite Sinhronizaciju Bravea da vidite nedavne kartice Bravea s telefona</translation>
@@ -2581,7 +2581,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="3223531857777746191">Dugme za poništavanje</translation>
 <translation id="8378133444807140108">Growser će vidjeti samo ono što je vidljivo vama</translation>
 <translation id="3225084153129302039">Zadani ljubičasti avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Kartice se dijele radi relevantnijih odgovora.<ph name="END_BOLD_1"/> Brave koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada. <ph name="BEGIN_BOLD_2"/>Podaci vaše organizacije su privatni i zaštićeni.<ph name="END_BOLD_2"/> Neće se koristiti za poboljšavanje generativnih AI modela.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Kartice se dijele radi relevantnijih odgovora.<ph name="END_BOLD_1"/> Growser koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada. <ph name="BEGIN_BOLD_2"/>Podaci vaše organizacije su privatni i zaštićeni.<ph name="END_BOLD_2"/> Neće se koristiti za poboljšavanje generativnih AI modela.</translation>
 <translation id="3226249862705569834">Senzori koji se koriste</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Primjena zakrpe</translation>
@@ -3723,7 +3723,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="4193575319002689239">Prikaži kartice</translation>
 <translation id="4195643157523330669">Otvori u novoj kartici</translation>
 <translation id="4195814663415092787">Nastavite gdje ste stali</translation>
-<translation id="8801577255132169925">Razgovori s Geminijem i <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podaci Brave Workspacea<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> se neće pregledati ni koristiti za obuku generativnih AI modela. Gemini je AI i može pogriješiti. Određeni sadržaj možda nije primjeren za sve.</translation>
+<translation id="8801577255132169925">Razgovori s Geminijem i <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podaci Growser Workspacea<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> se neće pregledati ni koristiti za obuku generativnih AI modela. Gemini je AI i može pogriješiti. Određeni sadržaj možda nije primjeren za sve.</translation>
 <translation id="4198268995694216131">Dodatne web lokacije</translation>
 <translation id="4200609364258658652">Kop&amp;iraj kadar videozapisa</translation>
 <translation id="4200689466366162458">Prilagođene riječi</translation>
@@ -4053,7 +4053,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="4481467543947557978">serviser</translation>
 <translation id="4482990632723642375">Nedavno zatvorena kartica</translation>
 <translation id="4486333480498805415">Preciznost lokacije</translation>
-<translation id="4487416356987296988">Posjetite Brave Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>kartama<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Posjetite Growser Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>kartama<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Dozvoljeno je korištenje vaše kamere</translation>
 <translation id="4490798467014431984">Ekstenzije nisu dozvoljene na ovoj web lokaciji</translation>
 <translation id="3966104135245031874">Šifriraj sinhronizirane lozinke s Growser računom</translation>
@@ -5061,7 +5061,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5379140238605961210">Nastavi blokirati pristup mikrofonu</translation>
 <translation id="5382591305415226340">Upravljajte podržanim linkovima</translation>
 <translation id="5384401776498845256">Ko može dijeliti s vama</translation>
-<translation id="5386856927586721327">Postavite pitanje o ekranu putem <ph name="LENS_ICON"/>Brave Objektiva</translation>
+<translation id="5386856927586721327">Postavite pitanje o ekranu putem <ph name="LENS_ICON"/>Growser Objektiva</translation>
 <translation id="5387116558048951800">Izmjena akreditiva <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Pravila preduzeća su izmijenjena. Dugme Eksperimenti je dodano na alatnu traku. Kliknite na dugme da otvorite dijaloški okvir i omogućite eksperimente.</translation>
 <translation id="5388436023007579456">Kameru mogu koristiti aplikacije i web lokacije s odobrenjem za kameru, kao i sistemske usluge. Da aplikacija ili stranica koristi kameru, možda ćete trebati ponovo pokrenuti aplikaciju odnosno osvježiti stranicu.</translation>
@@ -6919,7 +6919,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="7015135594296285641">Dozvoljavanje ekstenzija</translation>
 <translation id="7017219178341817193">Dodajte novu stranicu</translation>
 <translation id="7017354871202642555">Nije moguće postaviti način rada nakon postavljanja prozora.</translation>
-<translation id="970734504203886564">Poslije promjene treba ponovo pokrenuti Brave.</translation>
+<translation id="970734504203886564">Poslije promjene treba ponovo pokrenuti Growser.</translation>
 <translation id="7020810150082302220">Vaš zadani preglednik je promijenjen</translation>
 <translation id="7020961208013161090">Ekstenzije i vještine</translation>
 <translation id="7021524108486027008">Koristite alate, uređivače i IDE-ove u okruženju kojim upravlja vaše preduzeće na uređaju <ph name="DEVICE_TYPE"/>.</translation>
@@ -8014,7 +8014,7 @@ One mogu uključivati informacije o instaliranom softveru, fajlovima, preglednik
 <translation id="797394244396603170">Odaberite uređaj s kojim želite dijeliti fajlove</translation>
 <translation id="7974713334845253259">Zadana boja</translation>
 <translation id="7977029776654598145">Kada se koristi</translation>
-<translation id="2029785730697769117">Kartice se dijele radi relevantnijih odgovora. Brave koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
+<translation id="2029785730697769117">Kartice se dijele radi relevantnijih odgovora. Growser koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
 <translation id="7978412674231730200">Privatni ključ</translation>
 <translation id="6417033266065686942">Ovo će vas odjaviti s vaših Growser računa. Vaše oznake, historija, lozinke i još mnogo toga neće više biti sinhronizirani.</translation>
 <translation id="7980066177668669492">ASCII fajl šifriran metodom Base64, više certifikata</translation>

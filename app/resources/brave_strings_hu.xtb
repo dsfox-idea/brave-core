@@ -30,7 +30,7 @@
 <translation id="3256289531845594061">Amikor <ph name="USER_EMAIL"/> fiókjával bejelentkezik a Growser-szolgáltatásokba (például a Gmailbe vagy a YouTube-ba), ugyanazzal a fiókkal automatikusan bejelentkezhet a Braveba is.</translation>
 <translation id="8508169558526580571">A Growser letöltése telefonra</translation>
 <translation id="1290883685122687410">Beállítási hiba: <ph name="METAINSTALLER_EXIT_CODE"/>. <ph name="WINDOWS_ERROR"/>.</translation>
-<translation id="9058840494101020071">Az eszköztáron található „Keresés a Brave-ban” gomb új ikont kapott. Kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Keresővel a Brave-ban.</translation>
+<translation id="9058840494101020071">Az eszköztáron található „Keresés a Growser-ban” gomb új ikont kapott. Kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Keresővel a Growser-ban.</translation>
 <translation id="4798342026247191171">Új Growser-profil beállítása</translation>
 <translation id="4291722755910963157">Kipróbálás a Gemini a Braveban funkcióval</translation>
 <translation id="878572309106296578">A Bravenak Bluetooth-hozzáférésre van szüksége a 
@@ -117,7 +117,7 @@
 <translation id="8745514854244955877">Growser – Hálózati bejelentkezés – <ph name="PAGE_TITLE"/></translation>
 <translation id="2190166659037789668">Frissítés-ellenőrzési hiba: <ph name="UPDATE_CHECK_ERROR"/>.</translation>
 <translation id="2058539073923004395">Fiók eltávolítása a Braveból</translation>
-<translation id="2176281696309337819">A Keresés a Brave-ban bezárása</translation>
+<translation id="2176281696309337819">A Keresés a Growser-ban bezárása</translation>
 <translation id="4022045673362955204">A Growser app használatával útközben is használhatja a legjobb vásárlási eszközöket</translation>
 <translation id="2762169539198217373">A Growser elkülönítése más alkalmazásoktól</translation>
 <translation id="5550942974310218641">A Biztonságos Böngészés fokozott védelemmel funkcióval biztonságosabban böngészhet útközben is az iOS rendszeren működő Bravemal.</translation>
@@ -178,7 +178,7 @@
 <translation id="2799223571221894425">Újraindítás</translation>
 <translation id="5962774139606909656">A Growser</translation>
 <translation id="2816462166102338036">A videó megkeresése a Képkereső használatával</translation>
-<translation id="372311051619420953">Figyelmeztetés: A Brave nem tudja megakadályozni, hogy a bővítmények rögzítsék a böngészési előzményeit. A bővítmény Izolált módban való használatának letiltásához törölje e lehetőség bejelölését.</translation>
+<translation id="372311051619420953">Figyelmeztetés: A Growser nem tudja megakadályozni, hogy a bővítmények rögzítsék a böngészési előzményeit. A bővítmény Izolált módban való használatának letiltásához törölje e lehetőség bejelölését.</translation>
 <translation id="1992849613617207128">A Growser iOS-alkalmazásával útközben is felfedezhet termékeket a kamerájával, nyomon követheti az árcsökkenéseket, stb.</translation>
 <translation id="2841525013647267359">Fordítás a következő nyelvről:</translation>
 <translation id="2846251086934905009">Telepítési hiba: A telepítő nem fejezte be a folyamatot. A telepítés megszakadt.</translation>
@@ -391,7 +391,7 @@
 <translation id="504699503110800016">A további elemeket tartalmazó menü megnyitása</translation>
 <translation id="4877750182157975795">A Bravemal hozzáférhet az összes kedvenc Growser-termékéhez <ph name="DEVICE_TYPE"/> eszközén</translation>
 <translation id="1204184037023366446">A Bravenak engedélyre van szüksége ahhoz, hogy követhesse az Ön kézmozgását</translation>
-<translation id="4701039087188216885">Átválthat a saját Brave-fiókjához eredetileg társított, nem a(z) <ph name="DOMAIN"/> által kezelt Gemini asszisztensre. A válaszok a továbbiakban nem a(z) <ph name="DOMAIN"/> által kezelt fájlokon vagy szolgáltatásokon fognak alapulni, és a csevegési előzmények nem kerülnek át. Előfordulhat, hogy az asszisztens nem alkalmas munkavégzésre. A váltáshoz újra kell indítani a Braveot.</translation>
+<translation id="4701039087188216885">Átválthat a saját Growser-fiókjához eredetileg társított, nem a(z) <ph name="DOMAIN"/> által kezelt Gemini asszisztensre. A válaszok a továbbiakban nem a(z) <ph name="DOMAIN"/> által kezelt fájlokon vagy szolgáltatásokon fognak alapulni, és a csevegési előzmények nem kerülnek át. Előfordulhat, hogy az asszisztens nem alkalmas munkavégzésre. A váltáshoz újra kell indítani a Braveot.</translation>
 <translation id="5406591571925937375">Nem látogatta meg mostanában. A Growser eltávolította a következőket: <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/> és <ph name="PERMISSION_3"/>.</translation>
 <translation id="3576895950897485019">Bejelentkezés a Braveba</translation>
 <translation id="5174969993834422967">Ön általában letiltja az értesítéseket. Ha azt szeretné, hogy ez a webhely küldjön értesítéseket, kattintson a helysáv jobb sarkában lévő értesítési ikonra.</translation>
@@ -400,7 +400,7 @@
 <translation id="758175943316138760">Ott folytathatja a Growser használatát iOS rendszeren, ahol abbahagyta.</translation>
 <translation id="6234515504547364178">Kijelentkezés a Braveból</translation>
 <translation id="5234764350956374838">Elvetés</translation>
-<translation id="6447244728789517423">Újra megnyithatja a Keresőt a Brave-ban, hogy kérdéseket tehessen fel böngészés közben</translation>
+<translation id="6447244728789517423">Újra megnyithatja a Keresőt a Growser-ban, hogy kérdéseket tehessen fel böngészés közben</translation>
 <translation id="5251599664870628153">Az eszköztáron található „Kereső oldalsó panelje” gomb új ikont kapott. Kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Kereső oldalsó paneljével.</translation>
 <translation id="5254294706894496832">Kitűzheti a Kereső panelt, hogy kérdéseket tehessen fel böngészés közben</translation>
 <translation id="7690383309583926074">A Growser app letöltésével útközben is mentheti jelszavait</translation>
@@ -436,7 +436,7 @@
 <translation id="5524890928877629608">keresési terület bal felső sarka: bal <ph name="LEFT"/>%, fent <ph name="TOP"/>%</translation>
 <translation id="232381795826373334">PDF-fájlok megnyitása a Braveban</translation>
 <translation id="5536164441519929134">Kérdés<ph name="LINE_BREAK"/>erről a lapról</translation>
-<translation id="1560453867484809413">A Keresés a Brave-ban funkció kitűzve az eszköztárra!</translation>
+<translation id="1560453867484809413">A Keresés a Growser-ban funkció kitűzve az eszköztárra!</translation>
 <translation id="3940190010522469883">Biztonsági okokból a Growser kikapcsolja a JavaScript-optimalizálást, amikor Ön első alkalommal keres fel egy webhelyet.
 
 Ha ez az oldal nem a várt módon működik, próbálkozzon az optimalizálás engedélyezésével.</translation>
@@ -465,7 +465,7 @@ Ha ez az oldal nem a várt módon működik, próbálkozzon az optimalizálás e
 <translation id="95980832839683236">A Growser V8 motorjával felgyorsítja a webhelyeket, de kissé kevésbé ellenállóvá teszi a Braveot a támadásokkal szemben. Ez a beállítás ki van kapcsolva.</translation>
 <translation id="1224606669200461217">Ha Growser-adatokat szeretne használni és tárolni Growser-fiókjában, frissítse a Braveot</translation>
 <translation id="5824893331272123205">Nem sikerült betölteni ezt a panelt. Próbálja újra.</translation>
-<translation id="696904231778323756">A Kereső megnyitása a Brave-ban</translation>
+<translation id="696904231778323756">A Kereső megnyitása a Growser-ban</translation>
 <translation id="5840880340010374616">Kereső panel bezárása</translation>
 <translation id="7207456302801184289">Üdvözli a Growser!</translation>
 <translation id="5862977913729030139">Kereső AI-módja</translation>
@@ -474,7 +474,7 @@ Ha ez az oldal nem a várt módon működik, próbálkozzon az optimalizálás e
 <translation id="3955583201925082436">A Growser rendszeresen ellenőrzi, hogy a böngészője a legbiztonságosabb beállításokkal rendelkezik-e. Tudatni fogjuk, ha bármit felül kell vizsgálni.</translation>
 <translation id="5895138241574237353">Újraindítás</translation>
 <translation id="5095041423280144434">Gemini Enterprise a Braveban</translation>
-<translation id="240347841419137708">Az olyan funkciók működtetéséhez, mint a csalásészlelés, a Brave használhat közvetlenül az eszközön futó AI-modelleket. Ha az eszközalapú AI ki van kapcsolva, akkor előfordulhat, hogy ezek a funkciók nem működnek. <ph name="BEGIN_LINK"/>További információ az eszközalapú AI-ról<ph name="END_LINK"/></translation>
+<translation id="240347841419137708">Az olyan funkciók működtetéséhez, mint a csalásészlelés, a Growser használhat közvetlenül az eszközön futó AI-modelleket. Ha az eszközalapú AI ki van kapcsolva, akkor előfordulhat, hogy ezek a funkciók nem működnek. <ph name="BEGIN_LINK"/>További információ az eszközalapú AI-ról<ph name="END_LINK"/></translation>
 <translation id="5903106910045431592"><ph name="PAGE_TITLE"/> – Hálózati bejelentkezés</translation>
 <translation id="5924017743176219022">Kapcsolódás az internethez…</translation>
 <translation id="5941711191222866238">Kis méret</translation>
@@ -493,7 +493,7 @@ Ha ez az oldal nem a várt módon működik, próbálkozzon az optimalizálás e
 <translation id="9071554113102421877">Megnyitás Braveban</translation>
 <translation id="6069027071882229820">Másolás képként</translation>
 <translation id="7861579472672677409">A(z) <ph name="EXTENSION_NAME"/> hozzá lett adva a Bravehoz</translation>
-<translation id="3284622809990846330">Az eszköztáron található „Keresés a Brave-ban” gombbal újra megnyithatja a Keresés a Brave-ban funkciót, hogy kérdéseket tehessen fel böngészés közben</translation>
+<translation id="3284622809990846330">Az eszköztáron található „Keresés a Growser-ban” gombbal újra megnyithatja a Keresés a Growser-ban funkciót, hogy kérdéseket tehessen fel böngészés közben</translation>
 <translation id="6090632163254655665">A Kereső oldalsó paneljének újbóli megnyitása</translation>
 <translation id="5849446944780602366">A Growser személyre szabása és vezérlése. Van rendelkezésre álló frissítés.</translation>
 <translation id="5711722515923392428">Be • A Growser nem tudja ellenőrizni a bővítmény forrását</translation>
@@ -542,7 +542,7 @@ Ha ez az oldal nem a várt módon működik, próbálkozzon az optimalizálás e
 <translation id="2532326772258858491">A Growser gyorsabban fut, a JavaScriptet használó funkcióknak pedig a tervezett módon kell működniük</translation>
 <translation id="6434631832954028336">A Kereső panel újbóli megnyitása</translation>
 <translation id="6436260184216827876">A Képkereső nem áll rendelkezésre. Próbálja újra később.</translation>
-<translation id="9035655917336817352">Új ikon, ugyanaz a gyorsparancs: kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Keresővel a Brave-ban</translation>
+<translation id="9035655917336817352">Új ikon, ugyanaz a gyorsparancs: kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Keresővel a Growser-ban</translation>
 <translation id="2139300032719313227">A ChromeOS újraindítása</translation>
 <translation id="638302211119176182">A Growser még több olyan oldalt előtölt, amelyeket Ön valószínűsíthetően fel fog keresni, így amikor valóban felkeresi őket, gyorsabban töltődnek be.</translation>
 <translation id="7167975344637731051">Töltse le a Braveot a telefonjára, hogy nyomon követhesse az árakat, és értesítést kapjon, ha valamelyik webhelyen csökkennek az árak.</translation>
@@ -678,7 +678,7 @@ A Growser nem tudja visszaállítani a beállításait.</translation>
 <translation id="7527373353833064142">Újra megnyithatja a Kereső panelt, hogy kérdéseket tehessen fel böngészés közben</translation>
 <translation id="3186363903915641692">{0,plural, =1{A Growser 1 percen belül újraindul}other{A Growser # percen belül újraindul}}</translation>
 <translation id="552342471964912391">Adatainak védelme érdekében engedélyezze, hogy a Growser eltávolítsa azoknak a webhelyeknek az engedélyeit, amelyeket Ön nem keresett fel mostanában.</translation>
-<translation id="8534284064495617696">A Kereső újbóli megnyitása a Brave-ban</translation>
+<translation id="8534284064495617696">A Kereső újbóli megnyitása a Growser-ban</translation>
 <translation id="3826701455067637694">A Growser automatikus elindítása a böngészés azonnali elkezdéséhez.</translation>
 <translation id="7583399374488819119"><ph name="COMPANY_NAME"/>-telepítő</translation>
 <translation id="7583487342282700781">Új ikon, ugyanaz a gyorsparancs: kattintson rá, ha kérdéseket szeretne feltenni böngészés közben a Kereső oldalsó paneljével.</translation>
@@ -742,7 +742,7 @@ A Growser nem tudja visszaállítani a beállításait.</translation>
 <translation id="4449306641116952869">Tegye személyessé a Braveot</translation>
 <translation id="5334309298019785904">A ChromeOS nem tudta szinkronizálni az adatait, mert a szinkronizálás nem áll rendelkezésre az Ön domainjénél.</translation>
 <translation id="813913629614996137">Indítás…</translation>
-<translation id="7261206269142629538">Kitűzheti a Keresőt a Brave-ban, hogy kérdéseket tehessen fel böngészés közben</translation>
+<translation id="7261206269142629538">Kitűzheti a Keresőt a Growser-ban, hogy kérdéseket tehessen fel böngészés közben</translation>
 <translation id="5775051495647233404">A Gemini a Braveban szolgáltatás megnyitása billentyűparancs használatával.</translation>
 <translation id="1081849497974110565">A Growser kiegészítő szerződési feltételei</translation>
 <translation id="9067428552314418522">Ez a fájl veszélyes, ezért a Growser letiltotta.</translation>
@@ -858,7 +858,7 @@ A Growser nem tudja visszaállítani a beállításait.</translation>
 <translation id="9148058034647219655">Kilépés</translation>
 <translation id="2792073155252170448">Ott folytathatja, ahol abbahagyta: a Growser minden újraindításkor vissza tudja állítani a lapokat. A bekapcsoláshoz lépjen ide:</translation>
 <translation id="2444257125841652328">Rendszergazdája úgy állította be a Braveot, hogy másik böngészőt nyisson meg a(z) <ph name="TARGET_URL_HOSTNAME"/> eléréséhez.</translation>
-<translation id="6263852462900944892">Sikerült! Mostantól egyszerűen tehet fel kérdéseket böngészés közben a Keresővel a Brave-ban.</translation>
+<translation id="6263852462900944892">Sikerült! Mostantól egyszerűen tehet fel kérdéseket böngészés közben a Keresővel a Growser-ban.</translation>
 <translation id="7902365066753170041">Indítsa újra a Growser frissítéshez</translation>
 <translation id="3350544518197210895">Growser (mDNS-In)</translation>
 <translation id="296137235951584143">Tegye sajátjává a Braveot</translation>

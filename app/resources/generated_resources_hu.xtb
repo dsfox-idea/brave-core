@@ -273,7 +273,7 @@ Jelszavait bármikor ellenőrizheti itt: <ph name="GOOGLE_PASSWORD_MANAGER"/>.</
 <translation id="121586831132481915">Lapok automatikus kibontásának kikapcsolása</translation>
 <translation id="1216542092748365687">Ujjlenyomat eltávolítása</translation>
 <translation id="1216628023580643945">Nevezze el a képességet</translation>
-<translation id="6447656469576680297">Továbbra is használhatja a Gemini a Brave-ban szolgáltatást, de az a továbbiakban nem fogja megtalálni és hivatkozni az Ön szervezete által kezelt információkat. Előfordulhat, hogy a csevegési előzmények nem kerülnek átvitelre.</translation>
+<translation id="6447656469576680297">Továbbra is használhatja a Gemini a Growser-ban szolgáltatást, de az a továbbiakban nem fogja megtalálni és hivatkozni az Ön szervezete által kezelt információkat. Előfordulhat, hogy a csevegési előzmények nem kerülnek átvitelre.</translation>
 <translation id="1216891999012841486">További információ a sikertelen frissítést okozó hibák kijavításáról</translation>
 <translation id="1217117837721346030">Gyanús fájl letöltése</translation>
 <translation id="1217437913373100941">Új lap itt: <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Jelszavait bármikor ellenőrizheti itt: <ph name="GOOGLE_PASSWORD_MANAGER"/>.</
 <translation id="7823526956728613125">A Keresési szolgáltatások és a Growser Workspace-alkalmazások (például a Google Drive) közötti kapcsolat kezelése</translation>
 <translation id="1274997165432133392">Cookie-k és egyéb webhelyadatok</translation>
 <translation id="1277020343994096713">Hozzon létre új, a jelenlegitől eltérő PIN-kódot.</translation>
-<translation id="8544788888447489940">Megtekintés a Brave Jelszókezelőben</translation>
+<translation id="8544788888447489940">Megtekintés a Growser Jelszókezelőben</translation>
 <translation id="1279024913354609713">Tiltás</translation>
 <translation id="127946606521051357">Egy közeli eszköz megosztást végez</translation>
 <translation id="1280332775949918163">Ablak elhúzása</translation>
@@ -812,7 +812,7 @@ Jelszavait bármikor ellenőrizheti itt: <ph name="GOOGLE_PASSWORD_MANAGER"/>.</
 <translation id="1703666494654169921">A webhelyek nem használhatnak virtuálisvalóság-eszközöket és -adatokat</translation>
 <translation id="1704097193565924901">Átalakítás nagy kezdőbetűssé</translation>
 <translation id="1704230497453185209">A webhelyek nem játszhatnak le hangokat</translation>
-<translation id="127406386923401584">Sem a Geminivel folytatott beszélgetéseit, sem a <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-adatait<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nem ellenőrizzük és nem használjuk fel generatív AI-modellek betanítására. A Gemini egy mesterséges intelligencia, amely hibázhat.</translation>
+<translation id="127406386923401584">Sem a Geminivel folytatott beszélgetéseit, sem a <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-adatait<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nem ellenőrizzük és nem használjuk fel generatív AI-modellek betanítására. A Gemini egy mesterséges intelligencia, amely hibázhat.</translation>
 <translation id="2330259386430751078">A fent kiválasztott adatok mellett a rendszer elküldi a Growser és az
     operációs rendszer verziószámát, a Cast beállításait, a tükrözési
     teljesítmény statisztikáit és a kommunikációs csatorna diagnosztikai
@@ -1007,7 +1007,7 @@ Jelszavait bármikor ellenőrizheti itt: <ph name="GOOGLE_PASSWORD_MANAGER"/>.</
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/>-eszköze naprakész</translation>
 <translation id="5369933703006241908">A jelszó módosítása során a jelszóoldalakról származó tartalmakat és a kapcsolódó információkat a rendszer elküldi a Growser-nak, és emberek is ellenőrizhetik őket a funkció minőségének javítása érdekében.</translation>
 <translation id="1873513359268939357">Outlook naptár</translation>
-<translation id="2304359980991516846">Szervezete frissítette a házirendeket, és megköveteli a Brave újraindítását, hogy Ön továbbra is használhassa a Gemini Enterprise-t a Brave-ban</translation>
+<translation id="2304359980991516846">Szervezete frissítette a házirendeket, és megköveteli a Growser újraindítását, hogy Ön továbbra is használhassa a Gemini Enterprise-t a Growser-ban</translation>
 <translation id="1873920700418191231">Engedélyek újbóli megadása a következő számára: <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Megjeleníthetnek bármilyen hirdetést</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Lap áthelyezése másik ablakba}other{Lapok áthelyezése másik ablakba}}</translation>
@@ -1894,7 +1894,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="2642206811783203764">Mindig engedélyezve itt: <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Ha a Growser nyilvános adatvédelmi incidenst észlel az egyik jelszavával kapcsolatban, akkor a bejelentkezéskor felajánlhatja Önnek, hogy módosítsa a jelszavát</translation>
 <translation id="2643698698624765890">Bővítményeit az Ablak menü Bővítmények elemére kattintva kezelheti.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson.<ph name="END_BOLD"/> A Brave felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson.<ph name="END_BOLD"/> A Growser felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja.</translation>
 <translation id="2643967675101729581">Befejező dátum:</translation>
 <translation id="2645047101481282803">Az eszközét a következő kezeli: <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">Az aktuális lap átküldése folyamatban van ide: <ph name="DEVICE_NAME"/></translation>
@@ -2074,7 +2074,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson. A Brave felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja. A szervezete adatai biztonságban maradnak, és megőrzik privát jellegüket. Nem használjuk fel őket a generatív AI-modellek továbbfejlesztésére.</translation>
+<translation id="7371375370368819746">A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson. A Growser felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja. A szervezete adatai biztonságban maradnak, és megőrzik privát jellegüket. Nem használjuk fel őket a generatív AI-modellek továbbfejlesztésére.</translation>
 <translation id="2790112944253231361">Módosította ezt a lapot</translation>
 <translation id="2791529110887957050">A Linux eltávolítása</translation>
 <translation id="8362529892310367860">Kapcsolja be a Growser-szinkronizálást a telefonján nemrég megnyitott Growser-lapok megtekintéséhez</translation>
@@ -2582,7 +2582,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="3223531857777746191">Visszaállítás gomb</translation>
 <translation id="8378133444807140108">A Growser csak azt fogja látni, ami Önnek is látható</translation>
 <translation id="3225084153129302039">Alapértelmezett lila avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson.<ph name="END_BOLD_1"/> A Brave felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja. <ph name="BEGIN_BOLD_2"/>A szervezete adatai biztonságban maradnak, és megőrzik privát jellegüket.<ph name="END_BOLD_2"/> Nem használjuk fel őket a generatív AI-modellek továbbfejlesztésére.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson.<ph name="END_BOLD_1"/> A Growser felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja. <ph name="BEGIN_BOLD_2"/>A szervezete adatai biztonságban maradnak, és megőrzik privát jellegüket.<ph name="END_BOLD_2"/> Nem használjuk fel őket a generatív AI-modellek továbbfejlesztésére.</translation>
 <translation id="3226249862705569834">Használatban lévő érzékelők</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Javítás…</translation>
@@ -2590,7 +2590,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="3229254977651514276">Ellenőrizze a dátumot</translation>
 <translation id="3230539834943294477">Súgócikkek megtekintése vagy eszköztámogatás keresése</translation>
 <translation id="3232168089952388105">Megosztja a szükséges információkat az eszközéről?</translation>
-<translation id="3490712790020660520">A Brave-készségek galériája jelenleg nem támogatott a Gemini Enterprise szolgáltatásban. A Gemini Enterprise alkalmazásban továbbra is létrehozhat készségeket, és felfedezheti a szervezete által kezelteket.</translation>
+<translation id="3490712790020660520">A Growser-készségek galériája jelenleg nem támogatott a Gemini Enterprise szolgáltatásban. A Gemini Enterprise alkalmazásban továbbra is létrehozhat készségeket, és felfedezheti a szervezete által kezelteket.</translation>
 <translation id="323251815203765852">Kreatív</translation>
 <translation id="323262942975422760">További lehetőségek a(z) <ph name="ENTITY_INSTANCE_LABEL"/> (<ph name="ENTITY_INSTANCE_SUBLABEL"/>) szerkesztésére vagy törlésére</translation>
 <translation id="3232754137068452469">Internetes alkalmazás</translation>
@@ -2789,7 +2789,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="3402255108239926910">Válasszon avatart</translation>
 <translation id="3402276740728396499">Megjelenítés halmozva</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">A Brave-készségek galériája jelenleg nem támogatott a Gemini Enterprise szolgáltatásban. A <ph name="BEGIN_LINK"/>Gemini Enterprise alkalmazásban<ph name="END_LINK"/> továbbra is létrehozhat készségeket, és felfedezheti a szervezete által kezelteket.</translation>
+<translation id="8464186600946423034">A Growser-készségek galériája jelenleg nem támogatott a Gemini Enterprise szolgáltatásban. A <ph name="BEGIN_LINK"/>Gemini Enterprise alkalmazásban<ph name="END_LINK"/> továbbra is létrehozhat készségeket, és felfedezheti a szervezete által kezelteket.</translation>
 <translation id="3404065873681873169">Ehhez a webhelyhez nincsenek mentve jelszavak</translation>
 <translation id="3405664148539009465">Betűtípusok testreszabása</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3231,7 +3231,7 @@ Ha kezelni szeretné a fiók beállításait, telepítse eszközére a Family Li
 <translation id="3748424433435232460">A fiókhoz már tartozik mentett jelszó ezen az eszközön</translation>
 <translation id="3748466028423001972">Csere az alsó nézettel</translation>
 <translation id="3748706263662799310">Programhiba bejelentése</translation>
-<translation id="7788008975628811486">A rendszer elküldi a Brave-nak az Ön által megnyitott oldal tartalmát és URL-jét, valamint a kiemelt szöveget, hogy magyarázatot generáljon</translation>
+<translation id="7788008975628811486">A rendszer elküldi a Growser-nak az Ön által megnyitott oldal tartalmát és URL-jét, valamint a kiemelt szöveget, hogy magyarázatot generáljon</translation>
 <translation id="3752115502500640407">A(z) <ph name="WEBSITE"/> webhelyhez tartozó jelszó megosztása</translation>
 <translation id="3753412199586870466">Oldalsó panel megnyitása</translation>
 <translation id="3753585830134123417">Átméretezett ablakok balra</translation>
@@ -3723,7 +3723,7 @@ Elindítja a következőt: <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="4193575319002689239">Kártyák megjelenítése</translation>
 <translation id="4195643157523330669">Megnyitás új lapon</translation>
 <translation id="4195814663415092787">Folytatás ott, ahol abbahagyta</translation>
-<translation id="8801577255132169925">Sem a Geminivel folytatott beszélgetéseit, sem a <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-adatait<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nem ellenőrizzük és nem használjuk fel generatív AI-modellek betanítására. A Gemini egy mesterséges intelligencia, amely hibázhat. Előfordulhat, hogy egyes tartalmak nem mindenki számára megfelelők.</translation>
+<translation id="8801577255132169925">Sem a Geminivel folytatott beszélgetéseit, sem a <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-adatait<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nem ellenőrizzük és nem használjuk fel generatív AI-modellek betanítására. A Gemini egy mesterséges intelligencia, amely hibázhat. Előfordulhat, hogy egyes tartalmak nem mindenki számára megfelelők.</translation>
 <translation id="4198268995694216131">További webhelyek</translation>
 <translation id="4200609364258658652">Videóképkocka másolása</translation>
 <translation id="4200689466366162458">Egyéni szavak</translation>
@@ -5875,7 +5875,7 @@ Győződjön meg arról, hogy nem ad ki bizalmas adatokat.</translation>
 <translation id="6135826623269483856">Nem kezelhetnek ablakokat az összes képernyőn</translation>
 <translation id="6136287496450963112">Biztonsági kulcsát nem védi PIN-kód. Ujjlenyomatok kezeléséhez előbb hozzon létre PIN-kódot.</translation>
 <translation id="6136637346277431354">Lapok és egyebek hozzáadása</translation>
-<translation id="94176528424013246">A Gemini Enterprise a Brave-ban a szervezeti házirendek miatt nem áll rendelkezésre.</translation>
+<translation id="94176528424013246">A Gemini Enterprise a Growser-ban a szervezeti házirendek miatt nem áll rendelkezésre.</translation>
 <translation id="6140948187512243695">Részletek megjelenítése</translation>
 <translation id="6141988275892716286">Letöltés megerősítése</translation>
 <translation id="6142784636114866877">Lapok kibontása (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6916,7 +6916,7 @@ Győződjön meg arról, hogy nem ad ki bizalmas adatokat.</translation>
 <translation id="7015135594296285641">Bővítmények engedélyezése</translation>
 <translation id="7017219178341817193">Új oldal hozzáadása</translation>
 <translation id="7017354871202642555">A mód beállítása már nem lehetséges, miután beállította az ablakot.</translation>
-<translation id="970734504203886564">A váltáshoz újra kell indítani a Brave-ot.</translation>
+<translation id="970734504203886564">A váltáshoz újra kell indítani a Growser-ot.</translation>
 <translation id="7020810150082302220">Az alapértelmezett böngésző megváltozott</translation>
 <translation id="7020961208013161090">Bővítmények és készségek</translation>
 <translation id="7021524108486027008">Eszközeit, szerkesztőit és IDE-jeit a vállalkozása által kezelt környezetben futtathatja <ph name="DEVICE_TYPE"/> eszközén.</translation>
@@ -7885,7 +7885,7 @@ Ide tartozhatnak a telepített szoftverekkel, valamint a fájlokkal, a böngész
 <translation id="7876243839304621966">Összes eltávolítása</translation>
 <translation id="7877212753140190672">Kérdés erről a képről</translation>
 <translation id="7877451762676714207">Ismeretlen szerverhiba. Kérjük, próbálja újra, vagy lépjen kapcsolatba a szerver rendszergazdájával.</translation>
-<translation id="175938609412326877">A Gemini Enterprise nem áll rendelkezésre a Gemini a Brave-ban szolgáltatáshoz</translation>
+<translation id="175938609412326877">A Gemini Enterprise nem áll rendelkezésre a Gemini a Growser-ban szolgáltatáshoz</translation>
 <translation id="7879172417209159252">A bővítmény nem használható</translation>
 <translation id="7879631849810108578">Billentyűparancs beállítva: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Újraindításkor törlődnek a helyi adatok</translation>
@@ -8011,7 +8011,7 @@ Ide tartozhatnak a telepített szoftverekkel, valamint a fájlokkal, a böngész
 <translation id="797394244396603170">Válassza ki azt az eszközt, amellyel fájlokat szeretne megosztani</translation>
 <translation id="7974713334845253259">Alapértelmezett szín</translation>
 <translation id="7977029776654598145">Használatkor</translation>
-<translation id="2029785730697769117">A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson. A Brave felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja.</translation>
+<translation id="2029785730697769117">A lapok meg lesznek osztva, hogy relevánsabb válaszokat kaphasson. A Growser felhasználja a megosztott lapok tartalmát és URL-jét. Az aktuális lap meg lesz osztva az új csevegésekben. Ezt a beállítást bármikor módosíthatja.</translation>
 <translation id="7978412674231730200">Privát kulcs</translation>
 <translation id="6417033266065686942">Ezzel kijelentkezik Growser-fiókjaiból. Könyvjelzőinek, előzményeinek, jelszavainak és egyéb adatainak szinkronizálása megszűnik.</translation>
 <translation id="7980066177668669492">Base64-kódolású ASCII, több tanúsítvány</translation>
@@ -8110,7 +8110,7 @@ A kulcsfájlt tartsa biztonságos helyen. Szüksége lesz rá ahhoz, hogy új ve
 <translation id="8050191834453426339">Igazolás újra</translation>
 <translation id="8051193500142930381">A kamerát igénylő funkciók nem működnek majd</translation>
 <translation id="8052218774860457016">Böngészőszinkronizálás kezelése</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>A Brave Feltételei<ph name="END_LINK1"/> és <ph name="BEGIN_LINK2"/>A Gemini-appok adatvédelmi közleménye<ph name="END_LINK2"/> érvényes.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>A Growser Feltételei<ph name="END_LINK1"/> és <ph name="BEGIN_LINK2"/>A Gemini-appok adatvédelmi közleménye<ph name="END_LINK2"/> érvényes.</translation>
 <translation id="8052898407431791827">Vágólapra másolva</translation>
 <translation id="8052944601017749068">Importálás ide: <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Az oldal újratöltése</translation>

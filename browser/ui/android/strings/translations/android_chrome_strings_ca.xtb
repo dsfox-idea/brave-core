@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">No proposis traduir aquests llocs web</translation>
 <translation id="1143193470214071120">Tanca una finestra o gestiona les finestres</translation>
 <translation id="1143486892058798649">Desa l'enllaç com a…</translation>
-<translation id="738393714577080438">Desa les contrasenyes a Brave</translation>
+<translation id="738393714577080438">Desa les contrasenyes a Growser</translation>
 <translation id="1149725087019908252">S'està analitzant <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> s'obrirà a Growser. En continuar, acceptes les <ph name="BEGIN_LINK1"/>condicions del servei de Growser<ph name="END_LINK1"/> i les <ph name="BEGIN_LINK2"/>condicions del servei addicionals de Growser i Chrome OS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">No tens cap contrasenya desada al gestor de contrasenyes de Growser.</translation>
@@ -163,7 +163,7 @@ Només les persones que sàpiguen la teva frase de contrasenya podran llegir les
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, pestanya de compartició</translation>
 <translation id="1601378265092360672">Les dades de navegació inclouen l'historial de navegació, les galetes i altres dades de llocs web, les imatges i els fitxers desats a la memòria cau, i les pestanyes obertes</translation>
 <translation id="1851107663393500801">Quan l'opció està activada, utilitza i desa les dades al teu Compte de Growser. Quan està desactivada, les dades només es desen en aquest dispositiu.</translation>
-<translation id="7206159703314941733">Et donem la benvinguda a Brave, el navegador més segur del món</translation>
+<translation id="7206159703314941733">Et donem la benvinguda a Growser, el navegador més segur del món</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Suprimeix 1 element seleccionat}other{Suprimeix # elements seleccionats}}</translation>
 <translation id="1639239467298939599">S'està carregant</translation>
 <translation id="1641113438599504367">Navegació segura</translation>
@@ -294,7 +294,7 @@ Només les persones que sàpiguen la teva frase de contrasenya podran llegir les
 <translation id="2190355936436201913">(buit)</translation>
 <translation id="219283042927675668">Pestanyes al grup</translation>
 <translation id="2194856509914051091">Aspectes que cal tenir en compte</translation>
-<translation id="3842811252050200766">Obtén la seguretat més efectiva de Brave</translation>
+<translation id="3842811252050200766">Obtén la seguretat més efectiva de Growser</translation>
 <translation id="2196695604589508993">Obre l'historial</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, pestanya de compartició fixada</translation>
 <translation id="22091350895006575">Afegeix un nom d'usuari</translation>
@@ -798,7 +798,7 @@ Només les persones que sàpiguen la teva frase de contrasenya podran llegir les
 <translation id="6553929648301062677">La teva organització, <ph name="MANAGED_DOMAIN"/>, gestiona el compte en què estàs iniciant la sessió i com es pot utilitzar Growser. L'administrador pot configurar o restringir determinades funcions.</translation>
 <translation id="4285498937028063278">No fixis</translation>
 <translation id="4285846616383034558">Galetes, memòria cau i altres dades dels llocs web</translation>
-<translation id="1221676301856788957">El motor de cerca que has triat s'utilitzarà de manera predeterminada a Brave</translation>
+<translation id="1221676301856788957">El motor de cerca que has triat s'utilitzarà de manera predeterminada a Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Activa el bloqueig de pantalla a la configuració d'Android<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">del teu telèfon</translation>
 <translation id="6832281010376434074">Les extensions estan desades al teu Compte de Growser, però les dades que han desat només en aquest dispositiu es poden suprimir</translation>
@@ -878,7 +878,7 @@ Només les persones que sàpiguen la teva frase de contrasenya podran llegir les
 <translation id="4585751637295612750">Obre una pestanya nova per afegir-ho a la pregunta</translation>
 <translation id="4585793705637313973">Edita la pàgina</translation>
 <translation id="4587589328781138893">Llocs web</translation>
-<translation id="248909535888660225">Brave té una barra d'eines inferior nova, dissenyada per a la teva comoditat. Pots tornar a canviar-ho en qualsevol moment a la <ph name="BEGIN_LINK"/>configuració<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Growser té una barra d'eines inferior nova, dissenyada per a la teva comoditat. Pots tornar a canviar-ho en qualsevol moment a la <ph name="BEGIN_LINK"/>configuració<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Aquesta pàgina sense connexió és del dia <ph name="CREATION_TIME"/> i pot ser diferent de la versió en línia.</translation>
 <translation id="4595237294768457124">Obre una pàgina Pestanya nova</translation>
 <translation id="4595276580892809760">Adjunta imatges de la galeria</translation>
@@ -1238,7 +1238,7 @@ Només les persones que sàpiguen la teva frase de contrasenya podran llegir les
 <translation id="4726571606794511368">Si Growser també és el teu motor de cerca predeterminat, veuràs suggeriments millors i més rellevants per al context</translation>
 <translation id="6104768972315313991">Codi QR generat</translation>
 <translation id="610630277578876674">Obre ràpidament enllaços dels missatges i més</translation>
-<translation id="1938645193923819024">D'acord amb una llei de la teva regió, has de triar un motor de cerca per a Brave</translation>
+<translation id="1938645193923819024">D'acord amb una llei de la teva regió, has de triar un motor de cerca per a Growser</translation>
 <translation id="6112702117600201073">S'està actualitzant la pàgina</translation>
 <translation id="612221930823678863">URL amb <ph name="QUERY"/> en el lloc de la consulta</translation>
 <translation id="6122831415929794347">Vols desactivar Navegació segura?</translation>
@@ -1582,7 +1582,7 @@ Per canviar aquesta opció de configuració, <ph name="BEGIN_LINK"/>suprimeix le
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, pestanya de compartició fixada seleccionada</translation>
 <translation id="7311244614769792472">No s'ha trobat cap resultat</translation>
 <translation id="7314734791127433392">No es poden comprovar les contrasenyes</translation>
-<translation id="4772371993855445159">Brave té un nou disseny, creat per a la teva comoditat. Pots tornar a canviar-ho en qualsevol moment a la <ph name="BEGIN_LINK"/>configuració<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Growser té un nou disseny, creat per a la teva comoditat. Pots tornar a canviar-ho en qualsevol moment a la <ph name="BEGIN_LINK"/>configuració<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Envia una sol·licitud Do Not Track</translation>
 <translation id="7333041109965360609">Has cancel·lat la subscripció a les notificacions</translation>
 <translation id="7335766481146072567">Prem Continua</translation>
@@ -1921,7 +1921,7 @@ Per canviar aquesta opció de configuració, <ph name="BEGIN_LINK"/>suprimeix le
 <translation id="8570677896027847510">El fitxer no es pot baixar de manera segura</translation>
 <translation id="8571213806525832805">4 darreres setmanes</translation>
 <translation id="8580435650274205305">Data de caducitat, obligatòria</translation>
-<translation id="4225342398716799895">Emporta't Brave amb tu</translation>
+<translation id="4225342398716799895">Emporta't Growser amb tu</translation>
 <translation id="8585103689515290060">Serveis d'emplenament automàtic</translation>
 <translation id="3154071202318585486">Toca per suprimir les dades de navegació a Growser</translation>
 <translation id="859046281437143747">Fes un seguiment del preu des del botó Més opcions</translation>
@@ -1974,7 +1974,7 @@ Per canviar aquesta opció de configuració, <ph name="BEGIN_LINK"/>suprimeix le
 <translation id="8803526663383843427">Quan està activada</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{L'element s'ha desat al teu Compte de Growser, <ph name="ACCOUNT_EMAIL"/>.}other{Els elements s'han desat al teu Compte de Growser, <ph name="ACCOUNT_EMAIL"/>.}}</translation>
 <translation id="8804742093141782941">Conserva el grup</translation>
-<translation id="6178101000321348499">Ves a la configuració de Brave</translation>
+<translation id="6178101000321348499">Ves a la configuració de Growser</translation>
 <translation id="8812260976093120287">En alguns llocs web, pots fer servir el teu dispositiu per pagar amb les aplicacions de pagament anteriors admeses.</translation>
 <translation id="8816556050903368450">Inclòs l'enllaç: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">El contingut de la pestanya de previsualització no es pot veure.</translation>
@@ -2138,7 +2138,7 @@ Per canviar aquesta opció de configuració, <ph name="BEGIN_LINK"/>suprimeix le
 <translation id="4387073100687705486">Mode d'incògnit bloquejat</translation>
 <translation id="8224394968561330811">Bloqueja les teves pestanyes d'incògnit</translation>
 <translation id="424731118689975449">Protegeix les teves pestanyes d'incògnit</translation>
-<translation id="7835353451378309821">Activa l'opció Bloqueja les pestanyes d'incògnit quan tanquis Brave</translation>
+<translation id="7835353451378309821">Activa l'opció Bloqueja les pestanyes d'incògnit quan tanquis Growser</translation>
 <translation id="4167670741834902166">Nova pestanya d'incògnit</translation>
 <translation id="5760418762676108038">Nova finestra d'incògnit</translation>
 <translation id="8120164982795455341">Nova pestanya d'incògnit</translation>

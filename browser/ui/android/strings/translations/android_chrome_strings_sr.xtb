@@ -41,7 +41,7 @@
 <translation id="1142732900304639782">Не нуди превод ових сајтова</translation>
 <translation id="1143193470214071120">Затворите прозор или управљајте прозорима</translation>
 <translation id="1143486892058798649">Сачувај линк као…</translation>
-<translation id="738393714577080438">Чувајте лозинке у Brave-у</translation>
+<translation id="738393714577080438">Чувајте лозинке у Growser-у</translation>
 <translation id="1149725087019908252">Скенира се <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> ће се отворити у Growser-у. Ако наставите, прихватате <ph name="BEGIN_LINK1"/>Growser услове коришћења услуге<ph name="END_LINK1"/> и <ph name="BEGIN_LINK2"/>додатне услове коришћења услуге за Growser и Growser ОС<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Нисте сачували ниједну лозинку у Growser менаџеру лозинки.</translation>
@@ -167,7 +167,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, картица за дељење</translation>
 <translation id="1601378265092360672">Подаци прегледања обухватају историју прегледања, колачиће и друге податке о сајтовима, кеширане слике и фајлове и отворене картице</translation>
 <translation id="1851107663393500801">Када је укључено, користите и чувајте податке на Growser налогу. Када је искључено, подаци се чувају само на овом уређају.</translation>
-<translation id="7206159703314941733">Добро дошли у Brave, најбезбеднији прегледач на свету</translation>
+<translation id="7206159703314941733">Добро дошли у Growser, најбезбеднији прегледач на свету</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Уклони 1 изабрану ставку}one{Уклони # изабрану ставку}few{Уклони # изабране ставке}other{Уклони # изабраних ставки}}</translation>
 <translation id="1639239467298939599">Учитава се</translation>
 <translation id="1641113438599504367">Безбедно прегледање</translation>
@@ -304,7 +304,7 @@
 <translation id="2190355936436201913">(празно)</translation>
 <translation id="219283042927675668">Картице у групи</translation>
 <translation id="2194856509914051091">Шта треба имати у виду</translation>
-<translation id="3842811252050200766">Набавите најјачу заштиту у Brave-у</translation>
+<translation id="3842811252050200766">Набавите најјачу заштиту у Growser-у</translation>
 <translation id="2196695604589508993">Отвори историју</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, закачена картица за дељење</translation>
 <translation id="22091350895006575">Додај корисничко име</translation>
@@ -832,7 +832,7 @@
 <translation id="2228077448589249209"><ph name="TAB_TITLE"/>, картица без архивирања у режиму слике у слици</translation>
 <translation id="4285498937028063278">Откачи</translation>
 <translation id="4285846616383034558">Колачићи, кеш и други подаци о сајтовима</translation>
-<translation id="1221676301856788957">Претраживач који сте изабрали користиће се као подразумевани у Brave-у</translation>
+<translation id="1221676301856788957">Претраживач који сте изабрали користиће се као подразумевани у Growser-у</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Укључите откључавање екрана у Android подешавањима<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">телефона</translation>
 <translation id="6832281010376434074">Додаци су сачувани на Growser налогу, али сви подаци који су сачувани само на овом уређају могу да се избришу.</translation>
@@ -916,7 +916,7 @@ Growser налог можда има друге облике историје п
 <translation id="4585751637295612750">Отворите нову картицу да бисте је додали у питање</translation>
 <translation id="4585793705637313973">Измени страницу</translation>
 <translation id="4587589328781138893">Сајтови</translation>
-<translation id="248909535888660225">Brave има нову доњу траку с алаткама, направљену ради практичности. Увек можете да се вратите на претходну у <ph name="BEGIN_LINK"/>подешавањима<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Growser има нову доњу траку с алаткама, направљену ради практичности. Увек можете да се вратите на претходну у <ph name="BEGIN_LINK"/>подешавањима<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Ова офлајн страница је од <ph name="CREATION_TIME"/> и може да се разликује од онлајн верзије.</translation>
 <translation id="4595237294768457124">Отворите страницу нове картице</translation>
 <translation id="4595276580892809760">Приложите слике из галерије</translation>
@@ -1290,7 +1290,7 @@ Growser налог можда има друге облике историје п
 <translation id="4726571606794511368">Ако вам је Growser и подразумевани претраживач, видећете боље, контекстуално релевантне предлоге</translation>
 <translation id="6104768972315313991">Генерисани QR кôд</translation>
 <translation id="610630277578876674">Брзо отварајте линкове у порукама и друго</translation>
-<translation id="1938645193923819024">На основу закона у вашем региону, треба да одаберете претраживач за Brave</translation>
+<translation id="1938645193923819024">На основу закона у вашем региону, треба да одаберете претраживач за Growser</translation>
 <translation id="6112702117600201073">Освежавање странице</translation>
 <translation id="612221930823678863">URL са упитом <ph name="QUERY"/> уместо упита</translation>
 <translation id="6122831415929794347">Желите да искључите Безбедносно прегледање?</translation>
@@ -1650,7 +1650,7 @@ Growser налог можда има друге облике историје п
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, изабрана закачена картица за дељење</translation>
 <translation id="7311244614769792472">Није пронађен ниједан резултат</translation>
 <translation id="7314734791127433392">Провера лозинки није успела</translation>
-<translation id="4772371993855445159">Brave има нов изглед, направљен ради практичности. Увек можете да се вратите на претходну у <ph name="BEGIN_LINK"/>подешавањима<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Growser има нов изглед, направљен ради практичности. Увек можете да се вратите на претходну у <ph name="BEGIN_LINK"/>подешавањима<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Пошаљите захтев „Do Not Track“</translation>
 <translation id="7333041109965360609">Пријава за обавештења је отказана</translation>
 <translation id="7335766481146072567">Притисните Настави</translation>
@@ -2000,7 +2000,7 @@ Growser налог можда има друге облике историје п
 <translation id="8570677896027847510">Фајл не може да се безбедно преузме</translation>
 <translation id="8571213806525832805">Последње 4 недеље</translation>
 <translation id="8580435650274205305">Датум истека, обавезно</translation>
-<translation id="4225342398716799895">Понесите Brave са собом</translation>
+<translation id="4225342398716799895">Понесите Growser са собом</translation>
 <translation id="8585103689515290060">Услуге аутоматског попуњавања</translation>
 <translation id="3154071202318585486">Додирните да бисте избрисали податке прегледања у Growser-у</translation>
 <translation id="859046281437143747">Пратите цену помоћу дугмета Још опција</translation>
@@ -2017,7 +2017,7 @@ Growser налог можда има друге облике историје п
 <translation id="8635399646025169806">Желите да задржите групу картица?</translation>
 <translation id="8636825310635137004">Да би вам картице биле доступне на другим уређајима, укључите синхронизацију.</translation>
 <translation id="8639963783467694461">Подешавања Аутоматског попуњавања</translation>
-<translation id="7835353451378309821">Укључите Закључај картице без архивирања када напустите Brave</translation>
+<translation id="7835353451378309821">Укључите Закључај картице без архивирања када напустите Growser</translation>
 <translation id="49676264367716663">Gemini-ју треба дозвола за коришћење Growser-а</translation>
 <translation id="8653883575875371543">Прикажи Gemini на траци с алаткама</translation>
 <translation id="8662474268934425487">Пријавите се на <ph name="SITE_ETLD_PLUS_ONE"/></translation>
@@ -2055,7 +2055,7 @@ Growser налог можда има друге облике историје п
 <translation id="8803526663383843427">Када је укључено</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Ставка је сачувана на Growser налогу, <ph name="ACCOUNT_EMAIL"/>.}one{Ставке су сачуване на Growser налогу, <ph name="ACCOUNT_EMAIL"/>}few{Ставке су сачуване на Growser налогу, <ph name="ACCOUNT_EMAIL"/>}other{Ставке су сачуване на Growser налогу, <ph name="ACCOUNT_EMAIL"/>}}</translation>
 <translation id="8804742093141782941">Задржи групу</translation>
-<translation id="6178101000321348499">Идите у подешавања Brave-а</translation>
+<translation id="6178101000321348499">Идите у подешавања Growser-а</translation>
 <translation id="8812260976093120287">На неким веб-сајтовима можете да плаћате помоћу претходно наведених подржаних апликација за плаћање на уређају.</translation>
 <translation id="8816556050903368450">Линк за увршћивање: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Садржај картице за преглед не може да се види.</translation>

@@ -273,7 +273,7 @@ Comprova les contrasenyes sempre que vulguis al <ph name="GOOGLE_PASSWORD_MANAGE
 <translation id="121586831132481915">Desactiva l'expansió automàtica de les pestanyes</translation>
 <translation id="1216542092748365687">Suprimeix una empremta digital</translation>
 <translation id="1216628023580643945">Posa un nom a l'habilitat</translation>
-<translation id="6447656469576680297">Pots continuar utilitzant Gemini a Brave, però ja no cercarà informació gestionada per la teva organització ni hi farà referència. És possible que l'historial de xats no es transfereixi.</translation>
+<translation id="6447656469576680297">Pots continuar utilitzant Gemini a Growser, però ja no cercarà informació gestionada per la teva organització ni hi farà referència. És possible que l'historial de xats no es transfereixi.</translation>
 <translation id="1216891999012841486">Més informació sobre com corregir els errors d'actualització</translation>
 <translation id="1217117837721346030">Baixa el fitxer sospitós</translation>
 <translation id="1217437913373100941">Pestanya nova a <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Comprova les contrasenyes sempre que vulguis al <ph name="GOOGLE_PASSWORD_MANAGE
 <translation id="7823526956728613125">Gestiona la connexió entre els serveis de la Cerca i les aplicacions de Growser Workspace, com ara Google Drive</translation>
 <translation id="1274997165432133392">Galetes i altres dades dels llocs web</translation>
 <translation id="1277020343994096713">Crea un altre PIN que sigui diferent del teu PIN actual</translation>
-<translation id="8544788888447489940">Mostra-ho al gestor de contrasenyes de Brave</translation>
+<translation id="8544788888447489940">Mostra-ho al gestor de contrasenyes de Growser</translation>
 <translation id="1279024913354609713">No permetis</translation>
 <translation id="127946606521051357">Hi ha un dispositiu a prop que està compartint</translation>
 <translation id="1280332775949918163">Acobla la finestra</translation>
@@ -811,7 +811,7 @@ Comprova les contrasenyes sempre que vulguis al <ph name="GOOGLE_PASSWORD_MANAGE
 <translation id="1703666494654169921">No permetis que els llocs web utilitzin dades o dispositius de realitat virtual</translation>
 <translation id="1704097193565924901">Posa en majúscula</translation>
 <translation id="1704230497453185209">No permetis que els llocs web reprodueixin so</translation>
-<translation id="127406386923401584">Ni les teves converses amb Gemini ni les teves <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dades de Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> no es revisaran ni s'utilitzaran per entrenar els models d'IA generativa. Gemini és una IA i pot cometre errors.</translation>
+<translation id="127406386923401584">Ni les teves converses amb Gemini ni les teves <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dades de Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> no es revisaran ni s'utilitzaran per entrenar els models d'IA generativa. Gemini és una IA i pot cometre errors.</translation>
 <translation id="2330259386430751078">La teva versió de Growser, la versió del sistema operatiu, la configuració de Cast, les estadístiques de rendiment de les duplicacions i els registres de diagnòstic dels canals de comunicació s'enviaran juntament amb la informació que vulguis incloure de la secció anterior. Aquests suggeriments es fan servir per diagnosticar problemes i per ajudar a millorar la funció. La informació personal que enviïs, ja sigui de manera explícita o implícita, es protegirà d'acord amb les nostres polítiques de privadesa. En enviar aquests suggeriments, acceptes que Growser els utilitzi per millorar els seus productes o serveis.</translation>
 <translation id="170825127491242914">Desa a l'emmagatzematge al núvol</translation>
 <translation id="1708291623166985230">Punt d'accés Wi‐Fi desactivat</translation>
@@ -998,7 +998,7 @@ Comprova les contrasenyes sempre que vulguis al <ph name="GOOGLE_PASSWORD_MANAGE
 <translation id="1871615898038944731">El dispositiu <ph name="DEVICE_TYPE"/> està actualitzat</translation>
 <translation id="5369933703006241908">Durant el canvi de contrasenya, el contingut de les pàgines de contrasenyes i la informació relacionada s'envien a Growser i els poden revisar persones per millorar la qualitat d'aquesta funció</translation>
 <translation id="1873513359268939357">Calendari d'Outlook</translation>
-<translation id="2304359980991516846">La teva organització ha actualitzat les polítiques i requereix que reiniciïs Brave per continuar utilitzant Gemini Enterprise a Brave</translation>
+<translation id="2304359980991516846">La teva organització ha actualitzat les polítiques i requereix que reiniciïs Growser per continuar utilitzant Gemini Enterprise a Growser</translation>
 <translation id="1873920700418191231">Torna a concedir els permisos per a <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Amb permís per mostrar qualsevol anunci</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Mou la pestanya a una altra finestra}other{Mou les pestanyes a una altra finestra}}</translation>
@@ -1883,7 +1883,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="2642206811783203764">Sempre a <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Si Growser troba que una de les teves contrasenyes s'ha fet pública a causa d'una violació de les dades, et pot oferir canviar-la quan iniciïs la sessió</translation>
 <translation id="2643698698624765890">Per gestionar les extensions, feu clic a Extensions al menú Finestra.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Les pestanyes es comparteixen per oferir-te respostes més rellevants<ph name="END_BOLD"/>. Brave utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Les pestanyes es comparteixen per oferir-te respostes més rellevants<ph name="END_BOLD"/>. Growser utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment.</translation>
 <translation id="2643967675101729581">Data de finalització:</translation>
 <translation id="2645047101481282803"><ph name="PROFILE_NAME"/> gestiona el teu dispositiu</translation>
 <translation id="2645388244376970260">S'està emetent aquesta pestanya a <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">D'acord</translation>
-<translation id="7371375370368819746">Les pestanyes es comparteixen per oferir-te respostes més rellevants. Brave utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment. Mantenim la privadesa i la seguretat de les dades de la teva organització. No s'utilitzaran per millorar els models d'IA generativa.</translation>
+<translation id="7371375370368819746">Les pestanyes es comparteixen per oferir-te respostes més rellevants. Growser utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment. Mantenim la privadesa i la seguretat de les dades de la teva organització. No s'utilitzaran per millorar els models d'IA generativa.</translation>
 <translation id="2790112944253231361">Ha canviat aquesta pestanya</translation>
 <translation id="2791529110887957050">Suprimeix Linux</translation>
 <translation id="8362529892310367860">Activa l'opció Sincronització de Growser per consultar les pestanyes de Growser més recents des del teu telèfon</translation>
@@ -2569,7 +2569,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="3223531857777746191">Botó Restableix</translation>
 <translation id="8378133444807140108">Growser només veurà el que tu vegis</translation>
 <translation id="3225084153129302039">Avatar morat predeterminat</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Les pestanyes es comparteixen per oferir-te respostes més rellevants<ph name="END_BOLD_1"/>. Brave utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment. <ph name="BEGIN_BOLD_2"/>Mantenim la privadesa i la seguretat de les dades de la teva organització<ph name="END_BOLD_2"/>. No s'utilitzaran per millorar els models d'IA generativa.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Les pestanyes es comparteixen per oferir-te respostes més rellevants<ph name="END_BOLD_1"/>. Growser utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment. <ph name="BEGIN_BOLD_2"/>Mantenim la privadesa i la seguretat de les dades de la teva organització<ph name="END_BOLD_2"/>. No s'utilitzaran per millorar els models d'IA generativa.</translation>
 <translation id="3226249862705569834">Sensors en ús</translation>
 <translation id="3227137524299004712">Micròfon</translation>
 <translation id="3227701057281907159">S'està aplicant el pedaç</translation>
@@ -2577,7 +2577,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="3229254977651514276">Comprova la data</translation>
 <translation id="3230539834943294477">Consulta els articles d'ajuda o cerca assistència per a dispositius</translation>
 <translation id="3232168089952388105">Vols compartir informació sobre el dispositiu?</translation>
-<translation id="3490712790020660520">Actualment, la galeria d'habilitats de Brave no és compatible amb Gemini Enterprise. Pots continuar creant habilitats i explorant les que gestiona la teva organització a l'aplicació Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Actualment, la galeria d'habilitats de Growser no és compatible amb Gemini Enterprise. Pots continuar creant habilitats i explorant les que gestiona la teva organització a l'aplicació Gemini Enterprise.</translation>
 <translation id="323251815203765852">Creatiu</translation>
 <translation id="323262942975422760">Més opcions per editar o suprimir <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Aplicació web</translation>
@@ -2776,7 +2776,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="3402255108239926910">Tria un avatar</translation>
 <translation id="3402276740728396499">Mostra apilat</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Actualment, la galeria d'habilitats de Brave no és compatible amb Gemini Enterprise. Pots continuar creant habilitats i explorant les que gestiona la teva organització a l‘<ph name="BEGIN_LINK"/>aplicació Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Actualment, la galeria d'habilitats de Growser no és compatible amb Gemini Enterprise. Pots continuar creant habilitats i explorant les que gestiona la teva organització a l‘<ph name="BEGIN_LINK"/>aplicació Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">No hi ha cap contrasenya desada per a aquest lloc web</translation>
 <translation id="3405664148539009465">Personalitza els tipus de lletra</translation>
 <translation id="3405763860805964263">…</translation>
@@ -3218,7 +3218,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="3748424433435232460">Ja hi ha una contrasenya d'aquest compte desada en aquest dispositiu</translation>
 <translation id="3748466028423001972">Canvia per la visualització inferior</translation>
 <translation id="3748706263662799310">Informa d'un error</translation>
-<translation id="7788008975628811486">El contingut i l'URL de la pàgina en què et trobes, així com el text marcat, s'envien a Brave per generar una explicació</translation>
+<translation id="7788008975628811486">El contingut i l'URL de la pàgina en què et trobes, així com el text marcat, s'envien a Growser per generar una explicació</translation>
 <translation id="3752115502500640407">Comparteix una còpia de la teva contrasenya per a <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Obre el tauler lateral</translation>
 <translation id="3753585830134123417">Mida de les finestres modificada per l'esquerra</translation>
@@ -3710,7 +3710,7 @@ Pots gestionar la configuració d'aquest compte instal·lant l'aplicació Family
 <translation id="4193575319002689239">Mostra les targetes</translation>
 <translation id="4195643157523330669">Obre en una pestanya nova</translation>
 <translation id="4195814663415092787">Continua des d'on ho vaig deixar</translation>
-<translation id="8801577255132169925">Ni les teves converses amb Gemini ni les teves <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dades de Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> no es revisaran ni s'utilitzaran per entrenar els models d'IA generativa. Gemini és una IA i pot cometre errors. És possible que alguns continguts no siguin adequats per a tothom.</translation>
+<translation id="8801577255132169925">Ni les teves converses amb Gemini ni les teves <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dades de Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> no es revisaran ni s'utilitzaran per entrenar els models d'IA generativa. Gemini és una IA i pot cometre errors. És possible que alguns continguts no siguin adequats per a tothom.</translation>
 <translation id="4198268995694216131">Llocs web addicionals</translation>
 <translation id="4200609364258658652">Copia&amp; el fotograma</translation>
 <translation id="4200689466366162458">Paraules personalitzades</translation>
@@ -5858,7 +5858,7 @@ Assegureu-vos que no es pugui accedir a informació sensible.</translation>
 <translation id="6135826623269483856">No tenen permís per gestionar finestres en totes les pantalles</translation>
 <translation id="6136287496450963112">La clau de seguretat no està protegida amb un PIN. Crea'n un per gestionar les empremtes digitals.</translation>
 <translation id="6136637346277431354">Afegeix pestanyes i més</translation>
-<translation id="94176528424013246">Gemini Enterprise a Brave no està disponible a causa de les polítiques de la teva organització.</translation>
+<translation id="94176528424013246">Gemini Enterprise a Growser no està disponible a causa de les polítiques de la teva organització.</translation>
 <translation id="6140948187512243695">Mostra els detalls</translation>
 <translation id="6141988275892716286">Confirma la baixada</translation>
 <translation id="6142784636114866877">Desplega les pestanyes (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6899,7 +6899,7 @@ Tens # contrasenyes més en perill. El gestor de contrasenyes de Growser recoman
 <translation id="7015135594296285641">Permet les extensions</translation>
 <translation id="7017219178341817193">Afegeix una pàgina nova</translation>
 <translation id="7017354871202642555">No es pot configurar el mode després d'haver configurat la finestra.</translation>
-<translation id="970734504203886564">Per canviar, cal reiniciar Brave.</translation>
+<translation id="970734504203886564">Per canviar, cal reiniciar Growser.</translation>
 <translation id="7020810150082302220">S'ha canviat el navegador predeterminat</translation>
 <translation id="7020961208013161090">Extensions i habilitats</translation>
 <translation id="7021524108486027008">Executa les eines, els editors i els IDE en un entorn gestionat per la teva empresa al teu dispositiu (<ph name="DEVICE_TYPE"/>).</translation>
@@ -7868,7 +7868,7 @@ que pot incloure dades del programari instal·lat, de fitxers, del navegador, de
 <translation id="7876243839304621966">Suprimeix-ho tot</translation>
 <translation id="7877212753140190672">Pregunta sobre aquesta imatge</translation>
 <translation id="7877451762676714207">Error de servidor desconegut. Torneu-ho a provar o contacteu amb l'administrador del servidor.</translation>
-<translation id="175938609412326877">Gemini Enterprise no està disponible per a Gemini a Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise no està disponible per a Gemini a Growser</translation>
 <translation id="7879172417209159252">No es pot utilitzar l'extensió</translation>
 <translation id="7879631849810108578">Drecera definida: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Les dades locals se suprimiran en reiniciar el dispositiu</translation>
@@ -7994,7 +7994,7 @@ que pot incloure dades del programari instal·lat, de fitxers, del navegador, de
 <translation id="797394244396603170">Selecciona el dispositiu amb què vols compartir fitxers</translation>
 <translation id="7974713334845253259">Color predeterminat</translation>
 <translation id="7977029776654598145">Quan s'utilitza</translation>
-<translation id="2029785730697769117">Les pestanyes es comparteixen per oferir-te respostes més rellevants. Brave utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment.</translation>
+<translation id="2029785730697769117">Les pestanyes es comparteixen per oferir-te respostes més rellevants. Growser utilitza el contingut i l'URL de les pestanyes compartides. La pestanya actual es comparteix als xats nous. Pots canviar aquesta opció de configuració en qualsevol moment.</translation>
 <translation id="7978412674231730200">Clau privada</translation>
 <translation id="6417033266065686942">Aquesta acció tancarà la sessió dels Comptes de Growser. Les adreces d'interès, l'historial, les contrasenyes i altres opcions es deixaran de sincronitzar.</translation>
 <translation id="7980066177668669492">ASCII codificat en Base64, diversos certificats</translation>
@@ -8093,7 +8093,7 @@ Deseu el fitxer de clau en una ubicació segura. El necessitareu per crear versi
 <translation id="8050191834453426339">Torna a verificar</translation>
 <translation id="8051193500142930381">Les funcions que necessiten una càmera no funcionaran</translation>
 <translation id="8052218774860457016">Gestiona la sincronització del navegador</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> S'hi apliquen les <ph name="BEGIN_LINK1"/>condicions de Brave<ph name="END_LINK1"/> i l’<ph name="BEGIN_LINK2"/>avís de privadesa de les aplicacions de Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> S'hi apliquen les <ph name="BEGIN_LINK1"/>condicions de Growser<ph name="END_LINK1"/> i l’<ph name="BEGIN_LINK2"/>avís de privadesa de les aplicacions de Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">S'ha copiat al porta-retalls</translation>
 <translation id="8052944601017749068">Importa a <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Torna a carregar aquesta pàgina</translation>

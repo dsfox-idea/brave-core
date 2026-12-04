@@ -3,7 +3,7 @@
 <translationbundle lang="mn">
 <translation id="1008557486741366299">Боломжгүй байна</translation>
 <translation id="100957008357583611">Байршлаа ашиглах уу?</translation>
-<translation id="4219442846556500284">Таны Brave Бүртгэл <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> дээр таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> зэрэг хөтчийн түүхийн өөр хэлбэртэй байж болно.</translation>
+<translation id="4219442846556500284">Таны Growser Бүртгэл <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> дээр таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> зэрэг хөтчийн түүхийн өөр хэлбэртэй байж болно.</translation>
 <translation id="1010200102790553230">Хуудсыг дараа ачаалах</translation>
 <translation id="1010225406377140704">Шинэ холбоос хүсэхийн тулд илгээгчтэй холбогдоно уу</translation>
 <translation id="1011206368273183593">Файлуудыг бэлтгэж байна</translation>
@@ -745,7 +745,7 @@
 <translation id="2236949375853147973">Миний үйл ажиллагаа</translation>
 <translation id="2239100178324503013">Одоо илгээх</translation>
 <translation id="223921069122391343">Таны хадгалсан саналыг автоматаар бөглөх хэсгийг ашиглан тооцоо хийх үед ашиглах боломжтой. <ph name="BEGIN_LINK"/>Ерөнхий нөхцөлийг харах<ph name="END_LINK"/></translation>
-<translation id="2241152885794021133">Brave.com-с гарах</translation>
+<translation id="2241152885794021133">Growser.com-с гарах</translation>
 <translation id="224130779555573777">Нөхөн төлөх дугаар нэмэх</translation>
 <translation id="2241693394036365668">Файлыг татдаг</translation>
 <translation id="2242389809734574253">IBAN-г хадгалах хүснэгтийг хаасан.</translation>
@@ -820,7 +820,7 @@
 <translation id="2356941001189392209">Уламжлалт технологийн үйл явдлууд тохиолдож буй таны зочилсон хуудаснуудын URL-н хязгаарлагдмал жагсаалт</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{1 таб хуваалцана}other{{NUM_TABS} таб хуваалцана}}</translation>
 <translation id="2357481397660644965">Таны төхөөрөмжийг <ph name="DEVICE_MANAGER"/>, харин бүртгэлийг тань <ph name="ACCOUNT_MANAGER"/> удирддаг.</translation>
-<translation id="3873386935291974050">Энэ таб дээр Brave-н ХОУ-ы хайлтын хариултаа харна уу</translation>
+<translation id="3873386935291974050">Энэ таб дээр Growser-н ХОУ-ы хайлтын хариултаа харна уу</translation>
 <translation id="2359629602545592467">Олон</translation>
 <translation id="2359808026110333948">Цааш</translation>
 <translation id="236000571258713023">Тээврийн хэрэгсэл</translation>
@@ -1266,7 +1266,7 @@
 <translation id="3141337053413339205">Энэ таб руу сэлгэнэ үү.</translation>
 <translation id="3144458715650412431">Туршилтын бодлогуудыг хэрэглэсэн. Growser://policy/test дээрээс тэдгээрийг шалгаж шинэчилнэ үү. Админы бодлогуудыг хэрэглээгүй.</translation>
 <translation id="3145945101586104090">Хариуг шифрлэж чадсангүй</translation>
-<translation id="479428530563775053">Мэдээллээ <ph name="GOOGLE_WALLET_TITLE"/>-д хадгалаад, Brave-н бүтээгдэхүүнүүд дээрх маягтыг бөглөх зэрэг зүйлсийг илүү хурдан хийгээрэй. Та <ph name="ACCOUNT"/>-н хувийн картын тохиргооноосоо <ph name="HOW_INFO_IS_USED_LINK"/>-г хянах боломжтой. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">Мэдээллээ <ph name="GOOGLE_WALLET_TITLE"/>-д хадгалаад, Growser-н бүтээгдэхүүнүүд дээрх маягтыг бөглөх зэрэг зүйлсийг илүү хурдан хийгээрэй. Та <ph name="ACCOUNT"/>-н хувийн картын тохиргооноосоо <ph name="HOW_INFO_IS_USED_LINK"/>-г хянах боломжтой. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">Серверийн түр хугацааны алдаа</translation>
 <translation id="6312561205154152917">Хүснэгт үүсгэх товчлуур, шинэ Growser Хүснэгтийг шуурхай үүсгэхийн тулд идэвхжүүлнэ үү</translation>
 <translation id="3154506275960390542">Энэ хуудас нь илгээхэд аюултай байж болзошгүй маягтыг агуулдаг. Таны илгээх өгөгдлийг шилжүүлэх зуур бусад хүмүүс харах, халдагч этгээд серверийн хүлээн авах зүйлийг өөрчлөх боломжтой.</translation>
@@ -2042,7 +2042,7 @@
 <translation id="4412377069090572315">Хүмүүс юу гэж байна вэ?</translation>
 <translation id="4414515549596849729">күүки болон сайтын өгөгдөл</translation>
 <translation id="4415156962929755728">Хуванцар (маш гялгар)</translation>
-<translation id="5749788945734786627">Brave Бүртгэлээ удирдах</translation>
+<translation id="5749788945734786627">Growser Бүртгэлээ удирдах</translation>
 <translation id="4415426530740016218">Авах хаяг</translation>
 <translation id="4415748029120993980">SECG зууван муруй secp384r1 (aka NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2401,7 +2401,7 @@
 <translation id="5026121202864677765">Миний дагалдах захидлыг бичнэ үү</translation>
 <translation id="5030338702439866405">Гаргасан</translation>
 <translation id="503069730517007720">"<ph name="SOFTWARE_NAME"/>"-н үндсэн сертификат шаардлагатай боловч үүнийг суулгаагүй байна. Таны IT админ энэ алдааг засахын тулд "<ph name="SOFTWARE_NAME"/>"-н тохируулгын зааварчилгаатай танилцах шаардлагатай. <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> танд нэвтэрч өгөхийн тулд Brave Нууц үгний менежерийг ашиглаж болно. <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> таны өгөгдлийг хэрхэн зохицуулдгийг мэдэж авах<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> танд нэвтэрч өгөхийн тулд Growser Нууц үгний менежерийг ашиглаж болно. <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> таны өгөгдлийг хэрхэн зохицуулдгийг мэдэж авах<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Google Wallet-д KTN-г аюулгүй хадгалаарай</translation>
 <translation id="503498442187459473"><ph name="HOST"/> таны камер болон микрофоныг ашиглах хүсэлтэй байна</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3161,7 +3161,7 @@
 <translation id="6322182122604171028">Windows Hello-г ашиглаж чадсангүй</translation>
 <translation id="5267531627648004734">Growser-оос устга</translation>
 <translation id="7962450223988560278">iOS-н тохиргоонд Growser-г системийн өгөгдмөл хөтөч болгон тохируулна уу</translation>
-<translation id="2003659438159182882">энэ мэдээллийг Brave дээр хэрхэн ашигладаг болох</translation>
+<translation id="2003659438159182882">энэ мэдээллийг Growser дээр хэрхэн ашигладаг болох</translation>
 <translation id="6328639280570009161">Сүлжээний таамаглалыг идэвхгүй болгох гээд үзээрэй</translation>
 <translation id="2992154309947281535">Мэдээллээ автоматаар бөглөхийн тулд Wallet-н тохиргооноос "Growser дээр карт ашиглах" гэснийг асаана уу</translation>
 <translation id="6329815962353376655">&lt;Асуулт шивэх&gt;</translation>
@@ -3376,7 +3376,7 @@
 <translation id="6698381487523150993">Үүсгэсэн:</translation>
 <translation id="2705279181653063410">Pix-г Growser-д унтраахын тулд <ph name="BEGIN_LINK1"/>төлбөрийн тохиргоо<ph name="END_LINK1"/> руугаа очно уу</translation>
 <translation id="67007264085648978">Хугацаа гүйлгэгч</translation>
-<translation id="67008498521868073">Brave.com-н бүх бүртгэлээс гарах</translation>
+<translation id="67008498521868073">Growser.com-н бүх бүртгэлээс гарах</translation>
 <translation id="6702919718839027939">Үзүүлэн</translation>
 <translation id="6704458454638854812">"Custom_size" шинж чанарыг тохируулсан бөгөөд нэр нь "custom" байна гэж тооцоолсон.</translation>
 <translation id="670477556876354552">Дахин эхлүүлэх шаардлагатай</translation>
@@ -4238,7 +4238,7 @@
 <translation id="8163468049564974856">Онлайнаар аюулгүй тооцоо хийхийн тулд автоматаар бөглөхийг асаана уу. Таны картын дэлгэрэнгүй мэдээллийг Google Wallet-д шифрлэдэг.</translation>
 <translation id="8163866351304776260">Зүүн ирмэг дагуу дөрвөн нүх цоолох</translation>
 <translation id="8164078261547504572">Үнэ буурсан тохиолдолд имэйл авахыг хүсэж байна уу?</translation>
-<translation id="8421788092011022584">Таны Brave Бүртгэлд таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> байж болно</translation>
+<translation id="8421788092011022584">Таны Growser Бүртгэлд таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> байж болно</translation>
 <translation id="8169175551046720804">"<ph name="DATA_CONTROLS_KEYS"/>" түлхүүрийг ижил толь бичигт тохируулах боломжгүй</translation>
 <translation id="8172809706700703589">Миний аялалд зориулж авч явах зүйлсийн жагсаалт үүсгэнэ үү</translation>
 <translation id="8174047975335711832">Төхөөрөмжийн мэдээлэл</translation>
@@ -4651,7 +4651,7 @@
 <translation id="8903998444169664879">Төлбөрийн тохиргоогоо өөрчлөхийн тулд өөрийгөө мөн болохыг баталгаажуулна уу</translation>
 <translation id="890493561996401738">Зөвлөмж устгах товчлуур, устгахын тулд Enter дээр дарна уу, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">8 x 10 инч</translation>
-<translation id="2684652081942622950">Brave Бүртгэл</translation>
+<translation id="2684652081942622950">Growser Бүртгэл</translation>
 <translation id="8918062451146297192">Виртуал картын карт баталгаажуулалтын код</translation>
 <translation id="8919895429178014996">Бүх зүйлийг нуух</translation>
 <translation id="8919989290032064330">Төлбөрийн хэрэгслийг автоматаар бөглөхийн тулд өөрийгөө мөн болохыг баталгаажуулах уу?</translation>
@@ -4885,7 +4885,7 @@
     &lt;li&gt;"<ph name="SOFTWARE_NAME"/>"-г устгах эсвэл идэвхгүй болгоно уу&lt;/li&gt;
     &lt;li&gt;Өөр сүлжээнд холбогдоно уу&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">Таны Brave Бүртгэл <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> дээр таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> дэх автомат хөтчийн зочлол зэрэг хөтчийн түүхийн өөр хэлбэртэй байж болно</translation>
+<translation id="380608508438735510">Таны Growser Бүртгэл <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> дээр таны <ph name="BEGIN_LINK_GAA"/>Gemini-н түүх<ph name="END_LINK_GAA"/> дэх автомат хөтчийн зочлол зэрэг хөтчийн түүхийн өөр хэлбэртэй байж болно</translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">Олон улсын банк акаунтны дугаар нэмэх</translation>
 <translation id="995782501881226248">YouTube</translation>

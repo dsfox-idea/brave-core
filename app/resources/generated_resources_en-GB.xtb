@@ -273,7 +273,7 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER"/>.</trans
 <translation id="121586831132481915">Turn off auto-expanding tabs</translation>
 <translation id="1216542092748365687">Remove fingerprint</translation>
 <translation id="1216628023580643945">Give your skill a name</translation>
-<translation id="6447656469576680297">You can continue using Gemini in Brave, but it will no longer find or reference information managed by your organisation. Your chat history may not carry over.</translation>
+<translation id="6447656469576680297">You can continue using Gemini in Growser, but it will no longer find or reference information managed by your organisation. Your chat history may not carry over.</translation>
 <translation id="1216891999012841486">Learn more about fixing update errors</translation>
 <translation id="1217117837721346030">Download suspicious file</translation>
 <translation id="1217437913373100941">New tab in <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER"/>.</trans
 <translation id="7823526956728613125">Manage the connection between Search services and Growser Workspace apps, like Google Drive</translation>
 <translation id="1274997165432133392">Cookies and other site data</translation>
 <translation id="1277020343994096713">Create a new PIN that's different from your current PIN</translation>
-<translation id="8544788888447489940">View in Brave Password Manager</translation>
+<translation id="8544788888447489940">View in Growser Password Manager</translation>
 <translation id="1279024913354609713">Don't allow</translation>
 <translation id="127946606521051357">Device nearby is sharing</translation>
 <translation id="1280332775949918163">Snap window</translation>
@@ -812,7 +812,7 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER"/>.</trans
 <translation id="1703666494654169921">Don't allow sites to use virtual reality devices or data</translation>
 <translation id="1704097193565924901">Capitalise</translation>
 <translation id="1704230497453185209">Don't allow sites to play sound</translation>
-<translation id="127406386923401584">Neither your conversations with Gemini nor your <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> will be reviewed or used to train generative AI models. Gemini is AI and can make mistakes.</translation>
+<translation id="127406386923401584">Neither your conversations with Gemini nor your <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> will be reviewed or used to train generative AI models. Gemini is AI and can make mistakes.</translation>
 <translation id="2330259386430751078">Your Growser version, operating system version, cast settings,
     mirroring performance stats and communication channel diagnostic
     logs will be submitted in addition to any information that you choose
@@ -1008,7 +1008,7 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER"/>.</trans
 <translation id="1871615898038944731">Your <ph name="DEVICE_TYPE"/> is up to date</translation>
 <translation id="5369933703006241908">During the password change, content from password pages and related info are sent to Growser and can be reviewed by humans to improve the quality of this feature</translation>
 <translation id="1873513359268939357">Outlook calendar</translation>
-<translation id="2304359980991516846">Your organisation has updated policies and requires you to relaunch Brave to continue using Gemini Enterprise in Brave</translation>
+<translation id="2304359980991516846">Your organisation has updated policies and requires you to relaunch Growser to continue using Gemini Enterprise in Growser</translation>
 <translation id="1873920700418191231">Allow permissions again for <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Allowed to show any ads</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Move tab to another window}other{Move tabs to another window}}</translation>
@@ -1896,7 +1896,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="2642206811783203764">Always on <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">If Growser finds one of your passwords in a public data breach, it can offer to change your password for you if you're signed in</translation>
 <translation id="2643698698624765890">Manage your extensions by clicking Extensions in the Window menu.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Tabs are shared for more relevant answers<ph name="END_BOLD"/>. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Tabs are shared for more relevant answers<ph name="END_BOLD"/>. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time.</translation>
 <translation id="2643967675101729581">End date:</translation>
 <translation id="2645047101481282803">Your device is managed by <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Casting this tab to <ph name="DEVICE_NAME"/></translation>
@@ -2076,7 +2076,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Tabs are shared for more relevant answers. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time. Your organisation's data is private and secure. It won't be used to improve generative AI models.</translation>
+<translation id="7371375370368819746">Tabs are shared for more relevant answers. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time. Your organisation's data is private and secure. It won't be used to improve generative AI models.</translation>
 <translation id="2790112944253231361">Changed this tab</translation>
 <translation id="2791529110887957050">Remove Linux</translation>
 <translation id="8362529892310367860">Turn on Growser Sync to view recent Growser tabs from your phone</translation>
@@ -2584,7 +2584,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="3223531857777746191">Reset button</translation>
 <translation id="8378133444807140108">Growser will only see what's visible to you</translation>
 <translation id="3225084153129302039">Default purple avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Tabs are shared for more relevant answers<ph name="END_BOLD_1"/>. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time. <ph name="BEGIN_BOLD_2"/>Your organisation's data is private and secure<ph name="END_BOLD_2"/>. It won't be used to improve generative AI models.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Tabs are shared for more relevant answers<ph name="END_BOLD_1"/>. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time. <ph name="BEGIN_BOLD_2"/>Your organisation's data is private and secure<ph name="END_BOLD_2"/>. It won't be used to improve generative AI models.</translation>
 <translation id="3226249862705569834">Sensors in use</translation>
 <translation id="3227137524299004712">Microphone</translation>
 <translation id="3227701057281907159">Patching</translation>
@@ -2592,7 +2592,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="3229254977651514276">Check the date</translation>
 <translation id="3230539834943294477">View help articles or find device support</translation>
 <translation id="3232168089952388105">Share information about your device?</translation>
-<translation id="3490712790020660520">The Brave skills gallery isn't currently supported for Gemini Enterprise. You can still create skills and explore those managed by your organisation in the Gemini Enterprise app.</translation>
+<translation id="3490712790020660520">The Growser skills gallery isn't currently supported for Gemini Enterprise. You can still create skills and explore those managed by your organisation in the Gemini Enterprise app.</translation>
 <translation id="323251815203765852">Creative</translation>
 <translation id="323262942975422760">More options to edit or delete <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Web App</translation>
@@ -2791,7 +2791,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="3402255108239926910">Pick an avatar</translation>
 <translation id="3402276740728396499">Show stacked</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">The Brave skills gallery isn't currently supported for Gemini Enterprise. You can still create skills and explore those managed by your organisation in the <ph name="BEGIN_LINK"/>Gemini Enterprise app<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">The Growser skills gallery isn't currently supported for Gemini Enterprise. You can still create skills and explore those managed by your organisation in the <ph name="BEGIN_LINK"/>Gemini Enterprise app<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">No passwords saved for this site</translation>
 <translation id="3405664148539009465">Customise fonts</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3233,7 +3233,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="3748424433435232460">A password for this account is already saved on this device</translation>
 <translation id="3748466028423001972">Swap with bottom view</translation>
 <translation id="3748706263662799310">Report a bug</translation>
-<translation id="7788008975628811486">The content and URL of the page that you're on, and the highlighted text, are sent to Brave to generate an explanation</translation>
+<translation id="7788008975628811486">The content and URL of the page that you're on, and the highlighted text, are sent to Growser to generate an explanation</translation>
 <translation id="3752115502500640407">Share a copy of your password for <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Open side panel</translation>
 <translation id="3753585830134123417">Resized windows to the left</translation>
@@ -3726,7 +3726,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="4193575319002689239">Show cards</translation>
 <translation id="4195643157523330669">Open in new tab</translation>
 <translation id="4195814663415092787">Continue where you left off</translation>
-<translation id="8801577255132169925">Neither your conversations with Gemini nor your <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> will be reviewed or used to train generative AI models. Gemini is AI and can make mistakes. Some content may not be suitable for everyone.</translation>
+<translation id="8801577255132169925">Neither your conversations with Gemini nor your <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> will be reviewed or used to train generative AI models. Gemini is AI and can make mistakes. Some content may not be suitable for everyone.</translation>
 <translation id="4198268995694216131">Additional sites</translation>
 <translation id="4200609364258658652">Copy video frame</translation>
 <translation id="4200689466366162458">Customised words</translation>
@@ -5877,7 +5877,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="6135826623269483856">Not allowed to manage windows on all your displays</translation>
 <translation id="6136287496450963112">Your security key is not protected with a PIN. To manage fingerprints, first create a PIN.</translation>
 <translation id="6136637346277431354">Add tabs and more</translation>
-<translation id="94176528424013246">Gemini Enterprise in Brave isn't available due to your organisation's policies.</translation>
+<translation id="94176528424013246">Gemini Enterprise in Growser isn't available due to your organisation's policies.</translation>
 <translation id="6140948187512243695">Show details</translation>
 <translation id="6141988275892716286">Confirm download</translation>
 <translation id="6142784636114866877">Expand tabs (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6918,7 +6918,7 @@ You have # more compromised passwords. Growser Password Manager recommends check
 <translation id="7015135594296285641">Allow extensions</translation>
 <translation id="7017219178341817193">Add a new page</translation>
 <translation id="7017354871202642555">Cannot set mode after window is set.</translation>
-<translation id="970734504203886564">Switching requires relaunching Brave.</translation>
+<translation id="970734504203886564">Switching requires relaunching Growser.</translation>
 <translation id="7020810150082302220">Your default browser was changed</translation>
 <translation id="7020961208013161090">Extensions and skills</translation>
 <translation id="7021524108486027008">Run tools, editors and IDEs in an environment managed by your enterprise on your <ph name="DEVICE_TYPE"/>.</translation>
@@ -7887,7 +7887,7 @@ This can include information about installed software, files, your browser, the 
 <translation id="7876243839304621966">Remove all</translation>
 <translation id="7877212753140190672">Ask about this image</translation>
 <translation id="7877451762676714207">Unknown server error. Please try again, or contact the server administrator.</translation>
-<translation id="175938609412326877">Gemini Enterprise not available for Gemini in Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise not available for Gemini in Growser</translation>
 <translation id="7879172417209159252">Can't use extension</translation>
 <translation id="7879631849810108578">Shortcut set: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Local data will be deleted when you restart</translation>
@@ -8013,7 +8013,7 @@ This can include information about installed software, files, your browser, the 
 <translation id="797394244396603170">Select the device to which you’d like to share files</translation>
 <translation id="7974713334845253259">Default colour</translation>
 <translation id="7977029776654598145">When used</translation>
-<translation id="2029785730697769117">Tabs are shared for more relevant answers. Brave uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time.</translation>
+<translation id="2029785730697769117">Tabs are shared for more relevant answers. Growser uses the content and URL of shared tabs. Your current tab is shared in new chats. You can change this setting at any time.</translation>
 <translation id="7978412674231730200">Private key</translation>
 <translation id="6417033266065686942">This will sign you out of your Growser accounts. Your bookmarks, history, passwords and more will no longer be synced.</translation>
 <translation id="7980066177668669492">Base64-encoded ASCII, multiple certificates</translation>
@@ -8112,7 +8112,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
 <translation id="8050191834453426339">Verify again</translation>
 <translation id="8051193500142930381">Features that need a camera won't work</translation>
 <translation id="8052218774860457016">Manage browser sync</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Brave Terms<ph name="END_LINK1"/> and the <ph name="BEGIN_LINK2"/>Gemini Apps Privacy Notice<ph name="END_LINK2"/> apply.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Growser Terms<ph name="END_LINK1"/> and the <ph name="BEGIN_LINK2"/>Gemini Apps Privacy Notice<ph name="END_LINK2"/> apply.</translation>
 <translation id="8052898407431791827">Copied to clipboard</translation>
 <translation id="8052944601017749068">Import to <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Reload This Page</translation>

@@ -3,7 +3,7 @@
 <translationbundle lang="tr">
 <translation id="1008557486741366299">Şimdi Değil</translation>
 <translation id="100957008357583611">Konumunuz kullanılsın mı?</translation>
-<translation id="4219442846556500284"><ph name="BEGIN_LINK_GMA"/>Myactivity.google.com<ph name="END_LINK_GMA"/> adresinde Brave Hesabınızın başka biçimlerde tarama geçmişi olabilir. Örneğin, <ph name="BEGIN_LINK_GAA"/>Gemini Geçmişiniz<ph name="END_LINK_GAA"/></translation>
+<translation id="4219442846556500284"><ph name="BEGIN_LINK_GMA"/>Myactivity.google.com<ph name="END_LINK_GMA"/> adresinde Growser Hesabınızın başka biçimlerde tarama geçmişi olabilir. Örneğin, <ph name="BEGIN_LINK_GAA"/>Gemini Geçmişiniz<ph name="END_LINK_GAA"/></translation>
 <translation id="1010200102790553230">Sayfayı daha sonra yükle</translation>
 <translation id="1010225406377140704">Yeni bir bağlantı istemek için bağlantıyı gönderen kişiyle iletişime geçin</translation>
 <translation id="1011206368273183593">Dosyalar hazırlanıyor</translation>
@@ -820,7 +820,7 @@ Aksi halde bu işlem gizlilik ayarlarınız tarafından engellenecek. Buna izin 
 <translation id="2356941001189392209">Eski teknoloji etkinliklerinin gerçekleştiği, ziyaret ettiğiniz sayfaların URL'lerinin sınırlı bir listesi</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{1 sekme paylaşılacak}other{{NUM_TABS} sekme paylaşılacak}}</translation>
 <translation id="2357481397660644965">Cihazınız <ph name="DEVICE_MANAGER"/> tarafından, hesabınız ise <ph name="ACCOUNT_MANAGER"/> tarafından yönetiliyor.</translation>
-<translation id="3873386935291974050">Brave AI arama yanıtını bu sekmede görüntüleyin</translation>
+<translation id="3873386935291974050">Growser AI arama yanıtını bu sekmede görüntüleyin</translation>
 <translation id="2359629602545592467">Birden fazla</translation>
 <translation id="2359808026110333948">Devam</translation>
 <translation id="236000571258713023">Araçlar</translation>
@@ -1266,7 +1266,7 @@ Sonra ödeme seçeneklerini gizlemek için <ph name="BEGIN_LINK"/>ödeme ayarlar
 <translation id="3141337053413339205">Bu sekmeye geç.</translation>
 <translation id="3144458715650412431">Test politikaları uygulandı. Bu politikaları chrome://policy/test adresinden inceleyip sıfırlayabilirsiniz. Yönetici politikaları uygulanmaz.</translation>
 <translation id="3145945101586104090">Yanıtın kodu çözülemedi</translation>
-<translation id="479428530563775053">Brave ürünlerinde form doldurma gibi işlemleri daha hızlı yapmak için bilgilerinizi <ph name="GOOGLE_WALLET_TITLE"/>'a kaydedin. <ph name="ACCOUNT"/> hesabınızdaki kişisel kart ayarlarınızda <ph name="HOW_INFO_IS_USED_LINK"/> kontrol edebilirsiniz. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">Growser ürünlerinde form doldurma gibi işlemleri daha hızlı yapmak için bilgilerinizi <ph name="GOOGLE_WALLET_TITLE"/>'a kaydedin. <ph name="ACCOUNT"/> hesabınızdaki kişisel kart ayarlarınızda <ph name="HOW_INFO_IS_USED_LINK"/> kontrol edebilirsiniz. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">Geçici sunucu hatası</translation>
 <translation id="6312561205154152917">E-tablo oluştur düğmesi, hızlıca yeni bir Growser E-Tablosu oluşturmak için etkinleştirin</translation>
 <translation id="3154506275960390542">Bu sayfada güvenli şekilde gönderilemeyecek bir form bulunmaktadır. Gönderdiğiniz veriler, aktarım sırasında başkaları tarafından görüntülenebilir veya bir saldırgan tarafından sunucunun alacağı verileri değiştirmek amacıyla kullanılabilir.</translation>
@@ -2041,7 +2041,7 @@ Sonra ödeme seçeneklerini gizlemek için <ph name="BEGIN_LINK"/>ödeme ayarlar
 <translation id="4412377069090572315">Kullanıcılar ne diyor?</translation>
 <translation id="4414515549596849729">çerezler ve site verileri</translation>
 <translation id="4415156962929755728">Plastik (Çok Parlak)</translation>
-<translation id="5749788945734786627">Brave Hesabınızı yönetin</translation>
+<translation id="5749788945734786627">Growser Hesabınızı yönetin</translation>
 <translation id="4415426530740016218">Alınacağı Adres</translation>
 <translation id="4415748029120993980">SECG eliptik eğri secp384r1 (önceki adı NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2400,7 +2400,7 @@ Sonra ödeme seçeneklerini gizlemek için <ph name="BEGIN_LINK"/>ödeme ayarlar
 <translation id="5026121202864677765">Başvuru yazımı yaz</translation>
 <translation id="5030338702439866405">Veren:</translation>
 <translation id="503069730517007720">"<ph name="SOFTWARE_NAME"/>" için bir kök sertifika gerekli, ancak yüklenmemiş. BT yöneticiniz bu sorunu çözmek için "<ph name="SOFTWARE_NAME"/>" ile ilgili yapılandırma talimatlarına bakmalıdır. <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/>, sizin yerinize oturum açmak için Brave Şifre Yöneticisi'ni kullanabilir. <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> tarafından verilerinizin nasıl işlendiğini öğrenin<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/>, sizin yerinize oturum açmak için Growser Şifre Yöneticisi'ni kullanabilir. <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> tarafından verilerinizin nasıl işlendiğini öğrenin<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">KTN'yi Growser Cüzdan'a güvenli bir şekilde kaydedin</translation>
 <translation id="503498442187459473"><ph name="HOST"/> kameranızı ve mikrofonunuzu kullanmak istiyor</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3161,7 +3161,7 @@ Sonra ödeme seçeneklerini gizlemek için <ph name="BEGIN_LINK"/>ödeme ayarlar
 <translation id="6322182122604171028">Windows Hello kullanılamadı</translation>
 <translation id="5267531627648004734">Growser'dan kaldır</translation>
 <translation id="7962450223988560278">Growser'u iOS ayarlarından sistemin varsayılan tarayıcısı olarak ayarlayın.</translation>
-<translation id="2003659438159182882">bu bilgilerin Brave genelinde nasıl kullanıldığını</translation>
+<translation id="2003659438159182882">bu bilgilerin Growser genelinde nasıl kullanıldığını</translation>
 <translation id="6328639280570009161">Ağ tahmin özelliğini devre dışı bırakmayı deneyin</translation>
 <translation id="2992154309947281535">Bilgilerinizi otomatik doldurmak için Cüzdan ayarlarında "Kartlarınızı Growser'da kullanın" ayarını etkinleştirin</translation>
 <translation id="6329815962353376655">&lt;Soru yazın&gt;</translation>
@@ -4239,7 +4239,7 @@ Ek ayrıntılar:
 <translation id="8163468049564974856">İnternette güvenli bir şekilde ödeme yapmak için otomatik doldurmayı etkinleştirin. Kart bilgileriniz Growser Cüzdan'da şifrelenir.</translation>
 <translation id="8163866351304776260">Solda dörtlü delik</translation>
 <translation id="8164078261547504572">Fiyatlar düştüğünde e-posta almak ister misiniz?</translation>
-<translation id="8421788092011022584">Brave Hesabınızda <ph name="BEGIN_LINK_GAA"/>Gemini Geçmişiniz<ph name="END_LINK_GAA"/> olabilir</translation>
+<translation id="8421788092011022584">Growser Hesabınızda <ph name="BEGIN_LINK_GAA"/>Gemini Geçmişiniz<ph name="END_LINK_GAA"/> olabilir</translation>
 <translation id="8169175551046720804">"<ph name="DATA_CONTROLS_KEYS"/>" anahtarları aynı sözlükte ayarlanamaz</translation>
 <translation id="8172809706700703589">Gezim için götürülecekler listesi oluştur</translation>
 <translation id="8174047975335711832">Cihaz bilgileri</translation>
@@ -4653,7 +4653,7 @@ Ek ayrıntılar:
 <translation id="8903998444169664879">Ödeme ayarlarınızı değiştirmek için kimliğinizi doğrulayın</translation>
 <translation id="890493561996401738">Öneriyi Kaldır düğmesi, kaldırmak için Enter tuşuna basın, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">8 x 10 inç</translation>
-<translation id="2684652081942622950">Brave Hesabı</translation>
+<translation id="2684652081942622950">Growser Hesabı</translation>
 <translation id="8918062451146297192">Sanal kartın CVC'si</translation>
 <translation id="8919895429178014996">Tüm öğeleri gizleyin</translation>
 <translation id="8919989290032064330">Ödeme yöntemlerini otomatik doldurmak için kimliğiniz doğrulansın mı?</translation>
@@ -4886,7 +4886,7 @@ Ek ayrıntılar:
     &lt;li&gt;"<ph name="SOFTWARE_NAME"/>" yazılımının yüklemesini kaldırmayı veya devre dışı bırakmayı deneyin&lt;/li&gt;
     &lt;li&gt;Başka bir kablosuz ağa bağlanmayı deneyin&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510"><ph name="BEGIN_LINK_GMA"/>Myactivity.google.com<ph name="END_LINK_GMA"/> adresinde Brave Hesabınızın başka biçimlerde tarama geçmişi olabilir. Örneğin, <ph name="BEGIN_LINK_GAA"/>Gemini Etkinliğinizdeki<ph name="END_LINK_GAA"/> otomatik gezinme ziyaretleri</translation>
+<translation id="380608508438735510"><ph name="BEGIN_LINK_GMA"/>Myactivity.google.com<ph name="END_LINK_GMA"/> adresinde Growser Hesabınızın başka biçimlerde tarama geçmişi olabilir. Örneğin, <ph name="BEGIN_LINK_GAA"/>Gemini Etkinliğinizdeki<ph name="END_LINK_GAA"/> otomatik gezinme ziyaretleri</translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">IBAN ekleyin</translation>
 <translation id="995782501881226248">YouTube</translation>

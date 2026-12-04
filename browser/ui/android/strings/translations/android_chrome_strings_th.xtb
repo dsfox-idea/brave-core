@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">ไม่ต้องเสนอการแปลเว็บไซต์เหล่านี้</translation>
 <translation id="1143193470214071120">โปรดปิดหรือจัดการหน้าต่าง</translation>
 <translation id="1143486892058798649">บันทึกลิงก์เป็น…</translation>
-<translation id="738393714577080438">บันทึกรหัสผ่านใน Brave</translation>
+<translation id="738393714577080438">บันทึกรหัสผ่านใน Growser</translation>
 <translation id="1149725087019908252">กำลังสแกน <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> จะเปิดใน Growser การดำเนินการต่อหมายความว่า คุณยอมรับ<ph name="BEGIN_LINK1"/>ข้อกำหนดในการให้บริการของ Growser<ph name="END_LINK1"/> และ<ph name="BEGIN_LINK2"/>ข้อกำหนดในการให้บริการเพิ่มเติมของ Growser และ Chrome OS<ph name="END_LINK2"/></translation>
 <translation id="7443574521624544928">คุณไม่มีรหัสผ่านที่บันทึกไว้ในเครื่องมือจัดการรหัสผ่านบน Growser</translation>
@@ -163,7 +163,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, แท็บการแชร์</translation>
 <translation id="1601378265092360672">ข้อมูลการท่องเว็บประกอบด้วยประวัติการท่องเว็บ คุกกี้และข้อมูลเว็บไซต์อื่นๆ รูปภาพและไฟล์ที่แคชไว้ รวมถึงแท็บที่เปิดอยู่</translation>
 <translation id="1851107663393500801">เมื่อเปิดไว้ ระบบจะใช้และบันทึกข้อมูลในบัญชี Growser ของคุณ เมื่อปิดไว้ ระบบจะบันทึกข้อมูลในอุปกรณ์เครื่องนี้เท่านั้น</translation>
-<translation id="7206159703314941733">ยินดีต้อนรับสู่ Brave เบราว์เซอร์ที่ปลอดภัยที่สุดในโลก</translation>
+<translation id="7206159703314941733">ยินดีต้อนรับสู่ Growser เบราว์เซอร์ที่ปลอดภัยที่สุดในโลก</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{นำ 1 รายการที่เลือกออก}other{นำ # รายการที่เลือกออก}}</translation>
 <translation id="1639239467298939599">กำลังโหลด</translation>
 <translation id="1641113438599504367">Google Safe Browsing</translation>
@@ -294,7 +294,7 @@
 <translation id="2190355936436201913">(ว่างเปล่า)</translation>
 <translation id="219283042927675668">แท็บในกลุ่ม</translation>
 <translation id="2194856509914051091">สิ่งที่ควรพิจารณา</translation>
-<translation id="3842811252050200766">ให้ Brave รักษาความปลอดภัยอย่างเข้มงวดที่สุด</translation>
+<translation id="3842811252050200766">ให้ Growser รักษาความปลอดภัยอย่างเข้มงวดที่สุด</translation>
 <translation id="2196695604589508993">เปิดประวัติการเข้าชม</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, แท็บการแชร์ที่ปักหมุด</translation>
 <translation id="22091350895006575">เพิ่มชื่อผู้ใช้</translation>
@@ -798,7 +798,7 @@
 <translation id="6553929648301062677">องค์กร <ph name="MANAGED_DOMAIN"/> ของคุณจะเป็นผู้จัดการบัญชีที่คุณลงชื่อเข้าใช้และวิธีใช้ Growser ผู้ดูแลระบบจะตั้งค่าหรือจำกัดฟีเจอร์บางอย่างได้</translation>
 <translation id="4285498937028063278">เลิกปักหมุด</translation>
 <translation id="4285846616383034558">คุกกี้ แคช และข้อมูลเว็บไซต์อื่นๆ</translation>
-<translation id="1221676301856788957">ระบบจะใช้เครื่องมือค้นหาที่คุณเลือกเป็นค่าเริ่มต้นใน Brave</translation>
+<translation id="1221676301856788957">ระบบจะใช้เครื่องมือค้นหาที่คุณเลือกเป็นค่าเริ่มต้นใน Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>เปิดการล็อกหน้าจอในการตั้งค่า Android<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">โทรศัพท์ของคุณ</translation>
 <translation id="6832281010376434074">ส่วนขยายของคุณบันทึกไว้ในบัญชี Growser แต่ข้อมูลที่ส่วนขยายบันทึกไว้เฉพาะบนอุปกรณ์นี้อาจถูกลบ</translation>
@@ -878,7 +878,7 @@
 <translation id="4585751637295612750">เปิดแท็บใหม่เพื่อเพิ่มลงในคำถาม</translation>
 <translation id="4585793705637313973">แก้ไขหน้า</translation>
 <translation id="4587589328781138893">เว็บไซต์</translation>
-<translation id="248909535888660225">Brave มีแถบเครื่องมือด้านล่างใหม่ที่สร้างขึ้นเพื่อความสะดวก คุณเปลี่ยนกลับได้ทุกเมื่อใน<ph name="BEGIN_LINK"/>การตั้งค่า<ph name="END_LINK"/></translation>
+<translation id="248909535888660225">Growser มีแถบเครื่องมือด้านล่างใหม่ที่สร้างขึ้นเพื่อความสะดวก คุณเปลี่ยนกลับได้ทุกเมื่อใน<ph name="BEGIN_LINK"/>การตั้งค่า<ph name="END_LINK"/></translation>
 <translation id="4594952190837476234">หน้าเว็บออฟไลน์นี้สร้างเมื่อวันที่ <ph name="CREATION_TIME"/> และอาจแตกต่างไปจากเวอร์ชันออนไลน์</translation>
 <translation id="4595237294768457124">เปิดหน้าแท็บใหม่</translation>
 <translation id="4595276580892809760">แนบรูปภาพจากแกลเลอรี</translation>
@@ -1238,7 +1238,7 @@
 <translation id="4726571606794511368">หาก Growser เป็นเครื่องมือค้นหาเริ่มต้นของคุณด้วย คุณจะเห็นคำแนะนำที่มีประสิทธิภาพและเกี่ยวข้องกับบริบทมากยิ่งขึ้น</translation>
 <translation id="6104768972315313991">คิวอาร์โค้ดที่สร้างขึ้น</translation>
 <translation id="610630277578876674">เปิดลิงก์ในข้อความและอื่นๆ อย่างรวดเร็ว</translation>
-<translation id="1938645193923819024">ตามกฎหมายในภูมิภาคของคุณ คุณต้องเลือกเครื่องมือค้นหาสำหรับ Brave</translation>
+<translation id="1938645193923819024">ตามกฎหมายในภูมิภาคของคุณ คุณต้องเลือกเครื่องมือค้นหาสำหรับ Growser</translation>
 <translation id="6112702117600201073">กำลังรีเฟรชหน้า</translation>
 <translation id="612221930823678863">URL ที่มี <ph name="QUERY"/> ในตำแหน่งคำค้นหา</translation>
 <translation id="6122831415929794347">ปิด Google Safe Browsing ใช่ไหม</translation>
@@ -1582,7 +1582,7 @@
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, แท็บการแชร์ที่ปักหมุดซึ่งเลือกไว้</translation>
 <translation id="7311244614769792472">ไม่พบผลการค้นหา</translation>
 <translation id="7314734791127433392">ตรวจสอบรหัสผ่านไม่ได้</translation>
-<translation id="4772371993855445159">Brave มีรูปลักษณ์ใหม่ที่สร้างขึ้นเพื่อความสะดวก คุณเปลี่ยนกลับได้ทุกเมื่อใน<ph name="BEGIN_LINK"/>การตั้งค่า<ph name="END_LINK"/></translation>
+<translation id="4772371993855445159">Growser มีรูปลักษณ์ใหม่ที่สร้างขึ้นเพื่อความสะดวก คุณเปลี่ยนกลับได้ทุกเมื่อใน<ph name="BEGIN_LINK"/>การตั้งค่า<ph name="END_LINK"/></translation>
 <translation id="7324354302972299151">ส่งคำขอ Do Not Track</translation>
 <translation id="7333041109965360609">ยกเลิกการสมัครรับข้อมูลจากการแจ้งเตือนแล้ว</translation>
 <translation id="7335766481146072567">กดดำเนินการต่อ</translation>
@@ -1921,7 +1921,7 @@
 <translation id="8570677896027847510">ดาวน์โหลดไฟล์อย่างปลอดภัยไม่ได้</translation>
 <translation id="8571213806525832805">4 สัปดาห์ที่ผ่านมา</translation>
 <translation id="8580435650274205305">ต้องระบุวันที่หมดอายุ</translation>
-<translation id="4225342398716799895">พกพา Brave ไปกับคุณด้วย</translation>
+<translation id="4225342398716799895">พกพา Growser ไปกับคุณด้วย</translation>
 <translation id="8585103689515290060">บริการป้อนข้อความอัตโนมัติ</translation>
 <translation id="3154071202318585486">แตะเพื่อลบข้อมูลการท่องเว็บใน Growser</translation>
 <translation id="859046281437143747">ติดตามราคาโดยใช้ปุ่ม "ตัวเลือกเพิ่มเติม"</translation>
@@ -1974,7 +1974,7 @@
 <translation id="8803526663383843427">เมื่อเปิด</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{บันทึกรายการไว้ในบัญชี Growser <ph name="ACCOUNT_EMAIL"/> แล้ว}other{บันทึกรายการไว้ในบัญชี Growser <ph name="ACCOUNT_EMAIL"/> แล้ว}}</translation>
 <translation id="8804742093141782941">เก็บกลุ่มไว้</translation>
-<translation id="6178101000321348499">ไปที่การตั้งค่า Brave</translation>
+<translation id="6178101000321348499">ไปที่การตั้งค่า Growser</translation>
 <translation id="8812260976093120287">ในบางเว็บไซต์ คุณสามารถชำระเงินด้วยแอปชำระเงินที่รองรับด้านบนในอุปกรณ์ของคุณ</translation>
 <translation id="8816556050903368450">รวมลิงก์: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">ดูเนื้อหาในแท็บตัวอย่างไม่ได้</translation>
@@ -2138,7 +2138,7 @@
 <translation id="4387073100687705486">โหมดส่วนตัวที่ถูกล็อก</translation>
 <translation id="8224394968561330811">ล็อกแท็บส่วนตัวของคุณ</translation>
 <translation id="424731118689975449">รักษาความปลอดภัยแท็บส่วนตัวของคุณ</translation>
-<translation id="7835353451378309821">เปิดใช้ล็อกแท็บส่วนตัวเมื่อคุณออกจาก Brave</translation>
+<translation id="7835353451378309821">เปิดใช้ล็อกแท็บส่วนตัวเมื่อคุณออกจาก Growser</translation>
 <translation id="4167670741834902166">แท็บส่วนตัวใหม่</translation>
 <translation id="5760418762676108038">หน้าต่างส่วนตัวใหม่</translation>
 <translation id="8120164982795455341">แท็บส่วนตัวใหม่</translation>

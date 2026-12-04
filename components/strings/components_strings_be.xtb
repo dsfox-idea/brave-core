@@ -3,7 +3,7 @@
 <translationbundle lang="be">
 <translation id="1008557486741366299">Не зараз</translation>
 <translation id="100957008357583611">Выкарыстоўваць даныя пра ваша месцазнаходжанне?</translation>
-<translation id="4219442846556500284">На старонцы <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> можа захоўвацца гісторыя прагляду сайтаў іншымі спосабамі, звязаная з вашым Уліковым запісам Brave, напрыклад <ph name="BEGIN_LINK_GAA"/>гісторыя Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="4219442846556500284">На старонцы <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> можа захоўвацца гісторыя прагляду сайтаў іншымі спосабамі, звязаная з вашым Уліковым запісам Growser, напрыклад <ph name="BEGIN_LINK_GAA"/>гісторыя Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1010200102790553230">Загрузіць старонку пазней</translation>
 <translation id="1010225406377140704">Звярніцеся да адпраўшчыка па новую спасылку</translation>
 <translation id="1011206368273183593">Ідзе падрыхтоўка файлаў</translation>
@@ -823,7 +823,7 @@
 <translation id="2356941001189392209">Абмежаваны спіс URL-адрасоў наведаных вамі старонак, дзе адбываюцца падзеі ўстарэлых тэхналогій.</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{Будзе абагулена 1 укладка}one{Будзе абагулена {NUM_TABS} укладка}few{Будуць абагулены {NUM_TABS} укладкі}many{Будуць абагулены {NUM_TABS} укладак}other{Будуць абагулены {NUM_TABS} укладкі}}</translation>
 <translation id="2357481397660644965">Вашай прыладай кіруе <ph name="DEVICE_MANAGER"/>, а вашым уліковым запісам – <ph name="ACCOUNT_MANAGER"/>.</translation>
-<translation id="3873386935291974050">Праглядзіце адказ AI на пошукавы запыт Brave на гэтай укладцы</translation>
+<translation id="3873386935291974050">Праглядзіце адказ AI на пошукавы запыт Growser на гэтай укладцы</translation>
 <translation id="2359629602545592467">Некалькі</translation>
 <translation id="2359808026110333948">Працягнуць</translation>
 <translation id="236000571258713023">Транспартныя сродкі</translation>
@@ -1275,7 +1275,7 @@
 <translation id="3141337053413339205">Пераключыцца на гэту ўкладку.</translation>
 <translation id="3144458715650412431">Прыменены тэставыя правілы. Праглядзець і скінуць іх можна на старонцы chrome://policy/test. Правілы адміністратара не будуць прыменены.</translation>
 <translation id="3145945101586104090">Не ўдалося дэкадаваць адказ</translation>
-<translation id="479428530563775053">Выкарыстоўвайце <ph name="GOOGLE_WALLET_TITLE"/> для захавання сваіх звестак. Гэта паскорыць працу ў розных прадуктах Brave, напрыклад запаўненне форм. Кіраваць тым, <ph name="HOW_INFO_IS_USED_LINK"/>, можна ў наладах прыватных картак для ўліковага запісу <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">Выкарыстоўвайце <ph name="GOOGLE_WALLET_TITLE"/> для захавання сваіх звестак. Гэта паскорыць працу ў розных прадуктах Growser, напрыклад запаўненне форм. Кіраваць тым, <ph name="HOW_INFO_IS_USED_LINK"/>, можна ў наладах прыватных картак для ўліковага запісу <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">Часовая памылка сервера</translation>
 <translation id="6312561205154152917">Кнопка "Стварыць табліцу". Каб хутка стварыць новую табліцу Growser, націсніце яе.</translation>
 <translation id="3154506275960390542">На гэтай старонцы ёсць форма, адпраўка звестак праз якую можа быць небяспечнай. Даныя, якія вы адпраўляеце, могуць быць прагледжаны падчас перадачы або могуць быць мадыфікаваны зламыснікам з мэтай унесці змены ў даныя, якія атрымае сервер.</translation>
@@ -2070,7 +2070,7 @@
 <translation id="4412377069090572315">Што кажуць людзі</translation>
 <translation id="4414515549596849729">файлы сookie і даныя сайтаў</translation>
 <translation id="4415156962929755728">Высакаглянцавы пластык</translation>
-<translation id="5749788945734786627">Кіраванне Уліковым запісам Brave</translation>
+<translation id="5749788945734786627">Кіраванне Уліковым запісам Growser</translation>
 <translation id="4415426530740016218">Адрас атрымання</translation>
 <translation id="4415748029120993980">SECG эліптычны secp384r1 (іншая назва – NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2431,7 +2431,7 @@
 <translation id="5026121202864677765">Напішы суправаджальнае пісьмо</translation>
 <translation id="5030338702439866405">Хто выдаў</translation>
 <translation id="503069730517007720">Патрабуецца каранёвы сертыфікат для "<ph name="SOFTWARE_NAME"/>", але ён не ўсталяваны. Каб выправіць гэту праблему, адміністратар павінен азнаёміцца з інструкцыяй па наладжванні для "<ph name="SOFTWARE_NAME"/>". <ph name="FURTHER_EXPLANATION"/>.</translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> можа выконваць уваход ад вашага імя з дапамогай Менеджара пароляў Brave. <ph name="BEGIN_LINK"/>Даведацца, як праграма "<ph name="ACTOR_NAME"/>" апрацоўвае вашы даныя<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> можа выконваць уваход ад вашага імя з дапамогай Менеджара пароляў Growser. <ph name="BEGIN_LINK"/>Даведацца, як праграма "<ph name="ACTOR_NAME"/>" апрацоўвае вашы даныя<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Бяспечнае захаванне нумара KTN у Growser Кашальку</translation>
 <translation id="503498442187459473"><ph name="HOST"/> запытвае доступ да камеры і мікрафона</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3194,7 +3194,7 @@
 <translation id="6322182122604171028">Не ўдалося выкарыстаць Windows Hello</translation>
 <translation id="5267531627648004734">Выдаліць з Growser</translation>
 <translation id="7962450223988560278">Зрабіць Growser стандартным браўзерам сістэмы ў наладах iOS</translation>
-<translation id="2003659438159182882">як гэта інфармацыя выкарыстоўваецца ў Brave</translation>
+<translation id="2003659438159182882">як гэта інфармацыя выкарыстоўваецца ў Growser</translation>
 <translation id="6328639280570009161">Паспрабуйце выключыць прагназаванне сеткі</translation>
 <translation id="2992154309947281535">Каб выкарыстоўваць аўтазапаўненне, у наладах Кашалька ўключыце функцыю "Выкарыстоўваць карткі ў сэрвісах Growser"</translation>
 <translation id="6329815962353376655">&lt;Увядзіце пытанне&gt;</translation>
@@ -4280,7 +4280,7 @@
 <translation id="8163468049564974856">Уключыце аўтазапаўненне, каб бяспечна аплачваць куплі ў інтэрнэце. Рэквізіты карткі захоўваюцца ў Growser Кашальку ў зашыфраванай форме.</translation>
 <translation id="8163866351304776260">Чатыры дзіркі злева</translation>
 <translation id="8164078261547504572">Хочаце атрымліваць электронныя лісты пры зніжэнні цэн?</translation>
-<translation id="8421788092011022584">У вашым Уліковым запісе Brave можа захоўвацца <ph name="BEGIN_LINK_GAA"/>гісторыя Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="8421788092011022584">У вашым Уліковым запісе Growser можа захоўвацца <ph name="BEGIN_LINK_GAA"/>гісторыя Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="8169175551046720804">Ключы "<ph name="DATA_CONTROLS_KEYS"/>" нельга наладзіць у тым жа слоўніку</translation>
 <translation id="8172809706700703589">Ствары спіс рэчаў для маёй паездкі</translation>
 <translation id="8174047975335711832">Інфармацыя аб прыладзе</translation>
@@ -4698,7 +4698,7 @@
 <translation id="8903998444169664879">Каб змяніць налады аплаты, вам трэба пацвердзіць сваю асобу</translation>
 <translation id="890493561996401738">Кнопка "Выдаліць прапанову". Каб выдаліць прапанову, націсніце Enter. <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">8 x 10 цаляў</translation>
-<translation id="2684652081942622950">Уліковы запіс Brave</translation>
+<translation id="2684652081942622950">Уліковы запіс Growser</translation>
 <translation id="8918062451146297192">Код CVC для віртуальнай карты</translation>
 <translation id="8919895429178014996">Схаваць усе элементы</translation>
 <translation id="8919989290032064330">Спраўдзіць вашу асобу, каб аўтаматычна запоўніць спосабы аплаты?</translation>
@@ -4931,7 +4931,7 @@
     &lt;li&gt;Паспрабуйце выдаліць або выключыць праграму "<ph name="SOFTWARE_NAME"/>".&lt;/li&gt;
     &lt;li&gt;Паспрабуйце падключыцца да іншай сеткі.&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">На старонцы <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> можа захоўвацца гісторыя прагляду сайтаў іншымі спосабамі, звязаная з вашым Уліковым запісам Brave, напрыклад аўтаматычны прагляд сайтаў у <ph name="BEGIN_LINK_GAA"/>гісторыі Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="380608508438735510">На старонцы <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> можа захоўвацца гісторыя прагляду сайтаў іншымі спосабамі, звязаная з вашым Уліковым запісам Growser, напрыклад аўтаматычны прагляд сайтаў у <ph name="BEGIN_LINK_GAA"/>гісторыі Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="994346157028146140">JIS В1</translation>
 <translation id="995755448277384931">Дадаванне нумара IBAN</translation>
 <translation id="995782501881226248">YouTube</translation>

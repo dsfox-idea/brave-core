@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 separador}other{<ph name="GROUP_TITLE"/> - # separadores}}</translation>
 <translation id="1082214733466244292">O seu administrador bloqueou algumas funcionalidades para este dispositivo</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> quer restaurar as suas definições do Growser para as predefinições originais. Esta ação repõe a página inicial, a página novo separador e o motor de pesquisa, desativa as extensões e solta todos os separadores. Limpa também outros dados em cache e temporários, tais como cookies, conteúdos e dados de sites.</translation>
-<translation id="1082423423253606499">Visite a Carteira do Brave para adicionar ou gerir <ph name="BEGIN_LINK_PAYMENT_METHODS"/>métodos de pagamento<ph name="END_LINK_PAYMENT_METHODS"/> e <ph name="BEGIN_LINK_PASSES"/>passes<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Visite a Carteira do Growser para adicionar ou gerir <ph name="BEGIN_LINK_PAYMENT_METHODS"/>métodos de pagamento<ph name="END_LINK_PAYMENT_METHODS"/> e <ph name="BEGIN_LINK_PASSES"/>passes<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Ficheiros offline</translation>
 <translation id="1083050113196701330">Verificação de atualizações concluída com êxito. Não estava disponível nenhuma atualização</translation>
 <translation id="7867676784813107552">Painéis do Growser</translation>
@@ -273,7 +273,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="121586831132481915">Desativar separadores de expansão automática</translation>
 <translation id="1216542092748365687">Remover impressão digital</translation>
 <translation id="1216628023580643945">Dê um nome à sua competência</translation>
-<translation id="6447656469576680297">Pode continuar a usar o Gemini no Brave, mas este vai deixar de encontrar ou referenciar informações geridas pela sua organização. O seu histórico do chat pode não ser transferido.</translation>
+<translation id="6447656469576680297">Pode continuar a usar o Gemini no Growser, mas este vai deixar de encontrar ou referenciar informações geridas pela sua organização. O seu histórico do chat pode não ser transferido.</translation>
 <translation id="1216891999012841486">Saiba como corrigir erros de atualização</translation>
 <translation id="1217117837721346030">Transferir ficheiro suspeito</translation>
 <translation id="1217437913373100941">Novo separador em <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="7823526956728613125">Faça a gestão da associação entre os serviços da Pesquisa e as apps do Growser Workspace, como o Google Drive</translation>
 <translation id="1274997165432133392">Cookies e outros dados de sites</translation>
 <translation id="1277020343994096713">Crie um novo PIN diferente do seu PIN atual.</translation>
-<translation id="8544788888447489940">Ver no Gestor de Palavras-passe da Brave</translation>
+<translation id="8544788888447489940">Ver no Gestor de Palavras-passe da Growser</translation>
 <translation id="1279024913354609713">Não permitir</translation>
 <translation id="127946606521051357">Um dispositivo próximo está a partilhar</translation>
 <translation id="1280332775949918163">Encaixar janela</translation>
@@ -811,7 +811,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="1703666494654169921">Não permitir que os sites utilizem dados ou dispositivos de realidade virtual</translation>
 <translation id="1704097193565924901">Letra maiúscula</translation>
 <translation id="1704230497453185209">Não permitir que os sites reproduzam som</translation>
-<translation id="127406386923401584">Nem as suas conversas com o Gemini nem os seus <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dados do Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> são revistos ou usados para treinar os modelos de IA generativa. O Gemini é IA e pode cometer erros.</translation>
+<translation id="127406386923401584">Nem as suas conversas com o Gemini nem os seus <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dados do Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> são revistos ou usados para treinar os modelos de IA generativa. O Gemini é IA e pode cometer erros.</translation>
 <translation id="2330259386430751078">A versão do Growser, a versão do sistema operativo, as definições do Cast, as estatísticas de desempenho do espelhamento e os registos de diagnóstico dos canais de comunicação são enviados juntamente com as informações que optar por incluir acima. Este feedback é utilizado para diagnosticar problemas e ajudar a melhorar a funcionalidade. Todas as informações pessoais que enviar, explícita ou acidentalmente, são protegidas em conformidade com as nossas Políticas de Privacidade. Ao enviar este feedback, concorda que a Growser poderá utilizá-lo para melhorar qualquer produto ou serviço Growser.</translation>
 <translation id="170825127491242914">Guardar no armazenamento na nuvem</translation>
 <translation id="1708291623166985230">Zona Wi-Fi desativada</translation>
@@ -998,7 +998,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="1871615898038944731">O seu <ph name="DEVICE_TYPE"/> está atualizado</translation>
 <translation id="5369933703006241908">Durante a alteração da palavra-passe, o conteúdo das páginas de palavras-passe e as informações relacionadas são enviados para a Growser e podem ser revistos por humanos para melhorar a qualidade desta funcionalidade</translation>
 <translation id="1873513359268939357">Calendário do Outlook</translation>
-<translation id="2304359980991516846">A sua organização atualizou as políticas e requer que reinicie o Brave para continuar a usar o Gemini Enterprise no Brave</translation>
+<translation id="2304359980991516846">A sua organização atualizou as políticas e requer que reinicie o Growser para continuar a usar o Gemini Enterprise no Growser</translation>
 <translation id="1873920700418191231">Permitir novamente autorizações para <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Com autorização para mostrar quaisquer anúncios</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Mover separador para outra janela}other{Mover separadores para outra janela}}</translation>
@@ -1883,7 +1883,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="2642206811783203764">Sempre em <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Se o Growser encontrar uma das suas palavras-passe numa violação de dados pública, pode oferecer-se para a alterar por si se tiver sessão iniciada</translation>
 <translation id="2643698698624765890">Faça a gestão das suas extensões clicando em Extensões no menu Janela.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Os separadores são partilhados para receber respostas mais relevantes.<ph name="END_BOLD"/> A Brave usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Os separadores são partilhados para receber respostas mais relevantes.<ph name="END_BOLD"/> A Growser usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura.</translation>
 <translation id="2643967675101729581">Data de fim:</translation>
 <translation id="2645047101481282803">O seu dispositivo é gerido por <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">A transmitir este separador para o dispositivo <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Ok</translation>
-<translation id="7371375370368819746">Os separadores são partilhados para receber respostas mais relevantes. A Brave usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura. Os dados da sua organização são privados e estão seguros. Não são usados para melhorar os modelos de IA generativa.</translation>
+<translation id="7371375370368819746">Os separadores são partilhados para receber respostas mais relevantes. A Growser usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura. Os dados da sua organização são privados e estão seguros. Não são usados para melhorar os modelos de IA generativa.</translation>
 <translation id="2790112944253231361">Alterou este separador</translation>
 <translation id="2791529110887957050">Remover Linux</translation>
 <translation id="8362529892310367860">Ative a Sincronização do Growser para ver separadores recentes do Growser no telemóvel.</translation>
@@ -2571,7 +2571,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="3223531857777746191">Botão Repor</translation>
 <translation id="8378133444807140108">A Growser só vai ver o que é visível para si</translation>
 <translation id="3225084153129302039">Avatar roxo predefinido</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Os separadores são partilhados para receber respostas mais relevantes.<ph name="END_BOLD_1"/> A Brave usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura. <ph name="BEGIN_BOLD_2"/>Os dados da sua organização são privados e estão seguros.<ph name="END_BOLD_2"/> Não são usados para melhorar os modelos de IA generativa.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Os separadores são partilhados para receber respostas mais relevantes.<ph name="END_BOLD_1"/> A Growser usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura. <ph name="BEGIN_BOLD_2"/>Os dados da sua organização são privados e estão seguros.<ph name="END_BOLD_2"/> Não são usados para melhorar os modelos de IA generativa.</translation>
 <translation id="3226249862705569834">Sensores em utilização</translation>
 <translation id="3227137524299004712">Microfone</translation>
 <translation id="3227701057281907159">A aplicar patches</translation>
@@ -2579,7 +2579,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="3229254977651514276">Verifique a data</translation>
 <translation id="3230539834943294477">Veja artigos de ajuda ou encontre apoio técnico para o dispositivo</translation>
 <translation id="3232168089952388105">Partilhar informações sobre o seu dispositivo?</translation>
-<translation id="3490712790020660520">Atualmente, a galeria de competências do Brave não é compatível com o Gemini Enterprise. Continua a poder criar competências e explorar as que são geridas pela sua organização na app Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Atualmente, a galeria de competências do Growser não é compatível com o Gemini Enterprise. Continua a poder criar competências e explorar as que são geridas pela sua organização na app Gemini Enterprise.</translation>
 <translation id="323251815203765852">Criativo</translation>
 <translation id="323262942975422760">Mais opções para editar ou eliminar <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">App Web</translation>
@@ -2778,7 +2778,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="3402255108239926910">Escolha um avatar</translation>
 <translation id="3402276740728396499">Mostrar em pilha</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Atualmente, a galeria de competências do Brave não é compatível com o Gemini Enterprise. Continua a poder criar competências e explorar as que são geridas pela sua organização na <ph name="BEGIN_LINK"/>app Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Atualmente, a galeria de competências do Growser não é compatível com o Gemini Enterprise. Continua a poder criar competências e explorar as que são geridas pela sua organização na <ph name="BEGIN_LINK"/>app Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Sem palavras-passe guardadas para este site</translation>
 <translation id="3405664148539009465">Personalizar tipos de letra</translation>
 <translation id="3405763860805964263">…</translation>
@@ -3220,7 +3220,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="3748424433435232460">Já foi guardada uma palavra-passe para esta conta neste dispositivo</translation>
 <translation id="3748466028423001972">Trocar com vista inferior</translation>
 <translation id="3748706263662799310">Comunicar um erro</translation>
-<translation id="7788008975628811486">O conteúdo e o URL da página em que se encontra, bem como o texto realçado, são enviados para a Brave para gerar uma explicação</translation>
+<translation id="7788008975628811486">O conteúdo e o URL da página em que se encontra, bem como o texto realçado, são enviados para a Growser para gerar uma explicação</translation>
 <translation id="3752115502500640407">Partilhe uma cópia da sua palavra-passe de <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Abrir painel lateral</translation>
 <translation id="3753585830134123417">Janelas redimensionadas para a esquerda</translation>
@@ -3713,7 +3713,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="4193575319002689239">Mostrar cartões</translation>
 <translation id="4195643157523330669">Abrir num novo separador</translation>
 <translation id="4195814663415092787">Continuar onde deixou</translation>
-<translation id="8801577255132169925">Nem as suas conversas com o Gemini nem os seus <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dados do Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> são revistos ou usados para treinar os modelos de IA generativa. O Gemini é IA e pode cometer erros. Algum conteúdo pode não ser adequado para todos.</translation>
+<translation id="8801577255132169925">Nem as suas conversas com o Gemini nem os seus <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dados do Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> são revistos ou usados para treinar os modelos de IA generativa. O Gemini é IA e pode cometer erros. Algum conteúdo pode não ser adequado para todos.</translation>
 <translation id="4198268995694216131">Sites adicionais</translation>
 <translation id="4200609364258658652">Cop&amp;iar frame do vídeo</translation>
 <translation id="4200689466366162458">Palavras personalizadas</translation>
@@ -4043,7 +4043,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="4481467543947557978">service worker</translation>
 <translation id="4482990632723642375">Separador fechado recentemente</translation>
 <translation id="4486333480498805415">Precisão da localização</translation>
-<translation id="4487416356987296988">Visite a Carteira do Brave para controlar as <ph name="BEGIN_LINK1"/>preferências de privacidade e dados<ph name="END_LINK1"/> ou gerir <ph name="BEGIN_LINK2"/>métodos de pagamento<ph name="END_LINK2"/> e <ph name="BEGIN_LINK3"/>passes<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Visite a Carteira do Growser para controlar as <ph name="BEGIN_LINK1"/>preferências de privacidade e dados<ph name="END_LINK1"/> ou gerir <ph name="BEGIN_LINK2"/>métodos de pagamento<ph name="END_LINK2"/> e <ph name="BEGIN_LINK3"/>passes<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Com autorização para usar a sua câmara</translation>
 <translation id="4490798467014431984">As extensões não são permitidas neste site</translation>
 <translation id="3966104135245031874">Encriptar palavras-passe sincronizadas com a sua Conta Growser</translation>
@@ -5865,7 +5865,7 @@ Certifique-se de que não revela informações confidenciais.</translation>
 <translation id="6135826623269483856">Sem autorização para gerir janelas em todos os seus ecrãs</translation>
 <translation id="6136287496450963112">A sua chave de segurança não está protegida com um PIN. Para gerir impressões digitais, crie primeiro um PIN.</translation>
 <translation id="6136637346277431354">Adicionar separadores e muito mais</translation>
-<translation id="94176528424013246">O Gemini Enterprise no Brave não está disponível devido às políticas da sua organização.</translation>
+<translation id="94176528424013246">O Gemini Enterprise no Growser não está disponível devido às políticas da sua organização.</translation>
 <translation id="6140948187512243695">Mostrar detalhes</translation>
 <translation id="6141988275892716286">Confirmar transferência</translation>
 <translation id="6142784636114866877">Expandir separadores (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6906,7 +6906,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Growser r
 <translation id="7015135594296285641">Permitir extensões</translation>
 <translation id="7017219178341817193">Adicionar uma nova página</translation>
 <translation id="7017354871202642555">Não é possível definir o modo uma vez definida a janela.</translation>
-<translation id="970734504203886564">A mudança requer o reinício do Brave.</translation>
+<translation id="970734504203886564">A mudança requer o reinício do Growser.</translation>
 <translation id="7020810150082302220">O seu navegador predefinido foi alterado</translation>
 <translation id="7020961208013161090">Extensões e competências</translation>
 <translation id="7021524108486027008">Execute ferramentas, editores e IDEs num ambiente gerido pela sua empresa no dispositivo <ph name="DEVICE_TYPE"/>.</translation>
@@ -7875,7 +7875,7 @@ Pode incluir informações sobre o software instalado, os ficheiros, o navegador
 <translation id="7876243839304621966">Remover tudo</translation>
 <translation id="7877212753140190672">Pergunte acerca desta imagem</translation>
 <translation id="7877451762676714207">Erro de servidor desconhecido. Tente novamente ou contacte o gestor do servidor.</translation>
-<translation id="175938609412326877">O Gemini Enterprise não está disponível para o Gemini no Brave</translation>
+<translation id="175938609412326877">O Gemini Enterprise não está disponível para o Gemini no Growser</translation>
 <translation id="7879172417209159252">Não é possível usar a extensão</translation>
 <translation id="7879631849810108578">Atalho definido: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Os dados locais vão ser eliminados quando reiniciar o dispositivo</translation>
@@ -8001,7 +8001,7 @@ Pode incluir informações sobre o software instalado, os ficheiros, o navegador
 <translation id="797394244396603170">Selecione o dispositivo com o qual quer partilhar ficheiros.</translation>
 <translation id="7974713334845253259">Cor predefinida</translation>
 <translation id="7977029776654598145">Quando usado</translation>
-<translation id="2029785730697769117">Os separadores são partilhados para receber respostas mais relevantes. A Brave usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura.</translation>
+<translation id="2029785730697769117">Os separadores são partilhados para receber respostas mais relevantes. A Growser usa o conteúdo e o URL dos separadores partilhados. O separador atual é partilhado em novos chats. Pode alterar esta definição em qualquer altura.</translation>
 <translation id="7978412674231730200">Chave privada</translation>
 <translation id="6417033266065686942">Deste modo, termina sessão nas suas Contas Growser. Os marcadores, o histórico, as palavras-passe e muito mais deixam de ser sincronizados.</translation>
 <translation id="7980066177668669492">ASCII codificado em Base64, vários certificados</translation>
@@ -8100,7 +8100,7 @@ Mantenha o seu ficheiro de chave num local seguro, pois irá precisar dele para 
 <translation id="8050191834453426339">Validar novamente</translation>
 <translation id="8051193500142930381">As funcionalidades que precisam de uma câmara não funcionam</translation>
 <translation id="8052218774860457016">Faça a gestão da sincronização do navegador</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Aplicam-se os <ph name="BEGIN_LINK1"/>Termos de Utilização da Brave<ph name="END_LINK1"/> e o <ph name="BEGIN_LINK2"/>Aviso de Privacidade das Apps Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Aplicam-se os <ph name="BEGIN_LINK1"/>Termos de Utilização da Growser<ph name="END_LINK1"/> e o <ph name="BEGIN_LINK2"/>Aviso de Privacidade das Apps Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Copiado para a área de transferência</translation>
 <translation id="8052944601017749068">Importar para <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Recarregar esta página</translation>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> — 1 cilne}zero{<ph name="GROUP_TITLE"/> — # ciļņu}one{<ph name="GROUP_TITLE"/> — # cilne}other{<ph name="GROUP_TITLE"/> — # cilnes}}</translation>
 <translation id="1082214733466244292">Jūsu administrators bloķēja dažas funkcijas šajā ierīcē</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> vēlas atjaunot jūsu sākotnējos Growser noklusējuma iestatījumus. Tādējādi tiks atiestatīta sākumlapa, jaunas cilnes lapa un meklētājprogramma, kā arī tiks atspējoti paplašinājumi un tiks atspraustas visas cilnes. Tiks notīrīti citi īslaicīgi glabātie dati un kešatmiņā saglabātie dati, piemēram, sīkfaili, satura un vietņu dati.</translation>
-<translation id="1082423423253606499">Pārejiet uz lietotni Brave maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>.</translation>
+<translation id="1082423423253606499">Pārejiet uz lietotni Growser maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>.</translation>
 <translation id="1082725763867769612">Bezsaistes faili</translation>
 <translation id="1083050113196701330">Atjauninājumu pārbaude ir sekmīgi pabeigta. Nebija pieejams neviens atjauninājums.</translation>
 <translation id="7867676784813107552">Growser paneļi</translation>
@@ -273,7 +273,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="121586831132481915">Izslēgt ciļņu automātisku izvēršanu</translation>
 <translation id="1216542092748365687">Pirksta nospieduma noņemšana</translation>
 <translation id="1216628023580643945">Piešķiriet prasmei nosaukumu</translation>
-<translation id="6447656469576680297">Varat turpināt izmantot Gemini pārlūkā Brave, taču tas vairs neatradīs un neizmantos jūsu organizācijas pārvaldīto informāciju. Jūsu tērzēšanas vēsture var netikt pārnesta.</translation>
+<translation id="6447656469576680297">Varat turpināt izmantot Gemini pārlūkā Growser, taču tas vairs neatradīs un neizmantos jūsu organizācijas pārvaldīto informāciju. Jūsu tērzēšanas vēsture var netikt pārnesta.</translation>
 <translation id="1216891999012841486">Uzzināt vairāk par atjaunināšanas kļūdu labošanu</translation>
 <translation id="1217117837721346030">Lejupielādēt aizdomīgo failu</translation>
 <translation id="1217437913373100941">Jauna cilne grupā “<ph name="GROUP_NAME"/>”</translation>
@@ -344,7 +344,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="7823526956728613125">Pārvaldiet saistījumu starp Meklēšanas pakalpojumiem un Growser Workspace lietotnēm, piemēram, Growser disku.</translation>
 <translation id="1274997165432133392">Sīkfaili un citi vietņu dati</translation>
 <translation id="1277020343994096713">Izveidojiet jaunu PIN, kas atšķiras no pašreizējā PIN</translation>
-<translation id="8544788888447489940">Skatīt Brave paroļu pārvaldniekā</translation>
+<translation id="8544788888447489940">Skatīt Growser paroļu pārvaldniekā</translation>
 <translation id="1279024913354609713">Neatļaut</translation>
 <translation id="127946606521051357">Satura kopīgošana no tuvumā esošas ierīces</translation>
 <translation id="1280332775949918163">Loga pārnešana</translation>
@@ -811,7 +811,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="1703666494654169921">Neļaut vietnēm izmantot jūsu virtuālās realitātes ierīces vai datus</translation>
 <translation id="1704097193565924901">Sākt katru vārdu ar lielo burtu</translation>
 <translation id="1704230497453185209">Neļaut vietnēm atskaņot skaņu</translation>
-<translation id="127406386923401584">Netiks pārskatītas ne jūsu sarunas ar Gemini, ne jūsu <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace dati<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>, kā arī šīs sarunas un dati netiks izmantoti ģeneratīvā MI modeļu apmācībai. Gemini ir MI un var pieļaut kļūdas.</translation>
+<translation id="127406386923401584">Netiks pārskatītas ne jūsu sarunas ar Gemini, ne jūsu <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace dati<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>, kā arī šīs sarunas un dati netiks izmantoti ģeneratīvā MI modeļu apmācībai. Gemini ir MI un var pieļaut kļūdas.</translation>
 <translation id="2330259386430751078">Papildus informācijai, ko esat jau norādījis, tiks iesniegti arī dati par izmantoto pārlūka Growser versiju, operētājsistēmas versiju, Cast iestatījumiem, spoguļošanas veiktspējas statistika, kā arī saziņas kanālu diagnostikas žurnāli. Iesniegtās atsauksmes tiek izmantotas, lai diagnosticētu problēmas un uzlabotu funkcijas darbību. Jebkāda personas informācija, kas iesniegta tieši vai papildus, tiks aizsargāta saskaņā ar mūsu konfidencialitātes politikām. Iesniedzot atsauksmes, jūs piekrītat, ka Growser drīkst tās izmantot, lai uzlabotu jebkuru Growser produktu vai pakalpojumu.</translation>
 <translation id="170825127491242914">Saglabāt mākoņa krātuvē</translation>
 <translation id="1708291623166985230">Tīklājs atspējots</translation>
@@ -998,7 +998,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> ierīce ir atjaunināta.</translation>
 <translation id="5369933703006241908">Paroles maiņas laikā saturs no paroļu lapām un saistītā informācija tiek sūtīta uzņēmumam Growser un var tikt manuāli pārskatīta, lai uzlabotu šīs funkcijas kvalitāti.</translation>
 <translation id="1873513359268939357">Outlook kalendārs</translation>
-<translation id="2304359980991516846">Jūsu organizācija ir atjauninājusi politikas, un jums ir atkārtoti jāpalaiž pārlūks Brave, lai turpinātu izmantot Gemini Enterprise pārlūkā Brave.</translation>
+<translation id="2304359980991516846">Jūsu organizācija ir atjauninājusi politikas, un jums ir atkārtoti jāpalaiž pārlūks Growser, lai turpinātu izmantot Gemini Enterprise pārlūkā Growser.</translation>
 <translation id="1873920700418191231">Atkal piešķirt atļaujas vietnei <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Drīkst rādīt reklāmas</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Pārvietot cilni uz citu logu}zero{Pārvietot cilnes uz citu logu}one{Pārvietot cilnes uz citu logu}other{Pārvietot cilnes uz citu logu}}</translation>
@@ -1883,7 +1883,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2642206811783203764">Vienmēr vietnē <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir iekļauta publiskā datu aizsardzības pārkāpumā, pierakstoties var tikt piedāvāts nomainīt attiecīgo paroli.</translation>
 <translation id="2643698698624765890">Pārvaldiet savus paplašinājumus, izvēlnē Logs noklikšķinot uz Paplašinājumi.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes.<ph name="END_BOLD"/> Brave izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes.<ph name="END_BOLD"/> Growser izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
 <translation id="2643967675101729581">Beigu datums:</translation>
 <translation id="2645047101481282803">Jūsu ierīci pārvalda <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">Notiek šīs cilnes apraide ierīcē <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Labi</translation>
-<translation id="7371375370368819746">Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes. Brave izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu. Jūsu organizācijas dati ir konfidenciāli un aizsargāti. Tie netiks izmantoti ģeneratīvā MI modeļu uzlabošanai.</translation>
+<translation id="7371375370368819746">Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes. Growser izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu. Jūsu organizācijas dati ir konfidenciāli un aizsargāti. Tie netiks izmantoti ģeneratīvā MI modeļu uzlabošanai.</translation>
 <translation id="2790112944253231361">Mainīja šo cilni</translation>
 <translation id="2791529110887957050">Linux noņemšana</translation>
 <translation id="8362529892310367860">Lai skatītu nesen atvērtās Growser cilnes no sava tālruņa, ieslēdziet Growser sinhronizāciju.</translation>
@@ -2569,7 +2569,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3223531857777746191">Poga Atiestatīt</translation>
 <translation id="8378133444807140108">Growser redzēs tikai to, kas redzams jums</translation>
 <translation id="3225084153129302039">Noklusējuma avatārs violetā krāsā</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes.<ph name="END_BOLD_1"/> Brave izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu. <ph name="BEGIN_BOLD_2"/>Jūsu organizācijas dati ir konfidenciāli un aizsargāti.<ph name="END_BOLD_2"/> Tie netiks izmantoti ģeneratīvā MI modeļu uzlabošanai.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes.<ph name="END_BOLD_1"/> Growser izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu. <ph name="BEGIN_BOLD_2"/>Jūsu organizācijas dati ir konfidenciāli un aizsargāti.<ph name="END_BOLD_2"/> Tie netiks izmantoti ģeneratīvā MI modeļu uzlabošanai.</translation>
 <translation id="3226249862705569834">Tiek izmantoti sensori</translation>
 <translation id="3227137524299004712">Mikrofons</translation>
 <translation id="3227701057281907159">Notiek ielāpa lietošana…</translation>
@@ -2577,7 +2577,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3229254977651514276">Pārbaudiet datumu</translation>
 <translation id="3230539834943294477">Varat skatīt palīdzības rakstus vai atrast ierīces atbalsta informāciju</translation>
 <translation id="3232168089952388105">Vai kopīgot informāciju par jūsu ierīci?</translation>
-<translation id="3490712790020660520">Brave prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes Gemini Enterprise lietotnē.</translation>
+<translation id="3490712790020660520">Growser prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes Gemini Enterprise lietotnē.</translation>
 <translation id="323251815203765852">Radošs</translation>
 <translation id="323262942975422760">Citas iespējas <ph name="ENTITY_INSTANCE_LABEL"/> (<ph name="ENTITY_INSTANCE_SUBLABEL"/>) rediģēšanai vai dzēšanai</translation>
 <translation id="3232754137068452469">Tīmekļa lietotne</translation>
@@ -2776,7 +2776,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3402255108239926910">Izvēlieties avatāru</translation>
 <translation id="3402276740728396499">Rādīt vertikālā izkārtojumā</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes <ph name="BEGIN_LINK"/>Gemini Enterprise lietotnē<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Growser prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes <ph name="BEGIN_LINK"/>Gemini Enterprise lietotnē<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Šai vietnei nav saglabāta neviena parole</translation>
 <translation id="3405664148539009465">Pielāgot fontus</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3218,7 +3218,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3748424433435232460">Šī konta parole jau ir saglabāta šajā ierīcē.</translation>
 <translation id="3748466028423001972">Apmainīt vietām ar apakšdaļas skatu</translation>
 <translation id="3748706263662799310">Ziņot par blusu</translation>
-<translation id="7788008975628811486">Jūsu pašreizējās lapas saturs un URL, kā arī atzīmētais teksts tiek nosūtīts uzņēmumam Brave, lai ģenerētu skaidrojumu.</translation>
+<translation id="7788008975628811486">Jūsu pašreizējās lapas saturs un URL, kā arī atzīmētais teksts tiek nosūtīts uzņēmumam Growser, lai ģenerētu skaidrojumu.</translation>
 <translation id="3752115502500640407">Vietnes <ph name="WEBSITE"/> paroles kopijas kopīgošana</translation>
 <translation id="3753412199586870466">Atvērt sānu paneli</translation>
 <translation id="3753585830134123417">Mainīts logu izmērs, paplašinot pa kreisi</translation>
@@ -3711,7 +3711,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="4193575319002689239">Rādīt kartītes</translation>
 <translation id="4195643157523330669">Atvērt jaunā cilnē</translation>
 <translation id="4195814663415092787">Atsākt darbu no vietas, kur to beidzu</translation>
-<translation id="8801577255132169925">Netiks pārskatītas ne jūsu sarunas ar Gemini, ne jūsu <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace dati<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>, kā arī šīs sarunas un dati netiks izmantoti ģeneratīvā MI modeļu apmācībai. Gemini ir MI un var pieļaut kļūdas. Noteikts saturs var nebūt piemērots visiem.</translation>
+<translation id="8801577255132169925">Netiks pārskatītas ne jūsu sarunas ar Gemini, ne jūsu <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace dati<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>, kā arī šīs sarunas un dati netiks izmantoti ģeneratīvā MI modeļu apmācībai. Gemini ir MI un var pieļaut kļūdas. Noteikts saturs var nebūt piemērots visiem.</translation>
 <translation id="4198268995694216131">Citas vietnes</translation>
 <translation id="4200609364258658652">Kop&amp;ēt video kadru</translation>
 <translation id="4200689466366162458">Pielāgotie vārdi</translation>
@@ -4041,7 +4041,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="4481467543947557978">pakalpojumu skripts</translation>
 <translation id="4482990632723642375">Nesen aizvērta cilne</translation>
 <translation id="4486333480498805415">Atrašanās vietas precizitāte</translation>
-<translation id="4487416356987296988">Pārejiet uz lietotni Brave maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>.</translation>
+<translation id="4487416356987296988">Pārejiet uz lietotni Growser maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>.</translation>
 <translation id="4488257340342212116">Drīkst izmantot kameru</translation>
 <translation id="4490798467014431984">Paplašinājumi nav atļauti šajā vietnē</translation>
 <translation id="3966104135245031874">Šifrēt sinhronizētās paroles, izmantojot jūsu Growser konta datus</translation>
@@ -5048,7 +5048,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5379140238605961210">Turpināt piekļuves bloķēšanu mikrofonam</translation>
 <translation id="5382591305415226340">Pārvaldīt atbalstītās saites</translation>
 <translation id="5384401776498845256">Kas var kopīgot saturu ar jums</translation>
-<translation id="5386856927586721327">Jautājiet par ekrānā redzamo saturu, izmantojot <ph name="LENS_ICON"/> Brave Lens</translation>
+<translation id="5386856927586721327">Jautājiet par ekrānā redzamo saturu, izmantojot <ph name="LENS_ICON"/> Growser Lens</translation>
 <translation id="5387116558048951800">Rediģēt datus: <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Uzņēmuma politika tika mainīta. Rīkjoslai tika pievienota eksperimentu poga. Lai atvērtu dialoglodziņu un iespējotu eksperimentus, noklikšķiniet uz pogas.</translation>
 <translation id="5388436023007579456">Jūsu kameru var izmantot lietotnes un vietnes, kurām ir kameras atļauja, kā arī sistēmas pakalpojumi. Lai izmantotu kameru, iespējams, būs jārestartē lietotne vai jāatsvaidzina lapa.</translation>
@@ -5858,7 +5858,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="6135826623269483856">Nav atļauts pārvaldīt logus visos jūsu displejos</translation>
 <translation id="6136287496450963112">Jūsu drošības atslēga nav aizsargāta ar PIN kodu. Lai pārvaldītu pirkstu nospiedumus, vispirms izveidojiet PIN kodu.</translation>
 <translation id="6136637346277431354">Pievienot cilnes un citu kontekstu</translation>
-<translation id="94176528424013246">Gemini Enterprise pārlūkā Brave nav pieejams jūsu organizācijas politiku dēļ.</translation>
+<translation id="94176528424013246">Gemini Enterprise pārlūkā Growser nav pieejams jūsu organizācijas politiku dēļ.</translation>
 <translation id="6140948187512243695">Rādīt detaļas</translation>
 <translation id="6141988275892716286">Lejupielādes apstiprināšana</translation>
 <translation id="6142784636114866877">Izvērst cilnes (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6903,7 +6903,7 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="7015135594296285641">Atļaut paplašinājumus</translation>
 <translation id="7017219178341817193">Pievienot jaunu lapu</translation>
 <translation id="7017354871202642555">Nevar iestatīt režīmu pēc loga iestatīšanas.</translation>
-<translation id="970734504203886564">Lai pārslēgtos, ir atkārtoti jāpalaiž pārlūks Brave.</translation>
+<translation id="970734504203886564">Lai pārslēgtos, ir atkārtoti jāpalaiž pārlūks Growser.</translation>
 <translation id="7020810150082302220">Jūsu noklusējuma pārlūks tika mainīts</translation>
 <translation id="7020961208013161090">Paplašinājumi un prasmes</translation>
 <translation id="7021524108486027008">Izmantojiet rīkus, rediģēšanas programmas un IDE jūsu uzņēmuma pārvaldītā vidē jūsu ierīcē (<ph name="DEVICE_TYPE"/>).</translation>
@@ -7872,7 +7872,7 @@ Tā var ietvert informāciju par ierīcē instalēto programmatūru, failiem, p�
 <translation id="7876243839304621966">Noņemt visu</translation>
 <translation id="7877212753140190672">Jautāt par šo attēlu</translation>
 <translation id="7877451762676714207">Nezināma servera kļūda. Mēģiniet vēlreiz vai sazinieties ar servera administratoru.</translation>
-<translation id="175938609412326877">Gemini Enterprise nav pieejams Gemini pārlūkā Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise nav pieejams Gemini pārlūkā Growser</translation>
 <translation id="7879172417209159252">Nevar izmantot paplašinājumu</translation>
 <translation id="7879631849810108578">Saīsne ir iestatīta: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Lokālie dati tiks dzēsti, kad veiksiet restartēšanu</translation>
@@ -7998,7 +7998,7 @@ Tā var ietvert informāciju par ierīcē instalēto programmatūru, failiem, p�
 <translation id="797394244396603170">Atlasiet ierīci, ar kuru vēlaties kopīgot failus</translation>
 <translation id="7974713334845253259">Noklusējuma krāsa</translation>
 <translation id="7977029776654598145">Kad šī funkcija tiek izmantota</translation>
-<translation id="2029785730697769117">Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes. Brave izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
+<translation id="2029785730697769117">Cilnes tiek kopīgotas, lai saņemtu atbilstošākas atbildes. Growser izmanto kopīgoto ciļņu saturu un vietrādi URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
 <translation id="7978412674231730200">Privātā atslēga</translation>
 <translation id="6417033266065686942">Tādējādi tiksiet izrakstīsiet no sava Growser konta. Jūsu grāmatzīmes, vēsture, paroles, kā arī cita informācija vairs netiks sinhronizēta.</translation>
 <translation id="7980066177668669492">Base64 kodēts ASCII, vairāki sertifikāti</translation>
@@ -8097,7 +8097,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8050191834453426339">Verificēt vēlreiz</translation>
 <translation id="8051193500142930381">Funkcijas, kurām nepieciešama piekļuve kamerai, nedarbosies</translation>
 <translation id="8052218774860457016">Pārlūka sinhronizācijas pārvaldība</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Ir spēkā <ph name="BEGIN_LINK1"/>Brave noteikumi<ph name="END_LINK1"/> un <ph name="BEGIN_LINK2"/>Gemini Apps konfidencialitātes paziņojums<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Ir spēkā <ph name="BEGIN_LINK1"/>Growser noteikumi<ph name="END_LINK1"/> un <ph name="BEGIN_LINK2"/>Gemini Apps konfidencialitātes paziņojums<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Kopēts starpliktuvē</translation>
 <translation id="8052944601017749068">Importēt grupā <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Atkārtoti ielādēt šo lapu</translation>

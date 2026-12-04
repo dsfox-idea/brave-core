@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 Tab}other{<ph name="GROUP_TITLE"/> - # Tab}}</translation>
 <translation id="1082214733466244292">Administratorunuz bu cihaz üçün bəzi funksiyaları blok edib</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> Growser ayarlarını orijinal defolt ayarlarına sıfırlamaq istəyir. Bu əsas səhifənizi, yeni panel səhifəsi və axtarış sisteminizi sıfırlayacaq, artırmalarınızı deaktiv edəcək və bütün panelləri çıxaracaq. O, həmçinin, kuki, məzmun və sayt datası kimi müvəqqəti və keşlənmiş datanı siləcək.</translation>
-<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödəniş metodları<ph name="END_LINK_PAYMENT_METHODS"/> və <ph name="BEGIN_LINK_PASSES"/>giriş talonları<ph name="END_LINK_PASSES"/> əlavə etmək və ya idarə etmək üçün Brave Pulqabıya daxil olun</translation>
+<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödəniş metodları<ph name="END_LINK_PAYMENT_METHODS"/> və <ph name="BEGIN_LINK_PASSES"/>giriş talonları<ph name="END_LINK_PASSES"/> əlavə etmək və ya idarə etmək üçün Growser Pulqabıya daxil olun</translation>
 <translation id="1082725763867769612">Oflayn saytlar</translation>
 <translation id="1083050113196701330">Güncəllənmə yoxlanışı tamamlandı. Əlçatan güncəllənmə yox idi</translation>
 <translation id="7867676784813107552">Growser panelləri</translation>
@@ -273,7 +273,7 @@ Parollarınızı istənilən vaxt <ph name="GOOGLE_PASSWORD_MANAGER"/> bölməsi
 <translation id="121586831132481915">Avtomatik genişləndirilən tabları deaktiv edin</translation>
 <translation id="1216542092748365687">Barmaq izini silin</translation>
 <translation id="1216628023580643945">Bacarıqlarınıza ad verin</translation>
-<translation id="6447656469576680297">Brave-da Gemini-dan istifadə etməyə davam edə bilərsiniz, lakin o, artıq təşkilatınız tərəfindən idarə olunan məlumatları tapmayacaq və ya onlara istinad etməyəcək. Çat tarixçəniz köçürülməyə bilər.</translation>
+<translation id="6447656469576680297">Growser-da Gemini-dan istifadə etməyə davam edə bilərsiniz, lakin o, artıq təşkilatınız tərəfindən idarə olunan məlumatları tapmayacaq və ya onlara istinad etməyəcək. Çat tarixçəniz köçürülməyə bilər.</translation>
 <translation id="1216891999012841486">Güncəlləmə xətalarını düzəltmək haqqında ətraflı məlumat</translation>
 <translation id="1217117837721346030">Şübhəli faylı endirin</translation>
 <translation id="1217437913373100941"><ph name="GROUP_NAME"/> qrupunda yeni tab</translation>
@@ -344,7 +344,7 @@ Parollarınızı istənilən vaxt <ph name="GOOGLE_PASSWORD_MANAGER"/> bölməsi
 <translation id="7823526956728613125">Axtarış xidmətləri və Growser Disk kimi Growser Workspace tətbiqləri arasındakı əlaqəni idarə edin</translation>
 <translation id="1274997165432133392">Kukilər və sayt datası</translation>
 <translation id="1277020343994096713">Cari PİN kodunuzdan fərqli olan yeni bir PİN yaradın</translation>
-<translation id="8544788888447489940">Brave Parol Menecerində baxın</translation>
+<translation id="8544788888447489940">Growser Parol Menecerində baxın</translation>
 <translation id="1279024913354609713">İcazə verməyin</translation>
 <translation id="127946606521051357">Yaxınlıqdakı cihaz paylaşır</translation>
 <translation id="1280332775949918163">Pəncərəni əlavə edin</translation>
@@ -811,7 +811,7 @@ Parollarınızı istənilən vaxt <ph name="GOOGLE_PASSWORD_MANAGER"/> bölməsi
 <translation id="1703666494654169921">Saytlara virtual reallıq cihazlarından və ya datasından istifadə etmək icazəsi verməyin</translation>
 <translation id="1704097193565924901">Baş hərfi böyük yazın</translation>
 <translation id="1704230497453185209">Saytlara səs oxutmaq icazəsi verməyin</translation>
-<translation id="127406386923401584">Gemini ilə söhbətləriniz və ya <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace datanız<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nəzərdən keçirilməyəcək, yaxud generativ Sİ modellərini öyrətmək üçün istifadə olunmayacaq. Gemini Sİ-dir və səhvə yola verə bilər.</translation>
+<translation id="127406386923401584">Gemini ilə söhbətləriniz və ya <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace datanız<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nəzərdən keçirilməyəcək, yaxud generativ Sİ modellərini öyrətmək üçün istifadə olunmayacaq. Gemini Sİ-dir və səhvə yola verə bilər.</translation>
 <translation id="2330259386430751078">Growser versiyanız, əməliyyat sistemi versiyanız, Yayım ayarları, əks etdirmə məhsuldarlığı statistikaları və kommunikasiya kanalının diaqnostika qeydləri yuxarıda daxil etmək üçün seçdiyiniz istənilən məlumata əlavə olaraq göndəriləcək. Bu rəy problemləri müəyyən etmək və funksiyanı təkmilləşdirməyə yardım etmək üçün istifadə edilir. Göndərdiyiniz istənilən şəxsi məlumat, açıq şəkildə və ya təsadüfi məxfilik siyasətimizə əsasən qorunacaq. Bu rəyi təqdim etməklə, Growser'un verdiyiniz rəyi istənilən Growser məhsulu və ya xidmətini təkmilləşdirmək üçün istifadə edə biləcəyi ilə razılaşırsınız.</translation>
 <translation id="170825127491242914">Bulud yaddaşında yadda saxlayın</translation>
 <translation id="1708291623166985230">Hotspot deaktiv edilib</translation>
@@ -998,7 +998,7 @@ Parollarınızı istənilən vaxt <ph name="GOOGLE_PASSWORD_MANAGER"/> bölməsi
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> cihazı güncəldir</translation>
 <translation id="5369933703006241908">Parolun dəyişdirilməsi zamanı parol səhifələrindəki kontent və əlaqəli məlumatlar Growser-a göndərilir və bu funksiyanın keyfiyyətini artırmaq üçün insanlar tərəfindən nəzərdən keçirilə bilər</translation>
 <translation id="1873513359268939357">Outlook Təqvim</translation>
-<translation id="2304359980991516846">Təşkilatınız siyasətləri yeniləyib və Brave-da Gemini Enterprise-dan istifadə etməyə davam etmək üçün Brave-u yenidən başlatmağınızı tələb edir</translation>
+<translation id="2304359980991516846">Təşkilatınız siyasətləri yeniləyib və Growser-da Gemini Enterprise-dan istifadə etməyə davam etmək üçün Growser-u yenidən başlatmağınızı tələb edir</translation>
 <translation id="1873920700418191231"><ph name="WEBSITE"/> üçün icazələri yenidən verin</translation>
 <translation id="1874248162548993294">İstənilən reklamın göstərilməsinə icazə verilib</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Tabı başqa pəncərəyə köçürün}other{Tabları başqa pəncərəyə köçürün}}</translation>
@@ -1886,7 +1886,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="2642206811783203764">Həmişə aktiv: <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Growser parollarınızdan birini ictimai verilənlərin pozulmasında aşkar edərsə, hesabınıza daxil olduğunuz halda, sizin əvəzinizə parolu dəyişdirməyi təklif edə bilər</translation>
 <translation id="2643698698624765890">Pəncərə menyusunda artırmalara klikləməklə artırmalarınızı idarə edin.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Daha uyğun cavablar üçün tablar paylaşılır.<ph name="END_BOLD"/> Brave paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Daha uyğun cavablar üçün tablar paylaşılır.<ph name="END_BOLD"/> Growser paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz.</translation>
 <translation id="2643967675101729581">Bitmə tarixi:</translation>
 <translation id="2645047101481282803">Cihazınız <ph name="PROFILE_NAME"/> tərəfindən idarə olunur</translation>
 <translation id="2645388244376970260">Bu tab <ph name="DEVICE_NAME"/> cihazında yayımlanır</translation>
@@ -2066,7 +2066,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Oldu</translation>
-<translation id="7371375370368819746">Daha uyğun cavablar üçün tablar paylaşılır. Brave paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz. Təşkilatınızın datası məxfi və təhlükəsizdir. Generativ Sİ modellərini təkmilləşdirmək üçün istifadə edilməyəcək.</translation>
+<translation id="7371375370368819746">Daha uyğun cavablar üçün tablar paylaşılır. Growser paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz. Təşkilatınızın datası məxfi və təhlükəsizdir. Generativ Sİ modellərini təkmilləşdirmək üçün istifadə edilməyəcək.</translation>
 <translation id="2790112944253231361">Bu tabı dəyişdi</translation>
 <translation id="2791529110887957050">Linux'u silin</translation>
 <translation id="8362529892310367860">Telefonunuzdan son Growser tablarına baxmaq üçün Growser Sinx funksiyasını aktiv edin</translation>
@@ -2574,7 +2574,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="3223531857777746191">Sıfırlama Düyməsi</translation>
 <translation id="8378133444807140108">Growser yalnız sizin görə bildiklərinizi görəcək</translation>
 <translation id="3225084153129302039">Defolt bənövşəyi avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Daha uyğun cavablar üçün tablar paylaşılır.<ph name="END_BOLD_1"/> Brave paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz. <ph name="BEGIN_BOLD_2"/>Təşkilatınızın datası məxfi və təhlükəsizdir.<ph name="END_BOLD_2"/> Generativ Sİ modellərini təkmilləşdirmək üçün istifadə edilməyəcək.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Daha uyğun cavablar üçün tablar paylaşılır.<ph name="END_BOLD_1"/> Growser paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz. <ph name="BEGIN_BOLD_2"/>Təşkilatınızın datası məxfi və təhlükəsizdir.<ph name="END_BOLD_2"/> Generativ Sİ modellərini təkmilləşdirmək üçün istifadə edilməyəcək.</translation>
 <translation id="3226249862705569834">İstifadə edilən sensorlar</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Düzəliş edilir</translation>
@@ -2582,7 +2582,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="3229254977651514276">Tarixi yoxlayın</translation>
 <translation id="3230539834943294477">Yardım məqalələrinə baxın və ya cihaz dəstəyi alın</translation>
 <translation id="3232168089952388105">Cihaz məlumatı paylaşılsın?</translation>
-<translation id="3490712790020660520">Brave bacarıqlar qalereyası hazırda Gemini Enterprise üçün dəstəklənmir. Hələ də Gemini Enterprise tətbiqində bacarıqlar yarada və təşkilatınız tərəfindən idarə olunanları araşdıra bilərsiniz.</translation>
+<translation id="3490712790020660520">Growser bacarıqlar qalereyası hazırda Gemini Enterprise üçün dəstəklənmir. Hələ də Gemini Enterprise tətbiqində bacarıqlar yarada və təşkilatınız tərəfindən idarə olunanları araşdıra bilərsiniz.</translation>
 <translation id="323251815203765852">Yaradıcı</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/> seçimini redaktə etmək və ya silmək üçün digər variantlar</translation>
 <translation id="3232754137068452469">Veb Tətbiq</translation>
@@ -2781,7 +2781,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="3402255108239926910">Avatar seçin</translation>
 <translation id="3402276740728396499">Yığılmış şəkildə göstərilsin</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave bacarıqlar qalereyası hazırda Gemini Enterprise üçün dəstəklənmir. Hələ də <ph name="BEGIN_LINK"/>Gemini Enterprise tətbiqində<ph name="END_LINK"/> bacarıqlar yarada və təşkilatınız tərəfindən idarə olunanları araşdıra bilərsiniz.</translation>
+<translation id="8464186600946423034">Growser bacarıqlar qalereyası hazırda Gemini Enterprise üçün dəstəklənmir. Hələ də <ph name="BEGIN_LINK"/>Gemini Enterprise tətbiqində<ph name="END_LINK"/> bacarıqlar yarada və təşkilatınız tərəfindən idarə olunanları araşdıra bilərsiniz.</translation>
 <translation id="3404065873681873169">Bu saytda heç bir parol yadda saxlanılmayıb</translation>
 <translation id="3405664148539009465">Şriftləri fərdiləşdirin</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3223,7 +3223,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="3748424433435232460">Bu hesab üçün parol artıq bu cihazda saxlanılıb</translation>
 <translation id="3748466028423001972">Alt görünüşlə dəyişin</translation>
 <translation id="3748706263662799310">Baqı şikayət edin</translation>
-<translation id="7788008975628811486">İzah yaratmaq üçün daxil olduğunuz səhifənin kontenti və URL-i, həmçinin vurğulanmış mətn Brave-a göndərilir</translation>
+<translation id="7788008975628811486">İzah yaratmaq üçün daxil olduğunuz səhifənin kontenti və URL-i, həmçinin vurğulanmış mətn Growser-a göndərilir</translation>
 <translation id="3752115502500640407"><ph name="WEBSITE"/> üçün parol kopyası paylaşın</translation>
 <translation id="3753412199586870466">Yan paneli açın</translation>
 <translation id="3753585830134123417">Pəncərələrin ölçüsü sola doğru dəyişdirildi</translation>
@@ -3714,7 +3714,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="4193575319002689239">Kartları göstərin</translation>
 <translation id="4195643157523330669">Yeni tabda açın</translation>
 <translation id="4195814663415092787">Qaldığınız yerdən davam edin</translation>
-<translation id="8801577255132169925">Gemini ilə söhbətləriniz və ya <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace datanız<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nəzərdən keçirilməyəcək, yaxud generativ Sİ modellərini öyrətmək üçün istifadə olunmayacaq. Gemini Sİ-dir və səhvə yola verə bilər. Bəzi kontentlər hər kəs üçün uyğun olmaya bilər.</translation>
+<translation id="8801577255132169925">Gemini ilə söhbətləriniz və ya <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace datanız<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nəzərdən keçirilməyəcək, yaxud generativ Sİ modellərini öyrətmək üçün istifadə olunmayacaq. Gemini Sİ-dir və səhvə yola verə bilər. Bəzi kontentlər hər kəs üçün uyğun olmaya bilər.</translation>
 <translation id="4198268995694216131">Əlavə saytlar</translation>
 <translation id="4200609364258658652">Videoçərçivəni kopyalayın</translation>
 <translation id="4200689466366162458">Fərdi sözlər</translation>
@@ -4044,7 +4044,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="4481467543947557978">xidmət işçisi</translation>
 <translation id="4482990632723642375">Son Qapadılan Tab</translation>
 <translation id="4486333480498805415">Məkan dəqiqliyi</translation>
-<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Data və məxfilik tərcihlərinə<ph name="END_LINK1"/> nəzarət etmək və ya <ph name="BEGIN_LINK2"/>ödəniş metodlarını<ph name="END_LINK2"/> və <ph name="BEGIN_LINK3"/>giriş talonlarını<ph name="END_LINK3"/> idarə etmək üçün Brave Pulqabıya daxil olun</translation>
+<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Data və məxfilik tərcihlərinə<ph name="END_LINK1"/> nəzarət etmək və ya <ph name="BEGIN_LINK2"/>ödəniş metodlarını<ph name="END_LINK2"/> və <ph name="BEGIN_LINK3"/>giriş talonlarını<ph name="END_LINK3"/> idarə etmək üçün Growser Pulqabıya daxil olun</translation>
 <translation id="4488257340342212116">Kameranızdan istifadə etmək icazəsi verilib</translation>
 <translation id="4490798467014431984">Bu saytda artırmalara icazə verilmir</translation>
 <translation id="3966104135245031874">Sinxronlaşdırılmış parolları Growser Hesabınız ilə şifrləyin</translation>
@@ -5052,7 +5052,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="5379140238605961210">Mikrofon girişini bloklamağa davam edin</translation>
 <translation id="5382591305415226340">Dəstəklənən linkləri idarə edin</translation>
 <translation id="5384401776498845256">Sizinlə kim paylaşa bilər</translation>
-<translation id="5386856927586721327"><ph name="LENS_ICON"/>Brave Linza ilə ekranınız haqqında soruşun</translation>
+<translation id="5386856927586721327"><ph name="LENS_ICON"/>Growser Linza ilə ekranınız haqqında soruşun</translation>
 <translation id="5387116558048951800">Redaktə edin: <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Müəssisə siyasəti dəyişdirilib. Təcrübələr düyməsi alətlər panelinə əlavə edilib. Təcrübələri aktivləşdirmək məqsədi ilə dialoqu açmaq üçün düyməyə toxunun.</translation>
 <translation id="5388436023007579456">Kamera icazəsi olan tətbiq və veb-saytlar, eləcə də sistem xidmətləri kameradan istifadə edə bilər. Kameradan istifadə üçün tətbiqi yenidən başlatmalı, yaxud səhifəni təzələməlisiniz.</translation>
@@ -5865,7 +5865,7 @@ Cihazda Family Link tətbiqini quraşdırmaqla bu hesabın ayarlarını idarə e
 <translation id="6135826623269483856">Bütün displeylərinizdə pəncərələri idarə etməyə icazə verilmir</translation>
 <translation id="6136287496450963112">Təhlükəsizlik açarınız PIN ilə qorunmur. Barmaq izlərini idarə etmək üçün əvvəlcə PIN yaradın.</translation>
 <translation id="6136637346277431354">Tablar və s. əlavə edin</translation>
-<translation id="94176528424013246">Təşkilatınızın siyasətlərinə görə Brave-da Gemini Enterprise əlçatan deyil.</translation>
+<translation id="94176528424013246">Təşkilatınızın siyasətlərinə görə Growser-da Gemini Enterprise əlçatan deyil.</translation>
 <translation id="6140948187512243695">Detalları göstərin</translation>
 <translation id="6141988275892716286">Endirməni təsdiq edin</translation>
 <translation id="6142784636114866877">Tabları genişləndirin (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6906,7 +6906,7 @@ Daha # oğurlanmış parolunuz var. Growser Parol Meneceri bu parolları indi yo
 <translation id="7015135594296285641">Artırmalara icazə verin</translation>
 <translation id="7017219178341817193">Yeni səhifə əlavə edin</translation>
 <translation id="7017354871202642555">Pəncərə ayarlandıqdan sonra rejim ayarlana bilməz.</translation>
-<translation id="970734504203886564">Keçid üçün Brave-u yenidən başlatmaq lazımdır.</translation>
+<translation id="970734504203886564">Keçid üçün Growser-u yenidən başlatmaq lazımdır.</translation>
 <translation id="7020810150082302220">Defolt brauzeriniz dəyişdirildi</translation>
 <translation id="7020961208013161090">Artırmalar və bacarıqlar</translation>
 <translation id="7021524108486027008"><ph name="DEVICE_TYPE"/> cihazında müəssisənin idarə etdiyi mühitdə alət, redaktor və IDE işlədin.</translation>
@@ -7874,7 +7874,7 @@ Buraya quraşdırılmış proqram təminatı, fayllar, brauzeriniz, cihazın əm
 <translation id="7876243839304621966">Hamısını silin</translation>
 <translation id="7877212753140190672">Bu şəkil haqqında soruşun</translation>
 <translation id="7877451762676714207">Naməlum server xətası. Lütfən, yenidən cəhd edin vəya server administratoru ilə əlaqə saxlayın.</translation>
-<translation id="175938609412326877">Gemini Enterprise Brave-da Gemini üçün əlçatan deyil</translation>
+<translation id="175938609412326877">Gemini Enterprise Growser-da Gemini üçün əlçatan deyil</translation>
 <translation id="7879172417209159252">Artırmadan istifadə etmək olmur</translation>
 <translation id="7879631849810108578">Qısayol ayarlanıb: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Yenidən başlatma zamanı lokal data silinəcək</translation>
@@ -8000,7 +8000,7 @@ Buraya quraşdırılmış proqram təminatı, fayllar, brauzeriniz, cihazın əm
 <translation id="797394244396603170">Faylları paylaşmaq istədiyiniz cihaz seçin</translation>
 <translation id="7974713334845253259">Defolt rəng</translation>
 <translation id="7977029776654598145">İstifadə edildikdə</translation>
-<translation id="2029785730697769117">Daha uyğun cavablar üçün tablar paylaşılır. Brave paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz.</translation>
+<translation id="2029785730697769117">Daha uyğun cavablar üçün tablar paylaşılır. Growser paylaşılan tabların kontent və URL-dən istifadə edir. Cari tab yeni çatlarda paylaşılır. Bu ayarı istənilən vaxt dəyişə bilərsiniz.</translation>
 <translation id="7978412674231730200">Şəxsi açar</translation>
 <translation id="6417033266065686942">Bununla Growser Hesablarınızdan çıxacaqsınız. Əlfəcin, tarixçə, parol və digərləri artıq sinxronizasiya olunmayacaq.</translation>
 <translation id="7980066177668669492">Base64-encoded ASCII, bir neçə sertifikat</translation>
@@ -8099,7 +8099,7 @@ Açar faylınızı güvənli yerdə saxlayın.</translation>
 <translation id="8050191834453426339">Yenidən doğrulayın</translation>
 <translation id="8051193500142930381">Kamera tələb edən xüsusiyyətlər işləmir</translation>
 <translation id="8052218774860457016">Brauzer sinxronlaşdırmasını idarə edin</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Brave Şərtləri<ph name="END_LINK1"/> və <ph name="BEGIN_LINK2"/>Gemini tətbiqi məxfilik bildirişi<ph name="END_LINK2"/> tətbiq olunur.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Growser Şərtləri<ph name="END_LINK1"/> və <ph name="BEGIN_LINK2"/>Gemini tətbiqi məxfilik bildirişi<ph name="END_LINK2"/> tətbiq olunur.</translation>
 <translation id="8052898407431791827">Mübadilə buferinə kopyalandı</translation>
 <translation id="8052944601017749068"><ph name="CERT_GROUP"/> qrupuna import edin</translation>
 <translation id="8053390638574070785">Bu səhifəni yenidən yükləyin</translation>

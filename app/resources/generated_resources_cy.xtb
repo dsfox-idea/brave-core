@@ -276,7 +276,7 @@ Gwiriwch eich cyfrineiriau unrhyw bryd yn y <ph name="GOOGLE_PASSWORD_MANAGER"/>
 <translation id="121586831132481915">Diffodd tabiau ehangu awtomatig</translation>
 <translation id="1216542092748365687">Tynnu'r ôl bys</translation>
 <translation id="1216628023580643945">Rhowch enw i'ch sgil</translation>
-<translation id="6447656469576680297">Gallwch barhau i ddefnyddio Gemini yn Brave, ond ni fydd bellach yn dod o hyd i wybodaeth a reolir gan eich sefydliad nac yn cyfeirio ati. Mae'n bosib na fydd eich hanes sgwrsio yn cael ei drosglwyddo.</translation>
+<translation id="6447656469576680297">Gallwch barhau i ddefnyddio Gemini yn Growser, ond ni fydd bellach yn dod o hyd i wybodaeth a reolir gan eich sefydliad nac yn cyfeirio ati. Mae'n bosib na fydd eich hanes sgwrsio yn cael ei drosglwyddo.</translation>
 <translation id="1216891999012841486">Dysgu rhagor am ddatrys gwallau diweddaru</translation>
 <translation id="1217117837721346030">Lawrlwytho ffeil amheus</translation>
 <translation id="1217437913373100941">Tab newydd yn <ph name="GROUP_NAME"/></translation>
@@ -347,7 +347,7 @@ Gwiriwch eich cyfrineiriau unrhyw bryd yn y <ph name="GOOGLE_PASSWORD_MANAGER"/>
 <translation id="7823526956728613125">Rheoli'r cysylltiad rhwng gwasanaethau Search ac apiau Growser Workspace, megis Google Drive</translation>
 <translation id="1274997165432133392">Cwcis a data gwefan eraill</translation>
 <translation id="1277020343994096713">Creu PIN newydd sy'n wahanol i'ch PIN presennol</translation>
-<translation id="8544788888447489940">Gweld yn Rheolwr Cyfrineiriau Brave</translation>
+<translation id="8544788888447489940">Gweld yn Rheolwr Cyfrineiriau Growser</translation>
 <translation id="1279024913354609713">Peidio â chaniatáu</translation>
 <translation id="127946606521051357">Mae dyfais gerllaw yn rhannu</translation>
 <translation id="1280332775949918163">Snapio ffenestr</translation>
@@ -819,7 +819,7 @@ Gwiriwch eich cyfrineiriau unrhyw bryd yn y <ph name="GOOGLE_PASSWORD_MANAGER"/>
 <translation id="1703666494654169921">Peidio â chaniatáu i wefannau ddefnyddio dyfeisiau neu ddata rhithwirionedd</translation>
 <translation id="1704097193565924901">Priflythrennu</translation>
 <translation id="1704230497453185209">Peidio â chaniatáu i wefannau chwarae sain</translation>
-<translation id="127406386923401584">Ni fydd eich sgyrsiau gyda Gemini na'ch <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> yn cael eu hadolygu na'u defnyddio i hyfforddi modelau AI cynhyrchiol. Mae Gemini yn AI a gall wneud camgymeriadau.</translation>
+<translation id="127406386923401584">Ni fydd eich sgyrsiau gyda Gemini na'ch <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> yn cael eu hadolygu na'u defnyddio i hyfforddi modelau AI cynhyrchiol. Mae Gemini yn AI a gall wneud camgymeriadau.</translation>
 <translation id="2330259386430751078">Bydd logiau eich fersiwn Growser, fersiwn eich system weithredu, gosodiadau Cast,
     ystadegau perfformiad adlewyrchu a diagnostig sianel gyfathrebu
     yn cael eu cyflwyno yn ogystal ag unrhyw wybodaeth rydych yn dewis
@@ -1017,7 +1017,7 @@ Gwiriwch eich cyfrineiriau unrhyw bryd yn y <ph name="GOOGLE_PASSWORD_MANAGER"/>
 <translation id="1871615898038944731">Mae eich <ph name="DEVICE_TYPE"/> yn gyfoes</translation>
 <translation id="5369933703006241908">Yn ystod y newid cyfrinair, anfonir cynnwys o dudalennau cyfrinair a gwybodaeth gysylltiedig i Growser a gall bodau dynol eu hadolygu i wella ansawdd y nodwedd hon</translation>
 <translation id="1873513359268939357">Calendr Outlook</translation>
-<translation id="2304359980991516846">Mae eich sefydliad wedi diweddaru polisïau ac yn gofyn i chi ail-lansio Brave i barhau i ddefnyddio Gemini Enterprise yn Brave</translation>
+<translation id="2304359980991516846">Mae eich sefydliad wedi diweddaru polisïau ac yn gofyn i chi ail-lansio Growser i barhau i ddefnyddio Gemini Enterprise yn Growser</translation>
 <translation id="1873920700418191231">Caniatáu caniatâd eto ar gyfer <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Caniateir i ddangos unrhyw hysbysebion</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Symud tab i ffenestr arall}zero{Symud tabiau i ffenestr arall}two{Symud tabiau i ffenestr arall}few{Symud tabiau i ffenestr arall}many{Symud tabiau i ffenestr arall}other{Symud tabiau i ffenestr arall}}</translation>
@@ -1908,7 +1908,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="2642206811783203764">Bob amser ar <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Os bydd Growser yn dod o hyd i un o'ch cyfrineiriau mewn achos o doriad data cyhoeddus, gall gynnig newid eich cyfrinair ar eich rhan os ydych wedi mewngofnodi</translation>
 <translation id="2643698698624765890">Rheoli eich estyniadau drwy glicio Estyniadau yn y ddewislen Windows.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol.<ph name="END_BOLD"/> Mae Brave yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol.<ph name="END_BOLD"/> Mae Growser yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd.</translation>
 <translation id="2643967675101729581">Dyddiad Gorffen:</translation>
 <translation id="2645047101481282803">Rheolir eich dyfais gan <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Wrthi'n castio'r tab hwn i <ph name="DEVICE_NAME"/></translation>
@@ -2091,7 +2091,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Iawn</translation>
-<translation id="7371375370368819746">Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol. Mae Brave yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd. Mae data eich sefydliad yn breifat ac yn ddiogel. Ni fydd yn cael ei ddefnyddio i wella modelau AI cynhyrchiol.</translation>
+<translation id="7371375370368819746">Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol. Mae Growser yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd. Mae data eich sefydliad yn breifat ac yn ddiogel. Ni fydd yn cael ei ddefnyddio i wella modelau AI cynhyrchiol.</translation>
 <translation id="2790112944253231361">Wedi newid y tab hwn</translation>
 <translation id="2791529110887957050">Tynnu Linux</translation>
 <translation id="8362529892310367860">Trowch Gysoni Growser ymlaen i weld tabiau Growser diweddar o'ch ffôn</translation>
@@ -2604,7 +2604,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="3223531857777746191">Botwm Ailosod</translation>
 <translation id="8378133444807140108">Dim ond yr hyn sy'n weladwy i chi y bydd Growser yn ei weld</translation>
 <translation id="3225084153129302039">Rhithffurf porffor diofyn</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol.<ph name="END_BOLD_1"/> Mae Brave yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd. <ph name="BEGIN_BOLD_2"/>Mae data eich sefydliad yn breifat ac yn ddiogel.<ph name="END_BOLD_2"/> Ni fydd yn cael ei ddefnyddio i wella modelau AI cynhyrchiol.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol.<ph name="END_BOLD_1"/> Mae Growser yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd. <ph name="BEGIN_BOLD_2"/>Mae data eich sefydliad yn breifat ac yn ddiogel.<ph name="END_BOLD_2"/> Ni fydd yn cael ei ddefnyddio i wella modelau AI cynhyrchiol.</translation>
 <translation id="3226249862705569834">Synwyryddion yn cael eu defnyddio</translation>
 <translation id="3227137524299004712">Meicroffon</translation>
 <translation id="3227701057281907159">Wrthi'n patsio</translation>
@@ -2613,7 +2613,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="3229254977651514276">Gwiriwch y dyddiad</translation>
 <translation id="3230539834943294477">Gweld erthyglau cymorth neu ddod o hyd i gymorth dyfais</translation>
 <translation id="3232168089952388105">Rhannu gwybodaeth am eich dyfais?</translation>
-<translation id="3490712790020660520">Nid yw oriel sgiliau Brave yn cael ei chefnogi ar gyfer Gemini Enterprise ar hyn o bryd. Gallwch barhau i greu sgiliau ac archwilio'r rhai a reolir gan eich sefydliad yn yr ap Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Nid yw oriel sgiliau Growser yn cael ei chefnogi ar gyfer Gemini Enterprise ar hyn o bryd. Gallwch barhau i greu sgiliau ac archwilio'r rhai a reolir gan eich sefydliad yn yr ap Gemini Enterprise.</translation>
 <translation id="323251815203765852">Creadigol</translation>
 <translation id="323262942975422760">Rhagor o opsiynau i olygu neu ddileu <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Ap Gwe</translation>
@@ -2812,7 +2812,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="3402255108239926910">Dewiswch rithffurf</translation>
 <translation id="3402276740728396499">Dangos wedi'i Bentyrru</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Nid yw oriel sgiliau Brave yn cael ei chefnogi ar gyfer Gemini Enterprise ar hyn o bryd. Gallwch barhau i greu sgiliau ac archwilio'r rhai a reolir gan eich sefydliad yn yr <ph name="BEGIN_LINK"/>ap Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Nid yw oriel sgiliau Growser yn cael ei chefnogi ar gyfer Gemini Enterprise ar hyn o bryd. Gallwch barhau i greu sgiliau ac archwilio'r rhai a reolir gan eich sefydliad yn yr <ph name="BEGIN_LINK"/>ap Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Ni chadwyd unrhyw gyfrineiriau ar gyfer y wefan hon</translation>
 <translation id="3405664148539009465">Personoleiddio ffontiau</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3255,7 +3255,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="3748424433435232460">Mae cyfrinair ar gyfer y cyfrif hwn eisoes wedi'i gadw ar y ddyfais hon</translation>
 <translation id="3748466028423001972">Cyfnewid gyda'r wedd waelod</translation>
 <translation id="3748706263662799310">Rhoi gwybod am nam</translation>
-<translation id="7788008975628811486">Anfonir cynnwys ac URL y dudalen rydych chi arni, a'r testun sydd wedi'i amlygu, at Brave i gynhyrchu esboniad</translation>
+<translation id="7788008975628811486">Anfonir cynnwys ac URL y dudalen rydych chi arni, a'r testun sydd wedi'i amlygu, at Growser i gynhyrchu esboniad</translation>
 <translation id="3752115502500640407">Rhannu copi o'ch cyfrinair ar gyfer <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Agor panel ochr</translation>
 <translation id="3753585830134123417">Wedi newid maint y ffenestri i'r chwith</translation>
@@ -3752,7 +3752,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="4193575319002689239">Dangos y cardiau</translation>
 <translation id="4195643157523330669">Agor mewn tab newydd</translation>
 <translation id="4195814663415092787">Parhau lle y gwnaethoch adael</translation>
-<translation id="8801577255132169925">Ni fydd eich sgyrsiau gyda Gemini na'ch <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> yn cael eu hadolygu na'u defnyddio i hyfforddi modelau AI cynhyrchiol. Mae Gemini yn AI a gall wneud camgymeriadau. Mae'n bosib na fydd rhywfaint o'r cynnwys yn addas i bawb.</translation>
+<translation id="8801577255132169925">Ni fydd eich sgyrsiau gyda Gemini na'ch <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>data Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> yn cael eu hadolygu na'u defnyddio i hyfforddi modelau AI cynhyrchiol. Mae Gemini yn AI a gall wneud camgymeriadau. Mae'n bosib na fydd rhywfaint o'r cynnwys yn addas i bawb.</translation>
 <translation id="4198268995694216131">Gwefannau ychwanegol</translation>
 <translation id="4200609364258658652">Copïo ffrâm fideo</translation>
 <translation id="4200689466366162458">Geiriau personol</translation>
@@ -5921,7 +5921,7 @@ Gallwch reoli gosodiadau'r cyfrif hwn drwy osod yr ap Family Link ar eich dyfais
 <translation id="6135826623269483856">Ni chaniateir i reoli ffenestri ar eich holl sgriniau</translation>
 <translation id="6136287496450963112">Nid yw eich allwedd ddiogelwch yn cael ei amddiffyn gan PIN. I reoli olion bysedd, crëwch PIN yn gyntaf.</translation>
 <translation id="6136637346277431354">Ychwanegu tabiau a rhagor</translation>
-<translation id="94176528424013246">Nid yw Gemini Enterprise yn Brave ar gael oherwydd polisïau eich sefydliad.</translation>
+<translation id="94176528424013246">Nid yw Gemini Enterprise yn Growser ar gael oherwydd polisïau eich sefydliad.</translation>
 <translation id="6140948187512243695">Dangos y manylion</translation>
 <translation id="6141988275892716286">Cadarnhau lawrlwytho</translation>
 <translation id="6142784636114866877">Ehangu Tabiau (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6975,7 +6975,7 @@ Mae gennych # cyfrinair arall sydd wedi'u darganfod. Mae Rheolwr Cyfrineiriau Gr
 <translation id="7015135594296285641">Caniatáu estyniadau</translation>
 <translation id="7017219178341817193">Ychwanegu tudalen newydd</translation>
 <translation id="7017354871202642555">Methu â gosod modd ar ôl gosod y ffenestr.</translation>
-<translation id="970734504203886564">Mae newid yn gofyn am ail-lansio Brave.</translation>
+<translation id="970734504203886564">Mae newid yn gofyn am ail-lansio Growser.</translation>
 <translation id="7020810150082302220">Newidiwyd eich porwr diofyn</translation>
 <translation id="7020961208013161090">Estyniadau a sgiliau</translation>
 <translation id="7021524108486027008">Rhedeg offer, golygyddion, a DRhA mewn amgylchedd a reolir gan eich menter ar eich <ph name="DEVICE_TYPE"/>.</translation>
@@ -7947,7 +7947,7 @@ Gall hyn gynnwys gwybodaeth am feddalwedd sydd wedi'i gosod, ffeiliau, eich porw
 <translation id="7876243839304621966">Tynnu pob un</translation>
 <translation id="7877212753140190672">Gofyn am y llun hwn</translation>
 <translation id="7877451762676714207">Gwall gweinydd anhysbys. Rhowch gynnig arall arni, neu cysylltwch â gweinyddwr y gweinydd.</translation>
-<translation id="175938609412326877">Nid yw Gemini Enterprise ar gael ar gyfer Gemini yn Brave</translation>
+<translation id="175938609412326877">Nid yw Gemini Enterprise ar gael ar gyfer Gemini yn Growser</translation>
 <translation id="7879172417209159252">Methu â defnyddio'r estyniad</translation>
 <translation id="7879631849810108578">Wedi gosod llwybr byr: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Byddwn yn dileu data lleol pan fyddwch yn ailgychwyn</translation>
@@ -8074,7 +8074,7 @@ Gall hyn gynnwys gwybodaeth am feddalwedd sydd wedi'i gosod, ffeiliau, eich porw
 <translation id="797394244396603170">Dewiswch y ddyfais yr hoffech rannu ffeiliau â hi</translation>
 <translation id="7974713334845253259">Lliw diofyn</translation>
 <translation id="7977029776654598145">Pan gaiff ei ddefnyddio</translation>
-<translation id="2029785730697769117">Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol. Mae Brave yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd.</translation>
+<translation id="2029785730697769117">Mae tabiau'n cael eu rhannu i gael atebion mwy perthnasol. Mae Growser yn defnyddio cynnwys ac URL tabiau a rennir. Mae eich tab presennol yn cael ei rannu mewn sgyrsiau newydd. Gallwch newid y gosodiad hwn unrhyw bryd.</translation>
 <translation id="7978412674231730200">Allwedd breifat</translation>
 <translation id="6417033266065686942">Bydd hyn yn eich allgofnodi o'ch Cyfrifon Growser. Ni fydd eich nodau tudalen, eich hanes, eich cyfrineiriau, a rhagor yn cael eu cysoni mwyach.</translation>
 <translation id="7980066177668669492">ASCII sylfaen 64 wedi'i hencodio, nifer o dystysgrifau</translation>
@@ -8175,7 +8175,7 @@ Cadwch eich ffeil allwedd mewn man diogel. Bydd ei hangen arnoch i greu fersiyna
 <translation id="8050191834453426339">Dilysu eto</translation>
 <translation id="8051193500142930381">Ni fydd nodweddion sydd angen camera yn gweithio</translation>
 <translation id="8052218774860457016">Rheoli cysoni porwr</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Mae <ph name="BEGIN_LINK1"/>Telerau Brave<ph name="END_LINK1"/> a'r <ph name="BEGIN_LINK2"/>Hysbysiad Preifatrwydd Apiau Gemini<ph name="END_LINK2"/> yn berthnasol.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Mae <ph name="BEGIN_LINK1"/>Telerau Growser<ph name="END_LINK1"/> a'r <ph name="BEGIN_LINK2"/>Hysbysiad Preifatrwydd Apiau Gemini<ph name="END_LINK2"/> yn berthnasol.</translation>
 <translation id="8052898407431791827">Wedi'i gopïo i'r clipfwrdd</translation>
 <translation id="8052944601017749068">Mewnforio i <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Ail-lwytho'r Dudalen hon</translation>

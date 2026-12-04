@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Ära paku nende saitide tõlkimist</translation>
 <translation id="1143193470214071120">Sulgege või hallake aknaid.</translation>
 <translation id="1143486892058798649">Salvesta link nimega…</translation>
-<translation id="738393714577080438">Paroolide salvestamine Brave'is</translation>
+<translation id="738393714577080438">Paroolide salvestamine Growser'is</translation>
 <translation id="1149725087019908252">Faili <ph name="FILE_NAME"/> skannimine</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> avaneb Growser'is. Jätkates nõustute <ph name="BEGIN_LINK1"/>Growser'i teenusetingimustega<ph name="END_LINK1"/> ning <ph name="BEGIN_LINK2"/>Growser'i ja Chrome OS-i lisateenusetingimustega<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Teil pole Growser'i paroolihaldurisse paroole salvestatud.</translation>
@@ -163,7 +163,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, jagav vaheleht</translation>
 <translation id="1601378265092360672">Sirvimisandmed hõlmavad teie sirvimisajalugu, küpsisefaile ja muid saidiandmeid, vahemällu salvestatud pilte ja faile ning avatud vahelehti.</translation>
 <translation id="1851107663393500801">Kui see on sees, saate andmeid oma Growser'i kontol kasutada ja salvestada. Kui see on väljas, salvestatakse andmed ainult sellesse seadmesse.</translation>
-<translation id="7206159703314941733">Tere tulemast Brave'i, maailma turvalisimasse brauserisse</translation>
+<translation id="7206159703314941733">Tere tulemast Growser'i, maailma turvalisimasse brauserisse</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Eemalda 1 valitud üksus}other{Eemalda # valitud üksust}}</translation>
 <translation id="1639239467298939599">Laadimine</translation>
 <translation id="1641113438599504367">Growser'i ohutu sirvimine</translation>
@@ -294,7 +294,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="2190355936436201913">(tühi)</translation>
 <translation id="219283042927675668">Grupi vahelehed</translation>
 <translation id="2194856509914051091">Olulised aspektid</translation>
-<translation id="3842811252050200766">Hankige Brave'i parim turvatase</translation>
+<translation id="3842811252050200766">Hankige Growser'i parim turvatase</translation>
 <translation id="2196695604589508993">Ava ajalugu</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, kinnitatud jagav vaheleht</translation>
 <translation id="22091350895006575">Lisa kasutajanimi</translation>
@@ -798,7 +798,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="6553929648301062677">Teie organisatsioon <ph name="MANAGED_DOMAIN"/> haldab kontot, millele sisse logite, ja Growser'i kasutamist. Teie administraator saab teatud funktsioone seadistada või piirata.</translation>
 <translation id="4285498937028063278">Vabasta</translation>
 <translation id="4285846616383034558">Küpsised, vahemälu ja muud saidiandmed</translation>
-<translation id="1221676301856788957">Teie valitud otsingumootorit kasutatakse Brave'is vaikimisi</translation>
+<translation id="1221676301856788957">Teie valitud otsingumootorit kasutatakse Growser'is vaikimisi</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Androidi seadetes ekraaniluku sisselülitamine<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">teie telefon</translation>
 <translation id="6832281010376434074">Teie laiendused on salvestatud teie Growser’i kontole, kuid kõik andmed, mille need on salvestanud ainult sellesse seadmesse, võidakse kustutada.</translation>
@@ -878,7 +878,7 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="4585751637295612750">Avage uus vaheleht, et see oma küsimusele lisada.</translation>
 <translation id="4585793705637313973">Lehe muutmine</translation>
 <translation id="4587589328781138893">Saidid</translation>
-<translation id="248909535888660225">Brave’il on uus alumine tööriistariba, mis on loodud mugavust silmas pidades. <ph name="BEGIN_LINK"/>Seadete<ph name="END_LINK"/> kaudu saate igal ajal tagasi vahetada.</translation>
+<translation id="248909535888660225">Growser’il on uus alumine tööriistariba, mis on loodud mugavust silmas pidades. <ph name="BEGIN_LINK"/>Seadete<ph name="END_LINK"/> kaudu saate igal ajal tagasi vahetada.</translation>
 <translation id="4594952190837476234">Võrguühenduseta leht loodi <ph name="CREATION_TIME"/> ja see võib veebiversioonist erineda.</translation>
 <translation id="4595237294768457124">Avage uus vaheleht.</translation>
 <translation id="4595276580892809760">Galerii piltide manustamine</translation>
@@ -1238,7 +1238,7 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="4726571606794511368">Kui Growser on ka teie vaikeotsingumootor, näete paremaid, konteksti suhtes asjakohaseid soovitusi</translation>
 <translation id="6104768972315313991">Genereeritud QR-kood</translation>
 <translation id="610630277578876674">Avage kiiresti sõnumites olevad lingid ja tehke palju muudki</translation>
-<translation id="1938645193923819024">Teie piirkonna seaduste põhjal peate ise valima Brave'i jaoks otsingumootori</translation>
+<translation id="1938645193923819024">Teie piirkonna seaduste põhjal peate ise valima Growser'i jaoks otsingumootori</translation>
 <translation id="6112702117600201073">Lehe värskendamine</translation>
 <translation id="612221930823678863">URL, kus päringu kohal on <ph name="QUERY"/></translation>
 <translation id="6122831415929794347">Kas lülitada Growser'i ohutu sirvimine välja?</translation>
@@ -1582,7 +1582,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, valitud kinnitatud jagav vaheleht</translation>
 <translation id="7311244614769792472">Tulemusi ei leitud</translation>
 <translation id="7314734791127433392">Paroole ei saa kontrollida</translation>
-<translation id="4772371993855445159">Brave’il on uus välimus, mis on loodud mugavust silmas pidades. <ph name="BEGIN_LINK"/>Seadete<ph name="END_LINK"/> kaudu saate igal ajal tagasi vahetada.</translation>
+<translation id="4772371993855445159">Growser’il on uus välimus, mis on loodud mugavust silmas pidades. <ph name="BEGIN_LINK"/>Seadete<ph name="END_LINK"/> kaudu saate igal ajal tagasi vahetada.</translation>
 <translation id="7324354302972299151">„Do Not Track” taotluse saatmine</translation>
 <translation id="7333041109965360609">Märguannete tellimus on tühistatud</translation>
 <translation id="7335766481146072567">Vajutage nuppu Jätka</translation>
@@ -1921,7 +1921,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="8570677896027847510">Faili ei saa turvaliselt alla laadida</translation>
 <translation id="8571213806525832805">Viimased 4 nädalat</translation>
 <translation id="8580435650274205305">Aegumiskuupäev on nõutav</translation>
-<translation id="4225342398716799895">Võtke Brave endaga kaasa</translation>
+<translation id="4225342398716799895">Võtke Growser endaga kaasa</translation>
 <translation id="8585103689515290060">Automaattäite teenused</translation>
 <translation id="3154071202318585486">Puudutage Growser'is sirvimisandmete kustutamiseks.</translation>
 <translation id="859046281437143747">Jälgige hinda nupu Rohkem valikuid kaudu</translation>
@@ -1974,7 +1974,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="8803526663383843427">Kui on sisse lülitatud</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Üksus on salvestatud teie Growser’i kontole <ph name="ACCOUNT_EMAIL"/>.}other{Üksused on salvestatud teie Growser’i kontole <ph name="ACCOUNT_EMAIL"/>.}}</translation>
 <translation id="8804742093141782941">Säilita grupp</translation>
-<translation id="6178101000321348499">Brave’i seadete avamine</translation>
+<translation id="6178101000321348499">Growser’i seadete avamine</translation>
 <translation id="8812260976093120287">Mõnel veebisaidil saate maksta ülalolevate teie seadmes toetatud makserakendustega.</translation>
 <translation id="8816556050903368450">Kaasatud link: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Eelvaate vahelehe sisu ei saa vaadata.</translation>
@@ -2138,7 +2138,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="4387073100687705486">Lukustatud privaatrežiim</translation>
 <translation id="8224394968561330811">Lukustage oma privaatsed vahelehed</translation>
 <translation id="424731118689975449">Kaitske oma privaatseid vahelehti</translation>
-<translation id="7835353451378309821">Lülitage sisse suvand „Lukusta Brave'ist lahkumisel privaatsed vahelehed“</translation>
+<translation id="7835353451378309821">Lülitage sisse suvand „Lukusta Growser'ist lahkumisel privaatsed vahelehed“</translation>
 <translation id="4167670741834902166">Uus privaatne vaheleht</translation>
 <translation id="5760418762676108038">Uus privaatne aken</translation>
 <translation id="8120164982795455341">Uus privaatne vaheleht</translation>

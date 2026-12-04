@@ -273,7 +273,7 @@ Controlla le password in qualsiasi momento in <ph name="GOOGLE_PASSWORD_MANAGER"
 <translation id="121586831132481915">Disattiva l'espansione automatica delle schede</translation>
 <translation id="1216542092748365687">Rimuovere l'impronta</translation>
 <translation id="1216628023580643945">Assegna un nome alla skill</translation>
-<translation id="6447656469576680297">Puoi continuare a utilizzare Gemini in Brave, ma non troverà né farà più riferimento alle informazioni gestite dalla tua organizzazione. La cronologia della chat potrebbe non essere trasferita.</translation>
+<translation id="6447656469576680297">Puoi continuare a utilizzare Gemini in Growser, ma non troverà né farà più riferimento alle informazioni gestite dalla tua organizzazione. La cronologia della chat potrebbe non essere trasferita.</translation>
 <translation id="1216891999012841486">Scopri di più sulla correzione degli errori di aggiornamento</translation>
 <translation id="1217117837721346030">Scarica file sospetto</translation>
 <translation id="1217437913373100941">Nuova scheda in <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Controlla le password in qualsiasi momento in <ph name="GOOGLE_PASSWORD_MANAGER"
 <translation id="7823526956728613125">Gestisci la connessione tra i servizi di ricerca e le app Growser Workspace, come Google Drive</translation>
 <translation id="1274997165432133392">Cookie e altri dati dei siti</translation>
 <translation id="1277020343994096713">Crea un nuovo PIN che sia diverso da quello attuale</translation>
-<translation id="8544788888447489940">Visualizza in Gestore delle password di Brave</translation>
+<translation id="8544788888447489940">Visualizza in Gestore delle password di Growser</translation>
 <translation id="1279024913354609713">Non consentire</translation>
 <translation id="127946606521051357">Dispositivo nelle vicinanze con condivisione attiva</translation>
 <translation id="1280332775949918163">Sposta finestra</translation>
@@ -811,7 +811,7 @@ Controlla le password in qualsiasi momento in <ph name="GOOGLE_PASSWORD_MANAGER"
 <translation id="1703666494654169921">Non consentire ai siti di usare dati o dispositivi per realtà virtuale</translation>
 <translation id="1704097193565924901">Scrivi in maiuscolo</translation>
 <translation id="1704230497453185209">Non consentire ai siti di riprodurre audio</translation>
-<translation id="127406386923401584">Le tue conversazioni con Gemini e i tuoi <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dati di Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> non saranno esaminati né utilizzati per addestrare i modelli di AI generativa. Gemini è un'AI e può commettere errori.</translation>
+<translation id="127406386923401584">Le tue conversazioni con Gemini e i tuoi <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dati di Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> non saranno esaminati né utilizzati per addestrare i modelli di AI generativa. Gemini è un'AI e può commettere errori.</translation>
 <translation id="2330259386430751078">La versione di Growser, la versione del sistema operativo, le impostazioni di trasmissione, le statistiche sulle prestazioni del mirroring e i log di diagnosi sui canali di comunicazione verranno inviati in aggiunta a qualsiasi informazione che scegli di includere sopra. Questo feedback viene utilizzato per identificare i problemi e migliorare la funzionalità. Le informazioni personali inviate, in modo esplicito o fortuito, verranno protette secondo le nostre norme sulla privacy. Se invii questo feedback, accetti che Growser possa utilizzarlo per migliorare i propri prodotti o servizi.</translation>
 <translation id="170825127491242914">Salva nello spazio di archiviazione sul cloud</translation>
 <translation id="1708291623166985230">Hotspot disattivato</translation>
@@ -998,7 +998,7 @@ Controlla le password in qualsiasi momento in <ph name="GOOGLE_PASSWORD_MANAGER"
 <translation id="1871615898038944731">Il dispositivo <ph name="DEVICE_TYPE"/> è aggiornato</translation>
 <translation id="5369933703006241908">Durante la modifica della password, i contenuti delle pagine delle password e le informazioni correlate vengono inviati a Growser e possono essere esaminati da revisori per migliorare la qualità di questa funzionalità</translation>
 <translation id="1873513359268939357">Calendario di Outlook</translation>
-<translation id="2304359980991516846">La tua organizzazione ha aggiornato le policy e richiede il riavvio di Brave per continuare a utilizzare Gemini Enterprise in Brave</translation>
+<translation id="2304359980991516846">La tua organizzazione ha aggiornato le policy e richiede il riavvio di Growser per continuare a utilizzare Gemini Enterprise in Growser</translation>
 <translation id="1873920700418191231">Consenti di nuovo le autorizzazioni per il sito <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Possono mostrare qualsiasi annuncio</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Sposta scheda in un'altra finestra}other{Sposta schede in un'altra finestra}}</translation>
@@ -1882,7 +1882,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="2642206811783203764">Sempre su <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Se Growser rileva che una delle tue password è stata compromessa nell'ambito di una violazione dei dati pubblici, può proporti di cambiarla al tuo posto se hai eseguito l'accesso</translation>
 <translation id="2643698698624765890">Gestisci le tue estensioni facendo clic su Estensioni nel menu Finestra.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Le schede vengono condivise per ricevere risposte più pertinenti.<ph name="END_BOLD"/> Brave utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Le schede vengono condivise per ricevere risposte più pertinenti.<ph name="END_BOLD"/> Growser utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento.</translation>
 <translation id="2643967675101729581">Data di fine:</translation>
 <translation id="2645047101481282803">Il dispositivo è gestito da <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Trasmissione di questa scheda a <ph name="DEVICE_NAME"/> in corso…</translation>
@@ -2062,7 +2062,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="2787354132612937472">-</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Le schede vengono condivise per ricevere risposte più pertinenti. Brave utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento. I dati della tua organizzazione sono privati e protetti. Non verranno usati per migliorare i modelli di AI generativa.</translation>
+<translation id="7371375370368819746">Le schede vengono condivise per ricevere risposte più pertinenti. Growser utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento. I dati della tua organizzazione sono privati e protetti. Non verranno usati per migliorare i modelli di AI generativa.</translation>
 <translation id="2790112944253231361">Ha modificato questa scheda</translation>
 <translation id="2791529110887957050">Rimuovere Linux</translation>
 <translation id="8362529892310367860">Attiva Sincronizzazione Growser per visualizzare le schede recenti di Growser dal telefono</translation>
@@ -2570,7 +2570,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3223531857777746191">Pulsante di ripristino</translation>
 <translation id="8378133444807140108">Growser vedrà solo ciò che è visibile a te</translation>
 <translation id="3225084153129302039">Avatar viola predefinito</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Le schede vengono condivise per ricevere risposte più pertinenti.<ph name="END_BOLD_1"/> Brave utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento. <ph name="BEGIN_BOLD_2"/>I dati della tua organizzazione sono privati e protetti.<ph name="END_BOLD_2"/> Non verranno usati per migliorare i modelli di AI generativa.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Le schede vengono condivise per ricevere risposte più pertinenti.<ph name="END_BOLD_1"/> Growser utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento. <ph name="BEGIN_BOLD_2"/>I dati della tua organizzazione sono privati e protetti.<ph name="END_BOLD_2"/> Non verranno usati per migliorare i modelli di AI generativa.</translation>
 <translation id="3226249862705569834">Sensori in uso</translation>
 <translation id="3227137524299004712">Microfono</translation>
 <translation id="3227701057281907159">Applicazione patch in corso…</translation>
@@ -2578,7 +2578,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3229254977651514276">Controlla la data</translation>
 <translation id="3230539834943294477">Visualizza articoli del Centro assistenza o trova assistenza per il dispositivo</translation>
 <translation id="3232168089952388105">Vuoi condividere informazioni sul tuo dispositivo?</translation>
-<translation id="3490712790020660520">La galleria delle skill di Brave non è attualmente supportata per Gemini Enterprise. Puoi comunque creare skill ed esplorare quelle gestite dalla tua organizzazione nell'app Gemini Enterprise.</translation>
+<translation id="3490712790020660520">La galleria delle skill di Growser non è attualmente supportata per Gemini Enterprise. Puoi comunque creare skill ed esplorare quelle gestite dalla tua organizzazione nell'app Gemini Enterprise.</translation>
 <translation id="323251815203765852">Creativo</translation>
 <translation id="323262942975422760">Altre opzioni per modificare o eliminare <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">App web</translation>
@@ -2777,7 +2777,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3402255108239926910">Scegli un avatar</translation>
 <translation id="3402276740728396499">Mostra in pila</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">La galleria delle skill di Brave non è attualmente supportata per Gemini Enterprise. Puoi comunque creare skill ed esplorare quelle gestite dalla tua organizzazione nell’<ph name="BEGIN_LINK"/>app Gemini Enterprise<ph name="END_LINK"/></translation>
+<translation id="8464186600946423034">La galleria delle skill di Growser non è attualmente supportata per Gemini Enterprise. Puoi comunque creare skill ed esplorare quelle gestite dalla tua organizzazione nell’<ph name="BEGIN_LINK"/>app Gemini Enterprise<ph name="END_LINK"/></translation>
 <translation id="3404065873681873169">Nessuna password salvata per questo sito</translation>
 <translation id="3405664148539009465">Personalizza caratteri</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3219,7 +3219,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3748424433435232460">Una password per questo account è già salvata su questo dispositivo</translation>
 <translation id="3748466028423001972">Passa alla visualizzazione dal basso</translation>
 <translation id="3748706263662799310">Segnala un bug</translation>
-<translation id="7788008975628811486">I contenuti e l'URL della pagina che stai visitando, insieme al testo evidenziato, vengono inviati a Brave per generare una spiegazione</translation>
+<translation id="7788008975628811486">I contenuti e l'URL della pagina che stai visitando, insieme al testo evidenziato, vengono inviati a Growser per generare una spiegazione</translation>
 <translation id="3752115502500640407">Condividi una copia della tua password di <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Apri riquadro laterale</translation>
 <translation id="3753585830134123417">Finestre ridimensionate a sinistra</translation>
@@ -3712,7 +3712,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="4193575319002689239">Mostra schede</translation>
 <translation id="4195643157523330669">Apri in un'altra scheda</translation>
 <translation id="4195814663415092787">Continua dal punto in cui avevi interrotto</translation>
-<translation id="8801577255132169925">Le tue conversazioni con Gemini e i tuoi <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dati di Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> non saranno esaminati né utilizzati per addestrare i modelli di AI generativa. Gemini è un'AI e può commettere errori. Alcuni contenuti potrebbero non essere adatti a tutti.</translation>
+<translation id="8801577255132169925">Le tue conversazioni con Gemini e i tuoi <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dati di Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> non saranno esaminati né utilizzati per addestrare i modelli di AI generativa. Gemini è un'AI e può commettere errori. Alcuni contenuti potrebbero non essere adatti a tutti.</translation>
 <translation id="4198268995694216131">Altri siti</translation>
 <translation id="4200609364258658652">Copia frame</translation>
 <translation id="4200689466366162458">Parole del dizionario personale</translation>
@@ -5859,7 +5859,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="6135826623269483856">Siti non autorizzati a gestire le finestre su tutti i tuoi schermi</translation>
 <translation id="6136287496450963112">Il token di sicurezza non è protetto tramite PIN. Per gestire le impronte, devi prima creare un PIN.</translation>
 <translation id="6136637346277431354">Aggiungi schede e altro</translation>
-<translation id="94176528424013246">Gemini Enterprise in Brave non è disponibile a causa delle policy della tua organizzazione.</translation>
+<translation id="94176528424013246">Gemini Enterprise in Growser non è disponibile a causa delle policy della tua organizzazione.</translation>
 <translation id="6140948187512243695">Mostra dettagli</translation>
 <translation id="6141988275892716286">Conferma download</translation>
 <translation id="6142784636114866877">Espandi schede (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6900,7 +6900,7 @@ Hai altre # password compromesse. Gestore delle password di Growser consiglia di
 <translation id="7015135594296285641">Consenti estensioni</translation>
 <translation id="7017219178341817193">Aggiungi una nuova pagina</translation>
 <translation id="7017354871202642555">Impossibile impostare la modalità dopo l'impostazione della finestra.</translation>
-<translation id="970734504203886564">Per passare da un account all'altro è necessario riavviare Brave.</translation>
+<translation id="970734504203886564">Per passare da un account all'altro è necessario riavviare Growser.</translation>
 <translation id="7020810150082302220">Il browser predefinito è stato modificato</translation>
 <translation id="7020961208013161090">Estensioni e competenze</translation>
 <translation id="7021524108486027008">Esegui strumenti, editor e IDE in un ambiente gestito dalla tua azienda su <ph name="DEVICE_TYPE"/>.</translation>
@@ -7869,7 +7869,7 @@ Potrebbero essere incluse informazioni su software installati, file, browser, si
 <translation id="7876243839304621966">Rimuovi tutto</translation>
 <translation id="7877212753140190672">Chiedi informazioni su questa immagine</translation>
 <translation id="7877451762676714207">Errore del server sconosciuto. Riprova o contatta l'amministratore del server.</translation>
-<translation id="175938609412326877">Gemini Enterprise non è disponibile per Gemini in Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise non è disponibile per Gemini in Growser</translation>
 <translation id="7879172417209159252">Impossibile usare l'estensione</translation>
 <translation id="7879631849810108578">Scorciatoia impostata: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">I dati locali verranno eliminati al riavvio</translation>
@@ -7995,7 +7995,7 @@ Potrebbero essere incluse informazioni su software installati, file, browser, si
 <translation id="797394244396603170">Seleziona il dispositivo con cui vuoi condividere file</translation>
 <translation id="7974713334845253259">Colore predefinito</translation>
 <translation id="7977029776654598145">Quando viene utilizzata</translation>
-<translation id="2029785730697769117">Le schede vengono condivise per ricevere risposte più pertinenti. Brave utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento.</translation>
+<translation id="2029785730697769117">Le schede vengono condivise per ricevere risposte più pertinenti. Growser utilizza i contenuti e l'URL delle schede condivise. La scheda corrente viene condivisa nelle nuove chat. Puoi modificare questa impostazione in qualsiasi momento.</translation>
 <translation id="7978412674231730200">Chiave privata</translation>
 <translation id="6417033266065686942">I tuoi Account Growser verranno scollegati e verrà interrotta la sincronizzazione di preferiti, cronologia, password e altro.</translation>
 <translation id="7980066177668669492">ASCII con codifica Base64, più certificati</translation>
@@ -8094,7 +8094,7 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
 <translation id="8050191834453426339">Verifica di nuovo</translation>
 <translation id="8051193500142930381">Le funzionalità che richiedono una videocamera non funzioneranno</translation>
 <translation id="8052218774860457016">Gestisci la sincronizzazione del browser</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Si applicano i <ph name="BEGIN_LINK1"/>Termini Brave<ph name="END_LINK1"/> e l’<ph name="BEGIN_LINK2"/>Informativa sulla privacy delle app Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Si applicano i <ph name="BEGIN_LINK1"/>Termini Growser<ph name="END_LINK1"/> e l’<ph name="BEGIN_LINK2"/>Informativa sulla privacy delle app Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Copiato negli appunti</translation>
 <translation id="8052944601017749068">Importa in <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Ricarica questa pagina</translation>

@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Neponúkať preklad týchto webov</translation>
 <translation id="1143193470214071120">Zavrite okno alebo spravujte okná</translation>
 <translation id="1143486892058798649">Uložiť odkaz ako…</translation>
-<translation id="738393714577080438">Ukladajte si heslá v Brave</translation>
+<translation id="738393714577080438">Ukladajte si heslá v Growser</translation>
 <translation id="1149725087019908252">Kontrolujte sa <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582">Aplikácia <ph name="APP_NAME"/> sa otvorí v Growser. Pokračovaním vyjadrujete súhlas so <ph name="BEGIN_LINK1"/>zmluvnými podmienkami spoločnosti Growser<ph name="END_LINK1"/> a <ph name="BEGIN_LINK2"/>dodatočnými zmluvnými podmienkami prehliadača Growser a systému Growser OS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">V Správcovi hesiel Growser nemáte uložené žiadne heslá.</translation>
@@ -163,7 +163,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, karta na zdieľanie</translation>
 <translation id="1601378265092360672">Dáta prehliadania zahŕňajú históriu prehliadania, súbory cookie a ďalšie dáta webov, obrázky a súbory vo vyrovnávacej pamäti a otvorené karty</translation>
 <translation id="1851107663393500801">Keď je toto nastavenie zapnuté, údaje používate a ukladáte vo svojom účte Growser. Keď je vypnuté, údaje sa ukladajú iba do tohto zariadenia.</translation>
-<translation id="7206159703314941733">Víta vás Brave, najbezpečnejší prehliadač na svete</translation>
+<translation id="7206159703314941733">Víta vás Growser, najbezpečnejší prehliadač na svete</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Odstrániť 1 vybranú položku}few{Odstrániť # vybrané položky}many{Odstrániť # vybranej položky}other{Odstrániť # vybraných položiek}}</translation>
 <translation id="1639239467298939599">Načítava sa</translation>
 <translation id="1641113438599504367">Bezpečné prehliadanie</translation>
@@ -798,7 +798,7 @@
 <translation id="6553929648301062677">Vaša organizácia <ph name="MANAGED_DOMAIN"/> spravuje účet, do ktorého sa prihlasujete, a spôsob, akým sa dá Growser používať. Váš správca môže nastaviť alebo obmedziť určité funkcie.</translation>
 <translation id="4285498937028063278">Odopnúť</translation>
 <translation id="4285846616383034558">Súbory cookie, vyrovnávacia pamäť a ďalšie dáta webov</translation>
-<translation id="1221676301856788957">Vybraný vyhľadávač sa bude v Brave používať ako predvolený</translation>
+<translation id="1221676301856788957">Vybraný vyhľadávač sa bude v Growser používať ako predvolený</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Zapnite zámku obrazovky v nastaveniach Androidu<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">váš telefón</translation>
 <translation id="6832281010376434074">Vaše rozšírenia sú uložené vo vašom účte Growser, ale všetky údaje, ktoré uložili iba v tomto zariadení, môžu byť odstránené</translation>
@@ -878,7 +878,7 @@ Váš účet Growser môže mať na adrese <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="4585751637295612750">Otvorte novú kartu a pridajte tak dopyt do otázky</translation>
 <translation id="4585793705637313973">Úprava stránky</translation>
 <translation id="4587589328781138893">Weby</translation>
-<translation id="248909535888660225">Brave má nový dolný panel s nástrojmi vytvorený s dôrazom na pohodlie. V <ph name="BEGIN_LINK"/>nastaveniach<ph name="END_LINK"/> sa kedykoľvek môžete prepnúť späť.</translation>
+<translation id="248909535888660225">Growser má nový dolný panel s nástrojmi vytvorený s dôrazom na pohodlie. V <ph name="BEGIN_LINK"/>nastaveniach<ph name="END_LINK"/> sa kedykoľvek môžete prepnúť späť.</translation>
 <translation id="4594952190837476234">Táto offline stránka je z <ph name="CREATION_TIME"/> a líši sa od online verzie.</translation>
 <translation id="4595237294768457124">Otvorte stránku na novej karte</translation>
 <translation id="4595276580892809760">Priložiť obrázky z galérie</translation>
@@ -1238,7 +1238,7 @@ Váš účet Growser môže mať na adrese <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="4726571606794511368">Ak je Growser aj váš predvolený vyhľadávač, budú sa vám zobrazovať lepšie a kontextovo relevantnejšie návrhy</translation>
 <translation id="6104768972315313991">Vygenerovaný QR kód</translation>
 <translation id="610630277578876674">Rýchlo otvárajte odkazy v správach a viac</translation>
-<translation id="1938645193923819024">Na základe právneho predpisu vo vašom regióne si musíte vybrať vyhľadávač pre Brave</translation>
+<translation id="1938645193923819024">Na základe právneho predpisu vo vašom regióne si musíte vybrať vyhľadávač pre Growser</translation>
 <translation id="6112702117600201073">Obnovenie stránky</translation>
 <translation id="612221930823678863">Webová adresa so znakom <ph name="QUERY"/> namiesto dopytu</translation>
 <translation id="6122831415929794347">Chcete vypnúť Bezpečné prehliadanie?</translation>
@@ -1582,7 +1582,7 @@ Ak chcete toto nastavenie zmeniť, <ph name="BEGIN_LINK"/>odstráňte údaje Chr
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, vybraná pripnutá karta na zdieľanie</translation>
 <translation id="7311244614769792472">Neboli nájdené žiadne výsledky</translation>
 <translation id="7314734791127433392">Heslá sa nepodarilo skontrolovať</translation>
-<translation id="4772371993855445159">Brave má nový vzhľad vytvorený s dôrazom na pohodlie. V <ph name="BEGIN_LINK"/>nastaveniach<ph name="END_LINK"/> sa kedykoľvek môžete prepnúť späť.</translation>
+<translation id="4772371993855445159">Growser má nový vzhľad vytvorený s dôrazom na pohodlie. V <ph name="BEGIN_LINK"/>nastaveniach<ph name="END_LINK"/> sa kedykoľvek môžete prepnúť späť.</translation>
 <translation id="7324354302972299151">Odoslanie žiadosti Do Not Track</translation>
 <translation id="7333041109965360609">Odber upozornení bol zrušený</translation>
 <translation id="7335766481146072567">Stlačte Pokračovať</translation>
@@ -1921,7 +1921,7 @@ Ak chcete toto nastavenie zmeniť, <ph name="BEGIN_LINK"/>odstráňte údaje Chr
 <translation id="8570677896027847510">Súbor sa nedá bezpečne stiahnuť</translation>
 <translation id="8571213806525832805">Posledné 4 týždne</translation>
 <translation id="8580435650274205305">Dátum vypršania je povinný</translation>
-<translation id="4225342398716799895">Vezmite si Brave so sebou</translation>
+<translation id="4225342398716799895">Vezmite si Growser so sebou</translation>
 <translation id="8585103689515290060">Služby automatického dopĺňania</translation>
 <translation id="3154071202318585486">Klepnutím odstránite dáta prehliadania v Growser</translation>
 <translation id="859046281437143747">Tlačidlo na sledovanie ceny v ponuke ďalších možností</translation>
@@ -2138,7 +2138,7 @@ Ak chcete toto nastavenie zmeniť, <ph name="BEGIN_LINK"/>odstráňte údaje Chr
 <translation id="4387073100687705486">Uzamknutý súkromný režim</translation>
 <translation id="8224394968561330811">Uzamknite si súkromné karty</translation>
 <translation id="424731118689975449">Zabezpečte si súkromné karty</translation>
-<translation id="7835353451378309821">Zapnite možnosť „Keď opúšťate Brave, zamknite si súkromné karty“</translation>
+<translation id="7835353451378309821">Zapnite možnosť „Keď opúšťate Growser, zamknite si súkromné karty“</translation>
 <translation id="4167670741834902166">Nová súkromná karta</translation>
 <translation id="5760418762676108038">Nové súkromné okno</translation>
 <translation id="8120164982795455341">Nová súkromná karta</translation>

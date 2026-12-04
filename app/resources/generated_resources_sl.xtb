@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – 1 zavihek}one{<ph name="GROUP_TITLE"/> – # zavihek}two{<ph name="GROUP_TITLE"/> – # zavihka}few{<ph name="GROUP_TITLE"/> – # zavihki}other{<ph name="GROUP_TITLE"/> – # zavihkov}}</translation>
 <translation id="1082214733466244292">Skrbnik je blokiral nekatere funkcije za to napravo.</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> želi vaše nastavitve za Growser ponastaviti na izvirne privzete nastavitve. S tem bodo ponastavljeni domača stran, nov zavihek s povezavami in iskalnik ter onemogočene razširitve in odpeti vsi zavihki. S tem bodo tudi izbrisani začasni in predpomnjeni podatki, kot so piškotki, vsebina in podatki spletnih mest.</translation>
-<translation id="1082423423253606499">Obiščite Brave Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Obiščite Growser Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Datoteke brez povezave</translation>
 <translation id="1083050113196701330">Preverjanje posodobitev je bilo uspešno dokončano. Posodobitev ni bila na voljo.</translation>
 <translation id="7867676784813107552">Podokna v Chromu</translation>
@@ -812,7 +812,7 @@ Svoja gesla lahko kadar koli preverite v storitvi <ph name="GOOGLE_PASSWORD_MANA
 <translation id="1703666494654169921">Spletnim mestom ni dovoljena uporaba naprav ali podatkov za navidezno resničnost.</translation>
 <translation id="1704097193565924901">Začni z veliko začetnico</translation>
 <translation id="1704230497453185209">Spletnim mestom ni dovoljeno predvajanje zvoka.</translation>
-<translation id="127406386923401584">Vaših pogovorov z Geminijem in vaših <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podatkov iz storitve Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne bomo pregledali niti se ti podatki ne bodo uporabili za usposabljanje modelov generativne umetne inteligence. Gemini je umetna inteligenca in se lahko zmoti.</translation>
+<translation id="127406386923401584">Vaših pogovorov z Geminijem in vaših <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podatkov iz storitve Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne bomo pregledali niti se ti podatki ne bodo uporabili za usposabljanje modelov generativne umetne inteligence. Gemini je umetna inteligenca in se lahko zmoti.</translation>
 <translation id="2330259386430751078">Poleg podatkov, ki jih izberete zgoraj, so poslani tudi različica Chroma,
     različica operacijskega sistema, nastavitve za Growser Cast, statistični podatki
     o izvajanju zrcaljenja in diagnostični dnevniki komunikacijskih kanalov.
@@ -1008,7 +1008,7 @@ Svoja gesla lahko kadar koli preverite v storitvi <ph name="GOOGLE_PASSWORD_MANA
 <translation id="1871615898038944731">Naprava <ph name="DEVICE_TYPE"/> je posodobljena</translation>
 <translation id="5369933703006241908">Med spreminjanjem gesla se vsebina s strani z gesli in povezani podatki pošiljajo Googlu in jih lahko pregledajo pregledovalci zaradi izboljšanja kakovosti te funkcije</translation>
 <translation id="1873513359268939357">Koledar v Outlooku</translation>
-<translation id="2304359980991516846">Vaša organizacija je posodobila pravilnike in zahteva, da znova zaženete Brave, če želite še naprej uporabljati Geminija Enterprise v Chromu</translation>
+<translation id="2304359980991516846">Vaša organizacija je posodobila pravilnike in zahteva, da znova zaženete Growser, če želite še naprej uporabljati Geminija Enterprise v Chromu</translation>
 <translation id="1873920700418191231">Znova omogočite dovoljenja za <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Dovoljeno je prikazovanje oglasov</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Premakni zavihek v drugo okno}one{Premakni zavihke v drugo okno}two{Premakni zavihke v drugo okno}few{Premakni zavihke v drugo okno}other{Premakni zavihke v drugo okno}}</translation>
@@ -1895,7 +1895,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="2642206811783203764">Vedno vklopljeno <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Če Growser v javni podatkovni kršitvi najde eno od vaših gesel, vam lahko ponudi, da ga spremeni, če ste prijavljeni</translation>
 <translation id="2643698698624765890">Razširitve lahko upravljate tako, da v meniju »Windows« kliknete »Extensions«.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Zavihki se delijo za zagotavljanje ustreznejših odgovorov.<ph name="END_BOLD"/> Brave uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Zavihki se delijo za zagotavljanje ustreznejših odgovorov.<ph name="END_BOLD"/> Growser uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
 <translation id="2643967675101729581">Končni datum:</translation>
 <translation id="2645047101481282803">Napravo upravlja <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">Predvajanje tega zavihka v napravi <ph name="DEVICE_NAME"/>.</translation>
@@ -2075,7 +2075,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">V redu</translation>
-<translation id="7371375370368819746">Zavihki se delijo za zagotavljanje ustreznejših odgovorov. Brave uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite. Podatki vaše organizacije so zasebni in varni. Ne bodo se uporabljali za izboljšanje modelov generativne umetne inteligence.</translation>
+<translation id="7371375370368819746">Zavihki se delijo za zagotavljanje ustreznejših odgovorov. Growser uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite. Podatki vaše organizacije so zasebni in varni. Ne bodo se uporabljali za izboljšanje modelov generativne umetne inteligence.</translation>
 <translation id="2790112944253231361">Spremenil(-a) ta zavihek</translation>
 <translation id="2791529110887957050">Odstranitev Linuxa</translation>
 <translation id="8362529892310367860">Vklopite sinhronizacijo za Growser, če si želite ogledati nedavne Chromove zavihke iz telefona</translation>
@@ -2583,7 +2583,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="3223531857777746191">Gumb za ponastavitev</translation>
 <translation id="8378133444807140108">Growser bo videl samo tisto, kar je vidno vam</translation>
 <translation id="3225084153129302039">Privzeti vijoličasti avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Zavihki se delijo za zagotavljanje ustreznejših odgovorov.<ph name="END_BOLD_1"/> Brave uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite. <ph name="BEGIN_BOLD_2"/>Podatki vaše organizacije so zasebni in varni.<ph name="END_BOLD_2"/> Ne bodo se uporabljali za izboljšanje modelov generativne umetne inteligence.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Zavihki se delijo za zagotavljanje ustreznejših odgovorov.<ph name="END_BOLD_1"/> Growser uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite. <ph name="BEGIN_BOLD_2"/>Podatki vaše organizacije so zasebni in varni.<ph name="END_BOLD_2"/> Ne bodo se uporabljali za izboljšanje modelov generativne umetne inteligence.</translation>
 <translation id="3226249862705569834">Tipala v uporabi</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Popravljanje</translation>
@@ -3725,7 +3725,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="4193575319002689239">Prikaz kartic</translation>
 <translation id="4195643157523330669">Odpri v novem zavihku</translation>
 <translation id="4195814663415092787">Nadaljuj prejšnjo sejo</translation>
-<translation id="8801577255132169925">Vaših pogovorov z Geminijem in vaših <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podatkov iz storitve Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne bomo pregledali niti se ti podatki ne bodo uporabili za usposabljanje modelov generativne umetne inteligence. Gemini je umetna inteligenca in se lahko zmoti. Nekatera vsebina morda ni primerna za vsakogar.</translation>
+<translation id="8801577255132169925">Vaših pogovorov z Geminijem in vaših <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>podatkov iz storitve Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne bomo pregledali niti se ti podatki ne bodo uporabili za usposabljanje modelov generativne umetne inteligence. Gemini je umetna inteligenca in se lahko zmoti. Nekatera vsebina morda ni primerna za vsakogar.</translation>
 <translation id="4198268995694216131">Dodatna spletna mesta</translation>
 <translation id="4200609364258658652">Kopira&amp;j videosličico</translation>
 <translation id="4200689466366162458">Besede po meri</translation>
@@ -4055,7 +4055,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="4481467543947557978">proces storitve</translation>
 <translation id="4482990632723642375">Nedavno zaprti zavihek</translation>
 <translation id="4486333480498805415">Natančnost zaznavanja lokacije</translation>
-<translation id="4487416356987296988">Obiščite Brave Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Obiščite Growser Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Dovoljena je uporaba kamere</translation>
 <translation id="4490798467014431984">Razširitve na tem spletnem mestu niso dovoljene</translation>
 <translation id="3966104135245031874">Šifriranje sinhroniziranih gesel z računom Growser</translation>
@@ -6924,7 +6924,7 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="7015135594296285641">Dovolitev razširitev</translation>
 <translation id="7017219178341817193">Dodaj novo stran</translation>
 <translation id="7017354871202642555">Ko enkrat nastavite okno, ni mogoče nastaviti načina.</translation>
-<translation id="970734504203886564">Za preklop je treba znova zagnati Brave.</translation>
+<translation id="970734504203886564">Za preklop je treba znova zagnati Growser.</translation>
 <translation id="7020810150082302220">Privzeti brskalnik je bil spremenjen</translation>
 <translation id="7020961208013161090">Razširitve in veščine</translation>
 <translation id="7021524108486027008">Izvajanje orodij, urejevalnikov in IDE-jev v okolju, ki ga upravlja vaše podjetje, v napravi <ph name="DEVICE_TYPE"/>.</translation>
@@ -8019,7 +8019,7 @@ To lahko vključuje podatke o nameščeni programski opremi, datotekah, brskalni
 <translation id="797394244396603170">Izberite napravo, s katero želite deliti datoteke</translation>
 <translation id="7974713334845253259">Privzeta barva</translation>
 <translation id="7977029776654598145">Med uporabo</translation>
-<translation id="2029785730697769117">Zavihki se delijo za zagotavljanje ustreznejših odgovorov. Brave uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
+<translation id="2029785730697769117">Zavihki se delijo za zagotavljanje ustreznejših odgovorov. Growser uporablja vsebino in URL deljenih zavihkov. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
 <translation id="7978412674231730200">Zasebni ključ</translation>
 <translation id="6417033266065686942">S tem boste odjavljeni iz Growser Računov. Zaznamki, zgodovina, gesla in drugi podatki ne bodo več sinhronizirani.</translation>
 <translation id="7980066177668669492">Base64 kodiran ASCII, več potrdil</translation>

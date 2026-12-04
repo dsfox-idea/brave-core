@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – o filă}few{<ph name="GROUP_TITLE"/> – # file}other{<ph name="GROUP_TITLE"/> – # de file}}</translation>
 <translation id="1082214733466244292">Administratorul a blocat unele funcții pentru acest dispozitiv</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> dorește să restabilească setările Growser la valorile inițiale. Astfel, pagina de pornire, pagina Filă nouă și motorul de căutare vor fi resetate, extensiile vor fi dezactivate și fixarea filelor va fi anulată. De asemenea, vor fi șterse alte date temporare și memorate în cache, cum ar fi cookie-urile, conținutul și datele despre site-uri.</translation>
-<translation id="1082423423253606499">Accesează Portofelul Brave pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Accesează Portofelul Growser pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Fișiere offline</translation>
 <translation id="1083050113196701330">Verificarea actualizărilor s-a finalizat. Nu sunt disponibile actualizări.</translation>
 <translation id="7867676784813107552">Panouri Growser</translation>
@@ -273,7 +273,7 @@ Verifică parolele oricând în <ph name="GOOGLE_PASSWORD_MANAGER"/>.</translati
 <translation id="121586831132481915">Dezactivează extinderea automată a filelor</translation>
 <translation id="1216542092748365687">Elimină amprenta</translation>
 <translation id="1216628023580643945">Denumește abilitatea</translation>
-<translation id="6447656469576680297">Poți folosi în continuare Gemini în Brave, dar nu va mai găsi sau face referire la informații gestionate de organizația ta. Este posibil ca istoricul chaturilor să nu se transfere.</translation>
+<translation id="6447656469576680297">Poți folosi în continuare Gemini în Growser, dar nu va mai găsi sau face referire la informații gestionate de organizația ta. Este posibil ca istoricul chaturilor să nu se transfere.</translation>
 <translation id="1216891999012841486">Află mai multe despre remedierea erorilor de actualizare</translation>
 <translation id="1217117837721346030">Descarcă fișierul suspect</translation>
 <translation id="1217437913373100941">Filă nouă în <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Verifică parolele oricând în <ph name="GOOGLE_PASSWORD_MANAGER"/>.</translati
 <translation id="7823526956728613125">Gestionează conexiunea dintre serviciile de Căutare și aplicațiile Growser Workspace, cum ar fi Google Drive</translation>
 <translation id="1274997165432133392">Cookie-urile și alte date privind site-urile</translation>
 <translation id="1277020343994096713">Creează un nou cod PIN, diferit de cel actual</translation>
-<translation id="8544788888447489940">Vezi în Managerul de parole Brave</translation>
+<translation id="8544788888447489940">Vezi în Managerul de parole Growser</translation>
 <translation id="1279024913354609713">Nu permite</translation>
 <translation id="127946606521051357">Un dispozitiv din apropiere distribuie</translation>
 <translation id="1280332775949918163">Fixează fereastra</translation>
@@ -811,7 +811,7 @@ Verifică parolele oricând în <ph name="GOOGLE_PASSWORD_MANAGER"/>.</translati
 <translation id="1703666494654169921">Nu permite site-urilor să folosească dispozitive de realitate virtuală sau date conexe</translation>
 <translation id="1704097193565924901">Scrie cu majusculă</translation>
 <translation id="1704230497453185209">Nu permite site-urilor să redea sunet</translation>
-<translation id="127406386923401584">Conversațiile tale cu Gemini și <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>datele tale din Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nu vor fi examinate sau folosite pentru a instrui modele AI generative. Gemini este un AI și poate să facă greșeli.</translation>
+<translation id="127406386923401584">Conversațiile tale cu Gemini și <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>datele tale din Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nu vor fi examinate sau folosite pentru a instrui modele AI generative. Gemini este un AI și poate să facă greșeli.</translation>
 <translation id="2330259386430751078">Versiunea Growser, versiunea sistemului de operare, setările Cast, statisticile privind performanța oglindirii și jurnalele de diagnosticare a canalelor de comunicare vor fi trimise împreună cu toate celelalte informații pe care alegi să le incluzi mai sus. Acest feedback este folosit pentru a diagnostica problemele și pentru a îmbunătăți funcția. Orice informații cu caracter personal pe care le trimiți, deliberat sau accidental, vor fi protejate conform politicilor de confidențialitate Growser. Dacă trimiți acest feedback, ești de acord cu faptul că Growser îl poate folosi pentru a-și îmbunătăți produsele sau serviciile.</translation>
 <translation id="170825127491242914">Salvează în spațiul de stocare în cloud</translation>
 <translation id="1708291623166985230">S-a dezactivat hotspotul</translation>
@@ -998,7 +998,7 @@ Verifică parolele oricând în <ph name="GOOGLE_PASSWORD_MANAGER"/>.</translati
 <translation id="1871615898038944731">Dispozitivul <ph name="DEVICE_TYPE"/> este actualizat</translation>
 <translation id="5369933703006241908">În timpul schimbării parolei, conținutul paginilor cu parole și informațiile asociate sunt trimise la Growser și pot fi examinate de oameni pentru a îmbunătăți calitatea acestei funcții</translation>
 <translation id="1873513359268939357">Calendarul Outlook</translation>
-<translation id="2304359980991516846">Organizația ta a actualizat politicile și îți solicită să relansezi Brave pentru a folosi în continuare Gemini Enterprise în Brave</translation>
+<translation id="2304359980991516846">Organizația ta a actualizat politicile și îți solicită să relansezi Growser pentru a folosi în continuare Gemini Enterprise în Growser</translation>
 <translation id="1873920700418191231">Acordă din nou permisiunile pentru <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Au permisiunea de a afișa orice anunțuri</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Mută fila în altă fereastră}few{Mută filele în altă fereastră}other{Mută filele în altă fereastră}}</translation>
@@ -1883,7 +1883,7 @@ Poți gestiona setările contului dacă instalezi aplicația Family Link pe disp
 <translation id="2642206811783203764">Activat permanent <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, se poate oferi să-ți schimbe parola dacă te-ai conectat</translation>
 <translation id="2643698698624765890">Gestionați extensiile făcând clic pe Extensii în meniul Window (Fereastră).</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Se permite accesul la file pentru răspunsuri mai relevante.<ph name="END_BOLD"/> Brave folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Se permite accesul la file pentru răspunsuri mai relevante.<ph name="END_BOLD"/> Growser folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
 <translation id="2643967675101729581">Data de sfârșit:</translation>
 <translation id="2645047101481282803">Dispozitivul este gestionat de <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Se proiectează fila pe <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Poți gestiona setările contului dacă instalezi aplicația Family Link pe disp
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Se permite accesul la file pentru răspunsuri mai relevante. Brave folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare. Datele organizației tale sunt private și securizate. Nu se vor folosi pentru îmbunătățirea modelelor de AI generativ.</translation>
+<translation id="7371375370368819746">Se permite accesul la file pentru răspunsuri mai relevante. Growser folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare. Datele organizației tale sunt private și securizate. Nu se vor folosi pentru îmbunătățirea modelelor de AI generativ.</translation>
 <translation id="2790112944253231361">A modificat această filă</translation>
 <translation id="2791529110887957050">Elimină Linux</translation>
 <translation id="8362529892310367860">Activează Sincronizarea Growser pentru a vedea filele Growser recente pe telefon</translation>
@@ -2570,7 +2570,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="3223531857777746191">Butonul Resetează</translation>
 <translation id="8378133444807140108">Growser va vedea numai ce este vizibil pentru tine</translation>
 <translation id="3225084153129302039">Avatar violet prestabilit</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Se permite accesul la file pentru răspunsuri mai relevante.<ph name="END_BOLD_1"/> Brave folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare. <ph name="BEGIN_BOLD_2"/>Datele organizației tale sunt private și securizate.<ph name="END_BOLD_2"/> Nu se vor folosi pentru îmbunătățirea modelelor de AI generativ.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Se permite accesul la file pentru răspunsuri mai relevante.<ph name="END_BOLD_1"/> Growser folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare. <ph name="BEGIN_BOLD_2"/>Datele organizației tale sunt private și securizate.<ph name="END_BOLD_2"/> Nu se vor folosi pentru îmbunătățirea modelelor de AI generativ.</translation>
 <translation id="3226249862705569834">Senzori în uz</translation>
 <translation id="3227137524299004712">Microfon</translation>
 <translation id="3227701057281907159">Se aplică corecții</translation>
@@ -2578,7 +2578,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="3229254977651514276">Verifică data</translation>
 <translation id="3230539834943294477">Vezi articole de ajutor sau găsește asistență pentru dispozitiv</translation>
 <translation id="3232168089952388105">Permiți accesul la informațiile despre dispozitivul tău?</translation>
-<translation id="3490712790020660520">Galeria de abilități Brave nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în aplicația Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Galeria de abilități Growser nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în aplicația Gemini Enterprise.</translation>
 <translation id="323251815203765852">Creativ</translation>
 <translation id="323262942975422760">Mai multe opțiuni pentru a edita sau a șterge <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Aplicație web</translation>
@@ -2777,7 +2777,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="3402255108239926910">Alege un avatar</translation>
 <translation id="3402276740728396499">Afișează în stivă</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Galeria de abilități Brave nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în <ph name="BEGIN_LINK"/>aplicația Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Galeria de abilități Growser nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în <ph name="BEGIN_LINK"/>aplicația Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Nu s-au salvat parole pentru acest site</translation>
 <translation id="3405664148539009465">Personalizați fonturile</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3219,7 +3219,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="3748424433435232460">O parolă pentru acest cont este deja salvată pe dispozitiv</translation>
 <translation id="3748466028423001972">Schimbă cu afișarea de jos</translation>
 <translation id="3748706263662799310">Raportați o eroare</translation>
-<translation id="7788008975628811486">Conținutul și adresa URL a paginii pe care te afli și textul evidențiat sunt trimise la Brave pentru a genera o explicație</translation>
+<translation id="7788008975628811486">Conținutul și adresa URL a paginii pe care te afli și textul evidențiat sunt trimise la Growser pentru a genera o explicație</translation>
 <translation id="3752115502500640407">Trimite o copie a parolei pentru <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Deschide panoul lateral</translation>
 <translation id="3753585830134123417">Ferestrele au fost redimensionate în partea stângă</translation>
@@ -3712,7 +3712,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="4193575319002689239">Afișează cardurile</translation>
 <translation id="4195643157523330669">Deschide în filă nouă</translation>
 <translation id="4195814663415092787">Continuați de unde ați rămas</translation>
-<translation id="8801577255132169925">Conversațiile tale cu Gemini și <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>datele tale din Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nu vor fi examinate sau folosite pentru a instrui modele AI generative. Gemini este un AI și poate să facă greșeli. Este posibil ca unele tipuri de conținut să nu fie adecvate pentru toată lumea.</translation>
+<translation id="8801577255132169925">Conversațiile tale cu Gemini și <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>datele tale din Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nu vor fi examinate sau folosite pentru a instrui modele AI generative. Gemini este un AI și poate să facă greșeli. Este posibil ca unele tipuri de conținut să nu fie adecvate pentru toată lumea.</translation>
 <translation id="4198268995694216131">Site-uri suplimentare</translation>
 <translation id="4200609364258658652">Copiaz&amp;ă cadrul video</translation>
 <translation id="4200689466366162458">Cuvinte personalizate</translation>
@@ -4042,7 +4042,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="4481467543947557978">service worker</translation>
 <translation id="4482990632723642375">Filă închisă recent</translation>
 <translation id="4486333480498805415">Precizia locației</translation>
-<translation id="4487416356987296988">Accesează Portofelul Brave ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele privind confidențialitatea<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Accesează Portofelul Growser ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele privind confidențialitatea<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Au permisiunea de a folosi camera foto</translation>
 <translation id="4490798467014431984">Extensiile nu sunt permise pe acest site</translation>
 <translation id="3966104135245031874">Criptează parolele sincronizate folosind Contul Growser</translation>
@@ -5861,7 +5861,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="6135826623269483856">Nu au permisiunea de a gestiona ferestre pe toate ecranele</translation>
 <translation id="6136287496450963112">Cheia de securitate nu este protejată printr-un cod PIN. Pentru a gestiona amprentele, creează mai întâi un cod PIN.</translation>
 <translation id="6136637346277431354">Adaugă file și multe altele</translation>
-<translation id="94176528424013246">Gemini Enterprise în Brave nu este disponibil din cauza politicilor organizației.</translation>
+<translation id="94176528424013246">Gemini Enterprise în Growser nu este disponibil din cauza politicilor organizației.</translation>
 <translation id="6140948187512243695">Afișează detaliile</translation>
 <translation id="6141988275892716286">Confirmă descărcarea</translation>
 <translation id="6142784636114866877">Extinde filele (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6904,7 +6904,7 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="7015135594296285641">Permite extensiile</translation>
 <translation id="7017219178341817193">Adaugă o pagină nouă</translation>
 <translation id="7017354871202642555">Modul nu poate fi setat după setarea ferestrei.</translation>
-<translation id="970734504203886564">Pentru a comuta, trebuie să relansezi Brave.</translation>
+<translation id="970734504203886564">Pentru a comuta, trebuie să relansezi Growser.</translation>
 <translation id="7020810150082302220">Browserul prestabilit a fost schimbat</translation>
 <translation id="7020961208013161090">Extensii și abilități</translation>
 <translation id="7021524108486027008">Rulează instrumente, editoare și IDE-uri într-un mediu gestionat de compania ta pe <ph name="DEVICE_TYPE"/>.</translation>
@@ -7873,7 +7873,7 @@ Aici pot fi incluse informații despre software-ul instalat, fișiere, browser, 
 <translation id="7876243839304621966">Elimină tot</translation>
 <translation id="7877212753140190672">Întreabă despre această imagine</translation>
 <translation id="7877451762676714207">Eroare de server necunoscută. Încercați din nou sau contactați administratorul serverului.</translation>
-<translation id="175938609412326877">Gemini Enterprise nu este disponibil pentru Gemini în Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise nu este disponibil pentru Gemini în Growser</translation>
 <translation id="7879172417209159252">Nu se poate folosi extensia</translation>
 <translation id="7879631849810108578">Set de comenzi rapide: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Datele locale vor fi șterse când repornești</translation>
@@ -7999,7 +7999,7 @@ Aici pot fi incluse informații despre software-ul instalat, fișiere, browser, 
 <translation id="797394244396603170">Selectează dispozitivul căruia vrei să îi trimiți fișiere</translation>
 <translation id="7974713334845253259">Culoare prestabilită</translation>
 <translation id="7977029776654598145">Când se folosește</translation>
-<translation id="2029785730697769117">Se permite accesul la file pentru răspunsuri mai relevante. Brave folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
+<translation id="2029785730697769117">Se permite accesul la file pentru răspunsuri mai relevante. Growser folosește conținutul și adresa URL ale filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
 <translation id="7978412674231730200">Cheie privată</translation>
 <translation id="6417033266065686942">Astfel, te vei deconecta de la Conturile Growser. Marcajele, istoricul, parolele și alte setări nu vor mai fi sincronizate.</translation>
 <translation id="7980066177668669492">ASCII codificat cu Base64, certificate multiple</translation>
@@ -8098,7 +8098,7 @@ Păstrează fișierul cu cheia într-un loc sigur. Acesta va fi necesar la crear
 <translation id="8050191834453426339">Confirmă din nou</translation>
 <translation id="8051193500142930381">Funcțiile care au nevoie de cameră nu vor funcționa</translation>
 <translation id="8052218774860457016">Gestionează sincronizarea browserului</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Se aplică <ph name="BEGIN_LINK1"/>Termenii Brave<ph name="END_LINK1"/> și <ph name="BEGIN_LINK2"/>Notificarea privind confidențialitatea în Aplicațiile Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Se aplică <ph name="BEGIN_LINK1"/>Termenii Growser<ph name="END_LINK1"/> și <ph name="BEGIN_LINK2"/>Notificarea privind confidențialitatea în Aplicațiile Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">S-a copiat în clipboard</translation>
 <translation id="8052944601017749068">Importă în <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Reîncarcă această pagină</translation>

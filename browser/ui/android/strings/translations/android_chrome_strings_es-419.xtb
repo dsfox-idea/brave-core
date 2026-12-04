@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">No ofrecer traducir estos sitios</translation>
 <translation id="1143193470214071120">Cierra una ventana o administra ventanas</translation>
 <translation id="1143486892058798649">Guardar vínculo como…</translation>
-<translation id="738393714577080438">Guarda tus contraseñas en Brave</translation>
+<translation id="738393714577080438">Guarda tus contraseñas en Growser</translation>
 <translation id="1149725087019908252">Escaneando <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582">Se abrirá <ph name="APP_NAME"/> en Growser. Si continúas, aceptas las <ph name="BEGIN_LINK1"/>Condiciones del Servicio de Growser<ph name="END_LINK1"/> y las <ph name="BEGIN_LINK2"/>Condiciones del Servicio Adicionales de Growser y ChromeOS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">No tienes contraseñas guardadas en el Administrador de contraseñas de Growser.</translation>
@@ -163,7 +163,7 @@ Solo alguien con tu frase de contraseña puede leer los datos encriptados. Grows
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, pestaña con uso compartido</translation>
 <translation id="1601378265092360672">Los datos de navegación incluyen tu historial de navegación, pestañas abiertas, cookies y otros datos de sitios, e imágenes y archivos almacenados en caché</translation>
 <translation id="1851107663393500801">Si activas esta opción, los datos se usan y guardan en tu Cuenta de Growser. Si desactivas esta opción, los datos se guardan solo en este dispositivo.</translation>
-<translation id="7206159703314941733">Te damos la bienvenida a Brave, el navegador más seguro del mundo</translation>
+<translation id="7206159703314941733">Te damos la bienvenida a Growser, el navegador más seguro del mundo</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Quitar 1 elemento seleccionado}other{Quitar # elementos seleccionados}}</translation>
 <translation id="1639239467298939599">Cargando</translation>
 <translation id="1641113438599504367">Navegación segura</translation>
@@ -294,7 +294,7 @@ Solo alguien con tu frase de contraseña puede leer los datos encriptados. Grows
 <translation id="2190355936436201913">(vacío)</translation>
 <translation id="219283042927675668">Pestañas en el grupo</translation>
 <translation id="2194856509914051091">Aspectos para tener en cuenta</translation>
-<translation id="3842811252050200766">Obtén la seguridad más sólida de Brave</translation>
+<translation id="3842811252050200766">Obtén la seguridad más sólida de Growser</translation>
 <translation id="2196695604589508993">Abrir el historial</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, pestaña de uso compartido fijada</translation>
 <translation id="22091350895006575">Agregar nombre de usuario</translation>
@@ -798,7 +798,7 @@ Solo alguien con tu frase de contraseña puede leer los datos encriptados. Grows
 <translation id="6553929648301062677">Tu organización, <ph name="MANAGED_DOMAIN"/>, administra la cuenta a la que estás accediendo y la forma en que se puede usar Growser. El administrador puede configurar o restringir ciertas funciones.</translation>
 <translation id="4285498937028063278">Dejar de fijar</translation>
 <translation id="4285846616383034558">Cookies, caché y otros datos de sitios</translation>
-<translation id="1221676301856788957">El motor de búsqueda que elegiste se usará de forma predeterminada en Brave</translation>
+<translation id="1221676301856788957">El motor de búsqueda que elegiste se usará de forma predeterminada en Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Activa el bloqueo de pantalla en la configuración de Android<ph name="END_LINK"/>.</translation>
 <translation id="4293154608148215505">tu teléfono</translation>
 <translation id="6832281010376434074">Tus extensiones se guardan en tu Cuenta de Growser, pero es posible que se borren los datos que solo se guardaron en este dispositivo</translation>
@@ -878,7 +878,7 @@ Es posible que tu cuenta de Growser tenga otros formularios de historial de nave
 <translation id="4585751637295612750">Abre una pestaña nueva para agregarla a tu pregunta</translation>
 <translation id="4585793705637313973">Editar página</translation>
 <translation id="4587589328781138893">Sitios</translation>
-<translation id="248909535888660225">Brave tiene una nueva barra de herramientas inferior, diseñada para tu comodidad. Puedes volver al diseño anterior en cualquier momento en la <ph name="BEGIN_LINK"/>configuración<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Growser tiene una nueva barra de herramientas inferior, diseñada para tu comodidad. Puedes volver al diseño anterior en cualquier momento en la <ph name="BEGIN_LINK"/>configuración<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Esta página sin conexión se creó el <ph name="CREATION_TIME"/> y es posible que sea diferente con respecto a la versión en línea.</translation>
 <translation id="4595237294768457124">Abre una página Nueva pestaña.</translation>
 <translation id="4595276580892809760">Adjuntar imágenes de la galería</translation>
@@ -1238,7 +1238,7 @@ Es posible que tu cuenta de Growser tenga otros formularios de historial de nave
 <translation id="4726571606794511368">Si Growser también es tu motor de búsqueda predeterminado, verás mejores sugerencias, relacionadas con el contexto</translation>
 <translation id="6104768972315313991">Código QR generado</translation>
 <translation id="610630277578876674">Abre rápidamente vínculos en mensajes y mucho más</translation>
-<translation id="1938645193923819024">Según una ley de tu región, debes elegir tu motor de búsqueda para Brave</translation>
+<translation id="1938645193923819024">Según una ley de tu región, debes elegir tu motor de búsqueda para Growser</translation>
 <translation id="6112702117600201073">Actualizando la página</translation>
 <translation id="612221930823678863">URL con <ph name="QUERY"/> en lugar de la consulta</translation>
 <translation id="6122831415929794347">¿Quieres desactivar la Navegación segura?</translation>
@@ -1582,7 +1582,7 @@ Para cambiar este parámetro de configuración, <ph name="BEGIN_LINK"/>borra los
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, pestaña de uso compartido fijada seleccionada</translation>
 <translation id="7311244614769792472">No se encontraron resultados</translation>
 <translation id="7314734791127433392">No se pueden revisar las contraseñas</translation>
-<translation id="4772371993855445159">Brave tiene un nuevo diseño, creado para tu comodidad. Puedes volver al diseño anterior en cualquier momento en la <ph name="BEGIN_LINK"/>configuración<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Growser tiene un nuevo diseño, creado para tu comodidad. Puedes volver al diseño anterior en cualquier momento en la <ph name="BEGIN_LINK"/>configuración<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Enviar una solicitud de "Do Not Track"</translation>
 <translation id="7333041109965360609">Se anuló la suscripción a las notificaciones</translation>
 <translation id="7335766481146072567">Presiona Continuar.</translation>
@@ -1921,7 +1921,7 @@ Para cambiar este parámetro de configuración, <ph name="BEGIN_LINK"/>borra los
 <translation id="8570677896027847510">No es posible descargar el archivo de forma segura</translation>
 <translation id="8571213806525832805">Últimas 4 semanas</translation>
 <translation id="8580435650274205305">La fecha de vencimiento es obligatoria</translation>
-<translation id="4225342398716799895">Lleva Brave adondequiera que vayas</translation>
+<translation id="4225342398716799895">Lleva Growser adondequiera que vayas</translation>
 <translation id="8585103689515290060">Servicios de autocompletado</translation>
 <translation id="3154071202318585486">Presiona para borrar los datos de navegación en Growser</translation>
 <translation id="859046281437143747">Desde el botón Más opciones, realiza un seguimiento del precio</translation>
@@ -1974,7 +1974,7 @@ Para cambiar este parámetro de configuración, <ph name="BEGIN_LINK"/>borra los
 <translation id="8803526663383843427">Cuando está activada</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Elemento guardado en tu Cuenta de Growser, <ph name="ACCOUNT_EMAIL"/>.}other{Elementos guardados en tu Cuenta de Growser, <ph name="ACCOUNT_EMAIL"/>.}}</translation>
 <translation id="8804742093141782941">Conservar grupo</translation>
-<translation id="6178101000321348499">Ve a la configuración de Brave.</translation>
+<translation id="6178101000321348499">Ve a la configuración de Growser.</translation>
 <translation id="8812260976093120287">En algunos sitios web, puedes usar las apps compatibles que se enumeran anteriormente para hacer pagos en tu dispositivo.</translation>
 <translation id="8816556050903368450">Incluye el vínculo <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">No se puede obtener la vista previa del contenido de la pestaña.</translation>
@@ -2138,7 +2138,7 @@ Para cambiar este parámetro de configuración, <ph name="BEGIN_LINK"/>borra los
 <translation id="4387073100687705486">Modo privado bloqueado</translation>
 <translation id="8224394968561330811">Bloquea tus pestañas privadas</translation>
 <translation id="424731118689975449">Protege tus pestañas privadas</translation>
-<translation id="7835353451378309821">Activa la opción Bloquear las pestañas privadas al salir de Brave</translation>
+<translation id="7835353451378309821">Activa la opción Bloquear las pestañas privadas al salir de Growser</translation>
 <translation id="4167670741834902166">Nueva pestaña de incógnito</translation>
 <translation id="5760418762676108038">Nueva ventana de incógnito</translation>
 <translation id="8120164982795455341">Nueva pestaña de incógnito</translation>

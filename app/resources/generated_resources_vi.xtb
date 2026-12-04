@@ -273,7 +273,7 @@ Bạn có thể kiểm tra mật khẩu bất cứ lúc nào trong <ph name="GOO
 <translation id="121586831132481915">Tắt tính năng tự động mở rộng thẻ</translation>
 <translation id="1216542092748365687">Xóa vân tay</translation>
 <translation id="1216628023580643945">Đặt tên cho kỹ năng</translation>
-<translation id="6447656469576680297">Bạn có thể tiếp tục dùng Gemini trong Brave, nhưng tính năng này sẽ không còn tìm kiếm hoặc tham chiếu thông tin do tổ chức của bạn quản lý. Nhật ký trò chuyện của bạn có thể sẽ không được chuyển sang tài khoản mới.</translation>
+<translation id="6447656469576680297">Bạn có thể tiếp tục dùng Gemini trong Growser, nhưng tính năng này sẽ không còn tìm kiếm hoặc tham chiếu thông tin do tổ chức của bạn quản lý. Nhật ký trò chuyện của bạn có thể sẽ không được chuyển sang tài khoản mới.</translation>
 <translation id="1216891999012841486">Tìm hiểu thêm về cách khắc phục các lỗi cập nhật</translation>
 <translation id="1217117837721346030">Tải tệp đáng ngờ xuống</translation>
 <translation id="1217437913373100941">Thẻ mới vào <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Bạn có thể kiểm tra mật khẩu bất cứ lúc nào trong <ph name="GOO
 <translation id="7823526956728613125">Quản lý kết nối giữa các dịch vụ Tìm kiếm và ứng dụng trong Growser Workspace, chẳng hạn như Google Drive</translation>
 <translation id="1274997165432133392">Cookie và các dữ liệu khác của trang web</translation>
 <translation id="1277020343994096713">Hãy tạo một mã PIN mới khác với mã PIN hiện tại của bạn</translation>
-<translation id="8544788888447489940">Xem trong Trình quản lý mật khẩu của Brave</translation>
+<translation id="8544788888447489940">Xem trong Trình quản lý mật khẩu của Growser</translation>
 <translation id="1279024913354609713">Không cho phép</translation>
 <translation id="127946606521051357">Thiết bị lân cận đang chia sẻ</translation>
 <translation id="1280332775949918163">Di chuyển cửa sổ</translation>
@@ -812,7 +812,7 @@ Bạn có thể kiểm tra mật khẩu bất cứ lúc nào trong <ph name="GOO
 <translation id="1703666494654169921">Không cho phép các trang web sử dụng dữ liệu hoặc thiết bị thực tế ảo</translation>
 <translation id="1704097193565924901">Viết hoa chữ cái đầu tiên</translation>
 <translation id="1704230497453185209">Không cho phép các trang web phát âm thanh</translation>
-<translation id="127406386923401584">Các cuộc trò chuyện giữa bạn với Gemini cũng như <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dữ liệu của bạn trên Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sẽ không được xem xét hay dùng để huấn luyện các mô hình AI tạo sinh. Gemini là một AI và có thể mắc sai sót.</translation>
+<translation id="127406386923401584">Các cuộc trò chuyện giữa bạn với Gemini cũng như <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dữ liệu của bạn trên Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sẽ không được xem xét hay dùng để huấn luyện các mô hình AI tạo sinh. Gemini là một AI và có thể mắc sai sót.</translation>
 <translation id="2330259386430751078">Phiên bản Growser, phiên bản hệ điều hành, phần Cài đặt phương thức truyền,
     thống kê hiệu suất phản chiếu và nhật ký chẩn đoán kênh liên lạc của bạn
     sẽ được gửi cùng với mọi thông tin mà bạn chọn
@@ -1008,7 +1008,7 @@ Bạn có thể kiểm tra mật khẩu bất cứ lúc nào trong <ph name="GOO
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> của bạn đã cập nhật</translation>
 <translation id="5369933703006241908">Trong quá trình đổi mật khẩu, nội dung trên các trang được bảo vệ bằng mật khẩu và thông tin liên quan sẽ được gửi đến Growser và có thể được nhân viên xem xét nhằm cải thiện chất lượng của tính năng này</translation>
 <translation id="1873513359268939357">Lịch Outlook</translation>
-<translation id="2304359980991516846">Tổ chức của bạn đã cập nhật các chính sách và yêu cầu bạn chạy lại Brave để tiếp tục sử dụng Gemini Enterprise trong Brave</translation>
+<translation id="2304359980991516846">Tổ chức của bạn đã cập nhật các chính sách và yêu cầu bạn chạy lại Growser để tiếp tục sử dụng Gemini Enterprise trong Growser</translation>
 <translation id="1873920700418191231">Cấp lại quyền cho <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Được phép hiển thị quảng cáo bất kỳ</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Di chuyển thẻ sang một cửa sổ khác}other{Di chuyển các thẻ sang một cửa sổ khác}}</translation>
@@ -1896,7 +1896,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="2642206811783203764">Luôn cho phép trên <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Nếu phát hiện một trong những mật khẩu của bạn bị lộ trong sự cố rò rỉ dữ liệu công khai, Growser có thể đề xuất thay đổi mật khẩu nếu bạn đăng nhập</translation>
 <translation id="2643698698624765890">Quản lý tiện ích của bạn bằng cách nhấp vào Tiện ích trong menu Cửa sổ.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn.<ph name="END_BOLD"/> Brave sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn.<ph name="END_BOLD"/> Growser sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào.</translation>
 <translation id="2643967675101729581">Ngày kết thúc:</translation>
 <translation id="2645047101481282803">Thiết bị của bạn do <ph name="PROFILE_NAME"/> quản lý</translation>
 <translation id="2645388244376970260">Đang truyền thẻ này tới <ph name="DEVICE_NAME"/></translation>
@@ -2076,7 +2076,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn. Brave sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào. Dữ liệu của tổ chức sẽ luôn được đảm bảo tính riêng tư và bảo mật. Dữ liệu này sẽ không được dùng để cải thiện các mô hình AI tạo sinh.</translation>
+<translation id="7371375370368819746">Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn. Growser sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào. Dữ liệu của tổ chức sẽ luôn được đảm bảo tính riêng tư và bảo mật. Dữ liệu này sẽ không được dùng để cải thiện các mô hình AI tạo sinh.</translation>
 <translation id="2790112944253231361">Đã thay đổi thẻ này</translation>
 <translation id="2791529110887957050">Xóa Linux</translation>
 <translation id="8362529892310367860">Bật tính năng Growser Sync để xem các thẻ Growser gần đây trên điện thoại của bạn</translation>
@@ -2189,7 +2189,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="2886771036282400576">• <ph name="PERMISSION"/></translation>
 <translation id="288734198558082692"><ph name="DEVICE"/> và <ph name="NUMBER_OF_DEVICES"/> thiết bị khác</translation>
 <translation id="7145068271494881186">Trò chuyện với Gemini trong Growser để nhận câu trả lời, thông tin quan trọng và nhiều nội dung khác khi bạn duyệt web</translation>
-<translation id="2887952085648076216">Cửa hàng Brave trực tuyến, Brave Web Store, tải tiện ích, cài tiện ích, tải trình bổ trợ, giao diện, tuỳ chỉnh giao diện, quản lý tiện ích</translation>
+<translation id="2887952085648076216">Cửa hàng Growser trực tuyến, Growser Web Store, tải tiện ích, cài tiện ích, tải trình bổ trợ, giao diện, tuỳ chỉnh giao diện, quản lý tiện ích</translation>
 <translation id="2889043468805635730">Không tìm thấy vấn đề nào</translation>
 <translation id="2889064240420137087">Mở đường liên kết bằng...</translation>
 <translation id="2889937141553641427">{0,plural, =1{Chế độ biệt lập}other{Có # cửa sổ đang mở ở Chế độ biệt lập}}</translation>
@@ -2584,7 +2584,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3223531857777746191">Nút Đặt lại</translation>
 <translation id="8378133444807140108">Growser sẽ chỉ thấy những gì bạn thấy</translation>
 <translation id="3225084153129302039">Hình đại diện màu tía mặc định</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn.<ph name="END_BOLD_1"/> Brave sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào. <ph name="BEGIN_BOLD_2"/>Dữ liệu của tổ chức sẽ luôn được đảm bảo tính riêng tư và bảo mật.<ph name="END_BOLD_2"/> Dữ liệu này sẽ không được dùng để cải thiện các mô hình AI tạo sinh.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn.<ph name="END_BOLD_1"/> Growser sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào. <ph name="BEGIN_BOLD_2"/>Dữ liệu của tổ chức sẽ luôn được đảm bảo tính riêng tư và bảo mật.<ph name="END_BOLD_2"/> Dữ liệu này sẽ không được dùng để cải thiện các mô hình AI tạo sinh.</translation>
 <translation id="3226249862705569834">Cảm biến đang được sử dụng</translation>
 <translation id="3227137524299004712">Micrô</translation>
 <translation id="3227701057281907159">Đang vá</translation>
@@ -2592,7 +2592,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3229254977651514276">Kiểm tra ngày</translation>
 <translation id="3230539834943294477">Xem các bài viết trợ giúp hoặc tìm dịch vụ hỗ trợ thiết bị</translation>
 <translation id="3232168089952388105">Chia sẻ thông tin về thiết bị của bạn?</translation>
-<translation id="3490712790020660520">Thư viện kỹ năng của Brave hiện chưa được hỗ trợ đối với Gemini Enterprise. Bạn vẫn có thể tạo kỹ năng và khám phá những kỹ năng do tổ chức của bạn quản lý trong ứng dụng Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Thư viện kỹ năng của Growser hiện chưa được hỗ trợ đối với Gemini Enterprise. Bạn vẫn có thể tạo kỹ năng và khám phá những kỹ năng do tổ chức của bạn quản lý trong ứng dụng Gemini Enterprise.</translation>
 <translation id="323251815203765852">Sáng tạo</translation>
 <translation id="323262942975422760">Các lựa chọn khác để chỉnh sửa hoặc xoá <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Ứng dụng web</translation>
@@ -2791,7 +2791,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3402255108239926910">Chọn một hình đại diện</translation>
 <translation id="3402276740728396499">Hiển thị ở dạng xếp chồng</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Thư viện kỹ năng của Brave hiện chưa được hỗ trợ đối với Gemini Enterprise. Bạn vẫn có thể tạo kỹ năng và khám phá những kỹ năng do tổ chức của bạn quản lý trong <ph name="BEGIN_LINK"/>ứng dụng Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Thư viện kỹ năng của Growser hiện chưa được hỗ trợ đối với Gemini Enterprise. Bạn vẫn có thể tạo kỹ năng và khám phá những kỹ năng do tổ chức của bạn quản lý trong <ph name="BEGIN_LINK"/>ứng dụng Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Không có mật khẩu nào được lưu cho trang web này</translation>
 <translation id="3405664148539009465">Tùy chỉnh phông chữ</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3233,7 +3233,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3748424433435232460">Mật khẩu của tài khoản này đã được lưu trên thiết bị này</translation>
 <translation id="3748466028423001972">Hoán đổi với dạng xem dưới cùng</translation>
 <translation id="3748706263662799310">Báo cáo lỗi</translation>
-<translation id="7788008975628811486">Nội dung và URL của trang bạn đang truy cập, cũng như văn bản được đánh dấu, sẽ được gửi đến Brave để tạo thông tin giải thích</translation>
+<translation id="7788008975628811486">Nội dung và URL của trang bạn đang truy cập, cũng như văn bản được đánh dấu, sẽ được gửi đến Growser để tạo thông tin giải thích</translation>
 <translation id="3752115502500640407">Chia sẻ bản sao mật khẩu của bạn cho <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Mở bảng điều khiển bên</translation>
 <translation id="3753585830134123417">Đã đổi kích thước cửa sổ về phía bên trái</translation>
@@ -3726,7 +3726,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="4193575319002689239">Hiện các thẻ</translation>
 <translation id="4195643157523330669">Mở trong thẻ mới</translation>
 <translation id="4195814663415092787">Tiếp tục từ nơi bạn đã dừng lại</translation>
-<translation id="8801577255132169925">Các cuộc trò chuyện giữa bạn với Gemini cũng như <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dữ liệu của bạn trên Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sẽ không được xem xét hay dùng để huấn luyện các mô hình AI tạo sinh. Gemini là một AI và có thể mắc sai sót. Một số nội dung có thể không phù hợp với một số người.</translation>
+<translation id="8801577255132169925">Các cuộc trò chuyện giữa bạn với Gemini cũng như <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>dữ liệu của bạn trên Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> sẽ không được xem xét hay dùng để huấn luyện các mô hình AI tạo sinh. Gemini là một AI và có thể mắc sai sót. Một số nội dung có thể không phù hợp với một số người.</translation>
 <translation id="4198268995694216131">Các trang web khác</translation>
 <translation id="4200609364258658652">Sao ché&amp;p khung video</translation>
 <translation id="4200689466366162458">Từ tùy chỉnh</translation>
@@ -5064,7 +5064,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="5379140238605961210">Tiếp tục chặn quyền truy cập micrô</translation>
 <translation id="5382591305415226340">Quản lý đường liên kết được hỗ trợ</translation>
 <translation id="5384401776498845256">Người có thể chia sẻ với bạn</translation>
-<translation id="5386856927586721327">Hỏi về nội dung trên màn hình bằng <ph name="LENS_ICON"/>Brave Ống kính</translation>
+<translation id="5386856927586721327">Hỏi về nội dung trên màn hình bằng <ph name="LENS_ICON"/>Growser Ống kính</translation>
 <translation id="5387116558048951800">Chỉnh sửa <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Chính sách doanh nghiệp đã thay đổi. Nút thử nghiệm đã được thêm vào thanh công cụ. Hãy nhấp vào nút này để mở hộp thoại cho phép bật thử nghiệm.</translation>
 <translation id="5388436023007579456">Các ứng dụng và trang web có quyền truy cập camera cũng như các dịch vụ của hệ thống có thể sử dụng camera. Để sử dụng camera, bạn có thể cần khởi động lại ứng dụng hoặc làm mới trang.</translation>
@@ -5877,7 +5877,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="6135826623269483856">Không được phép quản lý các cửa sổ trên tất cả màn hình của bạn</translation>
 <translation id="6136287496450963112">Khóa bảo mật của bạn không được bảo vệ bằng mã PIN. Để quản lý vân tay số, trước tiên, hãy tạo một mã PIN.</translation>
 <translation id="6136637346277431354">Thêm thẻ và nhiều nội dung khác</translation>
-<translation id="94176528424013246">Không thể sử dụng Gemini Enterprise trong Brave do các chính sách mà tổ chức của bạn thiết lập.</translation>
+<translation id="94176528424013246">Không thể sử dụng Gemini Enterprise trong Growser do các chính sách mà tổ chức của bạn thiết lập.</translation>
 <translation id="6140948187512243695">Hiển thị chi tiết</translation>
 <translation id="6141988275892716286">Xác nhận tải xuống</translation>
 <translation id="6142784636114866877">Mở rộng thẻ (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6821,7 +6821,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="6938606182859551396">Để nhận thông báo của điện thoại trên chiếc <ph name="DEVICE_TYPE"/> của bạn, hãy làm theo hướng dẫn trên điện thoại để cấp cho Dịch vụ Google Play quyền truy cập vào thông báo.</translation>
 <translation id="6941514251635934269">Hỏi về tài liệu này</translation>
 <translation id="694168622559714949">Bạn không thể sửa đổi ngôn ngữ vì quản trị viên đã đặt đây là ngôn ngữ mặc định.</translation>
-<translation id="6941953303876950920">Bạn cần chạy lại Brave để tiếp tục duyệt web bằng Gemini</translation>
+<translation id="6941953303876950920">Bạn cần chạy lại Growser để tiếp tục duyệt web bằng Gemini</translation>
 <translation id="6943060957016121200">Bật tính năng Chia sẻ Internet tức thì</translation>
 <translation id="6943939122536910181">Đã ngắt kết nối khỏi <ph name="DEVICE"/></translation>
 <translation id="6944750221184785444">Không thể cài đặt hồ sơ này. Nếu cần hỗ trợ kỹ thuật, hãy liên hệ với nhà mạng.</translation>
@@ -6918,7 +6918,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="7015135594296285641">Cho phép tiện ích</translation>
 <translation id="7017219178341817193">Thêm trang mới</translation>
 <translation id="7017354871202642555">Không thể đặt chế độ sau khi cửa sổ được đặt.</translation>
-<translation id="970734504203886564">Bạn cần chạy lại Brave để chuyển đổi.</translation>
+<translation id="970734504203886564">Bạn cần chạy lại Growser để chuyển đổi.</translation>
 <translation id="7020810150082302220">Trình duyệt mặc định của bạn đã thay đổi</translation>
 <translation id="7020961208013161090">Tiện ích và kỹ năng</translation>
 <translation id="7021524108486027008">Chạy các công cụ, trình chỉnh sửa và IDE trong môi trường do doanh nghiệp của bạn quản lý trên <ph name="DEVICE_TYPE"/>.</translation>
@@ -7199,7 +7199,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="727441411541283857"><ph name="PERCENTAGE"/>% - <ph name="TIME"/> cho đến khi pin đầy</translation>
 <translation id="7275950084263610253">Được phép truy cập vào các thiết bị khác trên mạng cục bộ của bạn</translation>
 <translation id="727595954130325265">Mua ngay</translation>
-<translation id="7277103236771772124">Chạy lại Brave để bắt đầu duyệt web bằng Gemini Enterprise</translation>
+<translation id="7277103236771772124">Chạy lại Growser để bắt đầu duyệt web bằng Gemini Enterprise</translation>
 <translation id="727952162645687754">Lỗi tải xuống</translation>
 <translation id="7280265656690268844">Tính năng tối ưu hoá JavaScript đang tắt</translation>
 <translation id="7280683802406059877">Tuỳ chỉnh phím tắt</translation>
@@ -7887,7 +7887,7 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
 <translation id="7876243839304621966">Xoá tất cả</translation>
 <translation id="7877212753140190672">Hỏi về hình ảnh này</translation>
 <translation id="7877451762676714207">Lỗi máy chủ không xác định. Vui lòng thử lại hoặc liên hệ với quản trị viên máy chủ.</translation>
-<translation id="175938609412326877">Gemini Enterprise không dùng được trong Gemini trong Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise không dùng được trong Gemini trong Growser</translation>
 <translation id="7879172417209159252">Không thể sử dụng tiện ích</translation>
 <translation id="7879631849810108578">Đã đặt phím tắt: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Dữ liệu trên thiết bị sẽ bị xóa khi bạn khởi động lại</translation>
@@ -8013,7 +8013,7 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
 <translation id="797394244396603170">Chọn thiết bị mà bạn muốn chia sẻ tệp</translation>
 <translation id="7974713334845253259">Màu mặc định</translation>
 <translation id="7977029776654598145">Khi sử dụng</translation>
-<translation id="2029785730697769117">Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn. Brave sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào.</translation>
+<translation id="2029785730697769117">Các thẻ được chia sẻ để Gemini có thể đưa ra câu trả lời phù hợp hơn. Growser sử dụng nội dung và URL của các thẻ được chia sẻ. Thẻ hiện tại sẽ được chia sẻ trong các cuộc trò chuyện mới. Bạn có thể thay đổi chế độ cài đặt này bất cứ lúc nào.</translation>
 <translation id="7978412674231730200">Khoá cá nhân</translation>
 <translation id="6417033266065686942">Việc này này sẽ đăng xuất bạn khỏi các Tài khoản Growser. Dấu trang, lịch sử, mật khẩu và các dữ liệu khác của bạn sẽ không còn đồng bộ hoá nữa.</translation>
 <translation id="7980066177668669492">ASCII được mã hoá Base64, nhiều chứng chỉ</translation>
@@ -8112,7 +8112,7 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
 <translation id="8050191834453426339">Xác minh lại</translation>
 <translation id="8051193500142930381">Những tính năng cần sử dụng camera sẽ không hoạt động</translation>
 <translation id="8052218774860457016">Quản lý tính năng đồng bộ hoá trình duyệt</translation>
-<translation id="1763259553416960803">Áp dụng <ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Điều khoản của Brave<ph name="END_LINK1"/> và <ph name="BEGIN_LINK2"/>Thông báo về quyền riêng tư của Các ứng dụng Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803">Áp dụng <ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Điều khoản của Growser<ph name="END_LINK1"/> và <ph name="BEGIN_LINK2"/>Thông báo về quyền riêng tư của Các ứng dụng Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Đã sao chép vào bảng nhớ tạm</translation>
 <translation id="8052944601017749068">Nhập vào <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Tải lại Trang Này</translation>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 個分頁}other{<ph name="GROUP_TITLE"/> - # 個分頁}}</translation>
 <translation id="1082214733466244292">系統管理員已封鎖這部裝置的部分功能</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> 要求將您的 Growser 設定還原成原始預設值。這會重設您的首頁、新分頁和搜尋引擎，停用您的擴充功能，以及取消固定所有分頁。其他暫存資料和快取資料 (例如 Cookie、內容和網站資料) 也會一併遭到清除。</translation>
-<translation id="1082423423253606499">前往 Brave 錢包新增或管理<ph name="BEGIN_LINK_PAYMENT_METHODS"/>付款方式<ph name="END_LINK_PAYMENT_METHODS"/>和<ph name="BEGIN_LINK_PASSES"/>票證<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">前往 Growser 錢包新增或管理<ph name="BEGIN_LINK_PAYMENT_METHODS"/>付款方式<ph name="END_LINK_PAYMENT_METHODS"/>和<ph name="BEGIN_LINK_PASSES"/>票證<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">離線檔案</translation>
 <translation id="1083050113196701330">已完成更新檢查，沒有可用的更新</translation>
 <translation id="7867676784813107552">Growser 面板</translation>
@@ -273,7 +273,7 @@
 <translation id="121586831132481915">關閉自動展開分頁功能</translation>
 <translation id="1216542092748365687">移除指紋</translation>
 <translation id="1216628023580643945">為技能命名</translation>
-<translation id="6447656469576680297">你可以繼續使用 Brave 內建 Gemini，但系統將不再尋找或參考由貴機構管理的資訊。對話記錄可能不會一併轉移。</translation>
+<translation id="6447656469576680297">你可以繼續使用 Growser 內建 Gemini，但系統將不再尋找或參考由貴機構管理的資訊。對話記錄可能不會一併轉移。</translation>
 <translation id="1216891999012841486">進一步瞭解如何修正更新錯誤</translation>
 <translation id="1217117837721346030">下載可疑的檔案</translation>
 <translation id="1217437913373100941">在「<ph name="GROUP_NAME"/>」群組新增分頁</translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">管理搜尋服務與 Growser Workspace 應用程式 (例如 Growser 雲端硬碟) 之間的連結</translation>
 <translation id="1274997165432133392">Cookie 和其他網站資料</translation>
 <translation id="1277020343994096713">新設定的 PIN 碼不能與目前的 PIN 碼相同</translation>
-<translation id="8544788888447489940">在 Brave 密碼管理工具中查看</translation>
+<translation id="8544788888447489940">在 Growser 密碼管理工具中查看</translation>
 <translation id="1279024913354609713">不允許</translation>
 <translation id="127946606521051357">附近的裝置正在分享資料</translation>
 <translation id="1280332775949918163">將視窗移到一側</translation>
@@ -811,7 +811,7 @@
 <translation id="1703666494654169921">禁止網站使用虛擬實境裝置或資料</translation>
 <translation id="1704097193565924901">大小寫設定</translation>
 <translation id="1704230497453185209">禁止網站播放音效</translation>
-<translation id="127406386923401584">您與 Gemini 的對話和 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace 資料<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>都不會受到審查，也不會用於訓練生成式 AI 模型。Gemini 是 AI，有時可能會出錯。</translation>
+<translation id="127406386923401584">您與 Gemini 的對話和 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace 資料<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>都不會受到審查，也不會用於訓練生成式 AI 模型。Gemini 是 AI，有時可能會出錯。</translation>
 <translation id="2330259386430751078">除了你選擇提交的以上資訊外，你的 Growser 版本、作業系統版本、Cast 設定、鏡像成效統計資料和通訊頻道診斷記錄也會一併提交。我們會使用你提交的意見回饋來診斷問題並協助改善功能。其中無論是你明確提交還是不慎提交的個人資訊，一律會依隱私權政策規定受到妥善保護。提交意見回饋即表示你同意 Growser 將你提供的意見回饋用於改善任何 Growser 產品或服務。</translation>
 <translation id="170825127491242914">儲存到雲端儲存空間</translation>
 <translation id="1708291623166985230">已停用無線基地台</translation>
@@ -998,7 +998,7 @@
 <translation id="1871615898038944731">你的 <ph name="DEVICE_TYPE"/> 已搭載最新版本的作業系統</translation>
 <translation id="5369933703006241908">變更密碼時，系統會將密碼頁面的內容和相關資訊傳送給 Growser，並可能交由人工審查，以提升功能品質</translation>
 <translation id="1873513359268939357">Outlook 行事曆</translation>
-<translation id="2304359980991516846">貴機構已更新政策，你必須重新啟動 Brave，才能繼續在 Brave 中使用 Gemini Enterprise</translation>
+<translation id="2304359980991516846">貴機構已更新政策，你必須重新啟動 Growser，才能繼續在 Growser 中使用 Gemini Enterprise</translation>
 <translation id="1873920700418191231">重新授權給 <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">可以顯示任何廣告</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{將分頁移到其他視窗}other{將分頁移到其他視窗}}</translation>
@@ -1883,7 +1883,7 @@
 <translation id="2642206811783203764">一律在 <ph name="SITE_NAME"/> 上執行</translation>
 <translation id="591917183749839690">如果 Growser 發現你的密碼曾在公開的資料侵害事件中外洩，可能會在你登入時建議變更密碼</translation>
 <translation id="2643698698624765890">如要管理擴充功能，只要按一下 [視窗] 選單裡的 [擴充功能] 即可。</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>系統會分享分頁內容，以提供更符合需求的答案。<ph name="END_BOLD"/>Brave 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>系統會分享分頁內容，以提供更符合需求的答案。<ph name="END_BOLD"/>Growser 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。</translation>
 <translation id="2643967675101729581">結束日期：</translation>
 <translation id="2645047101481282803">你的裝置是由 <ph name="PROFILE_NAME"/> 管理</translation>
 <translation id="2645388244376970260">正在將這個分頁投放到「<ph name="DEVICE_NAME"/>」</translation>
@@ -2063,7 +2063,7 @@
 <translation id="2787354132612937472">-</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">確定</translation>
-<translation id="7371375370368819746">系統會分享分頁內容，以提供更符合需求的答案。Brave 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。貴機構的資料會受到隱私與安全防護，也不會用於改善生成式 AI 模型。</translation>
+<translation id="7371375370368819746">系統會分享分頁內容，以提供更符合需求的答案。Growser 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。貴機構的資料會受到隱私與安全防護，也不會用於改善生成式 AI 模型。</translation>
 <translation id="2790112944253231361">已變更這個分頁</translation>
 <translation id="2791529110887957050">移除 Linux</translation>
 <translation id="8362529892310367860">開啟 Growser 同步功能即可查看最近透過手機開啟的 Growser 分頁</translation>
@@ -2568,7 +2568,7 @@
 <translation id="3223531857777746191">重設按鈕</translation>
 <translation id="8378133444807140108">Growser 只會看到你看到的內容</translation>
 <translation id="3225084153129302039">預設的紫色顯示圖片</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>系統會分享分頁內容，以提供更符合需求的答案。<ph name="END_BOLD_1"/>Brave 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。<ph name="BEGIN_BOLD_2"/>貴機構的資料會受到隱私與安全防護，<ph name="END_BOLD_2"/>也不會用於改善生成式 AI 模型。</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>系統會分享分頁內容，以提供更符合需求的答案。<ph name="END_BOLD_1"/>Growser 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。<ph name="BEGIN_BOLD_2"/>貴機構的資料會受到隱私與安全防護，<ph name="END_BOLD_2"/>也不會用於改善生成式 AI 模型。</translation>
 <translation id="3226249862705569834">感應器使用中</translation>
 <translation id="3227137524299004712">麥克風</translation>
 <translation id="3227701057281907159">正在套用修補檔案</translation>
@@ -2576,7 +2576,7 @@
 <translation id="3229254977651514276">檢查日期</translation>
 <translation id="3230539834943294477">查看說明文章或尋找裝置支援</translation>
 <translation id="3232168089952388105">要分享裝置相關資訊嗎？</translation>
-<translation id="3490712790020660520">Gemini Enterprise 目前不支援 Brave 技能庫。你仍可在 Gemini Enterprise 應用程式中建立技能，並瀏覽由貴機構管理的各項技能。</translation>
+<translation id="3490712790020660520">Gemini Enterprise 目前不支援 Growser 技能庫。你仍可在 Gemini Enterprise 應用程式中建立技能，並瀏覽由貴機構管理的各項技能。</translation>
 <translation id="323251815203765852">創意</translation>
 <translation id="323262942975422760">更多編輯或刪除「<ph name="ENTITY_INSTANCE_LABEL"/>，<ph name="ENTITY_INSTANCE_SUBLABEL"/>」的選項</translation>
 <translation id="3232754137068452469">網頁應用程式</translation>
@@ -2775,7 +2775,7 @@
 <translation id="3402255108239926910">請選擇顯示圖片</translation>
 <translation id="3402276740728396499">堆疊顯示</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>，<ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Gemini Enterprise 目前不支援 Brave 技能庫。你仍可在 <ph name="BEGIN_LINK"/>Gemini Enterprise 應用程式<ph name="END_LINK"/>中建立技能，並瀏覽由貴機構管理的各項技能。</translation>
+<translation id="8464186600946423034">Gemini Enterprise 目前不支援 Growser 技能庫。你仍可在 <ph name="BEGIN_LINK"/>Gemini Enterprise 應用程式<ph name="END_LINK"/>中建立技能，並瀏覽由貴機構管理的各項技能。</translation>
 <translation id="3404065873681873169">系統沒有儲存這個網站的密碼</translation>
 <translation id="3405664148539009465">自訂字型</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3217,7 +3217,7 @@
 <translation id="3748424433435232460">這個帳戶的密碼已儲存在這部裝置上</translation>
 <translation id="3748466028423001972">與下方畫面交換</translation>
 <translation id="3748706263662799310">回報錯誤</translation>
-<translation id="7788008975628811486">你所在網頁的內容、網址以及醒目顯示的文字，都會傳送給 Brave 以生成說明</translation>
+<translation id="7788008975628811486">你所在網頁的內容、網址以及醒目顯示的文字，都會傳送給 Growser 以生成說明</translation>
 <translation id="3752115502500640407">分享「<ph name="WEBSITE"/>」的密碼副本</translation>
 <translation id="3753412199586870466">開啟側邊面板</translation>
 <translation id="3753585830134123417">已向左調整並排視窗的大小</translation>
@@ -3709,7 +3709,7 @@
 <translation id="4193575319002689239">顯示資訊卡</translation>
 <translation id="4195643157523330669">在新分頁中開啟</translation>
 <translation id="4195814663415092787">繼續先前進度</translation>
-<translation id="8801577255132169925">您與 Gemini 的對話和 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace 資料<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>都不會受到審查，也不會用於訓練生成式 AI 模型。Gemini 是 AI，有時可能會出錯。部分內容可能不適合所有人。</translation>
+<translation id="8801577255132169925">您與 Gemini 的對話和 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace 資料<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>都不會受到審查，也不會用於訓練生成式 AI 模型。Gemini 是 AI，有時可能會出錯。部分內容可能不適合所有人。</translation>
 <translation id="4198268995694216131">其他網站</translation>
 <translation id="4200609364258658652">複製影片影格(&amp;Y)</translation>
 <translation id="4200689466366162458">自訂字詞</translation>
@@ -4039,7 +4039,7 @@
 <translation id="4481467543947557978">Service Worker</translation>
 <translation id="4482990632723642375">最近關閉的分頁</translation>
 <translation id="4486333480498805415">定位精確度</translation>
-<translation id="4487416356987296988">前往 Brave 錢包控管<ph name="BEGIN_LINK1"/>資料和隱私權偏好設定<ph name="END_LINK1"/>，或管理<ph name="BEGIN_LINK2"/>付款方式<ph name="END_LINK2"/>與<ph name="BEGIN_LINK3"/>票證<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">前往 Growser 錢包控管<ph name="BEGIN_LINK1"/>資料和隱私權偏好設定<ph name="END_LINK1"/>，或管理<ph name="BEGIN_LINK2"/>付款方式<ph name="END_LINK2"/>與<ph name="BEGIN_LINK3"/>票證<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">可以使用攝影機</translation>
 <translation id="4490798467014431984">不允許在這個網站執行擴充功能</translation>
 <translation id="3966104135245031874">使用你的 Growser 帳戶對已同步處理的密碼進行加密</translation>
@@ -5042,7 +5042,7 @@
 <translation id="5379140238605961210">繼續封鎖存取麥克風</translation>
 <translation id="5382591305415226340">管理支援的連結</translation>
 <translation id="5384401776498845256">哪些人可與你分享內容</translation>
-<translation id="5386856927586721327">使用 <ph name="LENS_ICON"/> Brave 智慧鏡頭詢問畫面內容</translation>
+<translation id="5386856927586721327">使用 <ph name="LENS_ICON"/> Growser 智慧鏡頭詢問畫面內容</translation>
 <translation id="5387116558048951800">編輯<ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">企業政策已變更，已將 [實驗性功能] 按鈕新增至工具列。按一下這個按鈕即可開啟對話方塊並啟用實驗性功能。</translation>
 <translation id="5388436023007579456">系統服務和具有攝影機權限的應用程式與網站可使用攝影機。如要使用攝影機，可能要重新啟動應用程式或重新整理頁面。</translation>
@@ -5852,7 +5852,7 @@
 <translation id="6135826623269483856">不允許管理所有螢幕上的視窗</translation>
 <translation id="6136287496450963112">你的安全金鑰未設定 PIN 碼保護，如要管理指紋，請先建立 PIN 碼。</translation>
 <translation id="6136637346277431354">新增分頁和其他項目</translation>
-<translation id="94176528424013246">受限於貴機構的政策，你無法在 Brave 中使用 Gemini Enterprise。</translation>
+<translation id="94176528424013246">受限於貴機構的政策，你無法在 Growser 中使用 Gemini Enterprise。</translation>
 <translation id="6140948187512243695">顯示詳細資訊</translation>
 <translation id="6141988275892716286">確認下載</translation>
 <translation id="6142784636114866877">展開分頁 (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6893,7 +6893,7 @@
 <translation id="7015135594296285641">允許使用擴充功能</translation>
 <translation id="7017219178341817193">新增網頁</translation>
 <translation id="7017354871202642555">無法在視窗建立之後再設定模式。</translation>
-<translation id="970734504203886564">切換時必須重新啟動 Brave。</translation>
+<translation id="970734504203886564">切換時必須重新啟動 Growser。</translation>
 <translation id="7020810150082302220">預設瀏覽器已變更</translation>
 <translation id="7020961208013161090">擴充功能和技能</translation>
 <translation id="7021524108486027008">透過 <ph name="DEVICE_TYPE"/> 在貴公司管理的環境中執行工具、編輯器和 IDE。</translation>
@@ -7862,7 +7862,7 @@
 <translation id="7876243839304621966">全部移除</translation>
 <translation id="7877212753140190672">詢問這張圖片的相關問題</translation>
 <translation id="7877451762676714207">不明的伺服器錯誤。請再試一次，或與伺服器管理員聯絡。</translation>
-<translation id="175938609412326877">無法在 Brave 內建 Gemini 中使用 Gemini Enterprise</translation>
+<translation id="175938609412326877">無法在 Growser 內建 Gemini 中使用 Gemini Enterprise</translation>
 <translation id="7879172417209159252">無法使用擴充功能</translation>
 <translation id="7879631849810108578">已設定快速鍵：<ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">系統會在你重新啟動時刪除本機資料</translation>
@@ -7988,7 +7988,7 @@
 <translation id="797394244396603170">選取你要分享檔案的裝置</translation>
 <translation id="7974713334845253259">預設顏色</translation>
 <translation id="7977029776654598145">運作方式</translation>
-<translation id="2029785730697769117">系統會分享分頁內容，以提供更符合需求的答案。Brave 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。</translation>
+<translation id="2029785730697769117">系統會分享分頁內容，以提供更符合需求的答案。Growser 會使用已分享分頁的內容和網址。開啟新對話時，系統會分享目前的分頁，你隨時可以變更這項設定。</translation>
 <translation id="7978412674231730200">秘密金鑰</translation>
 <translation id="6417033266065686942">你將登出自己的 Growser 帳戶。你的書籤、歷史記錄、密碼和其他設定將不再保持同步。</translation>
 <translation id="7980066177668669492">Base64 編碼 ASCII，多項憑證</translation>
@@ -8087,7 +8087,7 @@
 <translation id="8050191834453426339">再次驗證</translation>
 <translation id="8051193500142930381">需要攝影機的功能將無法運作</translation>
 <translation id="8052218774860457016">管理瀏覽器同步設定</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/>適用《<ph name="BEGIN_LINK1"/>Brave 條款<ph name="END_LINK1"/>》和《<ph name="BEGIN_LINK2"/>Gemini 系列應用程式隱私權聲明<ph name="END_LINK2"/>》。</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/>適用《<ph name="BEGIN_LINK1"/>Growser 條款<ph name="END_LINK1"/>》和《<ph name="BEGIN_LINK2"/>Gemini 系列應用程式隱私權聲明<ph name="END_LINK2"/>》。</translation>
 <translation id="8052898407431791827">已複製到剪貼簿</translation>
 <translation id="8052944601017749068">匯入到「<ph name="CERT_GROUP"/>」</translation>
 <translation id="8053390638574070785">重新載入此網頁</translation>

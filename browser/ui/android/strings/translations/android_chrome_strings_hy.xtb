@@ -41,7 +41,7 @@
 <translation id="1142732900304639782">Չառաջարկել թարգմանել այս կայքերը</translation>
 <translation id="1143193470214071120">Պատուհանները կառավարելու համար փակեք որևէ պատուհան</translation>
 <translation id="1143486892058798649">Պահել հղումը որպես…</translation>
-<translation id="738393714577080438">Պահեք գաղտնաբառերը Brave-ում</translation>
+<translation id="738393714577080438">Պահեք գաղտնաբառերը Growser-ում</translation>
 <translation id="1149725087019908252">«<ph name="FILE_NAME"/>» ֆայլի ստուգում</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/> հավելվածը կբացվի Growser-ում։ Շարունակելով՝ դուք ընդունում եք <ph name="BEGIN_LINK1"/>Growser-ի օգտագործման պայմանները<ph name="END_LINK1"/> և <ph name="BEGIN_LINK2"/>Growser-ի և ChromeOS-ի օգտագործման լրացուցիչ պայմանները<ph name="END_LINK2"/>։</translation>
 <translation id="7443574521624544928">Դուք չունեք Growser գաղտնաբառերի կառավարիչում պահված գաղտնաբառեր։</translation>
@@ -167,7 +167,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, ներդիր, որը հասանելի է այլ օգտատերերի</translation>
 <translation id="1601378265092360672">Այցելությունների պատմությունը ներառում է ձեր այցելած կայքերի պատմությունը, քուքիները և կայքերի այլ տվյալներ, քեշում պահված պատկերներն ու ֆայլերը, ինչպես նաև բացված ներդիրները</translation>
 <translation id="1851107663393500801">Երբ պարամետրը միացված է, կարող եք օգտագործել և պահել տվյալները ձեր Growser հաշվում։ Հակառակ դեպքում տվյալները կպահվեն միայն այս սարքում։</translation>
-<translation id="7206159703314941733">Բարի գալուստ Brave՝ աշխարհի ամենաապահով դիտարկիչը</translation>
+<translation id="7206159703314941733">Բարի գալուստ Growser՝ աշխարհի ամենաապահով դիտարկիչը</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Հեռացնել ընտրված 1 տարրը}one{Հեռացնել ընտրված # տարրը}other{Հեռացնել ընտրված # տարրերը}}</translation>
 <translation id="1639239467298939599">Բեռնում</translation>
 <translation id="1641113438599504367">Անվտանգ դիտարկում</translation>
@@ -304,7 +304,7 @@
 <translation id="2190355936436201913">(դատարկ)</translation>
 <translation id="219283042927675668">Ներդիրներ՝ խմբում</translation>
 <translation id="2194856509914051091">Կարևոր տեղեկություններ</translation>
-<translation id="3842811252050200766">Ուժեղացրեք Brave-ի անվտանգությունը</translation>
+<translation id="3842811252050200766">Ուժեղացրեք Growser-ի անվտանգությունը</translation>
 <translation id="2196695604589508993">Բացել պատմությունը</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, ամրացված ներդիր, որը հասանելի է այլ օգտատերերի</translation>
 <translation id="22091350895006575">Ավելացնել օգտանուն</translation>
@@ -832,7 +832,7 @@
 <translation id="2228077448589249209"><ph name="TAB_TITLE"/>, ինկոգնիտո ներդիր, որում նկարը նկարի մեջ է</translation>
 <translation id="4285498937028063278">Ապամրացնել</translation>
 <translation id="4285846616383034558">Քուքիները, քեշը և կայքերի այլ տվյալներ</translation>
-<translation id="1221676301856788957">Ձեր ընտրած որոնողական համակարգն ըստ կանխադրման կօգտագործվի Brave-ում</translation>
+<translation id="1221676301856788957">Ձեր ընտրած որոնողական համակարգն ըստ կանխադրման կօգտագործվի Growser-ում</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Միացնել էկրանի կողպումը Android-ի կարգավորումներում<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">ձեր հեռախոսում</translation>
 <translation id="6832281010376434074">Ձեր ընդլայնումները պահված են ձեր Growser հաշվում, սակայն միայն այս սարքում պահված բոլոր տվյալները կարող են ջնջվել</translation>
@@ -916,7 +916,7 @@
 <translation id="4585751637295612750">Բացեք նոր ներդիր՝ ձեր հարցին այն ավելացնելու համար</translation>
 <translation id="4585793705637313973">Փոխել էջը</translation>
 <translation id="4587589328781138893">Կայքեր</translation>
-<translation id="248909535888660225">Brave-ն ունի նոր ներքևի գործիքագոտի՝ ստեղծված հարմարավետության համար։ Դուք ցանկացած ժամանակ կարող եք վերադառնալ նախկին տարբերակին <ph name="BEGIN_LINK"/>կարգավորումներում<ph name="END_LINK"/>։</translation>
+<translation id="248909535888660225">Growser-ն ունի նոր ներքևի գործիքագոտի՝ ստեղծված հարմարավետության համար։ Դուք ցանկացած ժամանակ կարող եք վերադառնալ նախկին տարբերակին <ph name="BEGIN_LINK"/>կարգավորումներում<ph name="END_LINK"/>։</translation>
 <translation id="4594952190837476234">Այս էջը պահվել է <ph name="CREATION_TIME"/>-ին, և կարող է տարբերվել առցանց տարբերակից։</translation>
 <translation id="4595237294768457124">Բացեք նոր ներդիրի էջը</translation>
 <translation id="4595276580892809760">Ավելացնել պատկերներ ցուցասրահից</translation>
@@ -1290,7 +1290,7 @@
 <translation id="4726571606794511368">Եթե Growser-ը նաև ձեր կանխադրված որոնողական համակարգն է, դուք կտեսնեք ավելի լավ և համապատասխան առաջարկներ</translation>
 <translation id="6104768972315313991">Գեներացված QR կոդ</translation>
 <translation id="610630277578876674">Արագ բացեք հղումները հաղորդագրություններում և ավելին</translation>
-<translation id="1938645193923819024">Ձեր տարածաշրջանում գործող օրենքների համաձայն՝ դուք պետք է ընտրեք որոնողական համակարգ Brave-ի համար</translation>
+<translation id="1938645193923819024">Ձեր տարածաշրջանում գործող օրենքների համաձայն՝ դուք պետք է ընտրեք որոնողական համակարգ Growser-ի համար</translation>
 <translation id="6112702117600201073">Էջի թարմացում</translation>
 <translation id="612221930823678863">Հարցման փոխարեն <ph name="QUERY"/> պարամետրով URL</translation>
 <translation id="6122831415929794347">Անջատե՞լ ապահով դիտարկումը</translation>
@@ -1650,7 +1650,7 @@
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, ընտրված և ամրացված ներդիր, որը հասանելի է այլ օգտատերերի</translation>
 <translation id="7311244614769792472">Ոչինչ չի գտնվել</translation>
 <translation id="7314734791127433392">Հնարավոր չէ ստուգել գաղտնաբառերը</translation>
-<translation id="4772371993855445159">Brave-ը նոր տեսք ունի՝ ստեղծված հարմարավետության համար։ Դուք ցանկացած ժամանակ կարող եք վերադառնալ նախկին տարբերակին <ph name="BEGIN_LINK"/>կարգավորումներում<ph name="END_LINK"/>։</translation>
+<translation id="4772371993855445159">Growser-ը նոր տեսք ունի՝ ստեղծված հարմարավետության համար։ Դուք ցանկացած ժամանակ կարող եք վերադառնալ նախկին տարբերակին <ph name="BEGIN_LINK"/>կարգավորումներում<ph name="END_LINK"/>։</translation>
 <translation id="7324354302972299151">Ուղարկել «Do Not Track» հարցում</translation>
 <translation id="7333041109965360609">Ծանուցումների բաժանորդագրությունը չեղարկվել է</translation>
 <translation id="7335766481146072567">Սեղմեք «Շարունակել»</translation>
@@ -2000,7 +2000,7 @@
 <translation id="8570677896027847510">Ֆայլը հնարավոր չէ ներբեռնել անվտանգ եղանակով</translation>
 <translation id="8571213806525832805">Վերջին 4 շաբաթվա</translation>
 <translation id="8580435650274205305">Վավերականության ժամկետ, պարտադիր է</translation>
-<translation id="4225342398716799895">Brave-ը ամենուր ձեզ հետ է</translation>
+<translation id="4225342398716799895">Growser-ը ամենուր ձեզ հետ է</translation>
 <translation id="8585103689515290060">Ինքնալրացման ծառայություններ</translation>
 <translation id="3154071202318585486">Հպեք՝ Growser-ում այցելությունների պատմությունը ջնջելու համար</translation>
 <translation id="859046281437143747">Հետևել գներին «Այլ ընտրանքներ» կոճակի օգնությամբ</translation>
@@ -2017,7 +2017,7 @@
 <translation id="8635399646025169806">Պահպանե՞լ ներդիրների խումբը</translation>
 <translation id="8636825310635137004">Ձեր մյուս սարքերում եղած ներդիրներն օգտագործելու համար միացրեք համաժամացումը:</translation>
 <translation id="8639963783467694461">Ինքնալցման կարգավորումներ</translation>
-<translation id="7835353451378309821">Միացրեք «Կողպել ինկոգնիտո ներդիրները, երբ դուրս եք գալիս Brave-ից» գործառույթը</translation>
+<translation id="7835353451378309821">Միացրեք «Կողպել ինկոգնիտո ներդիրները, երբ դուրս եք գալիս Growser-ից» գործառույթը</translation>
 <translation id="49676264367716663">Gemini-ին Growser-ն օգտագործելու թույլտվություն է հարկավոր</translation>
 <translation id="8653883575875371543">Ցույց տալ Gemini-ը գործիքագոտում</translation>
 <translation id="8662474268934425487">Մուտք գործեք <ph name="SITE_ETLD_PLUS_ONE"/></translation>
@@ -2055,7 +2055,7 @@
 <translation id="8803526663383843427">Երբ գործառույթը միացված է</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Տարրը պահվեց ձեր Growser հաշվում (<ph name="ACCOUNT_EMAIL"/>)}one{Տարրը պահվեց ձեր Growser հաշվում (<ph name="ACCOUNT_EMAIL"/>)}other{Տարրերը պահվեցին ձեր Growser հաշվում (<ph name="ACCOUNT_EMAIL"/>)}}</translation>
 <translation id="8804742093141782941">Պահպանել խումբը</translation>
-<translation id="6178101000321348499">Բացեք Brave-ի կարգավորումները</translation>
+<translation id="6178101000321348499">Բացեք Growser-ի կարգավորումները</translation>
 <translation id="8812260976093120287">Որոշ կայքերում կարող եք վճարել ձեր սարքից՝ վերոնշյալ աջակցվող վճարային հավելվածների օգնությամբ:</translation>
 <translation id="8816556050903368450">Ներառյալ հղումը՝ <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Նախադիտման ներդիրի բովանդակությունը չի ցուցադրվում։</translation>

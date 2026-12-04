@@ -110,7 +110,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 ٹیب}other{<ph name="GROUP_TITLE"/> - # ٹیبز}}</translation>
 <translation id="1082214733466244292">آپ کے منتظم نے اس آلے کے لیے کچھ فعالیت کو مسدود کر دیا ہے</translation>
 <translation id="8073477228424628709">‏<ph name="THIRD_PARTY_TOOL_NAME"/> آپ کی Growser ترتیبات کو ان کے اصل ڈیفالٹس پر بحال کرنا چاہتا ہے۔ یہ آپ کے ہوم صفحہ، نئے ٹیب صفحے اور سرچ انجن کو دوبارہ ترتیب دے دے گا، آپ کی ایکسٹینشنز کو غیر فعال کر دے گا اورسبھی ٹیبز سے پن ہٹا دے گا۔ یہ دیگر عارضی اور کیش کردہ ڈیٹا جیسے کوکیز، مواد اور سائٹ ڈیٹا کو بھی صاف کر دے گا۔</translation>
-<translation id="1082423423253606499">‏<ph name="BEGIN_LINK_PAYMENT_METHODS"/>ادائیگی کے طریقے<ph name="END_LINK_PAYMENT_METHODS"/> اور <ph name="BEGIN_LINK_PASSES"/>پاسز<ph name="END_LINK_PASSES"/> شامل کرنے یا ان کا نظم کرنے کے لیے Brave والٹ ملاحظہ کریں</translation>
+<translation id="1082423423253606499">‏<ph name="BEGIN_LINK_PAYMENT_METHODS"/>ادائیگی کے طریقے<ph name="END_LINK_PAYMENT_METHODS"/> اور <ph name="BEGIN_LINK_PASSES"/>پاسز<ph name="END_LINK_PASSES"/> شامل کرنے یا ان کا نظم کرنے کے لیے Growser والٹ ملاحظہ کریں</translation>
 <translation id="1082725763867769612">آف لائن فائلیں</translation>
 <translation id="1083050113196701330">اپ ڈیٹ چیک کامیابی کے ساتھ مکمل ہو گیا۔ کوئی اپ ڈیٹ دستیاب نہیں تھی</translation>
 <translation id="7867676784813107552">‏‫Growser پینلز</translation>
@@ -276,7 +276,7 @@
 <translation id="121586831132481915">خودکار طور پر پھیلنے والے ٹیبز کو آف کریں</translation>
 <translation id="1216542092748365687">فنگر پرنٹ ہٹائیں</translation>
 <translation id="1216628023580643945">اپنی مہارت کو ایک نام دیں</translation>
-<translation id="6447656469576680297">‏آپ 'Brave میں Gemini' کا استعمال جاری رکھ سکتے ہیں لیکن یہ اب آپ کی تنظیم کے زیر انتظام معلومات کو تلاش نہیں کرے گا اور نہ ہی ان کا حوالہ دے گا۔ آپ کی چیٹ کی سرگزشت شاید آگے منتقل نہ ہو۔</translation>
+<translation id="6447656469576680297">‏آپ 'Growser میں Gemini' کا استعمال جاری رکھ سکتے ہیں لیکن یہ اب آپ کی تنظیم کے زیر انتظام معلومات کو تلاش نہیں کرے گا اور نہ ہی ان کا حوالہ دے گا۔ آپ کی چیٹ کی سرگزشت شاید آگے منتقل نہ ہو۔</translation>
 <translation id="1216891999012841486">اپ ڈیٹ کی خرابیوں کو درست کرنے کے بارے میں مزید جانیں</translation>
 <translation id="1217117837721346030">مشکوک فائل ڈاؤن لوڈ کریں</translation>
 <translation id="1217437913373100941">‫<ph name="GROUP_NAME"/> میں نیا ٹیب</translation>
@@ -347,7 +347,7 @@
 <translation id="7823526956728613125">‏تلاش کی سروسز اور Growser Workspace ایپس، جیسے Google Drive کے درمیان کنکشن کا نظم کریں</translation>
 <translation id="1274997165432133392">کوکیز اور دیگر سائٹ کا ڈیٹا</translation>
 <translation id="1277020343994096713">‏ایک ایسا نیا PIN تخلیق کریں جو موجودہ PIN سے مختلف ہو</translation>
-<translation id="8544788888447489940">‏‫Brave پاس ورڈ مینیجر میں دیکھیں</translation>
+<translation id="8544788888447489940">‏‫Growser پاس ورڈ مینیجر میں دیکھیں</translation>
 <translation id="1279024913354609713">اجازت نہ دیں</translation>
 <translation id="127946606521051357">قریبی آلہ اشتراک کر رہا ہے</translation>
 <translation id="1280332775949918163">اسنیپ ونڈو</translation>
@@ -818,7 +818,7 @@
 <translation id="1703666494654169921">سائٹس کو ورچوئل رئیلٹی آلات یا ڈیٹا کا استعمال کرنے کی اجازت نہ دیں</translation>
 <translation id="1704097193565924901">بڑے حرف میں لکھیں</translation>
 <translation id="1704230497453185209">سائٹس کو آواز چلانے کی اجازت نہ دیں</translation>
-<translation id="127406386923401584">‏نہ تو Gemini کے ساتھ آپ کی گفتگوؤں اور نہ ہی آپ کے <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace ڈیٹا<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> کا جائزہ لیا جائے گا، اور نہ ہی انہیں تخلیقی AI ماڈلز کی تربیت کے لیے استعمال کیا جائے گا۔ ‫Gemini ایک AI ہے اور غلطیاں کر سکتا ہے۔</translation>
+<translation id="127406386923401584">‏نہ تو Gemini کے ساتھ آپ کی گفتگوؤں اور نہ ہی آپ کے <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace ڈیٹا<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> کا جائزہ لیا جائے گا، اور نہ ہی انہیں تخلیقی AI ماڈلز کی تربیت کے لیے استعمال کیا جائے گا۔ ‫Gemini ایک AI ہے اور غلطیاں کر سکتا ہے۔</translation>
 <translation id="2330259386430751078">‏آپ کا Growser ورژن، آپریٹنگ سسٹم ورژن، Cast کی ترتیبات، معکوس سازی کی کارکردگی کے اعدادوشمار اور مواصلتی چینل کے تشخیصی لاگز جمع کرائے جائیں گے جو ان معلومات کے علاوہ ہیں جنہیں آپ اوپر شامل کرنے کا انتخاب کرتے ہیں۔ مسائل کی تشخیص کرنے اور خصوصیت کو بہتر بنانے میں مدد کیلئے اس تاثرات کا استعمال کیا جاتا ہے۔ آپ کی جمع کرائی گئی کوئی بھی ذاتی نوعیت کی معلومات، چاہے واضح طور پر ہو یا اتفاقی طور پر، ہماری رازداری کی پالیسیوں کے مطابق محفوظ ہوگی۔ یہ تاثرات جمع کرا کر، آپ اس امر سے اتفاق کرتے ہیں کہ Growser آپ کے فراہم کردہ تاثرات کو کسی Growser پروڈکٹ یا سروس کو بہتر بنانے کیلئے استعمال کر سکتا ہے۔</translation>
 <translation id="170825127491242914">کلاؤڈ اسٹوریج میں محفوظ کریں</translation>
 <translation id="1708291623166985230">ہاٹ اسپاٹ غیر فعال ہے</translation>
@@ -1007,7 +1007,7 @@
 <translation id="1871615898038944731">آپ کا <ph name="DEVICE_TYPE"/> اپ ٹو ڈیٹ ہے</translation>
 <translation id="5369933703006241908">‏پاس ورڈ کی تبدیلی کے دوران، پاس ورڈ کے صفحات اور متعلقہ معلومات سے مواد Growser کو بھیجا جاتا ہے اور اس خصوصیت کے معیار کو بہتر بنانے کے لیے انسانوں کے ذریعے اس کا جائزہ لیا جا سکتا ہے</translation>
 <translation id="1873513359268939357">‏Outlook کیلنڈر</translation>
-<translation id="2304359980991516846">‏آپ کی تنظیم نے پالیسیوں کو اپ ڈیٹ کیا ہے اور آپ سے Brave میں Gemini Enterprise کا استعمال جاری رکھنے کے لیے Brave کو بند کر کے دوبارہ چلانے کا مطالبہ کرتی ہے</translation>
+<translation id="2304359980991516846">‏آپ کی تنظیم نے پالیسیوں کو اپ ڈیٹ کیا ہے اور آپ سے Growser میں Gemini Enterprise کا استعمال جاری رکھنے کے لیے Growser کو بند کر کے دوبارہ چلانے کا مطالبہ کرتی ہے</translation>
 <translation id="1873920700418191231"><ph name="WEBSITE"/> کے لیے اجازتوں کو دوبارہ اجازت دیں</translation>
 <translation id="1874248162548993294">کوئی بھی اشتہار دکھانے کی اجازت ہے</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{ٹیب کو دوسری ونڈو میں منتقل کریں}other{ٹیبز کو دوسری ونڈو میں منتقل کریں}}</translation>
@@ -1895,7 +1895,7 @@
 <translation id="2642206811783203764"><ph name="SITE_NAME"/> ہمیشہ آن</translation>
 <translation id="591917183749839690">‏اگر Growser کو عوامی ڈیٹا کی خلاف ورزی میں آپ کے پاس ورڈز میں سے کوئی ایک مل جاتا ہے تو آپ کے سائن ان ہونے پر یہ آپ کے لیے آپ کا پاس ورڈ تبدیل کرنے کی پیشکش کر سکتا ہے</translation>
 <translation id="2643698698624765890">ونڈو مینیو میں ایکسٹینشنز پر کلک کر کے اپنے ایکسٹینشنز کا نظم کریں۔</translation>
-<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔<ph name="END_BOLD"/> ‫Brave اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔</translation>
+<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔<ph name="END_BOLD"/> ‫Growser اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔</translation>
 <translation id="2643967675101729581">تاریخ اختتام:</translation>
 <translation id="2645047101481282803">آپ کا آلہ <ph name="PROFILE_NAME"/> کے زیر انتظام ہے</translation>
 <translation id="2645388244376970260">اس ٹیب کو <ph name="DEVICE_NAME"/> پر کاسٹ کیا جا رہا ہے</translation>
@@ -2078,7 +2078,7 @@
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">ٹھیک ہے</translation>
-<translation id="7371375370368819746">‏مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔ ‫Brave اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔ آپ کی تنظیم کا ڈیٹا نجی اور محفوظ ہے۔ اسے تخلیق کر سکنے والے AI ماڈلز کو بہتر بنانے کے لیے استعمال نہیں کیا جائے گا۔</translation>
+<translation id="7371375370368819746">‏مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔ ‫Growser اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔ آپ کی تنظیم کا ڈیٹا نجی اور محفوظ ہے۔ اسے تخلیق کر سکنے والے AI ماڈلز کو بہتر بنانے کے لیے استعمال نہیں کیا جائے گا۔</translation>
 <translation id="2790112944253231361">اس ٹیب کو تبدیل کیا</translation>
 <translation id="2791529110887957050">‏Linux ہٹائیں</translation>
 <translation id="8362529892310367860">‏اپنے فون سے حالیہ Growser ٹیبز کو دیکھنے کیلئے Growser Sync کو آن کریں</translation>
@@ -2589,7 +2589,7 @@
 <translation id="3223531857777746191">ری سیٹ بٹن</translation>
 <translation id="8378133444807140108">‏‫Growser صرف وہی دیکھے گا جو آپ کو نظر آتا ہے</translation>
 <translation id="3225084153129302039">ڈیفالٹ جامنی اوتار</translation>
-<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔<ph name="END_BOLD_1"/> ‫Brave اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔ <ph name="BEGIN_BOLD_2"/>آپ کی تنظیم کا ڈیٹا نجی اور محفوظ ہے۔<ph name="END_BOLD_2"/> اسے تخلیق کر سکنے والے AI ماڈلز کو بہتر بنانے کے لیے استعمال نہیں کیا جائے گا۔</translation>
+<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔<ph name="END_BOLD_1"/> ‫Growser اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔ <ph name="BEGIN_BOLD_2"/>آپ کی تنظیم کا ڈیٹا نجی اور محفوظ ہے۔<ph name="END_BOLD_2"/> اسے تخلیق کر سکنے والے AI ماڈلز کو بہتر بنانے کے لیے استعمال نہیں کیا جائے گا۔</translation>
 <translation id="3226249862705569834">سینسرز زیر استعمال ہیں</translation>
 <translation id="3227137524299004712">مائیکروفون</translation>
 <translation id="3227701057281907159">پیچ کیا جا رہا ہے</translation>
@@ -2598,7 +2598,7 @@
 <translation id="3229254977651514276">تاریخ چیک کریں</translation>
 <translation id="3230539834943294477">امدادی مضامین دیکھیں یا آلہ سپورٹ تلاش کریں</translation>
 <translation id="3232168089952388105">آپ کے آلے کے بارے میں معلومات کا اشتراک کریں؟</translation>
-<translation id="3490712790020660520">‏‫Brave کی مہارتوں کی گیلری فی الحال Gemini Enterprise کے لیے دستیاب نہیں ہے۔ آپ اب بھی Gemini Enterprise ایپ میں مہارتیں تخلیق کر سکتے ہیں اور اپنی تنظیم کے زیر انتظام مہارتوں کو دریافت کر سکتے ہیں۔</translation>
+<translation id="3490712790020660520">‏‫Growser کی مہارتوں کی گیلری فی الحال Gemini Enterprise کے لیے دستیاب نہیں ہے۔ آپ اب بھی Gemini Enterprise ایپ میں مہارتیں تخلیق کر سکتے ہیں اور اپنی تنظیم کے زیر انتظام مہارتوں کو دریافت کر سکتے ہیں۔</translation>
 <translation id="323251815203765852">تخلیقی</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/>، <ph name="ENTITY_INSTANCE_SUBLABEL"/> میں ترمیم کرنے یا اسے حذف کرنے کیلئے مزید اختیارات</translation>
 <translation id="3232754137068452469">ویب ایپ</translation>
@@ -2797,7 +2797,7 @@
 <translation id="3402255108239926910">ایک اوتار منتخب کریں</translation>
 <translation id="3402276740728396499">اسٹیک کردہ دکھائیں</translation>
 <translation id="340282674066624">‎<ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/>‎</translation>
-<translation id="8464186600946423034">‏‫Brave کی مہارتوں کی گیلری فی الحال Gemini Enterprise کے لیے دستیاب نہیں ہے۔ آپ اب بھی مہارتیں تخلیق کر سکتے ہیں اور <ph name="BEGIN_LINK"/>Gemini Enterprise ایپ<ph name="END_LINK"/> میں اپنی تنظیم کے زیر انتظام مہارتوں کو دریافت کر سکتے ہیں۔</translation>
+<translation id="8464186600946423034">‏‫Growser کی مہارتوں کی گیلری فی الحال Gemini Enterprise کے لیے دستیاب نہیں ہے۔ آپ اب بھی مہارتیں تخلیق کر سکتے ہیں اور <ph name="BEGIN_LINK"/>Gemini Enterprise ایپ<ph name="END_LINK"/> میں اپنی تنظیم کے زیر انتظام مہارتوں کو دریافت کر سکتے ہیں۔</translation>
 <translation id="3404065873681873169">اس سائٹ کے لیے کوئی پاس ورڈ محفوظ نہیں ہے</translation>
 <translation id="3405664148539009465">فونٹس کو حسب ضرورت بنائیں</translation>
 <translation id="3405763860805964263">…</translation>
@@ -3240,7 +3240,7 @@
 <translation id="3748424433435232460">اس اکاؤنٹ کا پاس ورڈ پہلے ہی اس آلے پر محفوظ ہے</translation>
 <translation id="3748466028423001972">نیچے کے منظر کے ساتھ تبدیل کریں</translation>
 <translation id="3748706263662799310">بگ کی اطلاع دیں</translation>
-<translation id="7788008975628811486">‏آپ جس صفحہ پر ہیں اس کا مواد اور URL اور نمایاں کردہ ٹیکسٹ، وضاحت تخلیق کرنے کے لیے Brave کو بھیجے جاتے ہیں</translation>
+<translation id="7788008975628811486">‏آپ جس صفحہ پر ہیں اس کا مواد اور URL اور نمایاں کردہ ٹیکسٹ، وضاحت تخلیق کرنے کے لیے Growser کو بھیجے جاتے ہیں</translation>
 <translation id="3752115502500640407"><ph name="WEBSITE"/> کے لیے اپنے پاس ورڈ کی ایک کاپی کا اشتراک کریں</translation>
 <translation id="3753412199586870466">سائیڈ پینل کھولیں</translation>
 <translation id="3753585830134123417">ری سائز کردہ ونڈوز کو بائیں طرف لے جائیں</translation>
@@ -3737,7 +3737,7 @@
 <translation id="4193575319002689239">کارڈز دکھائیں</translation>
 <translation id="4195643157523330669">نئے ٹیب میں کھولیں</translation>
 <translation id="4195814663415092787">آپ نے جہاں چھوڑا تھا وہیں سے جاری رکھیں</translation>
-<translation id="8801577255132169925">‏نہ تو Gemini کے ساتھ آپ کی گفتگوؤں اور نہ ہی آپ کے <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace ڈیٹا<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> کا جائزہ لیا جائے گا، اور نہ ہی انہیں تخلیقی AI ماڈلز کی تربیت کے لیے استعمال کیا جائے گا۔ ‫Gemini ایک AI ہے اور غلطیاں کر سکتا ہے۔ ہو سکتا ہے کچھ مواد سبھی کیلئے موزوں نہ ہو۔</translation>
+<translation id="8801577255132169925">‏نہ تو Gemini کے ساتھ آپ کی گفتگوؤں اور نہ ہی آپ کے <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace ڈیٹا<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> کا جائزہ لیا جائے گا، اور نہ ہی انہیں تخلیقی AI ماڈلز کی تربیت کے لیے استعمال کیا جائے گا۔ ‫Gemini ایک AI ہے اور غلطیاں کر سکتا ہے۔ ہو سکتا ہے کچھ مواد سبھی کیلئے موزوں نہ ہو۔</translation>
 <translation id="4198268995694216131">اضافی سائٹس</translation>
 <translation id="4200609364258658652">ویڈیو فریم کاپی کریں</translation>
 <translation id="4200689466366162458">حسب ضرورت الفاظ</translation>
@@ -4069,7 +4069,7 @@
 <translation id="4481467543947557978">سروس ورکر</translation>
 <translation id="4482990632723642375">حال ہی میں بند کیا گیا ٹیب</translation>
 <translation id="4486333480498805415">مقام کی درستگی</translation>
-<translation id="4487416356987296988">‏<ph name="BEGIN_LINK1"/>ڈیٹا اور رازداری کی ترجیحات<ph name="END_LINK1"/> کو کنٹرول کرنے یا <ph name="BEGIN_LINK2"/>ادائیگی کے طریقوں<ph name="END_LINK2"/> اور <ph name="BEGIN_LINK3"/>پاسز<ph name="END_LINK3"/> کا نظم کرنے کے لیے Brave والٹ ملاحظہ کریں</translation>
+<translation id="4487416356987296988">‏<ph name="BEGIN_LINK1"/>ڈیٹا اور رازداری کی ترجیحات<ph name="END_LINK1"/> کو کنٹرول کرنے یا <ph name="BEGIN_LINK2"/>ادائیگی کے طریقوں<ph name="END_LINK2"/> اور <ph name="BEGIN_LINK3"/>پاسز<ph name="END_LINK3"/> کا نظم کرنے کے لیے Growser والٹ ملاحظہ کریں</translation>
 <translation id="4488257340342212116">آپ کا کیمرا استعمال کرنے کی اجازت ہے</translation>
 <translation id="4490798467014431984">اس سائٹ پر ایکسٹینشنز کی اجات نہیں ہے</translation>
 <translation id="3966104135245031874">‏مطابقت پذیر کردہ پاس ورڈز کو اپنے Growser اکاؤنٹ کے ساتھ مرموز کریں</translation>
@@ -5083,7 +5083,7 @@
 <translation id="5379140238605961210">مائیکروفون تک رسائی کو مسدود کرنا جاری رکھیں</translation>
 <translation id="5382591305415226340">تعاون یافتہ لنکس کا نظم کریں</translation>
 <translation id="5384401776498845256">کون آپ کے ساتھ اشتراک کر سکتا ہے</translation>
-<translation id="5386856927586721327">‏‫<ph name="LENS_ICON"/>Brave لینز کی مدد سے اپنی اسکرین کے بارے میں معلومات حاصل کریں</translation>
+<translation id="5386856927586721327">‏‫<ph name="LENS_ICON"/>Growser لینز کی مدد سے اپنی اسکرین کے بارے میں معلومات حاصل کریں</translation>
 <translation id="5387116558048951800"><ph name="CREDENTIAL_TYPE"/> میں ترمیم کریں</translation>
 <translation id="538822246583124912">انٹرپرائز کی پالیسی تبدیل ہو گئی۔ تجربات بٹن میں ٹول بار شامل کر دیا گیا۔ تجربات کو فعال کرنے کی خاطر ڈائیلاگ کھولنے کیلئے بٹن پر کلک کریں۔</translation>
 <translation id="5388436023007579456">کیمرے کی اجازت والی ایپس اور ویب سائٹس، نیز سسٹم سروسز، آپ کا کیمرا استعمال کر سکتی ہیں۔ کیمرا استعمال کرنے کے لیے، آپ کو ایپ کو دوبارہ شروع کرنے یا صفحہ کو ریفریش کرنے کی ضرورت پڑ سکتی ہے۔</translation>
@@ -5904,7 +5904,7 @@
 <translation id="6135826623269483856">آپ کے سبھی ڈسپلیز پر ونڈوز کا نظم کرنے کی اجازت نہیں ہے</translation>
 <translation id="6136287496450963112">‏آپ کی سیکیورٹی کلید PIN کے ذریعے محفوظ نہیں ہے۔ فنگر پرنٹس کا نظم کرنے کیلئے، پہلے ایک PIN تخلیق کریں۔</translation>
 <translation id="6136637346277431354">ٹیبز اور مزید شامل کریں</translation>
-<translation id="94176528424013246">‏آپ کی تنظیم کی پالیسیوں کی وجہ سے Brave میں Gemini Enterprise دستیاب نہیں ہے۔</translation>
+<translation id="94176528424013246">‏آپ کی تنظیم کی پالیسیوں کی وجہ سے Growser میں Gemini Enterprise دستیاب نہیں ہے۔</translation>
 <translation id="6140948187512243695">تفصیلات دکھائیں</translation>
 <translation id="6141988275892716286">ڈاؤن لوڈ کی توثیق کریں</translation>
 <translation id="6142784636114866877">ٹیبز کو پھیلائیں (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6950,7 +6950,7 @@
 <translation id="7015135594296285641">ایکسٹینشنز کی اجازت دیں</translation>
 <translation id="7017219178341817193">ایک نیا صفحہ شامل کریں</translation>
 <translation id="7017354871202642555">ونڈو سیٹ ہو جانے کے بعد وضع سیٹ نہیں کر سکتے۔</translation>
-<translation id="970734504203886564">‏سوئچ کرنے کے لیے Brave کو بند کر کے دوبارہ چلانے کی ضرورت ہے۔</translation>
+<translation id="970734504203886564">‏سوئچ کرنے کے لیے Growser کو بند کر کے دوبارہ چلانے کی ضرورت ہے۔</translation>
 <translation id="7020810150082302220">آپ کا ڈیفالٹ براؤزر تبدیل کر دیا گیا ہے</translation>
 <translation id="7020961208013161090">ایکسٹینشنز اور مہارتیں</translation>
 <translation id="7021524108486027008">‏اپنے <ph name="DEVICE_TYPE"/> پر اپنے انٹرپرائز کے زیر انتظام ماحول میں ٹولز، ایڈیٹرز اور IDEs چلائیں۔</translation>
@@ -7922,7 +7922,7 @@
 <translation id="7876243839304621966">سبھی ہٹائیں</translation>
 <translation id="7877212753140190672">اس تصویر کے بارے میں پوچھیں</translation>
 <translation id="7877451762676714207">سرور کی نامعلوم  خرابی۔ براہ کرم دوبارہ کوشش کریں یا سرور کے منتظم سے رابطہ کریں۔</translation>
-<translation id="175938609412326877">‏‫Brave میں Gemini کے لیے Gemini Enterprise دستیاب نہیں ہے</translation>
+<translation id="175938609412326877">‏‫Growser میں Gemini کے لیے Gemini Enterprise دستیاب نہیں ہے</translation>
 <translation id="7879172417209159252">ایکسٹینشن استعمال نہیں کر سکتے</translation>
 <translation id="7879631849810108578">شارٹ کٹ کا سیٹ: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">جب آپ دوبارہ شروع کریں گے تو مقامی ڈیٹا حذف ہو جائے گا</translation>
@@ -8049,7 +8049,7 @@
 <translation id="797394244396603170">وہ آلہ منتخب کریں جس کے ساتھ آپ فائلز کا اشتراک کرنا چاہتے ہیں</translation>
 <translation id="7974713334845253259">ڈیفالٹ رنگ</translation>
 <translation id="7977029776654598145">جب استعمال کیا جائے</translation>
-<translation id="2029785730697769117">‏مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔ ‫Brave اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔</translation>
+<translation id="2029785730697769117">‏مزید متعلقہ جوابات کے لیے ٹیبز کا اشتراک کیا جاتا ہے۔ ‫Growser اشتراک کردہ ٹیبز کے مواد اور URL کا استعمال کرتا ہے۔ آپ کے موجودہ ٹیب کا اشتراک نئی چیٹس میں کیا جاتا ہے۔ آپ اس ترتیب کو کسی بھی وقت تبدیل کر سکتے ہیں۔</translation>
 <translation id="7978412674231730200">نجی کلید</translation>
 <translation id="6417033266065686942">اس سے آپ اپنے اکاؤنٹ سے سائن آؤٹ ہو جائیں گے۔ آپ کے بُک مارکس، سرگزشت، پاس ورڈز اور بھی بہت کـچھ کی اب مطابقت پذیری نہیں کی جائے گی۔</translation>
 <translation id="7980066177668669492">‏‫Base64-encoded ASCII، متعدد سرٹیفکیٹس</translation>
@@ -8150,7 +8150,7 @@
 <translation id="8050191834453426339">دوبارہ توثیق کریں</translation>
 <translation id="8051193500142930381">وہ خصوصیات کام نہیں کریں گی جن کے لیے کیمرا کی ضرورت ہوتی ہے</translation>
 <translation id="8052218774860457016">براؤزر کی مطابقت پذیری کا نظم کریں</translation>
-<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>‫Brave کی شرائط<ph name="END_LINK1"/> اور <ph name="BEGIN_LINK2"/>Gemini ایپس کی رازداری کا نوٹس<ph name="END_LINK2"/> لاگو ہوتا ہے۔</translation>
+<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>‫Growser کی شرائط<ph name="END_LINK1"/> اور <ph name="BEGIN_LINK2"/>Gemini ایپس کی رازداری کا نوٹس<ph name="END_LINK2"/> لاگو ہوتا ہے۔</translation>
 <translation id="8052898407431791827">کلپ بورڈ پر کاپی ہو گیا</translation>
 <translation id="8052944601017749068"><ph name="CERT_GROUP"/> پر درآمد کریں</translation>
 <translation id="8053390638574070785">یہ صفحہ دوبارہ لوڈ کریں</translation>

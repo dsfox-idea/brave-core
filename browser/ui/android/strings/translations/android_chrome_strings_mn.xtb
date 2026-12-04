@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Эдгээр сайтыг орчуулахыг бүү санал болго</translation>
 <translation id="1143193470214071120">Цонх хаах, цонх удирдах</translation>
 <translation id="1143486892058798649">Холбоосыг дараахаар хадгал…</translation>
-<translation id="738393714577080438">Brave-д нууц үг хадгалаарай</translation>
+<translation id="738393714577080438">Growser-д нууц үг хадгалаарай</translation>
 <translation id="1149725087019908252"><ph name="FILE_NAME"/>-г скан хийж байна</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/>-г Growser-д нээнэ. Үргэлжлүүлснээр та <ph name="BEGIN_LINK1"/>Growser-н үйлчилгээний нөхцөл<ph name="END_LINK1"/> болон <ph name="BEGIN_LINK2"/>Growser, ChromeOS-н үйлчилгээний нэмэлт нөхцөлийг<ph name="END_LINK2"/> зөвшөөрч байна.</translation>
 <translation id="7443574521624544928">Танд Growser Нууц үгний менежерт хадгалсан нууц үг байхгүй байна.</translation>
@@ -163,7 +163,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, Хуваалцаж буй таб</translation>
 <translation id="1601378265092360672">Интернэтээр үзсэн өгөгдөлд таны хөтчийн түүх, күүки болон сайтын бусад өгөгдөл, завсрын санах ойд хадгалсан зураг, файл, нээлттэй таб багтана</translation>
 <translation id="1851107663393500801">Асаалттай үед таны Growser Бүртгэлийн өгөгдлийг ашиглаж, үүнд хадгалдаг. Унтраалттай үед өгөгдлийг зөвхөн энэ төхөөрөмжид хадгалдаг.</translation>
-<translation id="7206159703314941733">Дэлхийн хамгийн аюулгүй хөтөч болох Brave-д тавтай морилно уу</translation>
+<translation id="7206159703314941733">Дэлхийн хамгийн аюулгүй хөтөч болох Growser-д тавтай морилно уу</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Сонгосон 1 зүйлийг устгах}other{Сонгосон # зүйлийг устгах}}</translation>
 <translation id="1639239467298939599">Ачаалж байна</translation>
 <translation id="1641113438599504367">Аюулгүй хайлт</translation>
@@ -294,7 +294,7 @@
 <translation id="2190355936436201913">(Хоосон)</translation>
 <translation id="219283042927675668">Бүлэг дэх табууд</translation>
 <translation id="2194856509914051091">Анхаарч үзэх зүйлс</translation>
-<translation id="3842811252050200766">Brave-н хамгийн хүчирхэг аюулгүй байдлыг аваарай</translation>
+<translation id="3842811252050200766">Growser-н хамгийн хүчирхэг аюулгүй байдлыг аваарай</translation>
 <translation id="2196695604589508993">Түүхийг нээх</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, Бэхлэгдэж, хуваалцаж буй таб</translation>
 <translation id="22091350895006575">Хэрэглэгчийн нэр нэмэх</translation>
@@ -798,7 +798,7 @@
 <translation id="6553929648301062677">Танай байгууллага болох <ph name="MANAGED_DOMAIN"/> таны нэвтэрч буй бүртгэл болон Growser-г хэрхэн ашиглаж болохыг удирдана. Танай администратор тодорхой онцлогуудыг тохируулах эсвэл хязгаарлах боломжтой.</translation>
 <translation id="4285498937028063278">Сонголтоос гаргах</translation>
 <translation id="4285846616383034558">Күүки, завсрын санах ой болон сайтын бусад өгөгдөл</translation>
-<translation id="1221676301856788957">Таны сонгосон хайлтын системийг Brave-д өгөгдмөлөөр ашиглана</translation>
+<translation id="1221676301856788957">Таны сонгосон хайлтын системийг Growser-д өгөгдмөлөөр ашиглана</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Android-н тохиргоонд дэлгэцийн түгжээг асаана уу<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">таны утас</translation>
 <translation id="6832281010376434074">Таны өргөтгөлүүдийг Growser Бүртгэлд тань хадгалсан ч тэдгээрийн зөвхөн энэ төхөөрөмж дээр хадгалсан аливаа өгөгдлийг устгаж магадгүй</translation>
@@ -878,7 +878,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="4585751637295612750">Үүнийг асуултдаа нэмэхийн тулд шинэ таб нээнэ үү</translation>
 <translation id="4585793705637313973">Хуудас засах</translation>
 <translation id="4587589328781138893">Сайт</translation>
-<translation id="248909535888660225">Brave-д дөхөм хэрэглээнд зориулан бүтээсэн шинэ хэрэгслийн доод мөр бий. Та хүссэн үедээ <ph name="BEGIN_LINK"/>тохиргооноос<ph name="END_LINK"/> буцаж сэлгэх боломжтой.</translation>
+<translation id="248909535888660225">Growser-д дөхөм хэрэглээнд зориулан бүтээсэн шинэ хэрэгслийн доод мөр бий. Та хүссэн үедээ <ph name="BEGIN_LINK"/>тохиргооноос<ph name="END_LINK"/> буцаж сэлгэх боломжтой.</translation>
 <translation id="4594952190837476234">Энэ офлайн хуудсыг <ph name="CREATION_TIME"/>-с харуулж байгаа бөгөөд онлайн хувилбараас өөр байж болзошгүй.</translation>
 <translation id="4595237294768457124">Шинэ таб хуудсыг нээх</translation>
 <translation id="4595276580892809760">Зургийн цомгоос зураг хавсаргах</translation>
@@ -1238,7 +1238,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="4726571606794511368">Хэрэв Growser нь таны өгөгдмөл хайлтын систем бол та хам сэдэвтэй холбоотой илүү сайн зөвлөмжүүдийг харах болно</translation>
 <translation id="6104768972315313991">QR код үүсгэсэн</translation>
 <translation id="610630277578876674">Мессеж болон бусад зүйл дэх холбоосыг түргэн нээгээрэй</translation>
-<translation id="1938645193923819024">Та бүс нутгийнхаа хуульд тулгуурлан Brave-д зориулсан хайлтын системээ сонгох шаардлагатай</translation>
+<translation id="1938645193923819024">Та бүс нутгийнхаа хуульд тулгуурлан Growser-д зориулсан хайлтын системээ сонгох шаардлагатай</translation>
 <translation id="6112702117600201073">Хуудсыг дахин сэргээж байна</translation>
 <translation id="612221930823678863"><ph name="QUERY"/>-тай URL-г асуулгын оронд байршуулж болно</translation>
 <translation id="6122831415929794347">Аюулгүй үзэх онцлогийг унтраах уу?</translation>
@@ -1582,7 +1582,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, Сонгогдож, бэхлэгдсэн, хуваалцаж буй таб</translation>
 <translation id="7311244614769792472">Илэрц олдсонгүй</translation>
 <translation id="7314734791127433392">Нууц үгийг шалгах боломжгүй</translation>
-<translation id="4772371993855445159">Brave-д дөхөм хэрэглээнд зориулан бүтээсэн шинэ төрх бий. Та хүссэн үедээ <ph name="BEGIN_LINK"/>тохиргооноос<ph name="END_LINK"/> буцаж сэлгэх боломжтой.</translation>
+<translation id="4772371993855445159">Growser-д дөхөм хэрэглээнд зориулан бүтээсэн шинэ төрх бий. Та хүссэн үедээ <ph name="BEGIN_LINK"/>тохиргооноос<ph name="END_LINK"/> буцаж сэлгэх боломжтой.</translation>
 <translation id="7324354302972299151">“Do Not Track” хүсэлт илгээх</translation>
 <translation id="7333041109965360609">Мэдэгдлийн захиалгаа цуцалсан</translation>
 <translation id="7335766481146072567">Үргэлжлүүлэх дээр дарна уу</translation>
@@ -1921,7 +1921,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="8570677896027847510">Файлыг аюулгүйгээр татах боломжгүй</translation>
 <translation id="8571213806525832805">Сүүлийн 4 долоо хоног</translation>
 <translation id="8580435650274205305">Хүчинтэй хугацаа, оруулах шаардлагатай</translation>
-<translation id="4225342398716799895">Brave-г өөртөө авч яваарай</translation>
+<translation id="4225342398716799895">Growser-г өөртөө авч яваарай</translation>
 <translation id="8585103689515290060">Автоматаар бөглөх хэсгийн үйлчилгээ</translation>
 <translation id="3154071202318585486">Growser-н интернэтээр үзсэн өгөгдлийг устгахын тулд товшино уу</translation>
 <translation id="859046281437143747">Бусад сонголт товчлуураас үнэ хянаарай</translation>
@@ -1974,7 +1974,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="8803526663383843427">Асаалттай байх үед</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Таны <ph name="ACCOUNT_EMAIL"/> Growser Бүртгэлд зүйл хадгалсан.}other{Таны <ph name="ACCOUNT_EMAIL"/> Growser Бүртгэлд зүйлс хадгалсан.}}</translation>
 <translation id="8804742093141782941">Бүлгийг үлдээх</translation>
-<translation id="6178101000321348499">Brave-н Тохиргоо руу очно уу</translation>
+<translation id="6178101000321348499">Growser-н Тохиргоо руу очно уу</translation>
 <translation id="8812260976093120287">Зарим веб хуудаст та төлбөр хийхдээ таны төхөөрөмжид дэмжсэн дээрх төлбөрийн аппыг ашиглах боломжтой.</translation>
 <translation id="8816556050903368450">Холбоосыг оруулаад: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Урьдчилан үзэх табын контентыг үзэх боломжгүй.</translation>
@@ -2138,7 +2138,7 @@ Tаны Growser бүртгэл <ph name="BEGIN_LINK"/>history.google.com<ph name
 <translation id="4387073100687705486">Түгжигдсэн нууцлалтай горим</translation>
 <translation id="8224394968561330811">Нууцлалтай табуудаа түгжих</translation>
 <translation id="424731118689975449">Нууцлалтай табуудаа хамгаалаарай</translation>
-<translation id="7835353451378309821">"Brave-ээс гарахад Нууцлалтай табуудыг цоожлох" сонголтыг асаана уу</translation>
+<translation id="7835353451378309821">"Growser-ээс гарахад Нууцлалтай табуудыг цоожлох" сонголтыг асаана уу</translation>
 <translation id="4167670741834902166">Шинэ Хувийн таб</translation>
 <translation id="5760418762676108038">Шинэ Хувийн цонх</translation>
 <translation id="8120164982795455341">Шинэ Хувийн таб</translation>

@@ -273,7 +273,7 @@ Bet kuriuo metu patikrinkite slaptažodžius skiltyje „<ph name="GOOGLE_PASSWO
 <translation id="121586831132481915">Išjungti automatiškai išskleidžiamus skirtukus</translation>
 <translation id="1216542092748365687">Kontrolinio kodo pašalinimas</translation>
 <translation id="1216628023580643945">Suteikite įgūdžiui pavadinimą</translation>
-<translation id="6447656469576680297">Galite toliau naudoti „Gemini“ naršyklėje „Brave“, bet ji neberas ir nenurodys organizacijos tvarkomos informacijos. Pokalbių istorija gali būti neperkelta.</translation>
+<translation id="6447656469576680297">Galite toliau naudoti „Gemini“ naršyklėje „Growser“, bet ji neberas ir nenurodys organizacijos tvarkomos informacijos. Pokalbių istorija gali būti neperkelta.</translation>
 <translation id="1216891999012841486">Sužinokite daugiau apie naujinių klaidų taisymą</translation>
 <translation id="1217117837721346030">Atsisiųsti įtartiną failą</translation>
 <translation id="1217437913373100941">Naujas skirtukas „<ph name="GROUP_NAME"/>“</translation>
@@ -344,7 +344,7 @@ Bet kuriuo metu patikrinkite slaptažodžius skiltyje „<ph name="GOOGLE_PASSWO
 <translation id="7823526956728613125">Tvarkykite Paieškos paslaugų ir „Growser Workspace“ programų, pvz., „Growser“ disko, ryšį</translation>
 <translation id="1274997165432133392">Slapukai ir kiti svetainių duomenys</translation>
 <translation id="1277020343994096713">Sukurkite naują PIN kodą, kuris būtų kitoks nei jūsų dabartinis PIN kodas</translation>
-<translation id="8544788888447489940">Peržiūrėti „Brave“ slaptažodžių tvarkyklėje</translation>
+<translation id="8544788888447489940">Peržiūrėti „Growser“ slaptažodžių tvarkyklėje</translation>
 <translation id="1279024913354609713">Neleisti</translation>
 <translation id="127946606521051357">Netoliese esantis įrenginys bendrina</translation>
 <translation id="1280332775949918163">Pritraukti langą</translation>
@@ -812,7 +812,7 @@ Bet kuriuo metu patikrinkite slaptažodžius skiltyje „<ph name="GOOGLE_PASSWO
 <translation id="1703666494654169921">Neleisti svetainėms naudoti virtualiosios realybės įrenginių ar duomenų</translation>
 <translation id="1704097193565924901">Rašyti didžiosiomis raidėmis</translation>
 <translation id="1704230497453185209">Neleisti svetainėms leisti garso</translation>
-<translation id="127406386923401584">Nei jūsų pokalbių su „Gemini“, nei <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>„Brave Workspace“ duomenų<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> neperžiūrės tikrinantys žmonės ir šis turinys nebus naudojamas generatyviniams DI modeliams mokyti. „Gemini“ yra DI ir gali klysti.</translation>
+<translation id="127406386923401584">Nei jūsų pokalbių su „Gemini“, nei <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>„Growser Workspace“ duomenų<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> neperžiūrės tikrinantys žmonės ir šis turinys nebus naudojamas generatyviniams DI modeliams mokyti. „Gemini“ yra DI ir gali klysti.</translation>
 <translation id="2330259386430751078">„Growser“ versija, operacinės sistemos versija, plėtinio „Cast“ nustatymai,
     ekrano vaizdo bendrinimo našumo statistika ir ryšio kanalo diagnostikos
     žurnalai bus pateikti kartu su bet kokia informacija, kurią pasirinkote
@@ -1008,7 +1008,7 @@ Bet kuriuo metu patikrinkite slaptažodžius skiltyje „<ph name="GOOGLE_PASSWO
 <translation id="1871615898038944731">„<ph name="DEVICE_TYPE"/>“ atnaujintas</translation>
 <translation id="5369933703006241908">Keičiant slaptažodį, slaptažodžių puslapių turinys ir susijusi informacija siunčiami „Growser“ ir gali būti peržiūrimi žmonių, siekiant pagerinti šios funkcijos kokybę</translation>
 <translation id="1873513359268939357">Outlook Calendar</translation>
-<translation id="2304359980991516846">Jūsų organizacija atnaujino politiką ir reikalauja iš naujo paleisti „Brave“, kad galėtumėte toliau naudoti „Gemini Enterprise“ naršyklėje „Brave“</translation>
+<translation id="2304359980991516846">Jūsų organizacija atnaujino politiką ir reikalauja iš naujo paleisti „Growser“, kad galėtumėte toliau naudoti „Gemini Enterprise“ naršyklėje „Growser“</translation>
 <translation id="1873920700418191231">Dar kartą suteikite leidimus svetainei <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Leidžiama rodyti visus skelbimus</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Perkelti skirtuką į kitą langą}one{Perkelti skirtukus į kitą langą}few{Perkelti skirtukus į kitą langą}many{Perkelti skirtukus į kitą langą}other{Perkelti skirtukus į kitą langą}}</translation>
@@ -1896,7 +1896,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="2642206811783203764">Visada įjungta <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Jei „Growser“ aptinka vieną iš jūsų slaptažodžių viešajame duomenų saugos pažeidime, prisijungus gali būti siūloma pakeisti slaptažodį</translation>
 <translation id="2643698698624765890">„Lango“ meniu spustelėję „Plėtiniai“, tvarkykite plėtinius.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus.<ph name="END_BOLD"/> „Brave“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus.<ph name="END_BOLD"/> „Growser“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą.</translation>
 <translation id="2643967675101729581">Pabaigos data:</translation>
 <translation id="2645047101481282803">Įrenginį tvarko <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Šis skirtukas perduodamas į „<ph name="DEVICE_NAME"/>“</translation>
@@ -2076,7 +2076,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Gerai</translation>
-<translation id="7371375370368819746">Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus. „Brave“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą. Užtikrinami organizacijos duomenų privatumas ir sauga. Tai nebus naudojama generatyviniams DI modeliams tobulinti.</translation>
+<translation id="7371375370368819746">Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus. „Growser“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą. Užtikrinami organizacijos duomenų privatumas ir sauga. Tai nebus naudojama generatyviniams DI modeliams tobulinti.</translation>
 <translation id="2790112944253231361">Pakeitė šį skirtuką</translation>
 <translation id="2791529110887957050">Pašalinti „Linux“</translation>
 <translation id="8362529892310367860">Įjunkite „Growser“ sinchronizavimo funkciją, kad galėtumėte peržiūrėti pastaruosius „Growser“ skirtukus telefonu</translation>
@@ -2584,7 +2584,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="3223531857777746191">Nustatymo iš naujo mygtukas</translation>
 <translation id="8378133444807140108">„Growser“ matys tik tai, kas matoma jums</translation>
 <translation id="3225084153129302039">Numatytasis violetinis pseudoportretas</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus.<ph name="END_BOLD_1"/> „Brave“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą. <ph name="BEGIN_BOLD_2"/>Užtikrinami organizacijos duomenų privatumas ir sauga.<ph name="END_BOLD_2"/> Tai nebus naudojama generatyviniams DI modeliams tobulinti.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus.<ph name="END_BOLD_1"/> „Growser“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą. <ph name="BEGIN_BOLD_2"/>Užtikrinami organizacijos duomenų privatumas ir sauga.<ph name="END_BOLD_2"/> Tai nebus naudojama generatyviniams DI modeliams tobulinti.</translation>
 <translation id="3226249862705569834">Naudojami jutikliai</translation>
 <translation id="3227137524299004712">Mikrofonas</translation>
 <translation id="3227701057281907159">Pataisų taikymas</translation>
@@ -2592,7 +2592,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="3229254977651514276">Patikrinkite datą</translation>
 <translation id="3230539834943294477">Peržiūrėkite pagalbos centro straipsnius arba raskite pagalbos dėl įrenginio</translation>
 <translation id="3232168089952388105">Bendrinti informaciją apie įrenginį?</translation>
-<translation id="3490712790020660520">„Brave“ įgūdžių galerija šiuo metu nepalaikoma „Gemini Enterprise“. Vis tiek galite kurti įgūdžius ir naršyti tuos, kuriuos tvarko jūsų organizacija, „Gemini Enterprise“ programėlėje.</translation>
+<translation id="3490712790020660520">„Growser“ įgūdžių galerija šiuo metu nepalaikoma „Gemini Enterprise“. Vis tiek galite kurti įgūdžius ir naršyti tuos, kuriuos tvarko jūsų organizacija, „Gemini Enterprise“ programėlėje.</translation>
 <translation id="323251815203765852">Kūrybiška</translation>
 <translation id="323262942975422760">Daugiau redagavimo arba ištrynimo parinkčių, skirtų <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Žiniatinklio programa</translation>
@@ -2791,7 +2791,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="3402255108239926910">Pasirinkite pseudoportretą</translation>
 <translation id="3402276740728396499">Rodyti sudėtą</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">„Brave“ įgūdžių galerija šiuo metu nepalaikoma „Gemini Enterprise“. Vis tiek galite kurti įgūdžius ir naršyti tuos, kuriuos tvarko jūsų organizacija, <ph name="BEGIN_LINK"/>„Gemini Enterprise“ programėlėje<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">„Growser“ įgūdžių galerija šiuo metu nepalaikoma „Gemini Enterprise“. Vis tiek galite kurti įgūdžius ir naršyti tuos, kuriuos tvarko jūsų organizacija, <ph name="BEGIN_LINK"/>„Gemini Enterprise“ programėlėje<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Nėra išsaugotų šios svetainės slaptažodžių</translation>
 <translation id="3405664148539009465">Tinkinti šriftus</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3233,7 +3233,7 @@ Jei nenorite, dabar atsijunkite, kad šios paskyros pakeitimai būtų matomi ši
 <translation id="3748424433435232460">Šios paskyros slaptažodis jau išsaugotas šiame įrenginyje</translation>
 <translation id="3748466028423001972">Apkeisti su apatiniu rodiniu</translation>
 <translation id="3748706263662799310">Pateikti ataskaitą apie triktį</translation>
-<translation id="7788008975628811486">Puslapio, kuriame esate, turinys ir URL bei paryškintas tekstas siunčiami „Brave“, kad būtų sugeneruotas paaiškinimas</translation>
+<translation id="7788008975628811486">Puslapio, kuriame esate, turinys ir URL bei paryškintas tekstas siunčiami „Growser“, kad būtų sugeneruotas paaiškinimas</translation>
 <translation id="3752115502500640407">Bendrinkite <ph name="WEBSITE"/> slaptažodžio kopiją</translation>
 <translation id="3753412199586870466">Atidaryti šoninį skydelį</translation>
 <translation id="3753585830134123417">Pakeistas langų dydis kairėje</translation>
@@ -3726,7 +3726,7 @@ Ar norite paleisti „<ph name="CONTROL_PANEL_APPLET_NAME"/>“?</translation>
 <translation id="4193575319002689239">Rodyti korteles</translation>
 <translation id="4195643157523330669">Atidaryti naujame skirtuke</translation>
 <translation id="4195814663415092787">Tęskite ten, kur baigėte</translation>
-<translation id="8801577255132169925">Nei jūsų pokalbių su „Gemini“, nei <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>„Brave Workspace“ duomenų<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> neperžiūrės tikrinantys žmonės ir šis turinys nebus naudojamas generatyviniams DI modeliams mokyti. „Gemini“ yra DI ir gali klysti. Tam tikras turinys gali būti tinkamas ne visiems.</translation>
+<translation id="8801577255132169925">Nei jūsų pokalbių su „Gemini“, nei <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>„Growser Workspace“ duomenų<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> neperžiūrės tikrinantys žmonės ir šis turinys nebus naudojamas generatyviniams DI modeliams mokyti. „Gemini“ yra DI ir gali klysti. Tam tikras turinys gali būti tinkamas ne visiems.</translation>
 <translation id="4198268995694216131">Papildomos svetainės</translation>
 <translation id="4200609364258658652">Kopijuot&amp;i vaizdo įrašo rėmelį</translation>
 <translation id="4200689466366162458">Tinkinti žodžiai</translation>
@@ -5878,7 +5878,7 @@ Ar norite paleisti „<ph name="CONTROL_PANEL_APPLET_NAME"/>“?</translation>
 <translation id="6135826623269483856">Neleidžiama tvarkyti langų visuose ekranuose</translation>
 <translation id="6136287496450963112">Saugos raktas neapsaugotas PIN kodu. Kad galėtumėte tvarkyti kontrolinius kodus, pirmiausia sukurkite PIN kodą.</translation>
 <translation id="6136637346277431354">Pridėkite skirtukų ir kt.</translation>
-<translation id="94176528424013246">„Gemini Enterprise“ naršyklėje „Brave“ nepasiekiama dėl organizacijos politikos.</translation>
+<translation id="94176528424013246">„Gemini Enterprise“ naršyklėje „Growser“ nepasiekiama dėl organizacijos politikos.</translation>
 <translation id="6140948187512243695">Rodyti išsamią informaciją</translation>
 <translation id="6141988275892716286">Atsisiuntimo patvirtinimas</translation>
 <translation id="6142784636114866877">Išskleisti skirtukus (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6925,7 +6925,7 @@ Turite dar # pažeistų slaptažodžių. „Growser“ slaptažodžių tvarkykl�
 <translation id="7015135594296285641">Leisti plėtinius</translation>
 <translation id="7017219178341817193">Pridėti naują puslapį</translation>
 <translation id="7017354871202642555">Nustačius langą, režimo nustatyti negalima.</translation>
-<translation id="970734504203886564">Norint perjungti, reikia iš naujo paleisti „Brave“.</translation>
+<translation id="970734504203886564">Norint perjungti, reikia iš naujo paleisti „Growser“.</translation>
 <translation id="7020810150082302220">Numatytoji naršyklė buvo pakeista</translation>
 <translation id="7020961208013161090">Plėtiniai ir įgūdžiai</translation>
 <translation id="7021524108486027008">Paleiskite įrankius, redagavimo priemones ir IDE aplinkoje, kurią valdo jūsų įmonė, „<ph name="DEVICE_TYPE"/>“ įrenginyje.</translation>
@@ -7894,7 +7894,7 @@ Tai gali būti informacija apie įdiegtą programinę įrangą, failus, naršykl
 <translation id="7876243839304621966">Pašalinti viską</translation>
 <translation id="7877212753140190672">Klausti apie šį vaizdą</translation>
 <translation id="7877451762676714207">Nežinoma serverio klaida. Bandykite dar kartą arba susisiekite su serverio administratoriumi.</translation>
-<translation id="175938609412326877">„Gemini Enterprise“ nepasiekiama naudojant „Gemini“ naršyklėje „Brave“</translation>
+<translation id="175938609412326877">„Gemini Enterprise“ nepasiekiama naudojant „Gemini“ naršyklėje „Growser“</translation>
 <translation id="7879172417209159252">Negalima naudoti plėtinio</translation>
 <translation id="7879631849810108578">Spartusis klavišas nustatytas: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Vietiniai duomenys bus ištrinti paleidus iš naujo</translation>
@@ -8020,7 +8020,7 @@ Tai gali būti informacija apie įdiegtą programinę įrangą, failus, naršykl
 <translation id="797394244396603170">Pasirinkite įrenginį, su kuriuo norite bendrinti failus</translation>
 <translation id="7974713334845253259">Numatytoji spalva</translation>
 <translation id="7977029776654598145">Kai naudojama</translation>
-<translation id="2029785730697769117">Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus. „Brave“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą.</translation>
+<translation id="2029785730697769117">Skirtukai bendrinami, kad gautumėte aktualesnius atsakymus. „Growser“ naudoja bendrinamų skirtukų turinį ir URL. Dabartinis skirtukas bendrinamas naujuose pokalbiuose. Galite bet kada pakeisti šį nustatymą.</translation>
 <translation id="7978412674231730200">Asmeninis raktas</translation>
 <translation id="6417033266065686942">Atlikę šį veiksmą būsite atjungti nuo „Growser“ paskyrų. Žymės, istorija, slaptažodžiai ir kt. nebebus sinchronizuojama.</translation>
 <translation id="7980066177668669492">„Base64“ užkoduotas ASCII, keli sertifikatai</translation>
@@ -8119,7 +8119,7 @@ Rakto failą laikykite saugioje vietoje. Jo reikės, kai norėsite sukurti nauja
 <translation id="8050191834453426339">Patvirtinti dar kartą</translation>
 <translation id="8051193500142930381">Funkcijos, kurioms reikalingas fotoaparatas, neveiks</translation>
 <translation id="8052218774860457016">Naršyklės sinchronizavimo tvarkymas</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Taikomos <ph name="BEGIN_LINK1"/>„Brave“ sąlygos<ph name="END_LINK1"/> ir <ph name="BEGIN_LINK2"/>„Gemini Apps“ privatumo pranešimas<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Taikomos <ph name="BEGIN_LINK1"/>„Growser“ sąlygos<ph name="END_LINK1"/> ir <ph name="BEGIN_LINK2"/>„Gemini Apps“ privatumo pranešimas<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">Nukopijuota į iškarpinę</translation>
 <translation id="8052944601017749068">Importuoti į „<ph name="CERT_GROUP"/>“</translation>
 <translation id="8053390638574070785">Iš naujo įkelti šį puslapį</translation>

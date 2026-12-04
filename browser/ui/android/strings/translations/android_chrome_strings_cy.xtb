@@ -41,7 +41,7 @@
 <translation id="1142732900304639782">Peidiwch â chynnig cyfieithu'r gwefannau hyn</translation>
 <translation id="1143193470214071120">Caewch ffenestr neu rheolwch ffenestri</translation>
 <translation id="1143486892058798649">Cadw'r ddolen fel…</translation>
-<translation id="738393714577080438">Cadw cyfrineiriau yn Brave</translation>
+<translation id="738393714577080438">Cadw cyfrineiriau yn Growser</translation>
 <translation id="1149725087019908252">Wrthi'n sganio <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582">Bydd <ph name="APP_NAME"/> yn agor yn Growser. Drwy barhau, rydych yn cytuno i <ph name="BEGIN_LINK1"/>Delerau Gwasanaeth Growser<ph name="END_LINK1"/>, a <ph name="BEGIN_LINK2"/>Thelerau Gwasanaeth Ychwanegol Growser a ChromeOS<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Nid oes gennych gyfrineiriau sydd wedi'u cadw yn Rheolwr Cyfrineiriau Growser.</translation>
@@ -167,7 +167,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, Tab Rhannu</translation>
 <translation id="1601378265092360672">Mae data pori yn cynnwys eich hanes pori, cwcis a data gwefan eraill, lluniau a ffeiliau sydd wedi'u storio mewn storfa, a thabiau agored</translation>
 <translation id="1851107663393500801">Pan fydd ymlaen, defnyddiwch a chadwch ddata yn eich Cyfrif Growser. Pan fydd wedi'i ddiffodd, dim ond i'r ddyfais hon y caiff data eu cadw.</translation>
-<translation id="7206159703314941733">Croeso i Brave, porwr mwyaf diogel y byd</translation>
+<translation id="7206159703314941733">Croeso i Growser, porwr mwyaf diogel y byd</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Tynnu'r 1 eitem a ddewisir}zero{Tynnu'r # eitem a ddewisir}two{Tynnu'r # eitem a ddewisir}few{Tynnu'r # eitem a ddewisir}many{Tynnu'r # eitem a ddewisir}other{Tynnu'r # eitem a ddewisir}}</translation>
 <translation id="1639239467298939599">Wrthi'n llwytho</translation>
 <translation id="1641113438599504367">Pori'n Ddiogel</translation>
@@ -304,7 +304,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="2190355936436201913">(gwag)</translation>
 <translation id="219283042927675668">Tabiau yn y grŵp</translation>
 <translation id="2194856509914051091">Pethau i'w hystyried</translation>
-<translation id="3842811252050200766">Cael diogelwch cryfaf Brave</translation>
+<translation id="3842811252050200766">Cael diogelwch cryfaf Growser</translation>
 <translation id="2196695604589508993">Agor hanes</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, Tab Rhannu wedi'i Binio</translation>
 <translation id="22091350895006575">Ychwanegu enw defnyddiwr</translation>
@@ -833,7 +833,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="2228077448589249209"><ph name="TAB_TITLE"/>, Tab Anhysbys Llun-mewn-Llun</translation>
 <translation id="4285498937028063278">Dad-binio</translation>
 <translation id="4285846616383034558">Cwcis, storfa, a data gwefan eraill</translation>
-<translation id="1221676301856788957">Bydd y peiriant chwilio a ddewisoch yn cael ei ddefnyddio yn ddiofyn yn Brave</translation>
+<translation id="1221676301856788957">Bydd y peiriant chwilio a ddewisoch yn cael ei ddefnyddio yn ddiofyn yn Growser</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Trowch glo sgrîn ymlaen yn y gosodiadau Android<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">eich ffôn</translation>
 <translation id="6832281010376434074">Mae eich estyniadau wedi'u cadw yn eich Cyfrif Growser, ond mae'n bosib y bydd unrhyw ddata maent wedi'u cadw ar y ddyfais hon yn unig yn cael eu dileu</translation>
@@ -917,7 +917,7 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="4585751637295612750">Agorwch dab newydd i'w ychwanegu at eich cwestiwn</translation>
 <translation id="4585793705637313973">Golygu tudalen</translation>
 <translation id="4587589328781138893">Gwefannau</translation>
-<translation id="248909535888660225">Mae gan Brave far offer gwaelod newydd, wedi'i adeiladu er hwylustod. Gallwch newid yn ôl unrhyw bryd yn y <ph name="BEGIN_LINK"/>gosodiadau<ph name="END_LINK"/>.</translation>
+<translation id="248909535888660225">Mae gan Growser far offer gwaelod newydd, wedi'i adeiladu er hwylustod. Gallwch newid yn ôl unrhyw bryd yn y <ph name="BEGIN_LINK"/>gosodiadau<ph name="END_LINK"/>.</translation>
 <translation id="4594952190837476234">Daw'r dudalen all-lein hon o <ph name="CREATION_TIME"/> a gall fod yn wahanol i'r fersiwn ar-lein.</translation>
 <translation id="4595237294768457124">Agor tudalen Tab newydd</translation>
 <translation id="4595276580892809760">Atodi lluniau o'r oriel</translation>
@@ -1291,7 +1291,7 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="4726571606794511368">Os mai Growser yw eich peiriant chwilio diofyn hefyd, byddwch yn gweld awgrymiadau gwell sy'n berthnasol yn eu cyd-destun</translation>
 <translation id="6104768972315313991">Cod QR wedi'i gynhyrchu</translation>
 <translation id="610630277578876674">Agorwch ddolenni mewn negeseuon a mwy yn gyflym</translation>
-<translation id="1938645193923819024">Yn seiliedig ar gyfraith yn eich rhanbarth, mae angen i chi ddewis eich peiriant chwilio ar gyfer Brave</translation>
+<translation id="1938645193923819024">Yn seiliedig ar gyfraith yn eich rhanbarth, mae angen i chi ddewis eich peiriant chwilio ar gyfer Growser</translation>
 <translation id="6112702117600201073">Ail-lwytho'r dudalen</translation>
 <translation id="612221930823678863">URL gyda <ph name="QUERY"/> yn lle ymholiad</translation>
 <translation id="6122831415929794347">Diffodd Pori'n Ddiogel?</translation>
@@ -1651,7 +1651,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, Tab Rhannu wedi'i Binio a Ddewisir</translation>
 <translation id="7311244614769792472">Ni chanfuwyd unrhyw ganlyniadau</translation>
 <translation id="7314734791127433392">Methu â gwirio cyfrineiriau</translation>
-<translation id="4772371993855445159">Mae gan Brave wedd newydd, wedi'i adeiladu er hwylustod. Gallwch newid yn ôl unrhyw bryd yn y <ph name="BEGIN_LINK"/>gosodiadau<ph name="END_LINK"/>.</translation>
+<translation id="4772371993855445159">Mae gan Growser wedd newydd, wedi'i adeiladu er hwylustod. Gallwch newid yn ôl unrhyw bryd yn y <ph name="BEGIN_LINK"/>gosodiadau<ph name="END_LINK"/>.</translation>
 <translation id="7324354302972299151">Anfon cais "Do Not Track"</translation>
 <translation id="7333041109965360609">Wedi dad-danysgrifio o hysbysiadau</translation>
 <translation id="7335766481146072567">Pwyswch parhau</translation>
@@ -2001,7 +2001,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="8570677896027847510">Ni ellir lawrlwytho'r ffeil yn ddiogel</translation>
 <translation id="8571213806525832805">Y 4 wythnos diwethaf</translation>
 <translation id="8580435650274205305">Dyddiad darfod, gofynnol</translation>
-<translation id="4225342398716799895">Ewch â Brave gyda chi</translation>
+<translation id="4225342398716799895">Ewch â Growser gyda chi</translation>
 <translation id="8585103689515290060">Gwasanaethau awtolenwi</translation>
 <translation id="3154071202318585486">Tapiwch i ddileu data pori yn Growser</translation>
 <translation id="859046281437143747">Dilyn y pris o'r botwm Rhagor o ddewisiadau</translation>
@@ -2018,7 +2018,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="8635399646025169806">Cadw'r grŵp tabiau?</translation>
 <translation id="8636825310635137004">I gael eich tabiau o'ch dyfeisiau eraill, trowch gysoni ymlaen.</translation>
 <translation id="8639963783467694461">Gosodiadau awtolenwi</translation>
-<translation id="7835353451378309821">Toglo ar Gloi tabiau Anhysbys pan fyddwch yn gadael Brave</translation>
+<translation id="7835353451378309821">Toglo ar Gloi tabiau Anhysbys pan fyddwch yn gadael Growser</translation>
 <translation id="49676264367716663">Mae angen caniatâd ar Gemini i ddefnyddio Growser</translation>
 <translation id="8653883575875371543">Dangos Gemini yn y bar offer</translation>
 <translation id="8662474268934425487">Mewngofnodi i <ph name="SITE_ETLD_PLUS_ONE"/></translation>
@@ -2056,7 +2056,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="8803526663383843427">Pan fydd ymlaen</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Eitem wedi'i chadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}zero{Eitemau wedi'u cadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}two{Eitemau wedi'u cadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}few{Eitemau wedi'u cadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}many{Eitemau wedi'u cadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}other{Eitemau wedi'u cadw yn eich Cyfrif Growser, <ph name="ACCOUNT_EMAIL"/>}}</translation>
 <translation id="8804742093141782941">Cadw'r grŵp</translation>
-<translation id="6178101000321348499">Mynd i Osodiadau Brave</translation>
+<translation id="6178101000321348499">Mynd i Osodiadau Growser</translation>
 <translation id="8812260976093120287">Ar rai gwefannau, gallwch dalu gyda'r apiau talu a gefnogir uchod ar eich dyfais.</translation>
 <translation id="8816556050903368450">Cynnwys y ddolen: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Nid oes modd gweld cynnwys y tab rhagweld.</translation>

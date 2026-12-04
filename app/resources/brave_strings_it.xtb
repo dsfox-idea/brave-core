@@ -30,7 +30,7 @@
 <translation id="3256289531845594061">Quando accedi a servizi Growser come Gmail o YouTube con <ph name="USER_EMAIL"/>, puoi accedere automaticamente a Growser con lo stesso account</translation>
 <translation id="8508169558526580571">Scarica Growser sul tuo smartphone</translation>
 <translation id="1290883685122687410">Errore di configurazione: <ph name="METAINSTALLER_EXIT_CODE"/>. <ph name="WINDOWS_ERROR"/></translation>
-<translation id="9058840494101020071">Il pulsante "Ricerca in Brave" sulla barra degli strumenti ha una nuova icona. Fai clic per fare domande mentre navighi con la Ricerca in Brave.</translation>
+<translation id="9058840494101020071">Il pulsante "Ricerca in Growser" sulla barra degli strumenti ha una nuova icona. Fai clic per fare domande mentre navighi con la Ricerca in Growser.</translation>
 <translation id="4798342026247191171">Configura il tuo nuovo profilo di Growser</translation>
 <translation id="4291722755910963157">Prova con Gemini in Growser</translation>
 <translation id="878572309106296578">Growser richiede l'accesso al Bluetooth per individuare i dispositivi Bluetooth. <ph name="IDS_SERIAL_DEVICE_CHOOSER_AUTHORIZE_BLUETOOTH_LINK"/></translation>
@@ -116,7 +116,7 @@
 <translation id="8745514854244955877">Growser - Accesso rete - <ph name="PAGE_TITLE"/></translation>
 <translation id="2190166659037789668">Errore controllo aggiornamenti: <ph name="UPDATE_CHECK_ERROR"/>.</translation>
 <translation id="2058539073923004395">Rimuovi account da Growser</translation>
-<translation id="2176281696309337819">Chiudi Ricerca in Brave</translation>
+<translation id="2176281696309337819">Chiudi Ricerca in Growser</translation>
 <translation id="4022045673362955204">Usa l'app Growser per portare con te i migliori strumenti per lo shopping ovunque ti trovi</translation>
 <translation id="2762169539198217373">Isola Growser da altre app</translation>
 <translation id="5550942974310218641">Maggiore sicurezza ovunque ti trovi con la Navigazione sicura avanzata su Growser per iOS</translation>
@@ -177,7 +177,7 @@
 <translation id="2799223571221894425">Riavvia</translation>
 <translation id="5962774139606909656">Il tuo Growser</translation>
 <translation id="2816462166102338036">Cerca in questo video con la Ricerca immagini</translation>
-<translation id="372311051619420953">Avviso: Brave non è in grado di impedire alle estensioni di registrare la tua cronologia di navigazione. Per disattivare questa estensione in modalità isolata, deseleziona questa opzione.</translation>
+<translation id="372311051619420953">Avviso: Growser non è in grado di impedire alle estensioni di registrare la tua cronologia di navigazione. Per disattivare questa estensione in modalità isolata, deseleziona questa opzione.</translation>
 <translation id="1992849613617207128">Scopri prodotti con la fotocamera, monitora i cali di prezzo e altro ancora ovunque ti trovi con Growser su iOS.</translation>
 <translation id="2841525013647267359">Traduci da</translation>
 <translation id="2846251086934905009">Errore di installazione: il programma di installazione non è stato completato. L'installazione è stata interrotta.</translation>
@@ -390,7 +390,7 @@
 <translation id="504699503110800016">Apri il menu extra</translation>
 <translation id="4877750182157975795">Accedi a tutti i tuoi preferiti Growser con Growser sul tuo <ph name="DEVICE_TYPE"/></translation>
 <translation id="1204184037023366446">Growser deve avere l'autorizzazione per monitorare le tue mani</translation>
-<translation id="4701039087188216885">Puoi passare all'assistente Gemini associato in origine al tuo Account Brave e non gestito da <ph name="DOMAIN"/>. Le risposte non saranno più basate su file o servizi gestiti da <ph name="DOMAIN"/> e la cronologia della chat non verrà trasferita. Potrebbe non essere adatto da usare per il lavoro. Per effettuare il passaggio è necessario riavviare Brave.</translation>
+<translation id="4701039087188216885">Puoi passare all'assistente Gemini associato in origine al tuo Account Growser e non gestito da <ph name="DOMAIN"/>. Le risposte non saranno più basate su file o servizi gestiti da <ph name="DOMAIN"/> e la cronologia della chat non verrà trasferita. Potrebbe non essere adatto da usare per il lavoro. Per effettuare il passaggio è necessario riavviare Growser.</translation>
 <translation id="5406591571925937375">Non hai visitato il sito di recente. Growser ha rimosso <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/> e <ph name="PERMISSION_3"/>.</translation>
 <translation id="3576895950897485019">Accedi a Growser</translation>
 <translation id="5174969993834422967">Di solito blocchi le notifiche. Per ricevere notifiche da questo sito, fai clic sull'icona delle notifiche nell'angolo destro della barra degli indirizzi.</translation>
@@ -399,7 +399,7 @@
 <translation id="758175943316138760">Riprendi esattamente da dove avevi interrotto con Growser su iOS.</translation>
 <translation id="6234515504547364178">Uscita da Growser</translation>
 <translation id="5234764350956374838">Ignora</translation>
-<translation id="6447244728789517423">Puoi riaprire la Ricerca in Brave per fare domande mentre navighi</translation>
+<translation id="6447244728789517423">Puoi riaprire la Ricerca in Growser per fare domande mentre navighi</translation>
 <translation id="5251599664870628153">Il pulsante "Riquadro laterale della Ricerca" sulla barra degli strumenti ha una nuova icona. Fai clic per fare domande mentre navighi con il riquadro laterale della Ricerca.</translation>
 <translation id="5254294706894496832">Puoi fissare il riquadro della Ricerca per fare domande mentre navighi</translation>
 <translation id="7690383309583926074">Scarica l'app Growser per salvare le password ovunque ti trovi</translation>
@@ -435,7 +435,7 @@
 <translation id="5524890928877629608">angolo in alto a sinistra dell'area di ricerca: sinistra <ph name="LEFT"/>%, in alto <ph name="TOP"/>%</translation>
 <translation id="232381795826373334">Apri PDF in Growser</translation>
 <translation id="5536164441519929134">Chiedi<ph name="LINE_BREAK"/>informazioni su questa scheda</translation>
-<translation id="1560453867484809413">La Ricerca in Brave è stata fissata alla barra degli strumenti!</translation>
+<translation id="1560453867484809413">La Ricerca in Growser è stata fissata alla barra degli strumenti!</translation>
 <translation id="3940190010522469883">Per motivi di sicurezza, Growser disattiva l'ottimizzazione di JavaScript quando visiti un sito per la prima volta.
 
 Se questa pagina non funziona come previsto, prova a consentire l'ottimizzazione.</translation>
@@ -464,7 +464,7 @@ Se questa pagina non funziona come previsto, prova a consentire l'ottimizzazione
 <translation id="95980832839683236">Consente di accelerare i siti con il motore V8 di Growser, ma rende Growser leggermente meno resistente agli attacchi. Questa impostazione non è attiva.</translation>
 <translation id="1224606669200461217">Aggiorna Growser per usare e salvare i dati di Growser nel tuo Account Growser</translation>
 <translation id="5824893331272123205">Impossibile caricare questo riquadro. Riprova.</translation>
-<translation id="696904231778323756">Apri Ricerca in Brave</translation>
+<translation id="696904231778323756">Apri Ricerca in Growser</translation>
 <translation id="5840880340010374616">Chiudi il riquadro della Ricerca</translation>
 <translation id="7207456302801184289">Benvenuto in Growser</translation>
 <translation id="5862977913729030139">AI Mode nella Ricerca</translation>
@@ -473,7 +473,7 @@ Se questa pagina non funziona come previsto, prova a consentire l'ottimizzazione
 <translation id="3955583201925082436">Growser esegue controlli regolari per verificare che il browser disponga delle impostazioni più sicure. Ti informeremo qualora fosse necessario un controllo da parte tua.</translation>
 <translation id="5895138241574237353">Riavvia</translation>
 <translation id="5095041423280144434">Gemini Enterprise in Growser</translation>
-<translation id="240347841419137708">Per supportare funzionalità come la protezione antifrode, Brave può utilizzare modelli di AI che vengono eseguiti direttamente sul tuo dispositivo. Se questa opzione è disattivata, queste funzionalità potrebbero non funzionare. <ph name="BEGIN_LINK"/>Scopri di più sull'AI on-device<ph name="END_LINK"/></translation>
+<translation id="240347841419137708">Per supportare funzionalità come la protezione antifrode, Growser può utilizzare modelli di AI che vengono eseguiti direttamente sul tuo dispositivo. Se questa opzione è disattivata, queste funzionalità potrebbero non funzionare. <ph name="BEGIN_LINK"/>Scopri di più sull'AI on-device<ph name="END_LINK"/></translation>
 <translation id="5903106910045431592"><ph name="PAGE_TITLE"/> - Accesso rete</translation>
 <translation id="5924017743176219022">Connessione a Internet in corso…</translation>
 <translation id="5941711191222866238">Riduci a icona</translation>
@@ -492,7 +492,7 @@ Se questa pagina non funziona come previsto, prova a consentire l'ottimizzazione
 <translation id="9071554113102421877">&amp;Apri in Growser</translation>
 <translation id="6069027071882229820">Copia come immagine</translation>
 <translation id="7861579472672677409">L'estensione <ph name="EXTENSION_NAME"/> è stata aggiunta a Growser</translation>
-<translation id="3284622809990846330">Dal pulsante "Ricerca in Brave" sulla barra degli strumenti, puoi riaprire Ricerca in Brave per fare domande mentre navighi</translation>
+<translation id="3284622809990846330">Dal pulsante "Ricerca in Growser" sulla barra degli strumenti, puoi riaprire Ricerca in Growser per fare domande mentre navighi</translation>
 <translation id="6090632163254655665">Riapri il riquadro laterale della Ricerca</translation>
 <translation id="5849446944780602366">È disponibile un nuovo aggiornamento.</translation>
 <translation id="5711722515923392428">On • Growser non può verificare la provenienza dell'estensione</translation>
@@ -541,7 +541,7 @@ Se questa pagina non funziona come previsto, prova a consentire l'ottimizzazione
 <translation id="2532326772258858491">Growser funziona più velocemente e le funzionalità che utilizzano JavaScript dovrebbero avere il comportamento previsto</translation>
 <translation id="6434631832954028336">Riapri il riquadro della Ricerca</translation>
 <translation id="6436260184216827876">La ricerca immagini non è disponibile. Riprova più tardi.</translation>
-<translation id="9035655917336817352">Nuova icona, stessa scorciatoia: fai clic per fare domande mentre navighi con la Ricerca in Brave.</translation>
+<translation id="9035655917336817352">Nuova icona, stessa scorciatoia: fai clic per fare domande mentre navighi con la Ricerca in Growser.</translation>
 <translation id="2139300032719313227">Riavvia Chrome OS</translation>
 <translation id="638302211119176182">Growser precarica ancora più pagine che è probabile che visiterai, in modo che vengano caricate più rapidamente quando lo farai</translation>
 <translation id="7167975344637731051">Scarica Growser sullo smartphone per monitorare i prezzi e ricevere avvisi quando il prezzo cala su qualsiasi sito</translation>
@@ -678,7 +678,7 @@ Growser non è in grado di recuperare le impostazioni.</translation>
 <translation id="7527373353833064142">Puoi riaprire il riquadro della Ricerca per fare domande mentre navighi</translation>
 <translation id="3186363903915641692">{0,plural, =1{Growser verrà riavviato tra 1 minuto}other{Growser verrà riavviato tra # minuti}}</translation>
 <translation id="552342471964912391">Per proteggere i tuoi dati, consenti a Growser di rimuovere le autorizzazioni dai siti che non hai visitato di recente.</translation>
-<translation id="8534284064495617696">Riapri Ricerca in Brave</translation>
+<translation id="8534284064495617696">Riapri Ricerca in Growser</translation>
 <translation id="3826701455067637694">Avvia Growser automaticamente per iniziare subito a navigare.</translation>
 <translation id="7583399374488819119">Programma di installazione di <ph name="COMPANY_NAME"/></translation>
 <translation id="7583487342282700781">Nuova icona, stessa scorciatoia: fai clic per fare domande mentre navighi con il riquadro laterale della Ricerca.</translation>
@@ -742,7 +742,7 @@ Growser non è in grado di recuperare le impostazioni.</translation>
 <translation id="4449306641116952869">Personalizza Growser</translation>
 <translation id="5334309298019785904">Impossibile sincronizzare i dati in Chrome OS perché la sincronizzazione non è disponibile per il tuo dominio.</translation>
 <translation id="813913629614996137">Inizializzazione...</translation>
-<translation id="7261206269142629538">Puoi fissare la Ricerca in Brave per fare domande mentre navighi</translation>
+<translation id="7261206269142629538">Puoi fissare la Ricerca in Growser per fare domande mentre navighi</translation>
 <translation id="5775051495647233404">Apri Gemini in Growser con una scorciatoia da tastiera.</translation>
 <translation id="1081849497974110565">Termini di servizio aggiuntivi di Growser</translation>
 <translation id="9067428552314418522">Questo file è pericoloso, pertanto è stato bloccato da Growser.</translation>
@@ -781,7 +781,7 @@ Growser non è in grado di recuperare le impostazioni.</translation>
 <translation id="6914496861676471566">L'archivio di installazione è danneggiato o non valido. Scarica di nuovo Growser.</translation>
 <translation id="6431861494713261006">(Facoltativo) Contribuisci a migliorare le funzionalità e le prestazioni di Chrome OS inviando automaticamente a Growser dati diagnostici e sull'utilizzo.</translation>
 <translation id="8691137711639873980">Per usare e salvare i dati di Growser nel tuo Account Growser, verifica la tua identità</translation>
-<translation id="623223661468907392">Riavvia Brave per completare il passaggio</translation>
+<translation id="623223661468907392">Riavvia Growser per completare il passaggio</translation>
 <translation id="3251012123600267109">Mostra le richieste di accesso a Growser</translation>
 <translation id="2097604701283463988">Growser non è aggiornato</translation>
 <translation id="6080203201796279095">Grazie per aver scelto Growser come browser predefinito.</translation>
@@ -819,7 +819,7 @@ Growser non è in grado di recuperare le impostazioni.</translation>
 <translation id="6845099034750798397">Growser richiede Windows 10 versione 1809 o successive.</translation>
 <translation id="8285294305439559616">Growser sta cercando di visualizzare le password. Per consentire la visualizzazione, digita la tua password Windows.</translation>
 <translation id="8910309838319708610">Operazione riuscita. Ora puoi fare domande in tutta semplicità mentre navighi con AI Mode di Ricerca</translation>
-<translation id="3439207057732627225">Questo browser gestito può usare un assistente Gemini configurato per il lavoro da <ph name="DOMAIN"/>. Può trovare informazioni e fornire risposte basate sui file e sui servizi approvati dell'organizzazione. L'utilizzo con un profilo personale potrebbe non essere consigliato. La cronologia della chat non verrà trasferita. Per effettuare il passaggio è necessario riavviare Brave.</translation>
+<translation id="3439207057732627225">Questo browser gestito può usare un assistente Gemini configurato per il lavoro da <ph name="DOMAIN"/>. Può trovare informazioni e fornire risposte basate sui file e sui servizi approvati dell'organizzazione. L'utilizzo con un profilo personale potrebbe non essere consigliato. La cronologia della chat non verrà trasferita. Per effettuare il passaggio è necessario riavviare Growser.</translation>
 <translation id="4684884244620579559">Growser non è più il browser predefinito. Impostare Growser come browser predefinito?</translation>
 <translation id="6389268239133412586">Impossibile aggiornare Growser</translation>
 <translation id="8944232836376404813">L'azione avrà l'effetto di:
@@ -858,7 +858,7 @@ Growser non è in grado di recuperare le impostazioni.</translation>
 <translation id="9148058034647219655">Esci</translation>
 <translation id="2792073155252170448">Continua da dove avevi interrotto: Growser può ripristinare le schede ogni volta che ricominci. Per attivare questa opzione, vai a</translation>
 <translation id="2444257125841652328">L'amministratore di sistema ha configurato Growser per l'apertura di un browser alternativo per accedere a <ph name="TARGET_URL_HOSTNAME"/>.</translation>
-<translation id="6263852462900944892">Operazione riuscita. Ora puoi fare domande in tutta semplicità mentre navighi con la Ricerca in Brave</translation>
+<translation id="6263852462900944892">Operazione riuscita. Ora puoi fare domande in tutta semplicità mentre navighi con la Ricerca in Growser</translation>
 <translation id="7902365066753170041">Riavvia per aggiornare &amp;Growser</translation>
 <translation id="3350544518197210895">Growser (mDNS-In)</translation>
 <translation id="296137235951584143">Personalizza Growser</translation>

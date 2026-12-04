@@ -3,7 +3,7 @@
 <translationbundle lang="lo">
 <translation id="1008557486741366299">ບໍ່ແມ່ນດຽວນີ້</translation>
 <translation id="100957008357583611">ໃຊ້ສະຖານທີ່ຂອງທ່ານບໍ?</translation>
-<translation id="4219442846556500284">ບັນຊີ Brave ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
+<translation id="4219442846556500284">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="1010200102790553230">ໂຫຼດໜ້າໃນພາຍຫຼັງ</translation>
 <translation id="1010225406377140704">ຕິດຕໍ່ຜູ້ສົ່ງເພື່ອຂໍລິ້ງໃໝ່</translation>
 <translation id="1011206368273183593">ກຳລັງກະກຽມໄຟລ໌</translation>
@@ -820,7 +820,7 @@
 <translation id="2356941001189392209">ລາຍຊື່ URL ທີ່ຈຳກັດໄວ້ຂອງໜ້າເວັບທີ່ທ່ານເຂົ້າເບິ່ງເຊິ່ງໃຊ້ເຫດການເທັກໂນໂລຢີແບບເກົ່າ</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{ຈະແບ່ງປັນ 1 ແຖບ}other{ຈະແບ່ງປັນ {NUM_TABS} ແຖບ}}</translation>
 <translation id="2357481397660644965">ອຸປະກອນຂອງທ່ານຖືກຈັດການໂດຍ <ph name="DEVICE_MANAGER"/> ແລະ ບັນຊີຂອງທ່ານຖືກຈັດການໂດຍ <ph name="ACCOUNT_MANAGER"/>.</translation>
-<translation id="3873386935291974050">ເບິ່ງຄຳຕອບຈາກການຊອກຫາດ້ວຍ Brave AI ຂອງທ່ານໃນແຖບນີ້</translation>
+<translation id="3873386935291974050">ເບິ່ງຄຳຕອບຈາກການຊອກຫາດ້ວຍ Growser AI ຂອງທ່ານໃນແຖບນີ້</translation>
 <translation id="2359629602545592467">ຫຼາຍສະກຸນເງິນ</translation>
 <translation id="2359808026110333948">ສືບຕໍ່</translation>
 <translation id="236000571258713023">ພາຫະນະ</translation>
@@ -1266,7 +1266,7 @@
 <translation id="3141337053413339205">ປ່ຽນເປັນແຖບນີ້.</translation>
 <translation id="3144458715650412431">ນຳໃຊ້ນະໂຍບາຍທົດສອບແລ້ວ. ກວດສອບ ແລະ ຣີເຊັດໄດ້ຢູ່ chrome://policy/test. ນະໂຍບາຍຂອງຜູ້ເບິ່ງແຍງຈະບໍ່ຖືກນຳໃຊ້.</translation>
 <translation id="3145945101586104090">ຖອດລະຫັດການຕອບກັບບໍ່ສໍາເລັດ</translation>
-<translation id="479428530563775053">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Brave. ທ່ານສາມາດຄວບຄຸມ <ph name="HOW_INFO_IS_USED_LINK"/> ໄດ້ໃນການຕັ້ງຄ່າປີ້ສ່ວນຕົວຂອງທ່ານສຳລັບ <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Growser. ທ່ານສາມາດຄວບຄຸມ <ph name="HOW_INFO_IS_USED_LINK"/> ໄດ້ໃນການຕັ້ງຄ່າປີ້ສ່ວນຕົວຂອງທ່ານສຳລັບ <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">ເຊີບເວີຜິດພາດຊົ່ວຄາວ</translation>
 <translation id="6312561205154152917">ປຸ່ມສ້າງຊີດ, ເປີດນຳໃຊ້ເພື່ອສ້າງ Growser Sheet ໃໝ່ຢ່າງວ່ອງໄວ</translation>
 <translation id="3154506275960390542">ໜ້ານີ້ຮວມມີແບບຟອມທີ່ອາດຈະບໍ່ສົ່ງຢ່າງປອດໄພ. ຂໍ້ມູນທີ່ທ່ານສົ່ງສາມາດຖືກເບິ່ງໂດຍຄົນອື່ນໃນຂະນະທີ່ສົ່ງ ຫຼື ສາມາດຖືກປ່ຽນແປງໄດ້ໂດຍຜູ້ໂຈມຕີເພື່ອປ່ຽນສິ່ງທີ່ເຊີບເວີຈະໄດ້ຮັບ.</translation>
@@ -2041,7 +2041,7 @@
 <translation id="4412377069090572315">ຄຳເຫັນຈາກຜູ້ອື່ນ</translation>
 <translation id="4414515549596849729">ຄຸກກີ້ ແລະ ຂໍ້ມູນເວັບໄຊ</translation>
 <translation id="4415156962929755728">ພລາສຕິກ (ມັນວາວຫຼາຍ)</translation>
-<translation id="5749788945734786627">ຈັດການບັນຊີ Brave ຂອງທ່ານ</translation>
+<translation id="5749788945734786627">ຈັດການບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="4415426530740016218">ທີ່ຢູ່ບ່ອນຮັບເຄື່ອງ</translation>
 <translation id="4415748029120993980">SECG elliptic curve secp384r1 (aka NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2400,7 +2400,7 @@
 <translation id="5026121202864677765">ຂຽນຈົດໝາຍສະໝັກວຽກຂອງຂ້ອຍ</translation>
 <translation id="5030338702439866405">ອອກໃຫ້ໂດຍ</translation>
 <translation id="503069730517007720">ຈຳເປັນຕ້ອງມີໃບຮັບຮອງພື້ນຖານສຳລັບ <ph name="SOFTWARE_NAME"/> ແຕ່ຍັງບໍ່ໄດ້ຕິດຕັ້ງເທື່ອ. ຜູ້ເບິ່ງແຍງລະບົບເຄືອຂ່າຍຂອງທ່ານຄວນກວດເບິ່ງຄຳແນະນຳການກຳນົດຄ່າສຳລັບ <ph name="SOFTWARE_NAME"/> ເພື່ອແກ້ໄຂບັນຫານີ້. <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> ສາມາດໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Brave ເພື່ອເຂົ້າສູ່ລະບົບໃຫ້ທ່ານໄດ້. <ph name="BEGIN_LINK"/>ສຶກສາວິທີທີ່ <ph name="ACTOR_NAME"/> ຈັດການຂໍ້ມູນຂອງທ່ານ<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> ສາມາດໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Growser ເພື່ອເຂົ້າສູ່ລະບົບໃຫ້ທ່ານໄດ້. <ph name="BEGIN_LINK"/>ສຶກສາວິທີທີ່ <ph name="ACTOR_NAME"/> ຈັດການຂໍ້ມູນຂອງທ່ານ<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">ບັນທຶກ KTN ໄວ້ໃນ Google Wallet ຢ່າງປອດໄພ</translation>
 <translation id="503498442187459473"><ph name="HOST"/> ຕ້ອງການໃຊ້ໂທລະສັບ ແລະ ໄມໂຄຣໂຟນຂອງທ່ານ</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3161,7 +3161,7 @@
 <translation id="6322182122604171028">ບໍ່ສາມາດໃຊ້ Windows Hello ໄດ້</translation>
 <translation id="5267531627648004734">ເອົາ​ອອກ​ໄປຈາກ Growser</translation>
 <translation id="7962450223988560278">ຕັ້ງ Growser ເປັນໂປຣແກຣມທ່ອງເວັບເລີ່ມຕົ້ນຂອງລະບົບໃນການຕັ້ງຄ່າ iOS</translation>
-<translation id="2003659438159182882">ວິທີທີ່ພວກເຮົາໃຊ້ຂໍ້ມູນນີ້ໃນ Brave</translation>
+<translation id="2003659438159182882">ວິທີທີ່ພວກເຮົາໃຊ້ຂໍ້ມູນນີ້ໃນ Growser</translation>
 <translation id="6328639280570009161">ລອງປິດໃຊ້ງານການເດົາເຄືອຂ່າຍ</translation>
 <translation id="2992154309947281535">ເພື່ອຕື່ມຂໍ້ມູນຂອງທ່ານໂດຍອັດຕະໂນມັດ, ໃຫ້ເປີດ "ໃຊ້ປີ້ໃນ Growser" ໃນການຕັ້ງຄ່າ Wallet</translation>
 <translation id="6329815962353376655">&lt;ພິມຄຳຖາມ&gt;</translation>
@@ -4238,7 +4238,7 @@
 <translation id="8163468049564974856">ເປີດໃຊ້ການຕື່ມຂໍ້ມູນອັດຕະໂນມັດເພື່ອຈ່າຍເງິນອອນລາຍຢ່າງປອດໄພ. ລາຍລະອຽດບັດຂອງທ່ານຈະຖືກເຂົ້າລະຫັດໄວ້ໃນ Google Wallet.</translation>
 <translation id="8163866351304776260">ເຈາະຮູຢູ່ເບື້ອງຍ້າຍສີ່ຮູ</translation>
 <translation id="8164078261547504572">ຕ້ອງການໃຫ້ສົ່ງອີເມວບອກເມື່ອຫຼຸດລາຄາບໍ?</translation>
-<translation id="8421788092011022584">ບັນຊີ Brave ຂອງທ່ານອາດມີ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
+<translation id="8421788092011022584">ບັນຊີ Growser ຂອງທ່ານອາດມີ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="8169175551046720804">ບໍ່ສາມາດຕັ້ງຄ່າລະຫັດ "<ph name="DATA_CONTROLS_KEYS"/>" ໃນວັດຈະນານຸກົມດຽວກັນໄດ້</translation>
 <translation id="8172809706700703589">ສ້າງລາຍຊື່ສິ່ງທີ່ຕ້ອງກຽມສຳລັບການເດີນທາງຂອງຂ້ອຍ</translation>
 <translation id="8174047975335711832">ຂໍ້​ມູນ​ອຸ​ປະ​ກອນ</translation>
@@ -4651,7 +4651,7 @@
 <translation id="8903998444169664879">ຢັ້ງຢືນວ່າແມ່ນທ່ານເພື່ອປ່ຽນການຕັ້ງຄ່າການຈ່າຍເງິນຂອງທ່ານ</translation>
 <translation id="890493561996401738">ລຶບປຸ່ມການແນະນຳອອກ, ກົດ Enter ເພື່ອລຶບອອກ, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">8 x 10 ນິ້ວ</translation>
-<translation id="2684652081942622950">ບັນຊີ Brave</translation>
+<translation id="2684652081942622950">ບັນຊີ Growser</translation>
 <translation id="8918062451146297192">CVC ສຳລັບບັດສະເໝືອນ</translation>
 <translation id="8919895429178014996">ເຊື່ອງລາຍການທັງໝົດ</translation>
 <translation id="8919989290032064330">ຢັ້ງຢືນຕົວຕົນຂອງທ່ານເພື່ອຕື່ມຂໍ້ມູນວິທີການຈ່າຍເງິນອັດຕະໂນມັດບໍ?</translation>
@@ -4885,7 +4885,7 @@
     &lt;li&gt;ລອງຖອນຕິດຕັ້ງ ຫຼື ປິດນຳໃຊ້ "<ph name="SOFTWARE_NAME"/>"&lt;/li&gt;
     &lt;li&gt;ລອງເຊື່ອມຕໍ່ກັບເຄືອຂ່າຍອື່ນ&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">ບັນຊີ Brave ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: ການເຂົ້າເບິ່ງຈາກການທ່ອງເວັບອັດຕະໂນມັດໃນ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
+<translation id="380608508438735510">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: ການເຂົ້າເບິ່ງຈາກການທ່ອງເວັບອັດຕະໂນມັດໃນ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">ເພີ່ມ IBAN</translation>
 <translation id="995782501881226248">YouTube</translation>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 Sekme}other{<ph name="GROUP_TITLE"/> - # Sekme}}</translation>
 <translation id="1082214733466244292">Yöneticiniz bu cihazın bazı işlevlerini engelledi</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/>, Growser ayarlarınızı orijinal varsayılan değerlerine geri yüklemek istiyor. Bu işlem ana sayfanızı, yeni sekme sayfanızı ve arama motorunuzu sıfırlayacak, uzantılarınızı devre dışı bırakacak ve tüm sekmelerinizin sabitlemesini kaldıracaktır. Ayrıca çerezler, içerik ve site verileri gibi geçici ve önbelleğe alınmış diğer veriler temizlenecektir.</translation>
-<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Brave Cüzdan'ı ziyaret edin</translation>
+<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
 <translation id="1082725763867769612">Çevrimdışı dosyalar</translation>
 <translation id="1083050113196701330">Güncelleme kontrolü başarıyla tamamlandı. Kullanılabilir güncelleme yoktu</translation>
 <translation id="7867676784813107552">Growser Panelleri</translation>
@@ -273,7 +273,7 @@
 <translation id="121586831132481915">Otomatik genişleyen sekmeleri devre dışı bırak</translation>
 <translation id="1216542092748365687">Parmak izini kaldır</translation>
 <translation id="1216628023580643945">Becerinize bir ad verin</translation>
-<translation id="6447656469576680297">Brave'da Gemini'ı kullanmaya devam edebilirsiniz ancak artık kuruluşunuz tarafından yönetilen bilgileri bulup kaynak olarak gösteremez. Sohbet geçmişiniz aktarılamayabilir.</translation>
+<translation id="6447656469576680297">Growser'da Gemini'ı kullanmaya devam edebilirsiniz ancak artık kuruluşunuz tarafından yönetilen bilgileri bulup kaynak olarak gösteremez. Sohbet geçmişiniz aktarılamayabilir.</translation>
 <translation id="1216891999012841486">Güncelleme hatalarını düzeltme hakkında daha fazla bilgi</translation>
 <translation id="1217117837721346030">Şüpheli dosyayı indir</translation>
 <translation id="1217437913373100941"><ph name="GROUP_NAME"/> grubunda yeni sekme</translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">Arama hizmetleri ile Google Drive gibi Growser Workspace uygulamaları arasındaki bağlantıyı yönetin</translation>
 <translation id="1274997165432133392">Çerezler ve diğer site verileri</translation>
 <translation id="1277020343994096713">Şu anki PIN kodunuzdan farklı yeni bir PIN oluşturun</translation>
-<translation id="8544788888447489940">Brave Şifre Yöneticisi'nde görüntüleyin</translation>
+<translation id="8544788888447489940">Growser Şifre Yöneticisi'nde görüntüleyin</translation>
 <translation id="1279024913354609713">İzin Verme</translation>
 <translation id="127946606521051357">Yakındaki bir cihaz içerik paylaşıyor</translation>
 <translation id="1280332775949918163">Pencereyi tuttur</translation>
@@ -811,7 +811,7 @@
 <translation id="1703666494654169921">Sitelerin sanal gerçeklik cihazlarını veya verileri kullanmasına izin verme</translation>
 <translation id="1704097193565924901">Büyük Harf Kullan</translation>
 <translation id="1704230497453185209">Sitelerin ses çalmasına izin verme</translation>
-<translation id="127406386923401584">Gemini ile sohbetleriniz ya da <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace verileriniz<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> incelenmez veya üretken yapay zeka modellerini eğitmek için kullanılmaz. Gemini bir yapay zeka modeli olduğu için hata yapabilir.</translation>
+<translation id="127406386923401584">Gemini ile sohbetleriniz ya da <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace verileriniz<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> incelenmez veya üretken yapay zeka modellerini eğitmek için kullanılmaz. Gemini bir yapay zeka modeli olduğu için hata yapabilir.</translation>
 <translation id="2330259386430751078">Yukarıda dahil etmeyi seçtiğiniz tüm bilgilere ek olarak Growser sürümünüz, işletim sisteminizin sürümü, Growser Cast ayarlarınız, yansıtma performansı istatistikleriniz ve iletişim kanalı teşhis günlükleriniz gönderilecektir. Bu geri bildirim, sorunları teşhis etmek ve özelliği iyileştirmeye yardımcı olmak için kullanılacaktır. Gönderdiğiniz tüm kişisel bilgiler, ister açıkça ister kazayla belirtilmiş olsun, gizlilik politikalarımıza uygun olarak korunacaktır. Bu geri bildirimi göndererek, Growser'ın, sağladığınız geri bildirimi herhangi bir Growser ürününü veya hizmetini iyileştirmek amacıyla kullanabileceğini kabul etmiş olursunuz.</translation>
 <translation id="170825127491242914">Bulut depolama alanına kaydet</translation>
 <translation id="1708291623166985230">Hotspot devre dışı bırakıldı</translation>
@@ -998,7 +998,7 @@
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> cihazınız güncel</translation>
 <translation id="5369933703006241908">Şifre değiştirme işlemi sırasında, şifre sayfalarındaki içerikler ve ilgili bilgiler Growser'a gönderilir ve bu özelliğin kalitesini artırmak için gerçek kişiler tarafından incelenebilir</translation>
 <translation id="1873513359268939357">Outlook Takvim</translation>
-<translation id="2304359980991516846">Kuruluşunuz politikaları güncellediği için Brave'da Gemini Enterprise'ı kullanmaya devam etmek için Brave'u yeniden başlatmanız gerekiyor</translation>
+<translation id="2304359980991516846">Kuruluşunuz politikaları güncellediği için Growser'da Gemini Enterprise'ı kullanmaya devam etmek için Growser'u yeniden başlatmanız gerekiyor</translation>
 <translation id="1873920700418191231"><ph name="WEBSITE"/> sitesine tekrar izin verin</translation>
 <translation id="1874248162548993294">Her reklamı göstermesine izin verilenler</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Sekmeyi başka bir pencereye taşı}other{Sekmeleri başka bir pencereye taşı}}</translation>
@@ -1883,7 +1883,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2642206811783203764">Her zaman açık <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Growser, şifrelerinizden birinin herkese açık bir veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa şifrenizi sizin için değiştirmeyi önerebilir</translation>
 <translation id="2643698698624765890">Pencere menüsünden Uzantılar'ı tıklayarak uzantılarınızı yönetin.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Sekmeler, daha alakalı yanıtlar vermek için paylaşılır.<ph name="END_BOLD"/> Brave, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Sekmeler, daha alakalı yanıtlar vermek için paylaşılır.<ph name="END_BOLD"/> Growser, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
 <translation id="2643967675101729581">Bitiş Tarihi:</translation>
 <translation id="2645047101481282803">Cihazınız <ph name="PROFILE_NAME"/> tarafından yönetiliyor</translation>
 <translation id="2645388244376970260">Bu sekme <ph name="DEVICE_NAME"/> adlı cihazda yayınlanıyor</translation>
@@ -2063,7 +2063,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Tamam</translation>
-<translation id="7371375370368819746">Sekmeler, daha alakalı yanıtlar vermek için paylaşılır. Brave, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz. Kuruluş verilerinizin gizliliği ve güvenliği sağlanır. Üretken yapay zeka modellerini daha iyi hale getirmek için kullanılmaz.</translation>
+<translation id="7371375370368819746">Sekmeler, daha alakalı yanıtlar vermek için paylaşılır. Growser, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz. Kuruluş verilerinizin gizliliği ve güvenliği sağlanır. Üretken yapay zeka modellerini daha iyi hale getirmek için kullanılmaz.</translation>
 <translation id="2790112944253231361">Bu sekme değiştirildi</translation>
 <translation id="2791529110887957050">Linux'u kaldır</translation>
 <translation id="8362529892310367860">Telefonunuzda son kullandığınız Growser sekmelerini görmek için Growser Senkronizasyonu'nu açın</translation>
@@ -2569,7 +2569,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="3223531857777746191">Sıfırlama Düğmesi</translation>
 <translation id="8378133444807140108">Growser yalnızca sizin görebildiğiniz şeyleri görür</translation>
 <translation id="3225084153129302039">Varsayılan mor avatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Sekmeler, daha alakalı yanıtlar vermek için paylaşılır.<ph name="END_BOLD_1"/> Brave, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz. <ph name="BEGIN_BOLD_2"/>Kuruluş verilerinizin gizliliği ve güvenliği sağlanır.<ph name="END_BOLD_2"/> Üretken yapay zeka modellerini daha iyi hale getirmek için kullanılmaz.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Sekmeler, daha alakalı yanıtlar vermek için paylaşılır.<ph name="END_BOLD_1"/> Growser, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz. <ph name="BEGIN_BOLD_2"/>Kuruluş verilerinizin gizliliği ve güvenliği sağlanır.<ph name="END_BOLD_2"/> Üretken yapay zeka modellerini daha iyi hale getirmek için kullanılmaz.</translation>
 <translation id="3226249862705569834">Kullanılan sensörler</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Yama uygulanıyor</translation>
@@ -2577,7 +2577,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="3229254977651514276">Tarihi kontrol edin</translation>
 <translation id="3230539834943294477">Yardım makalelerini görüntüleyin veya cihaz desteği alın</translation>
 <translation id="3232168089952388105">Cihazınızla ilgili bilgiler paylaşılsın mı?</translation>
-<translation id="3490712790020660520">Brave becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. Gemini Enterprise uygulamasında beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
+<translation id="3490712790020660520">Growser becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. Gemini Enterprise uygulamasında beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
 <translation id="323251815203765852">Yaratıcı</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/> öğesini düzenleme veya silmeyle ilgili diğer seçenekler</translation>
 <translation id="3232754137068452469">Web Uygulaması</translation>
@@ -2776,7 +2776,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="3402255108239926910">Avatar seçin</translation>
 <translation id="3402276740728396499">Yığın Olarak Göster</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. <ph name="BEGIN_LINK"/>Gemini Enterprise uygulamasında<ph name="END_LINK"/> beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
+<translation id="8464186600946423034">Growser becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. <ph name="BEGIN_LINK"/>Gemini Enterprise uygulamasında<ph name="END_LINK"/> beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
 <translation id="3404065873681873169">Bu site için hiç şifre kaydedilmedi</translation>
 <translation id="3405664148539009465">Yazı tiplerini özelleştir</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3218,7 +3218,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="3748424433435232460">Bu hesaba ait bir şifre bu cihazda zaten depolanıyor</translation>
 <translation id="3748466028423001972">Alt görünümle değiştir</translation>
 <translation id="3748706263662799310">Hata bildir</translation>
-<translation id="7788008975628811486">Bulunduğunuz sayfanın içeriği, URL'si ve vurgulanan metin, açıklama oluşturmak için Brave'a gönderilir</translation>
+<translation id="7788008975628811486">Bulunduğunuz sayfanın içeriği, URL'si ve vurgulanan metin, açıklama oluşturmak için Growser'a gönderilir</translation>
 <translation id="3752115502500640407"><ph name="WEBSITE"/> şifrenizin bir kopyasını paylaşın</translation>
 <translation id="3753412199586870466">Yan paneli aç</translation>
 <translation id="3753585830134123417">Sol taraftaki pencereler yeniden boyutlandırıldı</translation>
@@ -3711,7 +3711,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="4193575319002689239">Kartları göster</translation>
 <translation id="4195643157523330669">Yeni sekmede aç</translation>
 <translation id="4195814663415092787">Kaldığım yerden devam et</translation>
-<translation id="8801577255132169925">Gemini ile sohbetleriniz ya da <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace verileriniz<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> incelenmez veya üretken yapay zeka modellerini eğitmek için kullanılmaz. Gemini bir yapay zeka modeli olduğu için hata yapabilir. Bazı içerikler herkese uygun olmayabilir.</translation>
+<translation id="8801577255132169925">Gemini ile sohbetleriniz ya da <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace verileriniz<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> incelenmez veya üretken yapay zeka modellerini eğitmek için kullanılmaz. Gemini bir yapay zeka modeli olduğu için hata yapabilir. Bazı içerikler herkese uygun olmayabilir.</translation>
 <translation id="4198268995694216131">Ek siteler</translation>
 <translation id="4200609364258658652">Video karesini kop&amp;yala</translation>
 <translation id="4200689466366162458">Özel kelimeler</translation>
@@ -4041,7 +4041,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="4481467543947557978">hizmet çalışanı</translation>
 <translation id="4482990632723642375">Son Kapatılan Sekme</translation>
 <translation id="4486333480498805415">Konum doğruluğu</translation>
-<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Brave Cüzdan'ı ziyaret edin</translation>
+<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
 <translation id="4488257340342212116">Kameranızı kullanmasına izin verilenler</translation>
 <translation id="4490798467014431984">Bu sitede uzantılara izin verilmiyor</translation>
 <translation id="3966104135245031874">Senkronize edilen şifreleri Growser Hesabınızla şifreleyin</translation>
@@ -5862,7 +5862,7 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
 <translation id="6135826623269483856">Tüm ekranlarınızda pencereleri yönetmesine izin verilmeyenler</translation>
 <translation id="6136287496450963112">Güvenlik anahtarınız PIN ile korunmuyor. Parmak izlerini yönetmek için önce PIN oluşturun.</translation>
 <translation id="6136637346277431354">Sekme ve daha fazlasını ekleyin</translation>
-<translation id="94176528424013246">Kuruluşunuzun politikaları nedeniyle Brave'da Gemini Enterprise kullanılamıyor.</translation>
+<translation id="94176528424013246">Kuruluşunuzun politikaları nedeniyle Growser'da Gemini Enterprise kullanılamıyor.</translation>
 <translation id="6140948187512243695">Ayrıntıları göster</translation>
 <translation id="6141988275892716286">İndirme işlemini onaylayın</translation>
 <translation id="6142784636114866877">Sekmeleri Genişlet (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6903,7 +6903,7 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="7015135594296285641">Uzantılara izin ver</translation>
 <translation id="7017219178341817193">Yeni sayfa ekle</translation>
 <translation id="7017354871202642555">Pencere ayarlandıktan sonra mod ayarlanamaz.</translation>
-<translation id="970734504203886564">Geçiş yapmak için Brave'un yeniden başlatılması gerekir.</translation>
+<translation id="970734504203886564">Geçiş yapmak için Growser'un yeniden başlatılması gerekir.</translation>
 <translation id="7020810150082302220">Varsayılan tarayıcınız değiştirildi</translation>
 <translation id="7020961208013161090">Uzantılar ve beceriler</translation>
 <translation id="7021524108486027008">Araçları, düzenleyicileri ve entegre geliştirme ortamlarını (IDE), <ph name="DEVICE_TYPE"/> cihazınızda kuruluşunuz tarafından yönetilen bir ortamda çalıştırın.</translation>
@@ -7872,7 +7872,7 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP 
 <translation id="7876243839304621966">Tümünü kaldır</translation>
 <translation id="7877212753140190672">Bu görsel hakkında soru sorun</translation>
 <translation id="7877451762676714207">Bilinmeyen sunucu hatası. Lütfen tekrar deneyin veya sunucu yöneticinize başvurun.</translation>
-<translation id="175938609412326877">Gemini Enterprise, Brave'da Gemini için kullanılamıyor</translation>
+<translation id="175938609412326877">Gemini Enterprise, Growser'da Gemini için kullanılamıyor</translation>
 <translation id="7879172417209159252">Uzantı kullanılamıyor</translation>
 <translation id="7879631849810108578">Kısayol ayarlandı: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Yeniden başlattığınızda yerel veriler silinir</translation>
@@ -7998,7 +7998,7 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP 
 <translation id="797394244396603170">Dosya paylaşmak için kullanmak istediğiniz cihazı seçin</translation>
 <translation id="7974713334845253259">Varsayılan renk</translation>
 <translation id="7977029776654598145">Kullanıldığı zaman</translation>
-<translation id="2029785730697769117">Sekmeler, daha alakalı yanıtlar vermek için paylaşılır. Brave, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
+<translation id="2029785730697769117">Sekmeler, daha alakalı yanıtlar vermek için paylaşılır. Growser, paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
 <translation id="7978412674231730200">Özel anahtar</translation>
 <translation id="6417033266065686942">Bu işlem Growser hesaplarınızın oturumunu kapatacak. Yer işaretleriniz, şifreleriniz ve diğer içerikler artık senkronize edilmeyecek.</translation>
 <translation id="7980066177668669492">Base64 kodlu ASCII, birden fazla sertifika</translation>
@@ -8097,7 +8097,7 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
 <translation id="8050191834453426339">Tekrar doğrulayın</translation>
 <translation id="8051193500142930381">Kameranın kullanılmasını gerektiren özellikler çalışmaz</translation>
 <translation id="8052218774860457016">Tarayıcı senkronizasyonunu yönetme</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Brave Şartları<ph name="END_LINK1"/> ve <ph name="BEGIN_LINK2"/>Gemini Uygulamaları Gizlilik Uyarısı<ph name="END_LINK2"/> geçerlidir.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Growser Şartları<ph name="END_LINK1"/> ve <ph name="BEGIN_LINK2"/>Gemini Uygulamaları Gizlilik Uyarısı<ph name="END_LINK2"/> geçerlidir.</translation>
 <translation id="8052898407431791827">Panoya kopyalandı</translation>
 <translation id="8052944601017749068"><ph name="CERT_GROUP"/> veritabanına aktar</translation>
 <translation id="8053390638574070785">Bu Sayfayı Tekrar Yükle</translation>

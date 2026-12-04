@@ -273,7 +273,7 @@ Du kan til enhver tid tjekke dine adgangskoder i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="121586831132481915">Deaktiver automatisk udvidelse af faner</translation>
 <translation id="1216542092748365687">Fjern fingeraftryk</translation>
 <translation id="1216628023580643945">Navngiv din færdighed</translation>
-<translation id="6447656469576680297">Du kan fortsætte med at bruge Gemini i Brave, men den vil ikke længere finde eller henvise til oplysninger, der administreres af din organisation. Din chathistorik overføres muligvis ikke.</translation>
+<translation id="6447656469576680297">Du kan fortsætte med at bruge Gemini i Growser, men den vil ikke længere finde eller henvise til oplysninger, der administreres af din organisation. Din chathistorik overføres muligvis ikke.</translation>
 <translation id="1216891999012841486">Få flere oplysninger om, hvordan du løser opdateringsproblemer</translation>
 <translation id="1217117837721346030">Download mistænkelig fil</translation>
 <translation id="1217437913373100941">Ny fane i <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Du kan til enhver tid tjekke dine adgangskoder i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="7823526956728613125">Administrer tilknytningen mellem søgetjenester og Growser Workspace-apps, f.eks. Growser Drev</translation>
 <translation id="1274997165432133392">Cookies og andre websitedata</translation>
 <translation id="1277020343994096713">Opret en ny pinkode, der er en anden end din nuværende pinkode</translation>
-<translation id="8544788888447489940">Se i Brave Adgangskodeadministrator</translation>
+<translation id="8544788888447489940">Se i Growser Adgangskodeadministrator</translation>
 <translation id="1279024913354609713">Tillad ikke</translation>
 <translation id="127946606521051357">En enhed i nærheden deler indhold</translation>
 <translation id="1280332775949918163">Inddel vindue</translation>
@@ -812,7 +812,7 @@ Du kan til enhver tid tjekke dine adgangskoder i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1703666494654169921">Tillad ikke, at websites bruger virtual reality-enheder eller -data</translation>
 <translation id="1704097193565924901">Anvend stort begyndelsesbogstav</translation>
 <translation id="1704230497453185209">Tillad ikke, at websites afspiller lyd</translation>
-<translation id="127406386923401584">Hverken dine samtaler med Gemini eller dine <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> bliver gennemgået eller anvendt til at træne generative AI-modeller. Gemini er et AI-produkt og kan begå fejl.</translation>
+<translation id="127406386923401584">Hverken dine samtaler med Gemini eller dine <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> bliver gennemgået eller anvendt til at træne generative AI-modeller. Gemini er et AI-produkt og kan begå fejl.</translation>
 <translation id="2330259386430751078">Din Growser-version, version af operativsystemet, dine valgmuligheder for Growser Cast-udvidelsen,
     din effektivitetsstatistik for spejling og diagnostiske
     logger for kommunikationskanaler bliver indsendt sammen med eventuelle oplysninger,
@@ -1009,7 +1009,7 @@ Du kan til enhver tid tjekke dine adgangskoder i <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1871615898038944731">Din <ph name="DEVICE_TYPE"/> er opdateret</translation>
 <translation id="5369933703006241908">Under ændringen af adgangskoden sendes indhold fra adgangskodesider og relaterede oplysninger til Growser, og det kan blive gennemgået af menneskelige kontrollanter med henblik på at forbedre kvaliteten af denne funktion</translation>
 <translation id="1873513359268939357">Outlook-kalender</translation>
-<translation id="2304359980991516846">Din organisation har opdateret politikkerne og kræver, at du genstarter Brave for at fortsætte med at bruge Gemini Enterprise i Brave</translation>
+<translation id="2304359980991516846">Din organisation har opdateret politikkerne og kræver, at du genstarter Growser for at fortsætte med at bruge Gemini Enterprise i Growser</translation>
 <translation id="1873920700418191231">Giv tilladelser igen for <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Har tilladelse til at vise alle annoncer</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Flyt fanen til et andet vindue}one{Flyt fanen til et andet vindue}other{Flyt fanerne til et andet vindue}}</translation>
@@ -1897,7 +1897,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="2642206811783203764">Altid på <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Hvis Growser registrerer, at én af dine adgangskoder er blevet offentligt tilgængelig i forbindelse med et brud på datasikkerheden, kan den tilbyde at ændre din adgangskode for dig, hvis du er logget ind</translation>
 <translation id="2643698698624765890">Administrer dine udvidelser ved at klikke på Udvidelser i menuen Vindue.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Faner deles, så du kan få mere relevante svar.<ph name="END_BOLD"/> Brave bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Faner deles, så du kan få mere relevante svar.<ph name="END_BOLD"/> Growser bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling.</translation>
 <translation id="2643967675101729581">Slutdato:</translation>
 <translation id="2645047101481282803">Din enhed administreres af <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Caster denne fane til <ph name="DEVICE_NAME"/></translation>
@@ -2077,7 +2077,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Faner deles, så du kan få mere relevante svar. Brave bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling. Din organisations data beskyttes og holdes fortrolige. De bruges ikke til at forbedre generative AI-modeller.</translation>
+<translation id="7371375370368819746">Faner deles, så du kan få mere relevante svar. Growser bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling. Din organisations data beskyttes og holdes fortrolige. De bruges ikke til at forbedre generative AI-modeller.</translation>
 <translation id="2790112944253231361">Har ændret denne fane</translation>
 <translation id="2791529110887957050">Fjern Linux</translation>
 <translation id="8362529892310367860">Aktivér Growser-synkronisering for at se de seneste Growser-faner på din telefon</translation>
@@ -2585,7 +2585,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="3223531857777746191">Knappen Nulstil</translation>
 <translation id="8378133444807140108">Growser kan kun se det, der er synligt for dig</translation>
 <translation id="3225084153129302039">Lilla standardavatar</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Faner deles, så du kan få mere relevante svar.<ph name="END_BOLD_1"/> Brave bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling. <ph name="BEGIN_BOLD_2"/>Din organisations data beskyttes og holdes fortrolige.<ph name="END_BOLD_2"/> De bruges ikke til at forbedre generative AI-modeller.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Faner deles, så du kan få mere relevante svar.<ph name="END_BOLD_1"/> Growser bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling. <ph name="BEGIN_BOLD_2"/>Din organisations data beskyttes og holdes fortrolige.<ph name="END_BOLD_2"/> De bruges ikke til at forbedre generative AI-modeller.</translation>
 <translation id="3226249862705569834">Sensorer i brug</translation>
 <translation id="3227137524299004712">Mikrofon</translation>
 <translation id="3227701057281907159">Retter program</translation>
@@ -2593,7 +2593,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="3229254977651514276">Tjek datoen</translation>
 <translation id="3230539834943294477">Se artikler i Hjælp, eller find enhedssupport</translation>
 <translation id="3232168089952388105">Vil du dele oplysninger om din enhed?</translation>
-<translation id="3490712790020660520">Galleriet med Brave-færdigheder understøttes i øjeblikket ikke for Gemini Enterprise. Du kan stadig oprette færdigheder og se dem, der administreres af din organisation, i Gemini Enterprise-appen.</translation>
+<translation id="3490712790020660520">Galleriet med Growser-færdigheder understøttes i øjeblikket ikke for Gemini Enterprise. Du kan stadig oprette færdigheder og se dem, der administreres af din organisation, i Gemini Enterprise-appen.</translation>
 <translation id="323251815203765852">Kreativ</translation>
 <translation id="323262942975422760">Flere valgmuligheder for at redigere eller slette <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Webapp</translation>
@@ -2792,7 +2792,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="3402255108239926910">Vælg en avatar</translation>
 <translation id="3402276740728396499">Vis stablet</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Galleriet med Brave-færdigheder understøttes i øjeblikket ikke for Gemini Enterprise. Du kan stadig oprette færdigheder og se dem, der administreres af din organisation, i <ph name="BEGIN_LINK"/>Gemini Enterprise-appen<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Galleriet med Growser-færdigheder understøttes i øjeblikket ikke for Gemini Enterprise. Du kan stadig oprette færdigheder og se dem, der administreres af din organisation, i <ph name="BEGIN_LINK"/>Gemini Enterprise-appen<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Der er ikke gemt nogen adgangskoder til dette website</translation>
 <translation id="3405664148539009465">Tilpas skrifttyper</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3234,7 +3234,7 @@ Du kan administrere indstillingerne for denne konto ved at installere Family Lin
 <translation id="3748424433435232460">Der er allerede gemt en adgangskode for denne konto på denne enhed</translation>
 <translation id="3748466028423001972">Byt med nederste visning</translation>
 <translation id="3748706263662799310">Rapporter en fejl</translation>
-<translation id="7788008975628811486">Indholdet og webadressen på den side, du befinder dig på, samt den fremhævede tekst sendes til Brave for at generere en forklaring</translation>
+<translation id="7788008975628811486">Indholdet og webadressen på den side, du befinder dig på, samt den fremhævede tekst sendes til Growser for at generere en forklaring</translation>
 <translation id="3752115502500640407">Del en kopi af din adgangskode til <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Åbn sidepanel</translation>
 <translation id="3753585830134123417">Størrelsen på vinduerne til venstre blev ændret</translation>
@@ -3727,7 +3727,7 @@ Vil du starte <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="4193575319002689239">Vis kort</translation>
 <translation id="4195643157523330669">Åbn på ny fane</translation>
 <translation id="4195814663415092787">Fortsæt, hvor du slap</translation>
-<translation id="8801577255132169925">Hverken dine samtaler med Gemini eller dine <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> bliver gennemgået eller anvendt til at træne generative AI-modeller. Gemini er et AI-produkt og kan begå fejl. Noget indhold er muligvis ikke egnet for alle.</translation>
+<translation id="8801577255132169925">Hverken dine samtaler med Gemini eller dine <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-data<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> bliver gennemgået eller anvendt til at træne generative AI-modeller. Gemini er et AI-produkt og kan begå fejl. Noget indhold er muligvis ikke egnet for alle.</translation>
 <translation id="4198268995694216131">Yderligere websites</translation>
 <translation id="4200609364258658652">Kopiér videoramme</translation>
 <translation id="4200689466366162458">Tilpassede ord</translation>
@@ -5878,7 +5878,7 @@ Vil du starte <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation>
 <translation id="6135826623269483856">Har ikke tilladelse til at administrere vinduer på alle dine skærme</translation>
 <translation id="6136287496450963112">Din sikkerhedsnøgle er ikke beskyttet med en pinkode. Du skal oprette en pinkode, før du kan administrere fingeraftryk.</translation>
 <translation id="6136637346277431354">Tilføj faner m.m.</translation>
-<translation id="94176528424013246">Gemini Enterprise i Brave er ikke tilgængelig på grund af din organisations politikker.</translation>
+<translation id="94176528424013246">Gemini Enterprise i Growser er ikke tilgængelig på grund af din organisations politikker.</translation>
 <translation id="6140948187512243695">Vis oplysninger</translation>
 <translation id="6141988275892716286">Bekræft download</translation>
 <translation id="6142784636114866877">Udvid faner (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6921,7 +6921,7 @@ Du har # andre kompromitterede adgangskoder. Growser Adgangs­kode­admin­istra
 <translation id="7015135594296285641">Tillad udvidelser</translation>
 <translation id="7017219178341817193">Tilføj en ny side</translation>
 <translation id="7017354871202642555">Tilstanden kan ikke indstilles, når vinduet er indstillet.</translation>
-<translation id="970734504203886564">Hvis du vil skifte, skal du genstarte Brave.</translation>
+<translation id="970734504203886564">Hvis du vil skifte, skal du genstarte Growser.</translation>
 <translation id="7020810150082302220">Din standardbrowser er blevet ændret</translation>
 <translation id="7020961208013161090">Udvidelser og færdigheder</translation>
 <translation id="7021524108486027008">Kør værktøjer, redigeringsværktøjer og IDE'er i et miljø, der administreres af din virksomhed på <ph name="DEVICE_TYPE"/>.</translation>
@@ -7890,7 +7890,7 @@ Dette kan omfatte oplysninger om installeret software, filer, din browser, enhed
 <translation id="7876243839304621966">Fjern alt</translation>
 <translation id="7877212753140190672">Stil spørgsmål om dette billede</translation>
 <translation id="7877451762676714207">Ukendt serverfejl. Prøv igen, eller kontakt serveradministratoren.</translation>
-<translation id="175938609412326877">Gemini Enterprise er ikke tilgængelig for Gemini i Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise er ikke tilgængelig for Gemini i Growser</translation>
 <translation id="7879172417209159252">Udvidelsen må ikke bruges</translation>
 <translation id="7879631849810108578">Genvejen blev gemt: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Lokale data slettes, når du genstarter</translation>
@@ -8016,7 +8016,7 @@ Dette kan omfatte oplysninger om installeret software, filer, din browser, enhed
 <translation id="797394244396603170">Vælg den enhed, du vil dele filer med</translation>
 <translation id="7974713334845253259">Standardfarve</translation>
 <translation id="7977029776654598145">Under brug</translation>
-<translation id="2029785730697769117">Faner deles, så du kan få mere relevante svar. Brave bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling.</translation>
+<translation id="2029785730697769117">Faner deles, så du kan få mere relevante svar. Growser bruger indholdet på og webadressen for delte faner. Din aktuelle fane deles i nye chatsamtaler. Du kan til enhver tid ændre denne indstilling.</translation>
 <translation id="7978412674231730200">Privat nøgle</translation>
 <translation id="6417033266065686942">Dermed logges du ud af dine Growser-konti. Dine bogmærker, din historik, dine adgangskoder m.m. synkroniseres ikke længere.</translation>
 <translation id="7980066177668669492">Base64-krypteret ASCII, flere certifikater</translation>

@@ -3,7 +3,7 @@
 <translationbundle lang="lt">
 <translation id="1008557486741366299">Ne dabar</translation>
 <translation id="100957008357583611">Naudoti vietovę?</translation>
-<translation id="4219442846556500284">„Brave“ paskyroje gali būti kito tipo naršymo istorijos, kuri pasiekiama adresu <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, pvz., <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorija<ph name="END_LINK_GAA"/></translation>
+<translation id="4219442846556500284">„Growser“ paskyroje gali būti kito tipo naršymo istorijos, kuri pasiekiama adresu <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, pvz., <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorija<ph name="END_LINK_GAA"/></translation>
 <translation id="1010200102790553230">Įkelti puslapį vėliau</translation>
 <translation id="1010225406377140704">Susisiekite su siuntėju ir paprašykite naujos nuorodos</translation>
 <translation id="1011206368273183593">Ruošiami failai</translation>
@@ -820,7 +820,7 @@ Kitu atveju tai bus užblokuota pagal jūsų privatumo nustatymus. Taip turinys,
 <translation id="2356941001189392209">Ribotas puslapių, kuriuose lankotės ir kuriuose vyksta įvykiai, susiję su pasenusiomis technologijomis, URL sąrašas</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{Bus bendrinamas vienas skirtukas}one{Bus bendrinamas {NUM_TABS} skirtukas}few{Bus bendrinami {NUM_TABS} skirtukai}many{Bus bendrinama {NUM_TABS} skirtuko}other{Bus bendrinama {NUM_TABS} skirtukų}}</translation>
 <translation id="2357481397660644965">Jūsų įrenginį valdo <ph name="DEVICE_MANAGER"/>, o paskyrą – <ph name="ACCOUNT_MANAGER"/>.</translation>
-<translation id="3873386935291974050">Peržiūrėkite „Brave“ DI paieškos atsakymą šiame skirtuke</translation>
+<translation id="3873386935291974050">Peržiūrėkite „Growser“ DI paieškos atsakymą šiame skirtuke</translation>
 <translation id="2359629602545592467">Kelios</translation>
 <translation id="2359808026110333948">Tęskite</translation>
 <translation id="236000571258713023">Transporto priemonės</translation>
@@ -1266,7 +1266,7 @@ Jei norite paslėpti mokėjimo vėliau parinktis, eikite į <ph name="BEGIN_LINK
 <translation id="3141337053413339205">Perjungti į šį skirtuką.</translation>
 <translation id="3144458715650412431">Bandymų politika pritaikyta. Peržiūrėkite ir nustatykite iš naujo adresu chrome://policy/test. Administratoriaus politika nebus taikoma.</translation>
 <translation id="3145945101586104090">Iššifruojant atsakymą įvyko klaida</translation>
-<translation id="479428530563775053">Išsaugokite informaciją „<ph name="GOOGLE_WALLET_TITLE"/>“ ir sparčiau atlikite užduotis, pvz., užpildykite formas „Brave“ produktuose. Galite valdyti, <ph name="HOW_INFO_IS_USED_LINK"/>, <ph name="ACCOUNT"/> privačių kortelių nustatymuose. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">Išsaugokite informaciją „<ph name="GOOGLE_WALLET_TITLE"/>“ ir sparčiau atlikite užduotis, pvz., užpildykite formas „Growser“ produktuose. Galite valdyti, <ph name="HOW_INFO_IS_USED_LINK"/>, <ph name="ACCOUNT"/> privačių kortelių nustatymuose. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">Laikina serverio klaida</translation>
 <translation id="6312561205154152917">Mygtukas „Sukurti skaičiuoklę“; suaktyvinkite, jei norite sparčiai sukurti naują „Growser“ skaičiuoklę</translation>
 <translation id="3154506275960390542">Šiame puslapyje yra forma, kurios negalima saugiai pateikti. Siunčiamus duomenis gali peržiūrėti kiti asmenys juos perduodant arba juos gali modifikuoti atakuojanti programa, siekianti pakeisti serverio gaunamą informaciją.</translation>
@@ -2042,7 +2042,7 @@ Jei norite paslėpti mokėjimo vėliau parinktis, eikite į <ph name="BEGIN_LINK
 <translation id="4412377069090572315">Ką žmonės sako</translation>
 <translation id="4414515549596849729">slapukai ir svetainės duomenys</translation>
 <translation id="4415156962929755728">Plastikas (itin blizgus)</translation>
-<translation id="5749788945734786627">„Brave“ paskyros tvarkymas</translation>
+<translation id="5749788945734786627">„Growser“ paskyros tvarkymas</translation>
 <translation id="4415426530740016218">Paėmimo adresas</translation>
 <translation id="4415748029120993980">SECG elipsės formos kreivės secp384r1 (taip pat vadinama NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2401,7 +2401,7 @@ Jei norite paslėpti mokėjimo vėliau parinktis, eikite į <ph name="BEGIN_LINK
 <translation id="5026121202864677765">Parašyk motyvacinį laišką</translation>
 <translation id="5030338702439866405">Išdavė</translation>
 <translation id="503069730517007720">Reikalingas „<ph name="SOFTWARE_NAME"/>“ šakninis sertifikatas, bet jis nėra įdiegtas. Jūsų IT administratorius turėtų peržiūrėti „<ph name="SOFTWARE_NAME"/>“ konfigūravimo instrukcijas, kad išspręstų šią problemą. <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890">„<ph name="ACTOR_NAME"/>“ gali naudoti „Brave“ slaptažodžių tvarkyklę, kad prisijungtų už jus. <ph name="BEGIN_LINK"/>Sužinokite, kaip „<ph name="ACTOR_NAME"/>“ tvarko jūsų duomenis<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890">„<ph name="ACTOR_NAME"/>“ gali naudoti „Growser“ slaptažodžių tvarkyklę, kad prisijungtų už jus. <ph name="BEGIN_LINK"/>Sužinokite, kaip „<ph name="ACTOR_NAME"/>“ tvarko jūsų duomenis<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Patikimai išsaugokite KTN sistemoje „Google Wallet“</translation>
 <translation id="503498442187459473"><ph name="HOST"/> nori naudoti kamerą ir mikrofoną</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3162,7 +3162,7 @@ Jei norite paslėpti mokėjimo vėliau parinktis, eikite į <ph name="BEGIN_LINK
 <translation id="6322182122604171028">Nepavyko naudoti „Windows Hello“</translation>
 <translation id="5267531627648004734">Pašalinti iš „Growser“</translation>
 <translation id="7962450223988560278">Nustatyti „Growser“ kaip numatytąją sistemos naršyklę „iOS“ nustatymuose</translation>
-<translation id="2003659438159182882">kaip ši informacija naudojama sistemoje „Brave“</translation>
+<translation id="2003659438159182882">kaip ši informacija naudojama sistemoje „Growser“</translation>
 <translation id="6328639280570009161">Bandykite neleisti tinklo numatymo</translation>
 <translation id="2992154309947281535">Jei norite automatiškai užpildyti informaciją, „Wallet“ nustatymuose įjunkite parinktį „Naudoti korteles sistemoje „Growser“</translation>
 <translation id="6329815962353376655">&lt;Įveskite klausimą&gt;</translation>
@@ -4240,7 +4240,7 @@ Papildoma išsami informacija:
 <translation id="8163468049564974856">Įjunkite automatinį pildymą, kad galėtumėte saugiai atsiskaityti internetu. Išsami kortelės informacija užšifruojama „Google Wallet“.</translation>
 <translation id="8163866351304776260">Keturios skylės kairėje</translation>
 <translation id="8164078261547504572">Norite gauti el. laiškus, kai kainos sumažės?</translation>
-<translation id="8421788092011022584">„Brave“ paskyroje gali būti jūsų <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorija<ph name="END_LINK_GAA"/></translation>
+<translation id="8421788092011022584">„Growser“ paskyroje gali būti jūsų <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorija<ph name="END_LINK_GAA"/></translation>
 <translation id="8169175551046720804">Klavišų „<ph name="DATA_CONTROLS_KEYS"/>“ negalima nustatyti tame pačiame žodyne</translation>
 <translation id="8172809706700703589">Sukurk kelionei reikalingų daiktų sąrašą</translation>
 <translation id="8174047975335711832">Įrenginio informacija</translation>
@@ -4654,7 +4654,7 @@ Papildoma išsami informacija:
 <translation id="8903998444169664879">Patvirtinkite savo tapatybę, kad galėtumėte pakeisti mokėjimų nustatymus</translation>
 <translation id="890493561996401738">Pašalinkite pasiūlymo mygtuką, paspauskite „Enter“, kad pašalintumėte, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">8 x 10 col.</translation>
-<translation id="2684652081942622950">„Brave“ paskyra</translation>
+<translation id="2684652081942622950">„Growser“ paskyra</translation>
 <translation id="8918062451146297192">Virtualios kortelės saugos kodas (CVC)</translation>
 <translation id="8919895429178014996">Slėpti visus elementus</translation>
 <translation id="8919989290032064330">Patvirtinti tapatybę, kad būtų galima automatiškai užpildyti mokėjimo metodus?</translation>
@@ -4888,7 +4888,7 @@ Papildoma išsami informacija:
     &lt;li&gt;Pabandykite pašalinti arba išjungti „<ph name="SOFTWARE_NAME"/>“.&lt;/li&gt;
     &lt;li&gt;Pabandykite prisijungti prie kito tinklo.&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">„Brave“ paskyroje gali būti kito tipo naršymo istorijos, kuri pasiekiama adresu <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, pvz., automatinio naršymo apsilankymų <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorijoje<ph name="END_LINK_GAA"/></translation>
+<translation id="380608508438735510">„Growser“ paskyroje gali būti kito tipo naršymo istorijos, kuri pasiekiama adresu <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, pvz., automatinio naršymo apsilankymų <ph name="BEGIN_LINK_GAA"/>„Gemini“ istorijoje<ph name="END_LINK_GAA"/></translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">IBAN pridėjimas</translation>
 <translation id="995782501881226248">YouTube</translation>

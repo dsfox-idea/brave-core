@@ -30,7 +30,7 @@
 <translation id="3256289531845594061">Når du logger ind i Growser-tjenester som f.eks. Gmail eller YouTube med <ph name="USER_EMAIL"/>, kan du automatisk logge ind i Growser med den samme konto</translation>
 <translation id="8508169558526580571">Hent Growser på din telefon</translation>
 <translation id="1290883685122687410">Konfigurationsfejl: <ph name="METAINSTALLER_EXIT_CODE"/>. <ph name="WINDOWS_ERROR"/></translation>
-<translation id="9058840494101020071">Knappen "Søgning i Brave" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning i Brave.</translation>
+<translation id="9058840494101020071">Knappen "Søgning i Growser" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning i Growser.</translation>
 <translation id="4798342026247191171">Konfigurer din nye Growser-profil</translation>
 <translation id="4291722755910963157">Prøv med Gemini i Growser</translation>
 <translation id="878572309106296578">Growser skal have adgang til Bluetooth for at finde 
@@ -117,7 +117,7 @@
 <translation id="8745514854244955877">Growser – Login på netværk – <ph name="PAGE_TITLE"/></translation>
 <translation id="2190166659037789668">Fejl ved søgning efter opdatering: <ph name="UPDATE_CHECK_ERROR"/>.</translation>
 <translation id="2058539073923004395">Fjern kontoen fra Growser</translation>
-<translation id="2176281696309337819">Luk Søgning i Brave</translation>
+<translation id="2176281696309337819">Luk Søgning i Growser</translation>
 <translation id="4022045673362955204">Brug Growser-appen til at tage de bedste shoppingværktøjer med på farten</translation>
 <translation id="2762169539198217373">Isoler Growser fra andre apps</translation>
 <translation id="5550942974310218641">Øg sikkerheden på farten med Udvidet beskyttet browsing i Growser til iOS</translation>
@@ -178,7 +178,7 @@
 <translation id="2799223571221894425">Genstart</translation>
 <translation id="5962774139606909656">Dit Growser</translation>
 <translation id="2816462166102338036">Søg med denne video via Billedsøgning</translation>
-<translation id="372311051619420953">Advarsel! Brave kan ikke forhindre udvidelser i at registrere din browserhistorik. Fjern markeringen af denne valgmulighed for at deaktivere denne udvidelse i isoleret tilstand.</translation>
+<translation id="372311051619420953">Advarsel! Growser kan ikke forhindre udvidelser i at registrere din browserhistorik. Fjern markeringen af denne valgmulighed for at deaktivere denne udvidelse i isoleret tilstand.</translation>
 <translation id="1992849613617207128">Find produkter med dit kamera, hold øje med prisfald m.m. på farten med Growser i iOS.</translation>
 <translation id="2841525013647267359">Oversæt fra</translation>
 <translation id="2846251086934905009">Installationsfejl: Installationen blev ikke gennemført. Installationen er blevet annulleret.</translation>
@@ -391,7 +391,7 @@
 <translation id="504699503110800016">Åbn prikmenuen</translation>
 <translation id="4877750182157975795">Få adgang til alle dine Growser-favoritter med Growser på din <ph name="DEVICE_TYPE"/></translation>
 <translation id="1204184037023366446">Growser skal have tilladelse til at registrere dine håndbevægelser</translation>
-<translation id="4701039087188216885">Du kan skifte til den Gemini-assistent, der oprindeligt var knyttet til din Brave-konto, og som ikke administreres af <ph name="DOMAIN"/>. Svarene vil ikke længere være baseret på filer eller tjenester, der administreres af <ph name="DOMAIN"/>, og din chathistorik overføres ikke. Den er muligvis ikke egnet til arbejdsbrug. Hvis du vil skifte, skal du genstarte Brave.</translation>
+<translation id="4701039087188216885">Du kan skifte til den Gemini-assistent, der oprindeligt var knyttet til din Growser-konto, og som ikke administreres af <ph name="DOMAIN"/>. Svarene vil ikke længere være baseret på filer eller tjenester, der administreres af <ph name="DOMAIN"/>, og din chathistorik overføres ikke. Den er muligvis ikke egnet til arbejdsbrug. Hvis du vil skifte, skal du genstarte Growser.</translation>
 <translation id="5406591571925937375">Du har ikke besøgt websitet for nylig. Growser har fjernet <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/> og <ph name="PERMISSION_3"/>.</translation>
 <translation id="3576895950897485019">Log ind på Growser</translation>
 <translation id="5174969993834422967">Du blokerer som regel notifikationer. Klik på notifikationsikonet i højre hjørne af din adresselinje for at give websitet tilladelse til at sende notifikationer.</translation>
@@ -400,7 +400,7 @@
 <translation id="758175943316138760">Fortsæt, hvor du slap, med Growser i iOS.</translation>
 <translation id="6234515504547364178">Log ud af Growser</translation>
 <translation id="5234764350956374838">Luk</translation>
-<translation id="6447244728789517423">Du kan genåbne Søgning i Brave for at stille spørgsmål, mens du browser</translation>
+<translation id="6447244728789517423">Du kan genåbne Søgning i Growser for at stille spørgsmål, mens du browser</translation>
 <translation id="5251599664870628153">Knappen "Søgning-sidepanel" på værktøjslinjen har fået et nyt ikon. Klik på den for at stille spørgsmål, mens du browser, med Søgning-sidepanelet.</translation>
 <translation id="5254294706894496832">Du kan fastgøre Søgning-panelet for at stille spørgsmål, mens du browser</translation>
 <translation id="7690383309583926074">Hent Growser-appen for at gemme adgangskoder på farten</translation>
@@ -436,7 +436,7 @@
 <translation id="5524890928877629608">øverste venstre hjørne af søgeområdet: venstre <ph name="LEFT"/> %, øverste <ph name="TOP"/> %</translation>
 <translation id="232381795826373334">Åbn PDF-filer i Growser</translation>
 <translation id="5536164441519929134">Stil spørgsmål<ph name="LINE_BREAK"/>om denne fane</translation>
-<translation id="1560453867484809413">Søgning i Brave er fastgjort til værktøjslinjen.</translation>
+<translation id="1560453867484809413">Søgning i Growser er fastgjort til værktøjslinjen.</translation>
 <translation id="3940190010522469883">Af sikkerhedsmæssige årsager deaktiverer Growser JavaScript-optimering, når du besøger et website for første gang.
 
 Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering.</translation>
@@ -465,7 +465,7 @@ Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering
 <translation id="95980832839683236">Gør websites hurtigere ved hjælp af Braves V8-maskine, men gør Growser en smule mindre modstandsdygtig over for angreb. Denne indstilling er deaktiveret.</translation>
 <translation id="1224606669200461217">For at bruge og gemme Growser-data på din Growser-konto skal du opdatere Growser</translation>
 <translation id="5824893331272123205">Dette panel kunne ikke indlæses. Prøv igen</translation>
-<translation id="696904231778323756">Åbn Søgning i Brave</translation>
+<translation id="696904231778323756">Åbn Søgning i Growser</translation>
 <translation id="5840880340010374616">Luk Søgning-panelet</translation>
 <translation id="7207456302801184289">Velkommen til Growser</translation>
 <translation id="5862977913729030139">Søgning i AI-tilstand</translation>
@@ -474,7 +474,7 @@ Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering
 <translation id="3955583201925082436">Growser tjekker regelmæssigt, om din browser har de sikreste indstillinger. Vi giver dig besked, hvis der er noget, du skal gennemgå.</translation>
 <translation id="5895138241574237353">Genstart</translation>
 <translation id="5095041423280144434">Gemini Enterprise i Growser</translation>
-<translation id="240347841419137708">For at understøtte funktioner som f.eks. Svindelregistrering kan Brave bruge AI-modeller, der kører direkte på din enhed. Når denne indstilling er deaktiveret, fungerer disse funktioner muligvis ikke. <ph name="BEGIN_LINK"/>Få flere oplysninger om AI på enheden<ph name="END_LINK"/></translation>
+<translation id="240347841419137708">For at understøtte funktioner som f.eks. Svindelregistrering kan Growser bruge AI-modeller, der kører direkte på din enhed. Når denne indstilling er deaktiveret, fungerer disse funktioner muligvis ikke. <ph name="BEGIN_LINK"/>Få flere oplysninger om AI på enheden<ph name="END_LINK"/></translation>
 <translation id="5903106910045431592"><ph name="PAGE_TITLE"/> – Login på netværk</translation>
 <translation id="5924017743176219022">Opretter forbindelse til internettet…</translation>
 <translation id="5941711191222866238">Minimer</translation>
@@ -493,7 +493,7 @@ Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering
 <translation id="9071554113102421877">Åbn i Chr&amp;omium</translation>
 <translation id="6069027071882229820">Kopiér som billede</translation>
 <translation id="7861579472672677409"><ph name="EXTENSION_NAME"/> er føjet til Growser</translation>
-<translation id="3284622809990846330">Ved hjælp af knappen "Søgning i Brave" på værktøjslinjen kan du genåbne Søgning i Brave for at stille spørgsmål, mens du browser</translation>
+<translation id="3284622809990846330">Ved hjælp af knappen "Søgning i Growser" på værktøjslinjen kan du genåbne Søgning i Growser for at stille spørgsmål, mens du browser</translation>
 <translation id="6090632163254655665">Genåbn Søgning-sidepanelet</translation>
 <translation id="5849446944780602366">Tilpas og administrer Growser. Der er en tilgængelig opdatering.</translation>
 <translation id="5711722515923392428">Til • Growser kan ikke verificere, hvor denne udvidelse kommer fra</translation>
@@ -542,7 +542,7 @@ Hvis denne side ikke fungerer som forventet, kan du prøve at tillade optimering
 <translation id="2532326772258858491">Growser kører hurtigere, og funktioner, der bruger JavaScript, bør fungere som forventet</translation>
 <translation id="6434631832954028336">Genåbn Søgning-panelet</translation>
 <translation id="6436260184216827876">Billedsøgning er ikke tilgængelig. Prøv igen senere.</translation>
-<translation id="9035655917336817352">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning i Brave.</translation>
+<translation id="9035655917336817352">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning i Growser.</translation>
 <translation id="2139300032719313227">Genstart Chrome OS</translation>
 <translation id="638302211119176182">Growser forudindlæser endnu flere sider, som du sandsynligvis vil besøge, så de indlæses hurtigere, når du besøger dem</translation>
 <translation id="7167975344637731051">Download Growser på din telefon for at overvåge priser og få underretninger, når prisen falder på et website</translation>
@@ -680,7 +680,7 @@ Growser kan ikke gendanne dine præferencer.</translation>
 <translation id="7527373353833064142">Du kan genåbne Søgning-panelet for at stille spørgsmål, mens du browser</translation>
 <translation id="3186363903915641692">{0,plural, =1{Growser genstarter om 1 minut}one{Growser genstarter om # minut}other{Growser genstarter om # minutter}}</translation>
 <translation id="552342471964912391">Du kan beskytte dine data ved at lade Growser fjerne tilladelser fra websites, du ikke har besøgt for nylig.</translation>
-<translation id="8534284064495617696">Genåbn Søgning i Brave</translation>
+<translation id="8534284064495617696">Genåbn Søgning i Growser</translation>
 <translation id="3826701455067637694">Åbn Growser automatisk for at begynde at browse med det samme.</translation>
 <translation id="7583399374488819119">Installationsprogram til <ph name="COMPANY_NAME"/></translation>
 <translation id="7583487342282700781">Nyt ikon, samme genvej: Klik for at stille spørgsmål, mens du browser, med Søgning-sidepanelet.</translation>
@@ -744,7 +744,7 @@ Growser kan ikke gendanne dine præferencer.</translation>
 <translation id="4449306641116952869">Tilpas Growser</translation>
 <translation id="5334309298019785904">Chrome OS kunne ikke synkronisere dine data, fordi synkronisering ikke er tilgængeligt på dit domæne.</translation>
 <translation id="813913629614996137">Initialiserer...</translation>
-<translation id="7261206269142629538">Du kan fastgøre Søgning i Brave for at stille spørgsmål, mens du browser</translation>
+<translation id="7261206269142629538">Du kan fastgøre Søgning i Growser for at stille spørgsmål, mens du browser</translation>
 <translation id="5775051495647233404">Åbn Gemini i Growser med en tastaturgenvej.</translation>
 <translation id="1081849497974110565">Yderligere servicevilkår for Growser</translation>
 <translation id="9067428552314418522">Denne fil er farlig, så Growser har blokeret den.</translation>
@@ -783,7 +783,7 @@ Growser kan ikke gendanne dine præferencer.</translation>
 <translation id="6914496861676471566">Installationsarkivet er beskadiget eller ugyldigt. Download Growser igen.</translation>
 <translation id="6431861494713261006">Valgfrit: Vær med til at forbedre funktioner og ydeevne i Chrome OS ved automatisk at sende diagnostik og brugsdata til Growser.</translation>
 <translation id="8691137711639873980">Verificer din identitet for at bruge og gemme Growser-data på din Growser-konto</translation>
-<translation id="623223661468907392">Genstart Brave for at skifte</translation>
+<translation id="623223661468907392">Genstart Growser for at skifte</translation>
 <translation id="3251012123600267109">Viser meddelelser om at logge ind i Growser</translation>
 <translation id="2097604701283463988">Growser er forældet</translation>
 <translation id="6080203201796279095">Tak, fordi du har valgt Growser som din standardbrowser.</translation>
@@ -821,7 +821,7 @@ Growser kan ikke gendanne dine præferencer.</translation>
 <translation id="6845099034750798397">Growser kræver Windows 10 version 1809 eller nyere.</translation>
 <translation id="8285294305439559616">Growser forsøger at vise adgangskoder. Angiv din Windows-adgangskode for at tillade dette.</translation>
 <translation id="8910309838319708610">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med AI-tilstand i Søgning</translation>
-<translation id="3439207057732627225">Denne administrerede browser kan bruge en Gemini-assistent, der er konfigureret til arbejdsbrug af <ph name="DOMAIN"/>. Den kan finde oplysninger og give svar, der er baseret på organisationens filer og godkendte tjenester. Det anbefales ikke at bruge den med en personlig profil. Chathistorikken overføres ikke. Hvis du vil skifte, skal du genstarte Brave.</translation>
+<translation id="3439207057732627225">Denne administrerede browser kan bruge en Gemini-assistent, der er konfigureret til arbejdsbrug af <ph name="DOMAIN"/>. Den kan finde oplysninger og give svar, der er baseret på organisationens filer og godkendte tjenester. Det anbefales ikke at bruge den med en personlig profil. Chathistorikken overføres ikke. Hvis du vil skifte, skal du genstarte Growser.</translation>
 <translation id="4684884244620579559">Growser er ikke længere din standardbrowser. Vil du gøre Growser til din standardbrowser?</translation>
 <translation id="6389268239133412586">Growser kunne ikke opdateres</translation>
 <translation id="8944232836376404813">Denne handling gør følgende:
@@ -860,7 +860,7 @@ Growser kan ikke gendanne dine præferencer.</translation>
 <translation id="9148058034647219655">Afslut</translation>
 <translation id="2792073155252170448">Fortsæt, hvor du slap: Growser kan gendanne dine faner, hver gang du genstarter. For at aktivere dette skal du gå til</translation>
 <translation id="2444257125841652328">Din systemadministrator har konfigureret Growser til at åbne en anden browser for at få adgang til <ph name="TARGET_URL_HOSTNAME"/>.</translation>
-<translation id="6263852462900944892">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning i Brave</translation>
+<translation id="6263852462900944892">Sådan! Nu kan du nemt stille spørgsmål, mens du browser, med Søgning i Growser</translation>
 <translation id="7902365066753170041">Genstart og opdater &amp;Growser</translation>
 <translation id="3350544518197210895">Growser (mDNS-In)</translation>
 <translation id="296137235951584143">Tilpas Growser</translation>

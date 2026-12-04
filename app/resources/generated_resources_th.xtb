@@ -273,7 +273,7 @@
 <translation id="121586831132481915">ปิดแท็บขยายอัตโนมัติ</translation>
 <translation id="1216542092748365687">นำลายนิ้วมือออก</translation>
 <translation id="1216628023580643945">ตั้งชื่อทักษะ</translation>
-<translation id="6447656469576680297">คุณสามารถใช้ Gemini ใน Brave ต่อไปได้ แต่ Gemini จะไม่ค้นหาหรืออ้างอิงข้อมูลที่องค์กรของคุณจัดการอีกต่อไป ระบบอาจไม่ย้ายประวัติการแชทของคุณตามไปด้วย</translation>
+<translation id="6447656469576680297">คุณสามารถใช้ Gemini ใน Growser ต่อไปได้ แต่ Gemini จะไม่ค้นหาหรืออ้างอิงข้อมูลที่องค์กรของคุณจัดการอีกต่อไป ระบบอาจไม่ย้ายประวัติการแชทของคุณตามไปด้วย</translation>
 <translation id="1216891999012841486">ดูข้อมูลเพิ่มเติมเกี่ยวกับการแก้ไขข้อผิดพลาดในการอัปเดต</translation>
 <translation id="1217117837721346030">ดาวน์โหลดไฟล์ที่น่าสงสัย</translation>
 <translation id="1217437913373100941">แท็บใหม่ในกลุ่ม <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">จัดการการเชื่อมต่อระหว่างบริการ Search กับแอป Growser Workspace เช่น Growser ไดรฟ์</translation>
 <translation id="1274997165432133392">คุกกี้และข้อมูลอื่นของเว็บไซต์</translation>
 <translation id="1277020343994096713">สร้าง PIN ใหม่ที่ต่างจาก PIN ปัจจุบัน</translation>
-<translation id="8544788888447489940">ดูในเครื่องมือจัดการรหัสผ่านบน Brave</translation>
+<translation id="8544788888447489940">ดูในเครื่องมือจัดการรหัสผ่านบน Growser</translation>
 <translation id="1279024913354609713">ไม่อนุญาต</translation>
 <translation id="127946606521051357">อุปกรณ์ใกล้เคียงกำลังจะแชร์</translation>
 <translation id="1280332775949918163">ย้ายหน้าต่าง</translation>
@@ -811,7 +811,7 @@
 <translation id="1703666494654169921">ไม่อนุญาตให้เว็บไซต์ใช้อุปกรณ์หรือข้อมูลเทคโนโลยีความจริงเสมือน (VR)</translation>
 <translation id="1704097193565924901">Capitalize</translation>
 <translation id="1704230497453185209">ไม่อนุญาตให้เว็บไซต์เล่นเสียง</translation>
-<translation id="127406386923401584">การสนทนาของคุณกับ Gemini หรือ<ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>ข้อมูลใน Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> จะไม่มีการตรวจสอบหรือนำไปใช้เพื่อฝึกโมเดล Generative AI Gemini เป็น AI และอาจทำผิดพลาดได้</translation>
+<translation id="127406386923401584">การสนทนาของคุณกับ Gemini หรือ<ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>ข้อมูลใน Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> จะไม่มีการตรวจสอบหรือนำไปใช้เพื่อฝึกโมเดล Generative AI Gemini เป็น AI และอาจทำผิดพลาดได้</translation>
 <translation id="2330259386430751078">นอกเหนือจากข้อมูลที่คุณเลือกให้รวมไว้ข้างต้น จะมีการส่งเวอร์ชัน Growser, เวอร์ชันระบบปฏิบัติการ, การตั้งค่า Cast, สถิติประสิทธิภาพการมิเรอร์ และบันทึกการวินิจฉัยช่องทางการสื่อสารด้วย ความคิดเห็นนี้จะใช้เพื่อวินิจฉัยปัญหาและช่วยปรับปรุงฟีเจอร์ ทั้งนี้ข้อมูลส่วนบุคคลที่ส่งมาไม่ว่าจะโดยชัดแจ้งหรือโดยไม่ตั้งใจจะได้รับการปกป้องตามนโยบายความเป็นส่วนตัว การส่งความคิดเห็นนี้เป็นการยอมรับว่า Growser สามารถใช้ความคิดเห็นเพื่อปรับปรุงผลิตภัณฑ์หรือบริการได้</translation>
 <translation id="170825127491242914">บันทึกลงในพื้นที่เก็บข้อมูลระบบคลาวด์</translation>
 <translation id="1708291623166985230">ปิดใช้ฮอตสปอตแล้ว</translation>
@@ -998,7 +998,7 @@
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> ของคุณเป็นเวอร์ชันล่าสุดแล้ว</translation>
 <translation id="5369933703006241908">ในระหว่างการเปลี่ยนรหัสผ่าน ระบบจะส่งเนื้อหาจากหน้าที่มีรหัสผ่านและข้อมูลที่เกี่ยวข้องไปยัง Growser และเจ้าหน้าที่สามารถตรวจสอบเนื้อหาดังกล่าวเพื่อปรับปรุงคุณภาพของฟีเจอร์นี้</translation>
 <translation id="1873513359268939357">ปฏิทิน Outlook</translation>
-<translation id="2304359980991516846">องค์กรของคุณได้อัปเดตนโยบายและกำหนดให้คุณต้องเปิด Brave อีกครั้งเพื่อใช้ Gemini Enterprise ใน Brave ต่อไป</translation>
+<translation id="2304359980991516846">องค์กรของคุณได้อัปเดตนโยบายและกำหนดให้คุณต้องเปิด Growser อีกครั้งเพื่อใช้ Gemini Enterprise ใน Growser ต่อไป</translation>
 <translation id="1873920700418191231">อนุญาตสิทธิ์อีกครั้งสำหรับ <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">ได้รับอนุญาตให้แสดงโฆษณาใดก็ได้</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{ย้ายแท็บไปที่หน้าต่างใหม่}other{ย้ายหลายแท็บไปที่หน้าต่างใหม่}}</translation>
@@ -1883,7 +1883,7 @@
 <translation id="2642206811783203764">ตลอดเวลาใน <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">หาก Growser พบรหัสผ่านของคุณในการละเมิดข้อมูลสาธารณะ Growser จะเสนอให้คุณเปลี่ยนรหัสผ่าน หากลงชื่อเข้าใช้</translation>
 <translation id="2643698698624765890">จัดการส่วนขยายของคุณโดยคลิกที่ "ส่วนขยาย" ในเมนู "หน้าต่าง"</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น<ph name="END_BOLD"/> Brave จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น<ph name="END_BOLD"/> Growser จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ</translation>
 <translation id="2643967675101729581">วันที่สิ้นสุด:</translation>
 <translation id="2645047101481282803">อุปกรณ์ของคุณจัดการโดย <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">กำลังแคสต์แท็บนี้ไปยัง <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">ตกลง</translation>
-<translation id="7371375370368819746">ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น Brave จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ ข้อมูลขององค์กรคุณจะปลอดภัยและเป็นส่วนตัว ระบบจะไม่นำข้อมูลดังกล่าวไปใช้เพื่อปรับปรุงโมเดล Generative AI</translation>
+<translation id="7371375370368819746">ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น Growser จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ ข้อมูลขององค์กรคุณจะปลอดภัยและเป็นส่วนตัว ระบบจะไม่นำข้อมูลดังกล่าวไปใช้เพื่อปรับปรุงโมเดล Generative AI</translation>
 <translation id="2790112944253231361">เปลี่ยนแท็บนี้แล้ว</translation>
 <translation id="2791529110887957050">นำ Linux ออก</translation>
 <translation id="8362529892310367860">เปิดการซิงค์ของ Growser เพื่อดูแท็บ Growser ล่าสุดจากโทรศัพท์ของคุณ</translation>
@@ -2569,7 +2569,7 @@
 <translation id="3223531857777746191">ปุ่มรีเซ็ต</translation>
 <translation id="8378133444807140108">Growser จะเห็นเฉพาะสิ่งที่คุณเห็นเท่านั้น</translation>
 <translation id="3225084153129302039">รูปโปรไฟล์เริ่มต้นสีม่วง</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น<ph name="END_BOLD_1"/> Brave จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ <ph name="BEGIN_BOLD_2"/>ข้อมูลขององค์กรคุณจะปลอดภัยและเป็นส่วนตัว<ph name="END_BOLD_2"/> ระบบจะไม่นำข้อมูลดังกล่าวไปใช้เพื่อปรับปรุงโมเดล Generative AI</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น<ph name="END_BOLD_1"/> Growser จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ <ph name="BEGIN_BOLD_2"/>ข้อมูลขององค์กรคุณจะปลอดภัยและเป็นส่วนตัว<ph name="END_BOLD_2"/> ระบบจะไม่นำข้อมูลดังกล่าวไปใช้เพื่อปรับปรุงโมเดล Generative AI</translation>
 <translation id="3226249862705569834">ใช้งานเซ็นเซอร์อยู่</translation>
 <translation id="3227137524299004712">ไมโครโฟน</translation>
 <translation id="3227701057281907159">กำลังแพตช์</translation>
@@ -2577,7 +2577,7 @@
 <translation id="3229254977651514276">ตรวจสอบวันที่</translation>
 <translation id="3230539834943294477">ดูบทความช่วยเหลือหรือหาการสนับสนุนของอุปกรณ์</translation>
 <translation id="3232168089952388105">แชร์ข้อมูลเกี่ยวกับอุปกรณ์ไหม</translation>
-<translation id="3490712790020660520">ขณะนี้ Gemini Enterprise ยังไม่รองรับแกลเลอรีทักษะของ Brave คุณยังคงสร้างทักษะและสำรวจทักษะที่องค์กรของคุณจัดการได้ในแอป Gemini Enterprise</translation>
+<translation id="3490712790020660520">ขณะนี้ Gemini Enterprise ยังไม่รองรับแกลเลอรีทักษะของ Growser คุณยังคงสร้างทักษะและสำรวจทักษะที่องค์กรของคุณจัดการได้ในแอป Gemini Enterprise</translation>
 <translation id="323251815203765852">สร้างสรรค์</translation>
 <translation id="323262942975422760">ตัวเลือกเพิ่มเติมในการแก้ไขหรือลบ <ph name="ENTITY_INSTANCE_LABEL"/> <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">เว็บแอป</translation>
@@ -2776,7 +2776,7 @@
 <translation id="3402255108239926910">เลือกรูปโปรไฟล์</translation>
 <translation id="3402276740728396499">แสดงแบบซ้อนกัน</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">ขณะนี้ Gemini Enterprise ยังไม่รองรับแกลเลอรีทักษะของ Brave คุณยังคงสร้างทักษะและสำรวจทักษะที่องค์กรของคุณจัดการได้ใน<ph name="BEGIN_LINK"/>แอป Gemini Enterprise<ph name="END_LINK"/></translation>
+<translation id="8464186600946423034">ขณะนี้ Gemini Enterprise ยังไม่รองรับแกลเลอรีทักษะของ Growser คุณยังคงสร้างทักษะและสำรวจทักษะที่องค์กรของคุณจัดการได้ใน<ph name="BEGIN_LINK"/>แอป Gemini Enterprise<ph name="END_LINK"/></translation>
 <translation id="3404065873681873169">ไม่มีรหัสผ่านบันทึกไว้สำหรับเว็บไซต์นี้</translation>
 <translation id="3405664148539009465">กำหนดค่าแบบอักษร</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3218,7 +3218,7 @@
 <translation id="3748424433435232460">ระบบบันทึกรหัสผ่านสำหรับบัญชีนี้ไว้ในอุปกรณ์นี้อยู่แล้ว</translation>
 <translation id="3748466028423001972">สลับกับมุมมองด้านล่าง</translation>
 <translation id="3748706263662799310">รายงานข้อบกพร่อง</translation>
-<translation id="7788008975628811486">ระบบจะส่งเนื้อหาและ URL ของหน้าที่คุณอยู่ รวมถึงข้อความที่ไฮไลต์ไปยัง Brave เพื่อสร้างคำอธิบาย</translation>
+<translation id="7788008975628811486">ระบบจะส่งเนื้อหาและ URL ของหน้าที่คุณอยู่ รวมถึงข้อความที่ไฮไลต์ไปยัง Growser เพื่อสร้างคำอธิบาย</translation>
 <translation id="3752115502500640407">แชร์สำเนารหัสผ่านของ <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">เปิดแผงด้านข้าง</translation>
 <translation id="3753585830134123417">ปรับขนาดหน้าต่างไปทางด้านซ้ายแล้ว</translation>
@@ -3711,7 +3711,7 @@
 <translation id="4193575319002689239">แสดงการ์ด</translation>
 <translation id="4195643157523330669">เปิดในแท็บใหม่</translation>
 <translation id="4195814663415092787">ดำเนินการต่อจากที่ค้างอยู่</translation>
-<translation id="8801577255132169925">การสนทนาของคุณกับ Gemini หรือ<ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>ข้อมูลใน Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> จะไม่มีการตรวจสอบหรือนำไปใช้เพื่อฝึกโมเดล Generative AI Gemini เป็น AI และอาจทำผิดพลาดได้ เนื้อหาบางรายการอาจไม่เหมาะสำหรับทุกคน</translation>
+<translation id="8801577255132169925">การสนทนาของคุณกับ Gemini หรือ<ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>ข้อมูลใน Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> จะไม่มีการตรวจสอบหรือนำไปใช้เพื่อฝึกโมเดล Generative AI Gemini เป็น AI และอาจทำผิดพลาดได้ เนื้อหาบางรายการอาจไม่เหมาะสำหรับทุกคน</translation>
 <translation id="4198268995694216131">เว็บไซต์เพิ่มเติม</translation>
 <translation id="4200609364258658652">คัดลอกเฟรมวิดีโอ</translation>
 <translation id="4200689466366162458">คำที่กำหนดเอง</translation>
@@ -5857,7 +5857,7 @@
 <translation id="6135826623269483856">ไม่อนุญาตให้จัดการหน้าต่างบนจอแสดงผลทั้งหมด</translation>
 <translation id="6136287496450963112">คีย์ความปลอดภัยไม่มีการป้องกันด้วย PIN โปรดสร้าง PIN ก่อนเพื่อจัดการลายนิ้วมือ</translation>
 <translation id="6136637346277431354">เพิ่มแท็บและอื่นๆ</translation>
-<translation id="94176528424013246">Gemini Enterprise ใน Brave ไม่พร้อมใช้งานเนื่องจากนโยบายขององค์กร</translation>
+<translation id="94176528424013246">Gemini Enterprise ใน Growser ไม่พร้อมใช้งานเนื่องจากนโยบายขององค์กร</translation>
 <translation id="6140948187512243695">แสดงรายละเอียด</translation>
 <translation id="6141988275892716286">ยืนยันการดาวน์โหลด</translation>
 <translation id="6142784636114866877">ขยายแท็บ (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6898,7 +6898,7 @@
 <translation id="7015135594296285641">อนุญาตให้ใช้ส่วนขยาย</translation>
 <translation id="7017219178341817193">เพิ่มหน้าใหม่</translation>
 <translation id="7017354871202642555">ไม่สามารถกำหนดโหมดได้หลังจากกำหนดหน้าต่างแล้ว</translation>
-<translation id="970734504203886564">ในการเปลี่ยนจะต้องเปิด Brave อีกครั้ง</translation>
+<translation id="970734504203886564">ในการเปลี่ยนจะต้องเปิด Growser อีกครั้ง</translation>
 <translation id="7020810150082302220">เบราว์เซอร์เริ่มต้นของคุณมีการเปลี่ยนแปลง</translation>
 <translation id="7020961208013161090">ส่วนขยายและทักษะ</translation>
 <translation id="7021524108486027008">เรียกใช้เครื่องมือ เครื่องมือแก้ไข และ IDE ในสภาพแวดล้อมที่จัดการโดยองค์กรของคุณใน <ph name="DEVICE_TYPE"/></translation>
@@ -7867,7 +7867,7 @@
 <translation id="7876243839304621966">ลบทั้งหมด</translation>
 <translation id="7877212753140190672">ถามเกี่ยวกับรูปภาพนี้</translation>
 <translation id="7877451762676714207">ข้อผิดพลาดของเซิร์ฟเวอร์ที่ไม่รู้จัก โปรดลองอีกครั้งหรือติดต่อผู้ดูแลระบบเซิร์ฟเวอร์</translation>
-<translation id="175938609412326877">Gemini Enterprise ไม่พร้อมใช้งานสำหรับ Gemini ใน Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise ไม่พร้อมใช้งานสำหรับ Gemini ใน Growser</translation>
 <translation id="7879172417209159252">ใช้ส่วนขยายไม่ได้</translation>
 <translation id="7879631849810108578">แป้นพิมพ์ลัดที่ตั้งค่า: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">เมื่อคุณรีสตาร์ท ระบบจะลบข้อมูลในเครื่อง</translation>
@@ -7993,7 +7993,7 @@
 <translation id="797394244396603170">เลือกอุปกรณ์ที่คุณต้องการแชร์ไฟล์ด้วย</translation>
 <translation id="7974713334845253259">สีเริ่มต้น</translation>
 <translation id="7977029776654598145">เมื่อใช้</translation>
-<translation id="2029785730697769117">ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น Brave จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ</translation>
+<translation id="2029785730697769117">ระบบจะแชร์แท็บเพื่อให้ได้คำตอบที่เกี่ยวข้องมากขึ้น Growser จะใช้เนื้อหาและ URL ของแท็บที่แชร์ ระบบจะแชร์แท็บปัจจุบันในแชทใหม่ คุณเปลี่ยนแปลงการตั้งค่านี้ได้ทุกเมื่อ</translation>
 <translation id="7978412674231730200">กุญแจส่วนตัว</translation>
 <translation id="6417033266065686942">การดำเนินการนี้จะนำคุณออกจากบัญชี Growser บุ๊กมาร์ก ประวัติการเข้าชม รหัสผ่าน และข้อมูลอื่นๆ จะไม่ซิงค์อีกต่อไป</translation>
 <translation id="7980066177668669492">ASCII ที่เข้ารหัสฐาน 64, ใบรับรองหลายใบ</translation>
@@ -8092,7 +8092,7 @@
 <translation id="8050191834453426339">ยืนยันอีกครั้ง</translation>
 <translation id="8051193500142930381">ฟีเจอร์ที่ต้องใช้กล้องจะไม่ทำงาน</translation>
 <translation id="8052218774860457016">จัดการการซิงค์เบราว์เซอร์</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>ข้อกำหนดของ Brave<ph name="END_LINK1"/> และ<ph name="BEGIN_LINK2"/>ประกาศเกี่ยวกับนโยบายความเป็นส่วนตัวของแอป Gemini<ph name="END_LINK2"/> มีผลบังคับใช้</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>ข้อกำหนดของ Growser<ph name="END_LINK1"/> และ<ph name="BEGIN_LINK2"/>ประกาศเกี่ยวกับนโยบายความเป็นส่วนตัวของแอป Gemini<ph name="END_LINK2"/> มีผลบังคับใช้</translation>
 <translation id="8052898407431791827">คัดลอกไปยังคลิปบอร์ดแล้ว</translation>
 <translation id="8052944601017749068">นำเข้าไปยัง <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">โหลดหน้านี้ใหม่</translation>

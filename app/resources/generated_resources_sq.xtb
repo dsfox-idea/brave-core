@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 skedë}other{<ph name="GROUP_TITLE"/> - # skeda}}</translation>
 <translation id="1082214733466244292">Administratori yt ka bllokuar disa funksionalitete për këtë pajisje</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> dëshiron të restaurojë cilësimet e Growser në parazgjedhjet origjinale. Kjo do të rivendosë faqen bazë, faqen e skedës së re dhe motorin e kërkimit, do të çaktivizojë shtesa dhe do të zhgozhdojë të gjitha skedat. Ajo do të pastrojë po ashtu të dhënat e tjera të përkohshme dhe në memorien specifike, si kukit, përmbajtjet dhe të dhënat e sajtit.</translation>
-<translation id="1082423423253606499">Vizito "Portofolin e Brave" për të shtuar ose menaxhuar <ph name="BEGIN_LINK_PAYMENT_METHODS"/>mënyrat e pagesës<ph name="END_LINK_PAYMENT_METHODS"/> dhe <ph name="BEGIN_LINK_PASSES"/>dokumentet dixhitale<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Vizito "Portofolin e Growser" për të shtuar ose menaxhuar <ph name="BEGIN_LINK_PAYMENT_METHODS"/>mënyrat e pagesës<ph name="END_LINK_PAYMENT_METHODS"/> dhe <ph name="BEGIN_LINK_PASSES"/>dokumentet dixhitale<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Skedarët offline</translation>
 <translation id="1083050113196701330">Kontrolli i përditësimit përfundoi me sukses. Nuk ofrohej asnjë përditësim</translation>
 <translation id="7867676784813107552">Panelet e Growser</translation>
@@ -273,7 +273,7 @@ Kontrolloji fjalëkalimet e tua në çdo kohë te <ph name="GOOGLE_PASSWORD_MANA
 <translation id="121586831132481915">Çaktivizo zgjerimin automatik të skedave</translation>
 <translation id="1216542092748365687">Hiq gjurmën e gishtit</translation>
 <translation id="1216628023580643945">Jepi një emër aftësisë sate</translation>
-<translation id="6447656469576680297">Mund të vazhdosh të përdorësh Gemini në Brave, por ai nuk do të gjejë apo referojë më informacione të menaxhuara nga organizata jote. Historiku yt i bisedës mund të mos bartet.</translation>
+<translation id="6447656469576680297">Mund të vazhdosh të përdorësh Gemini në Growser, por ai nuk do të gjejë apo referojë më informacione të menaxhuara nga organizata jote. Historiku yt i bisedës mund të mos bartet.</translation>
 <translation id="1216891999012841486">Mëso më shumë rreth rregullimit të gabimeve të përditësimit</translation>
 <translation id="1217117837721346030">Shkarko skedarin e dyshimtë</translation>
 <translation id="1217437913373100941">Skedë e re në grupin "<ph name="GROUP_NAME"/>"</translation>
@@ -344,7 +344,7 @@ Kontrolloji fjalëkalimet e tua në çdo kohë te <ph name="GOOGLE_PASSWORD_MANA
 <translation id="7823526956728613125">Menaxho lidhjen midis shërbimeve të "Kërko" dhe aplikacioneve të Growser Workspace, si p.sh. "Disku i Growser"</translation>
 <translation id="1274997165432133392">Kukit dhe të dhënat e tjera të sajtit</translation>
 <translation id="1277020343994096713">Krijo një kod të ri PIN që është i ndryshëm nga kodi yt aktual PIN</translation>
-<translation id="8544788888447489940">Shiko te "Menaxheri i fjalëkalimeve i Brave"</translation>
+<translation id="8544788888447489940">Shiko te "Menaxheri i fjalëkalimeve i Growser"</translation>
 <translation id="1279024913354609713">Mos lejo</translation>
 <translation id="127946606521051357">Pajisja në afërsi po ndan</translation>
 <translation id="1280332775949918163">Vendos dritaren</translation>
@@ -811,7 +811,7 @@ Kontrolloji fjalëkalimet e tua në çdo kohë te <ph name="GOOGLE_PASSWORD_MANA
 <translation id="1703666494654169921">Mos lejo që sajtet të përdorin të dhënat ose pajisjet e realitetit virtual</translation>
 <translation id="1704097193565924901">Kapitalizo</translation>
 <translation id="1704230497453185209">Mos lejo që sajtet të luajnë tinguj</translation>
-<translation id="127406386923401584">Bisedat e tua me Gemini dhe <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>të dhënat e tua të Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nuk do të shqyrtohen dhe nuk do të përdoren për të trajnuar modelet e IA-së gjeneruese. Gemini është IA dhe mund të bëjë gabime.</translation>
+<translation id="127406386923401584">Bisedat e tua me Gemini dhe <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>të dhënat e tua të Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nuk do të shqyrtohen dhe nuk do të përdoren për të trajnuar modelet e IA-së gjeneruese. Gemini është IA dhe mund të bëjë gabime.</translation>
 <translation id="2330259386430751078">Versioni yt i Growser, versioni i sistemit operativ, cilësimet e Cast, statistikat e rendimentit të pasqyrimit dhe regjistrat e diagnostikimit të kanalit të komunikimit do të dërgohen bashkë me çdo informacion që zgjedh të përfshish më sipër. Ky koment përdoret për diagnostikimin e problemeve dhe për të ndihmuar në përmirësimin e veçorisë. Çdo informacion personal që dorëzon, me pajtimin tënd apo jo, do të mbrohet në përputhje me politikat tona të privatësisë. Duke e dorëzuar këtë koment, ti pranon që Growser të mund ta përdorë komentin e dhënë për të përmirësuar çdo produkt ose shërbim të Growser.</translation>
 <translation id="170825127491242914">Ruaj te hapësira ruajtëse në renë kompjuterike</translation>
 <translation id="1708291623166985230">Zona e qasjes për internet u çaktivizua</translation>
@@ -998,7 +998,7 @@ Kontrolloji fjalëkalimet e tua në çdo kohë te <ph name="GOOGLE_PASSWORD_MANA
 <translation id="1871615898038944731">Pajisja jote <ph name="DEVICE_TYPE"/> është e përditësuar</translation>
 <translation id="5369933703006241908">Gjatë ndryshimit të fjalëkalimit, përmbajtjet nga faqet e fjalëkalimeve dhe informacionet përkatëse dërgohen te Growser dhe mund të shqyrtohen nga njerëz për të përmirësuar cilësinë e kësaj veçorie</translation>
 <translation id="1873513359268939357">Kalendari i Outlook</translation>
-<translation id="2304359980991516846">Organizata jote ka përditësuar politikat dhe kërkon që të nisësh sërish Brave për të vazhduar të përdorësh Gemini Enterprise në Brave</translation>
+<translation id="2304359980991516846">Organizata jote ka përditësuar politikat dhe kërkon që të nisësh sërish Growser për të vazhduar të përdorësh Gemini Enterprise në Growser</translation>
 <translation id="1873920700418191231">Lejo përsëri lejet për <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Lejohen të shfaqin çdo reklamë</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Zhvendose skedën në një dritare të re}other{Zhvendosi skedat në një dritare të re}}</translation>
@@ -1883,7 +1883,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="2642206811783203764">Gjithmonë në <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Nëse Growser gjen një nga fjalëkalimet e tua në një nxjerrje të paautorizuar të të dhënave publike, ai mund të ofrojë ta ndryshojë fjalëkalimin tënd për ty nëse identifikohesh.</translation>
 <translation id="2643698698624765890">Menaxho shtesat e tua duke klikuar "Shtesat" në menynë e Windows.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Skedat ndahen për përgjigje më të përshtatshme.<ph name="END_BOLD"/> Brave përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Skedat ndahen për përgjigje më të përshtatshme.<ph name="END_BOLD"/> Growser përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë.</translation>
 <translation id="2643967675101729581">Data e përfundimit:</translation>
 <translation id="2645047101481282803">Pajisja jote menaxhohet nga <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Kjo skedë po transmetohet te: <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="2787354132612937472">-</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Në rregull</translation>
-<translation id="7371375370368819746">Skedat ndahen për përgjigje më të përshtatshme. Brave përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë. Të dhënat e organizatës sate janë private dhe të sigurta. Ato nuk do të përdoren për të përmirësuar modelet e IA-së gjeneruese.</translation>
+<translation id="7371375370368819746">Skedat ndahen për përgjigje më të përshtatshme. Growser përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë. Të dhënat e organizatës sate janë private dhe të sigurta. Ato nuk do të përdoren për të përmirësuar modelet e IA-së gjeneruese.</translation>
 <translation id="2790112944253231361">Kjo skedë u ndryshua</translation>
 <translation id="2791529110887957050">Hiq Linux</translation>
 <translation id="8362529892310367860">Aktivizo Sinkronizimin e Growser për të shikuar skedat e fundit të Growser nga telefoni yt</translation>
@@ -2571,7 +2571,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="3223531857777746191">Butoni i rivendosjes</translation>
 <translation id="8378133444807140108">Growser do të shikojë vetëm atë që është e dukshme për ty</translation>
 <translation id="3225084153129302039">Avatari i parazgjedhur i purpurt</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Skedat ndahen për përgjigje më të përshtatshme.<ph name="END_BOLD_1"/> Brave përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë. <ph name="BEGIN_BOLD_2"/>Të dhënat e organizatës sate janë private dhe të sigurta.<ph name="END_BOLD_2"/> Ato nuk do të përdoren për të përmirësuar modelet e IA-së gjeneruese.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Skedat ndahen për përgjigje më të përshtatshme.<ph name="END_BOLD_1"/> Growser përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë. <ph name="BEGIN_BOLD_2"/>Të dhënat e organizatës sate janë private dhe të sigurta.<ph name="END_BOLD_2"/> Ato nuk do të përdoren për të përmirësuar modelet e IA-së gjeneruese.</translation>
 <translation id="3226249862705569834">Sensorët në përdorim</translation>
 <translation id="3227137524299004712">Mikrofoni</translation>
 <translation id="3227701057281907159">Po korrigjohet</translation>
@@ -2579,7 +2579,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="3229254977651514276">Kontrollo datën</translation>
 <translation id="3230539834943294477">Shiko artikujt e ndihmës ose gjej mbështetje për pajisjen</translation>
 <translation id="3232168089952388105">Të ndahen informacione për pajisjen tënde?</translation>
-<translation id="3490712790020660520">Galeria e aftësive të Brave nuk mbështetet aktualisht për Gemini Enterprise. Mund të krijosh përsëri aftësi dhe të eksplorosh ato që menaxhohen nga organizata jote në aplikacionin Gemini Enterprise.</translation>
+<translation id="3490712790020660520">Galeria e aftësive të Growser nuk mbështetet aktualisht për Gemini Enterprise. Mund të krijosh përsëri aftësi dhe të eksplorosh ato që menaxhohen nga organizata jote në aplikacionin Gemini Enterprise.</translation>
 <translation id="323251815203765852">Krijuese</translation>
 <translation id="323262942975422760">Opsione të tjera për të modifikuar ose fshirë <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Aplikacioni i uebit</translation>
@@ -2778,7 +2778,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="3402255108239926910">Zgjidh një simbol</translation>
 <translation id="3402276740728396499">Shfaq në stivë</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Galeria e aftësive të Brave nuk mbështetet aktualisht për Gemini Enterprise. Mund të krijosh përsëri aftësi dhe të eksplorosh ato që menaxhohen nga organizata jote në <ph name="BEGIN_LINK"/>aplikacionin Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Galeria e aftësive të Growser nuk mbështetet aktualisht për Gemini Enterprise. Mund të krijosh përsëri aftësi dhe të eksplorosh ato që menaxhohen nga organizata jote në <ph name="BEGIN_LINK"/>aplikacionin Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Nuk ka fjalëkalime të ruajtura për këtë sajt</translation>
 <translation id="3405664148539009465">Personalizo shkrimin</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3220,7 +3220,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="3748424433435232460">Një fjalëkalim për këtë llogari është ruajtur tashmë në këtë pajisje</translation>
 <translation id="3748466028423001972">Ndërro me pamjen poshtë</translation>
 <translation id="3748706263662799310">Raporto një defekt në kod</translation>
-<translation id="7788008975628811486">Përmbajtjet dhe URL-ja e faqes ku ndodhesh, si dhe teksti i theksuar, dërgohen te Brave për të gjeneruar një shpjegim</translation>
+<translation id="7788008975628811486">Përmbajtjet dhe URL-ja e faqes ku ndodhesh, si dhe teksti i theksuar, dërgohen te Growser për të gjeneruar një shpjegim</translation>
 <translation id="3752115502500640407">Ndaj një kopje të fjalëkalimit tënd për <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Hap panelin anësor</translation>
 <translation id="3753585830134123417">Madhësia e dritareve u ndryshua në të majtë</translation>
@@ -3713,7 +3713,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="4193575319002689239">Shfaq kartat</translation>
 <translation id="4195643157523330669">Hape në një skedë të re</translation>
 <translation id="4195814663415092787">Vazhdo ku e ke lënë</translation>
-<translation id="8801577255132169925">Bisedat e tua me Gemini dhe <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>të dhënat e tua të Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nuk do të shqyrtohen dhe nuk do të përdoren për të trajnuar modelet e IA-së gjeneruese. Gemini është IA dhe mund të bëjë gabime. Disa përmbajtje mund të mos jenë të përshtatshme për të gjithë.</translation>
+<translation id="8801577255132169925">Bisedat e tua me Gemini dhe <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>të dhënat e tua të Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> nuk do të shqyrtohen dhe nuk do të përdoren për të trajnuar modelet e IA-së gjeneruese. Gemini është IA dhe mund të bëjë gabime. Disa përmbajtje mund të mos jenë të përshtatshme për të gjithë.</translation>
 <translation id="4198268995694216131">Sajte të tjera</translation>
 <translation id="4200609364258658652">Kopj&amp;o kuadrin e videos</translation>
 <translation id="4200689466366162458">Fjalët e personalizuara</translation>
@@ -4043,7 +4043,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="4481467543947557978">punonjës shërbimi</translation>
 <translation id="4482990632723642375">Skeda e mbyllur së fundi</translation>
 <translation id="4486333480498805415">Saktësia e vendndodhjes</translation>
-<translation id="4487416356987296988">Vizito "Portofolin e Brave" për të kontrolluar <ph name="BEGIN_LINK1"/>preferencat e të dhënave dhe privatësisë<ph name="END_LINK1"/> ose për të menaxhuar <ph name="BEGIN_LINK2"/>mënyrat e pagesës<ph name="END_LINK2"/> dhe <ph name="BEGIN_LINK3"/>dokumentet dixhitale<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Vizito "Portofolin e Growser" për të kontrolluar <ph name="BEGIN_LINK1"/>preferencat e të dhënave dhe privatësisë<ph name="END_LINK1"/> ose për të menaxhuar <ph name="BEGIN_LINK2"/>mënyrat e pagesës<ph name="END_LINK2"/> dhe <ph name="BEGIN_LINK3"/>dokumentet dixhitale<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Lejohen të përdorin kamerën</translation>
 <translation id="4490798467014431984">Shtesat nuk lejohen në këtë sajt</translation>
 <translation id="3966104135245031874">Enkripto fjalëkalimet e sinkronizuara me "Llogarinë tënde të Growser"</translation>
@@ -5049,7 +5049,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="5379140238605961210">Vazhdo bllokimin e qasjes te mikrofoni</translation>
 <translation id="5382591305415226340">Menaxho lidhjet e mbështetura</translation>
 <translation id="5384401776498845256">Kush mund të ndajë me ty</translation>
-<translation id="5386856927586721327">Pyet për ekranin tënd me <ph name="LENS_ICON"/>"Lenten e Brave"</translation>
+<translation id="5386856927586721327">Pyet për ekranin tënd me <ph name="LENS_ICON"/>"Lenten e Growser"</translation>
 <translation id="5387116558048951800">Modifiko <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Politika e ndërmarrjes u ndryshua. Butoni i eksperimenteve u shtua te shiriti i veglave. Kliko te butoni për të hapur një dialog për të aktivizuar eksperimentet.</translation>
 <translation id="5388436023007579456">Aplikacionet dhe uebsajtet me lejen për kamerën, si dhe shërbimet e sistemit, mund të përdorin kamerën. Për ta përdorur kamerën, mund të të duhet të rinisësh aplikacionin ose të rifreskosh faqen.</translation>
@@ -5862,7 +5862,7 @@ Për ndihmë lidhur me zgjidhjen e problemeve të transmetimit, drejtohu te <ph 
 <translation id="6135826623269483856">Nuk lejohen të menaxhojnë dritaret në të gjitha ekranet e tua</translation>
 <translation id="6136287496450963112">Çelësi yt i sigurisë nuk është i mbrojtur me një kod PIN. Për të menaxhuar gjurmët e gishtave, në fillim krijo një kod PIN.</translation>
 <translation id="6136637346277431354">Shto skeda dhe më shumë</translation>
-<translation id="94176528424013246">Gemini Enterprise në Brave nuk ofrohet për shkak të politikave të organizatës sate.</translation>
+<translation id="94176528424013246">Gemini Enterprise në Growser nuk ofrohet për shkak të politikave të organizatës sate.</translation>
 <translation id="6140948187512243695">Shfaq detajet</translation>
 <translation id="6141988275892716286">Konfirmo shkarkimin</translation>
 <translation id="6142784636114866877">Zgjero skedat (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6903,7 +6903,7 @@ Ke edhe # fjalëkalime të tjera të komprometuara. "Menaxheri i fjalëkalimeve 
 <translation id="7015135594296285641">Lejo shtesat</translation>
 <translation id="7017219178341817193">Shto një faqe të re</translation>
 <translation id="7017354871202642555">Nuk mund të caktojë modalitetin pas caktimit të dritares.</translation>
-<translation id="970734504203886564">Ndërrimi kërkon nisjen sërish të Brave.</translation>
+<translation id="970734504203886564">Ndërrimi kërkon nisjen sërish të Growser.</translation>
 <translation id="7020810150082302220">Shfletuesi yt i parazgjedhur u ndryshua</translation>
 <translation id="7020961208013161090">Shtesat dhe aftësitë</translation>
 <translation id="7021524108486027008">Ekzekuto veglat, modifikuesit dhe IDE-të në një mjedis të menaxhuar nga ndërmarrje jote në <ph name="DEVICE_TYPE"/>.</translation>
@@ -7871,7 +7871,7 @@ Kjo mund të përfshijë informacione për softuerët e instaluar, skedarët, sh
 <translation id="7876243839304621966">Hiqi të gjitha</translation>
 <translation id="7877212753140190672">Pyet "Rreth këtij imazhi"</translation>
 <translation id="7877451762676714207">Gabim i panjohur në server. Provo sërish më vonë ose kontakto me administratorin e serverit.</translation>
-<translation id="175938609412326877">Gemini Enterprise nuk ofrohet për Gemini në Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise nuk ofrohet për Gemini në Growser</translation>
 <translation id="7879172417209159252">Shtesa nuk mund të përdoret</translation>
 <translation id="7879631849810108578">Shkurtorja u vendos: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Të dhënat lokale do të fshihen kur ta rinisësh</translation>
@@ -7997,7 +7997,7 @@ Kjo mund të përfshijë informacione për softuerët e instaluar, skedarët, sh
 <translation id="797394244396603170">Zgjidh pajisjen me të cilën dëshiron të ndash skedarë</translation>
 <translation id="7974713334845253259">Ngjyra e parazgjedhur</translation>
 <translation id="7977029776654598145">Kur përdoret</translation>
-<translation id="2029785730697769117">Skedat ndahen për përgjigje më të përshtatshme. Brave përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë.</translation>
+<translation id="2029785730697769117">Skedat ndahen për përgjigje më të përshtatshme. Growser përdor përmbajtjen dhe URL-në e skedave të ndara. Skeda jote aktuale ndahet në bisedat e reja. Mund ta ndryshosh këtë cilësim në çdo kohë.</translation>
 <translation id="7978412674231730200">Çelës privat</translation>
 <translation id="6417033266065686942">Kjo do të të nxjerrë nga llogaritë e Growser. Faqeshënuesit, historiku, fjalëkalimet dhe shumë të tjera nuk do të sinkronizohen më.</translation>
 <translation id="7980066177668669492">ASCII i koduar me Base64, shumë certifikata</translation>
@@ -8096,7 +8096,7 @@ Mbaje skedarin e çelësit tënd në një vend të sigurt. Do të të duhet për
 <translation id="8050191834453426339">Verifiko përsëri</translation>
 <translation id="8051193500142930381">Veçoritë që kanë nevojë për një kamerë nuk do të funksionojnë</translation>
 <translation id="8052218774860457016">Menaxho sinkronizimin e shfletuesit</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Zbatohen <ph name="BEGIN_LINK1"/>"Kushtet" e Brave<ph name="END_LINK1"/> dhe <ph name="BEGIN_LINK2"/>Njoftimi i privatësisë për aplikacionet Gemini<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Zbatohen <ph name="BEGIN_LINK1"/>"Kushtet" e Growser<ph name="END_LINK1"/> dhe <ph name="BEGIN_LINK2"/>Njoftimi i privatësisë për aplikacionet Gemini<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">U kopjua në kujtesën e fragmenteve</translation>
 <translation id="8052944601017749068">Importo te "<ph name="CERT_GROUP"/>"</translation>
 <translation id="8053390638574070785">Ringarkoje faqen</translation>

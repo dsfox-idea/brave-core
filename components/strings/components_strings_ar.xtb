@@ -3,7 +3,7 @@
 <translationbundle lang="ar">
 <translation id="1008557486741366299">ليس الآن</translation>
 <translation id="100957008357583611">هل تريد استخدام موقعك الجغرافي؟</translation>
-<translation id="4219442846556500284">‏قد يتضمّن حسابك على Brave نماذج أخرى من سجلّ التصفّح على <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>، مثل <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="4219442846556500284">‏قد يتضمّن حسابك على Growser نماذج أخرى من سجلّ التصفّح على <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>، مثل <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1010200102790553230">تحميل الصفحة لاحقًا</translation>
 <translation id="1010225406377140704">يُرجى التواصل مع المُرسِل لطلب رابط جديد</translation>
 <translation id="1011206368273183593">جارٍ تحضير الملفات</translation>
@@ -820,7 +820,7 @@
 <translation id="2356941001189392209">‏قائمة تضم فقط عناوين URL للصفحات التي استخدمت تكنولوجيا قديمة عند زيارتك لها</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{ستتم مشاركة علامة تبويب واحدة}zero{ستتم مشاركة {NUM_TABS} علامة تبويب}two{ستتم مشاركة علامتَي تبويب ({NUM_TABS})}few{ستتم مشاركة {NUM_TABS} علامات تبويب}many{ستتم مشاركة {NUM_TABS} علامة تبويب}other{ستتم مشاركة {NUM_TABS} علامة تبويب}}</translation>
 <translation id="2357481397660644965">يدير <ph name="DEVICE_MANAGER"/> جهازك، ويدير <ph name="ACCOUNT_MANAGER"/> حسابك.</translation>
-<translation id="3873386935291974050">‏يمكنك الاطّلاع على إجابة "بحث Brave" بالذكاء الاصطناعي في علامة التبويب هذه</translation>
+<translation id="3873386935291974050">‏يمكنك الاطّلاع على إجابة "بحث Growser" بالذكاء الاصطناعي في علامة التبويب هذه</translation>
 <translation id="2359629602545592467">متعددة</translation>
 <translation id="2359808026110333948">متابعة</translation>
 <translation id="236000571258713023">مركبات</translation>
@@ -1266,7 +1266,7 @@
 <translation id="3141337053413339205">الانتقال إلى علامة التبويب هذه</translation>
 <translation id="3144458715650412431">‏تم تطبيق سياسات الاختبار. يمكنك الانتقال إلى chrome://policy/test للاطّلاع عليها وإعادة ضبطها. لن يتم تطبيق سياسات المشرف.</translation>
 <translation id="3145945101586104090">تعذّر فك ترميز الاستجابة</translation>
-<translation id="479428530563775053">‏يمكنك حفظ معلوماتك في "<ph name="GOOGLE_WALLET_TITLE"/>" لإنجاز المهام بشكل أسرع، مثل ملء النماذج في مختلف منتجات Brave. يُتاح لك أيضًا التحكّم في <ph name="HOW_INFO_IS_USED_LINK"/> من خلال إعدادات بطاقاتك الخاصة في <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">‏يمكنك حفظ معلوماتك في "<ph name="GOOGLE_WALLET_TITLE"/>" لإنجاز المهام بشكل أسرع، مثل ملء النماذج في مختلف منتجات Growser. يُتاح لك أيضًا التحكّم في <ph name="HOW_INFO_IS_USED_LINK"/> من خلال إعدادات بطاقاتك الخاصة في <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">خطأ مؤقت في الخادم</translation>
 <translation id="6312561205154152917">‏زر إنشاء جدول بيانات: انقر على هذا الزر لإنشاء جدول بيانات Growser جديد بسرعة.</translation>
 <translation id="3154506275960390542">تتضمّن هذه الصفحة نموذجًا قد لا يتم إرساله بصورة آمنة، ويستطيع الآخرون مشاهدة البيانات التي ترسلها أثناء نقلها، كما يستطيع أي مهاجم تعديلها لتغيير ما يتلقاه الخادم.</translation>
@@ -2041,7 +2041,7 @@
 <translation id="4412377069090572315">آراء الأشخاص</translation>
 <translation id="4414515549596849729">ملفات تعريف الارتباط وبيانات الموقع الإلكتروني</translation>
 <translation id="4415156962929755728">بلاستيك (شديد اللمعان)</translation>
-<translation id="5749788945734786627">‏إدارة حسابك على Brave</translation>
+<translation id="5749788945734786627">‏إدارة حسابك على Growser</translation>
 <translation id="4415426530740016218">عنوان الاستلام</translation>
 <translation id="4415748029120993980">‏منحنى SECG ناقص المقطع secp384r1‏ (aka NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2400,7 +2400,7 @@
 <translation id="5026121202864677765">أريد كتابة رسالة طلب عمل</translation>
 <translation id="5030338702439866405">جهة الإصدار</translation>
 <translation id="503069730517007720">يلزم شهادة جذر لـ "<ph name="SOFTWARE_NAME"/>" ولكن لم يتم تثبيتها. ينبغي على مشرف تقنية المعلومات أن يلقي نظرة على تعليمات الإعداد لـ "<ph name="SOFTWARE_NAME"/>" لإصلاح تلك المشكلة. <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890">‏بإمكان "<ph name="ACTOR_NAME"/>" استخدام "مدير كلمات المرور في Brave" لتسجيل الدخول نيابةً عنك. <ph name="BEGIN_LINK"/>كيفية معالجة "<ph name="ACTOR_NAME"/>" لبياناتك<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890">‏بإمكان "<ph name="ACTOR_NAME"/>" استخدام "مدير كلمات المرور في Growser" لتسجيل الدخول نيابةً عنك. <ph name="BEGIN_LINK"/>كيفية معالجة "<ph name="ACTOR_NAME"/>" لبياناتك<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">‏حفظ "رقم المسافر المعروف" بأمان في "محفظة Growser"</translation>
 <translation id="503498442187459473">يريد <ph name="HOST"/> استخدام الكاميرا والميكروفون.</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3161,7 +3161,7 @@
 <translation id="6322182122604171028">‏تعذّر استخدام Windows Hello</translation>
 <translation id="5267531627648004734">‏إزالة من Growser</translation>
 <translation id="7962450223988560278">‏ضبط Growser كمتصفِّح تلقائي للنظام في إعدادات iOS</translation>
-<translation id="2003659438159182882">‏كيفية استخدام هذه المعلومات في مختلف خدمات Brave</translation>
+<translation id="2003659438159182882">‏كيفية استخدام هذه المعلومات في مختلف خدمات Growser</translation>
 <translation id="6328639280570009161">تجربة إيقاف التنبؤ بإجراءات الشبكة</translation>
 <translation id="2992154309947281535">‏لملء معلوماتك تلقائيًا، عليك تفعيل الإعداد "استخدام البطاقات في خدمات Growser المختلفة" عبر إعدادات "محفظة Growser"</translation>
 <translation id="6329815962353376655">&lt;طرح سؤال&gt;</translation>
@@ -4239,7 +4239,7 @@
 <translation id="8163468049564974856">‏يمكنك تفعيل ميزة "الملء التلقائي" لإكمال عمليات الدفع على الإنترنت بأمان. وللعلم، يتم تشفير معلومات بطاقة الدفع في "محفظة Growser".</translation>
 <translation id="8163866351304776260">عمل أربعة ثقوب يسارًا</translation>
 <translation id="8164078261547504572">هل تريد تلقّي رسائل إلكترونية عند انخفاض الأسعار؟</translation>
-<translation id="8421788092011022584">‏قد يتضمّن حسابك على Brave <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="8421788092011022584">‏قد يتضمّن حسابك على Growser <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="8169175551046720804">لا يمكن ضبط المفاتيح "<ph name="DATA_CONTROLS_KEYS"/>" في القاموس ذاته.</translation>
 <translation id="8172809706700703589">أريد إنشاء قائمة بمستلزمات رحلتي</translation>
 <translation id="8174047975335711832">معلومات عن الجهاز</translation>
@@ -4655,7 +4655,7 @@
 <translation id="8903998444169664879">يجب إثبات هويتك لتغيير إعدادات الدفع</translation>
 <translation id="890493561996401738">‏إزالة زر "الاقتراحات"، اضغط على مفتاح Enter لإزالة، <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">‫8 × 10 بوصة</translation>
-<translation id="2684652081942622950">‏حساب Brave‏</translation>
+<translation id="2684652081942622950">‏حساب Growser‏</translation>
 <translation id="8918062451146297192">‏رمز التحقق من البطاقة (CVC) للبطاقة الافتراضية</translation>
 <translation id="8919895429178014996">إخفاء جميع العناصر</translation>
 <translation id="8919989290032064330">هل نبدأ بإثبات هويتك لاستخدام ميزة "الملء التلقائي" لإدخال بيانات طريقة الدفع؟</translation>
@@ -4889,7 +4889,7 @@
     &lt;li&gt;حاوِل إلغاء تثبيت "<ph name="SOFTWARE_NAME"/>" أو إيقاف&lt;/li&gt;
     &lt;li&gt;حاوِل الاتصال بشبكة أخرى&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">‏قد يتضمّن حسابك على Brave نماذج أخرى من سجلّ التصفّح على <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>، مثل زيارات التصفّح التلقائي في <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
+<translation id="380608508438735510">‏قد يتضمّن حسابك على Growser نماذج أخرى من سجلّ التصفّح على <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>، مثل زيارات التصفّح التلقائي في <ph name="BEGIN_LINK_GAA"/>سجلّ Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">‏إضافة رقم الحساب بصيغة IBAN</translation>
 <translation id="995782501881226248">YouTube</translation>

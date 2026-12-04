@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 onglet}one{<ph name="GROUP_TITLE"/> - # onglet}other{<ph name="GROUP_TITLE"/> - # onglets}}</translation>
 <translation id="1082214733466244292">Votre administrateur a bloqué l'accès à certaines fonctionnalités de l'appareil</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> souhaite rétablir les valeurs par défaut des paramètres Growser. Suite à cette opération, votre page d'accueil, la page Nouvel onglet et le moteur de recherche seront la réinitialisés, vos extensions seront désactivées et tous les onglets épinglés seront supprimés. D'autres données temporaires et mises en cache seront également effacées, comme les cookies, les données relatives au contenu et les données de sites.</translation>
-<translation id="1082423423253606499">Accédez à Brave Wallet pour ajouter ou gérer des <ph name="BEGIN_LINK_PAYMENT_METHODS"/>modes de paiement<ph name="END_LINK_PAYMENT_METHODS"/> et des <ph name="BEGIN_LINK_PASSES"/>pass<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Accédez à Growser Wallet pour ajouter ou gérer des <ph name="BEGIN_LINK_PAYMENT_METHODS"/>modes de paiement<ph name="END_LINK_PAYMENT_METHODS"/> et des <ph name="BEGIN_LINK_PASSES"/>pass<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Fichiers hors connexion</translation>
 <translation id="1083050113196701330">Recherche de mise à jour terminée. Aucune mise à jour disponible.</translation>
 <translation id="7867676784813107552">Panneaux Growser</translation>
@@ -273,7 +273,7 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
 <translation id="121586831132481915">Désactiver le développement automatique des onglets</translation>
 <translation id="1216542092748365687">Supprimer une empreinte</translation>
 <translation id="1216628023580643945">Donnez un nom à votre compétence</translation>
-<translation id="6447656469576680297">Vous pouvez continuer à utiliser Gemini dans Brave, mais il ne pourra plus trouver ni référencer les informations gérées par votre organisation. Il est possible que l'historique de vos discussions ne soit pas transféré.</translation>
+<translation id="6447656469576680297">Vous pouvez continuer à utiliser Gemini dans Growser, mais il ne pourra plus trouver ni référencer les informations gérées par votre organisation. Il est possible que l'historique de vos discussions ne soit pas transféré.</translation>
 <translation id="1216891999012841486">En savoir plus sur la correction des erreurs de mise à jour</translation>
 <translation id="1217117837721346030">Télécharger le fichier suspect</translation>
 <translation id="1217437913373100941">Nouvel onglet dans <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
 <translation id="7823526956728613125">Gérer la connexion entre les services de recherche et les applis Growser Workspace, comme Growser Drive</translation>
 <translation id="1274997165432133392">Cookies et autres données des sites</translation>
 <translation id="1277020343994096713">Créez un code différent de l'actuel</translation>
-<translation id="8544788888447489940">Afficher dans le Gestionnaire de mots de passe de Brave</translation>
+<translation id="8544788888447489940">Afficher dans le Gestionnaire de mots de passe de Growser</translation>
 <translation id="1279024913354609713">Ne pas autoriser</translation>
 <translation id="127946606521051357">Un appareil à proximité essaie de partager un contenu</translation>
 <translation id="1280332775949918163">Ancrer la fenêtre</translation>
@@ -811,7 +811,7 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
 <translation id="1703666494654169921">Ne pas autoriser les sites à utiliser des données ni des appareils de réalité virtuelle</translation>
 <translation id="1704097193565924901">Mettre une majuscule</translation>
 <translation id="1704230497453185209">Ne pas autoriser les sites à lire des sons</translation>
-<translation id="127406386923401584">Vos conversations avec Gemini et vos <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>données Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne seront pas examinées ni utilisées pour entraîner les modèles d'IA générative. Gemini est une IA et peut se tromper.</translation>
+<translation id="127406386923401584">Vos conversations avec Gemini et vos <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>données Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne seront pas examinées ni utilisées pour entraîner les modèles d'IA générative. Gemini est une IA et peut se tromper.</translation>
 <translation id="2330259386430751078">Nous recevrons la version de Growser, la version de votre système d'exploitation, les paramètres Cast, les statistiques des performances de duplication d'écran et les journaux des diagnostics de votre canal de communication, ainsi que toute autre information que vous choisirez d'inclure ci-dessus. Vos commentaires nous servent à diagnostiquer les problèmes et à améliorer la fonctionnalité. Toute information personnelle que vous nous envoyez, de manière explicite ou tacite, est protégée conformément à nos règles de confidentialité. En nous envoyant ces informations, vous acceptez que nous les utilisions pour améliorer tout produit ou service Growser.</translation>
 <translation id="170825127491242914">Enregistrer dans le cloud</translation>
 <translation id="1708291623166985230">Point d'accès désactivé</translation>
@@ -998,7 +998,7 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
 <translation id="1871615898038944731">Votre <ph name="DEVICE_TYPE"/> est à jour</translation>
 <translation id="5369933703006241908">Lors du changement de mot de passe, le contenu des pages relatives au mot de passe et les informations associées sont envoyés à Growser et peuvent être examinés par des réviseurs humains pour améliorer la qualité de cette fonctionnalité</translation>
 <translation id="1873513359268939357">Calendrier Outlook</translation>
-<translation id="2304359980991516846">Votre organisation a mis à jour ses règles et vous demande de relancer Brave pour que vous puissiez continuer à utiliser Gemini Enterprise dans Brave</translation>
+<translation id="2304359980991516846">Votre organisation a mis à jour ses règles et vous demande de relancer Growser pour que vous puissiez continuer à utiliser Gemini Enterprise dans Growser</translation>
 <translation id="1873920700418191231">Accorder de nouveau des autorisations pour <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">Autorisé à afficher des annonces</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Déplacer l'onglet vers une autre fenêtre}one{Déplacer l'onglet vers une autre fenêtre}other{Déplacer les onglets vers une autre fenêtre}}</translation>
@@ -1883,7 +1883,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2642206811783203764">Toujours sur <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">Si Growser découvre que l'un de vos mots de passe a été exposé lors d'une violation de données publiques, il peut vous proposer de le modifier pour vous si vous êtes connecté</translation>
 <translation id="2643698698624765890">Pour gérer les extensions, cliquer sur "Extensions" dans le menu "Fenêtre"</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Les onglets sont partagés pour vous fournir des réponses plus utiles.<ph name="END_BOLD"/> Brave utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Les onglets sont partagés pour vous fournir des réponses plus utiles.<ph name="END_BOLD"/> Growser utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment.</translation>
 <translation id="2643967675101729581">Date de fin :</translation>
 <translation id="2645047101481282803">Votre appareil est géré par <ph name="PROFILE_NAME"/></translation>
 <translation id="2645388244376970260">Caster cet onglet sur <ph name="DEVICE_NAME"/></translation>
@@ -2063,7 +2063,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2787354132612937472">–</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">Les onglets sont partagés pour vous fournir des réponses plus utiles. Brave utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment. Les données de votre organisation sont privées et sécurisées. Elles ne seront pas utilisées pour améliorer les modèles d'IA générative.</translation>
+<translation id="7371375370368819746">Les onglets sont partagés pour vous fournir des réponses plus utiles. Growser utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment. Les données de votre organisation sont privées et sécurisées. Elles ne seront pas utilisées pour améliorer les modèles d'IA générative.</translation>
 <translation id="2790112944253231361">A modifié cet onglet</translation>
 <translation id="2791529110887957050">Supprimer Linux</translation>
 <translation id="8362529892310367860">Activez la synchronisation Growser pour afficher les onglets Growser récents depuis votre téléphone</translation>
@@ -2569,7 +2569,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3223531857777746191">Bouton de réinitialisation</translation>
 <translation id="8378133444807140108">Growser ne voit que ce que vous voyez.</translation>
 <translation id="3225084153129302039">Avatar violet par défaut</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Les onglets sont partagés pour vous fournir des réponses plus utiles.<ph name="END_BOLD_1"/> Brave utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment. <ph name="BEGIN_BOLD_2"/>Les données de votre organisation sont privées et sécurisées.<ph name="END_BOLD_2"/> Elles ne seront pas utilisées pour améliorer les modèles d'IA générative.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Les onglets sont partagés pour vous fournir des réponses plus utiles.<ph name="END_BOLD_1"/> Growser utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment. <ph name="BEGIN_BOLD_2"/>Les données de votre organisation sont privées et sécurisées.<ph name="END_BOLD_2"/> Elles ne seront pas utilisées pour améliorer les modèles d'IA générative.</translation>
 <translation id="3226249862705569834">Capteurs actifs</translation>
 <translation id="3227137524299004712">Micro</translation>
 <translation id="3227701057281907159">Application d'un fichier correctif…</translation>
@@ -2577,7 +2577,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3229254977651514276">Vérifiez la date</translation>
 <translation id="3230539834943294477">Consulter les articles d'aide ou obtenir de l'aide concernant les appareils</translation>
 <translation id="3232168089952388105">Partager les informations concernant votre appareil ?</translation>
-<translation id="3490712790020660520">La galerie de compétences Brave n'est actuellement pas prise en charge pour Gemini Enterprise. Vous pouvez toujours créer des compétences et explorer celles gérées par votre organisation dans l'application Gemini Enterprise.</translation>
+<translation id="3490712790020660520">La galerie de compétences Growser n'est actuellement pas prise en charge pour Gemini Enterprise. Vous pouvez toujours créer des compétences et explorer celles gérées par votre organisation dans l'application Gemini Enterprise.</translation>
 <translation id="323251815203765852">Créatif</translation>
 <translation id="323262942975422760">Plus d'options pour modifier ou supprimer <ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">Application Web</translation>
@@ -2776,7 +2776,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3402255108239926910">Choisissez un avatar</translation>
 <translation id="3402276740728396499">Affichage empilé</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">La galerie de compétences Brave n'est actuellement pas prise en charge pour Gemini Enterprise. Vous pouvez toujours créer des compétences et explorer celles gérées par votre organisation dans l‘<ph name="BEGIN_LINK"/>application Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">La galerie de compétences Growser n'est actuellement pas prise en charge pour Gemini Enterprise. Vous pouvez toujours créer des compétences et explorer celles gérées par votre organisation dans l‘<ph name="BEGIN_LINK"/>application Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Aucun mot de passe enregistré pour ce site</translation>
 <translation id="3405664148539009465">Personnaliser les polices</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3218,7 +3218,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3748424433435232460">Un mot de passe pour ce compte est déjà enregistré sur cet appareil</translation>
 <translation id="3748466028423001972">Remplacer par la vue du bas</translation>
 <translation id="3748706263662799310">Signaler un bug</translation>
-<translation id="7788008975628811486">Le contenu et l'URL de la page sur laquelle vous vous trouvez, ainsi que le texte mis en surbrillance, sont envoyés à Brave pour générer une explication</translation>
+<translation id="7788008975628811486">Le contenu et l'URL de la page sur laquelle vous vous trouvez, ainsi que le texte mis en surbrillance, sont envoyés à Growser pour générer une explication</translation>
 <translation id="3752115502500640407">Partager une copie de votre mot de passe pour <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">Ouvrir le panneau latéral</translation>
 <translation id="3753585830134123417">Fenêtres redimensionnées à gauche</translation>
@@ -3711,7 +3711,7 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME"/> ?</translation>
 <translation id="4193575319002689239">Afficher les cartes</translation>
 <translation id="4195643157523330669">Ouvrir dans un nouvel onglet</translation>
 <translation id="4195814663415092787">Reprendre où vous avez arrêté</translation>
-<translation id="8801577255132169925">Vos conversations avec Gemini et vos <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>données Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne seront pas examinées ni utilisées pour entraîner les modèles d'IA générative. Gemini est une IA et peut se tromper. Certains contenus ne sont peut-être pas adaptés à tous les publics.</translation>
+<translation id="8801577255132169925">Vos conversations avec Gemini et vos <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>données Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ne seront pas examinées ni utilisées pour entraîner les modèles d'IA générative. Gemini est une IA et peut se tromper. Certains contenus ne sont peut-être pas adaptés à tous les publics.</translation>
 <translation id="4198268995694216131">Autres sites</translation>
 <translation id="4200609364258658652">Cop&amp;ier l'image vidéo</translation>
 <translation id="4200689466366162458">Mots personnalisés</translation>
@@ -4041,7 +4041,7 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME"/> ?</translation>
 <translation id="4481467543947557978">service worker</translation>
 <translation id="4482990632723642375">Onglet récemment fermé</translation>
 <translation id="4486333480498805415">Précision de la localisation</translation>
-<translation id="4487416356987296988">Accédez à Brave Wallet pour contrôler les <ph name="BEGIN_LINK1"/>préférences concernant les données et la confidentialité<ph name="END_LINK1"/> ou gérer les <ph name="BEGIN_LINK2"/>modes de paiement<ph name="END_LINK2"/> et les <ph name="BEGIN_LINK3"/>pass<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Accédez à Growser Wallet pour contrôler les <ph name="BEGIN_LINK1"/>préférences concernant les données et la confidentialité<ph name="END_LINK1"/> ou gérer les <ph name="BEGIN_LINK2"/>modes de paiement<ph name="END_LINK2"/> et les <ph name="BEGIN_LINK3"/>pass<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Autorisé à utiliser votre caméra</translation>
 <translation id="4490798467014431984">Extensions non autorisées sur ce site</translation>
 <translation id="3966104135245031874">Chiffrer les mots de passe synchronisés avec votre compte Growser</translation>
@@ -5047,7 +5047,7 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME"/> ?</translation>
 <translation id="5379140238605961210">Continuer à bloquer l'accès au micro</translation>
 <translation id="5382591305415226340">Gérer les liens compatibles</translation>
 <translation id="5384401776498845256">Qui peut partager avec vous</translation>
-<translation id="5386856927586721327">Posez une question sur le contenu de votre écran avec <ph name="LENS_ICON"/>Brave Lens</translation>
+<translation id="5386856927586721327">Posez une question sur le contenu de votre écran avec <ph name="LENS_ICON"/>Growser Lens</translation>
 <translation id="5387116558048951800">Modifier le <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Règles Enterprise modifiées. Bouton de tests ajouté à la barre d'outils. Cliquez dessus pour pouvoir activer les tests.</translation>
 <translation id="5388436023007579456">Les applis et sites Web autorisés à accéder à l'appareil photo, ainsi que les services système, peuvent l'utiliser. Pour utiliser l'appareil photo, vous devrez peut-être redémarrer l'appli ou actualiser la page.</translation>
@@ -5861,7 +5861,7 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
 <translation id="6135826623269483856">Non autorisé(s) à gérer les fenêtres sur tous vos écrans</translation>
 <translation id="6136287496450963112">Votre clé de sécurité n'est pas protégée par un code. Pour gérer les empreintes digitales, vous devez d'abord en créer un.</translation>
 <translation id="6136637346277431354">Ajouter des onglets et plus</translation>
-<translation id="94176528424013246">Gemini Enterprise dans Brave n'est pas disponible en raison des règles de votre organisation.</translation>
+<translation id="94176528424013246">Gemini Enterprise dans Growser n'est pas disponible en raison des règles de votre organisation.</translation>
 <translation id="6140948187512243695">Afficher les détails</translation>
 <translation id="6141988275892716286">Confirmer le téléchargement</translation>
 <translation id="6142784636114866877">Développer les onglets (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6904,7 +6904,7 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Gr
 <translation id="7015135594296285641">Autoriser les extensions</translation>
 <translation id="7017219178341817193">Ajouter une page</translation>
 <translation id="7017354871202642555">Impossible de définir le mode une fois la fenêtre créée.</translation>
-<translation id="970734504203886564">Si vous effectuez ce changement, vous devrez relancer Brave.</translation>
+<translation id="970734504203886564">Si vous effectuez ce changement, vous devrez relancer Growser.</translation>
 <translation id="7020810150082302220">Votre navigateur par défaut a été modifié</translation>
 <translation id="7020961208013161090">Extensions et compétences</translation>
 <translation id="7021524108486027008">Exécutez des outils, des éditeurs et des IDE dans un environnement géré par votre entreprise sur votre <ph name="DEVICE_TYPE"/>.</translation>
@@ -7873,7 +7873,7 @@ Cela peut inclure des informations sur les logiciels installés, les fichiers, v
 <translation id="7876243839304621966">Tout supprimer</translation>
 <translation id="7877212753140190672">Demander des infos sur cette image</translation>
 <translation id="7877451762676714207">Erreur serveur inconnue. Veuillez réessayer ou contacter l'administrateur du serveur.</translation>
-<translation id="175938609412326877">Gemini Enterprise n'est pas disponible pour Gemini dans Brave</translation>
+<translation id="175938609412326877">Gemini Enterprise n'est pas disponible pour Gemini dans Growser</translation>
 <translation id="7879172417209159252">Impossible d'utiliser l'extension</translation>
 <translation id="7879631849810108578">Raccourci défini : <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Les données locales seront supprimées lorsque vous redémarrerez l'appareil</translation>
@@ -7999,7 +7999,7 @@ Cela peut inclure des informations sur les logiciels installés, les fichiers, v
 <translation id="797394244396603170">Sélectionnez l'appareil avec lequel vous souhaitez partager des fichiers</translation>
 <translation id="7974713334845253259">Couleur par défaut</translation>
 <translation id="7977029776654598145">Lorsque la fonctionnalité est utilisée</translation>
-<translation id="2029785730697769117">Les onglets sont partagés pour vous fournir des réponses plus utiles. Brave utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment.</translation>
+<translation id="2029785730697769117">Les onglets sont partagés pour vous fournir des réponses plus utiles. Growser utilise le contenu et l'URL des onglets partagés. L'onglet actuel est partagé dans les nouvelles discussions. Vous pouvez modifier ce paramètre à tout moment.</translation>
 <translation id="7978412674231730200">Clé privée</translation>
 <translation id="6417033266065686942">Vous serez déconnecté de vos comptes Growser. Vos favoris, votre historique et vos mots de passe ne seront plus synchronisés.</translation>
 <translation id="7980066177668669492">Multiples certificats à encodage en base64 ASCII</translation>
@@ -8098,7 +8098,7 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
 <translation id="8050191834453426339">Valider de nouveau</translation>
 <translation id="8051193500142930381">Les fonctionnalités qui nécessitent une caméra ne seront pas disponibles</translation>
 <translation id="8052218774860457016">Gérer la synchronisation du navigateur</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Les <ph name="BEGIN_LINK1"/>Conditions d'utilisation de Brave<ph name="END_LINK1"/> et l‘<ph name="BEGIN_LINK2"/>Avis de confidentialité des applications Gemini<ph name="END_LINK2"/> s'appliquent.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> Les <ph name="BEGIN_LINK1"/>Conditions d'utilisation de Growser<ph name="END_LINK1"/> et l‘<ph name="BEGIN_LINK2"/>Avis de confidentialité des applications Gemini<ph name="END_LINK2"/> s'appliquent.</translation>
 <translation id="8052898407431791827">Copié dans le presse-papiers</translation>
 <translation id="8052944601017749068">Importer dans <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">Actualiser cette page</translation>

@@ -3,7 +3,7 @@
 <translationbundle lang="my">
 <translation id="1008557486741366299">ယခု မလို</translation>
 <translation id="100957008357583611">သင့်တည်နေရာကို အသုံးပြုမလား။</translation>
-<translation id="4219442846556500284">သင့် Brave sync chain တွင် <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ၌ <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ကဲ့သို့ အခြားကြည့်ရှုမှုမှတ်တမ်းများလည်း ရှိနိုင်သည်။</translation>
+<translation id="4219442846556500284">သင့် Growser sync chain တွင် <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ၌ <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ကဲ့သို့ အခြားကြည့်ရှုမှုမှတ်တမ်းများလည်း ရှိနိုင်သည်။</translation>
 <translation id="1010200102790553230">စာမျက်နှာကို နောက်မှဖွင့်ရန်</translation>
 <translation id="1010225406377140704">လင့်ခ်အသစ်တောင်းဆိုရန်အတွက် ပို့သူထံ ဆက်သွယ်ပါ</translation>
 <translation id="1011206368273183593">ဖိုင်များကို ပြင်ဆင်နေသည်</translation>
@@ -821,7 +821,7 @@
 <translation id="2356941001189392209">ယခင်နည်းပညာ ဖြစ်ရပ်များ ရှိနေသည့် သင်ဝင်ကြည့်သော စာမျက်နှာ URL များ၏ ကန့်သတ်စာရင်း</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{တဘ် ၁ ခုကို မျှဝေပါမည်}other{တဘ် {NUM_TABS} ခုကို မျှဝေပါမည်}}</translation>
 <translation id="2357481397660644965">သင့်စက်ပစ္စည်းကို <ph name="DEVICE_MANAGER"/> က စီမံခန့်ခွဲပြီး သင့်အကောင့်ကို <ph name="ACCOUNT_MANAGER"/> က စီမံခန့်ခွဲသည်။</translation>
-<translation id="3873386935291974050">ဤတဘ်တွင် သင်၏ Brave AI Search အဖြေကို ကြည့်ပါ</translation>
+<translation id="3873386935291974050">ဤတဘ်တွင် သင်၏ Growser AI Search အဖြေကို ကြည့်ပါ</translation>
 <translation id="2359629602545592467">များစွာ</translation>
 <translation id="2359808026110333948">ဆက်လုပ်ရန်</translation>
 <translation id="236000571258713023">ယာဉ်များ</translation>
@@ -1267,7 +1267,7 @@
 <translation id="3141337053413339205">ဤတဘ်သို့ ပြောင်းရန်။</translation>
 <translation id="3144458715650412431">စမ်းသပ်မူဝါဒများအတိုင်း လုပ်ဆောင်ထားသည်။ chrome://policy/test တွင် ၎င်းတို့ကို စမ်းသပ်ပြီး ပြင်ဆင်သတ်မှတ်ပါ။ စီမံခန့်ခွဲသူမူဝါဒများကို မကျင့်သုံးပါ။</translation>
 <translation id="3145945101586104090">တုံ့ပြန်ချက်ကို ကုဒ်ဖွင့် မရခဲ့</translation>
-<translation id="479428530563775053">Brave ထုတ်ကုန်များတွင် ဖောင်ဖြည့်ခြင်းကဲ့သို့သော ကိစ္စများအမြန်ပြီးမြောက်ရန် သင့်အချက်အလက်ကို <ph name="GOOGLE_WALLET_TITLE"/> တွင် သိမ်းနိုင်သည်။ <ph name="ACCOUNT"/> အတွက် <ph name="HOW_INFO_IS_USED_LINK"/> ကို သင်၏ သီးသန့်အချက်အလက် ကတ် ဆက်တင်များ၌ ထိန်းချုပ်နိုင်သည်။ <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">Growser ထုတ်ကုန်များတွင် ဖောင်ဖြည့်ခြင်းကဲ့သို့သော ကိစ္စများအမြန်ပြီးမြောက်ရန် သင့်အချက်အလက်ကို <ph name="GOOGLE_WALLET_TITLE"/> တွင် သိမ်းနိုင်သည်။ <ph name="ACCOUNT"/> အတွက် <ph name="HOW_INFO_IS_USED_LINK"/> ကို သင်၏ သီးသန့်အချက်အလက် ကတ် ဆက်တင်များ၌ ထိန်းချုပ်နိုင်သည်။ <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">ယာယီ ဆာဗာ အမှား</translation>
 <translation id="6312561205154152917">Growser Sheet အသစ် အမြန်ပြုလုပ်ရန်အတွက် ‘စာမျက်နှာပြုလုပ်ရန်’ ခလုတ်ကို နှိပ်နိုင်သည်</translation>
 <translation id="3154506275960390542">ဤစာမျက်နှာတွင် လုံခြုံစွာတင်နိုင်မည်မဟုတ်သော ဖောင်တစ်ခု ပါဝင်သည်။ သင်ပို့လိုက်သော အချက်အလက်များကို အခြားသူများက ကြားဖြတ် ကြည့်ရှုခြင်း သို့မဟုတ် ဆာဗာသို့ရောက်ရှိမည့် အချက်အလက်များကို ပြောင်းလဲခြင်းများ ပြုလုပ်နိုင်ပါသည်။</translation>
@@ -2038,7 +2038,7 @@
 <translation id="4412377069090572315">လူများပြောထားသောအရာ</translation>
 <translation id="4414515549596849729">ကွတ်ကီးများနှင့် ဝဘ်ဆိုက်ဒေတာ</translation>
 <translation id="4415156962929755728">ပလတ်စတစ် (အလွန်တောက်ပြောင်)</translation>
-<translation id="5749788945734786627">သင့် Brave sync chain ကို စီမံခြင်း</translation>
+<translation id="5749788945734786627">သင့် Growser sync chain ကို စီမံခြင်း</translation>
 <translation id="4415426530740016218">လာယူရန် လိပ်စာ</translation>
 <translation id="4415748029120993980">SECG elliptic curve secp384r1 (aka NIST P-384)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2397,7 +2397,7 @@
 <translation id="5026121202864677765">အလုပ်လျှောက်လွှာ အမှာစာ ရေးပေးပါ</translation>
 <translation id="5030338702439866405">ထုတ်ပေးခဲ့သူ</translation>
 <translation id="503069730517007720">"<ph name="SOFTWARE_NAME"/>" အတွက် ပင်မအသိအမှတ်ပြုလက်မှတ် လိုအပ်သော်လည်း ထည့်သွင်းမထားပါ။ ဤပြဿနာကို ဖြေရှင်းရန် IT စီမံခန့်ခွဲသူသည် "<ph name="SOFTWARE_NAME"/>" အတွက် စီစဉ်သတ်မှတ်ခြင်း လမ်းညွှန်ချက်များကို ကြည့်သင့်ပါသည်။ <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> သည် သင့်ကိုယ်စား လက်မှတ်ထိုးဝင်ရန် Brave Password Manager ကို သုံးနိုင်သည်။ <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> က သင့်ဒေတာကို စီမံပုံအကြောင်း လေ့လာရန်<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> သည် သင့်ကိုယ်စား လက်မှတ်ထိုးဝင်ရန် Growser Password Manager ကို သုံးနိုင်သည်။ <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> က သင့်ဒေတာကို စီမံပုံအကြောင်း လေ့လာရန်<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Google Wallet တွင် KTN ကို လုံခြုံစွာသိမ်းပါ</translation>
 <translation id="503498442187459473"><ph name="HOST"/> သည် သင့်ကင်မရာနှင့် မိုက်ခရိုဖုန်းကို အသုံးပြုလိုသည်</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3157,7 +3157,7 @@
 <translation id="6322182122604171028">Windows Hello ကို အသုံးပြု၍ မရပါ</translation>
 <translation id="5267531627648004734">Growser ထဲမှ ဖယ်ရှားပစ်ရန်</translation>
 <translation id="7962450223988560278">Growser ကို iOS ဆက်တင်များတွင် စနစ်၏ မူရင်းဘရောင်ဇာအဖြစ် သတ်မှတ်ရန်</translation>
-<translation id="2003659438159182882">ဤအချက်အလက်ကို Brave တွင် အသုံးပြုပုံ</translation>
+<translation id="2003659438159182882">ဤအချက်အလက်ကို Growser တွင် အသုံးပြုပုံ</translation>
 <translation id="6328639280570009161">ကွန်ရက် ခန့်မှန်းမှုကို ပိတ်ထားရန် ကြိုးစားပါ</translation>
 <translation id="2992154309947281535">သင့်အချက်အလက်ကို အော်တိုဖြည့်ရန် Wallet ဆက်တင်များတွင် “Growser ၌ ပါ့စ်များသုံးရန်” ကို ဖွင့်ပါ</translation>
 <translation id="6329815962353376655">&lt;မေးခွန်း ရိုက်ထည့်ပါ&gt;</translation>
@@ -4235,7 +4235,7 @@
 <translation id="8163468049564974856">အွန်လိုင်းတွင် လုံခြုံစွာ ငွေရှင်းရန် အော်တိုဖြည့်ခြင်းကို ဖွင့်ပါ။ သင့်ကတ်အသေးစိတ်ကို Google Wallet တွင် အသွင်ဝှက်ထားသည်။</translation>
 <translation id="8163866351304776260">ဘယ်ဘက်တွင် လေးချက်ဖောက်ရန်</translation>
 <translation id="8164078261547504572">ဈေးကျချိန် အီးမေးလ်ရယူလိုသလား။</translation>
-<translation id="8421788092011022584">သင့် Brave sync chain တွင် <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ရှိနိုင်သည်</translation>
+<translation id="8421788092011022584">သင့် Growser sync chain တွင် <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ရှိနိုင်သည်</translation>
 <translation id="8169175551046720804">"<ph name="DATA_CONTROLS_KEYS"/>" ကီးများကို အဘိဓာန်တူ တစ်ခုတည်းတွင် သတ်မှတ်၍မရပါ</translation>
 <translation id="8172809706700703589">ခရီးသွားဖို့ ပစ္စည်းစာရင်း လုပ်ပေးပါ</translation>
 <translation id="8174047975335711832">စက်ကိရိယာ အချက်အလက်</translation>
@@ -4648,7 +4648,7 @@
 <translation id="8903998444169664879">ငွေပေးချေမှုဆက်တင်များ ပြောင်းရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ</translation>
 <translation id="890493561996401738">'အကြံပြုချက်' ခလုတ်ကို ဖယ်ရှားခြင်း၊ ဖယ်ရှားရန် Enter ကို နှိပ်ပါ၊ <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">၈ x ၁၀ လက်မ</translation>
-<translation id="2684652081942622950">Brave အကောင့်</translation>
+<translation id="2684652081942622950">Growser အကောင့်</translation>
 <translation id="8918062451146297192">ပကတိအသွင်ကတ်အတွက် CVC</translation>
 <translation id="8919895429178014996">ဖိုင်အားလုံး ဖျောက်ထားရန်</translation>
 <translation id="8919989290032064330">ငွေပေးချေနည်းလမ်းများ အလိုအလျောက်ဖြည့်ရန်အတွက် သင်ဖြစ်ကြောင်း အတည်ပြုမလား။</translation>
@@ -4882,7 +4882,7 @@
     &lt;li&gt;"<ph name="SOFTWARE_NAME"/>" ပရိုဂရမ်ကို ပိတ်ကြည့်ပါ သို့မဟုတ် ဖယ်ရှားကြည့်ပါ&lt;/li&gt;
     &lt;li&gt;အခြားကွန်ရက်သို့ ချိတ်ဆက်ကြည့်ပါ&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">သင့် Brave sync chain တွင် <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ၌ <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ရှိ အလိုအလျောက် ဘရောက်ဇာဖြင့် ဝင်ကြည့်ခြင်းများကဲ့သို့ အခြားကြည့်ရှုမှုမှတ်တမ်းမျိုးများ ရှိနိုင်သည်</translation>
+<translation id="380608508438735510">သင့် Growser sync chain တွင် <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ၌ <ph name="BEGIN_LINK_GAA"/>Gemini မှတ်တမ်း<ph name="END_LINK_GAA"/> ရှိ အလိုအလျောက် ဘရောက်ဇာဖြင့် ဝင်ကြည့်ခြင်းများကဲ့သို့ အခြားကြည့်ရှုမှုမှတ်တမ်းမျိုးများ ရှိနိုင်သည်</translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">IBAN ထည့်ခြင်း</translation>
 <translation id="995782501881226248">YouTube</translation>

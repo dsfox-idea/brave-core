@@ -273,7 +273,7 @@ Egiaztatu pasahitzak <ph name="GOOGLE_PASSWORD_MANAGER"/> zerbitzuan.</translati
 <translation id="121586831132481915">Desaktibatu fitxak automatikoki zabaltzeko eginbidea</translation>
 <translation id="1216542092748365687">Kendu hatz-marka</translation>
 <translation id="1216628023580643945">Eman izen bat gaitasunari</translation>
-<translation id="6447656469576680297">Brave-ko Gemini erabiltzen jarrai dezakezu, baina aurrerantzean ez du bilatuko edo erreferentzia gisa erabiliko zure erakundeak kudeatutako informazioa. Baliteke elkarrizketa-historia ez mantentzea.</translation>
+<translation id="6447656469576680297">Growser-ko Gemini erabiltzen jarrai dezakezu, baina aurrerantzean ez du bilatuko edo erreferentzia gisa erabiliko zure erakundeak kudeatutako informazioa. Baliteke elkarrizketa-historia ez mantentzea.</translation>
 <translation id="1216891999012841486">Lortu eguneratze-erroreak konpontzeari buruzko informazio gehiago</translation>
 <translation id="1217117837721346030">Deskargatu fitxategi susmagarria</translation>
 <translation id="1217437913373100941"><ph name="GROUP_NAME"/> taldeko fitxa berria</translation>
@@ -344,7 +344,7 @@ Egiaztatu pasahitzak <ph name="GOOGLE_PASSWORD_MANAGER"/> zerbitzuan.</translati
 <translation id="7823526956728613125">Kudeatu bilaketa-zerbitzuen eta Growser Workspace-ko aplikazioen arteko konexioa; adibidez, Google Drive-ren konexioa</translation>
 <translation id="1274997165432133392">Cookieak eta webguneko beste datuak</translation>
 <translation id="1277020343994096713">Sortu beste PIN bat (ezin da izan une honetan darabilzuna)</translation>
-<translation id="8544788888447489940">Ikusi Brave-ren Pasahitz-kudeatzailea zerbitzuan</translation>
+<translation id="8544788888447489940">Ikusi Growser-ren Pasahitz-kudeatzailea zerbitzuan</translation>
 <translation id="1279024913354609713">Ez eman baimena</translation>
 <translation id="127946606521051357">Inguruko gailu bat edukia partekatzen ari da</translation>
 <translation id="1280332775949918163">Egokitu leihoa</translation>
@@ -811,7 +811,7 @@ Egiaztatu pasahitzak <ph name="GOOGLE_PASSWORD_MANAGER"/> zerbitzuan.</translati
 <translation id="1703666494654169921">Ez eman errealitate birtualeko gailuak edo datuak erabiltzeko baimena webguneei</translation>
 <translation id="1704097193565924901">Ezarri maiuskulaz</translation>
 <translation id="1704230497453185209">Ez eman soinua erreproduzitzeko baimena webguneei</translation>
-<translation id="127406386923401584">Ez dira berrikusiko, ezta AA generatiboko ereduak trebatzeko erabiliko ere, ez Gemini-rekin dituzun elkarrizketak, ez <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-ko datuak<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>. Gemini AA da, eta baliteke akatsak egitea.</translation>
+<translation id="127406386923401584">Ez dira berrikusiko, ezta AA generatiboko ereduak trebatzeko erabiliko ere, ez Gemini-rekin dituzun elkarrizketak, ez <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-ko datuak<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>. Gemini AA da, eta baliteke akatsak egitea.</translation>
 <translation id="2330259386430751078">Growser-ren bertsioa, sistema eragilearen bertsioa, Cast-en ezarpenak, islatzearen errendimendu-estatistikak eta komunikazio-kanalen diagnostikoen erregistroak bidaliko dira, goian aukeratzen duzun informazioarekin batera. Arazoak identifikatzeko eta eginbidea hobetzeko erabiltzen dira oharrak. Informazio pertsonalik bidaltzen baduzu, nahita zein nahi gabe, gure pribatutasun-gidalerroei jarraikiz babestuko dugu. Ohar hauek bidalita, onartu egingo duzu agian Growser-k bere produktu eta zerbitzuak hobetzeko erabiliko dituela.</translation>
 <translation id="170825127491242914">Gorde hodeiko biltegian</translation>
 <translation id="1708291623166985230">Desgaitu da wifi-gunea</translation>
@@ -998,7 +998,7 @@ Egiaztatu pasahitzak <ph name="GOOGLE_PASSWORD_MANAGER"/> zerbitzuan.</translati
 <translation id="1871615898038944731">Eguneratuta dago <ph name="DEVICE_TYPE"/> gailua</translation>
 <translation id="5369933703006241908">Pasahitzak aldatzeko prozesuan, pasahitzak idazteko orrien edukia eta erlazionatutako informazioa Growser-ri bidaltzen zaizkio, eta batzuetan gizakiek berrikusten dituzte eginbidearen kalitatea hobetzeko</translation>
 <translation id="1873513359268939357">Outlook-en egutegia</translation>
-<translation id="2304359980991516846">Zure erakundeak gidalerroak eguneratu ditu, eta Brave berriro exekutatzeko behar duzu Brave-n Gemini Enterprise erabiltzen jarraitzeko</translation>
+<translation id="2304359980991516846">Zure erakundeak gidalerroak eguneratu ditu, eta Growser berriro exekutatzeko behar duzu Growser-n Gemini Enterprise erabiltzen jarraitzeko</translation>
 <translation id="1873920700418191231">Eman baimenak berriro <ph name="WEBSITE"/> webguneari</translation>
 <translation id="1874248162548993294">Edozein iragarki erakuts dezakete</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{Eraman fitxa beste leiho batera}other{Eraman fitxak beste leiho batera}}</translation>
@@ -1882,7 +1882,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="2642206811783203764">Beti <ph name="SITE_NAME"/> webgunean</translation>
 <translation id="591917183749839690">Growser-k zure pasahitzetako bat datuen isilpekotasunaren urratze publiko batean aurkitzen badu, pasahitza aldatzeko eskain dezake saioa hasita badaukazu</translation>
 <translation id="2643698698624765890">Luzapenak kudeatzeko, sakatu Luzapenak Leihoa menuan.</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Erantzun egokiagoak emateko partekatzen dira fitxak.<ph name="END_BOLD"/> Partekatutako fitxen edukia eta URLak erabiltzen ditu Brave-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena.</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>Erantzun egokiagoak emateko partekatzen dira fitxak.<ph name="END_BOLD"/> Partekatutako fitxen edukia eta URLak erabiltzen ditu Growser-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena.</translation>
 <translation id="2643967675101729581">Amaiera-data:</translation>
 <translation id="2645047101481282803"><ph name="PROFILE_NAME"/> da gailuaren kudeatzailea</translation>
 <translation id="2645388244376970260">Fitxa hau <ph name="DEVICE_NAME"/> gailura igortzen</translation>
@@ -2062,7 +2062,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">Ados</translation>
-<translation id="7371375370368819746">Erantzun egokiagoak emateko partekatzen dira fitxak. Partekatutako fitxen edukia eta URLak erabiltzen ditu Brave-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena. Zure erakundearen datuak pribatuak dira eta babestuta daude. Ez da erabiliko AA generatiboko ereduak hobetzeko.</translation>
+<translation id="7371375370368819746">Erantzun egokiagoak emateko partekatzen dira fitxak. Partekatutako fitxen edukia eta URLak erabiltzen ditu Growser-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena. Zure erakundearen datuak pribatuak dira eta babestuta daude. Ez da erabiliko AA generatiboko ereduak hobetzeko.</translation>
 <translation id="2790112944253231361">Fitxa hau aldatu du</translation>
 <translation id="2791529110887957050">Kendu Linux</translation>
 <translation id="8362529892310367860">Growser-ko azkenaldiko fitxak ikusteko telefonoan, aktibatu Growser-ren Sinkronizazioa</translation>
@@ -2568,7 +2568,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="3223531857777746191">Berrezartzeko botoia</translation>
 <translation id="8378133444807140108">Growser-k zuk ikus dezakezuna soilik ikusiko du</translation>
 <translation id="3225084153129302039">Abatar more lehenetsia</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Erantzun egokiagoak emateko partekatzen dira fitxak.<ph name="END_BOLD_1"/> Partekatutako fitxen edukia eta URLak erabiltzen ditu Brave-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena. <ph name="BEGIN_BOLD_2"/>Zure erakundearen datuak pribatuak dira eta babestuta daude.<ph name="END_BOLD_2"/> Ez da erabiliko AA generatiboko ereduak hobetzeko.</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>Erantzun egokiagoak emateko partekatzen dira fitxak.<ph name="END_BOLD_1"/> Partekatutako fitxen edukia eta URLak erabiltzen ditu Growser-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena. <ph name="BEGIN_BOLD_2"/>Zure erakundearen datuak pribatuak dira eta babestuta daude.<ph name="END_BOLD_2"/> Ez da erabiliko AA generatiboko ereduak hobetzeko.</translation>
 <translation id="3226249862705569834">Erabiltzen ari diren sentsoreak</translation>
 <translation id="3227137524299004712">Mikrofonoa</translation>
 <translation id="3227701057281907159">Adabakiak ezartzen</translation>
@@ -2576,7 +2576,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="3229254977651514276">Egiaztatu data</translation>
 <translation id="3230539834943294477">Irakurri laguntza-artikuluak edo bilatu gailuari buruzko laguntza</translation>
 <translation id="3232168089952388105">Gailuari buruzko informazioa partekatu nahi duzu?</translation>
-<translation id="3490712790020660520">Brave-ren trebetasunen galeria ez da onartzen une honetan Gemini Enterprise-n. Hala ere, trebetasunak sortzen eta zure erakundeak kudeatutakoak arakatzen jarrai dezakezu Gemini Enterprise aplikazioan.</translation>
+<translation id="3490712790020660520">Growser-ren trebetasunen galeria ez da onartzen une honetan Gemini Enterprise-n. Hala ere, trebetasunak sortzen eta zure erakundeak kudeatutakoak arakatzen jarrai dezakezu Gemini Enterprise aplikazioan.</translation>
 <translation id="323251815203765852">Sormenezkoa</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/> editatzeko edo ezabatzeko aukera gehiago</translation>
 <translation id="3232754137068452469">Sareko aplikazioa</translation>
@@ -2775,7 +2775,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="3402255108239926910">Aukeratu abatarra</translation>
 <translation id="3402276740728396499">Erakutsi pilatuta</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave-ren trebetasunen galeria ez da onartzen une honetan Gemini Enterprise-n. Hala ere, trebetasunak sortzen eta zure erakundeak kudeatutakoak arakatzen jarrai dezakezu <ph name="BEGIN_LINK"/>Gemini Enterprise aplikazioan<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">Growser-ren trebetasunen galeria ez da onartzen une honetan Gemini Enterprise-n. Hala ere, trebetasunak sortzen eta zure erakundeak kudeatutakoak arakatzen jarrai dezakezu <ph name="BEGIN_LINK"/>Gemini Enterprise aplikazioan<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">Ez da gorde webgune honetako pasahitzik</translation>
 <translation id="3405664148539009465">Pertsonalizatu letrak</translation>
 <translation id="3405763860805964263">…</translation>
@@ -3217,7 +3217,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="3748424433435232460">Dagoeneko gordeta dago gailuan kontu honetarako pasahitz bat</translation>
 <translation id="3748466028423001972">Aldatu beheko ikuspegiarekin</translation>
 <translation id="3748706263662799310">Eman akats baten berri</translation>
-<translation id="7788008975628811486">Oraingo orriaren edukia eta URLa eta nabarmendutako testua Brave-ra bidaltzen dira azalpen bat sortzeko.</translation>
+<translation id="7788008975628811486">Oraingo orriaren edukia eta URLa eta nabarmendutako testua Growser-ra bidaltzen dira azalpen bat sortzeko.</translation>
 <translation id="3752115502500640407">Partekatu <ph name="WEBSITE"/> webgunerako pasahitzaren kopia bat</translation>
 <translation id="3753412199586870466">Ireki alboko panela</translation>
 <translation id="3753585830134123417">Leihoen tamaina aldatu da, eta ezkerrera eraman dira</translation>
@@ -3710,7 +3710,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="4193575319002689239">Erakutsi txartelak</translation>
 <translation id="4195643157523330669">Ireki fitxa berri batean</translation>
 <translation id="4195814663415092787">Jarraitu utzi zenuen tokitik</translation>
-<translation id="8801577255132169925">Ez dira berrikusiko, ezta AA generatiboko ereduak trebatzeko erabiliko ere, ez Gemini-rekin dituzun elkarrizketak, ez <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace-ko datuak<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>. Gemini AA da, eta baliteke akatsak egitea. Baliteke eduki batzuk guztientzat egokiak ez izatea.</translation>
+<translation id="8801577255132169925">Ez dira berrikusiko, ezta AA generatiboko ereduak trebatzeko erabiliko ere, ez Gemini-rekin dituzun elkarrizketak, ez <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace-ko datuak<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>. Gemini AA da, eta baliteke akatsak egitea. Baliteke eduki batzuk guztientzat egokiak ez izatea.</translation>
 <translation id="4198268995694216131">Webgune gehigarriak</translation>
 <translation id="4200609364258658652">Kop&amp;iatu bideo-fotograma</translation>
 <translation id="4200689466366162458">Hitz pertsonalizatuak</translation>
@@ -5856,7 +5856,7 @@ Kontu honen ezarpenak kudeatzeko, instalatu Family Link aplikazioa zure gailuan.
 <translation id="6135826623269483856">Leihoak pantaila guztietan kudeatzeko baimena ez dutenak</translation>
 <translation id="6136287496450963112">Segurtasun-giltza ez daukazu PIN kodearekin babestuta. Hatz-markak kudeatzeko, sortu PIN bat.</translation>
 <translation id="6136637346277431354">Gehitu fitxak eta gehiago</translation>
-<translation id="94176528424013246">Brave-ko Gemini Enterprise ez dago erabilgarri zure erakundearen gidalerroak direla eta.</translation>
+<translation id="94176528424013246">Growser-ko Gemini Enterprise ez dago erabilgarri zure erakundearen gidalerroak direla eta.</translation>
 <translation id="6140948187512243695">Erakutsi xehetasunak</translation>
 <translation id="6141988275892716286">Berretsi deskarga</translation>
 <translation id="6142784636114866877">Zabaldu fitxak (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6897,7 +6897,7 @@ Arriskuan dauden # pasahitz gehiago dauzkazu. Growser-ren Pasahitz-kudeatzailea 
 <translation id="7015135594296285641">Eman luzapenak erabiltzeko baimena</translation>
 <translation id="7017219178341817193">Gehitu orri berria</translation>
 <translation id="7017354871202642555">Ezin da modua ezarri leihoa ezarri ondoren.</translation>
-<translation id="970734504203886564">Aldatzeko, Brave berriro exekutatu behar da.</translation>
+<translation id="970734504203886564">Aldatzeko, Growser berriro exekutatu behar da.</translation>
 <translation id="7020810150082302220">Aldatu egin da arakatzaile lehenetsia</translation>
 <translation id="7020961208013161090">Luzapenak eta trebetasunak</translation>
 <translation id="7021524108486027008">Abiarazi tresnak, editoreak eta IDEak <ph name="DEVICE_TYPE"/> gailuan, zure erakundeak kudeatutako ingurune batean.</translation>
@@ -7865,7 +7865,7 @@ Besteak beste, instalatutako softwareari, fitxategiei, arakatzaileari, sistema e
 <translation id="7876243839304621966">Kendu guztiak</translation>
 <translation id="7877212753140190672">Egin irudi honi buruzko galdera bat</translation>
 <translation id="7877451762676714207">Zerbitzariko errore ezezaguna. Saiatu berriro edo jarri harremanetan zerbitzariaren administratzailearekin.</translation>
-<translation id="175938609412326877">Gemini Enterprise ez dago erabilgarri Brave-ko Gemini-rako</translation>
+<translation id="175938609412326877">Gemini Enterprise ez dago erabilgarri Growser-ko Gemini-rako</translation>
 <translation id="7879172417209159252">Ezin duzu erabili luzapena</translation>
 <translation id="7879631849810108578">Ezarri da lasterbidea: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">Gailuan dituzun datuak ezabatu egingo dira gailua berrabiarazten duzunean</translation>
@@ -7991,7 +7991,7 @@ Besteak beste, instalatutako softwareari, fitxategiei, arakatzaileari, sistema e
 <translation id="797394244396603170">Hautatu zein gailurekin partekatu nahi dituzun fitxategiak</translation>
 <translation id="7974713334845253259">Kolore lehenetsia</translation>
 <translation id="7977029776654598145">Erabiltzen denean</translation>
-<translation id="2029785730697769117">Erantzun egokiagoak emateko partekatzen dira fitxak. Partekatutako fitxen edukia eta URLak erabiltzen ditu Brave-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena.</translation>
+<translation id="2029785730697769117">Erantzun egokiagoak emateko partekatzen dira fitxak. Partekatutako fitxen edukia eta URLak erabiltzen ditu Growser-k. Elkarrizketa berrietan partekatzen da irekita dagoen fitxa. Nahi duzunean alda dezakezu ezarpena.</translation>
 <translation id="7978412674231730200">Gako pribatua</translation>
 <translation id="6417033266065686942">Zure Growser-ko kontuetako saioa amaituko da. Aurrerantzean, ez dira sinkronizatuko laster-markak, historia, pasahitzak eta beste.</translation>
 <translation id="7980066177668669492">Base64 bidez kodetutako ASCII, ziurtagiri bat baino gehiago</translation>
@@ -8090,7 +8090,7 @@ Gorde gakoen fitxategia leku seguru batean. Zure luzapenaren bertsio berriak sor
 <translation id="8050191834453426339">Egiaztatu berriro</translation>
 <translation id="8051193500142930381">Kamera bat behar duten eginbideek ez dute funtzionatuko</translation>
 <translation id="8052218774860457016">Kudeatu arakatzailearen sinkronizazioa</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Brave-ren Baldintzak<ph name="END_LINK1"/> eta <ph name="BEGIN_LINK2"/>Gemini-ren aplikazioen Pribatutasun-oharra<ph name="END_LINK2"/> aplikatzen dira.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Growser-ren Baldintzak<ph name="END_LINK1"/> eta <ph name="BEGIN_LINK2"/>Gemini-ren aplikazioen Pribatutasun-oharra<ph name="END_LINK2"/> aplikatzen dira.</translation>
 <translation id="8052898407431791827">Kopiatu da arbelean</translation>
 <translation id="8052944601017749068">Inportatu <ph name="CERT_GROUP"/> taldera</translation>
 <translation id="8053390638574070785">Kargatu orria berriro</translation>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على علامة تبويب واحدة}zero{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على # علامة تبويب}two{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على علامتَي تبويب}few{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على # علامات تبويب}many{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على # علامة تبويب}other{المجموعة "<ph name="GROUP_TITLE"/>" - تحتوي على # علامة تبويب}}</translation>
 <translation id="1082214733466244292">حظر المشرف إمكانية استخدام بعض الوظائف على هذا الجهاز.</translation>
 <translation id="8073477228424628709">‏يريد <ph name="THIRD_PARTY_TOOL_NAME"/> إعادة إعدادات Growser إلى الحالة التلقائية الأصلية. وسيعمل هذا على إعادة ضبط صفحتك الرئيسية وصفحة علامة التبويب الجديدة ومحرك البحث وسيعطّل إضافاتك ويلغي تثبيت كل علامات التبويب. كما سيزيل البيانات الأخرى المؤقتة والمخبأة، مثل ملفات تعريف الارتباط وبيانات الموقع والمحتوى.</translation>
-<translation id="1082423423253606499">‏يُرجى الانتقال إلى "محفظة Brave" لإضافة أو إدارة <ph name="BEGIN_LINK_PAYMENT_METHODS"/>طُرق الدفع<ph name="END_LINK_PAYMENT_METHODS"/> و<ph name="BEGIN_LINK_PASSES"/>البطاقات<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">‏يُرجى الانتقال إلى "محفظة Growser" لإضافة أو إدارة <ph name="BEGIN_LINK_PAYMENT_METHODS"/>طُرق الدفع<ph name="END_LINK_PAYMENT_METHODS"/> و<ph name="BEGIN_LINK_PASSES"/>البطاقات<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">ملفات في وضع عدم اتصال</translation>
 <translation id="1083050113196701330">اكتملت عملية التحقّق من توفُّر تحديثات. ولم يكن هناك تحديث متاح</translation>
 <translation id="7867676784813107552">‏لوحات Growser</translation>
@@ -273,7 +273,7 @@
 <translation id="121586831132481915">إيقاف ميزة "علامات التبويب التي تتوسّع تلقائيًا"</translation>
 <translation id="1216542092748365687">إزالة بصمة الإصبع</translation>
 <translation id="1216628023580643945">يُرجى إدخال اسم للمهارة</translation>
-<translation id="6447656469576680297">‏يمكنك مواصلة استخدام "Gemini في Brave"، ولكن لن يعود بإمكانه العثور على المعلومات التي تديرها مؤسستك أو الإشارة إليها. وقد لا يتم نقل سجلّ المحادثات.</translation>
+<translation id="6447656469576680297">‏يمكنك مواصلة استخدام "Gemini في Growser"، ولكن لن يعود بإمكانه العثور على المعلومات التي تديرها مؤسستك أو الإشارة إليها. وقد لا يتم نقل سجلّ المحادثات.</translation>
 <translation id="1216891999012841486">مزيد من المعلومات حول إصلاح أخطاء التحديث</translation>
 <translation id="1217117837721346030">تنزيل ملف مُريب</translation>
 <translation id="1217437913373100941">علامة تبويب جديدة في "<ph name="GROUP_NAME"/>"</translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">‏يمكنك إدارة عملية الربط بين خدمات البحث وتطبيقات Growser Workspace، مثل Google Drive</translation>
 <translation id="1274997165432133392">ملفات تعريف الارتباط والبيانات الأخرى للمواقع الإلكترونية</translation>
 <translation id="1277020343994096713">يجب إنشاء رقم تعريف شخصي جديد يختلف عن رقم التعريف الشخصي الحالي.</translation>
-<translation id="8544788888447489940">‏يمكنك الاطّلاع عليها في "مدير كلمات المرور في Brave"</translation>
+<translation id="8544788888447489940">‏يمكنك الاطّلاع عليها في "مدير كلمات المرور في Growser"</translation>
 <translation id="1279024913354609713">عدم السماح</translation>
 <translation id="127946606521051357">هناك جهاز قريب يشارك محتوى</translation>
 <translation id="1280332775949918163">محاذاة النافذة</translation>
@@ -812,7 +812,7 @@
 <translation id="1703666494654169921">عدم السماح للمواقع الإلكترونية باستخدام أجهزة الواقع الافتراضي أو بياناته</translation>
 <translation id="1704097193565924901">تحويل الأحرف الأولى إلى أحرف كبيرة</translation>
 <translation id="1704230497453185209">عدم السماح للمواقع الإلكترونية بتشغيل الصوت</translation>
-<translation id="127406386923401584">‏لن تتم مراجعة محادثاتك مع Gemini أو <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>بياناتك على Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ولن تُستخدَم لتدريب نماذج الذكاء الاصطناعي التوليدي. ‫Gemini هو نموذج ذكاء اصطناعي وقد يرتكب أخطاءً.</translation>
+<translation id="127406386923401584">‏لن تتم مراجعة محادثاتك مع Gemini أو <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>بياناتك على Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ولن تُستخدَم لتدريب نماذج الذكاء الاصطناعي التوليدي. ‫Gemini هو نموذج ذكاء اصطناعي وقد يرتكب أخطاءً.</translation>
 <translation id="2330259386430751078">‏سيتم إرسال إصدار Growser وإصدار نظام التشغيل وإعدادات Growser Cast وإحصاءات أداء النسخ المطابق وسجلات تشخيص قناة الاتصال بالإضافة إلى أي معلومات تختار تضمينها أعلاه. ويتم استخدام ملاحظاتك هذه لتشخيص المشاكل والمساعدة في تحسين الميزة. وستتم حماية أي معلومات شخصية ترسلها، سواء بشكل صريح أو بدون قصد، بموجب سياسات الخصوصية التي نلتزم بها. ومن خلال إرسال هذه الملاحظات، فإنّك توافق على أنّه يجوز لشركة Growser استخدام الملاحظات التي تقدّمها لتحسين أي منتج أو خدمة من Growser.</translation>
 <translation id="170825127491242914">التخزين في السحابة الإلكترونية</translation>
 <translation id="1708291623166985230">نقطة الاتصال غير مفعَّلة.</translation>
@@ -1000,7 +1000,7 @@
 <translation id="1871615898038944731">جهاز <ph name="DEVICE_TYPE"/> مُحدّث</translation>
 <translation id="5369933703006241908">‏أثناء تغيير كلمة المرور، يتم إرسال محتوى صفحات كلمات المرور والمعلومات ذات الصلة إلى Growser، ويمكن أن يراجعه فريق من المراجعين لتحسين جودة هذه الميزة</translation>
 <translation id="1873513359268939357">‏"تقويم Outlook"‏ (Outlook Calendar)</translation>
-<translation id="2304359980991516846">‏عدّلت مؤسستك السياسات، ويتطلب ذلك منك إعادة تشغيل Brave لمواصلة استخدام Gemini Enterprise في Brave</translation>
+<translation id="2304359980991516846">‏عدّلت مؤسستك السياسات، ويتطلب ذلك منك إعادة تشغيل Growser لمواصلة استخدام Gemini Enterprise في Growser</translation>
 <translation id="1873920700418191231">السماح بالأذونات مرة أخرى لـ <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">المواقع الإلكترونية التي يُسمح لها بعرض كل أنواع الإعلانات</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{نقل علامة تبويب واحدة إلى نافذة أخرى}zero{نقل علامات تبويب إلى نافذة أخرى}two{نقل علامتَي تبويب إلى نافذة أخرى}few{نقل علامات تبويب إلى نافذة أخرى}many{نقل علامات تبويب إلى نافذة أخرى}other{نقل علامات تبويب إلى نافذة أخرى}}</translation>
@@ -1885,7 +1885,7 @@
 <translation id="2642206811783203764">على <ph name="SITE_NAME"/> دائمًا</translation>
 <translation id="591917183749839690">‏إذا رصد Growser أنّ إحدى كلمات المرور الخاصة بك قد تم الكشف عنها للجميع بعد عملية اختراق للبيانات، يمكن أن يقترح عليك تغييرها بالنيابة عنك في حال سجّلت الدخول إلى حسابك</translation>
 <translation id="2643698698624765890">يمكنك إدارة الإضافات من خلال النقر على "الإضافات" في القائمة "نافذة".</translation>
-<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك.<ph name="END_BOLD"/> تستخدم Brave محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت.</translation>
+<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك.<ph name="END_BOLD"/> تستخدم Growser محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت.</translation>
 <translation id="2643967675101729581">تاريخ الانتهاء:</translation>
 <translation id="2645047101481282803">تتم إدارة جهازك من قِبل <ph name="PROFILE_NAME"/>.</translation>
 <translation id="2645388244376970260">جارٍ بث علامة التبويب هذه على "<ph name="DEVICE_NAME"/>"</translation>
@@ -2065,7 +2065,7 @@
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">حسنًا</translation>
-<translation id="7371375370368819746">‏تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك. تستخدم Brave محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت. بيانات مؤسستك خاصة وآمنة، ولن يتم استخدامها لتحسين نماذج الذكاء الاصطناعي التوليدي.</translation>
+<translation id="7371375370368819746">‏تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك. تستخدم Growser محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت. بيانات مؤسستك خاصة وآمنة، ولن يتم استخدامها لتحسين نماذج الذكاء الاصطناعي التوليدي.</translation>
 <translation id="2790112944253231361">تم تغيير علامة التبويب هذه</translation>
 <translation id="2791529110887957050">‏إزالة نظام التشغيل Linux</translation>
 <translation id="8362529892310367860">‏يمكنك تفعيل ميزة "مزامنة Growser" لعرض علامات تبويب Growser الأخيرة من هاتفك.</translation>
@@ -2573,7 +2573,7 @@
 <translation id="3223531857777746191">الزر "إعادة الضبط"</translation>
 <translation id="8378133444807140108">‏لن يرى فريق Growser سوى ما يظهر لك</translation>
 <translation id="3225084153129302039">الأفاتار التلقائي الأرجواني</translation>
-<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك.<ph name="END_BOLD_1"/> تستخدم Brave محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت. <ph name="BEGIN_BOLD_2"/>بيانات مؤسستك خاصة وآمنة،<ph name="END_BOLD_2"/> ولن يتم استخدامها لتحسين نماذج الذكاء الاصطناعي التوليدي.</translation>
+<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك.<ph name="END_BOLD_1"/> تستخدم Growser محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت. <ph name="BEGIN_BOLD_2"/>بيانات مؤسستك خاصة وآمنة،<ph name="END_BOLD_2"/> ولن يتم استخدامها لتحسين نماذج الذكاء الاصطناعي التوليدي.</translation>
 <translation id="3226249862705569834">أدوات الاستشعار قيد الاستخدام</translation>
 <translation id="3227137524299004712">الميكروفون</translation>
 <translation id="3227701057281907159">جارٍ التصحيح</translation>
@@ -2581,7 +2581,7 @@
 <translation id="3229254977651514276">يُرجى التأكّد من التاريخ</translation>
 <translation id="3230539834943294477">الاطّلاع على مقالات المساعدة أو العثور على خيارات الدعم الخاصة بالجهاز</translation>
 <translation id="3232168089952388105">هل تريد مشاركة معلومات حول جهازك؟</translation>
-<translation id="3490712790020660520">‏معرض مهارات Brave غير متاح حاليًا في Gemini Enterprise. لا يزال بإمكانك إنشاء مهارات واستكشاف المهارات التي تديرها مؤسستك في تطبيق Gemini Enterprise.</translation>
+<translation id="3490712790020660520">‏معرض مهارات Growser غير متاح حاليًا في Gemini Enterprise. لا يزال بإمكانك إنشاء مهارات واستكشاف المهارات التي تديرها مؤسستك في تطبيق Gemini Enterprise.</translation>
 <translation id="323251815203765852">إبداعي</translation>
 <translation id="323262942975422760">خيارات إضافية لتعديل <ph name="ENTITY_INSTANCE_SUBLABEL"/> من <ph name="ENTITY_INSTANCE_LABEL"/>، أو حذفها</translation>
 <translation id="3232754137068452469">تطبيق الويب</translation>
@@ -2780,7 +2780,7 @@
 <translation id="3402255108239926910">اختيار أفاتار</translation>
 <translation id="3402276740728396499">عرض علامات التبويب بشكل مكدّس</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>، <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">‏معرض مهارات Brave غير متاح حاليًا في Gemini Enterprise. لا يزال بإمكانك إنشاء مهارات واستكشاف المهارات التي تديرها مؤسستك في <ph name="BEGIN_LINK"/>تطبيق Gemini Enterprise<ph name="END_LINK"/>.</translation>
+<translation id="8464186600946423034">‏معرض مهارات Growser غير متاح حاليًا في Gemini Enterprise. لا يزال بإمكانك إنشاء مهارات واستكشاف المهارات التي تديرها مؤسستك في <ph name="BEGIN_LINK"/>تطبيق Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="3404065873681873169">لم يتم حفظ أي كلمات مرور لهذا الموقع</translation>
 <translation id="3405664148539009465">تخصيص الخطوط</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3223,7 +3223,7 @@
 <translation id="3748424433435232460">هناك كلمة مرور لهذا الحساب محفوظة حاليًا على هذا الجهاز.</translation>
 <translation id="3748466028423001972">التبديل مع العرض السفلي</translation>
 <translation id="3748706263662799310">الإبلاغ عن خطأ</translation>
-<translation id="7788008975628811486">‏يتم إرسال محتوى الصفحة التي تصفّحتها وعنوان URL الخاص بها والنص المميّز إلى Brave لإنشاء تفسير</translation>
+<translation id="7788008975628811486">‏يتم إرسال محتوى الصفحة التي تصفّحتها وعنوان URL الخاص بها والنص المميّز إلى Growser لإنشاء تفسير</translation>
 <translation id="3752115502500640407">مشاركة نسخة من كلمة مرورك في <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">فتح اللوحة الجانبية</translation>
 <translation id="3753585830134123417">تم تغيير حجم النوافذ بسحب حافتها جهة اليسار</translation>
@@ -3713,7 +3713,7 @@
 <translation id="4193575319002689239">عرض البطاقات</translation>
 <translation id="4195643157523330669">الفتح في علامة تبويب جديدة</translation>
 <translation id="4195814663415092787">المتابعة من حيث توقفت</translation>
-<translation id="8801577255132169925">‏لن تتم مراجعة محادثاتك مع Gemini أو <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>بياناتك على Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ولن تُستخدَم لتدريب نماذج الذكاء الاصطناعي التوليدي. ‫Gemini هو نموذج ذكاء اصطناعي وقد يرتكب أخطاءً. وقد يكون بعض المحتوى غير مناسب للجميع.</translation>
+<translation id="8801577255132169925">‏لن تتم مراجعة محادثاتك مع Gemini أو <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>بياناتك على Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> ولن تُستخدَم لتدريب نماذج الذكاء الاصطناعي التوليدي. ‫Gemini هو نموذج ذكاء اصطناعي وقد يرتكب أخطاءً. وقد يكون بعض المحتوى غير مناسب للجميع.</translation>
 <translation id="4198268995694216131">المواقع الإلكترونية الإضافية</translation>
 <translation id="4200609364258658652">نس&amp;خ إطار الفيديو</translation>
 <translation id="4200689466366162458">كلمات مخصصة</translation>
@@ -4043,7 +4043,7 @@
 <translation id="4481467543947557978">مشغّل الخدمات</translation>
 <translation id="4482990632723642375">آخر علامة تبويب تم إغلاقها</translation>
 <translation id="4486333480498805415">دقة الموقع الجغرافي</translation>
-<translation id="4487416356987296988">‏يمكنك الانتقال إلى "محفظة Brave" للتحكّم في <ph name="BEGIN_LINK1"/>الإعدادات المفضَّلة للبيانات والخصوصية<ph name="END_LINK1"/> أو إدارة <ph name="BEGIN_LINK2"/>طُرق الدفع<ph name="END_LINK2"/> و<ph name="BEGIN_LINK3"/>البطاقات<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">‏يمكنك الانتقال إلى "محفظة Growser" للتحكّم في <ph name="BEGIN_LINK1"/>الإعدادات المفضَّلة للبيانات والخصوصية<ph name="END_LINK1"/> أو إدارة <ph name="BEGIN_LINK2"/>طُرق الدفع<ph name="END_LINK2"/> و<ph name="BEGIN_LINK3"/>البطاقات<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">المواقع الإلكترونية التي يُسمح لها باستخدام الكاميرا</translation>
 <translation id="4490798467014431984">الإضافات غير مسموح بها على هذا الموقع الإلكتروني.</translation>
 <translation id="3966104135245031874">‏ترميز كلمات المرور التي تمت مزامنتها باستخدام حسابك على Growser</translation>
@@ -5051,7 +5051,7 @@
 <translation id="5379140238605961210">متابعة حظر الدخول إلى الميكروفون</translation>
 <translation id="5382591305415226340">إدارة الروابط المدعومة</translation>
 <translation id="5384401776498845256">مَن يمكنه مشاركة المحتوى معك</translation>
-<translation id="5386856927586721327">‏بانتظار أسئلتك باستخدام <ph name="LENS_ICON"/>"عدسة Brave" حول محتوى شاشتك</translation>
+<translation id="5386856927586721327">‏بانتظار أسئلتك باستخدام <ph name="LENS_ICON"/>"عدسة Growser" حول محتوى شاشتك</translation>
 <translation id="5387116558048951800">تعديل <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">تم تغيير سياسة المؤسسة، وبموجب هذا التغيير، تمت إضافة زر "التجارب" إلى شريط الأدوات. انقر على الزرّ لفتح مربّع حوار لتفعيل التجارب.</translation>
 <translation id="5388436023007579456">بإمكان التطبيقات والمواقع الإلكترونية التي لديها أذونات وصول إلى الكاميرا وكذلك خدمات النظام استخدام الكاميرا. ولاستخدام الكاميرا، قد تحتاج إلى إعادة تشغيل التطبيق أو إعادة تحميل الصفحة.</translation>
@@ -5864,7 +5864,7 @@
 <translation id="6135826623269483856">المواقع الإلكترونية التي لا يُسمح لها بإدارة النوافذ على جميع شاشات أجهزتك</translation>
 <translation id="6136287496450963112">مفتاح الأمان غير محمي برقم تعريف شخصي. لإدارة بصمات الإصبع، يجب إنشاء رقم تعريف شخصي.</translation>
 <translation id="6136637346277431354">إضافة علامات تبويب والمزيد</translation>
-<translation id="94176528424013246">‏‫Gemini Enterprise في Brave غير متاح بسبب سياسات مؤسستك.</translation>
+<translation id="94176528424013246">‏‫Gemini Enterprise في Growser غير متاح بسبب سياسات مؤسستك.</translation>
 <translation id="6140948187512243695">عرض التفاصيل</translation>
 <translation id="6141988275892716286">تأكيد التنزيل</translation>
 <translation id="6142784636114866877">توسيع علامات التبويب (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6816,7 +6816,7 @@
 <translation id="6938606182859551396">‏لتلقّي الإشعارات من هاتفك على جهاز <ph name="DEVICE_TYPE"/> الخاص بك، يُرجى اتّباع التعليمات على الهاتف لمنح "خدمات Google Play" إمكانية الوصول إلى الإشعارات.</translation>
 <translation id="6941514251635934269">يمكنك طرح سؤال حول هذا المستند</translation>
 <translation id="694168622559714949">حدّد مشرف مؤسستك لغة تلقائية لا يمكن تغييرها.</translation>
-<translation id="6941953303876950920">‏يجب إعادة تشغيل Brave لمواصلة التصفّح باستخدام Gemini</translation>
+<translation id="6941953303876950920">‏يجب إعادة تشغيل Growser لمواصلة التصفّح باستخدام Gemini</translation>
 <translation id="6943060957016121200">تفعيل ميزة "التوصيل الفوري"</translation>
 <translation id="6943939122536910181">تم قطع الاتصال بجهاز <ph name="DEVICE"/>.</translation>
 <translation id="6944750221184785444">يتعذّر تثبيت هذا الملف الشخصي. للحصول على الدعم الفني، يُرجى التواصل مع مشغّل شبكة الجوّال.</translation>
@@ -6913,7 +6913,7 @@
 <translation id="7015135594296285641">السماح بالإضافات</translation>
 <translation id="7017219178341817193">إضافة صفحة جديدة</translation>
 <translation id="7017354871202642555">لا يمكن ضبط الوضع بعد تعيين النافذة.</translation>
-<translation id="970734504203886564">‏يتطلّب التبديل إعادة تشغيل Brave.</translation>
+<translation id="970734504203886564">‏يتطلّب التبديل إعادة تشغيل Growser.</translation>
 <translation id="7020810150082302220">تم تغيير المتصفّح التلقائي</translation>
 <translation id="7020961208013161090">الإضافات والمهارات</translation>
 <translation id="7021524108486027008">‏يمكنك تشغيل الأدوات وأدوات التحرير وبرامج IDE في بيئة تديرها مؤسستك على <ph name="DEVICE_TYPE"/>.</translation>
@@ -7195,7 +7195,7 @@
 <translation id="727441411541283857"><ph name="PERCENTAGE"/>% - <ph name="TIME"/> حتى الاكتمال</translation>
 <translation id="7275950084263610253">المواقع الإلكترونية المسموح لها بالوصول إلى الأجهزة الأخرى على شبكتك المحلية</translation>
 <translation id="727595954130325265">التسوّق الآن</translation>
-<translation id="7277103236771772124">‏يجب إعادة تشغيل Brave لبدء التصفّح باستخدام Gemini Enterprise</translation>
+<translation id="7277103236771772124">‏يجب إعادة تشغيل Growser لبدء التصفّح باستخدام Gemini Enterprise</translation>
 <translation id="727952162645687754">خطأ في التنزيل</translation>
 <translation id="7280265656690268844">‏خيار "تحسين JavaScript" غير مفعَّل</translation>
 <translation id="7280683802406059877">تخصيص اختصارات لوحة المفاتيح</translation>
@@ -7883,7 +7883,7 @@
 <translation id="7876243839304621966">إزالة الكل</translation>
 <translation id="7877212753140190672">طرح أسئلة حول هذه الصورة</translation>
 <translation id="7877451762676714207">خطأ غير معروف في الخادم. يُرجى إعادة المحاولة أو الاتصال بمشرف الخادم.</translation>
-<translation id="175938609412326877">‏‫Gemini Enterprise غير متاح ضِمن "Gemini في Brave"</translation>
+<translation id="175938609412326877">‏‫Gemini Enterprise غير متاح ضِمن "Gemini في Growser"</translation>
 <translation id="7879172417209159252">لا يمكن استخدام الإضافة</translation>
 <translation id="7879631849810108578">تم إعداد الاختصار: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">سيتم حذف البيانات المحلية عند إعادة التشغيل.</translation>
@@ -8009,7 +8009,7 @@
 <translation id="797394244396603170">اختَر الجهاز الذي تريد مشاركة الملفات معه.</translation>
 <translation id="7974713334845253259">اللون التلقائي</translation>
 <translation id="7977029776654598145">عند الاستخدام</translation>
-<translation id="2029785730697769117">‏تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك. تستخدم Brave محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت.</translation>
+<translation id="2029785730697769117">‏تتم مشاركة علامات التبويب لتقديم ردود أكثر صلة بطلبك. تستخدم Growser محتوى علامات التبويب التي تتم مشاركتها وعناوين URL الخاصة بها. وتتم مشاركة علامة التبويب الحالية في المحادثات الجديدة. ويمكنك تغيير هذه الإعدادات متى شئت.</translation>
 <translation id="7978412674231730200">مفتاح خاص</translation>
 <translation id="6417033266065686942">‏سيؤدي ذلك إلى تسجيل خروجك من حساباتك على Growser. ولن تتم بعد ذلك مزامنة الإشارات المرجعية والسجلّ وكلمات المرور والمزيد.</translation>
 <translation id="7980066177668669492">‏حفظ عدة شهادات باستخدام ترميز ASCII عبر Base64</translation>
@@ -8108,7 +8108,7 @@
 <translation id="8050191834453426339">إثبات الملكية مرة أخرى</translation>
 <translation id="8051193500142930381">لن تعمل الميزات التي تحتاج إلى كاميرا.</translation>
 <translation id="8052218774860457016">إدارة مزامنة المتصفِّح</translation>
-<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> تسري <ph name="BEGIN_LINK1"/>بنود خدمة Brave<ph name="END_LINK1"/> و<ph name="BEGIN_LINK2"/>إشعار الخصوصية في "تطبيقات Gemini"<ph name="END_LINK2"/>.</translation>
+<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> تسري <ph name="BEGIN_LINK1"/>بنود خدمة Growser<ph name="END_LINK1"/> و<ph name="BEGIN_LINK2"/>إشعار الخصوصية في "تطبيقات Gemini"<ph name="END_LINK2"/>.</translation>
 <translation id="8052898407431791827">تمّ النسخ إلى الحافظة.</translation>
 <translation id="8052944601017749068">الاستيراد إلى "<ph name="CERT_GROUP"/>"</translation>
 <translation id="8053390638574070785">إعادة تحميل هذه الصفحة</translation>

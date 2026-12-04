@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">不询问是否翻译这些网站</translation>
 <translation id="1143193470214071120">关闭窗口或管理窗口</translation>
 <translation id="1143486892058798649">链接另存为…</translation>
-<translation id="738393714577080438">在 Brave 中保存密码</translation>
+<translation id="738393714577080438">在 Growser 中保存密码</translation>
 <translation id="1149725087019908252">正在扫描 <ph name="FILE_NAME"/></translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/>将在 Growser 中打开。继续操作即表示您同意接受 <ph name="BEGIN_LINK1"/>Growser 服务条款<ph name="END_LINK1"/>以及 <ph name="BEGIN_LINK2"/>Growser 和 Growser 操作系统附加服务条款<ph name="END_LINK2"/>。</translation>
 <translation id="7443574521624544928">您未在 Growser 密码管理工具中保存任何密码。</translation>
@@ -163,7 +163,7 @@
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>，正在共享内容的标签页</translation>
 <translation id="1601378265092360672">浏览数据包括您的浏览记录、Cookie 和其他网站数据、缓存的图片和文件，以及打开的标签页</translation>
 <translation id="1851107663393500801">当此设置处于开启状态时，系统会将数据保存在您的 Growser 账号中并使用这些数据。当此设置处于关闭状态时，数据只会保存在此设备上。</translation>
-<translation id="7206159703314941733">欢迎使用 Brave，全球备受信赖的安全浏览器</translation>
+<translation id="7206159703314941733">欢迎使用 Growser，全球备受信赖的安全浏览器</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{移除 1 个所选项}other{移除 # 个所选项}}</translation>
 <translation id="1639239467298939599">正在加载</translation>
 <translation id="1641113438599504367">安全浏览</translation>
@@ -294,7 +294,7 @@
 <translation id="2190355936436201913">（空）</translation>
 <translation id="219283042927675668">分组内的标签页</translation>
 <translation id="2194856509914051091">注意事项</translation>
-<translation id="3842811252050200766">获享 Brave 的最强安全保护</translation>
+<translation id="3842811252050200766">获享 Growser 的最强安全保护</translation>
 <translation id="2196695604589508993">打开历史记录</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>，已固定的标签页，正在共享内容</translation>
 <translation id="22091350895006575">添加用户名</translation>
@@ -798,7 +798,7 @@
 <translation id="6553929648301062677">您的组织 (<ph name="MANAGED_DOMAIN"/>) 负责管理您登录的账号和 Growser 的使用方式。您的管理员可以设置或限制某些功能。</translation>
 <translation id="4285498937028063278">取消固定</translation>
 <translation id="4285846616383034558">Cookie、缓存和其他网站数据</translation>
-<translation id="1221676301856788957">Brave 默认将使用您选择的搜索引擎</translation>
+<translation id="1221676301856788957">Growser 默认将使用您选择的搜索引擎</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>在 Android 设置中开启“屏幕锁定”功能<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">您的手机</translation>
 <translation id="6832281010376434074">扩展程序已保存在您的 Growser 账号中，但这些扩展程序仅保存在此设备上的任何数据都可能会被删除</translation>
@@ -878,7 +878,7 @@
 <translation id="4585751637295612750">打开新标签页，并将其添加到问题中</translation>
 <translation id="4585793705637313973">修改启动页</translation>
 <translation id="4587589328781138893">网站</translation>
-<translation id="248909535888660225">Brave 推出了全新底部工具栏，让操作更顺手。您随时可在<ph name="BEGIN_LINK"/>设置<ph name="END_LINK"/>中切换回来。</translation>
+<translation id="248909535888660225">Growser 推出了全新底部工具栏，让操作更顺手。您随时可在<ph name="BEGIN_LINK"/>设置<ph name="END_LINK"/>中切换回来。</translation>
 <translation id="4594952190837476234">此离线网页是在 <ph name="CREATION_TIME"/>创建的，可能与在线版本有所不同。</translation>
 <translation id="4595237294768457124">打开“新标签页”页面</translation>
 <translation id="4595276580892809760">附加图库中的图片</translation>
@@ -1238,7 +1238,7 @@
 <translation id="4726571606794511368">如果 Growser 也是您的默认搜索引擎，您将会看到更实用、与上下文更相关的建议</translation>
 <translation id="6104768972315313991">生成的二维码</translation>
 <translation id="610630277578876674">快速打开消息等内容中的链接</translation>
-<translation id="1938645193923819024">根据您所在地区的法律，您需要为 Brave 选择默认搜索引擎</translation>
+<translation id="1938645193923819024">根据您所在地区的法律，您需要为 Growser 选择默认搜索引擎</translation>
 <translation id="6112702117600201073">正在刷新页面</translation>
 <translation id="612221930823678863">网址格式（用“<ph name="QUERY"/>”代替搜索字词）</translation>
 <translation id="6122831415929794347">要关闭“安全浏览”功能吗？</translation>
@@ -1580,7 +1580,7 @@
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>，已选择的固定标签页，正在共享内容</translation>
 <translation id="7311244614769792472">找不到任何结果</translation>
 <translation id="7314734791127433392">无法检查密码</translation>
-<translation id="4772371993855445159">Brave 焕新外观，让操作更顺手。您随时可在<ph name="BEGIN_LINK"/>设置<ph name="END_LINK"/>中切换回来。</translation>
+<translation id="4772371993855445159">Growser 焕新外观，让操作更顺手。您随时可在<ph name="BEGIN_LINK"/>设置<ph name="END_LINK"/>中切换回来。</translation>
 <translation id="7324354302972299151">发送“Do Not Track”请求</translation>
 <translation id="7333041109965360609">已退订通知</translation>
 <translation id="7335766481146072567">按“继续”</translation>
@@ -1919,7 +1919,7 @@
 <translation id="8570677896027847510">无法安全地下载文件</translation>
 <translation id="8571213806525832805">过去 4 周</translation>
 <translation id="8580435650274205305">失效日期（必填）</translation>
-<translation id="4225342398716799895">随时随地使用 Brave</translation>
+<translation id="4225342398716799895">随时随地使用 Growser</translation>
 <translation id="8585103689515290060">自动填充服务</translation>
 <translation id="3154071202318585486">点按即可删除 Growser 中的浏览数据</translation>
 <translation id="859046281437143747">通过“更多选项”按钮跟踪价格</translation>
@@ -1972,7 +1972,7 @@
 <translation id="8803526663383843427">开启时</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{这项内容已保存到您的 Growser 账号 <ph name="ACCOUNT_EMAIL"/> 中。}other{这些内容已保存到您的 Growser 账号 <ph name="ACCOUNT_EMAIL"/> 中。}}</translation>
 <translation id="8804742093141782941">保留分组</translation>
-<translation id="6178101000321348499">前往 Brave 设置</translation>
+<translation id="6178101000321348499">前往 Growser 设置</translation>
 <translation id="8812260976093120287">在某些网站上，您可以使用自己的设备通过上述支持的付款应用付款。</translation>
 <translation id="8816556050903368450">包含链接：<ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">无法查看标签页的预览内容。</translation>
@@ -2136,7 +2136,7 @@
 <translation id="4387073100687705486">锁定的无痕模式</translation>
 <translation id="8224394968561330811">锁定您的私人标签</translation>
 <translation id="424731118689975449">保护您的无痕标签页</translation>
-<translation id="7835353451378309821">开启“离开 Brave 时锁定无痕标签页”</translation>
+<translation id="7835353451378309821">开启“离开 Growser 时锁定无痕标签页”</translation>
 <translation id="4167670741834902166">新的无痕标签页</translation>
 <translation id="5760418762676108038">新的无痕式窗口</translation>
 <translation id="8120164982795455341">新的无痕标签页</translation>

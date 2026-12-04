@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - ۱ زبانه}one{<ph name="GROUP_TITLE"/> - # زبانه}other{<ph name="GROUP_TITLE"/> - # زبانه}}</translation>
 <translation id="1082214733466244292">سرپرستتان برخی‌از عملکردهای این دستگاه را مسدود کرده است</translation>
 <translation id="8073477228424628709">‏<ph name="THIRD_PARTY_TOOL_NAME"/> می‌خواهد تنظیمات Growser شما را به پیش‌فرض‌های اصلی‌شان بازیابی کند. با این کار صفحه اصلی، صفحه زبانه جدید، و موتور جستجویتان بازنشانی می‌شود، افزونه‌های شما غیرفعال می‌شوند و سنجاق همه زبانه‌ها برداشته می‌شود. همچنین سایر داده‌های موقت و داده‌های ذخیره‌شده در حافظه موقت مانند کوکی‌ها، اطلاعات سایت و محتوا پاک می‌شوند.</translation>
-<translation id="1082423423253606499">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزها<ph name="END_LINK_PASSES"/>، به «کیف پول Brave» بروید</translation>
+<translation id="1082423423253606499">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزها<ph name="END_LINK_PASSES"/>، به «کیف پول Growser» بروید</translation>
 <translation id="1082725763867769612">فایل‌های آفلاین</translation>
 <translation id="1083050113196701330">بررسی به‌روزرسانی باموفقیت انجام شد. به‌روزرسانی دردسترس نبود</translation>
 <translation id="7867676784813107552">‏پانل‌های Growser</translation>
@@ -273,7 +273,7 @@
 <translation id="121586831132481915">خاموش کردن گسترده کردن خودکار زبانه‌ها</translation>
 <translation id="1216542092748365687">حذف کردن اثر انگشت</translation>
 <translation id="1216628023580643945">نامی برای مهارتتان انتخاب کنید</translation>
-<translation id="6447656469576680297">‏می‌توانید به استفاده از «Gemini در Brave» ادامه دهید، اما دیگر اطلاعاتی را که سازمانتان مدیریت می‌کند پیدا نمی‌کند یا به آن‌ها ارجاع نمی‌دهد. ممکن است سابقه گپ شما منتقل نشود.</translation>
+<translation id="6447656469576680297">‏می‌توانید به استفاده از «Gemini در Growser» ادامه دهید، اما دیگر اطلاعاتی را که سازمانتان مدیریت می‌کند پیدا نمی‌کند یا به آن‌ها ارجاع نمی‌دهد. ممکن است سابقه گپ شما منتقل نشود.</translation>
 <translation id="1216891999012841486">درباره برطرف کردن خطاهای به‌روزرسانی بیشتر بدانید</translation>
 <translation id="1217117837721346030">بارگیری فایل مشکوک</translation>
 <translation id="1217437913373100941">زبانه جدید در <ph name="GROUP_NAME"/></translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">‏مدیریت کردن اتصال بین سرویس‌های «جستجو» و برنامه‌های Growser Workspace، مثل Google Drive</translation>
 <translation id="1274997165432133392">کوکی‌ها و دیگر داده‌های سایت</translation>
 <translation id="1277020343994096713">پین جدیدی ایجاد کنید که با پین فعلی‌تان تفاوت داشته باشد</translation>
-<translation id="8544788888447489940">‏مشاهده در «مدیر گذرواژه Brave»</translation>
+<translation id="8544788888447489940">‏مشاهده در «مدیر گذرواژه Growser»</translation>
 <translation id="1279024913354609713">اجازه ندادن</translation>
 <translation id="127946606521051357">دستگاهی همین اطراف درحال هم‌رسانی است</translation>
 <translation id="1280332775949918163">پنجره چفت‌شده</translation>
@@ -812,7 +812,7 @@
 <translation id="1703666494654169921">به سایت‌ها اجازه داده نشود از داده‌ها یا دستگاه‌های واقعیت مجازی استفاده کنند</translation>
 <translation id="1704097193565924901">بزرگ‌نویسی</translation>
 <translation id="1704230497453185209">به سایت‌ها اجازه داده نشود صدا پخش کنند</translation>
-<translation id="127406386923401584">‏نه مکالمه‌های شما با Gemini و نه <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>داده‌های Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> شما برای آموزش دادن مدل‌های هوشواره‌ای زایا بازبینی و استفاده نخواهند شد. Gemini هوشواره است و ممکن است اشتباه کند.</translation>
+<translation id="127406386923401584">‏نه مکالمه‌های شما با Gemini و نه <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>داده‌های Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> شما برای آموزش دادن مدل‌های هوشواره‌ای زایا بازبینی و استفاده نخواهند شد. Gemini هوشواره است و ممکن است اشتباه کند.</translation>
 <translation id="2330259386430751078">‏نسخه Growser، نسخه سیستم‌عامل، تنظیمات Cast،
     آمار عملکرد بازتاب، و گزارش‌های عیب‌یابی
     کانال ارتباطی به‌همراه اطلاعاتی که
@@ -1007,7 +1007,7 @@
 <translation id="1871615898038944731"><ph name="DEVICE_TYPE"/> شما به‌ روز است</translation>
 <translation id="5369933703006241908">‏درطول تغییر گذرواژه، محتوای صفحه‌های گذرواژه و اطلاعات مرتبط به Growser ارسال می‌شود و ممکن است برای بهبود کیفیت این ویژگی بازبینی انسانی شود</translation>
 <translation id="1873513359268939357">‏تقویم Outlook</translation>
-<translation id="2304359980991516846">‏سازمانتان خط‌مشی‌ها را به‌روز کرده است و از شما می‌خواهد برای ادامه استفاده از Gemini Enterprise در Brave،‏ Brave را راه‌اندازی مجدد کنید</translation>
+<translation id="2304359980991516846">‏سازمانتان خط‌مشی‌ها را به‌روز کرده است و از شما می‌خواهد برای ادامه استفاده از Gemini Enterprise در Growser،‏ Growser را راه‌اندازی مجدد کنید</translation>
 <translation id="1873920700418191231">اعطای مجدد اجازه‌ها به <ph name="WEBSITE"/></translation>
 <translation id="1874248162548993294">اجازه دارد همه آگهی‌ها را نشان دهد</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{انتقال زبانه به پنجره‌ای دیگر}one{انتقال زبانه‌ها به پنجره‌ای دیگر}other{انتقال زبانه‌ها به پنجره‌ای دیگر}}</translation>
@@ -1895,7 +1895,7 @@
 <translation id="2642206811783203764">همیشه در <ph name="SITE_NAME"/></translation>
 <translation id="591917183749839690">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت عمومی اطلاعات شبکه پیدا کند، می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد</translation>
 <translation id="2643698698624765890">با کلیک کردن روی افزونه‌ها در منوی پنجره، برنامه‌های افزودنی نصب شده خود را مدیریت کنید.</translation>
-<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند.<ph name="END_BOLD"/> ‫Brave از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
+<translation id="1016046349303996805">‏<ph name="BEGIN_BOLD"/>زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند.<ph name="END_BOLD"/> ‫Growser از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
 <translation id="2643967675101729581">تاریخ پایان:</translation>
 <translation id="2645047101481282803">دستگاهتان را <ph name="PROFILE_NAME"/> مدیریت می‌کند</translation>
 <translation id="2645388244376970260">درحال پخش محتوای این زبانه به <ph name="DEVICE_NAME"/></translation>
@@ -2075,7 +2075,7 @@
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">تأیید</translation>
-<translation id="7371375370368819746">‏زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند. ‫Brave از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید. داده‌های سازمانتان ایمن و خصوصی است. از آن برای بهبود مدل‌های هوشواره‌ای زایا استفاده نمی‌شود.</translation>
+<translation id="7371375370368819746">‏زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند. ‫Growser از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید. داده‌های سازمانتان ایمن و خصوصی است. از آن برای بهبود مدل‌های هوشواره‌ای زایا استفاده نمی‌شود.</translation>
 <translation id="2790112944253231361">این زبانه را تغییر داد</translation>
 <translation id="2791529110887957050">‏برداشتن Linux</translation>
 <translation id="8362529892310367860">‏برای مشاهده برگه‌های اخیر Growser، «همگام‌سازی Growser» را روشن کنید</translation>
@@ -2583,7 +2583,7 @@
 <translation id="3223531857777746191">دکمه بازنشانی</translation>
 <translation id="8378133444807140108">‏‫Growser فقط آنچه را برای شما نمایان است خواهد دید</translation>
 <translation id="3225084153129302039">چهرک پیش‌فرض بنفش</translation>
-<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند.<ph name="END_BOLD_1"/> ‫Brave از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید. <ph name="BEGIN_BOLD_2"/>داده‌های سازمانتان ایمن و خصوصی است.<ph name="END_BOLD_2"/> از آن برای بهبود مدل‌های هوشواره‌ای زایا استفاده نمی‌شود.</translation>
+<translation id="255708810603679799">‏<ph name="BEGIN_BOLD_1"/>زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند.<ph name="END_BOLD_1"/> ‫Growser از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید. <ph name="BEGIN_BOLD_2"/>داده‌های سازمانتان ایمن و خصوصی است.<ph name="END_BOLD_2"/> از آن برای بهبود مدل‌های هوشواره‌ای زایا استفاده نمی‌شود.</translation>
 <translation id="3226249862705569834">حسگرهای درحال استفاده</translation>
 <translation id="3227137524299004712">میکروفن</translation>
 <translation id="3227701057281907159">درحال وصله کردن</translation>
@@ -2591,7 +2591,7 @@
 <translation id="3229254977651514276">تاریخ را بررسی کنید</translation>
 <translation id="3230539834943294477">مشاهده مقاله‌های راهنما یا پیدا کردن پشتیبانی دستگاه</translation>
 <translation id="3232168089952388105">اطلاعات دستگاهتان هم‌رسانی شود؟</translation>
-<translation id="3490712790020660520">‏درحال‌حاضر از گالری مهارت‌های Brave برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در برنامه Gemini Enterprise مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
+<translation id="3490712790020660520">‏درحال‌حاضر از گالری مهارت‌های Growser برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در برنامه Gemini Enterprise مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
 <translation id="323251815203765852">خلاقانه</translation>
 <translation id="323262942975422760">گزینه‌های بیشتر برای ویرایش یا حذف <ph name="ENTITY_INSTANCE_LABEL"/>، <ph name="ENTITY_INSTANCE_SUBLABEL"/></translation>
 <translation id="3232754137068452469">برنامه وب</translation>
@@ -2790,7 +2790,7 @@
 <translation id="3402255108239926910">انتخاب چهرک</translation>
 <translation id="3402276740728396499">نمایش به‌صورت پشته‌ای شد</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>، <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">‏درحال‌حاضر از گالری مهارت‌های Brave برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در <ph name="BEGIN_LINK"/>برنامه Gemini Enterprise<ph name="END_LINK"/> مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
+<translation id="8464186600946423034">‏درحال‌حاضر از گالری مهارت‌های Growser برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در <ph name="BEGIN_LINK"/>برنامه Gemini Enterprise<ph name="END_LINK"/> مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
 <translation id="3404065873681873169">هیچ گذرواژه‌ای برای این سایت ذخیره نشده است</translation>
 <translation id="3405664148539009465">سفارشی کردن قلم‌ها</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3232,7 +3232,7 @@
 <translation id="3748424433435232460">درحال‌حاضر گذرواژه‌ای برای این حساب در این دستگاه ذخیره شده است</translation>
 <translation id="3748466028423001972">جابه‌جا کردن با نمای پایین</translation>
 <translation id="3748706263662799310">گزارش یک اشکال</translation>
-<translation id="7788008975628811486">‏محتوا و نشانی وب صفحه‌ای که در آن هستید و نوشتار برجسته‌شده برای تولید توضیح به Brave ارسال می‌شوند</translation>
+<translation id="7788008975628811486">‏محتوا و نشانی وب صفحه‌ای که در آن هستید و نوشتار برجسته‌شده برای تولید توضیح به Growser ارسال می‌شوند</translation>
 <translation id="3752115502500640407">هم‌رسانی کردن نسخه‌ای از گذرواژه با <ph name="WEBSITE"/></translation>
 <translation id="3753412199586870466">باز کردن پانل کناری</translation>
 <translation id="3753585830134123417">اندازه پنجره‌های سمت چپ تغییر کرد</translation>
@@ -3725,7 +3725,7 @@
 <translation id="4193575319002689239">نمایش کارت‌ها</translation>
 <translation id="4195643157523330669">باز کردن در زبانه جدید</translation>
 <translation id="4195814663415092787">ادامه از جایی که ترک کردید</translation>
-<translation id="8801577255132169925">‏نه مکالمه‌های شما با Gemini و نه <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>داده‌های Brave Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> شما برای آموزش دادن مدل‌های هوشواره‌ای زایا بازبینی و استفاده نخواهند شد. Gemini هوشواره است و ممکن است اشتباه کند. برخی محتواها ممکن است برای همه مناسب نباشد.</translation>
+<translation id="8801577255132169925">‏نه مکالمه‌های شما با Gemini و نه <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>داده‌های Growser Workspace<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/> شما برای آموزش دادن مدل‌های هوشواره‌ای زایا بازبینی و استفاده نخواهند شد. Gemini هوشواره است و ممکن است اشتباه کند. برخی محتواها ممکن است برای همه مناسب نباشد.</translation>
 <translation id="4198268995694216131">سایت‌های بیشتر</translation>
 <translation id="4200609364258658652">کپی کردن فریم ویدیو</translation>
 <translation id="4200689466366162458">واژه‌های سفارشی</translation>
@@ -4055,7 +4055,7 @@
 <translation id="4481467543947557978">عامل خدماتی</translation>
 <translation id="4482990632723642375">زبانه‌ای که اخیراً بسته شده است</translation>
 <translation id="4486333480498805415">دقت مکان</translation>
-<translation id="4487416356987296988">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/>، از «کیف پول Brave» بازدید کنید</translation>
+<translation id="4487416356987296988">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/>، از «کیف پول Growser» بازدید کنید</translation>
 <translation id="4488257340342212116">اجازه دارد از دوربین استفاده کند</translation>
 <translation id="4490798467014431984">افزونه‌ها در این سایت مجاز نیست</translation>
 <translation id="3966104135245031874">‏رمزگذاری گذرواژه‌های همگام‌سازی‌شده با «حساب Growser» شما</translation>
@@ -5063,7 +5063,7 @@
 <translation id="5379140238605961210">ادامه مسدود کردن دسترسی به میکروفون</translation>
 <translation id="5382591305415226340">مدیریت پیوندهای پشتیبانی‌شده</translation>
 <translation id="5384401776498845256">چه کسانی می‌توانند با شما هم‌رسانی کنند</translation>
-<translation id="5386856927586721327">‏با <ph name="LENS_ICON"/>«لنز Brave» درباره صفحه‌نمایش بپرسید</translation>
+<translation id="5386856927586721327">‏با <ph name="LENS_ICON"/>«لنز Growser» درباره صفحه‌نمایش بپرسید</translation>
 <translation id="5387116558048951800">ویرایش <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">خط‌مشی شرکت تغییر کرد. دکمه آزمایش به نوار ابزار اضافه شد. برای فعال کردن آزمایش‌ها، روی دکمه کلیک کنید تا کادر گفتگو را باز کنید.</translation>
 <translation id="5388436023007579456">برنامه‌ها و وب‌سایت‌های دارای اجازه دوربین، و همچنین خدمات سیستم می‌توانند از دوربین استفاده کنند. برای استفاده از دوربین، شاید لازم باشد برنامه را بازراه‌اندازی کنید یا صفحه را بازآوری کنید.</translation>
@@ -5876,7 +5876,7 @@
 <translation id="6135826623269483856">اجازه ندارند پنجره‌های همه نمایشگرهایتان را مدیریت کنند</translation>
 <translation id="6136287496450963112">کلید امنیتی‌تان پین ندارد و محافظت‌شده نیست. برای مدیریت اثر انگشت، ابتدا پین ایجاد کنید.</translation>
 <translation id="6136637346277431354">افزودن زبانه و غیره</translation>
-<translation id="94176528424013246">‏‫Gemini Enterprise در Brave به‌دلیل خط‌مشی‌های سازمانتان دردسترس نیست.</translation>
+<translation id="94176528424013246">‏‫Gemini Enterprise در Growser به‌دلیل خط‌مشی‌های سازمانتان دردسترس نیست.</translation>
 <translation id="6140948187512243695">نمایش جزئیات</translation>
 <translation id="6141988275892716286">تأیید بارگیری</translation>
 <translation id="6142784636114866877">گستردن زبانه‌ها (<ph name="KEYBOARD_SHORTCUT"/>)</translation>
@@ -6919,7 +6919,7 @@
 <translation id="7015135594296285641">همه افزونه‌ها</translation>
 <translation id="7017219178341817193">افزودن صفحه جدید</translation>
 <translation id="7017354871202642555">بعد از تنظیم پنجره، تنظیم حالت امکان‌پذیر نیست.</translation>
-<translation id="970734504203886564">‏برای جابه‌جایی باید Brave را راه‌اندازی مجدد کنید.</translation>
+<translation id="970734504203886564">‏برای جابه‌جایی باید Growser را راه‌اندازی مجدد کنید.</translation>
 <translation id="7020810150082302220">مرورگر پیش‌فرضتان تغییر کرد.</translation>
 <translation id="7020961208013161090">افزونه‌ها و مهارت‌ها</translation>
 <translation id="7021524108486027008">‏ابزارها، ویرایشگرها، و محیط‌های توسعه نرم‌افزار یکپارچه (IDEs) موجود در محیط مدیریت‌شده توسط سازمانتان را در <ph name="DEVICE_TYPE"/> اجرا کنید.</translation>
@@ -7888,7 +7888,7 @@
 <translation id="7876243839304621966">حذف همه</translation>
 <translation id="7877212753140190672">پرسش درباره این تصویر</translation>
 <translation id="7877451762676714207">خطای سرور ناشناس. لطفاً دوباره سعی کنید یا با سرپرست سرور تماس بگیرید.</translation>
-<translation id="175938609412326877">‏‫Gemini Enterprise برای «Gemini در Brave» دردسترس نیست</translation>
+<translation id="175938609412326877">‏‫Gemini Enterprise برای «Gemini در Growser» دردسترس نیست</translation>
 <translation id="7879172417209159252">نمی‌توان از این افزونه استفاده کرد</translation>
 <translation id="7879631849810108578">میان‌بر تنظیم شد: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">وقتی بازراه‌اندازی کنید، داده‌های محلی حذف می‌شود</translation>
@@ -8014,7 +8014,7 @@
 <translation id="797394244396603170">انتخاب دستگاه موردنظر برای هم‌رسانی فایل‌ها</translation>
 <translation id="7974713334845253259">رنگ پیش‌فرض</translation>
 <translation id="7977029776654598145">هنگام استفاده</translation>
-<translation id="2029785730697769117">‏زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند. ‫Brave از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
+<translation id="2029785730697769117">‏زبانه‌ها برای دریافت پاسخ‌های مربوط‌تر هم‌رسانی می‌شوند. ‫Growser از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
 <translation id="7978412674231730200">کلید خصوصی</translation>
 <translation id="6417033266065686942">‏با این کار از سیستم حساب Growser خود خارج می‌شوید. نشانک‌ها، سابقه، گذرواژه‌ها و سایر موارد دیگر همگام‌سازی نمی‌شوند.</translation>
 <translation id="7980066177668669492">‏‫Base64-encoded ASCII،‏ چند گواهی</translation>
@@ -8113,7 +8113,7 @@
 <translation id="8050191834453426339">راستی‌آزمایی مجدد</translation>
 <translation id="8051193500142930381">ویژگی‌هایی که به دوربین نیاز دارند کار نخواهند کرد</translation>
 <translation id="8052218774860457016">مدیریت همگام‌سازی مرورگر</translation>
-<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>شروط خدمات Brave<ph name="END_LINK1"/> و <ph name="BEGIN_LINK2"/>ابلاغیه حریم خصوصی «برنامه‌های Gemini»<ph name="END_LINK2"/> اعمال می‌شوند.</translation>
+<translation id="1763259553416960803">‏<ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>شروط خدمات Growser<ph name="END_LINK1"/> و <ph name="BEGIN_LINK2"/>ابلاغیه حریم خصوصی «برنامه‌های Gemini»<ph name="END_LINK2"/> اعمال می‌شوند.</translation>
 <translation id="8052898407431791827">در بریده‌دان کپی شد</translation>
 <translation id="8052944601017749068">وارد کردن در <ph name="CERT_GROUP"/></translation>
 <translation id="8053390638574070785">تازه سازی این صفحه</translation>

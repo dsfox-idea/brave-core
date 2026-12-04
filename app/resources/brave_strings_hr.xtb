@@ -178,7 +178,7 @@
 <translation id="2799223571221894425">Pokreni ponovo</translation>
 <translation id="5962774139606909656">Vaš Growser</translation>
 <translation id="2816462166102338036">Pretražite taj videozapis pomoću pretraživanja slika</translation>
-<translation id="372311051619420953">Upozorenje: Brave ne može onemogućiti proširenjima da bilježe vašu povijest pregledavanja. Da biste onemogućili to proširenje u izoliranom načinu rada, poništite odabir te opcije.</translation>
+<translation id="372311051619420953">Upozorenje: Growser ne može onemogućiti proširenjima da bilježe vašu povijest pregledavanja. Da biste onemogućili to proširenje u izoliranom načinu rada, poništite odabir te opcije.</translation>
 <translation id="1992849613617207128">Otkrivajte proizvode pomoću kamere, pratite sniženja cijena i još mnogo toga dok ste u pokretu uz Growser na iOS-u.</translation>
 <translation id="2841525013647267359">Jezik izvornika</translation>
 <translation id="2846251086934905009">Pogreška pri instalaciji: program za instalaciju nije dovršio radnju. Instalacija je prekinuta.</translation>
@@ -391,7 +391,7 @@
 <translation id="504699503110800016">Otvorite dodatni izbornik</translation>
 <translation id="4877750182157975795">Pristupite svim svojim Braveovim favoritima uz Growser na uređaju <ph name="DEVICE_TYPE"/></translation>
 <translation id="1204184037023366446">Growser treba dopuštenje za praćenje pokreta vaših ruku</translation>
-<translation id="4701039087188216885">Možete se prebaciti na Gemini asistenta koji je izvorno povezan s vašim Brave računom i kojim ne upravlja <ph name="DOMAIN"/>. Odgovori se više neće temeljiti na datotekama ili uslugama kojima upravlja <ph name="DOMAIN"/> i vaša se povijest razgovora neće prenijeti. Možda nije prikladan za upotrebu u poslovne svrhe. Za prebacivanje je potrebno ponovno pokrenuti Brave.</translation>
+<translation id="4701039087188216885">Možete se prebaciti na Gemini asistenta koji je izvorno povezan s vašim Growser računom i kojim ne upravlja <ph name="DOMAIN"/>. Odgovori se više neće temeljiti na datotekama ili uslugama kojima upravlja <ph name="DOMAIN"/> i vaša se povijest razgovora neće prenijeti. Možda nije prikladan za upotrebu u poslovne svrhe. Za prebacivanje je potrebno ponovno pokrenuti Growser.</translation>
 <translation id="5406591571925937375">U posljednje vrijeme niste posjećivali web-lokaciju. Growser je uklonio dopuštenja <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/>, <ph name="PERMISSION_3"/>.</translation>
 <translation id="3576895950897485019">Prijava na Growser</translation>
 <translation id="5174969993834422967">Uglavnom blokirate obavijesti. Da biste dopustili web-lokaciji da vas obavještava, kliknite ikonu obavijesti u desnom kutu trake za lokaciju.</translation>
@@ -474,7 +474,7 @@ Ako ova stranica ne funkcionira ispravno, dopustite optimizaciju.</translation>
 <translation id="3955583201925082436">Growser redovito provjerava jesu li postavke preglednika najsigurnije. Obavijestit ćemo vas ako bilo što treba pregledati.</translation>
 <translation id="5895138241574237353">Ponovno pokreni</translation>
 <translation id="5095041423280144434">Gemini Enterprise u Braveu</translation>
-<translation id="240347841419137708">Da bi omogućio značajke kao što je otkrivanje prijevara, Brave može upotrebljavati AI modele koji se izvode izravno na vašem uređaju. Kad je ta postavka isključena, te značajke možda neće funkcionirati. <ph name="BEGIN_LINK"/>Saznajte više o AI-ju na uređaju<ph name="END_LINK"/></translation>
+<translation id="240347841419137708">Da bi omogućio značajke kao što je otkrivanje prijevara, Growser može upotrebljavati AI modele koji se izvode izravno na vašem uređaju. Kad je ta postavka isključena, te značajke možda neće funkcionirati. <ph name="BEGIN_LINK"/>Saznajte više o AI-ju na uređaju<ph name="END_LINK"/></translation>
 <translation id="5903106910045431592"><ph name="PAGE_TITLE"/> – Prijava na mrežu</translation>
 <translation id="5924017743176219022">Povezivanje s internetom...</translation>
 <translation id="5941711191222866238">Minimiziraj</translation>
@@ -783,7 +783,7 @@ Growser ne može oporaviti vaše postavke.</translation>
 <translation id="6914496861676471566">Arhiva programa za instalaciju oštećena je ili nevažeća. Ponovo preuzmite Growser.</translation>
 <translation id="6431861494713261006">Nije obavezno: pomozite poboljšati značajke i izvedbu Chrome OS-a automatskim slanjem podataka o upotrebi i dijagnostici Braveu.</translation>
 <translation id="8691137711639873980">Da biste upotrebljavali i spremali podatke iz Bravea na svoj Growser račun, potvrdite svoj identitet</translation>
-<translation id="623223661468907392">Ponovno pokrenite Brave da biste se prebacili</translation>
+<translation id="623223661468907392">Ponovno pokrenite Growser da biste se prebacili</translation>
 <translation id="3251012123600267109">Prikazuje obavijesti za prijavu u Growser</translation>
 <translation id="2097604701283463988">Growser je zastario</translation>
 <translation id="6080203201796279095">Hvala što ste odabrali Growser kao zadani preglednik!</translation>
@@ -821,7 +821,7 @@ Growser ne može oporaviti vaše postavke.</translation>
 <translation id="6845099034750798397">Growser zahtijeva verziju 1809 ili noviju verziju sustava Windows 10.</translation>
 <translation id="8285294305439559616">Growser pokušava prikazati zaporke. Upišite svoju zaporku za Windows da biste to dopustili.</translation>
 <translation id="8910309838319708610">Uspjeli ste! Sada možete jednostavno postavljati pitanja dok pregledavate pomoću AI načina Pretraživanja</translation>
-<translation id="3439207057732627225">Ovaj upravljani preglednik može upotrebljavati Gemini asistenta koji je organizacija <ph name="DOMAIN"/> postavila za posao. Može pronaći informacije i pružiti odgovore utemeljene na datotekama organizacije i odobrenim uslugama. Ne preporučuje se upotreba s osobnim profilom. Povijest razgovora neće se prenijeti. Za prebacivanje je potrebno ponovno pokrenuti Brave.</translation>
+<translation id="3439207057732627225">Ovaj upravljani preglednik može upotrebljavati Gemini asistenta koji je organizacija <ph name="DOMAIN"/> postavila za posao. Može pronaći informacije i pružiti odgovore utemeljene na datotekama organizacije i odobrenim uslugama. Ne preporučuje se upotreba s osobnim profilom. Povijest razgovora neće se prenijeti. Za prebacivanje je potrebno ponovno pokrenuti Growser.</translation>
 <translation id="4684884244620579559">Growser više nije vaš zadani preglednik. Neka Growser bude zadani preglednik?</translation>
 <translation id="6389268239133412586">Nije moguće ažurirati Growser</translation>
 <translation id="8944232836376404813">Tom ćete radnjom:

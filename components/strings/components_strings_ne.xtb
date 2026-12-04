@@ -3,7 +3,7 @@
 <translationbundle lang="ne">
 <translation id="1008557486741366299">अहिले होइन</translation>
 <translation id="100957008357583611">यो वेबसाइटलाई आफ्नो यन्त्रको स्थान प्रयोग गर्न दिने हो?</translation>
-<translation id="4219442846556500284">तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/>लगायतका तपाईंको Brave खाताका अन्य प्रकारका ब्राउजिङ हिस्ट्री <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> मा सेभ गरिएका हुन सक्छन्</translation>
+<translation id="4219442846556500284">तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/>लगायतका तपाईंको Growser खाताका अन्य प्रकारका ब्राउजिङ हिस्ट्री <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> मा सेभ गरिएका हुन सक्छन्</translation>
 <translation id="1010200102790553230">पृष्ठ पछि लोड गर्नुहोस्</translation>
 <translation id="1010225406377140704">नयाँ लिंक माग्न प्रेषकलाई सम्पर्क गर्नुहोस्</translation>
 <translation id="1011206368273183593">फाइलहरू तयार पारिँदै छन्</translation>
@@ -820,7 +820,7 @@
 <translation id="2356941001189392209">तपाईंले खोलेका लिगेसी प्रविधिसम्बन्धी कार्यक्रमहरू देखाइएका पेजका URL हरूको सीमित सूची</translation>
 <translation id="2357312461142072202">{NUM_TABS,plural, =1{एउटा ट्याब सेयर गरिने छ}other{{NUM_TABS} वटा ट्याब सेयर गरिने छन्}}</translation>
 <translation id="2357481397660644965"><ph name="DEVICE_MANAGER"/> ले तपाईंको यन्त्र व्यवस्थापन गर्छ र <ph name="ACCOUNT_MANAGER"/> ले तपाईंको खाता व्यवस्थापन गर्छ।</translation>
-<translation id="3873386935291974050">Brave AI ले दिएको जवाफ यो ट्याबमा हेर्नुहोस्</translation>
+<translation id="3873386935291974050">Growser AI ले दिएको जवाफ यो ट्याबमा हेर्नुहोस्</translation>
 <translation id="2359629602545592467">बहु मुद्राहरू</translation>
 <translation id="2359808026110333948">जारी राख्नुहोस्</translation>
 <translation id="236000571258713023">सवारी साधनहरू</translation>
@@ -1266,7 +1266,7 @@
 <translation id="3141337053413339205">यो ट्याब प्रयोग गर्नुहोस्</translation>
 <translation id="3144458715650412431">परीक्षणसम्बन्धी नीतिहरू लागू गरिएका छन्। chrome://policy/test मा गई ती नीतिहरूको समीक्षा गरी रिसेट गर्नुहोस्। एड्मिनसम्बन्धी नीतिहरू लागू गरिने छैनन्।</translation>
 <translation id="3145945101586104090">प्रतिक्रिया डिकोड गर्न असफल भयो</translation>
-<translation id="479428530563775053">आफ्नो जानकारी <ph name="GOOGLE_WALLET_TITLE"/> मा सेभ गर्नुहोस् र Brave का विभिन्न उत्पादनमा फाराम भर्ने जस्ता कामहरू अझ छिटो पूरा गर्नुहोस्। तपाईं <ph name="ACCOUNT"/> को निजी पाससम्बन्धी सेटिङमा गई <ph name="HOW_INFO_IS_USED_LINK"/> नियन्त्रण गर्न सक्नुहुन्छ। <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="479428530563775053">आफ्नो जानकारी <ph name="GOOGLE_WALLET_TITLE"/> मा सेभ गर्नुहोस् र Growser का विभिन्न उत्पादनमा फाराम भर्ने जस्ता कामहरू अझ छिटो पूरा गर्नुहोस्। तपाईं <ph name="ACCOUNT"/> को निजी पाससम्बन्धी सेटिङमा गई <ph name="HOW_INFO_IS_USED_LINK"/> नियन्त्रण गर्न सक्नुहुन्छ। <ph name="PRIVACY_POLICY_LINK"/></translation>
 <translation id="3150653042067488994">अस्थायी सर्भर त्रुटि</translation>
 <translation id="6312561205154152917">पाना बनाउने बटन, Growser Sheets प्रयोग गरी तुरुन्तै नयाँ पाना बनाउन यो बटन थिच्नुहोस्</translation>
 <translation id="3154506275960390542">यो पृष्ठमा सुरक्षित रूपमा पेस गर्न नसकिने फारम समावेश छ। तपाईंले पठाउनुभएको डेटा ट्रान्जिटमा भएको बेला अरूले हेर्न सक्छन् वा सर्भरले प्राप्त गर्ने कुरालाई परिवर्तन गर्न कुनै आक्रमणकारीले यस डेटालाई परिमार्जन गर्न सक्छ।</translation>
@@ -2039,7 +2039,7 @@
 <translation id="4412377069090572315">मान्छेहरू के भनिरहेका छन्</translation>
 <translation id="4414515549596849729">कुकीहरू र साइटका डाटा</translation>
 <translation id="4415156962929755728">प्लास्टिक (हाई ग्लस)</translation>
-<translation id="5749788945734786627">आफ्नो Brave खाता व्यवस्थापन गर्नुहोस्</translation>
+<translation id="5749788945734786627">आफ्नो Growser खाता व्यवस्थापन गर्नुहोस्</translation>
 <translation id="4415426530740016218">पिकअप गर्ने ठेगाना</translation>
 <translation id="4415748029120993980">SECG अण्डाकार कर्भ secp384r1 (NIST P-521 पनि भनिन्छ)</translation>
 <translation id="4418150423720608641">ML-DSA-87</translation>
@@ -2398,7 +2398,7 @@
 <translation id="5026121202864677765">मेरो कभर लेटर लेख्नुहोस्</translation>
 <translation id="5030338702439866405">द्वारा जारी गरिएको</translation>
 <translation id="503069730517007720">"<ph name="SOFTWARE_NAME"/>" को मूल प्रमाणपत्र आवश्यक छ तर स्थापना गरिएको छैन। यो समस्या समाधान गर्न तपाईंको IT एडमिनले "<ph name="SOFTWARE_NAME"/>" को कन्फिगरेसनसम्बन्धी निर्देशनहरू हेर्नुपर्छ। <ph name="FURTHER_EXPLANATION"/></translation>
-<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> ले Brave पासवर्ड म्यानेजर प्रयोग गरी तपाईंका तर्फबाट साइन इन गर्न सक्छ। <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> ले तपाईंको जानकारी कसरी व्यवस्थापन गर्छ भन्ने बारेमा जान्नुहोस्<ph name="END_LINK"/></translation>
+<translation id="4823808348311910890"><ph name="ACTOR_NAME"/> ले Growser पासवर्ड म्यानेजर प्रयोग गरी तपाईंका तर्फबाट साइन इन गर्न सक्छ। <ph name="BEGIN_LINK"/><ph name="ACTOR_NAME"/> ले तपाईंको जानकारी कसरी व्यवस्थापन गर्छ भन्ने बारेमा जान्नुहोस्<ph name="END_LINK"/></translation>
 <translation id="5034488401832901795">Google Wallet मा KTN सुरक्षित रूपमा सेभ गर्नुहोस्</translation>
 <translation id="503498442187459473"><ph name="HOST"/> तपाईंको क्यामेरा र माइक्रोफोन प्रयोग गर्न चाहन्छ</translation>
 <translation id="503574301575803523">SRA3</translation>
@@ -3159,7 +3159,7 @@
 <translation id="6322182122604171028">Windows Hello प्रयोग गर्न सकिएन</translation>
 <translation id="5267531627648004734">Growser बाट हटाउनुहोस्</translation>
 <translation id="7962450223988560278">iOS का सेटिङमा गई Growser लाई सिस्टमको डिफल्ट ब्राउजरका रूपमा सेट गर्नुहोस्</translation>
-<translation id="2003659438159182882">यो जानकारी Brave का विभिन्न उत्पादनहरूमा कसरी प्रयोग गरिन्छ</translation>
+<translation id="2003659438159182882">यो जानकारी Growser का विभिन्न उत्पादनहरूमा कसरी प्रयोग गरिन्छ</translation>
 <translation id="6328639280570009161">सञ्जाल भविष्यवाणि असक्षम गर्नुहोस्</translation>
 <translation id="2992154309947281535">आफ्नो जानकारी अटोफिल गर्न Wallet का सेटिङमा गई "Growser का विभिन्न सेवामा पासहरू प्रयोग गर्नुहोस्" अन गर्नुहोस्</translation>
 <translation id="6329815962353376655">&lt;प्रश्न टाइप गर्नुहोस्&gt;</translation>
@@ -4236,7 +4236,7 @@
 <translation id="8163468049564974856">सुरक्षित तरिकाले अनलाइन चेकआउट गर्न अटोफिल अन गर्नुहोस्। तपाईंको कार्डसम्बन्धी विवरण Google Wallet मा इन्क्रिप्ट गरिन्छ।</translation>
 <translation id="8163866351304776260">बायाँपट्टि चार प्वाल</translation>
 <translation id="8164078261547504572">मूल्य घट्दा इमेल प्राप्त गर्न चाहनुहुन्छ?</translation>
-<translation id="8421788092011022584">तपाईंको Brave खातामा तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/> सेभ गरिएको हुन सक्छ</translation>
+<translation id="8421788092011022584">तपाईंको Growser खातामा तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/> सेभ गरिएको हुन सक्छ</translation>
 <translation id="8169175551046720804">"<ph name="DATA_CONTROLS_KEYS"/>" नामक कीहरूलाई एउटै डिक्सनरीमा सेट गर्न सकिँदैन</translation>
 <translation id="8172809706700703589">मेरो यात्राका लागि प्याकिङको सूची बनाउनुहोस्</translation>
 <translation id="8174047975335711832">यन्त्रको जानकारी</translation>
@@ -4649,7 +4649,7 @@
 <translation id="8903998444169664879">भुक्तानीसम्बन्धी सेटिङ परिवर्तन गर्न आफ्नो पहिचान पुष्टि गर्नुहोस्</translation>
 <translation id="890493561996401738">सुझावको बटन हटाउनुहोस्, हटाउन Enter थिच्नुहोस्, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="8910898109640902752">८ x १० इन्च</translation>
-<translation id="2684652081942622950">Brave खाता</translation>
+<translation id="2684652081942622950">Growser खाता</translation>
 <translation id="8918062451146297192">भर्चुअल कार्डको CVC</translation>
 <translation id="8919895429178014996">सबै सामग्रीहरू लुकाउनुहोस्</translation>
 <translation id="8919989290032064330">भुक्तानी विधिहरूका विवरण स्वतः भर्न आफ्नो पहिचान पुष्टि गर्ने हो?</translation>
@@ -4883,7 +4883,7 @@
     &lt;li&gt;"<ph name="SOFTWARE_NAME"/>" को स्थापना रद्द गरी हेर्नुहोस्‌&lt;/li&gt;
     &lt;li&gt;अर्को नेटवर्कमा जडान गरी हेर्नुहोस्&lt;/li&gt;
     &lt;/ul&gt;</translation>
-<translation id="380608508438735510">तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/>मा सेभ गरिएका स्वतः ब्राउज गर्ने सुविधा प्रयोग गरी खोलिएका पेजहरूलगायतका तपाईंको Brave खाताका अन्य प्रकारका ब्राउजिङ हिस्ट्री <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> मा सेभ गरिएका हुन सक्छन्</translation>
+<translation id="380608508438735510">तपाईंको <ph name="BEGIN_LINK_GAA"/>Gemini हिस्ट्री<ph name="END_LINK_GAA"/>मा सेभ गरिएका स्वतः ब्राउज गर्ने सुविधा प्रयोग गरी खोलिएका पेजहरूलगायतका तपाईंको Growser खाताका अन्य प्रकारका ब्राउजिङ हिस्ट्री <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> मा सेभ गरिएका हुन सक्छन्</translation>
 <translation id="994346157028146140">JIS B1</translation>
 <translation id="995755448277384931">IBAN हाल्नुहोस्</translation>
 <translation id="995782501881226248">YouTube</translation>

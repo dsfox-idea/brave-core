@@ -30,7 +30,7 @@
 <translation id="3256289531845594061">Si inicies la sessió en serveis de Growser com ara Gmail o YouTube amb <ph name="USER_EMAIL"/>, pots utilitzar el mateix compte per iniciar la sessió automàticament a Growser</translation>
 <translation id="8508169558526580571">Obtén Growser al telèfon</translation>
 <translation id="1290883685122687410">Error de configuració: <ph name="METAINSTALLER_EXIT_CODE"/>. <ph name="WINDOWS_ERROR"/></translation>
-<translation id="9058840494101020071">El botó "Cerca a Brave" de la barra d'eines té una icona nova. Fes-hi clic per fer preguntes mentre navegues amb la funció Cerca a Brave.</translation>
+<translation id="9058840494101020071">El botó "Cerca a Growser" de la barra d'eines té una icona nova. Fes-hi clic per fer preguntes mentre navegues amb la funció Cerca a Growser.</translation>
 <translation id="4798342026247191171">Configura el teu perfil de Growser nou</translation>
 <translation id="4291722755910963157">Prova-ho amb Gemini a Growser</translation>
 <translation id="878572309106296578">Growser necessita accedir al Bluetooth per explorar 
@@ -117,7 +117,7 @@
 <translation id="8745514854244955877">Growser - Inici de sessió a la xarxa - <ph name="PAGE_TITLE"/></translation>
 <translation id="2190166659037789668">Error de comprovació d'actualització: <ph name="UPDATE_CHECK_ERROR"/>.</translation>
 <translation id="2058539073923004395">Suprimeix el compte de Growser</translation>
-<translation id="2176281696309337819">Tanca la funció Cerca a Brave</translation>
+<translation id="2176281696309337819">Tanca la funció Cerca a Growser</translation>
 <translation id="4022045673362955204">Utilitza l'aplicació Growser per portar amb tu les millors eines de compres mentre et desplaces</translation>
 <translation id="2762169539198217373">Aïlla Growser d'altres aplicacions</translation>
 <translation id="5550942974310218641">Protegeix-te més siguis on siguis amb la funció Navegació segura millorada a Growser per a iOS</translation>
@@ -178,7 +178,7 @@
 <translation id="2799223571221894425">Reinicia</translation>
 <translation id="5962774139606909656">El teu Growser</translation>
 <translation id="2816462166102338036">Cerca en aquest vídeo amb la cerca d'imatges</translation>
-<translation id="372311051619420953">Advertiment: Brave no pot impedir que les extensions registrin l'historial de navegació. Per desactivar aquesta extensió en mode Aïllat, desselecciona aquesta opció.</translation>
+<translation id="372311051619420953">Advertiment: Growser no pot impedir que les extensions registrin l'historial de navegació. Per desactivar aquesta extensió en mode Aïllat, desselecciona aquesta opció.</translation>
 <translation id="1992849613617207128">Mentre et desplaces, descobreix productes amb la càmera, fes un seguiment de les baixades de preu i més amb Growser a iOS.</translation>
 <translation id="2841525013647267359">Tradueix de</translation>
 <translation id="2846251086934905009">Error d'instal·lació: l'instal·lador no ha completat el procés. La instal·lació s'ha anul·lat.</translation>
@@ -391,7 +391,7 @@
 <translation id="504699503110800016">Obre el menú de desbordament</translation>
 <translation id="4877750182157975795">Accedeix a tots els teus preferits de Growser amb Growser des del teu <ph name="DEVICE_TYPE"/></translation>
 <translation id="1204184037023366446">Growser necessita permís per fer un seguiment de les teves mans</translation>
-<translation id="4701039087188216885">Pots canviar a l'assistent de Gemini associat originalment al teu Compte de Brave i que no gestiona <ph name="DOMAIN"/>. Les respostes ja no es basaran en els fitxers ni els serveis gestionats per <ph name="DOMAIN"/> i l'historial de xats no es transferirà. És possible que no sigui adequat utilitzar-lo a la feina. Per canviar, cal reiniciar Brave.</translation>
+<translation id="4701039087188216885">Pots canviar a l'assistent de Gemini associat originalment al teu Compte de Growser i que no gestiona <ph name="DOMAIN"/>. Les respostes ja no es basaran en els fitxers ni els serveis gestionats per <ph name="DOMAIN"/> i l'historial de xats no es transferirà. És possible que no sigui adequat utilitzar-lo a la feina. Per canviar, cal reiniciar Growser.</translation>
 <translation id="5406591571925937375">No l'has visitat recentment. Growser ha suprimit <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/> i <ph name="PERMISSION_3"/>.</translation>
 <translation id="3576895950897485019">Inicia la sessió a Growser</translation>
 <translation id="5174969993834422967">Normalment bloqueges les notificacions. Per permetre que aquest lloc web et mostri notificacions, fes clic a la icona de notificacions que hi ha a l'extrem dret de la barra d'ubicacions.</translation>
@@ -400,7 +400,7 @@
 <translation id="758175943316138760">Continua des d'on ho vas deixar amb Growser a iOS.</translation>
 <translation id="6234515504547364178">Tanca la sessió de Growser</translation>
 <translation id="5234764350956374838">Ignora</translation>
-<translation id="6447244728789517423">Pots tornar a obrir la funció Cerca a Brave per fer preguntes mentre navegues</translation>
+<translation id="6447244728789517423">Pots tornar a obrir la funció Cerca a Growser per fer preguntes mentre navegues</translation>
 <translation id="5251599664870628153">El botó "Tauler lateral de la Cerca" de la barra d'eines té una icona nova. Fes-hi clic per fer preguntes mentre navegues amb el tauler lateral de la Cerca.</translation>
 <translation id="5254294706894496832">Pots fixar el tauler de la Cerca per fer preguntes mentre navegues</translation>
 <translation id="7690383309583926074">Obtén l'aplicació Growser per desar contrasenyes siguis on siguis</translation>
@@ -436,7 +436,7 @@
 <translation id="5524890928877629608">extrem superior esquerre de l'àrea de cerca: <ph name="LEFT"/> % per l'esquerra i <ph name="TOP"/> % per dalt</translation>
 <translation id="232381795826373334">Obre els fitxers PDF a Growser</translation>
 <translation id="5536164441519929134">Pregunta<ph name="LINE_BREAK"/>sobre aquesta pestanya</translation>
-<translation id="1560453867484809413">La funció Cerca a Brave s'ha fixat a la barra d'eines.</translation>
+<translation id="1560453867484809413">La funció Cerca a Growser s'ha fixat a la barra d'eines.</translation>
 <translation id="3940190010522469883">Per motius de seguretat, Growser desactiva l'optimització de JavaScript quan visites un lloc web per primera vegada.
 
 Si aquesta pàgina no funciona de la manera prevista, prova de permetre l'optimització.</translation>
@@ -465,7 +465,7 @@ Si aquesta pàgina no funciona de la manera prevista, prova de permetre l'optimi
 <translation id="95980832839683236">Agilitza els llocs web amb el motor V8 de Growser, però fa que Growser sigui una mica menys resistent als atacs. Aquesta opció de configuració està desactivada.</translation>
 <translation id="1224606669200461217">Per utilitzar i desar les dades de Growser al teu Compte de Growser, actualitza Growser</translation>
 <translation id="5824893331272123205">Aquest tauler no s'ha pogut carregar. Torna-ho a provar.</translation>
-<translation id="696904231778323756">Obre la funció Cerca a Brave</translation>
+<translation id="696904231778323756">Obre la funció Cerca a Growser</translation>
 <translation id="5840880340010374616">Tanca el tauler de la Cerca</translation>
 <translation id="7207456302801184289">Us donem la benvinguda a Growser</translation>
 <translation id="5862977913729030139">Mode IA de la Cerca</translation>
@@ -474,7 +474,7 @@ Si aquesta pàgina no funciona de la manera prevista, prova de permetre l'optimi
 <translation id="3955583201925082436">Growser comprova regularment que el navegador tingui la configuració més segura. T'avisarem si hi ha res que hagis de revisar.</translation>
 <translation id="5895138241574237353">Reinicia</translation>
 <translation id="5095041423280144434">Gemini Enterprise a Growser</translation>
-<translation id="240347841419137708">Per potenciar funcions com la detecció d'estafes, Brave pot utilitzar models d'IA que s'executen directament al dispositiu. Si aquesta opció està desactivada, és possible que aquestes funcions no s'activin. <ph name="BEGIN_LINK"/>Més informació sobre la IA al dispositiu<ph name="END_LINK"/></translation>
+<translation id="240347841419137708">Per potenciar funcions com la detecció d'estafes, Growser pot utilitzar models d'IA que s'executen directament al dispositiu. Si aquesta opció està desactivada, és possible que aquestes funcions no s'activin. <ph name="BEGIN_LINK"/>Més informació sobre la IA al dispositiu<ph name="END_LINK"/></translation>
 <translation id="5903106910045431592"><ph name="PAGE_TITLE"/> - Inici de sessió a la xarxa</translation>
 <translation id="5924017743176219022">S'està connectant a Internet...</translation>
 <translation id="5941711191222866238">Minimitza</translation>
@@ -493,7 +493,7 @@ Si aquesta pàgina no funciona de la manera prevista, prova de permetre l'optimi
 <translation id="9071554113102421877">&amp;Obre a Growser</translation>
 <translation id="6069027071882229820">Copia com a imatge</translation>
 <translation id="7861579472672677409"><ph name="EXTENSION_NAME"/> s'ha afegit a Growser</translation>
-<translation id="3284622809990846330">Des del botó "Cerca a Brave" de la barra d'eines, pots tornar a obrir la funció Cerca a Brave per fer preguntes mentre navegues</translation>
+<translation id="3284622809990846330">Des del botó "Cerca a Growser" de la barra d'eines, pots tornar a obrir la funció Cerca a Growser per fer preguntes mentre navegues</translation>
 <translation id="6090632163254655665">Torna a obrir el tauler lateral de la Cerca</translation>
 <translation id="5849446944780602366">Personalitza i controla Growser. Hi ha una actualització disponible.</translation>
 <translation id="5711722515923392428">Activat • Growser no pot verificar d'on prové aquesta extensió</translation>
@@ -542,7 +542,7 @@ Si aquesta pàgina no funciona de la manera prevista, prova de permetre l'optimi
 <translation id="2532326772258858491">Growser s'executa més ràpidament i les funcions que utilitzen JavaScript haurien de funcionar tal com es van dissenyar</translation>
 <translation id="6434631832954028336">Torna a obrir el tauler de la Cerca</translation>
 <translation id="6436260184216827876">La cerca d'imatges no està disponible. Torna-ho a provar més tard.</translation>
-<translation id="9035655917336817352">Nova icona, mateixa drecera: fes clic per fer preguntes mentre navegues amb la funció Cerca a Brave.</translation>
+<translation id="9035655917336817352">Nova icona, mateixa drecera: fes clic per fer preguntes mentre navegues amb la funció Cerca a Growser.</translation>
 <translation id="2139300032719313227">Reinicia Chrome OS</translation>
 <translation id="638302211119176182">Growser precarrega encara més pàgines que és probable que visitis perquè es carreguin més ràpidament quan ho facis</translation>
 <translation id="7167975344637731051">Baixa Growser al telèfon per fer un seguiment dels preus i rebre alertes quan un preu baixi en qualsevol lloc web</translation>
@@ -680,7 +680,7 @@ Growser no pot recuperar la configuració.</translation>
 <translation id="7527373353833064142">Pots tornar a obrir el tauler de la Cerca per fer preguntes mentre navegues</translation>
 <translation id="3186363903915641692">{0,plural, =1{Growser es reiniciarà d'aquí a 1 minut}other{Growser es reiniciarà d'aquí a # minuts}}</translation>
 <translation id="552342471964912391">Per protegir les teves dades, permet que Growser suprimeixi els permisos dels llocs web que no has visitat recentment.</translation>
-<translation id="8534284064495617696">Torna a obrir la funció Cerca a Brave</translation>
+<translation id="8534284064495617696">Torna a obrir la funció Cerca a Growser</translation>
 <translation id="3826701455067637694">Obre Growser automàticament per començar a navegar a l'instant.</translation>
 <translation id="7583399374488819119">Instal·lador de <ph name="COMPANY_NAME"/></translation>
 <translation id="7583487342282700781">Nova icona, mateixa drecera: fes clic per fer preguntes mentre navegues amb el tauler lateral de la Cerca.</translation>
@@ -744,7 +744,7 @@ Growser no pot recuperar la configuració.</translation>
 <translation id="4449306641116952869">Personalitza Growser</translation>
 <translation id="5334309298019785904">Chrome OS no ha pogut sincronitzar les teves dades perquè la sincronització no està disponible per al teu domini.</translation>
 <translation id="813913629614996137">S'està inicialitzant…</translation>
-<translation id="7261206269142629538">Pots fixar la funció Cerca a Brave per fer preguntes mentre navegues</translation>
+<translation id="7261206269142629538">Pots fixar la funció Cerca a Growser per fer preguntes mentre navegues</translation>
 <translation id="5775051495647233404">Obre Gemini a Growser amb una drecera de teclat.</translation>
 <translation id="1081849497974110565">Condicions del servei addicionals de Growser</translation>
 <translation id="9067428552314418522">Growser ha bloquejat aquest fitxer perquè és perillós.</translation>
@@ -783,7 +783,7 @@ Growser no pot recuperar la configuració.</translation>
 <translation id="6914496861676471566">L'arxiu d'instal·lació està malmès o no és vàlid. Torneu a baixar Growser.</translation>
 <translation id="6431861494713261006">Opcional: ajuda a millorar les funcions i el rendiment de Chrome OS enviant automàticament dades de diagnòstic i d'ús a Growser.</translation>
 <translation id="8691137711639873980">Per utilitzar i desar les dades de Growser al teu Compte de Growser, verifica la teva identitat</translation>
-<translation id="623223661468907392">Reinicia Brave per canviar</translation>
+<translation id="623223661468907392">Reinicia Growser per canviar</translation>
 <translation id="3251012123600267109">Mostra sol·licituds per iniciar la sessió a Growser</translation>
 <translation id="2097604701283463988">Growser no està actualitzat</translation>
 <translation id="6080203201796279095">Gràcies per triar Growser com a navegador predeterminat.</translation>
@@ -821,7 +821,7 @@ Growser no pot recuperar la configuració.</translation>
 <translation id="6845099034750798397">Growser requereix la versió 1809 de Windows 10 o una versió posterior.</translation>
 <translation id="8285294305439559616">Growser està provant de mostrar contrasenyes. Escriviu la vostra contrasenya de Windows per permetre-ho.</translation>
 <translation id="8910309838319708610">Fet! Ara pots fer preguntes fàcilment mentre navegues amb el mode IA de la Cerca</translation>
-<translation id="3439207057732627225">Aquest navegador gestionat pot utilitzar un assistent de Gemini que <ph name="DOMAIN"/> ha configurat per a la feina. Pot cercar informació i proporcionar respostes basades en els fitxers i els serveis aprovats de l'organització. És possible que no sigui recomanable utilitzar-lo amb un perfil personal. L'historial de xats no es transferirà. Per canviar, cal reiniciar Brave.</translation>
+<translation id="3439207057732627225">Aquest navegador gestionat pot utilitzar un assistent de Gemini que <ph name="DOMAIN"/> ha configurat per a la feina. Pot cercar informació i proporcionar respostes basades en els fitxers i els serveis aprovats de l'organització. És possible que no sigui recomanable utilitzar-lo amb un perfil personal. L'historial de xats no es transferirà. Per canviar, cal reiniciar Growser.</translation>
 <translation id="4684884244620579559">Growser ja no és el teu navegador predeterminat. Vols establir Growser com a navegador predeterminat?</translation>
 <translation id="6389268239133412586">Growser no es pot actualitzar</translation>
 <translation id="8944232836376404813">Amb aquesta acció:
@@ -860,7 +860,7 @@ Growser no pot recuperar la configuració.</translation>
 <translation id="9148058034647219655">Surt</translation>
 <translation id="2792073155252170448">Continua des d'on ho vas deixar: Growser pot restaurar les teves pestanyes cada vegada que reiniciïs el navegador. Per activar-ho, ves a</translation>
 <translation id="2444257125841652328">L'administrador del sistema ha configurat Growser perquè obri un navegador alternatiu per accedir a <ph name="TARGET_URL_HOSTNAME"/>.</translation>
-<translation id="6263852462900944892">Fet! Ara pots fer preguntes fàcilment mentre navegues amb la funció Cerca a Brave</translation>
+<translation id="6263852462900944892">Fet! Ara pots fer preguntes fàcilment mentre navegues amb la funció Cerca a Growser</translation>
 <translation id="7902365066753170041">Reinicia per actualitzar &amp;Growser</translation>
 <translation id="3350544518197210895">Growser (mDNS-In)</translation>
 <translation id="296137235951584143">Personalitza Growser</translation>

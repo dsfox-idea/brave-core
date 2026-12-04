@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 個のタブ}other{<ph name="GROUP_TITLE"/> - # 個のタブ}}</translation>
 <translation id="1082214733466244292">このデバイスの一部の機能は、管理者によってブロックされています</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> が Growser 設定を元のデフォルトに戻すことを求めています。これにより、ホームページ、新しいタブの画面、検索エンジンがリセットされ、拡張機能が無効となり、すべてのタブの固定が解除されます。また、その他の一時的なキャッシュ データ（Cookie、コンテンツ データ、サイトデータなど）も消去されます。</translation>
-<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Brave ウォレットにアクセスしてください</translation>
+<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Growser ウォレットにアクセスしてください</translation>
 <translation id="1082725763867769612">オフライン ファイル</translation>
 <translation id="1083050113196701330">アップデートの確認が正常に完了しました。アップデートはありませんでした</translation>
 <translation id="7867676784813107552">Growser パネル</translation>
@@ -273,7 +273,7 @@
 <translation id="121586831132481915">タブの自動展開をオフにする</translation>
 <translation id="1216542092748365687">指紋の削除</translation>
 <translation id="1216628023580643945">スキルの名前を入力</translation>
-<translation id="6447656469576680297">Gemini in Brave は引き続きご利用いただけますが、組織で管理されている情報の検索や参照はできなくなります。チャットの履歴は引き継がれない可能性があります。</translation>
+<translation id="6447656469576680297">Gemini in Growser は引き続きご利用いただけますが、組織で管理されている情報の検索や参照はできなくなります。チャットの履歴は引き継がれない可能性があります。</translation>
 <translation id="1216891999012841486">更新エラー修正の詳細</translation>
 <translation id="1217117837721346030">不審なファイルをダウンロード</translation>
 <translation id="1217437913373100941"><ph name="GROUP_NAME"/> に新しいタブを追加</translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">検索サービスと Growser Workspace アプリ（Growser ドライブなど）の接続を管理します</translation>
 <translation id="1274997165432133392">Cookie と他のサイトデータ</translation>
 <translation id="1277020343994096713">現在の PIN とは異なる新しい PIN を作成してください</translation>
-<translation id="8544788888447489940">Brave パスワード マネージャーで表示</translation>
+<translation id="8544788888447489940">Growser パスワード マネージャーで表示</translation>
 <translation id="1279024913354609713">許可しない</translation>
 <translation id="127946606521051357">付近のデバイスが共有中です</translation>
 <translation id="1280332775949918163">ウィンドウをスナップする</translation>
@@ -811,7 +811,7 @@
 <translation id="1703666494654169921">サイトにバーチャル リアリティ デバイスとデータの使用を許可しない</translation>
 <translation id="1704097193565924901">大文字にする</translation>
 <translation id="1704230497453185209">サイトに音声の再生を許可しない</translation>
-<translation id="127406386923401584">Gemini との会話や <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace のデータ<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>がレビューされたり、生成 AI モデルのトレーニングに使用されたりすることはありません。Gemini は AI であり、不正確な情報を表示することがあります。</translation>
+<translation id="127406386923401584">Gemini との会話や <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace のデータ<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>がレビューされたり、生成 AI モデルのトレーニングに使用されたりすることはありません。Gemini は AI であり、不正確な情報を表示することがあります。</translation>
 <translation id="2330259386430751078">上記で送信するよう選択した情報に加えて、お使いの Growser のバージョン、オペレーティング システムのバージョン、キャストの設定、ミラーリングのパフォーマンス統計情報、通信チャンネルの診断ログが送信されます。お寄せいただいたフィードバックは、問題の診断と機能の改善に使用されます。送信していただいた個人情報は、直接の送信、他の情報に付随しての送信を問わず、Growser のプライバシー ポリシーに従って保護されます。このフィードバックを送信すると、Growser がその内容を Growser のプロダクトまたはサービスの改善のため使用することについて同意したことになります。</translation>
 <translation id="170825127491242914">クラウド ストレージに保存</translation>
 <translation id="1708291623166985230">アクセス ポイントを無効にしました</translation>
@@ -998,7 +998,7 @@
 <translation id="1871615898038944731">お使いの <ph name="DEVICE_TYPE"/> は最新です</translation>
 <translation id="5369933703006241908">パスワードの変更中、パスワード ページのコンテンツと関連情報が Growser に送信され、この機能の品質向上のために人間のレビュアーによって確認される場合があります</translation>
 <translation id="1873513359268939357">Outlook カレンダー</translation>
-<translation id="2304359980991516846">組織によってポリシーが更新されたため、Gemini Enterprise in Brave を引き続き使用するには、Brave を再起動する必要があります</translation>
+<translation id="2304359980991516846">組織によってポリシーが更新されたため、Gemini Enterprise in Growser を引き続き使用するには、Growser を再起動する必要があります</translation>
 <translation id="1873920700418191231"><ph name="WEBSITE"/> にもう一度権限を許可します</translation>
 <translation id="1874248162548993294">あらゆる広告の表示を許可するサイト</translation>
 <translation id="1874972853365565008">{NUM_TABS,plural, =1{タブを別のウィンドウに移動}other{タブを別のウィンドウに移動}}</translation>
@@ -1882,7 +1882,7 @@
 <translation id="2642206811783203764"><ph name="SITE_NAME"/> では常に許可</translation>
 <translation id="591917183749839690">一般に報告されているデータ侵害でパスワードが検出された場合、ログイン時にパスワードの変更を促すメッセージを表示します</translation>
 <translation id="2643698698624765890">[ウィンドウ] メニューの [拡張機能] をクリックして拡張機能を管理できます。</translation>
-<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>より関連性の高い回答が得られるようにタブを共有します。<ph name="END_BOLD"/>Brave は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
+<translation id="1016046349303996805"><ph name="BEGIN_BOLD"/>より関連性の高い回答が得られるようにタブを共有します。<ph name="END_BOLD"/>Growser は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
 <translation id="2643967675101729581">終了日:</translation>
 <translation id="2645047101481282803">このデバイスは <ph name="PROFILE_NAME"/> によって管理されています。</translation>
 <translation id="2645388244376970260">このタブを <ph name="DEVICE_NAME"/> にキャストしています</translation>
@@ -2062,7 +2062,7 @@
 <translation id="2787354132612937472">—</translation>
 <translation id="2788135150614412178">+</translation>
 <translation id="2789486458103222910">OK</translation>
-<translation id="7371375370368819746">より関連性の高い回答が得られるようにタブを共有します。Brave は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。組織のデータはプライバシーと安全性が確保されます。生成 AI モデルの改善に使用されることはありません。</translation>
+<translation id="7371375370368819746">より関連性の高い回答が得られるようにタブを共有します。Growser は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。組織のデータはプライバシーと安全性が確保されます。生成 AI モデルの改善に使用されることはありません。</translation>
 <translation id="2790112944253231361">このタブを変更しました</translation>
 <translation id="2791529110887957050">Linux の削除</translation>
 <translation id="8362529892310367860">スマートフォンで最近使った Growser タブを表示するには、Growser 同期を有効にします</translation>
@@ -2568,7 +2568,7 @@
 <translation id="3223531857777746191">リセットボタン</translation>
 <translation id="8378133444807140108">画面に表示されている範囲のみが Growser と共有されます</translation>
 <translation id="3225084153129302039">デフォルトの紫のアバター</translation>
-<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>より関連性の高い回答が得られるようにタブを共有します。<ph name="END_BOLD_1"/>Brave は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。<ph name="BEGIN_BOLD_2"/>組織のデータはプライバシーと安全性が確保されます。<ph name="END_BOLD_2"/>生成 AI モデルの改善に使用されることはありません。</translation>
+<translation id="255708810603679799"><ph name="BEGIN_BOLD_1"/>より関連性の高い回答が得られるようにタブを共有します。<ph name="END_BOLD_1"/>Growser は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。<ph name="BEGIN_BOLD_2"/>組織のデータはプライバシーと安全性が確保されます。<ph name="END_BOLD_2"/>生成 AI モデルの改善に使用されることはありません。</translation>
 <translation id="3226249862705569834">センサーを使用中</translation>
 <translation id="3227137524299004712">マイク</translation>
 <translation id="3227701057281907159">パッチ適用中</translation>
@@ -2576,7 +2576,7 @@
 <translation id="3229254977651514276">日付を確認してください</translation>
 <translation id="3230539834943294477">ヘルプ記事やデバイスのサポートを確認できます</translation>
 <translation id="3232168089952388105">デバイスに関する情報を共有しますか？</translation>
-<translation id="3490712790020660520">Brave スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。Gemini Enterprise アプリでは、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
+<translation id="3490712790020660520">Growser スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。Gemini Enterprise アプリでは、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
 <translation id="323251815203765852">独創的</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/> の <ph name="ENTITY_INSTANCE_SUBLABEL"/> の編集または削除のその他のオプション</translation>
 <translation id="3232754137068452469">ウェブアプリ</translation>
@@ -2775,7 +2775,7 @@
 <translation id="3402255108239926910">アバターを選択</translation>
 <translation id="3402276740728396499">縦並び表示</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>、<ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">Brave スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。<ph name="BEGIN_LINK"/>Gemini Enterprise アプリ<ph name="END_LINK"/>では、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
+<translation id="8464186600946423034">Growser スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。<ph name="BEGIN_LINK"/>Gemini Enterprise アプリ<ph name="END_LINK"/>では、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
 <translation id="3404065873681873169">このサイト用に保存されているパスワードはありません</translation>
 <translation id="3405664148539009465">フォントをカスタマイズ</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3217,7 +3217,7 @@
 <translation id="3748424433435232460">このアカウントのパスワードはすでにこのデバイスに保存されています</translation>
 <translation id="3748466028423001972">下のビューと入れ替え</translation>
 <translation id="3748706263662799310">バグを報告</translation>
-<translation id="7788008975628811486">表示中のページの内容、URL、選択したテキストが Brave に送信され、説明が生成されます</translation>
+<translation id="7788008975628811486">表示中のページの内容、URL、選択したテキストが Growser に送信され、説明が生成されます</translation>
 <translation id="3752115502500640407"><ph name="WEBSITE"/> のパスワードのコピーを共有する</translation>
 <translation id="3753412199586870466">サイドパネルを開く</translation>
 <translation id="3753585830134123417">ウィンドウを左方向にサイズ変更しました</translation>
@@ -3710,7 +3710,7 @@
 <translation id="4193575319002689239">カードを表示</translation>
 <translation id="4195643157523330669">新しいタブで開く</translation>
 <translation id="4195814663415092787">前回開いていたページを開く</translation>
-<translation id="8801577255132169925">Gemini との会話や <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace のデータ<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>がレビューされたり、生成 AI モデルのトレーニングに使用されたりすることはありません。Gemini は AI であり、不正確な情報を表示することがあります。一部のユーザーには適していない可能性のあるコンテンツを提供することがあります。</translation>
+<translation id="8801577255132169925">Gemini との会話や <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace のデータ<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>がレビューされたり、生成 AI モデルのトレーニングに使用されたりすることはありません。Gemini は AI であり、不正確な情報を表示することがあります。一部のユーザーには適していない可能性のあるコンテンツを提供することがあります。</translation>
 <translation id="4198268995694216131">追加のサイト</translation>
 <translation id="4200609364258658652">動画フレームをコピー(&amp;Y)</translation>
 <translation id="4200689466366162458">カスタムの単語</translation>
@@ -4040,7 +4040,7 @@
 <translation id="4481467543947557978">Service Worker</translation>
 <translation id="4482990632723642375">最近閉じたタブ</translation>
 <translation id="4486333480498805415">位置情報の精度</translation>
-<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>や<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Brave ウォレットにアクセスしてください</translation>
+<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>や<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Growser ウォレットにアクセスしてください</translation>
 <translation id="4488257340342212116">カメラの使用を許可するサイト</translation>
 <translation id="4490798467014431984">拡張機能はこのサイトで許可されていません</translation>
 <translation id="3966104135245031874">Growser アカウントで同期パスワードを暗号化する</translation>
@@ -5045,7 +5045,7 @@
 <translation id="5379140238605961210">マイクへのアクセスを引き続きブロックする</translation>
 <translation id="5382591305415226340">サポートされているリンクを管理</translation>
 <translation id="5384401776498845256">共有を許可する対象</translation>
-<translation id="5386856927586721327"><ph name="LENS_ICON"/> Brave レンズで画面について質問する</translation>
+<translation id="5386856927586721327"><ph name="LENS_ICON"/> Growser レンズで画面について質問する</translation>
 <translation id="5387116558048951800"><ph name="CREDENTIAL_TYPE"/> を編集</translation>
 <translation id="538822246583124912">エンタープライズ ポリシーが変更され、ツールバーにテストボタンが追加されました。ボタンをクリックすると、ダイアログを開いてテストを有効にできます。</translation>
 <translation id="5388436023007579456">カメラへのアクセス権を持つアプリとウェブサイト、システム サービスでカメラを使用できます。カメラを使用するには、アプリの再起動やページの更新が必要になることがあります。</translation>
@@ -5858,7 +5858,7 @@
 <translation id="6135826623269483856">全ディスプレイのウィンドウ管理が許可されていません</translation>
 <translation id="6136287496450963112">セキュリティ キーは PIN で保護されていません。指紋を管理するには、まず PIN を作成してください。</translation>
 <translation id="6136637346277431354">タブなどを追加</translation>
-<translation id="94176528424013246">組織のポリシーにより、Gemini Enterprise in Brave はご利用いただけません。</translation>
+<translation id="94176528424013246">組織のポリシーにより、Gemini Enterprise in Growser はご利用いただけません。</translation>
 <translation id="6140948187512243695">詳細を表示</translation>
 <translation id="6141988275892716286">ダウンロードの確認</translation>
 <translation id="6142784636114866877">タブを開く（<ph name="KEYBOARD_SHORTCUT"/>）</translation>
@@ -6899,7 +6899,7 @@
 <translation id="7015135594296285641">拡張機能を許可</translation>
 <translation id="7017219178341817193">新しいページを追加</translation>
 <translation id="7017354871202642555">ウィンドウが設定されている場合はモードを設定できません。</translation>
-<translation id="970734504203886564">切り替えるには、Brave を再起動する必要があります。</translation>
+<translation id="970734504203886564">切り替えるには、Growser を再起動する必要があります。</translation>
 <translation id="7020810150082302220">既定のブラウザが変更されました</translation>
 <translation id="7020961208013161090">拡張機能とスキル</translation>
 <translation id="7021524108486027008"><ph name="DEVICE_TYPE"/> 上で、企業が管理している環境でツール、エディタ、IDE を実行します。</translation>
@@ -7868,7 +7868,7 @@
 <translation id="7876243839304621966">すべて削除</translation>
 <translation id="7877212753140190672">この画像について質問する</translation>
 <translation id="7877451762676714207">不明なサーバー エラーが発生しました。もう一度お試しになるか、サーバー管理者にご連絡ください。</translation>
-<translation id="175938609412326877">Gemini Enterprise は Gemini in Brave で利用できません</translation>
+<translation id="175938609412326877">Gemini Enterprise は Gemini in Growser で利用できません</translation>
 <translation id="7879172417209159252">拡張機能を使用できません</translation>
 <translation id="7879631849810108578">ショートカットが設定されました: <ph name="IDS_SHORT_SET_COMMAND"/></translation>
 <translation id="7880823633812189969">再起動すると、ローカルデータが削除されます</translation>
@@ -7994,7 +7994,7 @@
 <translation id="797394244396603170">ファイルを共有するデバイスを選択してください</translation>
 <translation id="7974713334845253259">デフォルト色</translation>
 <translation id="7977029776654598145">使用した場合</translation>
-<translation id="2029785730697769117">より関連性の高い回答が得られるようにタブを共有します。Brave は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
+<translation id="2029785730697769117">より関連性の高い回答が得られるようにタブを共有します。Growser は、共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
 <translation id="7978412674231730200">秘密鍵</translation>
 <translation id="6417033266065686942">この操作を行うと Growser アカウントからログアウトし、ブックマーク、履歴、パスワードなどの設定は同期されなくなります。</translation>
 <translation id="7980066177668669492">Base64 エンコード ASCII 形式、複数の証明書</translation>
@@ -8093,7 +8093,7 @@
 <translation id="8050191834453426339">もう一度ご確認ください</translation>
 <translation id="8051193500142930381">カメラを必要とする機能は動作しなくなります</translation>
 <translation id="8052218774860457016">ブラウザの同期を管理</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/><ph name="BEGIN_LINK1"/>Brave 利用規約<ph name="END_LINK1"/>および <ph name="BEGIN_LINK2"/>Gemini アプリのプライバシーに関するお知らせ<ph name="END_LINK2"/>が適用されます。</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/><ph name="BEGIN_LINK1"/>Growser 利用規約<ph name="END_LINK1"/>および <ph name="BEGIN_LINK2"/>Gemini アプリのプライバシーに関するお知らせ<ph name="END_LINK2"/>が適用されます。</translation>
 <translation id="8052898407431791827">クリップボードにコピーしました</translation>
 <translation id="8052944601017749068"><ph name="CERT_GROUP"/> にインポート</translation>
 <translation id="8053390638574070785">ページを再読み込み</translation>

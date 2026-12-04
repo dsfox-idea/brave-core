@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 탭 1개}other{<ph name="GROUP_TITLE"/> - 탭 #개}}</translation>
 <translation id="1082214733466244292">관리자가 이 기기에서 일부 기능을 차단했습니다.</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/>에서 Growser 설정을 기본값으로 복원하려 합니다. 홈페이지, 새 탭 페이지, 검색엔진이 초기화되고, 확장 프로그램이 사용 중지되며, 모든 탭이 고정 해제됩니다. 쿠키, 콘텐츠 데이터, 사이트 데이터 등 기타 임시 데이터와 캐시된 데이터도 삭제됩니다.</translation>
-<translation id="1082423423253606499">Brave 월렛으로 이동하여 <ph name="BEGIN_LINK_PAYMENT_METHODS"/>결제 수단<ph name="END_LINK_PAYMENT_METHODS"/>과 <ph name="BEGIN_LINK_PASSES"/>패스<ph name="END_LINK_PASSES"/>를 추가하거나 관리하세요.</translation>
+<translation id="1082423423253606499">Growser 월렛으로 이동하여 <ph name="BEGIN_LINK_PAYMENT_METHODS"/>결제 수단<ph name="END_LINK_PAYMENT_METHODS"/>과 <ph name="BEGIN_LINK_PASSES"/>패스<ph name="END_LINK_PASSES"/>를 추가하거나 관리하세요.</translation>
 <translation id="1082725763867769612">오프라인 파일</translation>
 <translation id="1083050113196701330">업데이트 확인 완료. 사용 가능한 업데이트 없음</translation>
 <translation id="7867676784813107552">Growser 패널</translation>
@@ -344,7 +344,7 @@
 <translation id="7823526956728613125">Growser 검색 서비스와 Google Drive 등 Growser Workspace 앱 간의 연결을 관리해 보세요.</translation>
 <translation id="1274997165432133392">쿠키 및 기타 사이트 데이터</translation>
 <translation id="1277020343994096713">현재 PIN과 다른 PIN을 새로 만들어 주세요.</translation>
-<translation id="8544788888447489940">Brave 비밀번호 관리자에서 보기</translation>
+<translation id="8544788888447489940">Growser 비밀번호 관리자에서 보기</translation>
 <translation id="1279024913354609713">허용 안함</translation>
 <translation id="127946606521051357">근처 기기가 공유 시도 중</translation>
 <translation id="1280332775949918163">창 맞추기</translation>
@@ -812,7 +812,7 @@
 <translation id="1703666494654169921">사이트에서 가상 현실 기기 또는 데이터를 사용하도록 허용하지 않음</translation>
 <translation id="1704097193565924901">Capitalize(첫 글자 대문자로 표시)</translation>
 <translation id="1704230497453185209">사이트에서 소리를 재생하도록 허용하지 않음</translation>
-<translation id="127406386923401584">Gemini와의 대화 내용이나 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace 데이터<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>는 검토되지 않으며, 생성형 AI 모델을 학습시키는 데 사용되지 않습니다. Gemini는 AI이며 실수를 할 수 있습니다.</translation>
+<translation id="127406386923401584">Gemini와의 대화 내용이나 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace 데이터<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>는 검토되지 않으며, 생성형 AI 모델을 학습시키는 데 사용되지 않습니다. Gemini는 AI이며 실수를 할 수 있습니다.</translation>
 <translation id="2330259386430751078">Growser 버전, 운영체제 버전, Cast 옵션,
     미러링 성능 통계, 커뮤니케이션 채널 진단 로그와
     위에서 포함하도록 선택한 모든 정보가 제출됩니다.
@@ -2592,7 +2592,7 @@
 <translation id="3229254977651514276">날짜를 확인하세요.</translation>
 <translation id="3230539834943294477">도움말 보기 또는 기기 지원 찾기</translation>
 <translation id="3232168089952388105">기기 정보를 공유하시겠습니까?</translation>
-<translation id="3490712790020660520">현재 Gemini Enterprise에서는 Brave 스킬 갤러리가 지원되지 않습니다. Gemini Enterprise 앱에서 계속해서 스킬을 만들고 조직에서 관리하는 스킬을 살펴볼 수 있습니다.</translation>
+<translation id="3490712790020660520">현재 Gemini Enterprise에서는 Growser 스킬 갤러리가 지원되지 않습니다. Gemini Enterprise 앱에서 계속해서 스킬을 만들고 조직에서 관리하는 스킬을 살펴볼 수 있습니다.</translation>
 <translation id="323251815203765852">창의적임</translation>
 <translation id="323262942975422760"><ph name="ENTITY_INSTANCE_LABEL"/>, <ph name="ENTITY_INSTANCE_SUBLABEL"/> 수정 또는 삭제 옵션 더보기</translation>
 <translation id="3232754137068452469">웹 앱</translation>
@@ -2791,7 +2791,7 @@
 <translation id="3402255108239926910">아바타 선택</translation>
 <translation id="3402276740728396499">스택형으로 표시</translation>
 <translation id="340282674066624"><ph name="DOWNLOAD_RECEIVED"/>, <ph name="TIME_LEFT"/></translation>
-<translation id="8464186600946423034">현재 Gemini Enterprise에서는 Brave 스킬 갤러리가 지원되지 않습니다. <ph name="BEGIN_LINK"/>Gemini Enterprise 앱<ph name="END_LINK"/>에서 계속해서 스킬을 만들고 조직에서 관리하는 스킬을 살펴볼 수 있습니다.</translation>
+<translation id="8464186600946423034">현재 Gemini Enterprise에서는 Growser 스킬 갤러리가 지원되지 않습니다. <ph name="BEGIN_LINK"/>Gemini Enterprise 앱<ph name="END_LINK"/>에서 계속해서 스킬을 만들고 조직에서 관리하는 스킬을 살펴볼 수 있습니다.</translation>
 <translation id="3404065873681873169">이 사이트의 비밀번호가 저장되지 않음</translation>
 <translation id="3405664148539009465">글꼴 맞춤설정</translation>
 <translation id="3405763860805964263">...</translation>
@@ -3724,7 +3724,7 @@
 <translation id="4193575319002689239">카드 표시</translation>
 <translation id="4195643157523330669">새 탭에서 열기</translation>
 <translation id="4195814663415092787">중단한 위치에서 계속하기</translation>
-<translation id="8801577255132169925">Gemini와의 대화 내용이나 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Brave Workspace 데이터<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>는 검토되지 않으며, 생성형 AI 모델을 학습시키는 데 사용되지 않습니다. Gemini는 AI이며 실수를 할 수 있습니다. 일부 콘텐츠는 일부 사용자에게 적합하지 않을 수 있습니다.</translation>
+<translation id="8801577255132169925">Gemini와의 대화 내용이나 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY"/>Growser Workspace 데이터<ph name="END_LINK_WORKSPACE_DATA_PRIVACY"/>는 검토되지 않으며, 생성형 AI 모델을 학습시키는 데 사용되지 않습니다. Gemini는 AI이며 실수를 할 수 있습니다. 일부 콘텐츠는 일부 사용자에게 적합하지 않을 수 있습니다.</translation>
 <translation id="4198268995694216131">추가 사이트</translation>
 <translation id="4200609364258658652">동영상 프레임 복사(&amp;Y)</translation>
 <translation id="4200689466366162458">맞춤 단어</translation>
@@ -4054,7 +4054,7 @@
 <translation id="4481467543947557978">서비스 워커</translation>
 <translation id="4482990632723642375">최근에 닫은 탭</translation>
 <translation id="4486333480498805415">위치 정확도</translation>
-<translation id="4487416356987296988">Brave 월렛으로 이동하여 <ph name="BEGIN_LINK1"/>데이터 및 개인 정보 보호 환경설정<ph name="END_LINK1"/>을 제어하거나 <ph name="BEGIN_LINK2"/>결제 수단<ph name="END_LINK2"/> 및 <ph name="BEGIN_LINK3"/>패스<ph name="END_LINK3"/>를 관리하세요.</translation>
+<translation id="4487416356987296988">Growser 월렛으로 이동하여 <ph name="BEGIN_LINK1"/>데이터 및 개인 정보 보호 환경설정<ph name="END_LINK1"/>을 제어하거나 <ph name="BEGIN_LINK2"/>결제 수단<ph name="END_LINK2"/> 및 <ph name="BEGIN_LINK3"/>패스<ph name="END_LINK3"/>를 관리하세요.</translation>
 <translation id="4488257340342212116">카메라 사용이 허용됨</translation>
 <translation id="4490798467014431984">이 사이트에서 확장 프로그램이 허용되지 않습니다.</translation>
 <translation id="3966104135245031874">Growser 계정을 사용해 동기화된 비밀번호 암호화</translation>
@@ -5062,7 +5062,7 @@
 <translation id="5379140238605961210">마이크 액세스 계속 차단</translation>
 <translation id="5382591305415226340">지원되는 링크 관리</translation>
 <translation id="5384401776498845256">나와 공유할 수 있는 대상</translation>
-<translation id="5386856927586721327"><ph name="LENS_ICON"/>Brave 렌즈로 화면에 관해 질문하기</translation>
+<translation id="5386856927586721327"><ph name="LENS_ICON"/>Growser 렌즈로 화면에 관해 질문하기</translation>
 <translation id="5387116558048951800"><ph name="CREDENTIAL_TYPE"/> 수정</translation>
 <translation id="538822246583124912">기업 정책이 변경되었습니다. 툴바에 실험 버튼이 추가되었습니다. 실험 사용 설정 대화상자를 열려면 버튼을 클릭하세요.</translation>
 <translation id="5388436023007579456">카메라 권한이 있는 앱 및 웹사이트와 시스템 서비스에서 카메라를 사용할 수 있습니다. 카메라를 사용하려면 앱을 다시 시작하거나 페이지를 새로고침해야 할 수 있습니다.</translation>
@@ -8110,7 +8110,7 @@
 <translation id="8050191834453426339">다시 인증</translation>
 <translation id="8051193500142930381">카메라가 필요한 기능이 작동하지 않음</translation>
 <translation id="8052218774860457016">브라우저 동기화 관리</translation>
-<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Brave 약관<ph name="END_LINK1"/>과 <ph name="BEGIN_LINK2"/>Gemini 앱 개인정보처리방침<ph name="END_LINK2"/>이 적용됩니다.</translation>
+<translation id="1763259553416960803"><ph name="DESCRIPTION"/> <ph name="BEGIN_LINK1"/>Growser 약관<ph name="END_LINK1"/>과 <ph name="BEGIN_LINK2"/>Gemini 앱 개인정보처리방침<ph name="END_LINK2"/>이 적용됩니다.</translation>
 <translation id="8052898407431791827">클립보드에 복사됨</translation>
 <translation id="8052944601017749068"><ph name="CERT_GROUP"/>에 가져오기</translation>
 <translation id="8053390638574070785">페이지 새로고침</translation>

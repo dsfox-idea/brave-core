@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Şu siteleri çevirmeyi önerme:</translation>
 <translation id="1143193470214071120">Pencereyi kapatın veya pencereleri yönetin</translation>
 <translation id="1143486892058798649">Bağlantıyı farklı kaydet...</translation>
-<translation id="738393714577080438">Brave'da şifreleri kaydedin</translation>
+<translation id="738393714577080438">Growser'da şifreleri kaydedin</translation>
 <translation id="1149725087019908252"><ph name="FILE_NAME"/> taranıyor</translation>
 <translation id="7083341910267693582"><ph name="APP_NAME"/>, Growser'da açılacak. Devam ederek <ph name="BEGIN_LINK1"/>Growser Hizmet Şartları<ph name="END_LINK1"/> ile <ph name="BEGIN_LINK2"/>Growser ve ChromeOS Ek Hizmet Şartları<ph name="END_LINK2"/>'nı kabul etmiş olursunuz.</translation>
 <translation id="7443574521624544928">Growser Şifre Yöneticisi'nde kayıtlı şifreniz yok.</translation>
@@ -163,7 +163,7 @@ Sadece parolanıza sahip olan kişiler şifrelenmiş verilerinizi okuyabilir. Pa
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/>, Paylaşım Sekmesi</translation>
 <translation id="1601378265092360672">Tarama verileri; tarama geçmişiniz, çerezler ve diğer site verileri, önbelleğe alınan resimler ve dosyalar ile açık sekmeleri içerir</translation>
 <translation id="1851107663393500801">Etkinleştirildiğinde verileri Growser Hesabınıza kaydedebilir ve hesabınızdaki verileri kullanabilirsiniz. Devre dışı bırakıldığında veriler yalnızca bu cihaza kaydedilir.</translation>
-<translation id="7206159703314941733">Dünyanın en güvenli tarayıcısı Brave'a hoş geldiniz</translation>
+<translation id="7206159703314941733">Dünyanın en güvenli tarayıcısı Growser'a hoş geldiniz</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{1 seçili öğeyi kaldır}other{# seçili öğeyi kaldır}}</translation>
 <translation id="1639239467298939599">Yükleniyor</translation>
 <translation id="1641113438599504367">Güvenli Tarama</translation>
@@ -294,7 +294,7 @@ Sadece parolanıza sahip olan kişiler şifrelenmiş verilerinizi okuyabilir. Pa
 <translation id="2190355936436201913">(boş)</translation>
 <translation id="219283042927675668">Gruptaki sekmeler</translation>
 <translation id="2194856509914051091">Dikkate alınması gereken noktalar</translation>
-<translation id="3842811252050200766">Brave’un en güçlü güvenlik özelliklerinden faydalanın</translation>
+<translation id="3842811252050200766">Growser’un en güçlü güvenlik özelliklerinden faydalanın</translation>
 <translation id="2196695604589508993">Geçmişi aç</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/>, Paylaşım Yapan Sabit Sekme</translation>
 <translation id="22091350895006575">Kullanıcı adı ekle</translation>
@@ -798,7 +798,7 @@ Sadece parolanıza sahip olan kişiler şifrelenmiş verilerinizi okuyabilir. Pa
 <translation id="6553929648301062677">Oturum açtığınız hesabı ve Growser'un nasıl kullanılabileceğini kuruluşunuz <ph name="MANAGED_DOMAIN"/> yönetir. Yöneticiniz belirli özellikleri ayarlayabilir veya kısıtlayabilir.</translation>
 <translation id="4285498937028063278">Sabitlemeyi kaldır</translation>
 <translation id="4285846616383034558">Çerezler, önbellek ve diğer site verileri</translation>
-<translation id="1221676301856788957">Seçtiğiniz arama motoru, Brave'da varsayılan olarak kullanılacak</translation>
+<translation id="1221676301856788957">Seçtiğiniz arama motoru, Growser'da varsayılan olarak kullanılacak</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Android ayarlarında ekran kilidini açın<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">telefonunuz</translation>
 <translation id="6832281010376434074">Uzantılarınız Growser Hesabınıza kaydedilir ancak yalnızca bu cihaza kaydettikleri veriler silinebilir</translation>
@@ -878,7 +878,7 @@ Diğer Growser hizmetlerinden yapılan aramalar ve etkinlikler gibi Growser hesa
 <translation id="4585751637295612750">Sorunuza eklemek için yeni bir sekme açın</translation>
 <translation id="4585793705637313973">Sayfayı düzenleyin</translation>
 <translation id="4587589328781138893">Siteler</translation>
-<translation id="248909535888660225">Brave'un artık kullanım kolaylığı sağlayacak şekilde tasarlanan yeni bir alt araç çubuğu var. İstediğiniz zaman <ph name="BEGIN_LINK"/>ayarlardan<ph name="END_LINK"/> geri dönebilirsiniz.</translation>
+<translation id="248909535888660225">Growser'un artık kullanım kolaylığı sağlayacak şekilde tasarlanan yeni bir alt araç çubuğu var. İstediğiniz zaman <ph name="BEGIN_LINK"/>ayarlardan<ph name="END_LINK"/> geri dönebilirsiniz.</translation>
 <translation id="4594952190837476234">Bu çevrimdışı sayfa <ph name="CREATION_TIME"/> tarihli olup web'deki sürümden farklı olabilir.</translation>
 <translation id="4595237294768457124">Yeni sekme sayfasını açın.</translation>
 <translation id="4595276580892809760">Galeriden resim ekleyin</translation>
@@ -1238,7 +1238,7 @@ Diğer Growser hizmetlerinden yapılan aramalar ve etkinlikler gibi Growser hesa
 <translation id="4726571606794511368">Growser'ı varsayılan arama motorunuz olarak da kullanıyorsanız bağlamla daha alakalı, daha iyi öneriler görürsünüz.</translation>
 <translation id="6104768972315313991">Oluşturulan QR Kodu</translation>
 <translation id="610630277578876674">Mesajlardaki bağlantıları hızlıca açın ve daha pek çok şey yapın</translation>
-<translation id="1938645193923819024">Bölgenizde geçerli yasa uyarınca Brave'da kullanacağınız arama motorunu seçmeniz gerekiyor</translation>
+<translation id="1938645193923819024">Bölgenizde geçerli yasa uyarınca Growser'da kullanacağınız arama motorunu seçmeniz gerekiyor</translation>
 <translation id="6112702117600201073">Sayfa yenileniyor</translation>
 <translation id="612221930823678863">Sorgu yerine <ph name="QUERY"/> olan URL</translation>
 <translation id="6122831415929794347">Güvenli Tarama kapatılsın mı?</translation>
@@ -1582,7 +1582,7 @@ Bu ayarı değiştirmek için <ph name="BEGIN_LINK"/>hesabınızdaki Growser ver
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/>, Paylaşım Yapan Seçili Sabit Sekme</translation>
 <translation id="7311244614769792472">Sonuç bulunamadı</translation>
 <translation id="7314734791127433392">Şifreler kontrol edilemiyor</translation>
-<translation id="4772371993855445159">Brave'un artık kullanım kolaylığı sağlayacak şekilde tasarlanan yeni bir görünümü var. İstediğiniz zaman <ph name="BEGIN_LINK"/>ayarlardan<ph name="END_LINK"/> geri dönebilirsiniz.</translation>
+<translation id="4772371993855445159">Growser'un artık kullanım kolaylığı sağlayacak şekilde tasarlanan yeni bir görünümü var. İstediğiniz zaman <ph name="BEGIN_LINK"/>ayarlardan<ph name="END_LINK"/> geri dönebilirsiniz.</translation>
 <translation id="7324354302972299151">"Do Not Track" isteği gönder</translation>
 <translation id="7333041109965360609">Bildirimlerin aboneliğinden çıkıldı</translation>
 <translation id="7335766481146072567">Devam'a basın.</translation>
@@ -1921,7 +1921,7 @@ Bu ayarı değiştirmek için <ph name="BEGIN_LINK"/>hesabınızdaki Growser ver
 <translation id="8570677896027847510">Dosya güvenli bir şekilde indirilemiyor</translation>
 <translation id="8571213806525832805">Son 4 hafta</translation>
 <translation id="8580435650274205305">Son kullanma tarihi, gerekli</translation>
-<translation id="4225342398716799895">Brave'u yanınızda taşıyın</translation>
+<translation id="4225342398716799895">Growser'u yanınızda taşıyın</translation>
 <translation id="8585103689515290060">Otomatik doldurma hizmetleri</translation>
 <translation id="3154071202318585486">Growser'daki tarama verilerini silmek için dokunun</translation>
 <translation id="859046281437143747">Daha fazla seçenek düğmesinden fiyatı takip edin</translation>
@@ -1974,7 +1974,7 @@ Bu ayarı değiştirmek için <ph name="BEGIN_LINK"/>hesabınızdaki Growser ver
 <translation id="8803526663383843427">Açık olduğunda</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Öğe, Growser Hesabınıza (<ph name="ACCOUNT_EMAIL"/>) kaydedildi.}other{Öğeler, Growser Hesabınıza (<ph name="ACCOUNT_EMAIL"/>) kaydedildi.}}</translation>
 <translation id="8804742093141782941">Grubu silme</translation>
-<translation id="6178101000321348499">Brave Ayarlarına Git</translation>
+<translation id="6178101000321348499">Growser Ayarlarına Git</translation>
 <translation id="8812260976093120287">Bazı web sitelerinde, yukarıdaki desteklenen ödeme uygulamalarıyla cihazınızdan ödeme yapabilirsiniz.</translation>
 <translation id="8816556050903368450">Bağlantı dahil: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Önizleme sekmesinin içeriği görüntülenemiyor.</translation>
@@ -2138,7 +2138,7 @@ Bu ayarı değiştirmek için <ph name="BEGIN_LINK"/>hesabınızdaki Growser ver
 <translation id="4387073100687705486">Kilitli Gizli mod</translation>
 <translation id="8224394968561330811">Gizli sekmelerinizi kilitleyin</translation>
 <translation id="424731118689975449">Özel sekmelerinizi güvenceye alın</translation>
-<translation id="7835353451378309821">Brave'den çıktığınızda Özel sekmeleri kilitle seçeneğini açın</translation>
+<translation id="7835353451378309821">Growser'den çıktığınızda Özel sekmeleri kilitle seçeneğini açın</translation>
 <translation id="4167670741834902166">Yeni Gizli sekme</translation>
 <translation id="5760418762676108038">Yeni Gizli pencere</translation>
 <translation id="8120164982795455341">Yeni Gizli sekme</translation>

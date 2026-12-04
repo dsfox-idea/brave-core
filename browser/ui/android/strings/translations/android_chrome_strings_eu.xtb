@@ -38,7 +38,7 @@
 <translation id="1142732900304639782">Ez eskaini webgune hauek itzultzea</translation>
 <translation id="1143193470214071120">Itxi leiho bat edo kudeatu leihoak</translation>
 <translation id="1143486892058798649">Gorde esteka honela…</translation>
-<translation id="738393714577080438">Gorde pasahitzak Brave-n</translation>
+<translation id="738393714577080438">Gorde pasahitzak Growser-n</translation>
 <translation id="1149725087019908252"><ph name="FILE_NAME"/> aztertzen</translation>
 <translation id="7083341910267693582">Growser-n irekiko da <ph name="APP_NAME"/>. Aurrera egiten baduzu, onartu egingo dituzu <ph name="BEGIN_LINK1"/>Growser-ren Zerbitzu-baldintzak<ph name="END_LINK1"/> eta <ph name="BEGIN_LINK2"/>Growser-ren eta Chrome OS-ren Zerbitzu-baldintza gehigarriak<ph name="END_LINK2"/>.</translation>
 <translation id="7443574521624544928">Ez duzu pasahitzik gordeta Growser-ren Pasahitz-kudeatzailea zerbitzuan.</translation>
@@ -163,7 +163,7 @@ Zure pasaesaldia dakitenek soilik irakur ditzakete zure datu enkriptatuak. Grows
 <translation id="1600756129506222718"><ph name="TAB_TITLE"/> fitxa, partekatzen</translation>
 <translation id="1601378265092360672">Arakatze-datuen artean arakatze-historia, cookieak eta webguneetako bestelako datuak, cachean gordetako irudi eta fitxategiak eta irekitako fitxak daude</translation>
 <translation id="1851107663393500801">Aktibatuta badago, datuak Growser-ko kontuan erabiltzen eta gordetzen dira. Desaktibatuta badago, datuak gailu honetan soilik gordetzen dira.</translation>
-<translation id="7206159703314941733">Ongi etorri Brave-ra, munduko arakatzailerik seguruenera</translation>
+<translation id="7206159703314941733">Ongi etorri Growser-ra, munduko arakatzailerik seguruenera</translation>
 <translation id="1628019612362412531">{NUM_SELECTED,plural, =1{Kendu hautatutako elementua}other{Kendu hautatutako # elementuak}}</translation>
 <translation id="1639239467298939599">Kargatzen</translation>
 <translation id="1641113438599504367">Arakatze segurua</translation>
@@ -294,7 +294,7 @@ Zure pasaesaldia dakitenek soilik irakur ditzakete zure datu enkriptatuak. Grows
 <translation id="2190355936436201913">(hutsik)</translation>
 <translation id="219283042927675668">Taldeko fitxak</translation>
 <translation id="2194856509914051091">Kontuan hartu beharrekoak</translation>
-<translation id="3842811252050200766">Lortu Brave-ren segurtasun-neurri sendoenak</translation>
+<translation id="3842811252050200766">Lortu Growser-ren segurtasun-neurri sendoenak</translation>
 <translation id="2196695604589508993">Ireki historia</translation>
 <translation id="2205701497928406883"><ph name="TAB_TITLE"/> fitxa, ainguratuta, partekatzen</translation>
 <translation id="22091350895006575">Gehitu erabiltzaile-izena</translation>
@@ -798,7 +798,7 @@ Zure pasaesaldia dakitenek soilik irakur ditzakete zure datu enkriptatuak. Grows
 <translation id="6553929648301062677"><ph name="MANAGED_DOMAIN"/> erakundeak kudeatzen du saioa hasteko erabiltzen ari zaren kontua eta Growser erabiltzeko modua. Administratzaileak eginbide batzuk konfiguratu edo muga ditzake.</translation>
 <translation id="4285498937028063278">Desainguratu</translation>
 <translation id="4285846616383034558">Cookieak, cachea eta webguneetako beste datu batzuk</translation>
-<translation id="1221676301856788957">Aukeratu duzun bilatzailea modu lehenetsian erabiliko da Brave-n</translation>
+<translation id="1221676301856788957">Aukeratu duzun bilatzailea modu lehenetsian erabiliko da Growser-n</translation>
 <translation id="4291407919474070700"><ph name="BEGIN_LINK"/>Aktibatu pantailaren blokeoa Android-en ezarpenetan<ph name="END_LINK"/></translation>
 <translation id="4293154608148215505">zure telefonoa</translation>
 <translation id="6832281010376434074">Zure luzapenak Growser-ko kontuan daude gordeta, baina baliteke gailu honetan soilik gorde dituzten datuak ezabatzea</translation>
@@ -878,7 +878,7 @@ Baliteke Growser-ko kontuak arakatze-historiako bestelako datu batzuk (adibidez,
 <translation id="4585751637295612750">Ireki beste fitxa bat galderan gehitzeko</translation>
 <translation id="4585793705637313973">Editatu orria</translation>
 <translation id="4587589328781138893">Webguneak</translation>
-<translation id="248909535888660225">Brave-k beheko tresna-barra berri bat du, erosotasunerako diseinatua. Aurreko modura itzultzeko, joan <ph name="BEGIN_LINK"/>Ezarpenak<ph name="END_LINK"/> atalera.</translation>
+<translation id="248909535888660225">Growser-k beheko tresna-barra berri bat du, erosotasunerako diseinatua. Aurreko modura itzultzeko, joan <ph name="BEGIN_LINK"/>Ezarpenak<ph name="END_LINK"/> atalera.</translation>
 <translation id="4594952190837476234">Konexiorik gabe erabiltzeko orri hau <ph name="CREATION_TIME"/> datan sortu zen. Ondorioz, baliteke sareko bertsioarekin bat ez etortzea.</translation>
 <translation id="4595237294768457124">Ireki fitxa berriaren orri bat</translation>
 <translation id="4595276580892809760">Erantsi galeriako irudiak</translation>
@@ -1238,7 +1238,7 @@ Baliteke Growser-ko kontuak arakatze-historiako bestelako datu batzuk (adibidez,
 <translation id="4726571606794511368">Growser zure bilatzaile lehenetsia bada, hobeak diren eta testuinguruari egokituta dauden iradokizunak ikusiko dituzu</translation>
 <translation id="6104768972315313991">Sortutako QR kodea</translation>
 <translation id="610630277578876674">Ireki mezuetako estekak eta abar bizkor</translation>
-<translation id="1938645193923819024">Zure lurraldeko lege bat dela eta, Brave-rako bilatzailea aukeratu behar duzu</translation>
+<translation id="1938645193923819024">Zure lurraldeko lege bat dela eta, Growser-rako bilatzailea aukeratu behar duzu</translation>
 <translation id="6112702117600201073">Orria freskatzen</translation>
 <translation id="612221930823678863"><ph name="QUERY"/> duen URLA kontsultaren ordez</translation>
 <translation id="6122831415929794347">Arakatze segurua desaktibatu nahi duzu?</translation>
@@ -1582,7 +1582,7 @@ Ezarpen hori aldatzeko, <ph name="BEGIN_LINK"/>ezabatu kontuko Growser-ko datuak
 <translation id="7298319215489933099"><ph name="TAB_TITLE"/> fitxa, hautatuta, ainguratuta, partekatzen</translation>
 <translation id="7311244614769792472">Ez da aurkitu emaitzarik</translation>
 <translation id="7314734791127433392">Ezin dira egiaztatu pasahitzak</translation>
-<translation id="4772371993855445159">Brave-k itxura berria du, erosotasunerako diseinatua. Aurreko modura itzultzeko, joan <ph name="BEGIN_LINK"/>Ezarpenak<ph name="END_LINK"/> atalera.</translation>
+<translation id="4772371993855445159">Growser-k itxura berria du, erosotasunerako diseinatua. Aurreko modura itzultzeko, joan <ph name="BEGIN_LINK"/>Ezarpenak<ph name="END_LINK"/> atalera.</translation>
 <translation id="7324354302972299151">Bidali Do Not Track eskaera bat</translation>
 <translation id="7333041109965360609">Kendu da jakinarazpenetako harpidetza</translation>
 <translation id="7335766481146072567">Sakatu Egin aurrera.</translation>
@@ -1921,7 +1921,7 @@ Ezarpen hori aldatzeko, <ph name="BEGIN_LINK"/>ezabatu kontuko Growser-ko datuak
 <translation id="8570677896027847510">Ezin da segurtasunez deskargatu fitxategia</translation>
 <translation id="8571213806525832805">Azken lau asteetakoak</translation>
 <translation id="8580435650274205305">Iraungitze-data, nahitaezkoa</translation>
-<translation id="4225342398716799895">Eraman Brave zurekin</translation>
+<translation id="4225342398716799895">Eraman Growser zurekin</translation>
 <translation id="8585103689515290060">Automatikoki betetzeko zerbitzuak</translation>
 <translation id="3154071202318585486">Sakatu hau Growser-ko arakatze-datuak ezabatzeko</translation>
 <translation id="859046281437143747">Erabili Aukera gehiago botoia prezioaren jarraipena egiten hasteko</translation>
@@ -1974,7 +1974,7 @@ Ezarpen hori aldatzeko, <ph name="BEGIN_LINK"/>ezabatu kontuko Growser-ko datuak
 <translation id="8803526663383843427">Aktibatuta dagoenean</translation>
 <translation id="2508649107031454563">{ITEMS_COUNT,plural, =1{Gorde da elementua Growser-ko kontuan (<ph name="ACCOUNT_EMAIL"/>).}other{Gorde dira elementuak Growser-ko kontuan (<ph name="ACCOUNT_EMAIL"/>).}}</translation>
 <translation id="8804742093141782941">Mantendu taldea</translation>
-<translation id="6178101000321348499">Joan Brave-ren ezarpenetara</translation>
+<translation id="6178101000321348499">Joan Growser-ren ezarpenetara</translation>
 <translation id="8812260976093120287">Webgune batzuetan, gailuko ordainketa-aplikazio bateragarri horiek erabil ditzakezu ordainketak egiteko.</translation>
 <translation id="8816556050903368450">Esteka hau barne: <ph name="ORIGIN"/></translation>
 <translation id="881688628773363275">Ezin da ikusi aurrebista-fitxaren edukia.</translation>
@@ -2138,7 +2138,7 @@ Ezarpen hori aldatzeko, <ph name="BEGIN_LINK"/>ezabatu kontuko Growser-ko datuak
 <translation id="4387073100687705486">Pribatu Modu blokeatua</translation>
 <translation id="8224394968561330811">Blokeatu zure Pribatu fitxak</translation>
 <translation id="424731118689975449">Babestu zure Pribatu fitxak</translation>
-<translation id="7835353451378309821">Aktibatu «Blokeatu Pribatu fitxak Brave uzten duzunean» aukera</translation>
+<translation id="7835353451378309821">Aktibatu «Blokeatu Pribatu fitxak Growser uzten duzunean» aukera</translation>
 <translation id="4167670741834902166">Fitxa pribatu berria</translation>
 <translation id="5760418762676108038">Leiho pribatu berria</translation>
 <translation id="8120164982795455341">Fitxa pribatu berria</translation>
