@@ -32,6 +32,7 @@ source_set("browser_tests") {
     "brave_user_agent_network_delegate_helper_browsertest.cc",
   ]
   deps = [
+    "//brave/components/brave_search/common/buildflags",  # Growser-444
     "//brave/components/brave_shields/core/browser",
     "//brave/components/brave_shields/core/common",
     "//brave/components/brave_user_agent/browser",

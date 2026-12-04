@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "base/containers/map_util.h"
+#include "brave/components/brave_search/common/buildflags/buildflags.h"  // Growser-444
 #include "brave/components/constants/brave_services_key.h"
 #include "brave/components/constants/network_constants.h"
 #include "brave/components/update_client/buildflags.h"
@@ -133,23 +134,28 @@ IN_PROC_BROWSER_TEST_F(BraveServiceKeyNetworkDelegateBrowserTest,
   EXPECT_EQ(has_services_key, header_result());
 }
 
+// Growser-444: the search signature is an HMAC under SERVICE_KEY_SEARCH, so
+// it goes out only when there is a key to sign with. Ours is empty.
 IN_PROC_BROWSER_TEST_F(BraveServiceKeyNetworkDelegateBrowserTest,
                        IncludesAuthorizationHeaderForSearchDomains) {
-  GURL target = https_server().GetURL("search.brave.com", "/index.html");
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), target));
-  EXPECT_THAT(authorization_header(),
-              ::testing::StartsWith("Signature keyId="));
-  EXPECT_THAT(authorization_header(),
-              ::testing::HasSubstr("headers=\"(request-target)\""));
+  const bool has_search_key =
+      !std::string_view(BUILDFLAG(SERVICE_KEY_SEARCH)).empty();
+  for (const char* host : {"search.brave.com", "search.brave.software"}) {
+    GURL target = https_server().GetURL(host, "/index.html");
+    ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), target));
+    if (has_search_key) {
+      EXPECT_THAT(authorization_header(),
+                  ::testing::StartsWith("Signature keyId="))
+          << host;
+      EXPECT_THAT(authorization_header(),
+                  ::testing::HasSubstr("headers=\"(request-target)\""))
+          << host;
+    } else {
+      EXPECT_EQ("", authorization_header()) << host;
+    }
+  }
 
-  target = https_server().GetURL("search.brave.software", "/index.html");
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), target));
-  EXPECT_THAT(authorization_header(),
-              ::testing::StartsWith("Signature keyId="));
-  EXPECT_THAT(authorization_header(),
-              ::testing::HasSubstr("headers=\"(request-target)\""));
-
-  target = https_server().GetURL(kExtensionUpdaterDomain, "/index.html");
+  GURL target = https_server().GetURL(kExtensionUpdaterDomain, "/index.html");
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), target));
   EXPECT_TRUE(authorization_header().empty());
 

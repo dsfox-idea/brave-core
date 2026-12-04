@@ -74,7 +74,11 @@ int OnBeforeStartTransaction_BraveServiceKey(
       headers->SetHeader(kBraveServicesKeyHeader,
                          BUILDFLAG(BRAVE_SERVICES_KEY));
     }
-    if (is_search_domain) {
+    // Growser-444: the same for the search signature - an HMAC under an
+    // empty key proves nothing, and every search request carried one.
+    const bool has_search_key =
+        !std::string_view(BUILDFLAG(SERVICE_KEY_SEARCH)).empty();
+    if (is_search_domain && has_search_key) {  // Growser-444
       const auto [_, signature] = brave_service_keys::GetAuthorizationHeader(
           BUILDFLAG(SERVICE_KEY_SEARCH), /*headers=*/{}, url, ctx->method(),
           {"(request-target)"});
