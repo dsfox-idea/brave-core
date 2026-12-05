@@ -357,7 +357,7 @@ Csak az Ön összetett jelszava ismeretében tudja bárki is megtekinteni a titk
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videók, 1 videó a listában}other{Videók, # videó a listában}}</translation>
 <translation id="2433507940547922241">Megjelenés</translation>
 <translation id="6209052069534739007">Ha valamely Growser-webhely vagy -alkalmazás a linkek privát módon való előtöltését kéri az oldalán, a Growser cookie-k nélkül titkosítja és tölti be előre az oldalakat a Growser szerverein keresztül. Ez a művelet elrejti az Ön személyazonosságát az előre betöltött webhely előtt.</translation>
-<translation id="2450019289047528273">Fizetési módok és egyéb információk a Growser Walletből</translation>
+<translation id="2450019289047528273">Fizetési módok és egyéb információk a Google Walletből</translation>
 <translation id="2450083983707403292">Szeretné újra elkezdeni a(z) <ph name="FILE_NAME"/> letöltését?</translation>
 <translation id="2451607499823206582">Nyomon követés</translation>
 <translation id="2453860139492968684">Befejezés</translation>
@@ -406,7 +406,7 @@ Csak az Ön összetett jelszava ismeretében tudja bárki is megtekinteni a titk
 <translation id="2607441479295509868">Kijelentkezve. Jelentkezzen be újra a fiókjában lévő könyvjelzők, jelszavak és egyebek használatához.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{1 elem}other{# elem}}</translation>
 <translation id="2620314865574742210"><ph name="NAME"/> meghívót küldött Önnek, amellyel hozzáférhet egy megosztott elemhez.</translation>
-<translation id="2634393460268044753">Elküldi az Ön által meglátogatott webhelyek URL-jeit és egy kis mintát az oldaltartalomból, a letöltésekből, a bővítménytevékenységekből és a rendszer-információkból a Growser Biztonságos Böngészésnek, hogy ellenőrizze, nem ártalmasak-e.</translation>
+<translation id="2634393460268044753">Elküldi az Ön által meglátogatott webhelyek URL-jeit és egy kis mintát az oldaltartalomból, a letöltésekből, a bővítménytevékenységekből és a rendszer-információkból a Google Biztonságos Böngészésnek, hogy ellenőrizze, nem ártalmasak-e.</translation>
 <translation id="263442110807675126">Ez eltarthat néhány másodpercig</translation>
 <translation id="2647434099613338025">Nyelv hozzáadása</translation>
 <translation id="2650077116157640844">Továbbiak a szinkronizált eszközökön</translation>
@@ -671,7 +671,7 @@ Csak az Ön összetett jelszava ismeretében tudja bárki is megtekinteni a titk
 <translation id="3749289110408117711">Fájlnév</translation>
 <translation id="3756823472711156529">Csoport visszaállítása</translation>
 <translation id="3759306015475526475">A használati és összeomlási adatok beállításainak kezelése</translation>
-<translation id="3763110477555836428">A tényleges adatok védelme érdekében a rendszer egy virtuális kártyaszámot ír be, amikor ezzel a kártyával fizet. Ezt a Growser Walletben kezelheti. <ph name="BEGIN_LINK1"/>További információ a virtuális kártyákról<ph name="END_LINK1"/>.</translation>
+<translation id="3763110477555836428">A tényleges adatok védelme érdekében a rendszer egy virtuális kártyaszámot ír be, amikor ezzel a kártyával fizet. Ezt a Google Walletben kezelheti. <ph name="BEGIN_LINK1"/>További információ a virtuális kártyákról<ph name="END_LINK1"/>.</translation>
 <translation id="376561056759077985">Egyes adatok még nincsenek mentve</translation>
 <translation id="3770620323585347665">Ablak elnevezése</translation>
 <translation id="3771290962915251154">Ez a beállítás le van tiltva, mert be van kapcsolva a szülői felügyelet</translation>
@@ -1538,7 +1538,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="7159399361248977424">Kép mentése másként…</translation>
 <translation id="2679203756569766105">További információ arról, hogy miért tilt le bizonyos fájlokat a Growser</translation>
 <translation id="7168323970702333693">Bejelentkezve a következőként: <ph name="USER_NAME"/>. Megnyitja a beállításokat.</translation>
-<translation id="7170930892977483182">Az eszközére és a Growser Walletbe mentett biztonsági kódok is törlődnek</translation>
+<translation id="7170930892977483182">Az eszközére és a Google Walletbe mentett biztonsági kódok is törlődnek</translation>
 <translation id="7173114856073700355">Beállítások megnyitása</translation>
 <translation id="7173338713290252554">Árelőzmények az interneten</translation>
 <translation id="7177466738963138057">Ezt később módosíthatja a beállítások között.</translation>
@@ -2345,30 +2345,30 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="2314508080153323869">Gemini a Growser-ban</translation>
 <translation id="3513303341915295985">Growser-tippek</translation>
 <translation id="1501084690039969703">Growser-találatok</translation>
-<translation id="3721119614952978349">Ön és a Growser</translation>
+<translation id="3721119614952978349">Ön és a Google</translation>
 <translation id="8886382435167457658">Bejelentkezés a Growser-ba</translation>
-<translation id="7186568385131859684">Annak vezérlése, hogy a böngészési előzmények hogyan használhatók az Ön egyéb adataival a Growser-szolgáltatásokban</translation>
-<translation id="2932428250099541992">A lehető legjobban személyre szabott élmény érdekében vegye fel a Growser-ot az Internetes és alkalmazástevékenységek és az összekapcsolt Growser-szolgáltatások közé.</translation>
-<translation id="5728072125198221967">Összekapcsolt Growser-szolgáltatások</translation>
-<translation id="8047912236350375816">A Growser és más Growser-szolgáltatások összekapcsolása személyre szabási és egyéb célokból</translation>
-<translation id="7846296061357476882">Growser-szolgáltatások</translation>
+<translation id="7186568385131859684">Annak vezérlése, hogy a böngészési előzmények hogyan használhatók az Ön egyéb adataival a Google-szolgáltatásokban</translation>
+<translation id="2932428250099541992">A lehető legjobban személyre szabott élmény érdekében vegye fel a Growser-ot az Internetes és alkalmazástevékenységek és az összekapcsolt Google-szolgáltatások közé.</translation>
+<translation id="5728072125198221967">Összekapcsolt Google-szolgáltatások</translation>
+<translation id="8047912236350375816">A Growser és más Google-szolgáltatások összekapcsolása személyre szabási és egyéb célokból</translation>
+<translation id="7846296061357476882">Google-szolgáltatások</translation>
 <translation id="4460646088962270578">Growser-bejelentkezés engedélyezése</translation>
 <translation id="6063118066268728021">Értesítéseket jelenít meg a Growser-ba való bejelentkezéshez</translation>
 <translation id="9169221857116438752">Amikor szöveget ír a címsávba vagy keresőmezőbe, a Growser elküldi a beírt szöveget az alapértelmezett keresőmotornak a javaslatok fejlesztése érdekében. Ez Privát módban ki van kapcsolva.</translation>
 <translation id="4631092039524239178">Zárolja a Privát lapokat, amikor kilép a Growser-ből</translation>
 <translation id="2465406784546521298">Zárja a privát ablakokat, amikor elhagyja a Growser-ot</translation>
 <translation id="6503511812958802240">Gyorsabban böngészhet és kereshet, ha a Growser betölti előre azokat az oldalakat, amelyeket a böngésző szerint Ön már felkeresett.</translation>
-<translation id="5144385790872094440">Az Ön által felkeresett oldalak némelyikét előtölti a rendszer. Az oldalakat előre betöltheti a rendszer a Growser szerverein keresztül, ha Growser-webhely vagy -alkalmazás hivatkozik rájuk.</translation>
+<translation id="5144385790872094440">Az Ön által felkeresett oldalak némelyikét előtölti a rendszer. Az oldalakat előre betöltheti a rendszer a Google szerverein keresztül, ha Google-webhely vagy -alkalmazás hivatkozik rájuk.</translation>
 <translation id="4624782251954324048">Azoknak az oldalaknak az előtöltése, amelyeket a Growser szerint Ön valószínűleg felkeres.</translation>
 <translation id="3327522179173932311">Ha engedélyezi a cookie-kat, előfordulhat, hogy a Growser előtöltéshez használja fel őket.</translation>
-<translation id="5987048313543177540">Ha valamely Growser-webhely vagy -alkalmazás a linkek privát módon való előtöltését kéri az oldalán, a Growser cookie-k nélkül titkosítja és tölti be előre az oldalakat a Growser szerverein keresztül. Ez a művelet elrejti az Ön személyazonosságát az előre betöltött webhely előtt.</translation>
-<translation id="3549537543136628349">Mivel az előre betöltött oldalak titkosítottak, az oldalakra hivatkozó webhely vagy alkalmazás pedig Growser-webhely vagy -alkalmazás, a Growser-szerverek nem kapnak új információt a szóban forgó oldalak privát módon való előzetes betöltésekor.</translation>
-<translation id="2363734411417672757">A rendszer több oldalt tölt be előre. Az oldalakat előre betöltheti a rendszer a Growser szerverein keresztül, ha más webhelyek vagy alkalmazások kérik.</translation>
+<translation id="5987048313543177540">Ha valamely Google-webhely vagy -alkalmazás a linkek privát módon való előtöltését kéri az oldalán, a Growser cookie-k nélkül titkosítja és tölti be előre az oldalakat a Google szerverein keresztül. Ez a művelet elrejti az Ön személyazonosságát az előre betöltött webhely előtt.</translation>
+<translation id="3549537543136628349">Mivel az előre betöltött oldalak titkosítottak, az oldalakra hivatkozó webhely vagy alkalmazás pedig Google-webhely vagy -alkalmazás, a Google-szerverek nem kapnak új információt a szóban forgó oldalak privát módon való előzetes betöltésekor.</translation>
+<translation id="2363734411417672757">A rendszer több oldalt tölt be előre. Az oldalakat előre betöltheti a rendszer a Google szerverein keresztül, ha más webhelyek vagy alkalmazások kérik.</translation>
 <translation id="8523726546261929493">Gyakrabban tölti be előre azokat az oldalakat, amelyeket a böngésző szerint Ön valószínűleg felkeres. Ez a beállítás megnövekedett adathasználattal járhat.</translation>
-<translation id="6124897263692604238">Ha valamely webhely vagy alkalmazás a linkek privát módon való előtöltését kéri az oldalán, a Growser cookie-k nélkül titkosítja és tölti be előre az oldalakat a Growser szerverein keresztül. Ez a művelet elrejti az Ön személyazonosságát az előre betöltött webhely előtt.</translation>
+<translation id="6124897263692604238">Ha valamely webhely vagy alkalmazás a linkek privát módon való előtöltését kéri az oldalán, a Growser cookie-k nélkül titkosítja és tölti be előre az oldalakat a Google szerverein keresztül. Ez a művelet elrejti az Ön személyazonosságát az előre betöltött webhely előtt.</translation>
 <translation id="7513274489704609091">Mivel az előre betöltött oldalak titkosítottak, a Growser semmilyen információt nem tud meg az előre betöltött oldal tartalmával kapcsolatban. A Growser-szerverek csak annyit tudnak majd meg, hogy mely webhelyek töltődnek be előre privát módon. Ez az információ csak az oldalak előtöltésére szolgálnak, és a rendszer nem kapcsolja össze őket az Ön Growser-fiókjából származó egyéb információkkal.</translation>
-<translation id="2523184218357549926">A felkeresett oldalak URL-címének elküldése a Growser-nak</translation>
-<translation id="2513403576141822879">A <ph name="BEGIN_LINK"/>Szinkronizálás és Growser<ph name="END_LINK"/> részben további beállításokat talál az adatvédelemre, biztonságra és adatgyűjtésre vonatkozóan</translation>
+<translation id="2523184218357549926">A felkeresett oldalak URL-címének elküldése a Google-nak</translation>
+<translation id="2513403576141822879">A <ph name="BEGIN_LINK"/>Szinkronizálás és Google<ph name="END_LINK"/> részben további beállításokat talál az adatvédelemre, biztonságra és adatgyűjtésre vonatkozóan</translation>
 <translation id="8064305750364026954">Hozzájárulás a Growser funkcióinak és teljesítményének javításához</translation>
 <translation id="1236327016477620515">Automatikusan elküldi a használati statisztikákat és hibajelentéseket a Growser-nak</translation>
 <translation id="3099985829883207242">Ha egy adott webhelyen vagy a Growser egy részében szeretne keresni, gépelje be a kapcsolódó gyorsparancsot a címsávba, majd nyomja le az Ön által preferált billentyűparancsot.</translation>
@@ -2377,23 +2377,23 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="2778719255224230895">A Growser újraindítása után az új szolgáltatótól mentett információkat használja a rendszer a jelszavak, azonosítókulcsok, címek, fizetési módok és egyéb információk automatikus kitöltéséhez.</translation>
 <translation id="1933036306745035861">A módosítás befejezéséhez indítsa újra a Growser-ot. A lapok automatikusan újra megnyílnak az újraindításkor.</translation>
 <translation id="1866664254841335177">Az eszközére és a Growser-fiókjába mentett biztonsági kódok is törlődnek</translation>
-<translation id="6247557882553405851">Growser Jelszókezelő</translation>
-<translation id="6722165747660324971">Amikor Ön jelszavakat használ, a Growser figyelmezteti, ha közzé lettek téve az interneten. Az eljárás során jelszavai és felhasználónevei titkosítva vannak, így senki nem láthatja őket, még a Growser sem.</translation>
+<translation id="6247557882553405851">Google Jelszókezelő</translation>
+<translation id="6722165747660324971">Amikor Ön jelszavakat használ, a Growser figyelmezteti, ha közzé lettek téve az interneten. Az eljárás során jelszavai és felhasználónevei titkosítva vannak, így senki nem láthatja őket, még a Google sem.</translation>
 <translation id="3274662284093530999">Adatai védelme érdekében a Growser nem tölti ki automatikusan a jelszót ebben a mezőben.</translation>
-<translation id="4105527135143631701">A Growser Jelszókezelő frissítése megnyílt</translation>
-<translation id="6820942662346226299">A Growser Jelszókezelő frissítése bezárult</translation>
-<translation id="7237724030342645845">A Growser Jelszókezelő leállt</translation>
-<translation id="1154555449933432029">Nincsenek mentett jelszavai a Growser Jelszókezelőben.</translation>
+<translation id="4105527135143631701">A Google Jelszókezelő frissítése megnyílt</translation>
+<translation id="6820942662346226299">A Google Jelszókezelő frissítése bezárult</translation>
+<translation id="7237724030342645845">A Google Jelszókezelő leállt</translation>
+<translation id="1154555449933432029">Nincsenek mentett jelszavai a Google Jelszókezelőben.</translation>
 <translation id="4890099635390544492">Az exportált fájl mások számára is hozzáférhető lehet, beleértve az alkalmazásokat is. Az exportálás után a jelszavak törlődnek a Growser-ból.</translation>
 <translation id="9144994708427912726">A Growser kezdőlapja</translation>
-<translation id="200114059308480249">Használni szeretné a környező szöveget is a Growser Kereső használatakor?</translation>
-<translation id="2984978667043170458">Környező szöveget is tartalmazó keresés a Growser Kereső használatakor</translation>
+<translation id="200114059308480249">Használni szeretné a környező szöveget is a Google Kereső használatakor?</translation>
+<translation id="2984978667043170458">Környező szöveget is tartalmazó keresés a Google Kereső használatakor</translation>
 <translation id="967965329294419603">Törölt Growser-adatok</translation>
 <translation id="7825734902504073137">A kiválasztott adatok el lettek távolítva a Growser-ból és a szinkronizált eszközökről.
 
 Előfordulhat, hogy Growser-fiókjában (a <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> címen) még szerepelnek a böngészési előzmények egyéb formái, így például a keresések és egyéb tevékenységek más Growser-szolgáltatásokból.</translation>
-<translation id="5105442806410269908">Egyéb Growser-adatok kezelése</translation>
-<translation id="3410151451624226773">Kezelés a Growser Jelszókezelőben</translation>
+<translation id="5105442806410269908">Egyéb Google-adatok kezelése</translation>
+<translation id="3410151451624226773">Kezelés a Google Jelszókezelőben</translation>
 <translation id="5224107321793121921">Kezelés a Growser-fiókban</translation>
 <translation id="7494463409439554205">A teljes Growser-előzmények megnyitása</translation>
 <translation id="4793864227076242107">Előfordulhat, hogy az előzményeinek egy része nem jelenik meg itt. Az összes Growser-előzmény megtekintéséhez nyissa meg a teljes Growser-előzményeket.</translation>
@@ -2401,11 +2401,11 @@ Előfordulhat, hogy Growser-fiókjában (a <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="6636198462736029800">Előfordulhat, hogy a böngészési előzmények más formái még megtalálhatók Growser-fiókjában a <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> webhelyen.</translation>
 <translation id="1178029542004107601">Előfordulhat, hogy más olyan alkalmazásokból származó előzményeket is lát, amelyek a Growser-ban nyitják meg a linkeket.</translation>
 <translation id="616933110159387040">Előfordulhat, hogy más olyan alkalmazásokból származó előzményeket is lát, amelyek a Growser-ban nyitják meg a linkeket. Előfordulhat, hogy a böngészési előzmények más formái még megtalálhatók Growser-fiókjában a <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> webhelyen.</translation>
-<translation id="6647441008198474441">Az Ön által felkeresett URL-ek el lesznek küldve a Growser-nak, hogy előrejelezzük, mely webhelyeket fogja esetleg legközelebb felkeresni.</translation>
+<translation id="6647441008198474441">Az Ön által felkeresett URL-ek el lesznek küldve a Google-nak, hogy előrejelezzük, mely webhelyeket fogja esetleg legközelebb felkeresni.</translation>
 <translation id="5506213471123571520">Ha a Growser használati jelentéseit is megosztja, ezek a jelentések tartalmazzák az Ön által felkeresett URL-eket.</translation>
-<translation id="6095578583683628124">Ha a Growser az alapértelmezett keresőmotorja is, jobb és a kontextusnak megfelelő javaslatokat láthat.</translation>
+<translation id="6095578583683628124">Ha a Google az alapértelmezett keresőmotorja is, jobb és a kontextusnak megfelelő javaslatokat láthat.</translation>
 <translation id="8358717005361108959">A felkeresett URL-eket a Growser-fiókba menti a rendszer</translation>
-<translation id="3851725041229117316">Válassza ki, hogy szeretné-e használni a Growser-előzményeket személyre szabott élmények biztosításához a Growser-szolgáltatásokban.</translation>
+<translation id="3851725041229117316">Válassza ki, hogy szeretné-e használni a Growser-előzményeket személyre szabott élmények biztosításához a Google-szolgáltatásokban.</translation>
 <translation id="2334744837393083237">A Growser segíthet az adatvédelmi incidensek, a nem biztonságos webhelyek és egyebek elleni védekezésben</translation>
 <translation id="4150898071579005639">A Growser nem tudja ellenőrizni a jelszavakat</translation>
 <translation id="3154120161961631502">Jelszavai ellenőrzéséhez jelentkezzen be Growser-fiókjába</translation>
@@ -2436,7 +2436,7 @@ Előfordulhat, hogy Growser-fiókjában (a <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="3434888003142923357">A Growser értesíteni fogja Önt azokról a webhelyekről, amelyek lehet, hogy túl sok értesítést küldenek</translation>
 <translation id="162868253573677992">A Growser automatikusan visszavonja azoknak a webhelyeknek az engedélyeit, amelyek visszaélnek az értesítésekkel, vagy amelyeket Ön nem keresett fel a közelmúltban</translation>
 <translation id="8390220852111009286">Nem lehet ellenőrizni a jelszavakat a Growser-fiókjában</translation>
-<translation id="1342886103232377846">Az illetéktelen kézbe került jelszavak előfordulásának ellenőrzéséhez nyissa meg a Growser Jelszókezelőt</translation>
+<translation id="1342886103232377846">Az illetéktelen kézbe került jelszavak előfordulásának ellenőrzéséhez nyissa meg a Google Jelszókezelőt</translation>
 <translation id="6713316345564743478">Az illetéktelen kézbe került jelszavak előfordulásának ellenőrzéséhez jelentkezzen be Growser-fiókjába</translation>
 <translation id="4747896365476351686">Tegye erősebbé a Growser-fiókjában lévő jelszavakat</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{A Growser talált egy gyenge jelszót, amelyen lehetne javítani}other{A Growser talált # gyenge jelszót, amelyen lehetne javítani}}</translation>
@@ -2444,31 +2444,31 @@ Előfordulhat, hogy Growser-fiókjában (a <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="1037171690273930643">A Growser megakadályozta, hogy a visszaélésszerű és nem használt webhelyek értesítéseket küldjenek</translation>
 <translation id="1501655595321395427">{NUM_REVOKED_PERMISSIONS,plural, =1{A Growser megakadályozta, hogy egy olyan webhely értesítéseket küldjön Önnek, amelyet nem keresett fel mostanában}other{A Growser megakadályozta, hogy olyan webhelyek értesítéseket küldjenek Önnek, amelyeket nem keresett fel mostanában}}</translation>
 <translation id="3716056612138171181">{NUM_REVOKED_PERMISSIONS,plural, =1{A Growser spam vagy megtévesztő tartalom miatt megakadályozta, hogy ez a webhely értesítéseket küldjön}other{A Growser spam vagy megtévesztő tartalom miatt megakadályozta, hogy ezek a webhelyek értesítéseket küldjenek}}</translation>
-<translation id="4255841059940367080">Valós idejű, AI-alapú védelem a veszélyes webhelyek, letöltések és bővítmények ellen, amely az Ön Growser-nak küldött böngészési adatain alapul.</translation>
-<translation id="3751078778882807450">Védelmet nyújt az ismert veszélyes webhelyekkel, letöltésekkel és bővítményekkel szemben. Amikor Ön felkeresi valamelyik webhelyet, a Growser az URL obfuszkált részét egy olyan adatvédelmi szerveren keresztül küldi el a Growser-nak, amely elrejti az Ön IP-címét. Ha valamelyik oldalon gyanús műveletet észlel, akkor a böngésző a teljes URL-eket és az oldal tartalmának egyes részeit is elküldi.</translation>
-<translation id="6550891580932862748">Nem védi meg Önt a veszélyes webhelyek, letöltések vagy bővítmények ellen. A Biztonságos Böngészés beállításait más Growser-termékekben nem érinti a módosítás.</translation>
-<translation id="2719651387473162205">Figyelmezteti Önt a veszélyes webhelyekre (még azokra is, amelyekről a Growser korábban nem tudott), azáltal hogy több, webhelyekről származó adatot elemez, mint a normál védelem. Beállíthatja a Growser figyelmeztetéseinek kihagyását.</translation>
-<translation id="777637629667389858">Amikor be van jelentkezve, védi Önt a Growser szolgáltatásaiban.</translation>
+<translation id="4255841059940367080">Valós idejű, AI-alapú védelem a veszélyes webhelyek, letöltések és bővítmények ellen, amely az Ön Google-nak küldött böngészési adatain alapul.</translation>
+<translation id="3751078778882807450">Védelmet nyújt az ismert veszélyes webhelyekkel, letöltésekkel és bővítményekkel szemben. Amikor Ön felkeresi valamelyik webhelyet, a Growser az URL obfuszkált részét egy olyan adatvédelmi szerveren keresztül küldi el a Google-nak, amely elrejti az Ön IP-címét. Ha valamelyik oldalon gyanús műveletet észlel, akkor a böngésző a teljes URL-eket és az oldal tartalmának egyes részeit is elküldi.</translation>
+<translation id="6550891580932862748">Nem védi meg Önt a veszélyes webhelyek, letöltések vagy bővítmények ellen. A Biztonságos Böngészés beállításait más Google-termékekben nem érinti a módosítás.</translation>
+<translation id="2719651387473162205">Figyelmezteti Önt a veszélyes webhelyekre (még azokra is, amelyekről a Google korábban nem tudott), azáltal hogy több, webhelyekről származó adatot elemez, mint a normál védelem. Beállíthatja a Growser figyelmeztetéseinek kihagyását.</translation>
+<translation id="777637629667389858">Amikor be van jelentkezve, védi Önt a Google szolgáltatásaiban.</translation>
 <translation id="4092878536235173266">Amikor be van jelentkezve, ezek az adatok a Growser-fiókjához kapcsolódnak, hogy segítsék az Ön védelmét az összes Growser-szolgáltatásban, például egy biztonsági incidens után fokozva a védelmet a Gmailben.</translation>
 <translation id="2596255110055314857">További információ arról, <ph name="BEGIN_LINK"/>hogyan gondoskodik az Ön adatainak védelméről a Growser<ph name="END_LINK"/>.</translation>
-<translation id="8898822736010347272">Egyes felkeresett oldalak URL-jeit, korlátozott rendszer-információkat és bizonyos oldaltartalmakat küld el a Growser-nak, hogy könnyebben felfedezhetők legyenek az internetezőkre leselkedő új veszélyek, és meg lehessen védeni a felhasználókat.</translation>
-<translation id="2571711316400087311">Más nyelvű oldalak Growser Fordítónak való küldésének felajánlása</translation>
+<translation id="8898822736010347272">Egyes felkeresett oldalak URL-jeit, korlátozott rendszer-információkat és bizonyos oldaltartalmakat küld el a Google-nak, hogy könnyebben felfedezhetők legyenek az internetezőkre leselkedő új veszélyek, és meg lehessen védeni a felhasználókat.</translation>
+<translation id="2571711316400087311">Más nyelvű oldalak Google Fordítónak való küldésének felajánlása</translation>
 <translation id="287202154580864289">Growser nyelvének kiválasztása</translation>
 <translation id="1190377735505370369">További információ arról, hogy miért tilt le bizonyos fájlokat a Growser</translation>
 <translation id="7037156181243335421">A Growser névjegye</translation>
 <translation id="3154620578174967388">Az Android jelen verziója a továbbiakban már nem támogatja a Growser-frissítéseket</translation>
-<translation id="7612619742409846846">Bejelentkezve a Growser rendszerébe mint</translation>
+<translation id="7612619742409846846">Bejelentkezve a Google rendszerébe mint</translation>
 <translation id="5149870313087650519">Kijelentkezés a Growser-ból</translation>
 <translation id="4567367354602730502">Growser-fiók-felhasználó</translation>
-<translation id="3771694256347217732">Growser Általános Szerződési Feltételek</translation>
+<translation id="3771694256347217732">Google Általános Szerződési Feltételek</translation>
 <translation id="5649955794641999610">A Growser és a ChromeOS Kiegészítő Általános Szerződési Feltételei</translation>
-<translation id="235789365079050412">Growser Adatvédelmi irányelvek</translation>
+<translation id="235789365079050412">Google Adatvédelmi irányelvek</translation>
 <translation id="1259388744073810191">Kijelentkezés a Growser-ból</translation>
 <translation id="5953482503289067507">Szervezete (<ph name="MANAGED_DOMAIN"/>) kezeli azt a fiókot, amelybe bejelentkezik, valamint azt is, hogy miként használhatja a Growser-ot. A rendszergazda beállíthat, illetve korlátozhat bizonyos funkciókat.</translation>
 <translation id="4601633301575972727">Jelentkezzen be minden eszközén, hogy bárhol hozzáférhessen a lapjaihoz, ahol a Growser-ot használja.</translation>
 <translation id="1818532843473612004">Growser-fiókban</translation>
 <translation id="2481623965395592998">Bekapcsolva: a rendszer használja a Growser-fiókjában lévő adatokat, és ment oda újakat. Kikapcsolva: a rendszer csak az eszközre menti az adatokat.</translation>
-<translation id="686899695320434745">A címek nem kerülnek titkosításra az összetett jelszóval. Ezáltal más Growser-szolgáltatásokban is használhatja őket.</translation>
+<translation id="686899695320434745">A címek nem kerülnek titkosításra az összetett jelszóval. Ezáltal más Google-szolgáltatásokban is használhatja őket.</translation>
 <translation id="5711577032890967039">A fiókjában található Growser-adatok</translation>
 <translation id="3293574207873361017">Growser-fiók kezelése</translation>
 <translation id="1087594718876506412">{PASSWORDS_COUNT,plural, =1{1 jelszót csak erre az eszközre ment a rendszer. Ha szeretné más eszközökön is használni, mentse Growser-fiókjába.}other{# jelszót csak erre az eszközre ment a rendszer. Ha a többi eszközén is használni szeretné őket, mentse őket Growser-fiókjába.}}</translation>
@@ -2483,7 +2483,7 @@ Előfordulhat, hogy Growser-fiókjában (a <ph name="BEGIN_LINK"/>myactivity.goo
 <translation id="2934862573358659343">A Growser alapértelmezett titkosításának használata a Growser-fiókjában tárolt jelszavakhoz</translation>
 <translation id="5129135923968408936">Saját összetett jelszó használata a Growser-fiókjában tárolt Growser-adatok mindegyikének titkosításához</translation>
 <translation id="2870983683645268736">A fizetési módok és a címek nem lesznek titkosítva. A Growser böngészési előzményei nem lesznek szinkronizálva.
-Csak az Ön összetett jelszava ismeretében tudja bárki is megtekinteni a titkosított adatait. Az összetett jelszót nem kapja meg, és nem is tárolja a Growser. Ha elfelejti az összetett jelszavát, vagy módosítani szeretné ezt a beállítást, <ph name="BEGIN_LINK"/>törölje a fiókjában lévő Growser-adatokat<ph name="END_LINK"/>.</translation>
+Csak az Ön összetett jelszava ismeretében tudja bárki is megtekinteni a titkosított adatait. Az összetett jelszót nem kapja meg, és nem is tárolja a Google. Ha elfelejti az összetett jelszavát, vagy módosítani szeretné ezt a beállítást, <ph name="BEGIN_LINK"/>törölje a fiókjában lévő Growser-adatokat<ph name="END_LINK"/>.</translation>
 <translation id="3036914571297916959">Adatai az összetett jelszavával vannak titkosítva. Adja meg, ha Growser-fiókjában Growser-adatokat szeretne használni és menteni.</translation>
 <translation id="7256145674015453485">Ha elfelejtette az összetett jelszavát, vagy módosítani szeretné ezt a beállítást, <ph name="BEGIN_LINK"/>törölje a fiókjában lévő Growser-adatokat<ph name="END_LINK"/>.</translation>
 <translation id="7669846690463181547">Az összetett jelszóval való titkosítás nem tartalmazza a Google Payben megadott fizetési módokat és címeket.
@@ -2505,7 +2505,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="4127025493793069694">Megnyitás új Growser-lapon</translation>
 <translation id="1904646879846122787">Megnyitás Growser-ablakban</translation>
 <translation id="4207402442888681880">Eszköze nem tudta megnyitni a Growser-ot. A probléma elhárításához töltse le a legújabb Growser-frissítést eszköze alkalmazásboltjából.</translation>
-<translation id="3519014757432845220">Segítsen a spam elleni védelem továbbfejlesztésében azzal, hogy megosztja az értesítés tartalmát és a webhely URL-jét a Growser-lal. A tartalmat emberek is felülvizsgálhatják.</translation>
+<translation id="3519014757432845220">Segítsen a spam elleni védelem továbbfejlesztésében azzal, hogy megosztja az értesítés tartalmát és a webhely URL-jét a Google-lal. A tartalmat emberek is felülvizsgálhatják.</translation>
 <translation id="522919661440133596">A Growser lehetséges spamet észlelt innen: <ph name="DOMAIN"/>.</translation>
 <translation id="5940752871128452932">Itt jelennek majd meg a(z) <ph name="APP_LABEL"/> használata közben a Growser-ban megnyitott oldalai.</translation>
 <translation id="5637685884783209703">További találatok megjelenítéséhez próbáljon valami másra keresni, vagy nyissa meg a teljes Growser-előzményeket.</translation>
@@ -2513,10 +2513,10 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="7086860533401331325">A privát lapok a Growser elhagyásakor zárolva lesznek</translation>
 <translation id="6702097556796598693">Growser – Első futtatási élmény</translation>
 <translation id="7801198495792367869">A Growser AI-alapú biztonsági megoldásai védik Önt az online fenyegetésekkel szemben, így nyugodtabban böngészhet</translation>
-<translation id="2378656072948663224">A Growser legmagasabb szintű védelme az online fenyegetésekkel szemben</translation>
-<translation id="4996275162531289114">A Growser legbiztonságosabb böngészési élménye</translation>
+<translation id="2378656072948663224">A Google legmagasabb szintű védelme az online fenyegetésekkel szemben</translation>
+<translation id="4996275162531289114">A Google legbiztonságosabb böngészési élménye</translation>
 <translation id="578044285528074464">A Growser üdvözli Önt!</translation>
-<translation id="3815233628019209384">Az alkalmazás továbbfejlesztése érdekében a Growser használati és hibaadatokat küld a Growser-nak. <ph name="BEGIN_UMA_LINK"/>Kezelés<ph name="END_UMA_LINK"/></translation>
+<translation id="3815233628019209384">Az alkalmazás továbbfejlesztése érdekében a Growser használati és hibaadatokat küld a Google-nak. <ph name="BEGIN_UMA_LINK"/>Kezelés<ph name="END_UMA_LINK"/></translation>
 <translation id="373713963766555894">A Growser fejlesztése</translation>
 <translation id="3595092879094143217">Segítsen, hogy továbbfejleszthessük a Growser-ot azok számára, akik Önhöz hasonló módon használják</translation>
 <translation id="6859255304061937187">A rendszer információt küld a Growser-nak az Ön Growser-használatáról, de ez az információ nem köthető Önhöz\n\nHa a Growser összeomlik, az összeomlással kapcsolatos adatok között szerepelhetnek bizonyos személyes adatok\n\nHa szinkronizálja előzményeit Growser-fiókjával, a mutatók tartalmazhatnak információkat az Ön által felkeresett URL-ekre vonatkozóan</translation>
@@ -2526,8 +2526,8 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="7607394904006310879">Szervezete megköveteli a bejelentkezést a Growser használatához.</translation>
 <translation id="1685389039851883280">A profilzárolásnak köszönhetően a Growser-fiókjában tárolt adatai (például a jelszavak, fizetések és egyebek) biztonságban lesznek az autójában is.</translation>
 <translation id="909490462889213045">Ha profilzárolás nélkül nyitja meg a Growser-ot, azzal eltávolítja a mentett jelszavakat és fizetési módokat az autóból. A profilzárolással biztonságban tudhatja adatait.</translation>
-<translation id="5301876394151419436">Ezzel a fiókkal van bejelentkezve: <ph name="EMAIL"/>. A beállítások között bármikor leállíthatja a szinkronizálást. A Growser az Ön előzményei alapján személyre szabhatja a Keresőt és más szolgáltatásokat.</translation>
-<translation id="3523789730715594198">A beállítások között bármikor leállíthatja a szinkronizálást. A Growser az Ön előzményei alapján személyre szabhatja a Keresőt és más szolgáltatásokat.</translation>
+<translation id="5301876394151419436">Ezzel a fiókkal van bejelentkezve: <ph name="EMAIL"/>. A beállítások között bármikor leállíthatja a szinkronizálást. A Google az Ön előzményei alapján személyre szabhatja a Keresőt és más szolgáltatásokat.</translation>
+<translation id="3523789730715594198">A beállítások között bármikor leállíthatja a szinkronizálást. A Google az Ön előzményei alapján személyre szabhatja a Keresőt és más szolgáltatásokat.</translation>
 <translation id="330488833172640423">Bejelentkezés a Growser-ba, megnyitva.</translation>
 <translation id="1375816364395962428">Bejelentkezés a Growser-ba, bezárva.</translation>
 <translation id="8201029822776022152">Bejelentkezés erre a webhelyre és a Growser-ba</translation>
@@ -2548,9 +2548,9 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="4620336678987682629">Ha az összes eszközén szeretne hozzáférni könyvjelzőihez és egyebekhez, jelentkezzen be a Growser-ba a következő fiókkal: <ph name="EMAIL"/></translation>
 <translation id="4467142160868026726">Ha az összes eszközén szeretne hozzáférni könyvjelzőihez, könyvjelzőihez és egyebekhez, jelentkezzen be a Growser-ba</translation>
 <translation id="6874199937937183514">A Growser nem fér hozzá a kért forráshoz.</translation>
-<translation id="1258753120186372309">Growser ünnepi embléma: <ph name="DOODLE_DESCRIPTION"/></translation>
+<translation id="1258753120186372309">Google ünnepi embléma: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="8612439062202367996">Growser-fiókadatok vezérlése</translation>
-<translation id="685850645784703949">Discover by Growser – kikapcsolva</translation>
+<translation id="685850645784703949">Discover by Google – kikapcsolva</translation>
 <translation id="3997531199945265208">Itt tekintheti meg Growser-előzményeit</translation>
 <translation id="7392458451088472476">A Growser nem frissíthető</translation>
 <translation id="4951278105276220905">Growser-előzmények</translation>
@@ -2565,16 +2565,16 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="6997509120779414449">A következőként van bejelentkezve: <ph name="USER_NAME"/>. Hiba történt a Growser-fiókkal. Ez a gomb megnyitja a beállításokat.</translation>
 <translation id="6330140787590848359">Ilyen sok Growser-példány nem futhat egyszerre.</translation>
 <translation id="1936130074283761135">A Growser nem megfelelően állt le, és megpróbálhatja visszaállítani az elveszett ablakokat és lapokat. Előfordulhat, hogy egyes ablakok a visszaállításkor kis méretre állítódnak.</translation>
-<translation id="3674208116086565128">Ugrás a Growser alkalmazás főoldalára</translation>
-<translation id="2524132927880411790">Ugrás a Growser alkalmazás Hangalapú keresés oldalára</translation>
-<translation id="2932150158123903946">Growser <ph name="APP_NAME"/>-tárhely</translation>
+<translation id="3674208116086565128">Ugrás a Google alkalmazás főoldalára</translation>
+<translation id="2524132927880411790">Ugrás a Google alkalmazás Hangalapú keresés oldalára</translation>
+<translation id="2932150158123903946">Google <ph name="APP_NAME"/>-tárhely</translation>
 <translation id="8331438345631439863">A Growser által nem fontosnak ítélt tárolt adatok (például a mentett beállítások nélküli vagy ritkán megnyitott webhelyek)</translation>
 <translation id="5700687730585833605">Ezzel törli a cookie-kat, a gyorsítótárat, valamint a webhelyek összes olyan adatát, amelyről a Growser úgy véli, hogy nem fontos.</translation>
 <translation id="2907844254544257594">A Growser által használt teljes adatmennyiség, beleértve a fiókokat, könyvjelzőket és mentett beállításokat is</translation>
 <translation id="154210480050587401">A Growser összes alkalmazásadata véglegesen törlődik, beleértve a fájlokat, beállításokat, fiókokat, adatbázisokat stb.</translation>
 <translation id="7321050566380523298">A Growser igénybe veheti a <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/> keresőszolgáltatást, hogy Kínában kereshessen. Ezt a <ph name="BEGIN_LINK"/>Beállításokban<ph name="END_LINK"/> módosíthatja.</translation>
-<translation id="6000066717592683814">A Growser megtartása</translation>
-<translation id="5942872142862698679">A Growser használata a kereséshez</translation>
+<translation id="6000066717592683814">A Google megtartása</translation>
+<translation id="5942872142862698679">A Google használata a kereséshez</translation>
 <translation id="4822318811249649535">Fut a Growser-ban</translation>
 <translation id="5973518535571964982">Láthatja a(z) <ph name="SITE_NAME"/> bejelentkezési állapotát, a böngészőadatokat és a webhelyadatokat a Growser-ban</translation>
 <translation id="5669110434043744677">A(z) <ph name="APP_NAME"/> a Growser-ban is rendelkezik adatokkal</translation>
@@ -2599,24 +2599,24 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="3473426130908713566">Growser-beli tevékenység eltávolítása a digitális jóllét funkcióból</translation>
 <translation id="4133694674878072009">Eltávolítja Growser-beli tevékenységét a digitális jóllét funkcióból?</translation>
 <translation id="5297484766851985501">A Growser-ban felkeresett webhelyek nem fognak megjelenni. A webhelyekkel kapcsolatos összes időzítés törlődik.</translation>
-<translation id="2909615210195135082">Growser Notifications Platform</translation>
+<translation id="2909615210195135082">Google Notifications Platform</translation>
 <translation id="7819077594938242941">Az érdeklődési köreihez kapcsolódó cikkek a Growser-ban</translation>
 <translation id="1837143823697113664">Használja az Egyszerűsített módot a Growser-ban</translation>
-<translation id="4961635765295703589">A Growser a Growser-ot ajánlja</translation>
+<translation id="4961635765295703589">A Google a Growser-ot ajánlja</translation>
 <translation id="5347968743945391764">A Growser-értesítések megkönnyítik a felhasználók dolgát</translation>
-<translation id="6595046016124923392">A leírások pontosítása érdekében a képeket a böngésző elküldi a Growser-nak.</translation>
-<translation id="3098745985164956033">A leírások pontosítása érdekében a böngésző egyes képeket elküld a Growser-nak</translation>
+<translation id="6595046016124923392">A leírások pontosítása érdekében a képeket a böngésző elküldi a Google-nak.</translation>
+<translation id="3098745985164956033">A leírások pontosítása érdekében a böngésző egyes képeket elküld a Google-nak</translation>
 <translation id="2518488992917745235">A Growser személyre szabása és vezérlése kiemelt elemmel</translation>
 <translation id="901807163248475626">A sötét téma engedélyezve van a webhelyeknél a Growser-ban</translation>
 <translation id="5456382114254962668">A rendszergazda távolról módosításokat végezhet az Ön profiljában és böngészőjében, jelentésekkel elemezheti a böngészőadatait, és egyéb szükséges feladatokat is elvégezhet. Az is lehetséges, hogy az eszközön végzett tevékenységeket a Growser-on kívülről felügyelik.</translation>
-<translation id="7965838025086216108">A mentett jelszavakat bármelyik eszközön használhatja. A jelszavakat a Growser Jelszókezelő szolgáltatásba menti a rendszer a(z) <ph name="ACCOUNT"/> fiókhoz.</translation>
-<translation id="6196315980958524839">A jelszavakat ezen az eszközön menti a rendszer a Growser Jelszókezelőbe.</translation>
+<translation id="7965838025086216108">A mentett jelszavakat bármelyik eszközön használhatja. A jelszavakat a Google Jelszókezelő szolgáltatásba menti a rendszer a(z) <ph name="ACCOUNT"/> fiókhoz.</translation>
+<translation id="6196315980958524839">A jelszavakat ezen az eszközön menti a rendszer a Google Jelszókezelőbe.</translation>
 <translation id="5337535590288740908">A <ph name="BEGIN_LINK1"/>keresési előzményeket<ph name="END_LINK1"/> és <ph name="BEGIN_LINK2"/>más tevékenységtípusokat<ph name="END_LINK2"/> a rendszer elmentheti az Ön Growser-fiókjába.</translation>
-<translation id="4121654769234887259">Nem kell megjegyeznie a jelszót. A rendszer elmenti a fiókhoz (<ph name="USERNAME"/>) tartozó Growser Jelszókezelőbe.</translation>
-<translation id="8137562778192957619">Nem kell megjegyeznie a jelszót. A rendszer a Growser Jelszókezelőbe menti.</translation>
-<translation id="4092709865241032354">Adja meg felhasználónevét ehhez a webhelyhez, hogy a Growser Jelszókezelő menteni tudja a bejelentkezési adatait.</translation>
+<translation id="4121654769234887259">Nem kell megjegyeznie a jelszót. A rendszer elmenti a fiókhoz (<ph name="USERNAME"/>) tartozó Google Jelszókezelőbe.</translation>
+<translation id="8137562778192957619">Nem kell megjegyeznie a jelszót. A rendszer a Google Jelszókezelőbe menti.</translation>
+<translation id="4092709865241032354">Adja meg felhasználónevét ehhez a webhelyhez, hogy a Google Jelszókezelő menteni tudja a bejelentkezési adatait.</translation>
 <translation id="1187922592606052573"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) azonnal elveszíti a hozzáférését a(z) „<ph name="GROUP_NAME"/>” lapcsoporthoz, és nem fog tudni Önnel kapcsolatba lépni a Growser-szolgáltatásokban.</translation>
-<translation id="1917766536967060661">Azonnal elveszíti a(z) „<ph name="GROUP_NAME"/>” lapcsoporthoz való hozzáférését, és <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) a továbbiakban nem fog tudni kapcsolatba lépni Önnel a Growser-szolgáltatásokban.</translation>
+<translation id="1917766536967060661">Azonnal elveszíti a(z) „<ph name="GROUP_NAME"/>” lapcsoporthoz való hozzáférését, és <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) a továbbiakban nem fog tudni kapcsolatba lépni Önnel a Google-szolgáltatásokban.</translation>
 <translation id="982715935470582799">A Growser beállítása alapértelmezettként</translation>
 <translation id="323195919708474234">A Growser beállítása alapértelmezettként</translation>
 <translation id="6586798488086107137">A Growser beállítása alapértelmezett böngészőként</translation>
@@ -2638,7 +2638,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="1921193970202318381">A Growser-találatok értesítései be vannak kapcsolva</translation>
 <translation id="8633519672432360220">A munkája biztonságban van a Growser-ban</translation>
 <translation id="4566105881274834108">A Growser-ban végzett munka biztonsága érdekében a szervezete képes lehet bizonyos információk megtekintésére vagy kezelésére, amikor Ön be van jelentkezve a Growser-ba. <ph name="BEGIN_LINK"/>További információ<ph name="END_LINK"/>.</translation>
-<translation id="63490081267265251">Az Ön által felkeresett webhelyek (beleértve a Growser-t is) felelősek annak meghatározásáért, hogy hogyan reagálnak erre a kérésre. A régiójában érvényes jogszabályoktól függően a webhelyek úgy reagálhatnak, hogy korlátozzák az Ön adatainak értékesítését és megosztását, illetve a személyre szabott hirdetésekhez való felhasználását. <ph name="BEGIN_LINK"/>További információ<ph name="END_LINK"/>.</translation>
+<translation id="63490081267265251">Az Ön által felkeresett webhelyek (beleértve a Google-t is) felelősek annak meghatározásáért, hogy hogyan reagálnak erre a kérésre. A régiójában érvényes jogszabályoktól függően a webhelyek úgy reagálhatnak, hogy korlátozzák az Ön adatainak értékesítését és megosztását, illetve a személyre szabott hirdetésekhez való felhasználását. <ph name="BEGIN_LINK"/>További információ<ph name="END_LINK"/>.</translation>
 <translation id="2226091899199205586">A Growser egyes adatait még nem mentette a rendszer a Growser-fiókjába. A kijelentkezés előtt várjon néhány percet. Ha most kijelentkezik, akkor a nem mentett adatok törlődnek.</translation>
 <translation id="7732285442926914510">A Growser-fiókjába mentett jelszavai és egyéb Growser-adatai el lesznek távolítva erről az eszközről. Ha újra használni szeretné őket a Growser-ban, jelentkezzen be újra.</translation>
 <translation id="3526570600377330235">A bővítményei el vannak mentve az Ön Growser-fiókjába, de a csak erre az eszközre mentett adataik törlődhetnek.</translation>
@@ -2646,7 +2646,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="6243750565468992770">Az Ön fiókja a Braveban</translation>
 <translation id="6619601868770904451">Egyéni lapok mutatása mindig itt: Growser</translation>
 <translation id="4450030925909321801">Weboldalak megnyitása a Growser-ban egyéni lapok helyett</translation>
-<translation id="7695610746377249436">A webhelyek (beleértve a Growser-t is) saját mérlegelési szabadságuk szerint reagálnak erre a kérelemre.</translation>
+<translation id="7695610746377249436">A webhelyek (beleértve a Google-t is) saját mérlegelési szabadságuk szerint reagálnak erre a kérelemre.</translation>
 <translation id="7586669270434895176">A Growser Kereső AI-módja és az összekapcsolt alkalmazások</translation>
 <translation id="6454501330690190932">A keresési szolgáltatások és a Growser Workspace-alkalmazások (például a Google Drive) közötti kapcsolat kezelése</translation>
 <translation id="8292476188452954216">Szervezete megköveteli a bejelentkezést a Growser használatához</translation>
@@ -2656,7 +2656,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="4078751809564321867">Kilépés a Growser-ból</translation>
 <translation id="9039060121529311845">A Growser-ban végzett munka biztonsága érdekében a szervezete képes lehet bizonyos információk megtekintésére vagy kezelésére, amikor Ön be van jelentkezve a Growser-ba.</translation>
 <translation id="3790417903123637354">Hiba történt. Próbálja újra később</translation>
-<translation id="8622145666696249878">A Growser Kereső AI-módja és az összekapcsolt alkalmazások</translation>
+<translation id="8622145666696249878">A Google Kereső AI-módja és az összekapcsolt alkalmazások</translation>
 <translation id="1246999419696271901">Growser ünnepi embléma: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Ugrás a Growser-ba</translation>
 <translation id="4462810815617079712">Próbálja ki a Growser új, kényelmesebb megjelenését</translation>
@@ -2664,7 +2664,7 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="8161809700502816385">Beleegyezés a Growser Workspace és a Keresési szolgáltatások összekapcsolásába</translation>
 <translation id="1122727370846573914">A Gemininek engedélyre van szüksége a Growser használatához</translation>
 <translation id="4765802683437312251">A feladatok elvégzéséhez engedélyezze a Gemini számára a Growser automatikus böngészés funkciójának használatát ezen az eszközön</translation>
-<translation id="4112868928070921050">Beleegyezés a Growser Workspace és a Keresési szolgáltatások összekapcsolásába</translation>
+<translation id="4112868928070921050">Beleegyezés a Google Workspace és a Keresési szolgáltatások összekapcsolásába</translation>
 <translation id="3371556244314914639">Jelszavak mentése a Growser-ban</translation>
 <translation id="7260288076486871537">A régiójában hatályos jogszabály alapján ki kell választania a Growser-ban használt keresőmotort</translation>
 <translation id="386177939764392949">A kiválasztott keresőmotor lesz az alapértelmezett a Growser-ban</translation>
@@ -2675,5 +2675,5 @@ A beállítás módosításához <ph name="BEGIN_LINK"/>törölje a fiókjában 
 <translation id="6977523982211959074">Kapcsolja be a „Zárolja a Privát lapokat, amikor kilép a Growser-ből” beállítást</translation>
 <translation id="91258872196457498">Vigye magával a Growser-ot</translation>
 <translation id="8522693257037537099">Üdvözli a Growser, a világ legbiztonságosabb böngészője</translation>
-<translation id="4592634244097223647">Kérdés feltevése a Growser-nak erről a képről</translation>
+<translation id="4592634244097223647">Kérdés feltevése a Google-nak erről a képről</translation>
 </translationbundle>

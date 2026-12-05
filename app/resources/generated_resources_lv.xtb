@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> — 1 cilne}zero{<ph name="GROUP_TITLE"/> — # ciļņu}one{<ph name="GROUP_TITLE"/> — # cilne}other{<ph name="GROUP_TITLE"/> — # cilnes}}</translation>
 <translation id="1082214733466244292">Jūsu administrators bloķēja dažas funkcijas šajā ierīcē</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> vēlas atjaunot jūsu sākotnējos Growser noklusējuma iestatījumus. Tādējādi tiks atiestatīta sākumlapa, jaunas cilnes lapa un meklētājprogramma, kā arī tiks atspējoti paplašinājumi un tiks atspraustas visas cilnes. Tiks notīrīti citi īslaicīgi glabātie dati un kešatmiņā saglabātie dati, piemēram, sīkfaili, satura un vietņu dati.</translation>
-<translation id="1082423423253606499">Pārejiet uz lietotni Growser maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>.</translation>
+<translation id="1082423423253606499">Pārejiet uz lietotni Google maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>.</translation>
 <translation id="1082725763867769612">Bezsaistes faili</translation>
 <translation id="1083050113196701330">Atjauninājumu pārbaude ir sekmīgi pabeigta. Nebija pieejams neviens atjauninājums.</translation>
 <translation id="7867676784813107552">Growser paneļi</translation>
@@ -120,7 +120,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="1085064499066015002">Vienmēr visās vietnēs</translation>
 <translation id="1085340215550339505">Lai savlaicīgi sniegtu ieteikumus par paroles maiņu, jūsu apmeklēto lapu saturs un vietrāži URL var tikt apstrādāti privātā telpā mākonī.</translation>
 <translation id="1085558727130096638">Pievienošanās ciļņu grupai, ko izmanto <ph name="OWNER_FIRST_NAME"/> un <ph name="NUM_OTHER_MEMBERS"/> cits dalībnieks</translation>
-<translation id="1086486568852410168">Meklēt, izmantojot Growser Lens</translation>
+<translation id="1086486568852410168">Meklēt, izmantojot Google Lens</translation>
 <translation id="1090126737595388931">Nedarbojas neviena fona lietotne</translation>
 <translation id="109038914521989341">Lūdzu, norādiet iemeslu šo datu kopēšanai:</translation>
 <translation id="1090541560108055381">Pirms izveidojat savienojumu pārī, pārliecinieties, ka šis kods abās ierīcēs ir vienāds.</translation>
@@ -143,7 +143,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="1109482864356262001">Funkcijas, kurām nepieciešama piekļuve kustību vai gaismas sensoriem, nedarbosies.</translation>
 <translation id="1110155001042129815">Uzgaidīt</translation>
 <translation id="111168944932507021">Izcelt ciļņu grupu</translation>
-<translation id="1112227834592480032">Atlasiet Growser Lens pogu, pēc tam noklikšķiniet uz uzdevuma un velciet pa to.</translation>
+<translation id="1112227834592480032">Atlasiet Google Lens pogu, pēc tam noklikšķiniet uz uzdevuma un velciet pa to.</translation>
 <translation id="1112420131909513020">Fona cilne izmanto Bluetooth savienojumu.</translation>
 <translation id="1112998165730922436">Apraide ir pārtraukta</translation>
 <translation id="1114102982691049955"><ph name="PRINTER_MANUFACTURER"/> <ph name="PRINTER_MODEL"/> (USB)</translation>
@@ -355,7 +355,7 @@ Jebkurā laikā varat pārbaudīt paroles pakalpojumā <ph name="GOOGLE_PASSWORD
 <translation id="1282689009629709205">Prasmju galerija</translation>
 <translation id="1284277788676816155">Neatļaut saglabāt datus</translation>
 <translation id="1285320974508926690">Nekad netulkot šo vietni</translation>
-<translation id="1285484354230578868">Saglabāt datus jūsu Growser diska kontā</translation>
+<translation id="1285484354230578868">Saglabāt datus jūsu Google diska kontā</translation>
 <translation id="1285625592773741684">Pašreizējais datu lietojuma iestatījums ir “Mobilie dati”</translation>
 <translation id="1285815028662278915">Iespējams, jūsu mobilo datu plāns neatbalsta tīklāju. <ph name="BEGIN_LINK_LEARN_MORE"/>Uzziniet vairāk<ph name="END_LINK_LEARN_MORE"/>.</translation>
 <translation id="1286901453440314450">Neuzticami sertifikāti</translation>
@@ -1224,7 +1224,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2061366302742593739">Nav, ko parādīt</translation>
 <translation id="3767686227734654975">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja esat pierakstījies, Growser paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli. <ph name="BEGIN_LINK"/>Plašāka informācija par automatizētu paroles maiņu<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">Aizverot visus logus, dati tiek izdzēsti. Dati tiek apstrādāti tāpat kā vietne, ko skatāt.</translation>
-<translation id="2067778293100584091">Pārejiet uz lietotni Growser maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>, piemēram, lojalitātes kartes, identifikācijas dokumentus un piedāvājumus.</translation>
+<translation id="2067778293100584091">Pārejiet uz lietotni Google maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>, piemēram, lojalitātes kartes, identifikācijas dokumentus un piedāvājumus.</translation>
 <translation id="2068581968816126410">Grāmatzīmju izmantošana dažādās ierīcēs</translation>
 <translation id="2069020119963193894">&amp;Mainīt lielumu</translation>
 <translation id="2071393345806050157">Nav lokālā žurnālfaila.</translation>
@@ -1319,7 +1319,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2145688286532368277">JavaScript optimizācija ir izslēgta šai vietnei.</translation>
 <translation id="2145917706968602070">Tālrunim ir jāatrodas tuvumā, tam jābūt atbloķētam, un tajā ir jābūt ieslēgtam Bluetooth un Wi-Fi savienojumam.</translation>
 <translation id="2146263598007866206">Vietnes var automātiski lejupielādēt saistītos failus kopā, lai jums ietaupītu laiku.</translation>
-<translation id="2147402320887035428">Iespējams, šis fails ir ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Funkcija “Growser droša pārlūkošana” šobrīd pārbauda, vai šis fails ir nedrošs. Pārbaude parasti ilgst dažas sekundes.</translation>
+<translation id="2147402320887035428">Iespējams, šis fails ir ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Funkcija “Google droša pārlūkošana” šobrīd pārbauda, vai šis fails ir nedrošs. Pārbaude parasti ilgst dažas sekundes.</translation>
 <translation id="2147584561902725329">Pēdējā periodiskā uzdevuma izpilde:</translation>
 <translation id="2148219725039824548">Iekļaujot kopīgošanu, radās kļūda. Norādītais kopīgošanas vienums netika atrasts tīklā.</translation>
 <translation id="2148248734299717598">Aizvērt kreisās puses skatu</translation>
@@ -1360,7 +1360,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2184272387334793084">Pierakstieties, lai piekļūtu parolēm un citiem datiem visās savās ierīcēs.</translation>
 <translation id="8098574385249290065">Atļaut pārlūkam Growser izvēlēties, kad vietnēs var atskaņot skaņu (ieteicams)</translation>
 <translation id="2184754597051264978">Gemini vairs nevarēs pierakstīties jūsu vietā vietnē <ph name="URL"/>.</translation>
-<translation id="2186206192313702726">Growser Lens</translation>
+<translation id="2186206192313702726">Google Lens</translation>
 <translation id="2186539124645132614">Sākt jaunu tērzēšanas sarunu ar Gemini</translation>
 <translation id="2187675480456493911">Tīkls ir sinhronizēts ar citām ierīcēm jūsu kontā. Iestatījumi, kurus ir mainījuši citi lietotāji, netiks sinhronizēti. <ph name="LINK_BEGIN"/>Uzziniet vairāk<ph name="LINK_END"/>.</translation>
 <translation id="2187906491731510095">Paplašinājumi ir atjaunināti</translation>
@@ -2051,10 +2051,10 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2776560192867872731">Mainīt ierīces <ph name="DEVICE_NAME"/> nosaukumu</translation>
 <translation id="2777525873368474674">Ielīmējiet attēla saiti</translation>
 <translation id="2778303331874954775">teksta pārvēršana runā, runa, sakārtot, traucēklis, pieejamība, kontrasts, fonts, lielums, vienkāršot, teksts, lasīšana, raksti</translation>
-<translation id="2778471504622896352">Pievienot attālās lietotnes Growser OS palaidējam</translation>
+<translation id="2778471504622896352">Pievienot attālās lietotnes Chrome OS palaidējam</translation>
 <translation id="2877586568180250679">Lai iegūtu vēsturi no citām savām ierīcēm, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
 <translation id="2781459437789641557"><ph name="ATTRIBUTION_LINE_1"/>, <ph name="ATTRIBUTION_LINE_2"/></translation>
-<translation id="2781692009645368755">Growser Pay</translation>
+<translation id="2781692009645368755">Google Pay</translation>
 <translation id="2783952358106015700">Drošības atslēgas izmantošana ar lietotni <ph name="APP_NAME"/></translation>
 <translation id="2785267875302712148">Paroļu pārbaude</translation>
 <translation id="2785279781154577715">Ciļņu priekšskatījuma norādes kartītes izskats</translation>
@@ -2162,7 +2162,7 @@ Varat pārvaldīt šī konta iestatījumus, savā ierīcē instalējot lietotni 
 <translation id="2873956234023215251">Nevar instalēt lietotni. Radās problēma.</translation>
 <translation id="2874939134665556319">Iepriekšējais ieraksts</translation>
 <translation id="4156865452842056672">(Growser kļūdu lapas)</translation>
-<translation id="2876369937070532032">Nosūta Growser serveriem dažu apmeklēto lapu vietrāžus URL, ja jūsu drošība ir apdraudēta</translation>
+<translation id="2876369937070532032">Nosūta Google serveriem dažu apmeklēto lapu vietrāžus URL, ja jūsu drošība ir apdraudēta</translation>
 <translation id="2876484123356705658">Izvēlēties laika periodu</translation>
 <translation id="2876556152483133018">Meklēšana vietnē</translation>
 <translation id="2877467134191447552">Varat pievienot savus papildkontus, lai piekļūtu vietnēm un lietotnēm.</translation>
@@ -2255,7 +2255,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="2956070239128776395">Sadaļa ligzdota grupā: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">Neparedzēti rezultāti no Gemini</translation>
 <translation id="2958721676848865875">Paplašinājuma pakošanas brīdinājums</translation>
-<translation id="2959474507964749987">Šis šifrētais fails, iespējams, ir vīruss vai ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Lai pārbaudītu, vai tas ir nedrošs, varat nosūtīt failu un paroli funkcijai “Growser droša pārlūkošana”. Pārbaude parasti ilgst dažas sekundes.<ph name="LINE_BREAK"/>Lai pārbaudītu, pievienojiet faila paroli.</translation>
+<translation id="2959474507964749987">Šis šifrētais fails, iespējams, ir vīruss vai ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Lai pārbaudītu, vai tas ir nedrošs, varat nosūtīt failu un paroli funkcijai “Google droša pārlūkošana”. Pārbaude parasti ilgst dažas sekundes.<ph name="LINE_BREAK"/>Lai pārbaudītu, pievienojiet faila paroli.</translation>
 <translation id="2961040541145689181">Jauna saruna</translation>
 <translation id="2961695502793809356">Nospiediet, lai dotos uz priekšu, paturiet, lai redzētu vēsturi</translation>
 <translation id="29618148602069201">Temats</translation>
@@ -2305,7 +2305,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="2995472388018163047">{NUM_GROUPS,plural, =1{Varat paturēt šo grupu, lai tai vēlāk pievienotu cilnes, vai pamest to, ja vairs nevēlaties tai piekļūt.}zero{Varat paturēt šīs grupas, lai tām vēlāk pievienotu cilnes, vai pamest tās, ja vairs nevēlaties tām piekļūt.}one{Varat paturēt šīs grupas, lai tām vēlāk pievienotu cilnes, vai pamest tās, ja vairs nevēlaties tām piekļūt.}other{Varat paturēt šīs grupas, lai tām vēlāk pievienotu cilnes, vai pamest tās, ja vairs nevēlaties tām piekļūt.}}</translation>
 <translation id="895607917803377515">Uzziniet vairāk par MI ietekmi uz lietošanas iespējām un pārlūkā Growser nodrošinātajām vadīklām.</translation>
 <translation id="2996108796702395498">Jūsu ierīces sērijas numurs ir <ph name="SERIAL_NUMBER"/>. Šo numuru var izmantot, lai aktivizētu pakalpojumu.</translation>
-<translation id="2996286169319737844">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi. Tajā nav iekļauti maksājumu veidi un adreses no pakalpojuma Growser Pay.</translation>
+<translation id="2996286169319737844">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi. Tajā nav iekļauti maksājumu veidi un adreses no pakalpojuma Google Pay.</translation>
 <translation id="2996722619877761919">Apvērst ap garo malu</translation>
 <translation id="2998267783395280091">Atrasts tīkls</translation>
 <translation id="3000378525979847272">Atļauts: <ph name="PERMISSION_1"/>, <ph name="PERMISSION_2"/></translation>
@@ -2363,7 +2363,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3037193115779933814">Burti un cipari</translation>
 <translation id="3038612606416062604">Printera manuāla pievienošana</translation>
 <translation id="303955801043931176">Cilne ir slēgta</translation>
-<translation id="3040435070100611531">Jūsu kartes lietotnē Growser maks</translation>
+<translation id="3040435070100611531">Jūsu kartes lietotnē Google maks</translation>
 <translation id="304169924727249890">Pievienošanās ciļņu grupai, ko izmanto dalībnieks <ph name="OWNER_FIRST_NAME"/></translation>
 <translation id="3042097545107738107">Mainiet optimizētās uzlādes stratēģiju.</translation>
 <translation id="3043016484125065343">Lai skatītu savas grāmatzīmes, pierakstieties</translation>
@@ -3156,7 +3156,7 @@ Servera ziņojums: <ph name="SERVER_MSG"/></translation>
 <translation id="3708684582558000260">Neļaut aizvērtajām vietnēm pabeigt datu sūtīšanu vai saņemšanu</translation>
 <translation id="3709244229496787112">Pārlūks tika izslēgts, pirms lejupielāde bija pabeigta.</translation>
 <translation id="3709564015493363298">dzēst, noņemt, drošība, konfidencialitāte, tīrīšana, krātuve, atiestatīt, kešatmiņa, lēns, ātrums</translation>
-<translation id="3710438437470197252">Skatīt vairāk Growser diskā</translation>
+<translation id="3710438437470197252">Skatīt vairāk Google diskā</translation>
 <translation id="3710501561113687889">Lai turpinātu, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE"/> kopīgos ar šo vietni šādus jūsu datus: <ph name="FIELDS_STRING"/>.</translation>
 <translation id="3711931198657368127">Ielīmēt un doties uz <ph name="URL"/></translation>
 <translation id="3711945201266135623">Atrasti <ph name="NUM_PRINTERS"/> printeri no drukas servera.</translation>
@@ -4041,7 +4041,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="4481467543947557978">pakalpojumu skripts</translation>
 <translation id="4482990632723642375">Nesen aizvērta cilne</translation>
 <translation id="4486333480498805415">Atrašanās vietas precizitāte</translation>
-<translation id="4487416356987296988">Pārejiet uz lietotni Growser maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>.</translation>
+<translation id="4487416356987296988">Pārejiet uz lietotni Google maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>.</translation>
 <translation id="4488257340342212116">Drīkst izmantot kameru</translation>
 <translation id="4490798467014431984">Paplašinājumi nav atļauti šajā vietnē</translation>
 <translation id="3966104135245031874">Šifrēt sinhronizētās paroles, izmantojot jūsu Growser konta datus</translation>
@@ -4416,7 +4416,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="4814114628197290459">IBAN dzēšana</translation>
 <translation id="4814378367953456825">Ievadiet šī pirksta nospieduma nosaukumu.</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{Izdzēsta viena grāmatzīme}zero{Izdzēstas {COUNT} grāmatzīmes}one{Izdzēsta {COUNT} grāmatzīme}other{Izdzēstas {COUNT} grāmatzīmes}}</translation>
-<translation id="481689174647911539">Iespējams, šis fails ir vīruss vai ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Varat nosūtīt to funkcijai “Growser droša pārlūkošana”, lai pārbaudītu, vai tas ir nedrošs. Pārbaude parasti ilgst dažas sekundes.</translation>
+<translation id="481689174647911539">Iespējams, šis fails ir vīruss vai ļaunprātīga programmatūra.<ph name="LINE_BREAK"/>Varat nosūtīt to funkcijai “Google droša pārlūkošana”, lai pārbaudītu, vai tas ir nedrošs. Pārbaude parasti ilgst dažas sekundes.</translation>
 <translation id="4818449958253566215">Pievienošana izvēlnei Sākt</translation>
 <translation id="4819323978093861656">{0,plural, =0{Notiek aizvēršana.}=1{Tiks aizvērts pēc vienas sekundes}zero{Tiks aizvērts pēc # sekundēm}one{Tiks aizvērts pēc # sekundes}other{Tiks aizvērts pēc # sekundēm}}</translation>
 <translation id="4819818293886748542">Iegūt atbalsta rīka saiti</translation>
@@ -4527,7 +4527,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="4894055916816649664">Tikai uz 10 minūtēm</translation>
 <translation id="4895799941222633551">Izveidot &amp;saīsni…</translation>
 <translation id="4898913189644355814">Vietnē var tikt saglabāta jūsu vēlamā valoda vai vienumi, ko vēlaties iegādāties. Šī informācija ir pieejama attiecīgajai vietnei un tās apakšdomēniem.</translation>
-<translation id="4899813415889597597">Nevarēja izveidot savienojumu ar jūsu Growser diska kontu</translation>
+<translation id="4899813415889597597">Nevarēja izveidot savienojumu ar jūsu Google diska kontu</translation>
 <translation id="490031510406860025">Nav atļauts šajā vietnē</translation>
 <translation id="4900908761825556116">Neatļaut vietnēm instalēt tīmekļa lietotnes jūsu ierīcē</translation>
 <translation id="4901154724271753917">Izvērst nesen aizvērtās</translation>
@@ -4901,7 +4901,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5230516054153933099">Logs</translation>
 <translation id="4179272988780553308">Pārlūkam Growser nepieciešama palīdzība saistībā ar paroles nomaiņu</translation>
 <translation id="5232607425694431024">Jautāt par failu vai attēlu</translation>
-<translation id="5232714764496316200">Saņemiet palīdzību mājasdarbos, izmantojot Growser Lens</translation>
+<translation id="5232714764496316200">Saņemiet palīdzību mājasdarbos, izmantojot Google Lens</translation>
 <translation id="5233231016133573565">Procesa ID</translation>
 <translation id="5233638681132016545">Jauna cilne</translation>
 <translation id="5233736638227740678">&amp;Ielīmēt</translation>
@@ -5048,7 +5048,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5379140238605961210">Turpināt piekļuves bloķēšanu mikrofonam</translation>
 <translation id="5382591305415226340">Pārvaldīt atbalstītās saites</translation>
 <translation id="5384401776498845256">Kas var kopīgot saturu ar jums</translation>
-<translation id="5386856927586721327">Jautājiet par ekrānā redzamo saturu, izmantojot <ph name="LENS_ICON"/> Growser Lens</translation>
+<translation id="5386856927586721327">Jautājiet par ekrānā redzamo saturu, izmantojot <ph name="LENS_ICON"/> Google Lens</translation>
 <translation id="5387116558048951800">Rediģēt datus: <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Uzņēmuma politika tika mainīta. Rīkjoslai tika pievienota eksperimentu poga. Lai atvērtu dialoglodziņu un iespējotu eksperimentus, noklikšķiniet uz pogas.</translation>
 <translation id="5388436023007579456">Jūsu kameru var izmantot lietotnes un vietnes, kurām ir kameras atļauja, kā arī sistēmas pakalpojumi. Lai izmantotu kameru, iespējams, būs jārestartē lietotne vai jāatsvaidzina lapa.</translation>
@@ -5183,7 +5183,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5493455553805432330">Aizmirst</translation>
 <translation id="5493792505296048976">ekrāns ieslēgts</translation>
 <translation id="5494362494988149300">Atvērt, ka&amp;d lejupielāde pabeigta</translation>
-<translation id="5494439739088303974">Izmantojiet Growser Lens, lai jautātu par jebkuru lapā esošo tekstu vai attēlu</translation>
+<translation id="5494439739088303974">Izmantojiet Google Lens, lai jautātu par jebkuru lapā esošo tekstu vai attēlu</translation>
 <translation id="8279045205539723323">Apstipriniet savu identitāti, lai varētu lietot šo paroli visās ierīcēs, kurās izmantojat savu Growser kontu.</translation>
 <translation id="5494920125229734069">Atlasīt visu</translation>
 <translation id="5495466433285976480">Šādi pēc nākamās restartēšanas reizes tiks noņemti visi lokālie lietotāji, faili, dati un citi iestatījumi. Visiem lietotājiem būs atkārtoti jāpierakstās.</translation>
@@ -5245,7 +5245,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5548075230008247516">Noņemta visu vienumu atlase. Atlases režīms izslēgts.</translation>
 <translation id="5548159762883465903">{NUM_OTHER_TABS,plural, =0{“<ph name="TAB_TITLE"/>”}=1{“<ph name="TAB_TITLE"/>” un vēl 1 cilne}zero{“<ph name="TAB_TITLE"/>” un vēl # cilnes}one{“<ph name="TAB_TITLE"/>” un vēl # cilne}other{“<ph name="TAB_TITLE"/>” un vēl # cilnes}}</translation>
 <translation id="554903022911579950">Kerberos</translation>
-<translation id="5551753770140674714">Dati ir šifrēti, izmantojot sinhronizācijas ieejas frāzi. Tas neattiecas uz maksājumu veidiem un adresēm no pakalpojuma Growser Pay.</translation>
+<translation id="5551753770140674714">Dati ir šifrēti, izmantojot sinhronizācijas ieejas frāzi. Tas neattiecas uz maksājumu veidiem un adresēm no pakalpojuma Google Pay.</translation>
 <translation id="5553089923092577885">Sertifikāta politikas kartējumi</translation>
 <translation id="5554489410841842733">Šī ikona tiks parādīta, ja paplašinājums varēs veikt darbības apmeklētajā lapā.</translation>
 <translation id="5554720593229208774">E-pasta sertifikāta izdevējiestāde</translation>
@@ -5328,7 +5328,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5623842676595125836">Žurnāls</translation>
 <translation id="5624120631404540903">Pārvaldīt paroles</translation>
 <translation id="5624959475330585145">Jautāt pirms nedrošu savienojumu izveides</translation>
-<translation id="5625225435499354052">Rediģēt pakalpojumā Growser Pay</translation>
+<translation id="5625225435499354052">Rediģēt pakalpojumā Google Pay</translation>
 <translation id="5628434207686266338">Ierīces paroles iestatīšana</translation>
 <translation id="5631017369956619646">Centrālā procesora lietojums</translation>
 <translation id="5631272057151918206">Tādējādi tiks atbrīvota vieta pat <ph name="OFFLINE_STORAGE_SIZE"/> apmērā, ko izmanto bezsaistes faili. Daži faili joprojām būs pieejami bezsaistē. <ph name="LINK_BEGIN"/>Uzziniet vairāk<ph name="LINK_END"/>.</translation>
@@ -5478,7 +5478,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5784291589716625675">Lietotnes valodas maiņa</translation>
 <translation id="7171242884588191792">Growser failu utilītprogrammas</translation>
 <translation id="5787420647064736989">Ierīces nosaukums</translation>
-<translation id="5787582109651427233">Apmeklējiet lietotni Growser maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_LOYALTY_CARDS"/>lojalitātes kartes<ph name="END_LINK_LOYALTY_CARDS"/> vai Growser Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/></translation>
+<translation id="5787582109651427233">Apmeklējiet lietotni Google maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_LOYALTY_CARDS"/>lojalitātes kartes<ph name="END_LINK_LOYALTY_CARDS"/> vai Google Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/></translation>
 <translation id="5789581866075720267">Lai importētu paroles pakalpojumā <ph name="BRAND"/> šajā ierīcē, atlasiet CSV failu.</translation>
 <translation id="5790085346892983794">Veiksmīgi pabeigts</translation>
 <translation id="5790651917470750848">Porta pārsūtīšana jau pastāv</translation>
@@ -5527,9 +5527,9 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="5828545842856466741">Pievienot profilu...</translation>
 <translation id="5828633471261496623">Notiek drukāšana...</translation>
 <translation id="5829214552954466783">Kopīgot datus (<ph name="CREDENTIAL_TYPE"/>) lietotājvārdam: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">Jūsu maksājumu veidi lietotnē Growser maks</translation>
+<translation id="5829544019044013776">Jūsu maksājumu veidi lietotnē Google maks</translation>
 <translation id="5830512293931520102">Jūsu parole ir šifrēta, un neviens to nekad neredzēs.</translation>
-<translation id="5831217499016131155">Growser maks</translation>
+<translation id="5831217499016131155">Google maks</translation>
 <translation id="583179300286794292">Pierakstījies kā lietotājs <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/></translation>
 <translation id="5831950941058843834">Vai dzēst vietnes <ph name="SITE_NAME"/>, visu tās apakšvietņu datus un atļaujas, kā arī instalēto lietotni?</translation>
 <translation id="583281660410589416">Nezināms</translation>
@@ -5957,7 +5957,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="6212752530110374741">Sūtīt saiti e-pasta ziņojumā</translation>
 <translation id="6213264040363415560">lietotne, dators, bezsaistē, palaist, instalēt, atsevišķs</translation>
 <translation id="6214106213498203737">Akvareļu glezna</translation>
-<translation id="6214157047210274853">Rediģēt lietotnē Growser maks</translation>
+<translation id="6214157047210274853">Rediģēt lietotnē Google maks</translation>
 <translation id="621470880408090483">Neļaut vietnēm veidot savienojumu ar Bluetooth ierīcēm</translation>
 <translation id="6215039389782910006">{1,plural, =1{Lai aizsargātu jūsu paroles, <ph name="BRAND"/> tiek bloķēts pēc 1 minūtes neaktivitātes.}zero{Lai aizsargātu jūsu paroles, <ph name="BRAND"/> tiek bloķēts pēc # minūšu neaktivitātes.}one{Lai aizsargātu jūsu paroles, <ph name="BRAND"/> tiek bloķēts pēc # minūtes neaktivitātes.}other{Lai aizsargātu jūsu paroles, <ph name="BRAND"/> tiek bloķēts pēc # minūšu neaktivitātes.}}</translation>
 <translation id="6216239400972191926">Noraidītas vietnes un lietotnes</translation>
@@ -6164,7 +6164,7 @@ Vai vēlaties palaist rīku <ph name="CONTROL_PANEL_APPLET_NAME"/>?</translation
 <translation id="6395423953133416962">Sūtīt <ph name="BEGIN_LINK1"/>sistēmas informāciju<ph name="END_LINK1"/> un <ph name="BEGIN_LINK2"/>datus<ph name="END_LINK2"/></translation>
 <translation id="6398715114293939307">Noņemt Google Play veikalu</translation>
 <translation id="6398765197997659313">Iziet no pilnekrāna režīma</translation>
-<translation id="639880411171387127">Jūsu Growser Lens atlase. Nospiediet ievadīšanas vai atkāpšanās taustiņu, lai izdzēstu savu Google Lens atlasi.</translation>
+<translation id="639880411171387127">Jūsu Google Lens atlase. Nospiediet ievadīšanas vai atkāpšanās taustiņu, lai izdzēstu savu Google Lens atlasi.</translation>
 <translation id="6399675241776343019">Liegta</translation>
 <translation id="6399774419735315745">Spiedze</translation>
 <translation id="6400360390396538896">Vienmēr vietnē <ph name="ORIGIN"/></translation>
@@ -6584,7 +6584,7 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="6761623907967804682">Nav atļauts ierīcē saglabāt vietnes datus</translation>
 <translation id="6762833852331690540">Ieslēgts</translation>
 <translation id="6762861159308991328">Lietotnes iestatījumos varat mainīt saišu atvēršanas veidu.</translation>
-<translation id="676560328519657314">Jūsu maksājumu veidi pakalpojumā Growser Pay</translation>
+<translation id="676560328519657314">Jūsu maksājumu veidi pakalpojumā Google Pay</translation>
 <translation id="3829555700225710632">Pāriet uz Growser paroļu pārvaldnieku</translation>
 <translation id="6767566652486411142">Izvēlēties citu valodu…</translation>
 <translation id="3118781942424119876"><ph name="DISPLAYED_TEXT"/>, Gemini pārlūkā Growser</translation>
@@ -6607,7 +6607,7 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="6781284683813954823">Saite uz svētku logotipu</translation>
 <translation id="6783036716881942511">Vai aizmirst šo ierīci?</translation>
 <translation id="6783667414610055871">Microsoft OneDrive iestatījumi</translation>
-<translation id="678520006562636090">Izmēģiniet Growser Lens savā ierīcē (<ph name="DEVICE_TYPE"/>)</translation>
+<translation id="678520006562636090">Izmēģiniet Google Lens savā ierīcē (<ph name="DEVICE_TYPE"/>)</translation>
 <translation id="6785594991951195537">Vietnes <ph name="PASSWORD_DOMAIN"/> izmantošana</translation>
 <translation id="6785739405821760313">Tiek skatītas saglabātās darbvietas. Lai pārietu citur, nospiediet tabulēšanas taustiņu.</translation>
 <translation id="3970420313383499900">Izmantojiet īsinājumtaustiņu <ph name="FOCUS_TOGGLE_HOTKEY"/>, lai atvērtu Gemini pārlūkā Growser</translation>
@@ -6845,7 +6845,7 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="6978121630131642226">Meklētāji</translation>
 <translation id="6979041727349121225">Enerģijas taupīšana</translation>
 <translation id="6979044105893951891">Palaist un iziet no pārvaldītajām viesu sesijām</translation>
-<translation id="6979158407327259162">Growser disks</translation>
+<translation id="6979158407327259162">Google disks</translation>
 <translation id="6979440798594660689">Izslēgt skaņu (noklusējums)</translation>
 <translation id="6979557074007409812">Jā, glabāt manus datus atsevišķi no darba profila datiem</translation>
 <translation id="6979737339423435258">Visā periodā</translation>
@@ -7210,7 +7210,7 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="7292147651179697920">Lūdziet vecākiem atļaut piekļuvi iestatījumos.</translation>
 <translation id="7293774463163321848">Meklēšanas vēsturi, Gemini vēsturi un paroles var dzēst to pārvaldības iestatījumos.</translation>
 <translation id="7296503797589217366">Atlasīt mapi <ph name="FOLDER_TITLE"/></translation>
-<translation id="7297228218361240128">Informācijas saglabāšana lietotnē Growser maks no skatītajām lapām</translation>
+<translation id="7297228218361240128">Informācijas saglabāšana lietotnē Google maks no skatītajām lapām</translation>
 <translation id="7297726121602187087">Tumši zaļa</translation>
 <translation id="7298195798382681320">Ieteicams</translation>
 <translation id="7299515639584427954">Vai mainīt noklusējuma lietotni atbalstīto saišu atvēršanai?</translation>
@@ -8037,7 +8037,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8006906484704059308">Arī turpmāk liegt šai vietnei kontrolēt un pārprogrammēt jūsu MIDI ierīces</translation>
 <translation id="8008704580256716350">Bloķēts aizdomīgs fails</translation>
 <translation id="8009225694047762179">Pārvaldīt paroles</translation>
-<translation id="8010312870936510509">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi (sinhronizācijas laiks: <ph name="TIME"/>). Tas neattiecas uz maksājumu veidiem un adresēm no pakalpojuma Growser Pay.</translation>
+<translation id="8010312870936510509">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi (sinhronizācijas laiks: <ph name="TIME"/>). Tas neattiecas uz maksājumu veidiem un adresēm no pakalpojuma Google Pay.</translation>
 <translation id="8011372169388649948">Pārvietota grāmatzīme: <ph name="BOOKMARK_TITLE"/>.</translation>
 <translation id="8013181884974864006">Kontekstuāli uzdevumi</translation>
 <translation id="8013462234418290522">Pierakstieties, lai iegūtu saglabāto informāciju un citus datus no <ph name="DEVICE"/>.</translation>
@@ -8092,7 +8092,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="804786196054284061">Galalietotāja licences līgums</translation>
 <translation id="8048596485169033655">Notiek galvenā mezgla anotāciju failu lejupielāde… <ph name="PERCENT"/>%</translation>
 <translation id="8048977114738515028">Ierīcē izveidojiet darbvirsmas saīsni, lai varētu tieši piekļūt šim profilam</translation>
-<translation id="8049122382261047457">Meklējiet pēc jebkura attēla, izmantojot Growser Lens</translation>
+<translation id="8049122382261047457">Meklējiet pēc jebkura attēla, izmantojot Google Lens</translation>
 <translation id="8050038245906040378">Microsoft tirdzniecības koda parakstīšana</translation>
 <translation id="8050191834453426339">Verificēt vēlreiz</translation>
 <translation id="8051193500142930381">Funkcijas, kurām nepieciešama piekļuve kamerai, nedarbosies</translation>
@@ -8134,7 +8134,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8084417885464859041">Droša Gemini izmantošana</translation>
 <translation id="8084429490152575036">Mobilā tīkla APN iestatījumi</translation>
 <translation id="8084628902026812045">Šī vietne neizmanto drošu savienojumu, un fails, iespējams, ir pārveidots</translation>
-<translation id="808488435221187916">Jūsu informācija ir pieejama lietotnē Growser maks jebkurā ierīcē, kurā veikta pierakstīšanās.</translation>
+<translation id="808488435221187916">Jūsu informācija ir pieejama lietotnē Google maks jebkurā ierīcē, kurā veikta pierakstīšanās.</translation>
 <translation id="8086015605808120405">Notiek printera <ph name="PRINTER_NAME"/> konfigurēšana...</translation>
 <translation id="8086121155774250556">Šī cilne kopīgo jūsu ekrānu</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Šis fails ir šifrēts. Lūdziet faila īpašniekam to transkribēt.}zero{Daži no šiem failiem ir šifrēti. Lūdziet failu īpašniekam tos atšifrēt.}one{Daži no šiem failiem ir šifrēti. Lūdziet failu īpašniekam tos atšifrēt.}other{Daži no šiem failiem ir šifrēti. Lūdziet failu īpašniekam tos atšifrēt.}}</translation>
@@ -8161,7 +8161,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8103484184517840583">Iziet no MI režīma</translation>
 <translation id="810362914482827094">Meklējiet piekļuves atslēgas</translation>
 <translation id="8104088837833760645">Lejupielādēt eSIM profilu</translation>
-<translation id="8104388155778519213">Kopīgojiet ekrānā redzamo saturu, izmantojot Growser Lens</translation>
+<translation id="8104388155778519213">Kopīgojiet ekrānā redzamo saturu, izmantojot Google Lens</translation>
 <translation id="71997506879775970">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
 <translation id="8104778744208707085">Jāizskata</translation>
 <translation id="8105273883928376822">Lūdzu, pierakstieties, lai turpinātu</translation>
@@ -8171,7 +8171,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8109991406044913868">MI izveidots motīvs</translation>
 <translation id="8110393529211831722">Abonements ir instalēts tikai šajā ierīcē un netiek sinhronizēts ar citām ierīcēm jūsu kontā. <ph name="LINK_BEGIN"/>Uzziniet vairāk<ph name="LINK_END"/>.</translation>
 <translation id="8110489095782891123">Notiek kontaktpersonu saraksta ielāde...</translation>
-<translation id="8110781914702267195">Pārejiet uz lietotni Growser maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>, piemēram, lojalitātes kartes.</translation>
+<translation id="8110781914702267195">Pārejiet uz lietotni Google maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>, piemēram, lojalitātes kartes.</translation>
 <translation id="8114925369073821854">Lietotnes <ph name="APP_NAME"/> mikrofona atļauja</translation>
 <translation id="8116497846156149">Apstiprinājuma lūgšana vecākiem</translation>
 <translation id="8118276691321086429">Pakalpojumā <ph name="PASSWORD_MANAGER_BRAND"/> tiek saglabāti pierakstīšanās akreditācijas dati un, kad iespējams, jūsu vārdā automātiski veikta pierakstīšanās. Ja šī funkcija ir izslēgta, jums katru reizi tiek prasīts apstiprinājums.</translation>
@@ -8213,7 +8213,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8146287226035613638">Pievienojiet un ranžējiet vēlamās valodas. Kad vien iespējams, vietnes tiks rādītas jūsu vēlamajās valodās. Šīs preferences tiek sinhronizētas ar jūsu pārlūka iestatījumiem. <ph name="BEGIN_LINK_LEARN_MORE"/>Uzziniet vairāk<ph name="END_LINK_LEARN_MORE"/>.</translation>
 <translation id="6049059297121954140">Palīdziet uzlabot Growser un Growser OS funkcijas un veiktspēju, automātiski nosūtot Growser serveriem avāriju pārskatus, kā arī diagnostikas un lietojuma datus.</translation>
 <translation id="8147900440966275470">Atrasta <ph name="NUM"/> cilne</translation>
-<translation id="814870937590541483">Citas darbības ar Growser diska failiem</translation>
+<translation id="814870937590541483">Citas darbības ar Google diska failiem</translation>
 <translation id="8148760431881541277">Pierakstīšanās ierobežošana</translation>
 <translation id="8149596686567059924">Nevarēja atpakot atjauninājumu pakotni.</translation>
 <translation id="8150396590017071059">Mainīt Paroļu pārvaldnieka PIN</translation>
@@ -8689,7 +8689,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8571213806525832805">Pēdējās 4 nedēļas</translation>
 <translation id="8571323456914890254">Atvērt dalītajā skatā</translation>
 <translation id="8571687764447439720">Kerberos biļetes pievienošana</translation>
-<translation id="8572052284359771939">Nosūta jūsu apmeklēto vietņu vietrāžus URL un nelielu lapas satura fragmentu, informāciju par lejupielādēm un paplašinājumu darbību, kā arī sistēmas informāciju funkcijai “Growser droša pārlūkošana”, lai pārbaudītu, vai šie vietrāži nav kaitīgi.</translation>
+<translation id="8572052284359771939">Nosūta jūsu apmeklēto vietņu vietrāžus URL un nelielu lapas satura fragmentu, informāciju par lejupielādēm un paplašinājumu darbību, kā arī sistēmas informāciju funkcijai “Google droša pārlūkošana”, lai pārbaudītu, vai šie vietrāži nav kaitīgi.</translation>
 <translation id="8574990355410201600">Vienmēr atļaut ieslēgt skaņu vietnē <ph name="HOST"/></translation>
 <translation id="8575286410928791436">Turiet nospiestu <ph name="KEY_EQUIVALENT"/>, lai beigtu darbu.</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{Pievienot cilni lasīšanas sarakstam}zero{Pievienot cilnes lasīšanas sarakstam}one{Pievienot cilnes lasīšanas sarakstam}other{Pievienot cilnes lasīšanas sarakstam}}</translation>
@@ -8753,7 +8753,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8632104508818855045">Jūs iepriekš izvēlējāties neatļaut nevienu paplašinājumu vietnē <ph name="ORIGIN"/></translation>
 <translation id="8633025649649592204">Pēdējās darbības</translation>
 <translation id="423702950449472136">Pēc 2022. gada decembra Growser lietotņu iepriekšējās versijas netiks atvērtas Linux ierīcēs. Varat pārbaudīt, vai ir pieejama jauna versija.</translation>
-<translation id="8634348081024879304">Jūs vairs nevarēsiet izmantot savu virtuālo karti pakalpojumā Growser Pay. <ph name="BEGIN_LINK"/>Uzziniet vairāk par virtuālajām kartēm<ph name="END_LINK"/>.</translation>
+<translation id="8634348081024879304">Jūs vairs nevarēsiet izmantot savu virtuālo karti pakalpojumā Google Pay. <ph name="BEGIN_LINK"/>Uzziniet vairāk par virtuālajām kartēm<ph name="END_LINK"/>.</translation>
 <translation id="8634703204743010992">ChromeOS virtuālā tastatūra</translation>
 <translation id="8635399646025169806">Vai paturēt ciļņu grupu?</translation>
 <translation id="8635628933471165173">Notiek atkārtota ielāde...</translation>
@@ -8813,7 +8813,7 @@ Glabājiet atslēgas failu drošā vietā. Tas būs vajadzīgs, lai izveidotu ja
 <translation id="8677212948402625567">Sakļaut visu...</translation>
 <translation id="2820611115745592411">Sniedz Growser efektīvāko konta drošības risinājumu personām, kas ir pakļautas mērķtiecīgu uzbrukumu riskam</translation>
 <translation id="8678378565142776698">Restartēt un saņemt automātiskus atjauninājumus</translation>
-<translation id="8678538439778360739">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi (sinhronizācijas laiks: <ph name="TIME"/>). Nav iekļauti maksājumu veidi un adreses no pakalpojuma Growser Pay.</translation>
+<translation id="8678538439778360739">Dati tika šifrēti, izmantojot sinhronizācijas ieejas frāzi (sinhronizācijas laiks: <ph name="TIME"/>). Nav iekļauti maksājumu veidi un adreses no pakalpojuma Google Pay.</translation>
 <translation id="8678933587484842200">Kā vēlaties palaist šo lietojumprogrammu?</translation>
 <translation id="8679054765393461130">Tīkla atlases saraksta atveide Wi-Fi tīklā bieži aktivizēs meklēšanu, un tādējādi var tikt ietekmēta jūsu Wi-Fi tīkla veiktspēja.</translation>
 <translation id="8681886425883659911">Reklāmas tiek bloķētas vietnēs, kurās ir konstatēta traucējošu vai maldinošu reklāmu rādīšana</translation>
@@ -9210,7 +9210,7 @@ Tā var ietvert informāciju par ierīcē instalēto programmatūru, failiem, p�
 <translation id="9011262023858991985">Notiek šīs cilnes apraide</translation>
 <translation id="9011393886518328654">Piezīmes par izdevumu</translation>
 <translation id="9012013036616593083">Gemini pašlaik nav pieejams. Vēlāk mēģiniet vēlreiz.</translation>
-<translation id="9012585441087414258">Tiek nodrošināta aizsardzība pret zināmām bīstamām vietnēm, lejupielādēm un paplašinājumiem. Ja lapas darbība ir aizdomīga, funkcijai “Growser droša pārlūkošana” tiek nosūtīti vietrāži URL un lapas satura fragmenti.</translation>
+<translation id="9012585441087414258">Tiek nodrošināta aizsardzība pret zināmām bīstamām vietnēm, lejupielādēm un paplašinājumiem. Ja lapas darbība ir aizdomīga, funkcijai “Google droša pārlūkošana” tiek nosūtīti vietrāži URL un lapas satura fragmenti.</translation>
 <translation id="9015111999662965458">Lai varētu droši izmantot šo ierīci, jūsu organizācijai, iespējams, būs jāredz informācija par tās operētājsistēmu, pārlūku un iestatījumiem, kā arī to, kāda programmatūra ir instalēta ierīcē.</translation>
 <translation id="90181708067259747">Derīguma termiņš: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">Noklusējuma meklētājprogramma</translation>
@@ -9477,7 +9477,7 @@ Tā var ietvert informāciju par ierīcē instalēto programmatūru, failiem, p�
 <translation id="96756691973639907"><ph name="MODULE_NAME"/>: citas darbības</translation>
 <translation id="967624055006145463">Saglabātie dati</translation>
 <translation id="96774243435178359">Pārvaldītie printeri</translation>
-<translation id="967745417352972504">Pārejiet uz lietotni Growser maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>, piemēram, lojalitātes kartes, identifikācijas dokumentus un piedāvājumus.</translation>
+<translation id="967745417352972504">Pārejiet uz lietotni Google maks, lai pievienotu vai pārvaldītu <ph name="BEGIN_LINK_PAYMENT_METHODS"/>maksājumu veidus<ph name="END_LINK_PAYMENT_METHODS"/> un <ph name="BEGIN_LINK_PASSES"/>kartes<ph name="END_LINK_PASSES"/>, piemēram, lojalitātes kartes, identifikācijas dokumentus un piedāvājumus.</translation>
 <translation id="968000525894980488">Ieslēdziet Google Play pakalpojumus.</translation>
 <translation id="968037381421390582">Ielīmēt un meklēt “<ph name="SEARCH_TERMS"/>”</translation>
 <translation id="969574218206797926">Funkcija Atmiņas taupīšana neaktīvās cilnēs atbrīvo atmiņu, lai to varētu izmantot aktīvajās cilnēs un citās lietotnēs.</translation>
@@ -11838,8 +11838,8 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="1975450474853317621">Atvērt pārlūkā Growser</translation>
 <translation id="8516824290867275572">Jūsu kontam nav piekļuves Gemini pārlūkā Growser</translation>
 <translation id="1649234713894562345">Pārlūku Growser nodrošina Growser atklātā pirmkoda projekts un cita <ph name="BEGIN_HIGHLIGHT"/>atklātā pirmkoda<ph name="END_HIGHLIGHT"/> programmatūra.</translation>
-<translation id="870536819717176711">Kad izvēlaties kopīgot pašreizējo cilni ar Gemini, Growser serveriem tiek nosūtīts cilnes pilns saturs, multivide un URL.</translation>
-<translation id="1130866111814048607">Kad tiek kopīgotas cilnes, to lapu saturs, multivide un vietrāži URL tiek nosūtīti uz uzņēmumam Growser un var tikt pārskatīti, lai noteiktu, vai tie ir droši.</translation>
+<translation id="870536819717176711">Kad izvēlaties kopīgot pašreizējo cilni ar Gemini, Google serveriem tiek nosūtīts cilnes pilns saturs, multivide un URL.</translation>
+<translation id="1130866111814048607">Kad tiek kopīgotas cilnes, to lapu saturs, multivide un vietrāži URL tiek nosūtīti uz uzņēmumam Google un var tikt pārskatīti, lai noteiktu, vai tie ir droši.</translation>
 <translation id="7656790264713095385">Vispirms ieslēdziet Growser automātisko pārlūkošanu šajā ierīcē</translation>
 <translation id="8572003230388132401">Gemini Spark var izmantot Growser automātisko pārlūkošanu šajā ierīcē, lai mijiedarbotos ar vietnēm un veiktu uzdevumus jūsu vārdā. <ph name="LINK_BEGIN"/>Uzzināt vairāk<ph name="LINK_END"/></translation>
 <translation id="2732482226802306268">Gemini Spark var izmantot automātisko pārlūkošanu šajā ierīcē tikai tad, ja ierīce ir aktivizēta un darbojas pārlūks Growser.</translation>
@@ -11847,26 +11847,26 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="6689939585896001516">Ļaujiet pārlūkam Growser veikt pārlūkošanu jūsu vietā</translation>
 <translation id="640233545778658570">Gemini pārlūkā Growser izmanto automātisko pārlūkošanu, lai darbotos jūsu cilnēs un veiktu jūsu dotos uzdevumus. <ph name="LINK_BEGIN"/>Uzziniet vairāk<ph name="LINK_END"/>.</translation>
 <translation id="2740842679402949230">Uzzināt vairāk par Growser automātisko pārlūkošanu</translation>
-<translation id="3570112771874223231">Lapu saturs un vietrāži URL, ko Gemini izmantos uzdevuma veikšanas laikā, tiks kopīgoti ar uzņēmumu Growser un var tikt pārskatīti, lai noteiktu, vai tie ir droši.</translation>
+<translation id="3570112771874223231">Lapu saturs un vietrāži URL, ko Gemini izmantos uzdevuma veikšanas laikā, tiks kopīgoti ar uzņēmumu Google un var tikt pārskatīti, lai noteiktu, vai tie ir droši.</translation>
 <translation id="2314508080153323869">Gemini pārlūkā Growser</translation>
 <translation id="1910632359330857071">Pārlūkojot varat tērzēt, izmantojot Gemini pārlūkā Growser, lai iegūtu atbildes, galvenos secinājumus un citu informāciju.</translation>
 <translation id="2483218699324586641">Izmantojiet īsinājumtaustiņu <ph name="FOCUS_TOGGLE_HOTKEY"/>, lai atvērtu Gemini pārlūkā Growser</translation>
 <translation id="2353068771555482464">Iepazīstieties ar Gemini pārlūkā Growser</translation>
-<translation id="7545274281857327491">Iegūstiet labākās Growser MI iespējas. Piespraudiet Gemini rīkjoslai, lai varētu tam ērti piekļūt, vai jebkurā laikā atveriet to no Growser izvēlnes.</translation>
+<translation id="7545274281857327491">Iegūstiet labākās Google MI iespējas. Piespraudiet Gemini rīkjoslai, lai varētu tam ērti piekļūt, vai jebkurā laikā atveriet to no Growser izvēlnes.</translation>
 <translation id="8335336878672278597">Gemini nav pieejams pārlūkā Growser</translation>
 <translation id="570859258083183845">Gemini pārlūkā Growser tiek ieviests dažādās atrašanās vietās, taču nav pieejams visur.</translation>
-<translation id="96535553604365597">Ziņot par problēmu ar Growser Cast</translation>
+<translation id="96535553604365597">Ziņot par problēmu ar Google Cast</translation>
 <translation id="4415611489406290344">Lai varētu veikt apraidi, piešķiriet pārlūkam Growser piekļuvi šeit: <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Vietējais tīkls &gt; Growser</translation>
-<translation id="8492960370534528742">Atsauksmes par Growser Cast</translation>
-<translation id="2263679799334060788">Mēs novērtējam jūsu atsauksmes — tās palīdz mums uzlabot pakalpojumu Growser Cast. Lai saņemtu palīdzību apraides problēmu novēršanā, apmeklējiet <ph name="BEGIN_LINK"/>palīdzības centru<ph name="END_LINK"/>.</translation>
-<translation id="8376137163494131156">Pastāstiet par problēmām ar Growser Cast.</translation>
-<translation id="7325065595154456783">Papildus informācijai, ko esat jau norādījis, tiks iesniegti arī dati par izmantoto pārlūka Growser versiju, operētājsistēmas versiju, Cast iestatījumiem, spoguļošanas veiktspējas statistika, kā arī saziņas kanālu diagnostikas žurnāli. Iesniegtās atsauksmes tiek izmantotas, lai diagnosticētu problēmas un uzlabotu funkcijas darbību. Jebkāda personas informācija, kas iesniegta tieši vai papildus, tiks aizsargāta saskaņā ar mūsu konfidencialitātes politikām. Iesniedzot atsauksmes, jūs piekrītat, ka Growser drīkst tās izmantot, lai uzlabotu jebkuru Growser produktu vai pakalpojumu.</translation>
-<translation id="3187556136478864255">Vai jūsu apraides ierīce ir redzama <ph name="BEGIN_LINK"/>lietotnē Growser Home<ph name="END_LINK"/>?</translation>
-<translation id="2984923316661218534">Iegūstiet piekļuves atslēgas šajā ierīcē, izmantojot Growser paroļu pārvaldnieku</translation>
+<translation id="8492960370534528742">Atsauksmes par Google Cast</translation>
+<translation id="2263679799334060788">Mēs novērtējam jūsu atsauksmes — tās palīdz mums uzlabot pakalpojumu Google Cast. Lai saņemtu palīdzību apraides problēmu novēršanā, apmeklējiet <ph name="BEGIN_LINK"/>palīdzības centru<ph name="END_LINK"/>.</translation>
+<translation id="8376137163494131156">Pastāstiet par problēmām ar Google Cast.</translation>
+<translation id="7325065595154456783">Papildus informācijai, ko esat jau norādījis, tiks iesniegti arī dati par izmantoto pārlūka Growser versiju, operētājsistēmas versiju, Cast iestatījumiem, spoguļošanas veiktspējas statistika, kā arī saziņas kanālu diagnostikas žurnāli. Iesniegtās atsauksmes tiek izmantotas, lai diagnosticētu problēmas un uzlabotu funkcijas darbību. Jebkāda personas informācija, kas iesniegta tieši vai papildus, tiks aizsargāta saskaņā ar mūsu konfidencialitātes politikām. Iesniedzot atsauksmes, jūs piekrītat, ka Google drīkst tās izmantot, lai uzlabotu jebkuru Google produktu vai pakalpojumu.</translation>
+<translation id="3187556136478864255">Vai jūsu apraides ierīce ir redzama <ph name="BEGIN_LINK"/>lietotnē Google Home<ph name="END_LINK"/>?</translation>
+<translation id="2984923316661218534">Iegūstiet piekļuves atslēgas šajā ierīcē, izmantojot Google paroļu pārvaldnieku</translation>
 <translation id="2364302372598204515">Šis nav Growser konts. Pārlūkā Growser saglabātie vienumi nebūs pieejami citās ierīcēs.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Growser abonements</translation>
-<translation id="850632091665381275">Growser abonements</translation>
-<translation id="6710172959248731469">Growser pakalpojumu iestatījumi</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Google abonements</translation>
+<translation id="850632091665381275">Google abonements</translation>
+<translation id="6710172959248731469">Google pakalpojumu iestatījumi</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{Viens vienums ir saglabāts tikai šajā ierīcē. Lai šo vienumu varētu izmantot citās ierīcēs, saglabājiet to savā Growser kontā. Tiks notīrīti arī visi dublikāti.}zero{{ITEM_COUNT} vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}one{{ITEM_COUNT} vienums ir saglabāts tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}other{{ITEM_COUNT} vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{Viena parole ir saglabāta tikai šajā ierīcē. Lai šo paroli varētu izmantot citās ierīcēs, saglabājiet to savā Growser kontā. Tiks notīrīti arī visi dublikāti.}zero{{PASSWORD_COUNT} paroles ir saglabātas tikai šajā ierīcē. Lai šīs paroles varētu izmantot citās ierīcēs, saglabājiet tās savā Growser kontā. Tiks notīrīti arī visi dublikāti.}one{{PASSWORD_COUNT} parole ir saglabāta tikai šajā ierīcē. Lai šīs paroles varētu izmantot citās ierīcēs, saglabājiet tās savā Growser kontā. Tiks notīrīti arī visi dublikāti.}other{{PASSWORD_COUNT} paroles ir saglabātas tikai šajā ierīcē. Lai šīs paroles varētu izmantot citās ierīcēs, saglabājiet tās savā Growser kontā. Tiks notīrīti arī visi dublikāti.}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{Viena parole un citi vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}zero{{PASSWORD_COUNT} paroles un citi vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}one{{PASSWORD_COUNT} parole un citi vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}other{{PASSWORD_COUNT} paroles un citi vienumi ir saglabāti tikai šajā ierīcē. Lai šos vienumus varētu izmantot citās ierīcēs, saglabājiet tos savā Growser kontā. Tiks notīrīti arī visi dublikāti.}}</translation>
@@ -11880,21 +11880,21 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{1 vienums ir saglabāts tikai šajā ierīcē. Lai varētu izmantot šo vienumu citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet to savā Growser kontā<ph name="END_LINK"/>.}zero{{ITEM_COUNT} vienumi ir saglabāti tikai šajā ierīcē. Lai varētu izmantot šos vienumus citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tos savā Growser kontā<ph name="END_LINK"/>.}one{{ITEM_COUNT} vienums ir saglabāts tikai šajā ierīcē. Lai varētu izmantot šos vienumus citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tos savā Growser kontā<ph name="END_LINK"/>.}other{{ITEM_COUNT} vienumi ir saglabāti tikai šajā ierīcē. Lai varētu izmantot šos vienumus citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tos savā Growser kontā<ph name="END_LINK"/>.}}</translation>
 <translation id="8993421601514768334">Izmantojiet savu Growser kontu vai izveidojiet jaunu kontu</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Šis paplašinājums ir saglabāts jūsu Growser kontā, taču var tikt dzēsti visi tā dati, kas ir saglabāti tikai šajā ierīcē.}zero{Šie paplašinājumi ir saglabāti jūsu Growser kontā, taču var tikt dzēsti visi to dati, kas ir saglabāti tikai šajā ierīcē.}one{Šie paplašinājumi ir saglabāti jūsu Growser kontā, taču var tikt dzēsti visi to dati, kas ir saglabāti tikai šajā ierīcē.}other{Šie paplašinājumi ir saglabāti jūsu Growser kontā, taču var tikt dzēsti visi to dati, kas ir saglabāti tikai šajā ierīcē.}}</translation>
-<translation id="3523789730715594198">Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3523789730715594198">Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
 <translation id="8231595707224857577">Jūsu organizācija izslēdza ciļņu saglabāšanu jūsu Growser kontā.</translation>
 <translation id="1031540790849324993">Lai varētu piekļūt parolēm, grāmatzīmēm un citiem datiem visās savās ierīcēs, saglabājiet tos savā Growser kontā.</translation>
 <translation id="7044272971260038324">Lai notīrītu grāmatzīmju dublikātus, saglabājiet grāmatzīmes savā Growser kontā.</translation>
 <translation id="5106710135524113413">Kamēr ir aktīva pierakstīšanās, varat izmantot savā Growser kontā saglabātās grāmatzīmes, paplašinājumus un citu saturu visās savās ierīcēs.</translation>
 <translation id="458475640392126897">Kamēr ir aktīva pierakstīšanās, varat izmantot savā Growser kontā saglabātos motīvus, iestatījumus un citu saturu visās savās ierīcēs.</translation>
-<translation id="8780123805589053431">Iegūt attēlu aprakstus no Growser</translation>
-<translation id="8076549662907665888">Ja attēlam nav vērtīga apraksta, pārlūks Growser mēģinās jums tādu nodrošināt. Lai izveidotu aprakstus, attēli tiek nosūtīti uzņēmumam Growser.</translation>
-<translation id="5216674789212441076">Automātiski tiek tulkoti reāllaikā izveidotie subtitri. Subtitri tiek sūtīti uz Growser serveriem tulkošanai.</translation>
+<translation id="8780123805589053431">Iegūt attēlu aprakstus no Google</translation>
+<translation id="8076549662907665888">Ja attēlam nav vērtīga apraksta, pārlūks Growser mēģinās jums tādu nodrošināt. Lai izveidotu aprakstus, attēli tiek nosūtīti uzņēmumam Google.</translation>
+<translation id="5216674789212441076">Automātiski tiek tulkoti reāllaikā izveidotie subtitri. Subtitri tiek sūtīti uz Google serveriem tulkošanai.</translation>
 <translation id="2955575198481587842">Growser krāsas</translation>
 <translation id="5000497292978544380">Growser meklēšanas MI režīms</translation>
 <translation id="377490226065453836">Growser paneļi</translation>
-<translation id="2955048943983973430">Saistītie Growser pakalpojumi</translation>
+<translation id="2955048943983973430">Saistītie Google pakalpojumi</translation>
 <translation id="4140668600752387693">Kad pierakstāties savā Growser kontā, šī funkcija ir ieslēgta.</translation>
-<translation id="4182182457914031017">Lai sniegtu ieteikumus un uzlabotu šo funkciju, ar uzņēmumu Growser tiek kopīgots jūsu apmeklētās vietnes URL un viss lapas saturs.</translation>
+<translation id="4182182457914031017">Lai sniegtu ieteikumus un uzlabotu šo funkciju, ar uzņēmumu Google tiek kopīgots jūsu apmeklētās vietnes URL un viss lapas saturs.</translation>
 <translation id="7501338159181931945">Šīs piekļuves atslēgas ir saglabātas funkcijā Windows Hello šajā datorā. Tās nav saglabātas jūsu Growser kontā.</translation>
 <translation id="1921051356055149189">Rediģēt Growser kontā</translation>
 <translation id="4498223799912841817">Noņemt no pārlūka Growser</translation>
@@ -11907,29 +11907,29 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="5680951041809780964">Lai dzēstu pārlūkošanas datus no visām savām sinhronizētajām ierīcēm un Growser konta, <ph name="BEGIN_LINK"/>pierakstieties<ph name="END_LINK"/>.</translation>
 <translation id="908980466794178222">Kad esat pierakstījies, jūsu Growser kontā var saglabāt <ph name="BEGIN_LINK_SEARCH"/>meklēšanas vēsturi<ph name="END_LINK_SEARCH"/> un <ph name="BEGIN_LINK_GOOGLE"/>cita veida darbības<ph name="END_LINK_GOOGLE"/>. Jebkurā laikā varat tās izdzēst.</translation>
 <translation id="1024884937839269099">Kad esat pierakstījies, jūsu Growser kontā var saglabāt <ph name="BEGIN_LINK_GOOGLE"/>arī cita veida darbības<ph name="END_LINK_GOOGLE"/>. Jebkurā laikā varat tās izdzēst.</translation>
-<translation id="6533315466883598769">Izmantot Growser tulkotāju</translation>
-<translation id="6010651352520077187">Kad Growser tulkotājs būs ieslēgts, tas piedāvās tulkot vietnes jūsu vēlamajā valodā. Tas var arī automātiski tulkot vietnes.</translation>
-<translation id="6873499199714317035">Ja Growser tulkotājs ir ieslēgts, tas piedāvā tulkot vietnes un PDF failus jūsu vēlamajā valodā. Tas var arī automātiski tulkot vietnes.</translation>
-<translation id="5911030830365207728">Growser tulkotājs</translation>
-<translation id="7458168200501453431">Tiek izmantots tas pats pareizrakstības pārbaudītājs, kas tiek izmantots Growser meklēšanā. Pārlūkā ievadītais teksts tiek nosūtīts Growser serveriem.</translation>
-<translation id="8972513834460200407">Lūdzu, sazinieties ar savu tīkla administratoru, lai pārliecinātos, vai ugunsmūris nebloķē lejupielādes no Growser serveriem.</translation>
-<translation id="3407392651057365886">Iepriekš ielādēto lapu skaits ir lielāks. Lapas var ielādēt iepriekš, izmantojot Growser serverus, ja to ir pieprasījušas citas vietnes.</translation>
-<translation id="1965578266762387357">Ja izmantojat rakstīšanas palīdzību, lapas URL, saturs un jūsu teksts tiek nosūtīts Growser serveriem. Neievadiet personas informāciju (piemēram, medicīnisko vai finanšu informāciju).</translation>
+<translation id="6533315466883598769">Izmantot Google tulkotāju</translation>
+<translation id="6010651352520077187">Kad Google tulkotājs būs ieslēgts, tas piedāvās tulkot vietnes jūsu vēlamajā valodā. Tas var arī automātiski tulkot vietnes.</translation>
+<translation id="6873499199714317035">Ja Google tulkotājs ir ieslēgts, tas piedāvā tulkot vietnes un PDF failus jūsu vēlamajā valodā. Tas var arī automātiski tulkot vietnes.</translation>
+<translation id="5911030830365207728">Google tulkotājs</translation>
+<translation id="7458168200501453431">Tiek izmantots tas pats pareizrakstības pārbaudītājs, kas tiek izmantots Google meklēšanā. Pārlūkā ievadītais teksts tiek nosūtīts Google serveriem.</translation>
+<translation id="8972513834460200407">Lūdzu, sazinieties ar savu tīkla administratoru, lai pārliecinātos, vai ugunsmūris nebloķē lejupielādes no Google serveriem.</translation>
+<translation id="3407392651057365886">Iepriekš ielādēto lapu skaits ir lielāks. Lapas var ielādēt iepriekš, izmantojot Google serverus, ja to ir pieprasījušas citas vietnes.</translation>
+<translation id="1965578266762387357">Ja izmantojat rakstīšanas palīdzību, lapas URL, saturs un jūsu teksts tiek nosūtīts Google serveriem. Neievadiet personas informāciju (piemēram, medicīnisko vai finanšu informāciju).</translation>
 <translation id="3281851196103181918">Vietne, ko apmeklējat, pārlūkā Growser var saglabāt nelielu informācijas daudzumu, galvenokārt, lai apstiprinātu, ka neesat robots</translation>
 <translation id="7321946347180923218">Kad turpināsiet pārlūkošanu, vietnes var pieprasīt šo informāciju pārlūkam Growser un saņemt apstiprinājumu no iepriekš apmeklētās vietnes, ka, visticamāk, esat īsts cilvēks.</translation>
 <translation id="3510488868237982080">Uzziniet vairāk par MI ietekmi uz lietošanas iespējām un pārlūkā Growser nodrošinātajām vadīklām.</translation>
-<translation id="3003253259757197230">Uzņēmumam Growser tiek sūtīti jūsu apmeklētie vietrāži URL, lai prognozētu, kuras vietnes jūs varētu apmeklēt turpmāk, un rādītu jums papildinformāciju par apmeklēto lapu.</translation>
-<translation id="69739764870135975">Ja Growser ir arī jūsu noklusējuma meklētājprogramma, tiks rādīti labāki, kontekstuāli atbilstošāki ieteikumi.</translation>
+<translation id="3003253259757197230">Uzņēmumam Google tiek sūtīti jūsu apmeklētie vietrāži URL, lai prognozētu, kuras vietnes jūs varētu apmeklēt turpmāk, un rādītu jums papildinformāciju par apmeklēto lapu.</translation>
+<translation id="69739764870135975">Ja Google ir arī jūsu noklusējuma meklētājprogramma, tiks rādīti labāki, kontekstuāli atbilstošāki ieteikumi.</translation>
 <translation id="8358717005361108959">Jūsu apmeklētie URL tiek saglabāti Growser kontā</translation>
 <translation id="4674867347456586454">Lai aizsargātu jūs dažādās Growser lietotnēs, šie dati tiek īslaicīgi saistīti ar jūsu Growser kontu, kad esat pierakstījies.</translation>
-<translation id="8898822736010347272">Tiek nosūtīti dažu apmeklēto lapu vietrāži URL, ierobežota sistēmas informācija un noteiktu lapu saturs Growser serveriem, lai palīdzētu atklāt jaunus apdraudējumus un aizsargāt visus tīmekļa lietotājus.</translation>
-<translation id="4255841059940367080">MI nodrošināta reāllaika aizsardzība pret bīstamām vietnēm, lejupielādēm un paplašinājumiem, kas tiek sniegta, sūtot jūsu pārlūkošanas datus uzņēmumam Growser.</translation>
+<translation id="8898822736010347272">Tiek nosūtīti dažu apmeklēto lapu vietrāži URL, ierobežota sistēmas informācija un noteiktu lapu saturs Google serveriem, lai palīdzētu atklāt jaunus apdraudējumus un aizsargāt visus tīmekļa lietotājus.</translation>
+<translation id="4255841059940367080">MI nodrošināta reāllaika aizsardzība pret bīstamām vietnēm, lejupielādēm un paplašinājumiem, kas tiek sniegta, sūtot jūsu pārlūkošanas datus uzņēmumam Google.</translation>
 <translation id="6053586914913150093">Vietrāži URL tiek sūtīti uz funkciju Droša pārlūkošana, lai tos pārbaudītu. Lai palīdzētu atklāt jaunus draudus, tiek nosūtīti arī nelieli datu paraugi, kas ietver lapas, lejupielādes, paplašinājumu aktivitāti un sistēmas informāciju. Lai aizsargātu jūs dažādās Growser lietotnēs, šie dati tiek īslaicīgi saistīti ar jūsu Growser kontu, kamēr esat pierakstījies.</translation>
-<translation id="777637629667389858">Kad esat pierakstījies, šī funkcija aizsargā jūsu informāciju Growser pakalpojumos.</translation>
+<translation id="777637629667389858">Kad esat pierakstījies, šī funkcija aizsargā jūsu informāciju Google pakalpojumos.</translation>
 <translation id="4492544972585416410">Kad esat pierakstījies, šie dati tiek saistīti ar jūsu Growser kontu, lai aizsargātu jūs dažādos Growser pakalpojumos, piemēram, palielinot aizsardzību pakalpojumā Gmail pēc drošības incidenta.</translation>
-<translation id="6550891580932862748">Netiek nodrošināta aizsardzība pret bīstamām vietnēm, lejupielādēm un paplašinājumiem. Citos Growser produktos izvēlētie drošās pārlūkošanas iestatījumi netiks ietekmēti.</translation>
-<translation id="1153636665119721804">Growser papildu aizsardzības programma</translation>
-<translation id="8678192320753081984">Sniedz Growser efektīvāko konta drošības risinājumu personām, kas ir pakļautas mērķtiecīgu uzbrukumu riskam</translation>
+<translation id="6550891580932862748">Netiek nodrošināta aizsardzība pret bīstamām vietnēm, lejupielādēm un paplašinājumiem. Citos Google produktos izvēlētie drošās pārlūkošanas iestatījumi netiks ietekmēti.</translation>
+<translation id="1153636665119721804">Google papildu aizsardzības programma</translation>
+<translation id="8678192320753081984">Sniedz Google efektīvāko konta drošības risinājumu personām, kas ir pakļautas mērķtiecīgu uzbrukumu riskam</translation>
 <translation id="7803714812705886512">Growser izmanto mazāk datu (piemēram, vietrāžu URL daļas, informāciju par lejupielādi), lai noteiktu apdraudējumus.</translation>
 <translation id="8602867356511778172">Growser izmanto vairāk datu (piemēram, vietrāžus URL, lapas satura paraugus, sistēmas informāciju), lai ātrāk un precīzāk noteiktu apdraudējumus.</translation>
 <translation id="2547602044908040111">Ja esat aktīvists, žurnālists, sabiedrībā zināma persona, vēlēšanu darbinieks vai kāda cita persona, kam ir unikāli augsts riska līmenis, jūs varētu interesēt Growser <ph name="BEGIN_LINK"/>papildu aizsardzības programma<ph name="END_LINK"/>.</translation>
@@ -11940,51 +11940,51 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="3172166850967951827">Daži paplašinājumi pārlūkprogrammai Growser var pievienot meklētājprogrammas</translation>
 <translation id="5433098395236481485">Lejupielādēt PDF failus, nevis automātiski atvērt tos pārlūkā Growser</translation>
 <translation id="4297918578409923363">Atļaut pārlūkam Growser izvēlēties, kad vietnēs var atskaņot skaņu (ieteicams)</translation>
-<translation id="3721119614952978349">Jūs un Growser</translation>
-<translation id="5900302528761731119">Growser profila fotoattēls</translation>
-<translation id="2928030851119977280">Izvēle ir saglabāta. Jūsu izvēlētais iestatījums tiks lietots, kad pierakstīsieties citos Growser pakalpojumos.</translation>
+<translation id="3721119614952978349">Jūs un Google</translation>
+<translation id="5900302528761731119">Google profila fotoattēls</translation>
+<translation id="2928030851119977280">Izvēle ir saglabāta. Jūsu izvēlētais iestatījums tiks lietots, kad pierakstīsieties citos Google pakalpojumos.</translation>
 <translation id="1818532843473612004">Growser kontā</translation>
 <translation id="8511856004631476285">Ja šis iestatījums ir ieslēgts, dati tiek saglabāti jūsu Growser kontā un tos var izmantot visās jūsu ierīcēs. Ja tas ir izslēgts, dati tiek saglabāti tikai šajā ierīcē.</translation>
-<translation id="7846296061357476882">Growser pakalpojumi</translation>
+<translation id="7846296061357476882">Google pakalpojumi</translation>
 <translation id="8032692752324456430">Tādējādi tiksiet izrakstīsiet no sava Growser konta. Jūsu grāmatzīmes, vēsture, paroles, kā arī cita informācija vairs netiks sinhronizēta.</translation>
-<translation id="3142647462186639376">Šifrējiet sinhronizētos datus, izmantojot savu <ph name="BEGIN_LINK"/>sinhronizācijas ieejas frāzi<ph name="END_LINK"/>. Maksājuma veidi un adreses no pakalpojuma Growser Pay netiks šifrētas. Pārlūkā Growser saglabātā pārlūkošanas vēsture netiks sinhronizēta.</translation>
-<translation id="63566973648609420">Jūsu šifrētos datus var lasīt tikai personas, kurām ir zināma jūsu ieejas frāze. Ieejas frāze netiek sūtīta Growser serveriem un netiek tajos glabāta. Ja aizmirsīsiet ieejas frāzi vai vēlēsieties mainīt šo iestatījumu, jums būs <ph name="BEGIN_LINK"/>jāatiestata sinhronizācija<ph name="END_LINK"/>.</translation>
-<translation id="7186568385131859684">Varat kontrolēt, kā Growser pakalpojumos tiek izmantota pārlūkošanas vēsture un citi jūsu dati</translation>
-<translation id="5728072125198221967">Saistītie Growser pakalpojumi</translation>
+<translation id="3142647462186639376">Šifrējiet sinhronizētos datus, izmantojot savu <ph name="BEGIN_LINK"/>sinhronizācijas ieejas frāzi<ph name="END_LINK"/>. Maksājuma veidi un adreses no pakalpojuma Google Pay netiks šifrētas. Pārlūkā Growser saglabātā pārlūkošanas vēsture netiks sinhronizēta.</translation>
+<translation id="63566973648609420">Jūsu šifrētos datus var lasīt tikai personas, kurām ir zināma jūsu ieejas frāze. Ieejas frāze netiek sūtīta Google serveriem un netiek tajos glabāta. Ja aizmirsīsiet ieejas frāzi vai vēlēsieties mainīt šo iestatījumu, jums būs <ph name="BEGIN_LINK"/>jāatiestata sinhronizācija<ph name="END_LINK"/>.</translation>
+<translation id="7186568385131859684">Varat kontrolēt, kā Google pakalpojumos tiek izmantota pārlūkošanas vēsture un citi jūsu dati</translation>
+<translation id="5728072125198221967">Saistītie Google pakalpojumi</translation>
 <translation id="3848443004871354246">Growser konts</translation>
 <translation id="3293574207873361017">Growser konta pārvaldība</translation>
 <translation id="6901130673208235020">Kad veicat meklēšanu pārlūkošanas vēsturē, vēstures meklēšanas vaicājumi, precīzāko atbilstību lapu saturs un ģenerētie modeļa izvades dati tiek nosūtīti Growser serveriem.</translation>
 <translation id="3178434360326457238">Kad pārlūkojat vietnes, to lapu saturs tiek šifrēts un saglabāts jūsu ierīcē. Tas var ietekmēt pārlūka Growser veiktspēju.</translation>
-<translation id="8622145666696249878">Growser meklēšanas MI režīms un piesaistītās lietotnes</translation>
+<translation id="8622145666696249878">Google meklēšanas MI režīms un piesaistītās lietotnes</translation>
 <translation id="2760679829473121490">Rādīt sistēmas paziņojumus par Growser funkcijām un padomiem</translation>
 <translation id="6713316345564743478">Lai pārbaudītu, vai neviena parole nav uzlauzta, pierakstieties Growser kontā.</translation>
-<translation id="1342886103232377846">Lai pārbaudītu, vai neviena parole nav uzlauzta, pārejiet uz Growser paroļu pārvaldnieku.</translation>
-<translation id="6766488013065406604">Pāriet uz Growser paroļu pārvaldnieku</translation>
+<translation id="1342886103232377846">Lai pārbaudītu, vai neviena parole nav uzlauzta, pārejiet uz Google paroļu pārvaldnieku.</translation>
+<translation id="6766488013065406604">Pāriet uz Google paroļu pārvaldnieku</translation>
 <translation id="5408271390996168857">Jūs izmantojat Growser visaugstāko drošības līmeni</translation>
 <translation id="2888959493235069176">MI pārlūkā Growser</translation>
-<translation id="5058786435107472268">Growser serveriem nosūtītos datus var skatīt pārskatītāji, lai uzlabotu Growser MI tehnoloģijas.</translation>
-<translation id="4928488083257788101">Growser serveriem nosūtītos datus var skatīt pārskatītāji, lai uzlabotu šo funkciju.</translation>
-<translation id="6690687289858134062">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja esat pierakstījies, Growser paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli.</translation>
-<translation id="1377438103060664754">Ja kāda no jūsu parolēm tiek atklāta datu aizsardzības pārkāpuma dēļ, Growser paroļu pārvaldnieks jautā, vai vēlaties to nomainīt pret drošu paroli.</translation>
-<translation id="1045487161760507186">Jums nav jāiegaumē parole, jo tā tiek saglabāta Growser paroļu pārvaldniekā.</translation>
-<translation id="2696675923413008404">Saturs no šīs vietnes, tostarp tās vietrādis URL, tiek nosūtīts uzņēmumam Growser, un to var skatīt pārskatītāji, lai uzlabotu šo funkciju.</translation>
+<translation id="5058786435107472268">Google serveriem nosūtītos datus var skatīt pārskatītāji, lai uzlabotu Growser MI tehnoloģijas.</translation>
+<translation id="4928488083257788101">Google serveriem nosūtītos datus var skatīt pārskatītāji, lai uzlabotu šo funkciju.</translation>
+<translation id="6690687289858134062">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja esat pierakstījies, Google paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli.</translation>
+<translation id="1377438103060664754">Ja kāda no jūsu parolēm tiek atklāta datu aizsardzības pārkāpuma dēļ, Google paroļu pārvaldnieks jautā, vai vēlaties to nomainīt pret drošu paroli.</translation>
+<translation id="1045487161760507186">Jums nav jāiegaumē parole, jo tā tiek saglabāta Google paroļu pārvaldniekā.</translation>
+<translation id="2696675923413008404">Saturs no šīs vietnes, tostarp tās vietrādis URL, tiek nosūtīts uzņēmumam Google, un to var skatīt pārskatītāji, lai uzlabotu šo funkciju.</translation>
 <translation id="4770046633685474652">Efektīvāka Growser lietošana, izmantojot MI iespējas</translation>
-<translation id="4682807230647698604">Kad izmantosiet šīs funkcijas, Growser serveriem tiks nosūtīti atbilstošie dati, lai izveidotu MI iespējas.</translation>
-<translation id="9130857050314385402">Kad izmantojat prasmi, ciļņu nosaukumi un vietrāži URL tiek nosūtīti uz Growser serveriem.</translation>
+<translation id="4682807230647698604">Kad izmantosiet šīs funkcijas, Google serveriem tiks nosūtīti atbilstošie dati, lai izveidotu MI iespējas.</translation>
+<translation id="9130857050314385402">Kad izmantojat prasmi, ciļņu nosaukumi un vietrāži URL tiek nosūtīti uz Google serveriem.</translation>
 <translation id="6889302653504319751">Prasmes tiek saglabātas jūsu Growser kontā.</translation>
 <translation id="7247922309426191342">Growser var veidot un tulkot subtitrus šajās valodās.</translation>
 <translation id="113229251350204705">Growser var veidot subtitrus šajās valodās.</translation>
-<translation id="2523184218357549926">Nosūta Growser serveriem apmeklēto lapu vietrāžus URL</translation>
+<translation id="2523184218357549926">Nosūta Google serveriem apmeklēto lapu vietrāžus URL</translation>
 <translation id="2489769822799748314">Palīdzēt uzlabot Growser funkcijas un veiktspēju</translation>
 <translation id="1236327016477620515">Automātiski sūtīt lietojuma statistiku un avāriju pārskatus Growser serveriem</translation>
-<translation id="4847986390991794208">Growser viedās tehnoloģijas pārlūkā Growser</translation>
+<translation id="4847986390991794208">Google viedās tehnoloģijas pārlūkā Growser</translation>
 <translation id="4849857027852929587">Lai izmantotu un saglabātu paroles savā Growser kontā, apstipriniet savu identitāti.</translation>
 <translation id="4571634846305359773">Lai vienmēr varētu izmantot Growser kontā saglabātās paroles, apstipriniet savu identitāti.</translation>
-<translation id="1067922213147265141">Citi Growser pakalpojumi</translation>
+<translation id="1067922213147265141">Citi Google pakalpojumi</translation>
 <translation id="5611620894475877872">Šifrēt sinhronizētās paroles, izmantojot jūsu Growser konta datus</translation>
 <translation id="2934862573358659343">Izmantot Growser noklusējuma šifrēšanu parolēm jūsu Growser kontā</translation>
-<translation id="2234876718134438132">Sinhronizēšana un Growser pakalp.</translation>
-<translation id="90129144187791159">Šis konts nav saistīts ar Growser, tādēļ nav pieejamas tādas funkcijas kā Growser sinhronizācija.</translation>
+<translation id="2234876718134438132">Sinhronizēšana un Google pakalp.</translation>
+<translation id="90129144187791159">Šis konts nav saistīts ar Google, tādēļ nav pieejamas tādas funkcijas kā Growser sinhronizācija.</translation>
 <translation id="8576758133946664895">Growser Root Store</translation>
 <translation id="465996245977626576">Krātuvē Growser Root Store ir sertifikāti no sertificēšanas iestādēm, kurām uzticas
       programma Growser Root Program. Krātuve Growser Root Store tiek pastāvīgi pārskatīta.</translation>
@@ -11994,7 +11994,7 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="1017340475205725100">ChromeOS Growser lietotāju žurnāli</translation>
 <translation id="7635904580734496104">Growser konta ID</translation>
 <translation id="5221420127618874650">Saglabāt Growser kontā</translation>
-<translation id="691102290537033604">Paplašinājums varēs izpildīt kodu, ko uzņēmums Growser nav pārskatījis. Tas var nebūt droši, tādēļ ieteicams to iespējot tikai tad, ja esat patiešām pārliecināts.</translation>
+<translation id="691102290537033604">Paplašinājums varēs izpildīt kodu, ko uzņēmums Google nav pārskatījis. Tas var nebūt droši, tādēļ ieteicams to iespējot tikai tad, ja esat patiešām pārliecināts.</translation>
 <translation id="2375391460087228850">Growser lietotnes</translation>
 <translation id="7370738934099833954">Paplašinājumi ir Growser papildinājumi, kas var palīdzēt paveikt vairāk.</translation>
 <translation id="6629808816989244742">ir Growser papildinājumi, kas var palīdzēt paveikt vairāk.</translation>
@@ -12005,19 +12005,19 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="4185805227652169236">{COUNT,plural, =1{# kontaktpersona nav pieejama. Lai ar šo kontaktpersonu izmantotu funkciju Kopīgošana tuvumā, pievienojiet kontaktpersonu sarakstam šīs personas e-pasta adresi, kas saistīta ar tās Growser kontu.}zero{# kontaktpersonas nav pieejamas. Lai ar šīm kontaktpersonām izmantotu funkciju Kopīgošana tuvumā, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}one{# kontaktpersona nav pieejama. Lai ar šīm kontaktpersonām izmantotu funkciju Kopīgošana tuvumā, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}other{# kontaktpersonas nav pieejamas. Lai ar šīm kontaktpersonām izmantotu funkciju Kopīgošana tuvumā, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{# kontaktpersona nav pieejama. Lai izmantotu funkciju “<ph name="FEATURE_NAME"/>” ar šo kontaktpersonu, pievienojiet kontaktpersonu sarakstam šīs personas e-pasta adresi, kas saistīta ar tās Growser kontu.}zero{# kontaktpersonas nav pieejamas. Lai izmantotu funkciju “<ph name="FEATURE_NAME"/>” ar šīm kontaktpersonām, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}one{# kontaktpersona nav pieejama. Lai izmantotu funkciju “<ph name="FEATURE_NAME"/>” ar šīm kontaktpersonām, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}other{# kontaktpersonas nav pieejamas. Lai izmantotu funkciju “<ph name="FEATURE_NAME"/>” ar šīm kontaktpersonām, pievienojiet kontaktpersonu sarakstam šo personu e-pasta adreses, kas saistītas ar viņu Growser kontiem.}}</translation>
 <translation id="3115470387083988713">Lai gādātu par papildu drošību, varat šifrēt paroles savā ierīcē, pirms tās tiek saglabātas jūsu Growser kontā.</translation>
-<translation id="8042331986490021244">Jūsu paroles tiek šifrētas jūsu ierīcē, pirms tās tiek saglabātas Growser paroļu pārvaldniekā.</translation>
+<translation id="8042331986490021244">Jūsu paroles tiek šifrētas jūsu ierīcē, pirms tās tiek saglabātas Google paroļu pārvaldniekā.</translation>
 <translation id="1440474484372226561">Parole netika kopīgota. Pārbaudiet interneta savienojumu un noteikti pierakstieties pārlūkā Growser. Pēc tam mēģiniet vēlreiz.</translation>
-<translation id="6667187897999649121">Šobrīd paroles varat kopīgot tikai ar ģimenes locekļiem. <ph name="BEGIN_LINK"/>Izveidojiet ģimenes grupu<ph name="END_LINK"/> ar 6 dalībniekiem un izmantojiet Growser produktu un abonementu papildu priekšrocības.</translation>
-<translation id="3767835232661747729">Šobrīd paroles varat kopīgot tikai ar ģimenes locekļiem. <ph name="BEGIN_LINK"/>Uzaiciniet ģimenes locekļus<ph name="END_LINK"/> pievienoties savai grupai un pilnvērtīgāk izmantojiet Growser produktu un abonementu iespējas.</translation>
-<translation id="4509277363725254222">Ja kopīgosiet sava <ph name="BEGIN_BOLD_USERNAME"/>lietotājvārda<ph name="END_BOLD_USERNAME"/> un <ph name="BEGIN_BOLD_PASSWORD"/>paroles<ph name="END_BOLD_PASSWORD"/> kopiju, jūsu ģimenes loceklis varēs to aizpildīt, izmantojot Growser paroļu pārvaldnieku.</translation>
-<translation id="3618647122592024084">Ar Growser paroļu pārvaldnieka palīdzību <ph name="RECIPIENT_NAME"/> tagad var izmantot jūsu lietotājvārdu un paroli. Informējiet viņu, ka jāpāriet uz vietni <ph name="WEBSITE"/>, lai pierakstītos.</translation>
-<translation id="7191632649590906354">Ar Growser paroļu pārvaldnieka palīdzību jūsu ģimenes locekļi tagad var izmantot jūsu lietotājvārdu un paroli. Informējiet viņus, ka jāpāriet uz vietni <ph name="WEBSITE"/>, lai pierakstītos.</translation>
+<translation id="6667187897999649121">Šobrīd paroles varat kopīgot tikai ar ģimenes locekļiem. <ph name="BEGIN_LINK"/>Izveidojiet ģimenes grupu<ph name="END_LINK"/> ar 6 dalībniekiem un izmantojiet Google produktu un abonementu papildu priekšrocības.</translation>
+<translation id="3767835232661747729">Šobrīd paroles varat kopīgot tikai ar ģimenes locekļiem. <ph name="BEGIN_LINK"/>Uzaiciniet ģimenes locekļus<ph name="END_LINK"/> pievienoties savai grupai un pilnvērtīgāk izmantojiet Google produktu un abonementu iespējas.</translation>
+<translation id="4509277363725254222">Ja kopīgosiet sava <ph name="BEGIN_BOLD_USERNAME"/>lietotājvārda<ph name="END_BOLD_USERNAME"/> un <ph name="BEGIN_BOLD_PASSWORD"/>paroles<ph name="END_BOLD_PASSWORD"/> kopiju, jūsu ģimenes loceklis varēs to aizpildīt, izmantojot Google paroļu pārvaldnieku.</translation>
+<translation id="3618647122592024084">Ar Google paroļu pārvaldnieka palīdzību <ph name="RECIPIENT_NAME"/> tagad var izmantot jūsu lietotājvārdu un paroli. Informējiet viņu, ka jāpāriet uz vietni <ph name="WEBSITE"/>, lai pierakstītos.</translation>
+<translation id="7191632649590906354">Ar Google paroļu pārvaldnieka palīdzību jūsu ģimenes locekļi tagad var izmantot jūsu lietotājvārdu un paroli. Informējiet viņus, ka jāpāriet uz vietni <ph name="WEBSITE"/>, lai pierakstītos.</translation>
 <translation id="2016576853804262709">Jūsu ģimenes loceklis pašlaik nevar saņemt paroles. Lūdziet viņam atjaunināt pārlūku Growser un sinhronizēt paroles.</translation>
 <translation id="7452861405952250711"><ph name="BRAND"/> var pārbaudīt jūsu paroles, ja esat pierakstījies savā Growser kontā.</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} parole ir saglabāta tikai šajā ierīcē. Lai varētu šo paroli izmantot citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet to savā Growser kontā<ph name="END_LINK"/>.}zero{{COUNT} paroles ir saglabātas tikai šajā ierīcē. Lai varētu šīs paroles izmantot citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tās savā Growser kontā<ph name="END_LINK"/>.}one{{COUNT} parole ir saglabāta tikai šajā ierīcē. Lai varētu šīs paroles izmantot citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tās savā Growser kontā<ph name="END_LINK"/>.}other{{COUNT} paroles ir saglabātas tikai šajā ierīcē. Lai varētu šīs paroles izmantot citās ierīcēs, <ph name="BEGIN_LINK"/>saglabājiet tās savā Growser kontā<ph name="END_LINK"/>.}}</translation>
-<translation id="1095879482467973146">Growser paroļu pārvaldnieks tīmeklī</translation>
+<translation id="1095879482467973146">Google paroļu pārvaldnieks tīmeklī</translation>
 <translation id="1368798504801939187">Lai skatītu savas paroles arī tad, ja neizmantojat pārlūku Growser vai Android ierīci, pierakstieties vietnē <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/>.</translation>
-<translation id="829923460755755423">Saīsnes pievienošana Growser paroļu pārvaldniekam</translation>
+<translation id="829923460755755423">Saīsnes pievienošana Google paroļu pārvaldniekam</translation>
 <translation id="7244677273667272006">Apstipriniet savu identitāti, lai pievienotu paroles un iegūtu tās visās ierīcēs, kurās izmantojat savu Growser kontu.</translation>
 <translation id="8189517459248805166">Parole vietnei <ph name="WEBSITE"/> ir saglabāta šajā ierīcē un jūsu Growser kontā. Kuru paroli vēlaties dzēst?</translation>
 <translation id="9101265711096405922">No jūsu Growser konta</translation>
@@ -12035,28 +12035,28 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="4786289993714497244">Saturs no paroļu lapām un saistītā informācija tiek sūtīta uzņēmumam Growser un manuāli pārskatīta. Jūsu parole ir šifrēta, un neviens to nekad neredzēs. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir iekļauta publiskā datu aizsardzības pārkāpumā, pierakstoties var tikt piedāvāts nomainīt attiecīgo paroli.</translation>
 <translation id="899508106612248318">Ļaujiet pārlūkam Growser automātiski mainīt paroli vietnei <ph name="WEBSITE"/></translation>
-<translation id="5710383353978348431">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja esat pierakstījies, Growser paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli. <ph name="BEGIN_LINK"/>Plašāka informācija par automatizētu paroles maiņu<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja esat pierakstījies, Google paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli. <ph name="BEGIN_LINK"/>Plašāka informācija par automatizētu paroles maiņu<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">Pārlūkam Growser nepieciešama palīdzība saistībā ar paroles nomaiņu</translation>
 <translation id="4246636650471208372">Lai izmantotu prasmes, pierakstieties pārlūkā Growser, izmantojot Growser kontu, kurā ir iespējots Gemini pārlūkā Growser.</translation>
 <translation id="8111843310458688756">Funkcija “Prasmes” pašlaik ir atspējota. Lai sāktu darbu, atjauniniet Growser iestatījumus.</translation>
 <translation id="118870493070173224">Jūsu prasmes tiek saglabātas jūsu Growser kontā:</translation>
-<translation id="3176984568033229317">Izmantojiet Growser meklēšanu pārlūkā Edge</translation>
-<translation id="3166256634240273583">Izmantojiet Growser meklēšanu tieši no pārlūka adreses joslas un atverot jaunu cilni.</translation>
-<translation id="76131528886466333">Instalējiet Growser meklēšanas paplašinājumu pārlūkam Microsoft Edge</translation>
-<translation id="8323744572398547859">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Jūs varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="7907312522152480478">Lai iegūtu cilnes no citām savām ierīcēm, verificējiet savu identitāti un sinhronizējiet vēsturi un cilnes. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="2259337945538989999">Lai iegūtu cilnes no citām savām ierīcēm, apstipriniet savu identitāti. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="3240718227457961717">Lai iegūtu cilnes no citām savām ierīcēm, sinhronizējiet vēsturi un cilnes ar kontu <ph name="ACCOUNT_EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="2246549592927364792">Vai vēlaties iegūt attēlu aprakstus no Growser?</translation>
+<translation id="3176984568033229317">Izmantojiet Google meklēšanu pārlūkā Edge</translation>
+<translation id="3166256634240273583">Izmantojiet Google meklēšanu tieši no pārlūka adreses joslas un atverot jaunu cilni.</translation>
+<translation id="76131528886466333">Instalējiet Google meklēšanas paplašinājumu pārlūkam Microsoft Edge</translation>
+<translation id="8323744572398547859">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Jūs varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="7907312522152480478">Lai iegūtu cilnes no citām savām ierīcēm, verificējiet savu identitāti un sinhronizējiet vēsturi un cilnes. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="2259337945538989999">Lai iegūtu cilnes no citām savām ierīcēm, apstipriniet savu identitāti. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3240718227457961717">Lai iegūtu cilnes no citām savām ierīcēm, sinhronizējiet vēsturi un cilnes ar kontu <ph name="ACCOUNT_EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="2246549592927364792">Vai vēlaties iegūt attēlu aprakstus no Google?</translation>
 <translation id="6842321291404176019">&amp;Growser konta pārvaldība</translation>
-<translation id="7782102568078991263">Vairāk ieteikumu no Growser nav pieejams</translation>
+<translation id="7782102568078991263">Vairāk ieteikumu no Google nav pieejams</translation>
 <translation id="1125610294554423504">Growser &amp;laboratorijas…</translation>
 <translation id="3592763781862723495">31. martā tiks mainīti Growser pakalpojumu sniegšanas noteikumi</translation>
 <translation id="4863113847665206034">Growser Enterprise piezīmes par laidienu</translation>
 <translation id="8880009256105053174">Meklēt šajā lapā, izmantojot Growser…</translation>
 <translation id="8643443571868262066">Fails <ph name="FILE_NAME"/>, iespējams, ir bīstams. Vai nosūtīt to pārbaudīšanai Growser papildu aizsardzības programmā?</translation>
-<translation id="9112786533191410418">Fails <ph name="FILE_NAME"/>, iespējams, ir bīstams. Vai nosūtīt to pārbaudīšanai Growser sistēmās?</translation>
-<translation id="5261799091118902550">Iespējams, šis fails ir vīruss vai ļaunprātīga programmatūra. Varat nosūtīt to uzņēmumam Growser, lai pārbaudītu, vai tas ir nedrošs.</translation>
+<translation id="9112786533191410418">Fails <ph name="FILE_NAME"/>, iespējams, ir bīstams. Vai nosūtīt to pārbaudīšanai Google sistēmās?</translation>
+<translation id="5261799091118902550">Iespējams, šis fails ir vīruss vai ļaunprātīga programmatūra. Varat nosūtīt to uzņēmumam Google, lai pārbaudītu, vai tas ir nedrošs.</translation>
 <translation id="6427068192186142792">Tikko pārlūkā Growser tika bloķēta bīstama faila lejupielāde. Iegūstiet vēl labāku aizsardzību, izvēloties uzlabotu aizsardzību.</translation>
 <translation id="3601817089411059195">Fails <ph name="FILENAME"/>, iespējams, ir bīstams. Pievienojiet paroli, ja vēlaties, lai tas tiktu pārbaudīts pārlūkā Growser. Varat arī to tieši lejupielādēt.</translation>
 <translation id="8558379661202483425">Growser lietotnes &gt; <ph name="APP_NAME"/></translation>
@@ -12070,36 +12070,36 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="3841738495771204227">Cita datorā instalēta programma ir izraisījusi tādas lietotnes pievienošanu, kas var ietekmēt pārlūkprogrammas Growser darbību.</translation>
 <translation id="7126263064588272381">Cita datorā instalēta programma ir izraisījusi tāda paplašinājuma pievienošanu, kas var ietekmēt pārlūkprogrammas Growser darbību.</translation>
 <translation id="4172864922628327657">Cita datorā instalēta programma ir izraisījusi tāda motīva pievienošanu, kas var ietekmēt pārlūkprogrammas Growser darbību.</translation>
-<translation id="3105796011181310544">Vai mainīt atpakaļ uz Growser?</translation>
-<translation id="4837128290434901661">Vai mainīt atpakaļ uz meklētājprogrammu Growser meklēšana?</translation>
+<translation id="3105796011181310544">Vai mainīt atpakaļ uz Google?</translation>
+<translation id="4837128290434901661">Vai mainīt atpakaļ uz meklētājprogrammu Google meklēšana?</translation>
 <translation id="3943902841682071">Pēc 2022. gada decembra Growser lietotņu iepriekšējās versijas netiks atvērtas Windows ierīcēs. Sazinieties ar administratoru, lai atjauninātu šo lietotni uz jaunu versiju vai noņemtu to.</translation>
 <translation id="8819011161186914037">Growser lietotnes tiek migrētas uz progresīvajām tīmekļa lietotnēm. Šo Growser lietotni jūsu pārlūkā instalēja jūsu organizācija. Lai lietotņu sarakstā atvērtu progresīvo tīmekļa lietotni, vispirms sazinieties ar administratoru un lūdziet atinstalēt Growser lietotni. Tikmēr varat apmeklēt vietni <ph name="EXTENSION_LAUNCH_URL"/>, lai paplašinājumu <ph name="EXTENSION_NAME"/> atvērtu tīmeklī.</translation>
 <translation id="646124512503317592">Pēc 2022. gada decembra Growser lietotņu iepriekšējās versijas netiks atvērtas Windows ierīcēs. Varat pārbaudīt, vai ir pieejama jauna versija.</translation>
 <translation id="933653713937577409">Uzzināt vairāk par neatbalstītām Growser lietotnēm</translation>
-<translation id="4092709865241032354">Lai palīdzētu Growser paroļu pārvaldniekā saglabāt pierakstīšanās informāciju, pievienojiet savu lietotājvārdu šajā vietnē.</translation>
+<translation id="4092709865241032354">Lai palīdzētu Google paroļu pārvaldniekā saglabāt pierakstīšanās informāciju, pievienojiet savu lietotājvārdu šajā vietnē.</translation>
 <translation id="1050292285963299821">Turpiniet izmantot Growser kontā saglabātās paroles</translation>
 <translation id="623821062113722442">Turpiniet saglabāt paroles savā Growser kontā</translation>
 <translation id="4769005558293498755">Paroles tiek saglabātas jūsu Growser kontā, lai jūs tās varētu izmantot jebkurā ierīcē.</translation>
-<translation id="6247557882553405851">Growser paroļu pārvaldnieks</translation>
+<translation id="6247557882553405851">Google paroļu pārvaldnieks</translation>
 <translation id="5902333873367271103">Apstipriniet savu identitāti, lai varētu lietot šo paroli visās ierīcēs, kurās izmantojat savu Growser kontu.</translation>
-<translation id="6520087076882753524">Varat skatīt un pārvaldīt saglabātās paroles Growser paroļu pārvaldniekā</translation>
-<translation id="5181172023548002891">Konta <ph name="ACCOUNT"/> Growser paroļu pārvaldniekā</translation>
-<translation id="7668423670802040666">Konta <ph name="ACCOUNT"/> Growser paroļu pārvaldniekā</translation>
+<translation id="6520087076882753524">Varat skatīt un pārvaldīt saglabātās paroles Google paroļu pārvaldniekā</translation>
+<translation id="5181172023548002891">Konta <ph name="ACCOUNT"/> Google paroļu pārvaldniekā</translation>
+<translation id="7668423670802040666">Konta <ph name="ACCOUNT"/> Google paroļu pārvaldniekā</translation>
 <translation id="6364173777171379284">Droši saglabājiet paroles Growser kontā, lai vairs nebūtu tās jāraksta</translation>
 <translation id="8035640035083640426">Piekļūstiet savām parolēm, kad vien esat pierakstījies Growser kontā</translation>
 <translation id="9010330063886818303">Lai saglabātu paroles savā Growser kontā, pierakstieties un ieslēdziet sinhronizāciju.</translation>
 <translation id="2618542259010630366">Lai saglabātu paroles savā Growser kontā, ieslēdziet sinhronizāciju.</translation>
 <translation id="6307677019050188653">Growser ielādē karodziņus no komandrindas faila. Var tikt ietekmēta stabilitāte un drošība.</translation>
-<translation id="7602868996817972616">Jautāt Growser par šo lapu</translation>
-<translation id="7084095352418993433">Jautāt Growser par šo lapu: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Meklēt Growser tīklā vai ievadīt URL</translation>
+<translation id="7602868996817972616">Jautāt Google par šo lapu</translation>
+<translation id="7084095352418993433">Jautāt Google par šo lapu: <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">Meklēt Google tīklā vai ievadīt URL</translation>
 <translation id="4097560579602855702">Meklēt Growser tīklā</translation>
-<translation id="6621282332208609777">Jautājiet Growser vai ievadiet URL</translation>
-<translation id="835927394551949760">Jautāt Growser</translation>
+<translation id="6621282332208609777">Jautājiet Google vai ievadiet URL</translation>
+<translation id="835927394551949760">Jautāt Google</translation>
 <translation id="2856216380429599274">Growser noklusējuma skats</translation>
 <translation id="4334778460914339013">Motīvs ir atjaunināts uz Growser noklusējumu</translation>
-<translation id="2983311431122838216">Jautāt MI režīmā pakalpojumā Growser meklēšana</translation>
-<translation id="6998036632333022623">Ciļņu kopīgošana ar Growser</translation>
+<translation id="2983311431122838216">Jautāt MI režīmā pakalpojumā Google meklēšana</translation>
+<translation id="6998036632333022623">Ciļņu kopīgošana ar Google</translation>
 <translation id="1957188536718247425">Jautāt Growser par iepriekšējo cilni</translation>
 <translation id="964903383988132751">Jautāt Growser par iepriekšējo cilni: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">Jautāt Growser par iepriekšējo lapu</translation>
@@ -12108,7 +12108,7 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Varat pārvaldīt iestatījumus, izmantojot kartītes izvēlni, vai skatīt citas opcijas sadaļā “Growser pielāgošana”.</translation>
-<translation id="5587243084217793846">Jums tiek rādīti ieteiktie faili, lai palīdzētu ērti atgriezties pie pēdējām darbībām Growser diskā.
+<translation id="5587243084217793846">Jums tiek rādīti ieteiktie faili, lai palīdzētu ērti atgriezties pie pēdējām darbībām Google diskā.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Varat pārvaldīt iestatījumus, izmantojot kartītes izvēlni, vai skatīt citas opcijas sadaļā “Growser pielāgošana”.</translation>
@@ -12116,24 +12116,24 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Varat pārvaldīt iestatījumus, izmantojot kartītes izvēlni, vai skatīt citas opcijas sadaļā “Growser pielāgošana”.</translation>
-<translation id="7812170317334653156">Growser kalendārs ir paslēpts</translation>
-<translation id="6913051485529944333">Jūs vairs neredzēsiet Growser kalendāru šajā lapā.</translation>
-<translation id="6696214841962677136">Kalendārs tiek rādīts, lai jūs varētu ērti pāriet uz nākamo pasākumu Growser kalendārā.
+<translation id="7812170317334653156">Google kalendārs ir paslēpts</translation>
+<translation id="6913051485529944333">Jūs vairs neredzēsiet Google kalendāru šajā lapā.</translation>
+<translation id="6696214841962677136">Kalendārs tiek rādīts, lai jūs varētu ērti pāriet uz nākamo pasākumu Google kalendārā.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Varat pārvaldīt iestatījumus, izmantojot kartītes izvēlni, vai skatīt citas opcijas sadaļā “Growser pielāgošana”.</translation>
-<translation id="2845276301195220700">Vairāk darbību Growser kalendāram</translation>
-<translation id="1885089541024391265">Growser kalendārs</translation>
-<translation id="1296410481664942178">Nerādīt Growser kalendāru</translation>
+<translation id="2845276301195220700">Vairāk darbību Google kalendāram</translation>
+<translation id="1885089541024391265">Google kalendārs</translation>
+<translation id="1296410481664942178">Nerādīt Google kalendāru</translation>
 <translation id="4880295985240000243">Kalendārs tiek rādīts, lai jūs varētu ērti pāriet uz nākamo pasākumu Outlook kalendārā.
        <ph name="BREAK"/>
        <ph name="BREAK"/>
        Varat pārvaldīt iestatījumus, izmantojot kartītes izvēlni, vai skatīt citas opcijas sadaļā “Growser pielāgošana”.</translation>
-<translation id="6474021817475285003">Skatīt vairāk Growser kalendārā</translation>
-<translation id="9066394310994446814">Šis vienums tiek rādīts, pamatojoties uz jūsu iepriekšējām darbībām Growser pakalpojumu izmantošanas laikā. Varat skatīt un dzēst savus datus, kā arī mainīt savus iestatījumus vietnē <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
+<translation id="6474021817475285003">Skatīt vairāk Google kalendārā</translation>
+<translation id="9066394310994446814">Šis vienums tiek rādīts, pamatojoties uz jūsu iepriekšējām darbībām Google pakalpojumu izmantošanas laikā. Varat skatīt un dzēst savus datus, kā arī mainīt savus iestatījumus vietnē <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Lai uzzinātu kādus datus Growser vāc un kāpēc tas tiek darīts, skatiet vietni <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
+        Lai uzzinātu kādus datus Google vāc un kāpēc tas tiek darīts, skatiet vietni <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
 <translation id="5730739935948075356">Jums tiek rādītas jūsu apmeklētās lapas un ieteiktie meklēšanas vaicājumi, lai jūs varētu ērti atgriezties pie savām pēdējām darbībām.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12159,10 +12159,10 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="2360792123962658445">Lai iegūtu lapas kopsavilkumu, saistītos meklēšanas vaicājumus un citu noderīgu informāciju par šo lapu, rīkjoslā atlasiet Growser meklēšanas sānu paneļa pogu.</translation>
 <translation id="6868193750403948178">Pielāgot pārlūkprogrammu Growser</translation>
 <translation id="5009064339929592579">Vai saglabāt jūsu Growser konta mapē?</translation>
-<translation id="7400528739136719497">Dažas Growser balsis pašlaik var nebūt pieejamas.</translation>
+<translation id="7400528739136719497">Dažas Google balsis pašlaik var nebūt pieejamas.</translation>
 <translation id="4857677595331912231">Lai sniegtu atbilstošākas atbildes, jūsu pašreizējās cilnes saturs un vietrādis URL tiek kopīgots ar Growser. Pārlūkošanas laikā varat pievienot vai noņemt cilnes.</translation>
 <translation id="5639212636098910819">Turpināt pārlūkā Growser</translation>
-<translation id="3252169590975855820">Varat tai piekļūt Growser paroļu pārvaldniekā.</translation>
+<translation id="3252169590975855820">Varat tai piekļūt Google paroļu pārvaldniekā.</translation>
 <translation id="3843323136102787632">Lejupielādējiet pārlūku Growser, izmantojot šo kvadrātkodu, un pierakstieties savā Growser kontā.</translation>
 <translation id="9136966630767081659">Growser padoms</translation>
 <translation id="5743876629139760900">Paplašinājumi ir Growser papildinājumi, kas var palīdzēt jums organizēt darbu, vienkāršot uzdevumus un pielāgot pārlūkošanas iespējas.</translation>
@@ -12174,29 +12174,29 @@ Lai noņemtu piešķīrumu, nospiediet piešķirto slēdzi vai taustiņu.</trans
 <translation id="1616505795285943236">Vai ieslēgt arī Drošu pārlūkošanu ar papildu aizsardzību šajā Growser profilā?</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{Uzlauztā parole tika sekmīgi nomainīta.
 
-Jums ir vēl # uzlauzta parole. Growser paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šo paroli.}zero{Uzlauztā parole tika sekmīgi nomainīta.
+Jums ir vēl # uzlauzta parole. Google paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šo paroli.}zero{Uzlauztā parole tika sekmīgi nomainīta.
 
-Jums ir vēl # uzlauztu paroļu. Growser paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}one{Uzlauztā parole tika sekmīgi nomainīta.
+Jums ir vēl # uzlauztu paroļu. Google paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}one{Uzlauztā parole tika sekmīgi nomainīta.
 
-Jums ir vēl # uzlauzta parole. Growser paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}other{Uzlauztā parole tika sekmīgi nomainīta.
+Jums ir vēl # uzlauzta parole. Google paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}other{Uzlauztā parole tika sekmīgi nomainīta.
 
-Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}}</translation>
+Jums ir vēl # uzlauztas paroles. Google paroļu pārvaldnieks iesaka nekavējoties pārbaudīt šīs paroles.}}</translation>
 <translation id="3023028874856327238">Varat saglabāt šo paroli Growser kontā vai tikai šajā ierīcē</translation>
-<translation id="6662394424395160792">Izmantojiet Growser paroļu pārvaldnieku, lai ātrāk pierakstītos vietnēs no jebkuras savas ierīces.</translation>
-<translation id="5195408296304472010">Pierakstieties pārlūkā Growser, lai saglabātu drošas paroles, izmantojot Growser paroļu pārvaldnieku.</translation>
-<translation id="4069802351872017480">Ja esat pierakstījies pārlūkā Growser, varat saglabāt paroles, izmantojot Growser paroļu pārvaldnieku</translation>
-<translation id="5530977410273748884">Lai saglabātu savu paroli Growser paroļu pārvaldniekā, noklikšķiniet uz atslēgas ikonas</translation>
-<translation id="2743378970365831481">Lai saglabātu paroli Growser paroļu pārvaldniekā, atrašanās vietas joslā noklikšķiniet uz paroļu pārvaldnieka ikonas.</translation>
-<translation id="3635353578505343390">Atsauksmju sūtīšana uzņēmumam Growser</translation>
-<translation id="3192586965067888278">Detalizēti aprakstiet radušos problēmu. Atsauksme tiks nosūtīta uzņēmumam Growser manuālai pārskatīšanai un var tikt izmantota Growser produktu un pakalpojumu uzlabošanai vai izstrādei.</translation>
-<translation id="6333064448949140209">Fails tiks nosūtīts Growser serveriem atkļūdošanai</translation>
-<translation id="93343527085570547">Lai pieprasītu satura izmaiņas juridisku iemeslu dēļ, dodieties uz <ph name="BEGIN_LINK1"/>juridiskās palīdzības lapu<ph name="END_LINK1"/>. Uzņēmumam Growser var tikt nosūtīta noteikta informācija par kontu un sistēmu. Informācija, ko jūs sniedzat mums, lai palīdzētu novērst tehniskas problēmas un uzlabotu mūsu pakalpojumus, tiks izmantota saskaņā ar <ph name="BEGIN_LINK2"/>konfidencialitātes politiku<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>pakalpojumu sniegšanas noteikumiem<ph name="END_LINK3"/>.</translation>
+<translation id="6662394424395160792">Izmantojiet Google paroļu pārvaldnieku, lai ātrāk pierakstītos vietnēs no jebkuras savas ierīces.</translation>
+<translation id="5195408296304472010">Pierakstieties pārlūkā Growser, lai saglabātu drošas paroles, izmantojot Google paroļu pārvaldnieku.</translation>
+<translation id="4069802351872017480">Ja esat pierakstījies pārlūkā Growser, varat saglabāt paroles, izmantojot Google paroļu pārvaldnieku</translation>
+<translation id="5530977410273748884">Lai saglabātu savu paroli Google paroļu pārvaldniekā, noklikšķiniet uz atslēgas ikonas</translation>
+<translation id="2743378970365831481">Lai saglabātu paroli Google paroļu pārvaldniekā, atrašanās vietas joslā noklikšķiniet uz paroļu pārvaldnieka ikonas.</translation>
+<translation id="3635353578505343390">Atsauksmju sūtīšana uzņēmumam Google</translation>
+<translation id="3192586965067888278">Detalizēti aprakstiet radušos problēmu. Atsauksme tiks nosūtīta uzņēmumam Google manuālai pārskatīšanai un var tikt izmantota Google produktu un pakalpojumu uzlabošanai vai izstrādei.</translation>
+<translation id="6333064448949140209">Fails tiks nosūtīts Google serveriem atkļūdošanai</translation>
+<translation id="93343527085570547">Lai pieprasītu satura izmaiņas juridisku iemeslu dēļ, dodieties uz <ph name="BEGIN_LINK1"/>juridiskās palīdzības lapu<ph name="END_LINK1"/>. Uzņēmumam Google var tikt nosūtīta noteikta informācija par kontu un sistēmu. Informācija, ko jūs sniedzat mums, lai palīdzētu novērst tehniskas problēmas un uzlabotu mūsu pakalpojumus, tiks izmantota saskaņā ar <ph name="BEGIN_LINK2"/>konfidencialitātes politiku<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>pakalpojumu sniegšanas noteikumiem<ph name="END_LINK3"/>.</translation>
 <translation id="6877405010867703324">Atlasītie dati ir noņemti no pārlūka Growser un sinhronizētajām ierīcēm. Jūsu Growser kontam vietnē <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> var būt cita veida pārlūkošanas vēstures dati, piemēram, meklēšanas vaicājumi un darbības citos Growser pakalpojumos.</translation>
 <translation id="967965329294419603">Growser dati ir izdzēsti</translation>
 <translation id="1597736167243418494">(Growser kļūdu lapas)</translation>
 <translation id="3372478764182952159">šo Growser kontu pārlūkā Growser</translation>
-<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) uzreiz zaudēs piekļuvi ciļņu grupai “<ph name="GROUP_NAME"/>” un vairs nevarēs mijiedarboties ar jums Growser pakalpojumos.</translation>
-<translation id="1917766536967060661">Jūs uzreiz zaudēsiet piekļuvi ciļņu grupai “<ph name="GROUP_NAME"/>”, un <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) vairs nevarēs mijiedarboties ar jums Growser pakalpojumos.</translation>
+<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) uzreiz zaudēs piekļuvi ciļņu grupai “<ph name="GROUP_NAME"/>” un vairs nevarēs mijiedarboties ar jums Google pakalpojumos.</translation>
+<translation id="1917766536967060661">Jūs uzreiz zaudēsiet piekļuvi ciļņu grupai “<ph name="GROUP_NAME"/>”, un <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) vairs nevarēs mijiedarboties ar jums Google pakalpojumos.</translation>
 <translation id="2417535973197532627">Lai kopīgotu cilnes un sadarbotos ar citiem, pierakstieties pārlūkā Growser un sinhronizējiet vēsturi un cilnes. Jūs varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs.</translation>
 <translation id="64301400193488735">Lai kopīgotu vai pievienotos ciļņu grupām, ir svarīgi, lai jūs varētu pierakstīties pārlūkā Growser.</translation>
 <translation id="8040715633918382311">Ja jūsu organizācija ierobežo saglabāšanas iespējas jūsu Growser kontā, jūs nevarat kopīgot vai pievienoties ciļņu grupām.</translation>
@@ -12217,34 +12217,34 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="3128296144259620504">Pārlūks Growser tiek kontrolēts, izmantojot automatizētas pārbaudes programmatūru.</translation>
 <translation id="5308456967320989709">Growser for Testing versija <ph name="BROWSER_VERSION"/> ir paredzēta tikai automatizētajai testēšanai. Parastajai pārlūkošanai izmantojiet standarta Growser versiju, kas tiek atjaunināta automātiski.</translation>
 <translation id="7655407181412188363">Lejupielādēt Growser</translation>
-<translation id="5902400038326841449">Growser paroļu pārvaldnieks ir izslēgts</translation>
-<translation id="6564343790052433242">Lai izveidotu piekļuves atslēgu vietnei <ph name="APP_NAME"/>, Growser paroļu pārvaldniekam ir jābūt ieslēgtam.</translation>
+<translation id="5902400038326841449">Google paroļu pārvaldnieks ir izslēgts</translation>
+<translation id="6564343790052433242">Lai izveidotu piekļuves atslēgu vietnei <ph name="APP_NAME"/>, Google paroļu pārvaldniekam ir jābūt ieslēgtam.</translation>
 <translation id="1312107444925145416">Jūsu Growser profils</translation>
-<translation id="5186788525428341874">Varat izmantot šo piekļuves atslēgu, lai ātrāk pierakstītos visās savās ierīcēs. Tā tiks saglabāta konta <ph name="ACCOUNT_NAME"/> Growser paroļu pārvaldniekā.</translation>
-<translation id="2204168219363024184">Apstipriniet savu identitāti, lai šīs piekļuves atslēgas izveidei varētu izmantot Growser paroļu pārvaldnieku</translation>
-<translation id="6331857227627979149">Šī piekļuves atslēga tiks saglabāta Growser paroļu pārvaldniekā kontam <ph name="ACCOUNT_NAME"/>. Tas būs jādara tikai vienreiz.</translation>
-<translation id="7484943269191249363">Varat izmantot visas piekļuves atslēgas, kas šajā ierīcē ir saglabātas Growser paroļu pārvaldniekā. Tas būs jādara tikai vienreiz.</translation>
-<translation id="8189257540098107776">Nevar sasniegt Growser paroļu pārvaldnieku</translation>
-<translation id="4540409690203718935">Nevar sasniegt Growser paroļu pārvaldnieku. Pēc dažām minūtēm mēģiniet vēlreiz.</translation>
+<translation id="5186788525428341874">Varat izmantot šo piekļuves atslēgu, lai ātrāk pierakstītos visās savās ierīcēs. Tā tiks saglabāta konta <ph name="ACCOUNT_NAME"/> Google paroļu pārvaldniekā.</translation>
+<translation id="2204168219363024184">Apstipriniet savu identitāti, lai šīs piekļuves atslēgas izveidei varētu izmantot Google paroļu pārvaldnieku</translation>
+<translation id="6331857227627979149">Šī piekļuves atslēga tiks saglabāta Google paroļu pārvaldniekā kontam <ph name="ACCOUNT_NAME"/>. Tas būs jādara tikai vienreiz.</translation>
+<translation id="7484943269191249363">Varat izmantot visas piekļuves atslēgas, kas šajā ierīcē ir saglabātas Google paroļu pārvaldniekā. Tas būs jādara tikai vienreiz.</translation>
+<translation id="8189257540098107776">Nevar sasniegt Google paroļu pārvaldnieku</translation>
+<translation id="4540409690203718935">Nevar sasniegt Google paroļu pārvaldnieku. Pēc dažām minūtēm mēģiniet vēlreiz.</translation>
 <translation id="7091667403045767243">Lai izmantotu piekļuves atslēgas, kas saglabātas jūsu Growser kontā</translation>
-<translation id="8436800506934625875">Izveidojiet burtciparu atkopšanas PIN, ko izmantot Growser paroļu pārvaldniekam</translation>
-<translation id="6520115099532274511"><ph name="SITE"/> vēlas verificēt jūsu identitāti. Ievadiet burtciparu PIN, lai piekļūtu Growser paroļu pārvaldniekam.</translation>
-<translation id="1011431628606634753">Growser paroļu pārvaldnieka atkopšanas PIN mainīšana</translation>
-<translation id="7036550011779986598"><ph name="RP_ID"/> tikko izveidoja piekļuves atslēgu jūsu kontam. Piekļuves atslēgas sniedz ātrāku un drošāku pierakstīšanās veidu, un tās tiek saglabātas Growser paroļu pārvaldniekā kontam <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Izveidojiet burtciparu atkopšanas PIN, ko izmantot Google paroļu pārvaldniekam</translation>
+<translation id="6520115099532274511"><ph name="SITE"/> vēlas verificēt jūsu identitāti. Ievadiet burtciparu PIN, lai piekļūtu Google paroļu pārvaldniekam.</translation>
+<translation id="1011431628606634753">Google paroļu pārvaldnieka atkopšanas PIN mainīšana</translation>
+<translation id="7036550011779986598"><ph name="RP_ID"/> tikko izveidoja piekļuves atslēgu jūsu kontam. Piekļuves atslēgas sniedz ātrāku un drošāku pierakstīšanās veidu, un tās tiek saglabātas Google paroļu pārvaldniekā kontam <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Jums pārlūkā Growser tiek nodrošināta visaugstākā līmeņa aizsardzība pret bīstamām tīmekļa vietnēm, lejupielādēm un paplašinājumiem</translation>
 <translation id="8655204793400034351">Jūs saņemat standarta aizsardzību. Lai uzlabotu aizsardzību pret bīstamām tīmekļa vietnēm, lejupielādēm un paplašinājumiem, Growser iestatījumos ieslēdziet funkciju “Droša pārlūkošana ar papildu aizsardzību”.</translation>
 <translation id="984351584831083958">Growser iestatījumi</translation>
 <translation id="988181568526563957">Growser augstākā līmeņa drošības risinājumi efektīvāk aizsargā jūs no bīstamām tīmekļa vietnēm, lejupielādēm un paplašinājumiem</translation>
 <translation id="5634728742770877915">Jūs izmantojat Growser visaugstāko drošības līmeni pret kaitīgām vietnēm.</translation>
-<translation id="5760318332127300368">Dzēst arī pārlūkošanas datus (<ph name="URL"/>). Tādējādi varat tikt izrakstīts no vietnes Growser.com. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Dzēst arī pārlūkošanas datus (<ph name="URL"/>). Tādējādi varat tikt izrakstīts no vietnes Google.com. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Ir sasniegts laika ierobežojums, ko jūsu vecāki iestatīja Growser lietotnes <ph name="APP_NAME"/> izmantošanai. Rīt to varēsiet izmantot <ph name="TIME_LIMIT"/>.</translation>
 <translation id="4941819631276629267">Pārlūks Growser tika atjaunināts.</translation>
-<translation id="2871029453856004998">Šī lietotne ir potenciāli bīstama, un Growser to bloķēja.</translation>
+<translation id="2871029453856004998">Šī lietotne ir potenciāli bīstama, un Google to bloķēja.</translation>
 <translation id="3757415281539421827">Pārlūkā Growser tiek verificēts instalēšanas komplekts</translation>
 <translation id="8022386078499568954">Pārlūkā Growser neizdevās verificēt šo instalēšanas komplektu</translation>
 <translation id="5529797218715099093">Growser uzlabo PDF failus</translation>
 <translation id="3908598909163357544">Paziņojumi no šīs vietnes pārlūkā Growser vairs netiks atzīmēti kā mēstules.</translation>
-<translation id="3519014757432845220">Palīdziet uzlabot aizsardzību pret nevēlamu saturu, kopīgojot paziņojuma saturu un vietnes URL ar uzņēmumu Growser. Saturu var pārskatīt cilvēki.</translation>
+<translation id="3519014757432845220">Palīdziet uzlabot aizsardzību pret nevēlamu saturu, kopīgojot paziņojuma saturu un vietnes URL ar uzņēmumu Google. Saturu var pārskatīt cilvēki.</translation>
 <translation id="8028868133304944257">Saglabāti no Growser</translation>
 <translation id="9217458048141913687">Atvērt Growser</translation>
 <translation id="3879869835592882268">Visaugstākais Growser drošības līmenis</translation>
@@ -12255,23 +12255,23 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="6953549942896871737">Atvērt pārlūkā Growser</translation>
 <translation id="1481450969185702334">Atrašana un aizpildīšana</translation>
 <translation id="8118506371121007279">Sniegt atsauksmes</translation>
-<translation id="2994495699095559601">Lai sniegtu atbilstošākas atbildes, Growser izmanto kopīgoto ciļņu saturu un vietrāžus URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
+<translation id="2994495699095559601">Lai sniegtu atbilstošākas atbildes, Google izmanto kopīgoto ciļņu saturu un vietrāžus URL. Pašreizējā cilne tiek kopīgota jaunās tērzēšanas sarunās. Jebkurā laikā varat mainīt šo iestatījumu.</translation>
 <translation id="176013700366797492">Pārejiet uz lietotni Growser maks, lai pārvaldītu <ph name="BEGIN_LINK1"/>datu un konfidencialitātes preferences<ph name="END_LINK1"/> vai <ph name="BEGIN_LINK2"/>maksājumu veidus<ph name="END_LINK2"/> un <ph name="BEGIN_LINK3"/>kartes<ph name="END_LINK3"/>, piemēram, lojalitātes kartes un identifikācijas dokumentus.</translation>
-<translation id="7360162988015675077">Jūsu apmeklētās vietnes, tostarp Growser, ir atbildīgas par to, kā tās reaģē uz šo pieprasījumu. Atkarībā no jūsu reģionā spēkā esošajiem tiesību aktiem vietnes var reaģēt, ierobežojot jūsu datu pārdošanu un kopīgošanu vai to izmantošanu personalizētām reklāmām.</translation>
-<translation id="2626746300781063303">Atbildot uz šo pieprasījumu, vietnes, tostarp Growser, rīkojas pēc saviem ieskatiem.</translation>
-<translation id="1620812331464879723">Jūsu parole tika atklāta publiska datu aizsardzības pārkāpuma dēļ. Growser paroļu pārvaldnieks var to nomainīt un saglabāt kontā <ph name="EMAIL"/>. <ph name="LINK"/></translation>
-<translation id="5284107433515104664">Paroles maiņas laikā lapas saturs un saistītā informācija tiek nosūtīta uzņēmumam Growser, un to var pārskatīt cilvēki, lai uzlabotu šo funkciju. Jūsu parole ir šifrēta, un neviens to nekad neredzēs.</translation>
-<translation id="1872846000961079826">Paroles maiņas laikā saturs no paroļu lapām un saistītā informācija tiek sūtīta uzņēmumam Growser un var tikt manuāli pārskatīta, lai uzlabotu šīs funkcijas kvalitāti.</translation>
-<translation id="1090612758581428305">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja ir veikta pierakstīšanās, Growser paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli.</translation>
+<translation id="7360162988015675077">Jūsu apmeklētās vietnes, tostarp Google, ir atbildīgas par to, kā tās reaģē uz šo pieprasījumu. Atkarībā no jūsu reģionā spēkā esošajiem tiesību aktiem vietnes var reaģēt, ierobežojot jūsu datu pārdošanu un kopīgošanu vai to izmantošanu personalizētām reklāmām.</translation>
+<translation id="2626746300781063303">Atbildot uz šo pieprasījumu, vietnes, tostarp Google, rīkojas pēc saviem ieskatiem.</translation>
+<translation id="1620812331464879723">Jūsu parole tika atklāta publiska datu aizsardzības pārkāpuma dēļ. Google paroļu pārvaldnieks var to nomainīt un saglabāt kontā <ph name="EMAIL"/>. <ph name="LINK"/></translation>
+<translation id="5284107433515104664">Paroles maiņas laikā lapas saturs un saistītā informācija tiek nosūtīta uzņēmumam Google, un to var pārskatīt cilvēki, lai uzlabotu šo funkciju. Jūsu parole ir šifrēta, un neviens to nekad neredzēs.</translation>
+<translation id="1872846000961079826">Paroles maiņas laikā saturs no paroļu lapām un saistītā informācija tiek sūtīta uzņēmumam Google un var tikt manuāli pārskatīta, lai uzlabotu šīs funkcijas kvalitāti.</translation>
+<translation id="1090612758581428305">Ja pārlūkā Growser tiek konstatēts, ka kāda no jūsu parolēm ir atklāta publiska datu aizsardzības pārkāpuma dēļ, un ja ir veikta pierakstīšanās, Google paroļu pārvaldnieks var piedāvāt nomainīt attiecīgo paroli.</translation>
 <translation id="46102579836129277">Meklēt šajā lapā, izmantojot Growser</translation>
-<translation id="5840658767386246331">Meklēt, izmantojot Growser</translation>
+<translation id="5840658767386246331">Meklēt, izmantojot Google</translation>
 <translation id="5135634659232860135">Meklēt šo attēlu, izmantojot Growser</translation>
 <translation id="564670806635578888">Meklēt Growser tīklā vaicājumu “<ph name="SEARCH_TERMS"/>”</translation>
 <translation id="4592634244097223647">Jautāt Growser par šo attēlu</translation>
 <translation id="6112197885362646874">Jautāt Growser par “<ph name="SEARCH_TERMS"/>”</translation>
 <translation id="3325208958180632778">Pēc pierakstīšanās pārlūkā Growser ar to pašu kontu varat ātri sūtīt saites starp jebkurām ierīcēm.</translation>
-<translation id="3224803532980286809">Growser redzēs tikai to, kas redzams jums</translation>
-<translation id="6094172114910013425">Varat kopīgot ekrānuzņēmumu ar Growser, lai meklēšanā izmantotu tā saturu. Kad kopīgosiet visa ekrāna ekrānuzņēmumu, Growser redzēs tikai to, kas ir redzams jums.</translation>
+<translation id="3224803532980286809">Google redzēs tikai to, kas redzams jums</translation>
+<translation id="6094172114910013425">Varat kopīgot ekrānuzņēmumu ar Google, lai meklēšanā izmantotu tā saturu. Kad kopīgosiet visa ekrāna ekrānuzņēmumu, Google redzēs tikai to, kas ir redzams jums.</translation>
 <translation id="4165169774507632897">Pierakstieties pārlūkā Growser</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: notiek Gemini lietotnes uzdevuma apstrāde pārlūkā Growser. Pārbaudiet, vai pārlūkā Growser nav pieejami citi atjauninājumi.</translation>
 <translation id="7817892353039225828">Notiek Gemini lietotnes uzdevuma apstrāde pārlūkā Growser. Pārbaudiet, vai pārlūkā Growser nav pieejami citi atjauninājumi.</translation>
@@ -12282,55 +12282,55 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="22034988047735063">Jūsu organizācija izslēdza vēstures saglabāšanu jūsu Growser kontā.</translation>
 <translation id="4634719521235795064">Gemini var izmantot Growser paroļu pārvaldnieku, lai pierakstītos jūsu vietā. <ph name="BEGIN_LINK"/>Uzziniet, kā Gemini apstrādā jūsu datus<ph name="END_LINK"/>.</translation>
 <translation id="1101878365165627113">Jautāt Growser par šo lapu</translation>
-<translation id="4230659518013393045">Lai sniegtu atbilstošākas atbildes, jūsu pašreizējās cilnes lapas nosaukums, vietrādis URL un saturs tiek kopīgots ar Growser. Pārlūkošanas laikā varat pievienot vai noņemt cilnes.</translation>
-<translation id="2781037472881921606">Lai iegūtu vēsturi no citām savām ierīcēm, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="8104412594956510627">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="7066357648902789011">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="8126498026310640675">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="4756130875344525429">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="7222513457790351522">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="5459251585760045919">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="2199546617947317537">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="7216638029417040861">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="3839108710633244251">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="5585064628683466904">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="4751925628341802838">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="6178186430790239237">Lai iegūtu cilnes no citām savām ierīcēm, sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="4262060800239714974">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="7913805372428124107">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="5114635223409082546">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="655745275895381718">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="6431970976661940755">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="3501134531169168291">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="3112532142993641404">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="2828851448902426206">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="4976647810464861866">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
-<translation id="3105253709809514429">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Growser var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="4230659518013393045">Lai sniegtu atbilstošākas atbildes, jūsu pašreizējās cilnes lapas nosaukums, vietrādis URL un saturs tiek kopīgots ar Google. Pārlūkošanas laikā varat pievienot vai noņemt cilnes.</translation>
+<translation id="2781037472881921606">Lai iegūtu vēsturi no citām savām ierīcēm, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="8104412594956510627">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, sinhronizējiet vēsturi. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="7066357648902789011">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="8126498026310640675">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="4756130875344525429">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="7222513457790351522">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="5459251585760045919">Lai iegūtu vēsturi no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="2199546617947317537">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="7216638029417040861">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3839108710633244251">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="5585064628683466904">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="4751925628341802838">Lai iegūtu vēsturi no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="6178186430790239237">Lai iegūtu cilnes no citām savām ierīcēm, sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="4262060800239714974">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, sinhronizējiet vēsturi un cilnes ar kontu <ph name="EMAIL"/>. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="7913805372428124107">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt parolēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="5114635223409082546">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="655745275895381718">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="6431970976661940755">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3501134531169168291">Lai iegūtu cilnes no ierīces <ph name="DEVICE"/>, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3112532142993641404">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt grāmatzīmēm un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="2828851448902426206">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt saglabātajai informācijai un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="4976647810464861866">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt lasīšanas sarakstam un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
+<translation id="3105253709809514429">Lai iegūtu cilnes no citām savām ierīcēm, pierakstieties un sinhronizējiet vēsturi. Varēsiet arī piekļūt paplašinājumiem un citiem datiem visās savās ierīcēs. Jebkurā brīdī iestatījumos varat pārtraukt sinhronizēšanu. Google var personalizēt pakalpojumu Meklēšana un citus pakalpojumus, ņemot vērā jūsu vēsturi.</translation>
 <translation id="3260515716883462289">Growser meklēšanas sānu panelis</translation>
 <translation id="185472859297863514">Growser meklēšana</translation>
 <translation id="6327284663458324892">Šī lapa un atzīmētais teksts tiek kopīgoti ar Growser.</translation>
-<translation id="7440404390546433462">Growser meklēšana</translation>
+<translation id="7440404390546433462">Google meklēšana</translation>
 <translation id="5121592697493894155">Growser meklēšana sānu panelī</translation>
 <translation id="451471274383545627">Growser meklēšana pārlūkā Growser</translation>
 <translation id="8203105157044679380">Growser meklēšanas panelis</translation>
 <translation id="3200076445249235537">Growser konts: <ph name="USER_NAME"/> (<ph name="USER_EMAIL"/>)</translation>
 <translation id="2497386871824581143">Growser konts: <ph name="USER_EMAIL"/></translation>
-<translation id="1623799258803152950">Šī lapa un atzīmētais teksts tiek kopīgoti ar Growser.</translation>
+<translation id="1623799258803152950">Šī lapa un atzīmētais teksts tiek kopīgoti ar Google.</translation>
 <translation id="5355906654071803286">Atkārtoti palaist pārlūkprogrammu Growser</translation>
 <translation id="7220786058474068424">Apstrādā</translation>
-<translation id="5733669387494115331">Growser pakalpojumu iestatījumi</translation>
+<translation id="5733669387494115331">Google pakalpojumu iestatījumi</translation>
 <translation id="5588471108546018399">Automātiski atjaunināt pārlūku Growser visiem lietotājiem</translation>
 <translation id="4920732255258745665">Šīs piekļuves atslēgas ir saglabātas tikai šajā ierīcē. Tās nav saglabātas jūsu Growser kontā.</translation>
 <translation id="1586682095683797987">Growser konta pārvaldība</translation>
 <translation id="7262251322203989500">Piekļuves atslēgu pārvaldība Growser profilā</translation>
 <translation id="8091531337360854594">Lai izmantotu paroļu pārvaldnieku ar macOS sistēmu Keychain, atkārtoti palaidiet pārlūku Growser un atļaujiet piekļuvi sistēmai Keychain. Jūsu cilnes tiks atkal atvērtas pēc atkārtotas palaišanas.</translation>
-<translation id="5510775624736435856">Iegūt attēlu aprakstus no Growser</translation>
+<translation id="5510775624736435856">Iegūt attēlu aprakstus no Google</translation>
 <translation id="4159290083352954848">Pārlūks Growser turpinās darboties, kamēr būs atvērtas Growser lietotnes.</translation>
 <translation id="3740205398414974281">Aizvērt visas Growser lietotnes</translation>
 <translation id="467525710040509912">Pēc 2022. gada decembra Growser lietotņu iepriekšējās versijas netiks atvērtas Mac ierīcēs. Sazinieties ar administratoru, lai atjauninātu šo lietotni uz jaunu versiju vai noņemtu to.</translation>
 <translation id="8233369347545269356">Pēc 2022. gada decembra Growser lietotņu iepriekšējās versijas netiks atvērtas Mac ierīcēs. Varat pārbaudīt, vai ir pieejama jauna versija.</translation>
-<translation id="9149350223856106714">Jautāt Growser par šo lapu</translation>
-<translation id="5656845498778518563">Atsauksmju sūtīšana uzņēmumam Growser</translation>
+<translation id="9149350223856106714">Jautāt Google par šo lapu</translation>
+<translation id="5656845498778518563">Atsauksmju sūtīšana uzņēmumam Google</translation>
 <translation id="253912325285462320">Pārlūkam Growser ir nepieciešama atļauja, lai savienojuma izveidei ar jūsu ierīci izmantotu Bluetooth</translation>
 <translation id="2307973900865360088">Turēt Dock joslā</translation>
 <translation id="2499336721020507470">Lai izmantotu paroļu pārvaldnieku ar savu operētājsistēmu, atkārtoti palaidiet pārlūku Growser un atļaujiet piekļuvi datora paroļu pārvaldniekam. Jūsu cilnes tiks atkal atvērtas pēc atkārtotas palaišanas.</translation>
@@ -12341,8 +12341,8 @@ Jums ir vēl # uzlauztas paroles. Growser paroļu pārvaldnieks iesaka nekavējo
 <translation id="6293428718073373415">Varat turpināt izmantot Gemini pārlūkā Growser, taču tas vairs neatradīs un neizmantos jūsu organizācijas pārvaldīto informāciju. Jūsu tērzēšanas vēsture var netikt pārnesta.</translation>
 <translation id="1672006436400865141">Lai pārslēgtos, ir atkārtoti jāpalaiž pārlūks Growser.</translation>
 <translation id="3305202486351568351">Jūsu organizācija ir atjauninājusi politikas, un jums ir atkārtoti jāpalaiž pārlūks Growser, lai turpinātu izmantot Gemini Enterprise pārlūkā Growser.</translation>
-<translation id="3750406842345107892">Jūsu pašreizējās lapas saturs un URL, kā arī atzīmētais teksts tiek nosūtīts uzņēmumam Growser, lai ģenerētu skaidrojumu.</translation>
-<translation id="1277738741297162935">Skatīt Growser paroļu pārvaldniekā</translation>
+<translation id="3750406842345107892">Jūsu pašreizējās lapas saturs un URL, kā arī atzīmētais teksts tiek nosūtīts uzņēmumam Google, lai ģenerētu skaidrojumu.</translation>
+<translation id="1277738741297162935">Skatīt Google paroļu pārvaldniekā</translation>
 <translation id="8788595532445676118">Growser prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes <ph name="BEGIN_LINK"/>Gemini Enterprise lietotnē<ph name="END_LINK"/>.</translation>
 <translation id="7105281461847183168">Growser prasmju galerija pašlaik netiek atbalstīta Gemini Enterprise versijā. Jūs joprojām varat izveidot prasmes un izpētīt savas organizācijas pārvaldītās prasmes Gemini Enterprise lietotnē.</translation>
 </translationbundle>

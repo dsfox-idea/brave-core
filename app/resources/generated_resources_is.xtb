@@ -110,7 +110,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 flipi}one{<ph name="GROUP_TITLE"/> - # flipi}other{<ph name="GROUP_TITLE"/> - # flipar}}</translation>
 <translation id="1082214733466244292">Kerfisstjórinn hefur lokað fyrir tilteknar aðgerðir í þessu tæki</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> vill endurstilla Growser stillingarnar þínar í upprunaleg gildi. Þetta endurstillir upphafssíðuna, síðu nýrra flipa og leitarvélina, gerir viðbætur óvirkar og fjarlægir alla festa flipa. Þetta hreinsar líka skammtímagögn á borð við fótspor, innihald og vefsvæðagögn.</translation>
-<translation id="1082423423253606499">Opnaðu Growser-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/> og <ph name="BEGIN_LINK_PASSES"/>pössum<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Opnaðu Google-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/> og <ph name="BEGIN_LINK_PASSES"/>pössum<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Skrár án nettengingar</translation>
 <translation id="1083050113196701330">Uppfærsluathugun tókst. Engin uppfærsla var tiltæk</translation>
 <translation id="7867676784813107552">Growser-svæði</translation>
@@ -122,7 +122,7 @@ Athugaðu aðgangsorðin þín hvenær sem er í <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1085064499066015002">Alltaf á öllum vefsvæðum</translation>
 <translation id="1085340215550339505">Hægt er að vinna úr efni og vefslóðum síðnanna sem þú opnar í leynirými í skýinu í því skyni að koma með tímanlegar tillögur um breytingar á aðgangsorðum</translation>
 <translation id="1085558727130096638">Taktu þátt í flipahópnum sem <ph name="OWNER_FIRST_NAME"/> og <ph name="NUM_OTHER_MEMBERS"/> til viðbótar eru í</translation>
-<translation id="1086486568852410168">Leita með Growser linsu</translation>
+<translation id="1086486568852410168">Leita með Google linsu</translation>
 <translation id="1090126737595388931">Engin bakgrunnsforrit í gangi</translation>
 <translation id="109038914521989341">Tilgreindu ástæðu þess að þú ert að afrita þessi gögn:</translation>
 <translation id="1090541560108055381">Gakktu úr skugga um að þessi kóði birtist í báðum tækjunum áður en þú parar</translation>
@@ -145,7 +145,7 @@ Athugaðu aðgangsorðin þín hvenær sem er í <ph name="GOOGLE_PASSWORD_MANAG
 <translation id="1109482864356262001">Eiginleikar sem þurfa hreyfi- eða birtuskynjara virka ekki</translation>
 <translation id="1110155001042129815">Bíða</translation>
 <translation id="111168944932507021">Setja flipahóp í fókus</translation>
-<translation id="1112227834592480032">Smelltu á hnapp Growser-linsu og síðan á vandamálið til að draga það hingað</translation>
+<translation id="1112227834592480032">Smelltu á hnapp Google-linsu og síðan á vandamálið til að draga það hingað</translation>
 <translation id="1112420131909513020">Bakgrunnsflipi er að nota Bluetooth</translation>
 <translation id="1112998165730922436">Hlé var gert á vörpun</translation>
 <translation id="1114102982691049955"><ph name="PRINTER_MANUFACTURER"/> <ph name="PRINTER_MODEL"/> (USB)</translation>
@@ -1244,7 +1244,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="2061366302742593739">Ekkert til að sýna</translation>
 <translation id="3767686227734654975">Ef Growser finnur eitt aðgangsorðanna þinna í opinberu öryggisbroti getur Growser-aðgangsorðastjórnun boðist til að breyta því fyrir þig ef þú ert skráð(ur) inn. <ph name="BEGIN_LINK"/>Nánar um sjálfvirka breytingu aðgangsorða<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">Eyða gögnum þegar þú lokar öllum gluggum. Gögn eru meðhöndluð eins og vefsvæðið sem þú ert að skoða</translation>
-<translation id="2067778293100584091">Opnaðu Growser-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/> á borð við tryggðarkort, skilríki og tilboð</translation>
+<translation id="2067778293100584091">Opnaðu Google-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/> á borð við tryggðarkort, skilríki og tilboð</translation>
 <translation id="2068581968816126410">Notaðu bókamerki í mörgum tækjum</translation>
 <translation id="2069020119963193894">&amp;Stærð</translation>
 <translation id="2071393345806050157">Engin staðbundin annálsskrá.</translation>
@@ -1339,7 +1339,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="2145688286532368277">Slökkt er á fínstillingu JavaScript fyrir þetta vefsvæði.</translation>
 <translation id="2145917706968602070">Gakktu úr skugga um að síminn sé nálægt þér, ólæstur og með kveikt á Bluetooth og WiFi</translation>
 <translation id="2146263598007866206">Vefsvæði gætu sjálfkrafa sótt tengdar skrár saman til að spara þér tíma</translation>
-<translation id="2147402320887035428">Þessi skrá kann að vera spilliforrit.<ph name="LINE_BREAK"/>Örugg vefskoðun Growser athugar hvort skráin sé óörugg — skönnun tekur almennt nokkrar sekúndur.</translation>
+<translation id="2147402320887035428">Þessi skrá kann að vera spilliforrit.<ph name="LINE_BREAK"/>Örugg vefskoðun Google athugar hvort skráin sé óörugg — skönnun tekur almennt nokkrar sekúndur.</translation>
 <translation id="2147584561902725329">Síðasta keyrsla reglubundins verkefnis:</translation>
 <translation id="2148219725039824548">Villa við að tengja deilt efni. Tilgreint deilt efni fannst ekki á netinu.</translation>
 <translation id="2148248734299717598">Loka vinstra yfirliti</translation>
@@ -1381,7 +1381,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="2184272387334793084">Skráðu þig inn til að sækja aðgangsorðin og fleira í öllum tækjunum þínum</translation>
 <translation id="8098574385249290065">Leyfa Growser að velja hvenær vefsvæði geta spilað hljóð (ráðlagt)</translation>
 <translation id="2184754597051264978">Gemini mun ekki lengur geta skráð þig inn á <ph name="URL"/></translation>
-<translation id="2186206192313702726">Growser linsa</translation>
+<translation id="2186206192313702726">Google linsa</translation>
 <translation id="2186539124645132614">Byrja nýtt spjall við Gemini</translation>
 <translation id="2187675480456493911">Samstillt við önnur tæki á reikningnum. Breytingar annarra notenda á stillingum verða ekki samstilltar. <ph name="LINK_BEGIN"/>Frekari upplýsingar<ph name="LINK_END"/></translation>
 <translation id="2187906491731510095">Viðbætur uppfærðar</translation>
@@ -2191,7 +2191,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="2873956234023215251">Ekki tókst að setja forrit upp. Eitthvað fór úrskeiðis.</translation>
 <translation id="2874939134665556319">Fyrra lag</translation>
 <translation id="4156865452842056672">(Growser-villusíður)</translation>
-<translation id="2876369937070532032">Sendir vefslóð sumra síðna sem þú skoðar til Growser, þegar öryggi þitt er í hættu</translation>
+<translation id="2876369937070532032">Sendir vefslóð sumra síðna sem þú skoðar til Google, þegar öryggi þitt er í hættu</translation>
 <translation id="2876484123356705658">Velja tímabil</translation>
 <translation id="2876556152483133018">Leit fyrir vefsvæði</translation>
 <translation id="2877467134191447552">Þú getur bætt við öðrum reikningum til að nálgast vefsvæði og forrit.</translation>
@@ -2286,7 +2286,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="7759126329265642843">Kveiktu á forritarastillingu til að nota þessa viðbót sem Vefverslun Chrome getur ekki farið yfir.</translation>
 <translation id="2957987442574819977">Óvæntar niðurstöður frá Gemini</translation>
 <translation id="2958721676848865875">Viðvörun pakkaviðbótar</translation>
-<translation id="2959474507964749987">Þessi dulkóðaða skrá gæti verið vírus eða spilliforrit.<ph name="LINE_BREAK"/>Til að athuga hvort hún sé ótraust geturðu sent skrána og aðgangsorðið í örugga vefskoðun Growser. Almennt tekur aðeins nokkrar sekúndur að skanna.<ph name="LINE_BREAK"/>Bættu við aðgangsorði skráarinnar til að skanna.</translation>
+<translation id="2959474507964749987">Þessi dulkóðaða skrá gæti verið vírus eða spilliforrit.<ph name="LINE_BREAK"/>Til að athuga hvort hún sé ótraust geturðu sent skrána og aðgangsorðið í örugga vefskoðun Google. Almennt tekur aðeins nokkrar sekúndur að skanna.<ph name="LINE_BREAK"/>Bættu við aðgangsorði skráarinnar til að skanna.</translation>
 <translation id="2961040541145689181">Nýtt spjall</translation>
 <translation id="2961695502793809356">Smelltu til að fara áfram, haltu inni til að sjá feril</translation>
 <translation id="29618148602069201">Efni</translation>
@@ -2396,7 +2396,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="3037193115779933814">Bókstafir og tölur</translation>
 <translation id="3038612606416062604">Bæta prentara við handvirkt</translation>
 <translation id="303955801043931176">Flipa lokað</translation>
-<translation id="3040435070100611531">Passarnir þínir í Growser-veski</translation>
+<translation id="3040435070100611531">Passarnir þínir í Google-veski</translation>
 <translation id="304169924727249890">Taktu þátt í flipahópnum sem <ph name="OWNER_FIRST_NAME"/> er í</translation>
 <translation id="3042097545107738107">Breyttu áætlun fyrir fínstillta hleðslu.</translation>
 <translation id="3043016484125065343">Skráðu þig inn til að sjá bókamerkin þín</translation>
@@ -4084,7 +4084,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="4481467543947557978">þjónustuaðili</translation>
 <translation id="4482990632723642375">Flipa nýlega lokað</translation>
 <translation id="4486333480498805415">Staðsetningarnákvæmni</translation>
-<translation id="4487416356987296988">Opnaðu Growser-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Opnaðu Google-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Mega nota myndavélina</translation>
 <translation id="4490798467014431984">Viðbætur eru ekki leyfðar á þessu vefsvæði</translation>
 <translation id="3966104135245031874">Dulkóða samstillt aðgangsorð með Growser reikningnum þínum</translation>
@@ -4461,7 +4461,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="4814114628197290459">Eyða IBAN</translation>
 <translation id="4814378367953456825">Veldu fingrafarinu heiti</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{1 bókamerki eytt}one{{COUNT} bókamerki eytt}other{{COUNT} bókamerkjum eytt}}</translation>
-<translation id="481689174647911539">Þessi skrá gæti verið vírus eða spilliforrit.<ph name="LINE_BREAK"/>Þú getur sent hana til öruggrar vefskoðunar Growser til að athuga hvort hún sé örugg. Almennt tekur aðeins nokkrar sekúndur að skanna.</translation>
+<translation id="481689174647911539">Þessi skrá gæti verið vírus eða spilliforrit.<ph name="LINE_BREAK"/>Þú getur sent hana til öruggrar vefskoðunar Google til að athuga hvort hún sé örugg. Almennt tekur aðeins nokkrar sekúndur að skanna.</translation>
 <translation id="4818449958253566215">Bætir við ræsivalmynd</translation>
 <translation id="4819323978093861656">{0,plural, =0{Lokar núna.}=1{Lokar eftir: 1 sekúndu}one{Lokar eftir: # sekúndu}other{Lokar eftir: # sekúndur}}</translation>
 <translation id="4819818293886748542">Fá tengil fyrir þjónustuverkfæri</translation>
@@ -4951,7 +4951,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="5230516054153933099">Gluggi</translation>
 <translation id="4179272988780553308">Growser þarf aðstoð við að breyta aðgangsorðinu þínu</translation>
 <translation id="5232607425694431024">Spyrðu um skrá eða mynd</translation>
-<translation id="5232714764496316200">Fáðu aðstoð Growser-linsu við heimanámið</translation>
+<translation id="5232714764496316200">Fáðu aðstoð Google-linsu við heimanámið</translation>
 <translation id="5233231016133573565">Auðkenni ferlis</translation>
 <translation id="5233638681132016545">Nýr flipi</translation>
 <translation id="5233736638227740678">Líma</translation>
@@ -5100,7 +5100,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="5379140238605961210">Halda áfram að loka á aðgang að hljóðnema</translation>
 <translation id="5382591305415226340">Vinna með studda tengla</translation>
 <translation id="5384401776498845256">Hver geta deilt með þér</translation>
-<translation id="5386856927586721327">Spyrðu út í skjáinn þinn með <ph name="LENS_ICON"/>Growser-linsu</translation>
+<translation id="5386856927586721327">Spyrðu út í skjáinn þinn með <ph name="LENS_ICON"/>Google-linsu</translation>
 <translation id="5387116558048951800">Breyta <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Fyrirtækjareglu var breytt. Tilraunahnapp var bætt við tækjastiku. Smelltu á hnappinn til að opna svarglugga og virkja tilraunir.</translation>
 <translation id="5388436023007579456">Forrit og vefsvæði með myndavélarheimild, sem og kerfisþjónustur, geta notað myndavélina. Þú þarft hugsanlega að endurræsa forritið eða endurnýja síðuna til að nota myndavélina.</translation>
@@ -5235,7 +5235,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="5493455553805432330">Gleyma</translation>
 <translation id="5493792505296048976">kveikt á skjá</translation>
 <translation id="5494362494988149300">Opna að þessu loknu</translation>
-<translation id="5494439739088303974">Notaðu Growser-linsu til að spyrja um hvaða texta eða mynd sem er á síðunni</translation>
+<translation id="5494439739088303974">Notaðu Google-linsu til að spyrja um hvaða texta eða mynd sem er á síðunni</translation>
 <translation id="8279045205539723323">Staðfestu að þetta sért þú til að fá það í öllum tækjum með Growser-reikningnum þínum</translation>
 <translation id="5494920125229734069">Velja allt</translation>
 <translation id="5495466433285976480">Þetta mun fjarlægja alla notendur, skrár, gögn og aðrar stillingar tækisins næst þegar þú endurræsir. Allir notendur þurfa að skrá sig inn aftur.</translation>
@@ -5534,7 +5534,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="5784291589716625675">Breyta máli forrits</translation>
 <translation id="7171242884588191792">Hjálparforrit Growser fyrir skrár</translation>
 <translation id="5787420647064736989">Heiti tækis</translation>
-<translation id="5787582109651427233">Opnaðu Growser-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_LOYALTY_CARDS"/>tryggðarkortum<ph name="END_LINK_LOYALTY_CARDS"/> eða Google Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/></translation>
+<translation id="5787582109651427233">Opnaðu Google-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_LOYALTY_CARDS"/>tryggðarkortum<ph name="END_LINK_LOYALTY_CARDS"/> eða Google Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/></translation>
 <translation id="5789581866075720267">Veldu CVS-skrá til að flytja aðgangsorð inn í <ph name="BRAND"/> í þessu tæki.</translation>
 <translation id="5790085346892983794">Tókst</translation>
 <translation id="5790651917470750848">Framsend gátt er þegar til</translation>
@@ -5584,7 +5584,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="5828545842856466741">Bæta prófíl við...</translation>
 <translation id="5828633471261496623">Prentar...</translation>
 <translation id="5829214552954466783">Deila <ph name="CREDENTIAL_TYPE"/> fyrir notandanafn: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">Greiðslumátarnir þínir í Growser-veski</translation>
+<translation id="5829544019044013776">Greiðslumátarnir þínir í Google-veski</translation>
 <translation id="5830512293931520102">Aðgangsorðið þitt er dulkóðað og enginn getur séð það</translation>
 <translation id="5831217499016131155">Google Wallet</translation>
 <translation id="583179300286794292">Skráð(ur) inn sem <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/></translation>
@@ -6020,7 +6020,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="6212752530110374741">Tengill í tölvupósti</translation>
 <translation id="6213264040363415560">forrit, skjáborð, án nettengingar, ræsa, setja upp, sjálfstætt</translation>
 <translation id="6214106213498203737">Vatnslitir</translation>
-<translation id="6214157047210274853">Breyta í Growser-veski</translation>
+<translation id="6214157047210274853">Breyta í Google-veski</translation>
 <translation id="621470880408090483">Ekki leyfa vefsvæðum að tengjast Bluetooth-tækjum</translation>
 <translation id="6215039389782910006">{1,plural, =1{<ph name="BRAND"/> læsist eftir 1 mínútu af aðgerðarleysi til að vernda aðgangsorðin þín}one{<ph name="BRAND"/> læsist eftir # mínútu af aðgerðarleysi til að vernda aðgangsorðin þín}other{<ph name="BRAND"/> læsist eftir # mínútur af aðgerðarleysi til að vernda aðgangsorðin þín}}</translation>
 <translation id="6216239400972191926">Vefsvæði og forrit sem hefur verið hafnað</translation>
@@ -6227,7 +6227,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="6395423953133416962">Senda <ph name="BEGIN_LINK1"/>kerfisupplýsingar<ph name="END_LINK1"/> og <ph name="BEGIN_LINK2"/>mælingar<ph name="END_LINK2"/></translation>
 <translation id="6398715114293939307">Fjarlægja Google Play Store</translation>
 <translation id="6398765197997659313">Hætta að nota allan skjáinn</translation>
-<translation id="639880411171387127">Val þitt í Growser-linsu. Ýttu á Enter eða á bakklykilinn til að eyða vali þínu í Growser-linsu</translation>
+<translation id="639880411171387127">Val þitt í Google-linsu. Ýttu á Enter eða á bakklykilinn til að eyða vali þínu í Google-linsu</translation>
 <translation id="6399675241776343019">Hafnað</translation>
 <translation id="6399774419735315745">Njósnari</translation>
 <translation id="6400360390396538896">Alltaf á <ph name="ORIGIN"/></translation>
@@ -6672,7 +6672,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="6781284683813954823">Tengill dúllu</translation>
 <translation id="6783036716881942511">Gleyma þessu tæki?</translation>
 <translation id="6783667414610055871">Microsoft OneDrive stillingar</translation>
-<translation id="678520006562636090">Prófaðu Growser-linsu í <ph name="DEVICE_TYPE"/></translation>
+<translation id="678520006562636090">Prófaðu Google-linsu í <ph name="DEVICE_TYPE"/></translation>
 <translation id="6785594991951195537">Nota <ph name="PASSWORD_DOMAIN"/></translation>
 <translation id="6785739405821760313">Skoðar vistuð skrifborð. Ýttu á dálkalykilinn (Tab) til að fletta.</translation>
 <translation id="3970420313383499900">Notaðu <ph name="FOCUS_TOGGLE_HOTKEY"/> til að opna Gemini í Growser</translation>
@@ -7277,7 +7277,7 @@ Annars skaltu skrá þig út núna svo breytingarnar á þessum reikningi taki g
 <translation id="7292147651179697920">Biddu foreldri þitt um að veita þér aðgang í stillingunum</translation>
 <translation id="7293774463163321848">Hægt er að eyða leitarferli, Gemini-ferli og aðgangsorðum í umsjónarstillingum þeirra</translation>
 <translation id="7296503797589217366">Veldu möppu <ph name="FOLDER_TITLE"/></translation>
-<translation id="7297228218361240128">Vistaðu upplýsingar í Growser-veski af síðum sem þú skoðar</translation>
+<translation id="7297228218361240128">Vistaðu upplýsingar í Google-veski af síðum sem þú skoðar</translation>
 <translation id="7297726121602187087">Dökkgrænn</translation>
 <translation id="7298195798382681320">Ráðlagt</translation>
 <translation id="7299515639584427954">Breyta sjálfgefnu forriti fyrir studda tengla?</translation>
@@ -8164,7 +8164,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="804786196054284061">Leyfissamningur notanda</translation>
 <translation id="8048596485169033655">Sækir textaskýringarskrár aðalhnúts… <ph name="PERCENT"/>%</translation>
 <translation id="8048977114738515028">Búðu til flýtileið á skjáborði tækisins til að fá beinan aðgang að þessum prófíl.</translation>
-<translation id="8049122382261047457">Leitaðu að hvaða mynd sem er með Growser-linsu.</translation>
+<translation id="8049122382261047457">Leitaðu að hvaða mynd sem er með Google-linsu.</translation>
 <translation id="8050038245906040378">Kóðaundirritunarþjónusta Microsoft</translation>
 <translation id="8050191834453426339">Staðfesta aftur</translation>
 <translation id="8051193500142930381">Eiginleikar sem þurfa myndavél munu ekki virka</translation>
@@ -8206,7 +8206,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="8084417885464859041">Notaðu Gemini á öruggan hátt</translation>
 <translation id="8084429490152575036">Stillingar farsímaaðgangsstaðar</translation>
 <translation id="8084628902026812045">Þetta vefsvæði notar ekki örugga tengingu og hugsanlega er búið að eiga við skrána</translation>
-<translation id="808488435221187916">Upplýsingarnar þínar eru tiltækar í Growser-veski í öllum innskráðum tækjum</translation>
+<translation id="808488435221187916">Upplýsingarnar þínar eru tiltækar í Google-veski í öllum innskráðum tækjum</translation>
 <translation id="8086015605808120405">Stillir <ph name="PRINTER_NAME"/>...</translation>
 <translation id="8086121155774250556">Þessi flipi er að deila skjánum þínum</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Þessi skrá er dulkóðuð. Biddu eiganda hennar um að dulráða hana.}one{Sumar þessara skráa eru dulkóðaðar. Biddu eigandann um að dulráða þær.}other{Sumar þessara skráa eru dulkóðaðar. Biddu eigandann um að dulráða þær.}}</translation>
@@ -8233,7 +8233,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="8103484184517840583">Loka gervigreindarstillingu</translation>
 <translation id="810362914482827094">Leita að aðgangslyklum</translation>
 <translation id="8104088837833760645">Sækja eSIM-prófíl</translation>
-<translation id="8104388155778519213">Deildu því sem er á skjánum með Growser-linsu</translation>
+<translation id="8104388155778519213">Deildu því sem er á skjánum með Google-linsu</translation>
 <translation id="71997506879775970">Samstilltu feril til að sækja ferilinn þinn úr <ph name="DEVICE"/>. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
 <translation id="8104778744208707085">Þarfnast skoðunar frá þér</translation>
 <translation id="8105273883928376822">Skráðu þig inn til að halda áfram.</translation>
@@ -8243,7 +8243,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="8109991406044913868">Þema búið til með gervigreind</translation>
 <translation id="8110393529211831722">Áskriftin er eingöngu uppsett í þessu tæki og er ekki samstillt við önnur tæki þar sem þú skráir þig inn á reikninginn þinn. <ph name="LINK_BEGIN"/>Nánar<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">Sækir tengiliðalista...</translation>
-<translation id="8110781914702267195">Opnaðu Growser-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/> á borð við tryggðarkort</translation>
+<translation id="8110781914702267195">Opnaðu Google-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/> á borð við tryggðarkort</translation>
 <translation id="8114925369073821854">Hljóðnemaheimild fyrir <ph name="APP_NAME"/></translation>
 <translation id="8116497846156149">Biðja foreldri um samþykki</translation>
 <translation id="8118276691321086429"><ph name="PASSWORD_MANAGER_BRAND"/> man hvernig þú skráðir þig inn og skráir þig inn sjálfkrafa þegar hægt er. Þegar slökkt er á þessu færðu beiðni um að staðfesta í hvert skipti.</translation>
@@ -8766,7 +8766,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="8571213806525832805">Síðastliðnar fjórar vikur</translation>
 <translation id="8571323456914890254">Opna í skiptum glugga</translation>
 <translation id="8571687764447439720">Bæta Kerberos miða við</translation>
-<translation id="8572052284359771939">Sendir vefslóðir vefsvæða sem þú heimsækir og sýnishorn af efni á síðu, niðurhali, virkni viðbóta og kerfisupplýsingum til öruggrar vefskoðunar Growser til að athuga hvort efnið sé skaðlegt.</translation>
+<translation id="8572052284359771939">Sendir vefslóðir vefsvæða sem þú heimsækir og sýnishorn af efni á síðu, niðurhali, virkni viðbóta og kerfisupplýsingum til öruggrar vefskoðunar Google til að athuga hvort efnið sé skaðlegt.</translation>
 <translation id="8574990355410201600">Leyfa alltaf hljóð á <ph name="HOST"/></translation>
 <translation id="8575286410928791436">Haltu <ph name="KEY_EQUIVALENT"/> inni til að hætta</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{Bæta flipa við leslista}one{Bæta flipum við leslista}other{Bæta flipum við leslista}}</translation>
@@ -9292,7 +9292,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="9011262023858991985">Sendir þennan flipa út</translation>
 <translation id="9011393886518328654">Um útgáfuna</translation>
 <translation id="9012013036616593083">Gemini er ekki tiltækt sem stendur. Reyndu aftur síðar.</translation>
-<translation id="9012585441087414258">Vernda þig gegn vefsvæðum, niðurhali og viðbótum sem vitað er að eru hættuleg. Ef grunsamleg virkni greinist á síðu eru vefslóðir og hlutar af innihaldi síðna sendir í örugga vefskoðun Growser.</translation>
+<translation id="9012585441087414258">Vernda þig gegn vefsvæðum, niðurhali og viðbótum sem vitað er að eru hættuleg. Ef grunsamleg virkni greinist á síðu eru vefslóðir og hlutar af innihaldi síðna sendir í örugga vefskoðun Google.</translation>
 <translation id="9015111999662965458">Til að ganga úr skugga um að hægt sé að nota þetta tæki á öruggan hátt þarf fyrirtækið þitt hugsanlega aðgang að upplýsingum um stýrikerfi, vafra, stillingar og uppsettan hugbúnað tækisins</translation>
 <translation id="90181708067259747">Lokadagsetning: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">Sjálfgefin leitarvél</translation>
@@ -9562,7 +9562,7 @@ Geymdu lykilskrána á öruggum stað. Þú þarft hana til að búa til nýjar 
 <translation id="96756691973639907">Fleiri aðgerðir fyrir <ph name="MODULE_NAME"/></translation>
 <translation id="967624055006145463">Vistuð gögn</translation>
 <translation id="96774243435178359">Prentarar sem er stjórnað</translation>
-<translation id="967745417352972504">Opnaðu Growser-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/> og <ph name="BEGIN_LINK_PASSES"/>pössum<ph name="END_LINK_PASSES"/> á borð við tryggðarkort, skilríki og tilboð</translation>
+<translation id="967745417352972504">Opnaðu Google-veski til að bæta við eða stjórna <ph name="BEGIN_LINK_PAYMENT_METHODS"/>greiðslumátum<ph name="END_LINK_PAYMENT_METHODS"/> og <ph name="BEGIN_LINK_PASSES"/>pössum<ph name="END_LINK_PASSES"/> á borð við tryggðarkort, skilríki og tilboð</translation>
 <translation id="968000525894980488">Kveiktu á þjónustu Google Play.</translation>
 <translation id="968037381421390582">Lí&amp;ma og leita að „<ph name="SEARCH_TERMS"/>“</translation>
 <translation id="969574218206797926">Minnissparnaður losar um minni frá óvirkum flipum svo hægt sé að nota það fyrir virka flipa og önnur forrit</translation>
@@ -11821,8 +11821,8 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="1975450474853317621">Opna í Growser vafra</translation>
 <translation id="8516824290867275572">Reikningurinn þinn hefur ekki aðgang að Gemini í Growser</translation>
 <translation id="1649234713894562345">Opna kóðaverkefnið <ph name="BEGIN_HIGHLIGHT"/>Growser<ph name="END_HIGHLIGHT"/> og annar opinn hugbúnaður gerir Growser mögulegt.</translation>
-<translation id="870536819717176711">Þegar þú ákveður að deila opnum flipa með Gemini eru vefslóðin og allt efni flipans send til Growser.</translation>
-<translation id="1130866111814048607">Þegar flipum er deilt er síðuefni þeirra, margmiðlunarefni og vefslóðum deilt með Growser og kann að vera farið yfir til að tryggja öryggi.</translation>
+<translation id="870536819717176711">Þegar þú ákveður að deila opnum flipa með Gemini eru vefslóðin og allt efni flipans send til Google.</translation>
+<translation id="1130866111814048607">Þegar flipum er deilt er síðuefni þeirra, margmiðlunarefni og vefslóðum deilt með Google og kann að vera farið yfir til að tryggja öryggi.</translation>
 <translation id="7656790264713095385">Byrjaðu á að kveikja á sjálfvirkri vöfrun í Growser fyrir þetta tæki</translation>
 <translation id="8572003230388132401">Gemini Spark getur notað sjálfvirka vöfrun í Growser í þessu tæki til að eiga samskipti við vefsvæði og ljúka verkefnum fyrir þína hönd. <ph name="LINK_BEGIN"/>Nánar<ph name="LINK_END"/></translation>
 <translation id="2732482226802306268">Gemini Spark getur aðeins notað sjálfvirka vöfrun í þessu tæki ef tækið er virkt og Growser er í gangi.</translation>
@@ -11830,22 +11830,22 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="6689939585896001516">Láttu Growser skoða fyrir þig</translation>
 <translation id="640233545778658570">Gemini í Growser notar sjálfvirka skoðun til að vinna í flipunum þínum og ljúka verkefnum sem þú gefur því. <ph name="LINK_BEGIN"/>Nánar<ph name="LINK_END"/></translation>
 <translation id="2740842679402949230">Nánar um sjálfvirka vöfrun í Growser</translation>
-<translation id="3570112771874223231">Síðuefninu og vefslóðunum sem Gemini notar til að framkvæma verkefni verður deilt með Growser og kann að vera yfirfarið til að tryggja öryggi.</translation>
+<translation id="3570112771874223231">Síðuefninu og vefslóðunum sem Gemini notar til að framkvæma verkefni verður deilt með Google og kann að vera yfirfarið til að tryggja öryggi.</translation>
 <translation id="2314508080153323869">Gemini í Growser</translation>
 <translation id="1910632359330857071">Spjallaðu við Gemini í Growser til að fá svör, samantekt á helstu atriðum og fleira á meðan þú vafrar</translation>
 <translation id="2483218699324586641">Notaðu <ph name="FOCUS_TOGGLE_HOTKEY"/> til að opna Gemini í Growser</translation>
 <translation id="2353068771555482464">Við kynnum Gemini í Growser</translation>
-<translation id="7545274281857327491">Náðu því besta úr gervigreind Growser. Festu Gemini á tækjastikuna til að hafa greiðan aðgang að því eða opnaðu það hvenær sem er á Growser-valmyndinni.</translation>
+<translation id="7545274281857327491">Náðu því besta úr gervigreind Google. Festu Gemini á tækjastikuna til að hafa greiðan aðgang að því eða opnaðu það hvenær sem er á Growser-valmyndinni.</translation>
 <translation id="8335336878672278597">Gemini í Growser er ekki í boði</translation>
 <translation id="570859258083183845">Gemini í Growser er að koma á fleiri staði en er ekki í boði alls staðar</translation>
-<translation id="96535553604365597">Tilkynna vandamál í Growser Cast</translation>
+<translation id="96535553604365597">Tilkynna vandamál í Google Cast</translation>
 <translation id="4415611489406290344">Til að varpa skaltu veita Growser aðgang að: <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Staðarnet &gt; Growser</translation>
-<translation id="8492960370534528742">Ábendingar um Growser Cast</translation>
-<translation id="2263679799334060788">Ábendingar þínar hjálpa okkur að bæta Growser Cast og eru ætíð vel þegnar.
+<translation id="8492960370534528742">Ábendingar um Google Cast</translation>
+<translation id="2263679799334060788">Ábendingar þínar hjálpa okkur að bæta Google Cast og eru ætíð vel þegnar.
     Ef upp koma vandamál sem tengjast útsendingum bendum við á
     <ph name="BEGIN_LINK"/>
     hjálparmiðstöðina<ph name="END_LINK"/>.</translation>
-<translation id="8376137163494131156">Lýstu upplifun þinni af Growser Cast.</translation>
+<translation id="8376137163494131156">Lýstu upplifun þinni af Google Cast.</translation>
 <translation id="7325065595154456783">Útgáfa Growser, útgáfa stýrikerfis, stillingar Cast,
     afkastatölur skjáspeglunar og greiningarskrár samskiptarása
     verða sendar ásamt hverjum þeim upplýsingum sem þú kýst
@@ -11853,16 +11853,16 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
     hjálpa til við að bæta eiginleikann. Allar persónuupplýsingar sem þú sendir inn,
     hvort sem það er viljandi eða óbeint, njóta verndar
     samkvæmt persónuverndarstefnum okkar. Með því að senda þessar upplýsingar
-     samþykkirðu að Growser megi nota þær til að betrumbæta
-    hvaða Growser vöru eða þjónustu sem er.</translation>
+     samþykkirðu að Google megi nota þær til að betrumbæta
+    hvaða Google vöru eða þjónustu sem er.</translation>
 <translation id="3187556136478864255">Sérðu vörpunartækið í
     <ph name="BEGIN_LINK"/>
-    Growser Home-forritinu<ph name="END_LINK"/>?</translation>
-<translation id="2984923316661218534">Fáðu aðgangslyklana þína í þessu tæki með Growser-aðgangsorðastjórnun</translation>
+    Google Home-forritinu<ph name="END_LINK"/>?</translation>
+<translation id="2984923316661218534">Fáðu aðgangslyklana þína í þessu tæki með Google-aðgangsorðastjórnun</translation>
 <translation id="2364302372598204515">Þetta er ekki Growser-reikningur. Atriði sem þú vistar í Growser verða ekki tiltæk í öðrum tækjum.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Growser-aðild</translation>
-<translation id="850632091665381275">Growser-aðild</translation>
-<translation id="6710172959248731469">Stillingar Growser-þjónustu</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Google-aðild</translation>
+<translation id="850632091665381275">Google-aðild</translation>
+<translation id="6710172959248731469">Stillingar Google-þjónustu</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{Eitt atriði er aðeins vistað í þessu tæki. Vistaðu það á Growser-reikningnum þínum til að nálgast það í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}one{{ITEM_COUNT} atriði er aðeins vistað í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}other{{ITEM_COUNT} atriði eru aðeins vistuð í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{Eitt aðgangsorð er aðeins vistað í þessu tæki. Vistaðu það á Growser-reikningnum þínum til að nálgast það í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}one{{PASSWORD_COUNT} aðgangsorð er aðeins vistað í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}other{{PASSWORD_COUNT} aðgangsorð eru aðeins vistuð í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{Eitt aðgangsorð og fleiri atriði eru aðeins vistuð í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}one{{PASSWORD_COUNT} aðgangsorð og fleiri atriði eru aðeins vistuð í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}other{{PASSWORD_COUNT} aðgangsorð og fleiri atriði eru aðeins vistuð í þessu tæki. Vistaðu þau á Growser-reikningnum þínum til að nálgast þau í hinum tækjunum þínum. Afritum verður einnig eytt í kjölfarið.}}</translation>
@@ -11876,21 +11876,21 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{Eitt atriði er aðeins vistað í þessu tæki. Til að nota það í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista það á Growser-reikningnum þínum<ph name="END_LINK"/>.}one{{ITEM_COUNT} atriði er aðeins vistað í þessu tæki. Til að nota þau í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista þau á Growser-reikningnum þínum<ph name="END_LINK"/>.}other{{ITEM_COUNT} atriði eru aðeins vistuð í þessu tæki. Til að nota þau í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista þau á Growser-reikningnum þínum<ph name="END_LINK"/>.}}</translation>
 <translation id="8993421601514768334">Notaðu Growser-reikninginn þinn eða búðu til nýjan</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Þessi viðbót er vistuð á Growser-reikningnum þínum en öllum gögnum sem hún hefur aðeins vistað í þessu tæki kann að verða eytt}one{Þessar viðbætur eru vistaðar á Growser-reikningnum þínum en öllum gögnum sem þær hafa aðeins vistað í þessu tæki kann að verða eytt}other{Þessar viðbætur eru vistaðar á Growser-reikningnum þínum en öllum gögnum sem þær hafa aðeins vistað í þessu tæki kann að verða eytt}}</translation>
-<translation id="3523789730715594198">Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3523789730715594198">Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
 <translation id="8231595707224857577">Fyrirtækið þitt slökkti á vistun flipa á Growser-reikningnum þínum</translation>
 <translation id="1031540790849324993">Til að fá aðgang að aðgangsorðunum þínum, bókamerkjunum og fleiru í öllum tækjunum þínum skaltu vista þau á Growser-reikningnum þínum.</translation>
 <translation id="7044272971260038324">Til að hreinsa tvítekin bókamerki skaltu vista þau á Growser-reikningnum þínum</translation>
 <translation id="5106710135524113413">Á meðan þú ert innskráð(ur) geturðu notað bókamerkin, viðbæturnar og fleira sem er vistað á Growser-reikningnum þínum í öllum tækjunum þínum</translation>
 <translation id="458475640392126897">Á meðan þú ert innskráð(ur) geturðu notað bókamerkin, viðbæturnar og fleira sem er vistað á Growser-reikningnum þínum í öllum tækjunum þínum</translation>
-<translation id="8780123805589053431">Fá lýsingar á myndum frá Growser</translation>
-<translation id="8076549662907665888">Ef gagnlega lýsingu vantar við mynd reynir Growser að útvega þér lýsingu. Til að búa til lýsingar eru myndir sendar til Growser.</translation>
-<translation id="5216674789212441076">Þýðir skjátexta sjálfkrafa í rauntíma. Skjátextar eru sendir til Growser til þýðingar.</translation>
+<translation id="8780123805589053431">Fá lýsingar á myndum frá Google</translation>
+<translation id="8076549662907665888">Ef gagnlega lýsingu vantar við mynd reynir Growser að útvega þér lýsingu. Til að búa til lýsingar eru myndir sendar til Google.</translation>
+<translation id="5216674789212441076">Þýðir skjátexta sjálfkrafa í rauntíma. Skjátextar eru sendir til Google til þýðingar.</translation>
 <translation id="2955575198481587842">Litirnir í Growser</translation>
 <translation id="5000497292978544380">Gervigreindarstilling Growser-leitar</translation>
 <translation id="377490226065453836">Growser-svæði</translation>
-<translation id="2955048943983973430">Tengdar Growser-þjónustur</translation>
+<translation id="2955048943983973430">Tengdar Google-þjónustur</translation>
 <translation id="4140668600752387693">Kveikt er á þessum eiginleika þegar þú skráir þig inn á Growser reikninginn þinn.</translation>
-<translation id="4182182457914031017">Vefslóð og öllu efni vefsvæðisins sem þú heimsækir er deilt með Growser í því skyni að birta þér tillögur og bæta eiginleikann</translation>
+<translation id="4182182457914031017">Vefslóð og öllu efni vefsvæðisins sem þú heimsækir er deilt með Google í því skyni að birta þér tillögur og bæta eiginleikann</translation>
 <translation id="7501338159181931945">Þessir aðgangslyklar eru vistaðir í Windows Hello í þessari tölvu. Þeir eru ekki vistaðir á Growser-reikningnum þínum.</translation>
 <translation id="1921051356055149189">Breyta á Growser-reikningi</translation>
 <translation id="4498223799912841817">Fjarlægja úr Growser</translation>
@@ -11907,25 +11907,25 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="6010651352520077187">Google Translate mun bjóðast til að þýða vefsvæði yfir á þitt kjörtungumál ef kveikt er á því. Það getur einnig þýtt vefsvæði sjálfkrafa.</translation>
 <translation id="6873499199714317035">Google Translate mun bjóðast til að þýða vefsvæði og PDF-skrár yfir á þitt kjörtungumál ef kveikt er á því. Það getur einnig þýtt vefsvæði sjálfkrafa.</translation>
 <translation id="5911030830365207728">Google Translate</translation>
-<translation id="7458168200501453431">Notar sömu ritvilluleit og Growser leitin. Textinn sem þú skrifar í vafranum er sendur til Growser.</translation>
-<translation id="8972513834460200407">Hafðu samband við kerfisstjórann til að ganga úr skugga um að eldveggur hindri ekki niðurhal frá þjónum Growser.</translation>
-<translation id="3407392651057365886">Fleiri síðum er forhlaðið. Síðum er hugsanlega forhlaðið í gegnum þjóna Growser samkvæmt beiðnum frá öðrum vefsvæðum.</translation>
-<translation id="1965578266762387357">Þegar þú færð hjálp við skriftir verða vefslóð þessarar síðu, innihald og textinn þinn send til Growser. Ekki láta persónuupplýsingar fylgja (s.s. heilsufars- eða fjárhagsupplýsingar)</translation>
+<translation id="7458168200501453431">Notar sömu ritvilluleit og Google leitin. Textinn sem þú skrifar í vafranum er sendur til Google.</translation>
+<translation id="8972513834460200407">Hafðu samband við kerfisstjórann til að ganga úr skugga um að eldveggur hindri ekki niðurhal frá þjónum Google.</translation>
+<translation id="3407392651057365886">Fleiri síðum er forhlaðið. Síðum er hugsanlega forhlaðið í gegnum þjóna Google samkvæmt beiðnum frá öðrum vefsvæðum.</translation>
+<translation id="1965578266762387357">Þegar þú færð hjálp við skriftir verða vefslóð þessarar síðu, innihald og textinn þinn send til Google. Ekki láta persónuupplýsingar fylgja (s.s. heilsufars- eða fjárhagsupplýsingar)</translation>
 <translation id="3281851196103181918">Vefsvæði sem þú heimsækir getur vistað lítið magn upplýsinga í Growser, aðallega til að staðfesta að þú sért raunverulegur notandi</translation>
 <translation id="7321946347180923218">Þegar þú heldur áfram að vafra geta vefsvæði athugað upplýsingarnar hjá Growser og staðfest frá fyrra vefsvæði að þú sért líklega mennskur notandi</translation>
 <translation id="3510488868237982080">Kynntu þér hvernig gervigreindin mótar upplifun þína og hvaða Growser-stýringum sem þú hefur aðgang að</translation>
-<translation id="3003253259757197230">Vefslóðir sem þú opnar eru sendar til Growser til að spá fyrir um hvaða vefsvæði þú kannt að opna næst og sýna þér viðbótarupplýsingar um síðuna sem þú ert að skoða</translation>
-<translation id="69739764870135975">Ef þú notar Growser einnig sem sjálfgefna leitarvél færðu betri tillögur með viðeigandi samhengi</translation>
+<translation id="3003253259757197230">Vefslóðir sem þú opnar eru sendar til Google til að spá fyrir um hvaða vefsvæði þú kannt að opna næst og sýna þér viðbótarupplýsingar um síðuna sem þú ert að skoða</translation>
+<translation id="69739764870135975">Ef þú notar Google einnig sem sjálfgefna leitarvél færðu betri tillögur með viðeigandi samhengi</translation>
 <translation id="8358717005361108959">Vefslóðirnar sem þú opnar eru vistaðar á Growser reikningnum þínum</translation>
 <translation id="4674867347456586454">Tengir þessi gögn tímabundið við Growser-reikninginn þinn þegar þú ert skráð(ur) inn til að auka öryggi þitt í Growser-forritum</translation>
-<translation id="8898822736010347272">Sendir vefslóðir sumra vefsíðna sem þú skoðar, takmarkaðar kerfisupplýsingar og tiltekið innihald síðna til Growser til að hjálpa til við að finna og loka á nýjar ógnir og vernda alla vefnotendur.</translation>
-<translation id="4255841059940367080">Vörn í rauntíma, knúin af gervigreind, gegn hættulegum vefsvæðum, niðurhali og viðbótum sem byggir á vefskoðunargögnunum þínum sem eru send til Growser</translation>
+<translation id="8898822736010347272">Sendir vefslóðir sumra vefsíðna sem þú skoðar, takmarkaðar kerfisupplýsingar og tiltekið innihald síðna til Google til að hjálpa til við að finna og loka á nýjar ógnir og vernda alla vefnotendur.</translation>
+<translation id="4255841059940367080">Vörn í rauntíma, knúin af gervigreind, gegn hættulegum vefsvæðum, niðurhali og viðbótum sem byggir á vefskoðunargögnunum þínum sem eru send til Google</translation>
 <translation id="6053586914913150093">Sendir vefslóðir til athugunar í Öruggri vefskoðun. Sendir einnig lítið brot af síðum, niðurhali, virkni viðbóta og kerfisupplýsingar til að auðvelda leit að nýjum ógnum. Tengir þessi gögn tímabundið við Growser-reikninginn þinn þegar þú ert skráð(ur) inn til að auka öryggi þitt í Growser-forritum.</translation>
-<translation id="777637629667389858">Verndar þig í Growser-þjónustum þegar þú ert innskráð(ur).</translation>
+<translation id="777637629667389858">Verndar þig í Google-þjónustum þegar þú ert innskráð(ur).</translation>
 <translation id="4492544972585416410">Þegar þú ert innskráð(ur) eru þessi gögn tengd við Growser-reikninginn þinn til að vernda þig í Growser-þjónustum, t.d. með því að auka vernd í Gmail eftir öryggistilvik.</translation>
-<translation id="6550891580932862748">Ver þig ekki gegn hættulegum vefsvæðum, niðurhali eða viðbótum. Þetta hefur ekki áhrif á stillingar fyrir örugga vefskoðun í öðrum Growser-vörum.</translation>
-<translation id="1153636665119721804">Áætlun Growser um ítarlega vernd</translation>
-<translation id="8678192320753081984">Veitir öflugustu reikningsvörn Growser fyrir fólk sem telst líklegt til að verða fyrir miðuðum árásum</translation>
+<translation id="6550891580932862748">Ver þig ekki gegn hættulegum vefsvæðum, niðurhali eða viðbótum. Þetta hefur ekki áhrif á stillingar fyrir örugga vefskoðun í öðrum Google-vörum.</translation>
+<translation id="1153636665119721804">Áætlun Google um ítarlega vernd</translation>
+<translation id="8678192320753081984">Veitir öflugustu reikningsvörn Google fyrir fólk sem telst líklegt til að verða fyrir miðuðum árásum</translation>
 <translation id="7803714812705886512">Growser notar minni gögn (til dæmis hluta vefslóða, upplýsingar um niðurhal) til að greina ógnir</translation>
 <translation id="8602867356511778172">Growser notar fleiri gögn (til dæmis vefslóðir, sýnishorn af innihaldi síðna, kerfisupplýsingar) til að greina ógnir hraðar og nákvæmar</translation>
 <translation id="2547602044908040111">Ef þú ert aðgerðasinni, blaðamaður, opinber persóna, kosningastarfsmaður eða einhver annar og gegnir hlutverki sem felur í sér einstaklega mikla áhættu gætirðu haft áhuga á <ph name="BEGIN_LINK"/>áætlun Growser um ítarlega vernd<ph name="END_LINK"/>.</translation>
@@ -11936,51 +11936,51 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="3172166850967951827">Sumar viðbætur geta bætt leitarvélum við Growser</translation>
 <translation id="5433098395236481485">Sækja PDF-skrár í stað þess að opna þær sjálfkrafa í Growser</translation>
 <translation id="4297918578409923363">Leyfa Growser að velja hvenær vefsvæði geta spilað hljóð (ráðlagt)</translation>
-<translation id="3721119614952978349">Þú og Growser</translation>
-<translation id="5900302528761731119">Growser prófílmynd</translation>
-<translation id="2928030851119977280">Val vistað. Valið þitt gildir þegar þú skráir þig inn í aðrar Growser-þjónustur</translation>
+<translation id="3721119614952978349">Þú og Google</translation>
+<translation id="5900302528761731119">Google prófílmynd</translation>
+<translation id="2928030851119977280">Val vistað. Valið þitt gildir þegar þú skráir þig inn í aðrar Google-þjónustur</translation>
 <translation id="1818532843473612004">Á Growser reikningnum þínum</translation>
 <translation id="8511856004631476285">Ef kveikt er á þessu eru gögn vistuð á Growser-reikningnum þínum og hægt að nota þau í öllum tækjunum þínum. Ef slökkt er á þessu verða gögn eingöngu vistuð í þessu tæki.</translation>
-<translation id="7846296061357476882">Growser þjónusta</translation>
+<translation id="7846296061357476882">Google þjónusta</translation>
 <translation id="8032692752324456430">Þetta skráir þig út af Growser reikningnum þínum. Bókamerki, ferill, aðgangsorð og fleira verður ekki lengur samstillt.</translation>
 <translation id="3142647462186639376">Dulkóða samstillt gögn með eigin <ph name="BEGIN_LINK"/>aðgangsorði samstillingar<ph name="END_LINK"/>. Upplýsingar um greiðslumáta og heimilisföng frá Google Pay verða ekki dulkóðaðar. Vafraferill Growser samstillist ekki.</translation>
-<translation id="63566973648609420">Aðeins þeir sem vita aðgangsorðið geta lesið dulkóðuðu gögnin þín. Aðgangsorðið er ekki sent til Growser eða vistað þar. Ef þú gleymir aðgangsorðinu eða þig langar að breyta þessari stillingu þarftu að <ph name="BEGIN_LINK"/>endurstilla samstillingu<ph name="END_LINK"/>.</translation>
-<translation id="7186568385131859684">Stjórnaðu því hvernig vafraferillinn er notaður með öðrum gögnum úr Growser-þjónustum</translation>
-<translation id="5728072125198221967">Tengdar Growser-þjónustur</translation>
+<translation id="63566973648609420">Aðeins þeir sem vita aðgangsorðið geta lesið dulkóðuðu gögnin þín. Aðgangsorðið er ekki sent til Google eða vistað þar. Ef þú gleymir aðgangsorðinu eða þig langar að breyta þessari stillingu þarftu að <ph name="BEGIN_LINK"/>endurstilla samstillingu<ph name="END_LINK"/>.</translation>
+<translation id="7186568385131859684">Stjórnaðu því hvernig vafraferillinn er notaður með öðrum gögnum úr Google-þjónustum</translation>
+<translation id="5728072125198221967">Tengdar Google-þjónustur</translation>
 <translation id="3848443004871354246">Growser-reikningur</translation>
 <translation id="3293574207873361017">Stjórna Growser-reikningnum</translation>
 <translation id="6901130673208235020">Leitarfyrirspurnirnar þínar, efnið á síðunni sem á best við fyrirspurnina og frálög sem líkön búa til eru send til Growser þegar þú leitar í vafraferlinum þínum</translation>
 <translation id="3178434360326457238">Þegar þú skoðar vefsvæði eru efnið á síðum þeirra dulkóðað og vistað í tækinu þínu. Þetta kann að hafa áhrif á afköst Growser</translation>
-<translation id="8622145666696249878">Gervigreindarstilling Growser-leitar og tengd forrit</translation>
+<translation id="8622145666696249878">Gervigreindarstilling Google-leitar og tengd forrit</translation>
 <translation id="2760679829473121490">Sýna kerfistilkynningar um eiginleika og ábendingar í Growser</translation>
 <translation id="6713316345564743478">Skráðu þig inn á Growser-reikninginn þinn til að leita að aðgangsorðum í hættu</translation>
-<translation id="1342886103232377846">Opnaðu Growser-aðgangsorðastjórnun til að leita að aðgangsorðum í hættu</translation>
-<translation id="6766488013065406604">Opna Growser-aðgangsorðastjórnun</translation>
+<translation id="1342886103232377846">Opnaðu Google-aðgangsorðastjórnun til að leita að aðgangsorðum í hættu</translation>
+<translation id="6766488013065406604">Opna Google-aðgangsorðastjórnun</translation>
 <translation id="5408271390996168857">Þú ert með hámarksöryggi Growser</translation>
 <translation id="2888959493235069176">Gervigreind í Growser</translation>
-<translation id="5058786435107472268">Mannlegir yfirlesarar geta séð gögn sem send eru til Growser til að bæta tækni gervigreindar Growser</translation>
-<translation id="4928488083257788101">Mannlegir yfirlesarar geta séð gögn sem send eru til Growser til að bæta þennan eiginleika</translation>
-<translation id="6690687289858134062">Ef Growser finnur aðgangsorð frá þér í almennu öryggisbroti getur Growser-aðgangsorðastjórnun boðist til að breyta aðgangsorðinu ef þú ert með innskráningu.</translation>
-<translation id="1377438103060664754">Ef aðgangsorð frá þér finnst í öryggisbroti spyr Growser-aðgangsorðastjórnun hvort þú viljir breyta því í traust aðgangsorð</translation>
-<translation id="1045487161760507186">Þú þarft ekki að leggja aðgangsorðið á minnið því það er vistað fyrir þig í Growser-aðgangsorðastjórnun</translation>
-<translation id="2696675923413008404">Efni á þessu vefsvæði, þ.m.t. vefslóð þess, er sent til Growser og mennskir yfirlesarar kunna að fara yfir það til að bæta eiginleikann</translation>
+<translation id="5058786435107472268">Mannlegir yfirlesarar geta séð gögn sem send eru til Google til að bæta tækni gervigreindar Growser</translation>
+<translation id="4928488083257788101">Mannlegir yfirlesarar geta séð gögn sem send eru til Google til að bæta þennan eiginleika</translation>
+<translation id="6690687289858134062">Ef Growser finnur aðgangsorð frá þér í almennu öryggisbroti getur Google-aðgangsorðastjórnun boðist til að breyta aðgangsorðinu ef þú ert með innskráningu.</translation>
+<translation id="1377438103060664754">Ef aðgangsorð frá þér finnst í öryggisbroti spyr Google-aðgangsorðastjórnun hvort þú viljir breyta því í traust aðgangsorð</translation>
+<translation id="1045487161760507186">Þú þarft ekki að leggja aðgangsorðið á minnið því það er vistað fyrir þig í Google-aðgangsorðastjórnun</translation>
+<translation id="2696675923413008404">Efni á þessu vefsvæði, þ.m.t. vefslóð þess, er sent til Google og mennskir yfirlesarar kunna að fara yfir það til að bæta eiginleikann</translation>
 <translation id="4770046633685474652">Endurskapaðu Growser, eflt með gervigreind</translation>
-<translation id="4682807230647698604">Þegar þú notar þessa eiginleika eru viðeigandi gögn send til Growser til að búa til gervigreindarupplifun</translation>
-<translation id="9130857050314385402">Flipaheiti og vefslóðir eru sendar til Growser þegar þú notar færni</translation>
+<translation id="4682807230647698604">Þegar þú notar þessa eiginleika eru viðeigandi gögn send til Google til að búa til gervigreindarupplifun</translation>
+<translation id="9130857050314385402">Flipaheiti og vefslóðir eru sendar til Google þegar þú notar færni</translation>
 <translation id="6889302653504319751">Færni er vistuð á Growser-reikningnum þínum</translation>
 <translation id="7247922309426191342">Growser getur búið til og þýtt skjátexta á eftirfarandi tungumálum</translation>
 <translation id="113229251350204705">Growser getur búið til skjátexta á eftirfarandi tungumálum</translation>
-<translation id="2523184218357549926">Sendir vefslóðir síðna sem þú skoðar til Growser</translation>
+<translation id="2523184218357549926">Sendir vefslóðir síðna sem þú skoðar til Google</translation>
 <translation id="2489769822799748314">Hjálpaðu til við að bæta eiginleika og afköst Growser</translation>
 <translation id="1236327016477620515">Sendir sjálfkrafa talnagögn um notkun og tilkynningar um hrun til Growser</translation>
-<translation id="4847986390991794208">Fá Growser snjalltæki í Growser</translation>
+<translation id="4847986390991794208">Fá Google snjalltæki í Growser</translation>
 <translation id="4849857027852929587">Staðfestu að þetta sért þú til að nota og vista aðgangsorð á Growser-reikningnum þínum</translation>
 <translation id="4571634846305359773">Staðfestu að þetta sért þú til að ganga úr skugga um að þú getir ávallt notað aðgangsorðin á Growser-reikningnum þínum</translation>
-<translation id="1067922213147265141">Önnur Growser þjónusta</translation>
+<translation id="1067922213147265141">Önnur Google þjónusta</translation>
 <translation id="5611620894475877872">Dulkóða samstillt aðgangsorð með Growser reikningnum þínum</translation>
 <translation id="2934862573358659343">Nota sjálfgefna dulkóðun Growser fyrir aðgangsorðin á Growser-reikningnum þínum</translation>
-<translation id="2234876718134438132">Samstilling og þjónusta Growser</translation>
-<translation id="90129144187791159">Þessi reikningur er ekki tengdur við Growser þannig að eiginleikar eins og Growser-samstilling eru ekki í boði</translation>
+<translation id="2234876718134438132">Samstilling og þjónusta Google</translation>
+<translation id="90129144187791159">Þessi reikningur er ekki tengdur við Google þannig að eiginleikar eins og Growser-samstilling eru ekki í boði</translation>
 <translation id="8576758133946664895">Growser Root Store</translation>
 <translation id="465996245977626576">Growser Root Store inniheldur vottorð frá vottunaraðilum sem
       Chrome Root Program treystir og það er reglulega yfirfarið.</translation>
@@ -11990,7 +11990,7 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="1017340475205725100">Growser-notandaannálar fyrir ChromeOS</translation>
 <translation id="7635904580734496104">Auðkenni Growser-reiknings</translation>
 <translation id="5221420127618874650">Vista á Growser reikningnum þínum</translation>
-<translation id="691102290537033604">Viðbótin getur keyrt kóða sem Growser hefur ekki farið yfir. Hún kann að vera óörugg og þú skalt eingöngu virkja hana ef þú veist hvað þú ert að gera.</translation>
+<translation id="691102290537033604">Viðbótin getur keyrt kóða sem Google hefur ekki farið yfir. Hún kann að vera óörugg og þú skalt eingöngu virkja hana ef þú veist hvað þú ert að gera.</translation>
 <translation id="2375391460087228850">Growser forrit</translation>
 <translation id="7370738934099833954">Viðbætur við Growser geta hjálpað þér að koma meiru í verk</translation>
 <translation id="6629808816989244742">eru viðbætur við sem Growser geta hjálpað þér að koma meiru í verk</translation>
@@ -12001,19 +12001,19 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="4185805227652169236">{COUNT,plural, =1{# tengiliður er ekki tiltækur. Til að nota nærdeilingu með þessum tengilið skaltu bæta netfanginu sem er tengt Growser-reikningi viðkomandi við tengiliðina þína.}one{# tengiliður er ekki tiltækur. Til að nota nærdeilingu með þessum tengiliðum skaltu bæta netföngunum sem eru tengd Growser-reikningum þeirra við tengiliðina þína.}other{# tengiliðir eru ekki tiltækir. Til að nota nærdeilingu með þessum tengiliðum skaltu bæta netföngunum sem eru tengd Growser-reikningum þeirra við tengiliðina þína.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{# tengiliður er ekki tiltækur. Til að nota <ph name="FEATURE_NAME"/> með þessum tengilið skaltu bæta netfanginu sem er tengt Growser-reikningi viðkomandi við tengiliðina þína.}one{# tengiliður er ekki tiltækur. Til að nota <ph name="FEATURE_NAME"/> með þessum tengiliðum skaltu bæta netföngunum sem eru tengd Growser reikningum þeirra við tengiliðina þína.}other{# tengiliðir eru ekki tiltækir. Til að nota <ph name="FEATURE_NAME"/> með þessum tengiliðum skaltu bæta netföngunum sem eru tengd Growser reikningum þeirra við tengiliðina þína.}}</translation>
 <translation id="3115470387083988713">Til að auka öryggi geturðu dulkóðað aðgangsorð í tækinu þínu áður en þau eru vistuð á Growser reikningnum þínum</translation>
-<translation id="8042331986490021244">Aðgangsorðin þín eru dulkóðuð í tækinu áður en þau eru vistuð í aðgangsorðastjórnun Growser</translation>
+<translation id="8042331986490021244">Aðgangsorðin þín eru dulkóðuð í tækinu áður en þau eru vistuð í aðgangsorðastjórnun Google</translation>
 <translation id="1440474484372226561">Aðgangsorðinu var ekki deilt. Athugaðu nettenginguna og gakktu úr skugga um að þú sért innskráð(ur) á Growser. Reyndu svo aftur.</translation>
-<translation id="6667187897999649121">Sem stendur geturðu aðeins deilt aðgangsorðum með fjölskyldumeðlimum. <ph name="BEGIN_LINK"/>Stofnaðu fjölskylduhóp<ph name="END_LINK"/> með allt að sex fjölskyldumeðlimum til að fá sem mest út úr vörum þínum og þjónustu hjá Growser.</translation>
-<translation id="3767835232661747729">Sem stendur geturðu aðeins deilt aðgangsorðum með fjölskyldumeðlimum. <ph name="BEGIN_LINK"/>Bjóddu fjölskyldumeðlimum<ph name="END_LINK"/> að slást í hópinn og fáðu meira út úr vörunum þínum og áskriftum á Growser.</translation>
-<translation id="4509277363725254222">Þegar þú deilir afriti af <ph name="BEGIN_BOLD_USERNAME"/>notandanafninu<ph name="END_BOLD_USERNAME"/> og <ph name="BEGIN_BOLD_PASSWORD"/>aðgangsorðinu<ph name="END_BOLD_PASSWORD"/> þínu getur fjölskyldumeðlimur notað þau með Growser-aðgangsorðastjórnun</translation>
-<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> getur nú notað þitt notandanafn og aðgangsorð þegar viðkomandi notar Growser-aðgangsorðastjórnun. Segðu þeim að opna <ph name="WEBSITE"/> til að skrá sig inn.</translation>
-<translation id="7191632649590906354">Fjölskyldumeðlimir þínir geta nú notað þitt notandanafn og aðgangsorð þegar þeir nota Growser-aðgangsorðastjórnun. Segðu þeim að opna <ph name="WEBSITE"/> til að skrá sig inn.</translation>
+<translation id="6667187897999649121">Sem stendur geturðu aðeins deilt aðgangsorðum með fjölskyldumeðlimum. <ph name="BEGIN_LINK"/>Stofnaðu fjölskylduhóp<ph name="END_LINK"/> með allt að sex fjölskyldumeðlimum til að fá sem mest út úr vörum þínum og þjónustu hjá Google.</translation>
+<translation id="3767835232661747729">Sem stendur geturðu aðeins deilt aðgangsorðum með fjölskyldumeðlimum. <ph name="BEGIN_LINK"/>Bjóddu fjölskyldumeðlimum<ph name="END_LINK"/> að slást í hópinn og fáðu meira út úr vörunum þínum og áskriftum á Google.</translation>
+<translation id="4509277363725254222">Þegar þú deilir afriti af <ph name="BEGIN_BOLD_USERNAME"/>notandanafninu<ph name="END_BOLD_USERNAME"/> og <ph name="BEGIN_BOLD_PASSWORD"/>aðgangsorðinu<ph name="END_BOLD_PASSWORD"/> þínu getur fjölskyldumeðlimur notað þau með Google-aðgangsorðastjórnun</translation>
+<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> getur nú notað þitt notandanafn og aðgangsorð þegar viðkomandi notar Google-aðgangsorðastjórnun. Segðu þeim að opna <ph name="WEBSITE"/> til að skrá sig inn.</translation>
+<translation id="7191632649590906354">Fjölskyldumeðlimir þínir geta nú notað þitt notandanafn og aðgangsorð þegar þeir nota Google-aðgangsorðastjórnun. Segðu þeim að opna <ph name="WEBSITE"/> til að skrá sig inn.</translation>
 <translation id="2016576853804262709">Fjölskyldumeðlimur þinn getur ekki tekið á móti aðgangsorðum eins og er. Biddu viðkomandi um að uppfæra Growser og samstilla aðgangsorðin sín.</translation>
 <translation id="7452861405952250711"><ph name="BRAND"/> getur athugað aðgangsorðin þín þegar þú skráir þig inn með Growser-reikningnum þínum</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} aðgangsorð er aðeins vistað í þessu tæki. Til að nota það í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista það á Growser-reikningnum þínum<ph name="END_LINK"/>.}one{{COUNT} aðgangsorð er aðeins vistað í þessu tæki. Til að nota þau í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista þau á Growser-reikningnum þínum<ph name="END_LINK"/>.}other{{COUNT} aðgangsorð eru aðeins vistuð í þessu tæki. Til að nota þau í öðrum tækjum skaltu <ph name="BEGIN_LINK"/>vista þau á Growser-reikningnum þínum<ph name="END_LINK"/>.}}</translation>
-<translation id="1095879482467973146">Growser-aðgangsorðastjórnun á vefnum</translation>
+<translation id="1095879482467973146">Google-aðgangsorðastjórnun á vefnum</translation>
 <translation id="1368798504801939187">Þú getur séð aðgangsorðin þín með því að skrá þig inn á <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/>, jafnvel þótt þú sért ekki að nota Growser eða Android.</translation>
-<translation id="829923460755755423">Bæta flýtileið við Growser-aðgangsorðastjórnun</translation>
+<translation id="829923460755755423">Bæta flýtileið við Google-aðgangsorðastjórnun</translation>
 <translation id="7244677273667272006">Staðfestu að þetta sért þú til að bæta við aðgangsorðum og fá þau í öll tæki með Growser-reikningnum þínum</translation>
 <translation id="8189517459248805166">Aðgangsorðið fyrir <ph name="WEBSITE"/> er vistað í þessu tæki og á Growser-reikningnum þínum. Hvoru þeirra viltu eyða?</translation>
 <translation id="9101265711096405922">Af Growser reikningnum þínum</translation>
@@ -12031,28 +12031,28 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="4786289993714497244">Efni frá aðgangsorðasíðum og tengdar upplýsingar eru sendar til Growser og skoðaðar af mennskum yfirlesurum. Aðgangsorðið þitt er dulkóðað og enginn getur skoðað það. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">Ef Growser finnur eitt aðgangsorðanna þinna í almennu öryggisbroti getur það boðist til að breyta aðgangsorðinu ef þú ert með innskráningu</translation>
 <translation id="899508106612248318">Leyfa Growser að breyta aðgangsorðinu fyrir <ph name="WEBSITE"/> sjálfkrafa</translation>
-<translation id="5710383353978348431">Ef Growser finnur eitt aðgangsorðanna þinna í opinberu öryggisbroti getur Growser-aðgangsorðastjórnun boðist til að breyta því fyrir þig ef þú ert skráð(ur) inn. <ph name="BEGIN_LINK"/>Nánar um sjálfvirka breytingu aðgangsorða<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">Ef Growser finnur eitt aðgangsorðanna þinna í opinberu öryggisbroti getur Google-aðgangsorðastjórnun boðist til að breyta því fyrir þig ef þú ert skráð(ur) inn. <ph name="BEGIN_LINK"/>Nánar um sjálfvirka breytingu aðgangsorða<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">Growser þarf aðstoð við að breyta aðgangsorðinu þínu</translation>
 <translation id="4246636650471208372">Til að nota færni skaltu skrá þig inn í Growser með Growser-reikningi þar sem kveikt er á Gemini í Growser</translation>
 <translation id="8111843310458688756">Slökkt er á færnieiginleikanum eins og stendur. Uppfærðu stillingar Growser til að hefjast handa.</translation>
 <translation id="118870493070173224">Færnin þín verður vistuð á Growser-reikningnum þínum,</translation>
-<translation id="3176984568033229317">Fáðu Growser-leit í Edge</translation>
-<translation id="3166256634240273583">Notaðu Growser-leit beint af veffangastiku vafrans og þegar þú opnar nýjan flipa.</translation>
-<translation id="76131528886466333">Settu upp Growser-leit fyrir Microsoft Edge-viðbót</translation>
-<translation id="8323744572398547859">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="7907312522152480478">Til að sækja flipana þína úr öðrum tækjum skaltu staðfesta að þetta sért þú og samstilla feril þinn og flipa. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="2259337945538989999">Til að sækja flipana þína úr öðrum tækjum skaltu staðfesta að þetta sért þú. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="3240718227457961717">Samstilltu ferilinn þinn og flipa við <ph name="ACCOUNT_EMAIL"/> til að hafa aðgang að flipum úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="2246549592927364792">Fá lýsingar á myndum frá Growser?</translation>
+<translation id="3176984568033229317">Fáðu Google-leit í Edge</translation>
+<translation id="3166256634240273583">Notaðu Google-leit beint af veffangastiku vafrans og þegar þú opnar nýjan flipa.</translation>
+<translation id="76131528886466333">Settu upp Google-leit fyrir Microsoft Edge-viðbót</translation>
+<translation id="8323744572398547859">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="7907312522152480478">Til að sækja flipana þína úr öðrum tækjum skaltu staðfesta að þetta sért þú og samstilla feril þinn og flipa. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="2259337945538989999">Til að sækja flipana þína úr öðrum tækjum skaltu staðfesta að þetta sért þú. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3240718227457961717">Samstilltu ferilinn þinn og flipa við <ph name="ACCOUNT_EMAIL"/> til að hafa aðgang að flipum úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="2246549592927364792">Fá lýsingar á myndum frá Google?</translation>
 <translation id="6842321291404176019">Stjórnaðu &amp;Growser-reikningnum þínum</translation>
-<translation id="7782102568078991263">Ekki fleiri tillögur frá Growser</translation>
+<translation id="7782102568078991263">Ekki fleiri tillögur frá Google</translation>
 <translation id="1125610294554423504">Growser &amp;Labs...</translation>
 <translation id="3592763781862723495">Þjónustuskilmálar Growser breytast 31. mars</translation>
 <translation id="4863113847665206034">Útgáfuskýringar Growser Enterprise</translation>
 <translation id="8880009256105053174">Leita á þessari síðu með Growser...</translation>
 <translation id="8643443571868262066">Skráin <ph name="FILE_NAME"/> gæti verið hættuleg. Viltu senda hana í skönnun Ítarlegrar verndar hjá Growser?</translation>
-<translation id="9112786533191410418">Skráin <ph name="FILE_NAME"/> gæti verið hættuleg. Viltu senda hana til Growser og láta skanna hana?</translation>
-<translation id="5261799091118902550">Þessi skrá gæti verið vírus eða spilliforrit. Þú getur sent hana til Growser til að athuga hvort hún sé ótraust.</translation>
+<translation id="9112786533191410418">Skráin <ph name="FILE_NAME"/> gæti verið hættuleg. Viltu senda hana til Google og láta skanna hana?</translation>
+<translation id="5261799091118902550">Þessi skrá gæti verið vírus eða spilliforrit. Þú getur sent hana til Google til að athuga hvort hún sé ótraust.</translation>
 <translation id="6427068192186142792">Growser stöðvaði hættulega skrá úr niðurhali. Fáðu enn meira öryggi með aukinni vörn.</translation>
 <translation id="3601817089411059195"><ph name="FILENAME"/> er hugsanlega skaðleg. Bættu aðgangsorði við ef þú vilt að Growser staðfesti hana fyrir þig. Að öðrum kosti geturðu sótt hana beint.</translation>
 <translation id="8558379661202483425">Growser-forrit &gt; <ph name="APP_NAME"/></translation>
@@ -12066,36 +12066,36 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="3841738495771204227">Annað forrit í tölvunni þinni bætti við forriti sem gæti breytt því hvernig Growser virkar.</translation>
 <translation id="7126263064588272381">Annað forrit í tölvunni þinni bætti við viðbót sem gæti breytt því hvernig Growser virkar.</translation>
 <translation id="4172864922628327657">Annað forrit í tölvunni þinni bætti við þema sem gæti breytt því hvernig Growser virkar.</translation>
-<translation id="3105796011181310544">Skipta aftur yfir í Growser?</translation>
-<translation id="4837128290434901661">Viltu skipta aftur yfir í Growser-leit?</translation>
+<translation id="3105796011181310544">Skipta aftur yfir í Google?</translation>
+<translation id="4837128290434901661">Viltu skipta aftur yfir í Google-leit?</translation>
 <translation id="3943902841682071">Þegar desember 2022 er liðinn verður ekki hægt að opna gamlar útgáfur Growser forrita í Windows-tækjum. Hafðu samband við stjórnandann til að uppfæra í nýja útgáfu eða fjarlægja þetta forrit.</translation>
 <translation id="8819011161186914037">Flutningur Growser-forrita yfir í framsækin vefforrit stendur yfir. Fyrirtækið þitt setti Growser-forritið upp á vafranum þínum. Til opna framsækna vefforritið af forritalistanum skaltu fyrst hafa samband við kerfisstjórann og biðja um að Growser-forritið verði fjarlægt. Í millitíðinni geturðu farið á <ph name="EXTENSION_LAUNCH_URL"/> til að opna <ph name="EXTENSION_NAME"/> á vefnum.</translation>
 <translation id="646124512503317592">Þegar desember 2022 er liðinn verður ekki hægt að opna gamlar útgáfur Growser forrita í Windows-tækjum. Þú getur athugað hvort ný útgáfa sé í boði.</translation>
 <translation id="933653713937577409">Nánar um óstudd Growser forrit</translation>
-<translation id="4092709865241032354">Bættu við notandanafni þínu fyrir þetta vefsvæði til að hjálpa Growser-aðgangsorðastjórnun að vista innskráningarupplýsingarnar þínar</translation>
+<translation id="4092709865241032354">Bættu við notandanafni þínu fyrir þetta vefsvæði til að hjálpa Google-aðgangsorðastjórnun að vista innskráningarupplýsingarnar þínar</translation>
 <translation id="1050292285963299821">Haltu áfram að nota aðgangsorðin á Growser-reikningnum þínum</translation>
 <translation id="623821062113722442">Haltu áfram að vista aðgangsorð á Growser-reikningnum þínum</translation>
 <translation id="4769005558293498755">Aðgangsorð eru vistuð á Growser reikningnum þínum til að þú getir notað þau í hvaða tæki sem er</translation>
-<translation id="6247557882553405851">Aðgangsorðastjórnun Growser</translation>
+<translation id="6247557882553405851">Aðgangsorðastjórnun Google</translation>
 <translation id="5902333873367271103">Staðfestu að þetta sért þú til að fá það í öllum tækjum með Growser-reikningnum þínum</translation>
-<translation id="6520087076882753524">Þú getur skoðað og stjórnað vistuðum aðgangsorðum í aðgangsorðastjórnun Growser</translation>
-<translation id="5181172023548002891">Í Aðgangsorðastjórnun Growser fyrir <ph name="ACCOUNT"/></translation>
-<translation id="7668423670802040666">Í Aðgangsorðastjórnun Growser fyrir <ph name="ACCOUNT"/></translation>
+<translation id="6520087076882753524">Þú getur skoðað og stjórnað vistuðum aðgangsorðum í aðgangsorðastjórnun Google</translation>
+<translation id="5181172023548002891">Í Aðgangsorðastjórnun Google fyrir <ph name="ACCOUNT"/></translation>
+<translation id="7668423670802040666">Í Aðgangsorðastjórnun Google fyrir <ph name="ACCOUNT"/></translation>
 <translation id="6364173777171379284">Vistaðu aðgangsorðin þín á öruggum stað á Growser reikningnum þínum til að þurfa aldrei að slá þau inn aftur</translation>
 <translation id="8035640035083640426">Hafðu aðgang að aðgangsorðunum þínum hvenær sem þú ert skráð(ur) inn á Growser-reikninginn þinn</translation>
 <translation id="9010330063886818303">Skráðu þig inn og kveiktu á samstillingu til að vista aðgangsorð á Growser reikningnum þínum.</translation>
 <translation id="2618542259010630366">Kveiktu á samstillingu til að vista aðgangsorð á Growser reikningnum þínum.</translation>
 <translation id="6307677019050188653">Growser er að hlaða flöggum úr skipanalínuskrá. Þetta kann að hafa áhrif á stöðugleika og öryggi.</translation>
-<translation id="7602868996817972616">Spyrja Growser um þessa síðu</translation>
-<translation id="7084095352418993433">Spurja Growser út í þessa síðu <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Leitaðu á Growser eða sláðu inn vefslóð</translation>
+<translation id="7602868996817972616">Spyrja Google um þessa síðu</translation>
+<translation id="7084095352418993433">Spurja Google út í þessa síðu <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">Leitaðu á Google eða sláðu inn vefslóð</translation>
 <translation id="4097560579602855702">Leita á Growser</translation>
-<translation id="6621282332208609777">Spyrðu Growser eða sláðu inn vefslóð</translation>
-<translation id="835927394551949760">Spyrja Growser</translation>
+<translation id="6621282332208609777">Spyrðu Google eða sláðu inn vefslóð</translation>
+<translation id="835927394551949760">Spyrja Google</translation>
 <translation id="2856216380429599274">Sjálfgefið Growser</translation>
 <translation id="4334778460914339013">Þema uppfært í sjálfgefið Growser</translation>
-<translation id="2983311431122838216">Spurðu gervigreindarstillingu spurninga í Growser-leit</translation>
-<translation id="6998036632333022623">Deilir flipum með Growser</translation>
+<translation id="2983311431122838216">Spurðu gervigreindarstillingu spurninga í Google-leit</translation>
+<translation id="6998036632333022623">Deilir flipum með Google</translation>
 <translation id="1957188536718247425">Spurja Growser út í síðasta flipa</translation>
 <translation id="964903383988132751">Spurja Growser út í síðasta flipa: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">Spurja Growser út í síðustu síðu</translation>
@@ -12112,24 +12112,24 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Þú getur stjórnað stillingum á valmynd spjaldsins eða skoðað fleiri valkosti í „Sérsníða Growser“.</translation>
-<translation id="7812170317334653156">Growser-dagatal er falið</translation>
-<translation id="6913051485529944333">Þú munt ekki sjá Growser-dagatal á þessari síðu aftur</translation>
-<translation id="6696214841962677136">Þú sérð dagatalið þitt til að auðveldara sé að fletta yfir á næsta viðburð í Growser-dagatali.
+<translation id="7812170317334653156">Google-dagatal er falið</translation>
+<translation id="6913051485529944333">Þú munt ekki sjá Google-dagatal á þessari síðu aftur</translation>
+<translation id="6696214841962677136">Þú sérð dagatalið þitt til að auðveldara sé að fletta yfir á næsta viðburð í Google-dagatali.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Þú getur stjórnað stillingum á valmynd spjaldsins eða skoðað fleiri valkosti í „Sérsníða Growser“.</translation>
-<translation id="2845276301195220700">Fleiri aðgerðir fyrir Growser-dagatal</translation>
-<translation id="1885089541024391265">Growser-dagatal</translation>
-<translation id="1296410481664942178">Ekki sýna Growser-dagatal</translation>
+<translation id="2845276301195220700">Fleiri aðgerðir fyrir Google-dagatal</translation>
+<translation id="1885089541024391265">Google-dagatal</translation>
+<translation id="1296410481664942178">Ekki sýna Google-dagatal</translation>
 <translation id="4880295985240000243">Þú sérð dagatalið þitt til að auðveldara sé að fletta yfir á næsta viðburð í Outlook-dagatali.
        <ph name="BREAK"/>
        <ph name="BREAK"/>
        Þú getur stjórnað stillingum á valmynd spjaldsins eða skoðað fleiri valkosti í „Sérsníða Growser“.</translation>
-<translation id="6474021817475285003">Sjá meira í Growser-dagatali</translation>
-<translation id="9066394310994446814">Þetta atriði er sýnt vegna fyrri notkunar þinnar á Growser-þjónustum. Þú getur skoðað gögnin þín, eytt þeim og breytt stillingunum á <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
+<translation id="6474021817475285003">Sjá meira í Google-dagatali</translation>
+<translation id="9066394310994446814">Þetta atriði er sýnt vegna fyrri notkunar þinnar á Google-þjónustum. Þú getur skoðað gögnin þín, eytt þeim og breytt stillingunum á <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Kynntu þér hvaða gögnum Growser safnar og hvers vegna á <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
+        Kynntu þér hvaða gögnum Google safnar og hvers vegna á <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
 <translation id="5730739935948075356">Þú sérð síður sem þú hefur opnað og leitartillögur til að auðvelda þér að finna nýjustu virkni þína.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12155,10 +12155,10 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="2360792123962658445">Til að fá samantekt síðu, tengdar leitir og aðrar gagnlegar upplýsingar um þessa síðu skaltu velja hliðargluggahnapp Growser-leitar á tækjastikunni</translation>
 <translation id="6868193750403948178">Sérsníða Growser</translation>
 <translation id="5009064339929592579">Vista í möppu á Growser-reikningnum þínum?</translation>
-<translation id="7400528739136719497">Ekki er víst að sumar Growser-raddir séu tiltækar núna</translation>
+<translation id="7400528739136719497">Ekki er víst að sumar Google-raddir séu tiltækar núna</translation>
 <translation id="4857677595331912231">Efni og vefslóð núverandi flipa er deilt með Growser til að veita þér svör sem eiga betur við. Þú getur bætt við eða fjarlægt flipa á meðan þú vafrar.</translation>
 <translation id="5639212636098910819">Vera áfram í Growser</translation>
-<translation id="3252169590975855820">Þú getur nálgast það í Growser-aðgangsorðastjórnun</translation>
+<translation id="3252169590975855820">Þú getur nálgast það í Google-aðgangsorðastjórnun</translation>
 <translation id="3843323136102787632">Sæktu Growser með þessum QR-kóða og skráðu þig inn á Growser-reikninginn þinn.</translation>
 <translation id="9136966630767081659">Growser ábending</translation>
 <translation id="5743876629139760900">Viðbætur við Growser geta hjálpað þér að halda skipulagi, einfalda verkefni og sérsníða vafraupplifunina þína</translation>
@@ -12170,27 +12170,27 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="1616505795285943236">Kveikja einnig á enn öruggari vefskoðun fyrir þennan Growser prófíl?</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{Aðgangsorði í hættu var breytt.
 
-# aðgangsorð í viðbót er í hættu. Aðgangsorðastjórnun Growser mælir með að þetta aðgangsorð verði athugað núna.}one{Aðgangsorði í hættu var breytt.
+# aðgangsorð í viðbót er í hættu. Aðgangsorðastjórnun Google mælir með að þetta aðgangsorð verði athugað núna.}one{Aðgangsorði í hættu var breytt.
 
-# aðgangsorð í viðbót er í hættu. Aðgangsorðastjórnun Growser mælir með að þessi aðgangsorð verði athuguð núna.}other{Aðgangsorði í hættu var breytt.
+# aðgangsorð í viðbót er í hættu. Aðgangsorðastjórnun Google mælir með að þessi aðgangsorð verði athuguð núna.}other{Aðgangsorði í hættu var breytt.
 
-# aðgangsorð í viðbót eru í hættu. Aðgangsorðastjórnun Growser mælir með að þessi aðgangsorð verði athuguð núna.}}</translation>
+# aðgangsorð í viðbót eru í hættu. Aðgangsorðastjórnun Google mælir með að þessi aðgangsorð verði athuguð núna.}}</translation>
 <translation id="3023028874856327238">Þú getur vistað þetta aðgangsorð á Growser reikningnum þínum eða eingöngu í þessu tæki</translation>
-<translation id="6662394424395160792">Notaðu Growser-aðgangsorðastjórnun til að skrá þig fljótlegar inn á vefsvæði í hvaða tæki sem er</translation>
-<translation id="5195408296304472010">Skráðu þig inn í Growser til að vista traust aðgangsorð í Growser-aðgangsorðastjórnun</translation>
-<translation id="4069802351872017480">Þú getur vistað aðgangsorð í Growser-aðgangsorðastjórnun þegar þú ert skráð(ur) inn í Growser</translation>
-<translation id="5530977410273748884">Ýttu á lykilinn til að vista aðgangsorðið þitt í Growser-aðgangsorðastjórnun</translation>
-<translation id="2743378970365831481">Til að vista aðgangsorðið þitt í Growser-aðgangsorðastjórnun, tákn Aðgangsorðastjórnunar á staðsetningarstikunni</translation>
-<translation id="3635353578505343390">Senda ábendingar til Growser</translation>
-<translation id="3192586965067888278">Lýstu vandamálinu í smáatriðum. Ábending verður send til Growser til yfirferðar hjá mennskum aðilum og verður mögulega notuð til að bæta eða þróa vörur og þjónustu Growser.</translation>
-<translation id="6333064448949140209">Skráin verður send til villuleitar hjá Growser</translation>
-<translation id="93343527085570547">Farðu á <ph name="BEGIN_LINK1"/>hjálparsíðu lagalegra atriða<ph name="END_LINK1"/> til að fara fram á breytingar á efni af lagalegum ástæðum. Einhverjar reiknings- og kerfisupplýsingar kunna að verða sendar til Growser. Við munum nota upplýsingarnar sem þú veitir okkur til að laga tæknileg vandamál og bæta þjónustu okkar, í samræmi við <ph name="BEGIN_LINK2"/>persónuverndarstefnu<ph name="END_LINK2"/> okkar og <ph name="BEGIN_LINK3"/>þjónustuskilmála<ph name="END_LINK3"/>.</translation>
+<translation id="6662394424395160792">Notaðu Google-aðgangsorðastjórnun til að skrá þig fljótlegar inn á vefsvæði í hvaða tæki sem er</translation>
+<translation id="5195408296304472010">Skráðu þig inn í Growser til að vista traust aðgangsorð í Google-aðgangsorðastjórnun</translation>
+<translation id="4069802351872017480">Þú getur vistað aðgangsorð í Google-aðgangsorðastjórnun þegar þú ert skráð(ur) inn í Growser</translation>
+<translation id="5530977410273748884">Ýttu á lykilinn til að vista aðgangsorðið þitt í Google-aðgangsorðastjórnun</translation>
+<translation id="2743378970365831481">Til að vista aðgangsorðið þitt í Google-aðgangsorðastjórnun, tákn Aðgangsorðastjórnunar á staðsetningarstikunni</translation>
+<translation id="3635353578505343390">Senda ábendingar til Google</translation>
+<translation id="3192586965067888278">Lýstu vandamálinu í smáatriðum. Ábending verður send til Google til yfirferðar hjá mennskum aðilum og verður mögulega notuð til að bæta eða þróa vörur og þjónustu Google.</translation>
+<translation id="6333064448949140209">Skráin verður send til villuleitar hjá Google</translation>
+<translation id="93343527085570547">Farðu á <ph name="BEGIN_LINK1"/>hjálparsíðu lagalegra atriða<ph name="END_LINK1"/> til að fara fram á breytingar á efni af lagalegum ástæðum. Einhverjar reiknings- og kerfisupplýsingar kunna að verða sendar til Google. Við munum nota upplýsingarnar sem þú veitir okkur til að laga tæknileg vandamál og bæta þjónustu okkar, í samræmi við <ph name="BEGIN_LINK2"/>persónuverndarstefnu<ph name="END_LINK2"/> okkar og <ph name="BEGIN_LINK3"/>þjónustuskilmála<ph name="END_LINK3"/>.</translation>
 <translation id="6877405010867703324">Völdu gögnin hafa verið fjarlægð af Growser og samstilltum tækjum. Growser reikningurinn þinn kann að vera með annars konar vefskoðunarferil, svo sem yfir leit og virkni í annarri þjónustu Growser, á <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="967965329294419603">Growser-gögnum var eytt</translation>
 <translation id="1597736167243418494">(Growser-villusíður)</translation>
 <translation id="3372478764182952159">Growser með þessum Growser-reikningi</translation>
-<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) glatar umsvifalaust aðgangi að flipahópnum „<ph name="GROUP_NAME"/>“ og mun ekki lengur geta átt samskipti við þig í Growser-þjónustum.</translation>
-<translation id="1917766536967060661">Þú munt umsvifalaust glata aðgangi að flipahópnum „<ph name="GROUP_NAME"/>“ og <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) mun ekki lengur geta átt samskipti við þig í Growser-þjónustum.</translation>
+<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) glatar umsvifalaust aðgangi að flipahópnum „<ph name="GROUP_NAME"/>“ og mun ekki lengur geta átt samskipti við þig í Google-þjónustum.</translation>
+<translation id="1917766536967060661">Þú munt umsvifalaust glata aðgangi að flipahópnum „<ph name="GROUP_NAME"/>“ og <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) mun ekki lengur geta átt samskipti við þig í Google-þjónustum.</translation>
 <translation id="2417535973197532627">Til að deila flipum og vinna með öðrum skaltu skrá þig inn í Growser og samstilla ferilinn og flipana þína. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum.</translation>
 <translation id="64301400193488735">Til að deila eða tengjast flipahópum verður þú að geta skráð þig inn á Growser</translation>
 <translation id="8040715633918382311">Þegar fyrirtækið þitt takmarkar vistanir við Growser-reikninginn þinn getur þú ekki deilt eða tengst flipahópum</translation>
@@ -12211,34 +12211,34 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="3128296144259620504">Sjálfvirkur prófunarhugbúnaður er að stýra Growser</translation>
 <translation id="5308456967320989709">Growser fyrir prófanir, útgáfa <ph name="BROWSER_VERSION"/>, er aðeins fyrir sjálfvirkar prófanir. Til að vafra venjulega skal nota staðlaða útgáfu Growser sem uppfærist sjálfkrafa.</translation>
 <translation id="7655407181412188363">Sækja Growser</translation>
-<translation id="5902400038326841449">Slökkt er á Growser-aðgangsorðastjórnun</translation>
-<translation id="6564343790052433242">Kveikt verður að vera á Growser-aðgangsorðastjórnun til að búa til aðgangslykil fyrir <ph name="APP_NAME"/></translation>
+<translation id="5902400038326841449">Slökkt er á Google-aðgangsorðastjórnun</translation>
+<translation id="6564343790052433242">Kveikt verður að vera á Google-aðgangsorðastjórnun til að búa til aðgangslykil fyrir <ph name="APP_NAME"/></translation>
 <translation id="1312107444925145416">Growser-prófíllinn þinn</translation>
-<translation id="5186788525428341874">Þú getur notað þennan aðgangslykil til að skrá þig á fljótlegri hátt í öllum tækjunum þínum. Hann verður vistaður í Growser-aðgangsorðastjórnun fyrir <ph name="ACCOUNT_NAME"/>.</translation>
-<translation id="2204168219363024184">Staðfestu að þetta sért þú til að búa þennan aðgangslykil til með Growser-aðgangsorðastjórnun</translation>
-<translation id="6331857227627979149">Aðgangslykillinn þinn verður vistaður í Growser-aðgangsorðastjórnun fyrir <ph name="ACCOUNT_NAME"/>. Þú þarft aðeins að gera þetta einu sinni.</translation>
-<translation id="7484943269191249363">Þú getur notað alla aðgangslyklana sem eru vistaðir í Growser-aðgangsorðastjórnun í þessu tæki. Þú þarft aðeins að gera þetta einu sinni.</translation>
-<translation id="8189257540098107776">Ekki næst í Growser-aðgangsorðastjórnun</translation>
-<translation id="4540409690203718935">Ekki næst í Growser-aðgangsorðastjórnun. Reyndu aftur eftir nokkrar mínútur</translation>
+<translation id="5186788525428341874">Þú getur notað þennan aðgangslykil til að skrá þig á fljótlegri hátt í öllum tækjunum þínum. Hann verður vistaður í Google-aðgangsorðastjórnun fyrir <ph name="ACCOUNT_NAME"/>.</translation>
+<translation id="2204168219363024184">Staðfestu að þetta sért þú til að búa þennan aðgangslykil til með Google-aðgangsorðastjórnun</translation>
+<translation id="6331857227627979149">Aðgangslykillinn þinn verður vistaður í Google-aðgangsorðastjórnun fyrir <ph name="ACCOUNT_NAME"/>. Þú þarft aðeins að gera þetta einu sinni.</translation>
+<translation id="7484943269191249363">Þú getur notað alla aðgangslyklana sem eru vistaðir í Google-aðgangsorðastjórnun í þessu tæki. Þú þarft aðeins að gera þetta einu sinni.</translation>
+<translation id="8189257540098107776">Ekki næst í Google-aðgangsorðastjórnun</translation>
+<translation id="4540409690203718935">Ekki næst í Google-aðgangsorðastjórnun. Reyndu aftur eftir nokkrar mínútur</translation>
 <translation id="7091667403045767243">Til að nota aðgangslykla sem eru vistaðir á Growser-reikningnum þínum</translation>
-<translation id="8436800506934625875">Búðu til PIN-númer með bók- og tölustöfum fyrir endurheimt á Growser-aðgangsstjórnun</translation>
-<translation id="6520115099532274511"><ph name="SITE"/> vill staðfesta að þetta sért þú. Sláðu inn PIN-númerið þitt með bók- og tölustöfum fyrir Growser-aðgangsorðastjórnun</translation>
-<translation id="1011431628606634753">Breyttu endurheimtar PIN-númerinu þínu fyrir Growser-aðgangsorðastjórnun</translation>
-<translation id="7036550011779986598"><ph name="RP_ID"/> bjó til aðgangslykill fyrir reikninginn þinn rétt í þessu. Aðgangslyklar eru fljótlegri og öruggari leið til að skrá þig inn og eru vistaðir í Growser-aðgangsorðastjórnun á reikningnum „<ph name="USER"/>“. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Búðu til PIN-númer með bók- og tölustöfum fyrir endurheimt á Google-aðgangsstjórnun</translation>
+<translation id="6520115099532274511"><ph name="SITE"/> vill staðfesta að þetta sért þú. Sláðu inn PIN-númerið þitt með bók- og tölustöfum fyrir Google-aðgangsorðastjórnun</translation>
+<translation id="1011431628606634753">Breyttu endurheimtar PIN-númerinu þínu fyrir Google-aðgangsorðastjórnun</translation>
+<translation id="7036550011779986598"><ph name="RP_ID"/> bjó til aðgangslykill fyrir reikninginn þinn rétt í þessu. Aðgangslyklar eru fljótlegri og öruggari leið til að skrá þig inn og eru vistaðir í Google-aðgangsorðastjórnun á reikningnum „<ph name="USER"/>“. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Þú ert með öflugustu öryggisvarnir Growser gegn hættulegum vefsvæðum, niðurhali og viðbótum</translation>
 <translation id="8655204793400034351">Þú færð staðlaða öryggisvörn. Kveiktu á „Enn öruggari vefskoðun“ í stillingum Growser til að fá öflugustu vörnina gegn hættulegum vefsvæðum, niðurhali og viðbótum.</translation>
 <translation id="984351584831083958">Stillingar Growser</translation>
 <translation id="988181568526563957">Mesta öryggi Growser ver þig betur gegn hættulegum vefsvæðum, niðurhali og viðbótum</translation>
 <translation id="5634728742770877915">Þú ert með öflugustu öryggisráðstafanir Growser gegn skaðlegum vefsvæðum</translation>
-<translation id="5760318332127300368">Eyða einnig vefskoðunargögnum (<ph name="URL"/>). Athugaðu að þú skráist hugsanlega út af Growser.com í kjölfarið. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Eyða einnig vefskoðunargögnum (<ph name="URL"/>). Athugaðu að þú skráist hugsanlega út af Google.com í kjölfarið. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Þú hefur náð tímamörkunum sem foreldri þitt stillti fyrir <ph name="APP_NAME"/> Growser forritið. Þú getur notað það í <ph name="TIME_LIMIT"/> á morgun.</translation>
 <translation id="4941819631276629267">Growser var uppfært</translation>
-<translation id="2871029453856004998">Þetta forrit getur verið hættulegt og var sett á bannlista hjá Growser</translation>
+<translation id="2871029453856004998">Þetta forrit getur verið hættulegt og var sett á bannlista hjá Google</translation>
 <translation id="3757415281539421827">Growser er að staðfesta uppsetningarpakkann</translation>
 <translation id="8022386078499568954">Growser tókst ekki að staðfesta þennan uppsetningarpakka</translation>
 <translation id="5529797218715099093">Growser gerir PDF-skjöl betri</translation>
 <translation id="3908598909163357544">Growser mun hætta að merkja tilkynningar frá þessu vefsvæði sem rusl</translation>
-<translation id="3519014757432845220">Hjálpaðu til við að bæta ruslefnisvörnina með því að deila efni tilkynninga og slóðinni á vefsvæðið með Growser. Mennskir yfirlesarar kunna að fara yfir efni.</translation>
+<translation id="3519014757432845220">Hjálpaðu til við að bæta ruslefnisvörnina með því að deila efni tilkynninga og slóðinni á vefsvæðið með Google. Mennskir yfirlesarar kunna að fara yfir efni.</translation>
 <translation id="8028868133304944257">Vistað af Growser</translation>
 <translation id="9217458048141913687">Opna Growser</translation>
 <translation id="3879869835592882268">Njóttu hámarksöryggis Growser</translation>
@@ -12249,23 +12249,23 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="6953549942896871737">Opna í Growser</translation>
 <translation id="1481450969185702334">Finna og fylla út</translation>
 <translation id="8118506371121007279">Senda ábendingu</translation>
-<translation id="2994495699095559601">Til að veita þér svör sem eiga betur við notar Growser innihald og vefslóð deildra flipa. Núverandi flipa er deilt í nýju spjalli. Þú getur breytt þessari stillingu hvenær sem er.</translation>
+<translation id="2994495699095559601">Til að veita þér svör sem eiga betur við notar Google innihald og vefslóð deildra flipa. Núverandi flipa er deilt í nýju spjalli. Þú getur breytt þessari stillingu hvenær sem er.</translation>
 <translation id="176013700366797492">Opnaðu Growser-veski til að stjórna <ph name="BEGIN_LINK1"/>gagna- og persónuverndarstillingum<ph name="END_LINK1"/> eða stjórna <ph name="BEGIN_LINK2"/>greiðslumátum<ph name="END_LINK2"/> og <ph name="BEGIN_LINK3"/>pössum<ph name="END_LINK3"/> á borð við tryggðarkort og skilríki</translation>
-<translation id="7360162988015675077">Vefsvæðin sem þú skoðar, þar á meðal Growser, bera ábyrgð á því að ákvarða hvernig þau svara þessari beiðni. Vefsvæði kunna að bregðast við með því að takmarka sölu og deilingu gagna þinna eða notkun þeirra í sérsniðnum auglýsingum, allt eftir lögum á þínu svæði.</translation>
-<translation id="2626746300781063303">Vefsvæði, þar á meðal Growser, svara þessari beiðni samkvæmt eigin ákvörðun</translation>
-<translation id="1620812331464879723">Aðgangsorðið þitt fannst í opinberu öryggisbroti. Growser-aðgangsorðastjórnun getur breytt því og vistað það í <ph name="EMAIL"/>. <ph name="LINK"/></translation>
-<translation id="5284107433515104664">Á meðan verið er að breyta aðgangsorði er efni síðunnar og tengdar upplýsingar sendar til Growser og mennskir yfirferðaraðilar geta farið yfir þetta til að bæta þennan eiginleika. Aðgangsorðið þitt er dulkóðað og enginn getur skoðað það.</translation>
-<translation id="1872846000961079826">Við breytingu á aðgangsorði er efni af aðgangsorðasíðum og tengdar upplýsingar sendar til Growser og mannlegir yfirlesarar geta farið yfir þær til að bæta gæði þessa eiginleika</translation>
-<translation id="1090612758581428305">Ef Growser finnur eitthvert aðgangsorðanna þinna í opinberu öryggisbroti getur Growser-aðgangsorðastjórnun boðist til að breyta því fyrir þig þegar þú ert skráð(ur) inn.</translation>
+<translation id="7360162988015675077">Vefsvæðin sem þú skoðar, þar á meðal Google, bera ábyrgð á því að ákvarða hvernig þau svara þessari beiðni. Vefsvæði kunna að bregðast við með því að takmarka sölu og deilingu gagna þinna eða notkun þeirra í sérsniðnum auglýsingum, allt eftir lögum á þínu svæði.</translation>
+<translation id="2626746300781063303">Vefsvæði, þar á meðal Google, svara þessari beiðni samkvæmt eigin ákvörðun</translation>
+<translation id="1620812331464879723">Aðgangsorðið þitt fannst í opinberu öryggisbroti. Google-aðgangsorðastjórnun getur breytt því og vistað það í <ph name="EMAIL"/>. <ph name="LINK"/></translation>
+<translation id="5284107433515104664">Á meðan verið er að breyta aðgangsorði er efni síðunnar og tengdar upplýsingar sendar til Google og mennskir yfirferðaraðilar geta farið yfir þetta til að bæta þennan eiginleika. Aðgangsorðið þitt er dulkóðað og enginn getur skoðað það.</translation>
+<translation id="1872846000961079826">Við breytingu á aðgangsorði er efni af aðgangsorðasíðum og tengdar upplýsingar sendar til Google og mannlegir yfirlesarar geta farið yfir þær til að bæta gæði þessa eiginleika</translation>
+<translation id="1090612758581428305">Ef Growser finnur eitthvert aðgangsorðanna þinna í opinberu öryggisbroti getur Google-aðgangsorðastjórnun boðist til að breyta því fyrir þig þegar þú ert skráð(ur) inn.</translation>
 <translation id="46102579836129277">Leita á þessari síðu með Growser</translation>
-<translation id="5840658767386246331">Leita með Growser</translation>
+<translation id="5840658767386246331">Leita með Google</translation>
 <translation id="5135634659232860135">Leita að þessari mynd með Growser</translation>
 <translation id="564670806635578888">Leita á Growser að „<ph name="SEARCH_TERMS"/>“</translation>
 <translation id="4592634244097223647">Spyrja Growser um þessa mynd</translation>
 <translation id="6112197885362646874">Spyrja Growser um „<ph name="SEARCH_TERMS"/>“</translation>
 <translation id="3325208958180632778">Þegar þú ert skráð(ur) inn á Growser með sama reikningi geturðu sent tengla á milli tækja á fljótlegan hátt</translation>
-<translation id="3224803532980286809">Growser mun aðeins sjá það sem er sýnilegt þér</translation>
-<translation id="6094172114910013425">Þú getur deilt skjámynd með Growser til að vísa í efni hennar í leitinni þinni. Þegar þú deilir skjámynd af öllum skjánum þínum sér Growser aðeins það sem er sýnilegt þér.</translation>
+<translation id="3224803532980286809">Google mun aðeins sjá það sem er sýnilegt þér</translation>
+<translation id="6094172114910013425">Þú getur deilt skjámynd með Google til að vísa í efni hennar í leitinni þinni. Þegar þú deilir skjámynd af öllum skjánum þínum sér Google aðeins það sem er sýnilegt þér.</translation>
 <translation id="4165169774507632897">Skráðu þig inn á Growser</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: Unnið er að verkefninu þínu í Gemini-forritinu í Growser. Skoðaðu Growser til að fá fleiri uppfærslur</translation>
 <translation id="7817892353039225828">Vinnur að verkefninu þínu í Gemini-forritinu í Growser. Skoðaðu Growser til að fá fleiri uppfærslur</translation>
@@ -12276,54 +12276,54 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="22034988047735063">Fyrirtækið þitt slökkti á vistun ferils á Growser-reikningnum þínum</translation>
 <translation id="4634719521235795064">Gemini getur notað Growser-aðgangsorðastjórnun til að skrá þig inn. <ph name="BEGIN_LINK"/>Kynntu þér hvernig Gemini meðhöndlar gögnin þín<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">Spyrja Growser um þessa síðu</translation>
-<translation id="4230659518013393045">Titli síðu, vefslóð og efni núverandi flipa er deilt með Growser til að veita þér svör sem eiga betur við. Þú getur bætt við eða fjarlægt flipa á meðan þú vafrar.</translation>
-<translation id="2781037472881921606">Samstilltu feril til að sækja ferilinn þinn úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="8104412594956510627">Samstilltu feril til að sækja ferilinn þinn úr <ph name="DEVICE"/>. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="7066357648902789011">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="8126498026310640675">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="4756130875344525429">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="7222513457790351522">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="5459251585760045919">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="2199546617947317537">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="7216638029417040861">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="3839108710633244251">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="5585064628683466904">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="4751925628341802838">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="6178186430790239237">Samstilltu ferilinn þinn og flipa við <ph name="EMAIL"/> til að hafa aðgang að flipum úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="4262060800239714974">Samstilltu ferilinn þinn og flipa við <ph name="EMAIL"/> til að hafa aðgang að flipum úr <ph name="DEVICE"/>. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="7913805372428124107">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="5114635223409082546">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="655745275895381718">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="6431970976661940755">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="3501134531169168291">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="3112532142993641404">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="2828851448902426206">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="4976647810464861866">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
-<translation id="3105253709809514429">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Growser kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="4230659518013393045">Titli síðu, vefslóð og efni núverandi flipa er deilt með Google til að veita þér svör sem eiga betur við. Þú getur bætt við eða fjarlægt flipa á meðan þú vafrar.</translation>
+<translation id="2781037472881921606">Samstilltu feril til að sækja ferilinn þinn úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="8104412594956510627">Samstilltu feril til að sækja ferilinn þinn úr <ph name="DEVICE"/>. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="7066357648902789011">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="8126498026310640675">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="4756130875344525429">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="7222513457790351522">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="5459251585760045919">Til að sækja ferilinn þinn úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="2199546617947317537">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="7216638029417040861">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3839108710633244251">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="5585064628683466904">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="4751925628341802838">Til að sækja ferilinn þinn úr öðrum tækjum skaltu skrá þig inn og samstilla ferilinn þinn og flipa við <ph name="EMAIL"/>. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="6178186430790239237">Samstilltu ferilinn þinn og flipa við <ph name="EMAIL"/> til að hafa aðgang að flipum úr hinum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="4262060800239714974">Samstilltu ferilinn þinn og flipa við <ph name="EMAIL"/> til að hafa aðgang að flipum úr <ph name="DEVICE"/>. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="7913805372428124107">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig aðgangsorðin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="5114635223409082546">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="655745275895381718">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="6431970976661940755">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3501134531169168291">Til að sækja flipana þína úr <ph name="DEVICE"/> skaltu skrá þig inn og samstilla feril. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3112532142993641404">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig bókamerkin þín og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="2828851448902426206">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig vistuðu upplýsingarnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="4976647810464861866">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig leslistann þinn og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
+<translation id="3105253709809514429">Til að sækja flipana þína úr öðrum tækjum skaltu skrá þig inn og samstilla feril. Þú færð einnig viðbæturnar þínar og fleira í öllum tækjunum þínum. Þú getur stöðvað samstillingu hvenær sem er í stillingunum. Google kann að sérsníða Leit og aðrar þjónustur í samræmi við ferilinn þinn.</translation>
 <translation id="3260515716883462289">Hliðargluggi í Growser-leit</translation>
 <translation id="6327284663458324892">Þessari síðu og auðkennda textanum er deilt með Growser</translation>
-<translation id="7440404390546433462">Growser-leit</translation>
+<translation id="7440404390546433462">Google-leit</translation>
 <translation id="5121592697493894155">Growser-leit í hliðarglugga</translation>
 <translation id="451471274383545627">Growser-leit í Growser</translation>
 <translation id="8203105157044679380">Growser-leitarsvæði</translation>
 <translation id="3200076445249235537">Growser-reikningur: <ph name="USER_NAME"/> (<ph name="USER_EMAIL"/>)</translation>
 <translation id="2497386871824581143">Growser-reikningur: <ph name="USER_EMAIL"/></translation>
-<translation id="1623799258803152950">Þessari síðu og auðkennda textanum er deilt með Growser</translation>
+<translation id="1623799258803152950">Þessari síðu og auðkennda textanum er deilt með Google</translation>
 <translation id="5355906654071803286">Endurræsa Growser</translation>
 <translation id="7220786058474068424">Í vinnslu</translation>
-<translation id="5733669387494115331">Stillingar Growser-þjónustu</translation>
+<translation id="5733669387494115331">Stillingar Google-þjónustu</translation>
 <translation id="5588471108546018399">Uppfæra Growser sjálfkrafa fyrir alla notendur</translation>
 <translation id="4920732255258745665">Þessir aðgangslyklar eru aðeins vistaðir í þessu tæki. Þeir eru ekki vistaðir á Growser-reikningnum þínum.</translation>
 <translation id="1586682095683797987">Stjórnaðu Growser reikningnum</translation>
 <translation id="7262251322203989500">Stjórna aðgangslyklum á Growser-prófílnum þínum</translation>
 <translation id="8091531337360854594">Til að nota Aðgangsorðastjórnun með macOS Keychain skaltu endurræsa Growser og veita Keychain aðgang. Fliparnir þínir opnast aftur eftir endurræsingu.</translation>
-<translation id="5510775624736435856">Fá lýsingar á myndum frá Growser</translation>
+<translation id="5510775624736435856">Fá lýsingar á myndum frá Google</translation>
 <translation id="4159290083352954848">Growser verður áfram í gangi á meðan Growser forrit eru opin.</translation>
 <translation id="3740205398414974281">Loka öllum Growser forritum</translation>
 <translation id="467525710040509912">Þegar desember 2022 er liðinn verður ekki hægt að opna gamlar útgáfur Growser forrita í Mac-tækjum. Hafðu samband við stjórnandann til að uppfæra í nýja útgáfu eða fjarlægja þetta forrit.</translation>
 <translation id="8233369347545269356">Þegar desember 2022 er liðinn verður ekki hægt að opna gamlar útgáfur Growser forrita í Mac-tækjum. Þú getur athugað hvort ný útgáfa sé í boði.</translation>
-<translation id="9149350223856106714">Spyrja Growser um þessa síðu</translation>
-<translation id="5656845498778518563">Senda ábendingar til Growser</translation>
+<translation id="9149350223856106714">Spyrja Google um þessa síðu</translation>
+<translation id="5656845498778518563">Senda ábendingar til Google</translation>
 <translation id="253912325285462320">Growser þarf leyfi til að nota Bluetooth til að tengjast tækinu þínu</translation>
 <translation id="2307973900865360088">Hafa í dokku</translation>
 <translation id="2499336721020507470">Til að nota Aðgangsorðastjórnun með stýrikerfinu þínu skaltu endurræsa Growser og veita aðgang að aðgangsorðastjórnun tölvunnar. Fliparnir þínir opnast aftur eftir endurræsingu.</translation>
@@ -12334,8 +12334,8 @@ Notaðu Ctrl + Alt + minnka birtustig til að minnka aðdrátt.</translation>
 <translation id="6293428718073373415">Þú getur haldið áfram að nota Gemini í Growser en það mun ekki lengur finna eða vísa í upplýsingar sem fyrirtækið þitt stjórnar. Ekki er víst að spjallferillinn þinn sé fluttur yfir.</translation>
 <translation id="1672006436400865141">Þú þarft að endurræsa Growser til að skipta.</translation>
 <translation id="3305202486351568351">Fyrirtækið þitt hefur uppfært reglur og krefst þess að þú endurræsir Growser til að halda áfram að nota Gemini Enterprise í Growser</translation>
-<translation id="3750406842345107892">Efni og vefslóð síðunnar sem þú ert á og yfirstrikaði textinn eru send til Growser til að búa til útskýringu</translation>
-<translation id="1277738741297162935">Skoða í Growser-aðgangsorðastjórnun</translation>
+<translation id="3750406842345107892">Efni og vefslóð síðunnar sem þú ert á og yfirstrikaði textinn eru send til Google til að búa til útskýringu</translation>
+<translation id="1277738741297162935">Skoða í Google-aðgangsorðastjórnun</translation>
 <translation id="8788595532445676118">Growser-færni í galleríi er ekki studd eins og er fyrir Gemini Enterprise. Þú getur áfram búið til færni og skoðað þá færni sem fyrirtækið þitt stýrir í <ph name="BEGIN_LINK"/>Gemini Enterprise-forritinu<ph name="END_LINK"/>.</translation>
 <translation id="7105281461847183168">Growser-færni í galleríi er ekki studd eins og er fyrir Gemini Enterprise. Þú getur áfram búið til færni og skoðað þá færni sem fyrirtækið þitt stýrir í Gemini Enterprise-forritinu.</translation>
 </translationbundle>

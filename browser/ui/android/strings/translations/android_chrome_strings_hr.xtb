@@ -17,10 +17,10 @@
 <translation id="1067048845568873861">Izrađeno</translation>
 <translation id="1070689840697074178">Ovdje možete preuzeti PDF datoteke</translation>
 <translation id="107147699690128016">Ako promijenite datotečni nastavak, datoteka bi se mogla otvoriti u nekoj drugoj aplikaciji i mogla bi izložiti vaš uređaj opasnosti.</translation>
-<translation id="1073328695547557412">Dodirnite ikonu Growser objektiva</translation>
+<translation id="1073328695547557412">Dodirnite ikonu Google objektiva</translation>
 <translation id="1075811647922107217">Veličina stranice</translation>
 <translation id="1080116354587839789">Prilagođavanje širini</translation>
-<translation id="1086486568852410168">Pretraži pomoću Growser objektiva</translation>
+<translation id="1086486568852410168">Pretraži pomoću Google objektiva</translation>
 <translation id="1087799850623149508">Možete dodirnuti i zadržati pritisak da biste adresnu traku premjestili na dno</translation>
 <translation id="1089606299949659462">Pregled je dovršen!</translation>
 <translation id="1094555143448724771">Kako biste vidjeli kartice s drugih uređaja, sinkronizirajte kartice i povijest</translation>
@@ -357,7 +357,7 @@ Vaše šifrirane podatke može pročitati samo osoba koja ima vašu šifru. Šif
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videozapisi, 1 videozapis na popisu}one{Videozapisi, # videozapis na popisu}few{Videozapisi, # videozapisa na popisu}other{Videozapisi, # videozapisa na popisu}}</translation>
 <translation id="2433507940547922241">Prikaz</translation>
 <translation id="6209052069534739007">Kad Braveova web-lokacija ili aplikacija zatraži privatno predučitavanje veza na stranici, Growser šifrira i predučitava stranice putem Braveovih poslužitelja bez kolačića. Na taj se način vaš identitet sakriva od predučitane web-lokacije.</translation>
-<translation id="2450019289047528273">Načini plaćanja i drugi podaci iz Growser Walleta</translation>
+<translation id="2450019289047528273">Načini plaćanja i drugi podaci iz Google Walleta</translation>
 <translation id="2450083983707403292">Želite li ponovo pokrenuti preuzimanje datoteke <ph name="FILE_NAME"/>?</translation>
 <translation id="2451607499823206582">Praćenje</translation>
 <translation id="2453860139492968684">Završi</translation>
@@ -400,13 +400,13 @@ Vaše šifrirane podatke može pročitati samo osoba koja ima vašu šifru. Šif
 <translation id="2324920234469020158">Time će se izbrisati kolačići, predmemorija i ostali podaci o web-lokacijama koje Growser ne smatra važnima.</translation>
 <translation id="2587052924345400782">Dostupna je novija verzija</translation>
 <translation id="2593272815202181319">Ravnomjerno raspoređeno</translation>
-<translation id="2604138917550693049">Pretraži sliku pomoću Growser objektiva</translation>
+<translation id="2604138917550693049">Pretraži sliku pomoću Google objektiva</translation>
 <translation id="2604446170045642109">Tamnu temu za web-lokacije možete isključiti u postavkama.</translation>
 <translation id="2605017215201958293">Poslušajte ovu stranicu pomoću AI-ja</translation>
 <translation id="2607441479295509868">Odjavljeno. Ponovno se prijavite kako biste vidjeli oznake, zaporke i ostalo na svom računu.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{Jedna stavka}one{# stavka}few{# stavke}other{# stavki}}</translation>
 <translation id="2620314865574742210"><ph name="NAME"/> vas poziva da pristupite dijeljenoj stavci.</translation>
-<translation id="2634393460268044753">URL-ove web-lokacija koje posjećujete i mali uzorak sadržaja stranice, preuzimanja, aktivnosti proširenja i informacija o sustavu šalje Growser sigurnom pregledavanju kako bi se provjerilo jesu li štetni.</translation>
+<translation id="2634393460268044753">URL-ove web-lokacija koje posjećujete i mali uzorak sadržaja stranice, preuzimanja, aktivnosti proširenja i informacija o sustavu šalje Google sigurnom pregledavanju kako bi se provjerilo jesu li štetni.</translation>
 <translation id="263442110807675126">To može potrajati nekoliko sekundi</translation>
 <translation id="2647434099613338025">Dodavanje jezika</translation>
 <translation id="2650077116157640844">Više o sinkroniziranim uređajima</translation>
@@ -519,7 +519,7 @@ Vaše šifrirane podatke može pročitati samo osoba koja ima vašu šifru. Šif
 <translation id="3070005020161560471">Automatski prevedi</translation>
 <translation id="1094255666887095087">Aplikacija <ph name="APP_NAME"/> otvorit će se u Braveu. Nastavljanjem prihvaćate <ph name="BEGIN_LINK1"/>Braveove uvjete pružanja usluge<ph name="END_LINK1"/> i <ph name="BEGIN_LINK2"/>dodatne uvjete pružanja usluge za Growser i Chrome OS<ph name="END_LINK2"/>. Primjenjuju se i <ph name="BEGIN_LINK3"/>pravila o privatnosti<ph name="END_LINK3"/>.</translation>
 <translation id="3075397426753215787">Odaberite uređaj.</translation>
-<translation id="3080375898390966733">Pretraži karticu Growser objektivom</translation>
+<translation id="3080375898390966733">Pretraži karticu Google objektivom</translation>
 <translation id="3080525922482950719">Stranice možete spremati da biste ih čitali kasnije ili izvanmrežno</translation>
 <translation id="3082989400996696487">Prikaži samo na stranici Nova kartica</translation>
 <translation id="3087734570205094154">Donji</translation>
@@ -671,7 +671,7 @@ Vaše šifrirane podatke može pročitati samo osoba koja ima vašu šifru. Šif
 <translation id="3749289110408117711">Naziv datoteke</translation>
 <translation id="3756823472711156529">Vrati grupu</translation>
 <translation id="3759306015475526475">Upravljanje postavkama podataka o upotrebi i rušenju</translation>
-<translation id="3763110477555836428">Prilikom naplate pomoću ove kartice popunit će se broj virtualne kartice radi zaštite vaših stvarnih podataka. Tom postavkom možete upravljati u Growser Walletu. <ph name="BEGIN_LINK1"/>Saznajte više o virtualnim karticama<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Prilikom naplate pomoću ove kartice popunit će se broj virtualne kartice radi zaštite vaših stvarnih podataka. Tom postavkom možete upravljati u Google Walletu. <ph name="BEGIN_LINK1"/>Saznajte više o virtualnim karticama<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Neki podaci još nisu spremljeni</translation>
 <translation id="3770620323585347665">Dodijelite naziv prozoru</translation>
 <translation id="3771290962915251154">Ta je postavka onemogućena jer je uključen roditeljski nadzor</translation>
@@ -820,7 +820,7 @@ Vaše šifrirane podatke može pročitati samo osoba koja ima vašu šifru. Šif
 <translation id="4355272626458588338">Dodavanjem oznake možete se vratiti na stranicu koja vam je važna</translation>
 <translation id="4356503491090073318">Broj kartice*</translation>
 <translation id="4357206670025518404">+ <ph name="COUNT_NUMBER"/></translation>
-<translation id="4358630185957185589">Otvori Growser objektiv</translation>
+<translation id="4358630185957185589">Otvori Google objektiv</translation>
 <translation id="3704693111330055301">Upravljajte proširenjima na glavnom izborniku Bravea</translation>
 <translation id="4359809482106103048">Kratki pregled sigurnosti</translation>
 <translation id="4374192654218566997">\n\nMožete i ukloniti ove podatke s ovog uređaja:</translation>
@@ -1228,7 +1228,7 @@ Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na p
 <translation id="604996488070107836">Preuzimanje datoteke <ph name="FILE_NAME"/> nije uspjelo zbog nepoznate pogreške.</translation>
 <translation id="605721222689873409">GG</translation>
 <translation id="606985262342505139">Kartica donje tablice u punoj visini</translation>
-<translation id="6070608977567243308">Kupujte prema slici pomoću Growser objektiva</translation>
+<translation id="6070608977567243308">Kupujte prema slici pomoću Google objektiva</translation>
 <translation id="4701065218405772222">Da biste provjerili jesu li zaporke ugrožene, prijavite se na Growser račun</translation>
 <translation id="6078323886959318429">Dodajte prečac</translation>
 <translation id="6085886413119427067">Određuje kako se povezati na web-lokacije sigurnom vezom</translation>
@@ -1274,7 +1274,7 @@ Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na p
 <translation id="6232535412751077445">Omogućivanje opcije "Nemoj pratiti" znači da će se u promet pregledavanja uključiti zahtjev. Učinak ovisi o tome odgovara li web-lokacija na taj zahtjev i kako se zahtjev tumači.
 
 Na primjer, neke web-lokacije na taj zahtjev mogu odgovoriti tako da vam prikažu oglase koji se ne temelje na drugim web-lokacijama koje ste posjetili. Mnoge web-lokacije i dalje će prikupljati i upotrebljavati vaše podatke o pregledavanju, primjerice, za poboljšanje sigurnosti, pružanje sadržaja, oglasa i preporuka, kao i za generiranje statističkih izvješća.</translation>
-<translation id="6235349850462976369">Prevedite sliku pomoću Growser objektiva</translation>
+<translation id="6235349850462976369">Prevedite sliku pomoću Google objektiva</translation>
 <translation id="623755660902014047">Prozor za čitanje</translation>
 <translation id="6246073558347462570">Kontekstni skočni prozor</translation>
 <translation id="8883879481897424949">Growser upravitelj zaporki</translation>
@@ -1538,7 +1538,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="7159399361248977424">Spremi sliku kao…</translation>
 <translation id="2679203756569766105">Saznajte više o tome zašto Growser blokira neke datoteke</translation>
 <translation id="7168323970702333693">Prijavljeni ste kao <ph name="USER_NAME"/>. Otvara postavke.</translation>
-<translation id="7170930892977483182">Izbrisat će se svi sigurnosni kodovi koji su spremljeni na vašem uređaju i u Growser Walletu</translation>
+<translation id="7170930892977483182">Izbrisat će se svi sigurnosni kodovi koji su spremljeni na vašem uređaju i u Google Walletu</translation>
 <translation id="7173114856073700355">Otvorite Postavke</translation>
 <translation id="7173338713290252554">Povijest cijena na webu</translation>
 <translation id="7177466738963138057">Kasnije to možete promijeniti u odjeljku Postavke</translation>
@@ -1569,7 +1569,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="7248671827512403053">Aplikacija</translation>
 <translation id="7253205084599155458">Prikaz navigacije i alata na donjoj alatnoj traci radi lakšeg pristupa</translation>
 <translation id="7253951228444156601">Provjera zaporki…</translation>
-<translation id="7265857422443387781">Pretraži karticu pomoću Growser objektiva <ph name="BEGIN_NEW"/>Novo<ph name="END_NEW"/></translation>
+<translation id="7265857422443387781">Pretraži karticu pomoću Google objektiva <ph name="BEGIN_NEW"/>Novo<ph name="END_NEW"/></translation>
 <translation id="727288900855680735">Poslati <ph name="ONE_TIME_CODE"/> na <ph name="ORIGIN"/>?</translation>
 <translation id="7274013316676448362">Blokirana web-lokacija</translation>
 <translation id="7276868533747677875">Ako ste prethodno izvezli zaporke, potražite CSV datoteku na svojem uređaju i uvezite ih u željeni upravitelj zaporki.</translation>
@@ -1627,7 +1627,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="7482656565088326534">Kartica pregleda</translation>
 <translation id="7484997419527351112">Discover – isključeno</translation>
 <translation id="7485033510383818941">Da biste osvježili sadržaj feeda, povucite stranicu prema dolje</translation>
-<translation id="749294055653435199">Growser objektiv nije dostupan na ovom uređaju</translation>
+<translation id="749294055653435199">Google objektiv nije dostupan na ovom uređaju</translation>
 <translation id="7493994139787901920"><ph name="VERSION"/> (ažurirano <ph name="TIME_SINCE_UPDATE"/>)</translation>
 <translation id="7498271377022651285">Pričekajte…</translation>
 <translation id="7499065150275272675"><ph name="TAB_TITLE"/>, prikvačena kartica s isključenim zvukom</translation>
@@ -1640,7 +1640,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="9075033240840348521">Koristi Braveovo zadano šifriranje za zaporke na mojem Growser računu</translation>
 <translation id="7518079994230200553">Ta opcija trenutačno nije dostupna.</translation>
 <translation id="751961395872307827">Povezivanje s web-lokacijom nije uspjelo</translation>
-<translation id="7523960634226602883">Pretražujte kamerom pomoću Growser objektiva</translation>
+<translation id="7523960634226602883">Pretražujte kamerom pomoću Google objektiva</translation>
 <translation id="7525248386620136756">Zatvoreno i spremljeno: <ph name="TAB_GROUPS_AND_TABS_PART"/></translation>
 <translation id="7545347190366646170">Osobe s pristupom</translation>
 <translation id="7553482318994371148">Ponovno otvori zatvorene kartice</translation>
@@ -2347,7 +2347,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="2314508080153323869">Gemini u Braveu</translation>
 <translation id="3513303341915295985">Savjeti za Growser</translation>
 <translation id="1501084690039969703">Growser preporuke</translation>
-<translation id="3721119614952978349">Vi i Growser</translation>
+<translation id="3721119614952978349">Vi i Google</translation>
 <translation id="8886382435167457658">Prijava u Growser</translation>
 <translation id="7186568385131859684">Upravljajte načinom na koji se povijest pregledavanja upotrebljava s vašim ostalim podacima na Braveovim uslugama</translation>
 <translation id="2932428250099541992">Za najperonaliziraniji doživljaj uključite Growser u aktivnost na webu i u aplikacijama te povezane Braveove usluge</translation>
@@ -2379,23 +2379,23 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="2778719255224230895">Nakon ponovnog pokretanja Bravea vaši podaci koje spremi novi davatelj usluga upotrebljavat će se za automatsko popunjavanje zaporki, pristupnih ključeva, adresa, načina plaćanja i drugih podataka.</translation>
 <translation id="1933036306745035861">Ponovo pokrenite Growser da biste dovršili tu promjenu. Kartice se automatski ponovo otvaraju prilikom ponovnog pokretanja.</translation>
 <translation id="1866664254841335177">Izbrisat će se svi sigurnosni kodovi spremljeni na vašem uređaju i na Growser računu</translation>
-<translation id="6247557882553405851">Growser upravitelj zaporki</translation>
-<translation id="6722165747660324971">Kad upotrijebite zaporku, Growser vas upozorava ako je objavljena online. Tom su prilikom vaše zaporke i korisnička imena šifrirani, tako da ih nitko ne može pročitati, uključujući Growser.</translation>
+<translation id="6247557882553405851">Google upravitelj zaporki</translation>
+<translation id="6722165747660324971">Kad upotrijebite zaporku, Growser vas upozorava ako je objavljena online. Tom su prilikom vaše zaporke i korisnička imena šifrirani, tako da ih nitko ne može pročitati, uključujući Google.</translation>
 <translation id="3274662284093530999">Da bi zaštitio vašu privatnost, Growser neće automatski popuniti zaporku u ovom polju.</translation>
-<translation id="4105527135143631701">Otvoreno je ažuriranje Growser upravitelja zaporki</translation>
-<translation id="6820942662346226299">Zatvoreno je ažuriranje Growser upravitelja zaporki</translation>
-<translation id="7237724030342645845">Growser upravitelj zaporki više ne funkcionira</translation>
-<translation id="1154555449933432029">Nemate zaporki u Growser upravitelju zaporki.</translation>
+<translation id="4105527135143631701">Otvoreno je ažuriranje Google upravitelja zaporki</translation>
+<translation id="6820942662346226299">Zatvoreno je ažuriranje Google upravitelja zaporki</translation>
+<translation id="7237724030342645845">Google upravitelj zaporki više ne funkcionira</translation>
+<translation id="1154555449933432029">Nemate zaporki u Google upravitelju zaporki.</translation>
 <translation id="4890099635390544492">Izvezena datoteka može biti dostupna drugima, uključujući aplikacije. Nakon izvoza vaše se zaporke brišu iz Bravea.</translation>
 <translation id="9144994708427912726">Početna stranica Bravea</translation>
-<translation id="200114059308480249">Želite li uključiti okolni tekst u Growser pretraživanja?</translation>
-<translation id="2984978667043170458">Uključi okolni tekst u Growser pretraživanja</translation>
+<translation id="200114059308480249">Želite li uključiti okolni tekst u Google pretraživanja?</translation>
+<translation id="2984978667043170458">Uključi okolni tekst u Google pretraživanja</translation>
 <translation id="967965329294419603">Izbrisani Braveovi podaci</translation>
 <translation id="7825734902504073137">Odabrani podaci uklonjeni su iz Bravea i sa sinkroniziranih uređaja.
 
 Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na primjer pretraživanja i aktivnosti s drugih Braveovih usluga, na stranici <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="5105442806410269908">Upravljanje drugim podacima u Braveovim proizvodima</translation>
-<translation id="3410151451624226773">Upravljanje u Growser upravitelju zaporki</translation>
+<translation id="3410151451624226773">Upravljanje u Google upravitelju zaporki</translation>
 <translation id="5224107321793121921">Upravljanje na Growser računu</translation>
 <translation id="7494463409439554205">Otvori cijelu povijest na Braveu</translation>
 <translation id="4793864227076242107">Dio vaše web-povijesti možda se neće prikazivati ovdje. Da biste vidjeli svu svoju Braveovu povijest, otvorite cijelu Braveovu povijest.</translation>
@@ -2405,7 +2405,7 @@ Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na p
 <translation id="616933110159387040">Možete vidjeti povijest iz drugih aplikacija koje otvaraju veze u Braveu. Na vašem Growser računu možda postoje drugi oblici povijesti pregledavanja na stranici <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="6647441008198474441">URL-ovi koje posjećujete šalju se Braveu kako bi se predvidjelo koje biste web-lokacije mogli posjetiti sljedeće</translation>
 <translation id="5506213471123571520">Ako dijelite i izvješća o upotrebi Bravea, ta izvješća uključuju URL-ove koje posjećujete</translation>
-<translation id="6095578583683628124">Ako vam je Growser i zadana tražilica, prikazivat će vam se bolji, kontekstualno relevantni prijedlozi</translation>
+<translation id="6095578583683628124">Ako vam je Google i zadana tražilica, prikazivat će vam se bolji, kontekstualno relevantni prijedlozi</translation>
 <translation id="8358717005361108959">URL-ovi koje posjećujete spremaju se na vaš Growser račun</translation>
 <translation id="3851725041229117316">Odaberite želite li uključiti povijest na Braveu za prilagođenije doživljaje na Braveovim uslugama</translation>
 <translation id="2334744837393083237">Growser vam može pomoći da se bolje zaštitite od povrede podataka, nesigurnih web-lokacija i još mnogo toga</translation>
@@ -2438,7 +2438,7 @@ Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na p
 <translation id="3434888003142923357">Growser će vas obavijestiti o web-lokacijama koje možda šalju previše obavijesti</translation>
 <translation id="162868253573677992">Growser automatski uklanja dopuštenja s web-lokacija koje zloupotrebljavaju obavijesti ili koje niste posjetili u posljednje vrijeme</translation>
 <translation id="8390220852111009286">Nije moguće provjeriti zaporke na vašem Growser računu</translation>
-<translation id="1342886103232377846">Da biste provjerili jesu li zaporke ugrožene, otvorite Growser upravitelj zaporki</translation>
+<translation id="1342886103232377846">Da biste provjerili jesu li zaporke ugrožene, otvorite Google upravitelj zaporki</translation>
 <translation id="6713316345564743478">Da biste provjerili jesu li zaporke ugrožene, prijavite se na Growser račun</translation>
 <translation id="4747896365476351686">Ojačajte svoje zaporke na Growser računu</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{Growser je pronašao slabu zaporku koju biste mogli poboljšati}one{Growser je pronašao # slabu zaporku koju biste mogli poboljšati}few{Growser je pronašao # slabe zaporke koje biste mogli poboljšati}other{Growser je pronašao # slabih zaporki koje biste mogli poboljšati}}</translation>
@@ -2454,12 +2454,12 @@ Vaš Growser račun može sadržavati druge oblike povijesti pregledavanja, na p
 <translation id="4092878536235173266">Kad ste prijavljeni, ti se podaci povezuju s vašim Growser računom kako biste dobili zaštitu na svim Braveovim uslugama, na primjer radi poboljšanja zaštite na Gmailu nakon sigurnosnog incidenta.</translation>
 <translation id="2596255110055314857">Saznajte više o tome <ph name="BEGIN_LINK"/>kako Growser štiti privatnost vaših podataka<ph name="END_LINK"/></translation>
 <translation id="8898822736010347272">Šalje URL-ove određenih stranica koje posjećujete, ograničene podatke o sustavu i sadržaj određenih stranica Braveu kako bi se pomoglo pri otkrivanju novih prijetnji i kako bi se zaštitili svi korisnici na webu.</translation>
-<translation id="2571711316400087311">Ponudi slanje stranica na drugim jezicima na Growser prevoditelj</translation>
+<translation id="2571711316400087311">Ponudi slanje stranica na drugim jezicima na Google prevoditelj</translation>
 <translation id="287202154580864289">Odaberite jezik Bravea</translation>
 <translation id="1190377735505370369">Saznajte više o tome zašto Growser blokira neke datoteke</translation>
 <translation id="7037156181243335421">O Braveu</translation>
 <translation id="3154620578174967388">Braveova ažuriranja više nisu podržana za ovu verziju Androida</translation>
-<translation id="7612619742409846846">Prijavljeni ste na Growser kao</translation>
+<translation id="7612619742409846846">Prijavljeni ste na Google kao</translation>
 <translation id="5149870313087650519">Odjava s Bravea</translation>
 <translation id="4567367354602730502">Korisnik Growser računa</translation>
 <translation id="3771694256347217732">Braveovi uvjeti pružanja usluge</translation>
@@ -2528,8 +2528,8 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="7607394904006310879">Vaša organizacija zahtijeva da se prijavite da biste koristili Growser.</translation>
 <translation id="1685389039851883280">Zaključavanje profila štiti vaše podatke u automobilu, uključujući zaporke, plaćanja i drugo spremljeno na vašem Growser računu.</translation>
 <translation id="909490462889213045">Otvaranjem Bravea bez zaključavanja profila uklonit će se spremljene zaporke i načini plaćanja s automobila. Upotrebom zaključavanja profila štitite te podatke.</translation>
-<translation id="5301876394151419436">Prijavljeni ste kao <ph name="EMAIL"/>. Sinkronizaciju možete uvijek zaustaviti u postavkama. Growser može personalizirati Pretraživanje i druge usluge na temelju vaše povijesti.</translation>
-<translation id="3523789730715594198">Sinkronizaciju možete uvijek zaustaviti u postavkama. Growser može prilagoditi Pretraživanje i druge usluge na temelju vaše povijesti.</translation>
+<translation id="5301876394151419436">Prijavljeni ste kao <ph name="EMAIL"/>. Sinkronizaciju možete uvijek zaustaviti u postavkama. Google može personalizirati Pretraživanje i druge usluge na temelju vaše povijesti.</translation>
+<translation id="3523789730715594198">Sinkronizaciju možete uvijek zaustaviti u postavkama. Google može prilagoditi Pretraživanje i druge usluge na temelju vaše povijesti.</translation>
 <translation id="330488833172640423">Prijava u Growser; otvoreno.</translation>
 <translation id="1375816364395962428">Prijava u Growser; zatvoreno.</translation>
 <translation id="8201029822776022152">Prijavite se na ovu web-lokaciju i Growser</translation>
@@ -2567,16 +2567,16 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="6997509120779414449">Prijavljeni ste kao <ph name="USER_NAME"/>. Pogreška Growser računa. Otvara postavke.</translation>
 <translation id="6330140787590848359">Nepodržan broj različitih verzija Bravea.</translation>
 <translation id="1936130074283761135">Growser se nije ispravno zatvorio i može pokušati vratiti izgubljene prozore i kartice. Neki se prozori mogu minimizirati prilikom vraćanja.</translation>
-<translation id="3674208116086565128">Otvorite početnu stranicu aplikacije Growser</translation>
-<translation id="2524132927880411790">Otvorite glasovno pretraživanje u aplikaciji Growser</translation>
-<translation id="2932150158123903946">Pohrana aplikacije Growser <ph name="APP_NAME"/></translation>
+<translation id="3674208116086565128">Otvorite početnu stranicu aplikacije Google</translation>
+<translation id="2524132927880411790">Otvorite glasovno pretraživanje u aplikaciji Google</translation>
+<translation id="2932150158123903946">Pohrana aplikacije Google <ph name="APP_NAME"/></translation>
 <translation id="8331438345631439863">Pohranjeni podaci koje Growser ne smatra važnim (primjerice web-lokacije za koje nema spremljenih postavki ili koje ne posjećujete često)</translation>
 <translation id="5700687730585833605">Time će se izbrisati kolačići, predmemorija i ostali podaci o web-lokacijama koje Growser ne smatra važnima.</translation>
 <translation id="2907844254544257594">Ukupna količina podataka koju Growser upotrebljava, uključujući račune, oznake i spremljene postavke.</translation>
 <translation id="154210480050587401">Svi Braveovi podaci aplikacije trajno će se izbrisati. To uključuje sve datoteke, postavke, račune, baze podataka i slično.</translation>
 <translation id="7321050566380523298">Growser za pretraživanje u Kini može upotrebljavati <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/>. To možete promijeniti u <ph name="BEGIN_LINK"/>postavkama<ph name="END_LINK"/>.</translation>
-<translation id="6000066717592683814">Zadrži Growser</translation>
-<translation id="5942872142862698679">Za pretraživanje se upotrebljava Growser</translation>
+<translation id="6000066717592683814">Zadrži Google</translation>
+<translation id="5942872142862698679">Za pretraživanje se upotrebljava Google</translation>
 <translation id="4822318811249649535">Pokrenuto u Braveu</translation>
 <translation id="5973518535571964982">Vidjet ćete svoj status prijave na <ph name="SITE_NAME"/>, podatke o pregledavanju i podatke web-lokacije u Braveu</translation>
 <translation id="5669110434043744677"><ph name="APP_NAME"/> ima podatke i u Braveu</translation>
@@ -2604,19 +2604,19 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="2909615210195135082">Braveova platforma za obavijesti</translation>
 <translation id="7819077594938242941">Članci o vašim interesima na Braveu</translation>
 <translation id="1837143823697113664">Koristite Jednostavni način na Braveu</translation>
-<translation id="4961635765295703589">Growser preporučuje Growser</translation>
+<translation id="4961635765295703589">Google preporučuje Growser</translation>
 <translation id="5347968743945391764">Obavijesti u Braveu olakšavaju stvari</translation>
 <translation id="6595046016124923392">Slike se šalju Braveu radi poboljšanja opisa za vas.</translation>
 <translation id="3098745985164956033">Neke se slike šalju Braveu radi poboljšanja opisa za vas</translation>
 <translation id="2518488992917745235">Prilagodite Growser i upravljajte njime pomoću istaknute stavke</translation>
 <translation id="901807163248475626">Tamna tema za web-lokacije uključena je u Braveu</translation>
 <translation id="5456382114254962668">Vaš administrator može daljinski unositi promjene u vaš profil i preglednik, analizirati podatke o pregledniku putem izvješćivanja i izvršavati druge potrebne zadatke. Aktivnostima na ovom uređaju može se upravljati i izvan Bravea.</translation>
-<translation id="7965838025086216108">Spremljene zaporke možete koristiti na bilo kojem uređaju. Spremaju se u Growser upravitelj zaporki za <ph name="ACCOUNT"/>.</translation>
-<translation id="6196315980958524839">Zaporke se spremaju u Growser upravitelj zaporki na ovom uređaju.</translation>
+<translation id="7965838025086216108">Spremljene zaporke možete koristiti na bilo kojem uređaju. Spremaju se u Google upravitelj zaporki za <ph name="ACCOUNT"/>.</translation>
+<translation id="6196315980958524839">Zaporke se spremaju u Google upravitelj zaporki na ovom uređaju.</translation>
 <translation id="5337535590288740908"><ph name="BEGIN_LINK1"/>Povijest pretraživanja<ph name="END_LINK1"/> i <ph name="BEGIN_LINK2"/>drugi oblici aktivnosti<ph name="END_LINK2"/> mogu se spremati na vaš Growser račun</translation>
-<translation id="4121654769234887259">Nećete morati pamtiti tu zaporku. Spremit će se u Growser upravitelj zaporki za <ph name="USERNAME"/>.</translation>
-<translation id="8137562778192957619">Nećete morati pamtiti tu zaporku. Spremit će se u Growser upravitelj zaporki.</translation>
-<translation id="4092709865241032354">Da biste pomogli Growser upravitelju zaporki da spremi vaše podatke za prijavu, dodajte svoje korisničko ime za ovu web-lokaciju</translation>
+<translation id="4121654769234887259">Nećete morati pamtiti tu zaporku. Spremit će se u Google upravitelj zaporki za <ph name="USERNAME"/>.</translation>
+<translation id="8137562778192957619">Nećete morati pamtiti tu zaporku. Spremit će se u Google upravitelj zaporki.</translation>
+<translation id="4092709865241032354">Da biste pomogli Google upravitelju zaporki da spremi vaše podatke za prijavu, dodajte svoje korisničko ime za ovu web-lokaciju</translation>
 <translation id="1187922592606052573"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) odmah će izgubiti pristup grupi kartica <ph name="GROUP_NAME"/> i više neće moći komunicirati s vama na Braveovim uslugama.</translation>
 <translation id="1917766536967060661">Odmah ćete izgubiti pristup grupi kartica <ph name="GROUP_NAME"/>, a korisnik <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) više neće moći komunicirati s vama na Braveovim uslugama.</translation>
 <translation id="982715935470582799">Postavite Growser kao zadani preglednik</translation>
@@ -2640,7 +2640,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="1921193970202318381">Uključene su obavijesti značajke Growser preporuke</translation>
 <translation id="8633519672432360220">Vaš je rad siguran u Braveu</translation>
 <translation id="4566105881274834108">Da bi se zaštitio vaš rad u Braveu, vaša će organizacija moći pregledavati određene podatke ili upravljati njima kad ste prijavljeni u Growser. <ph name="BEGIN_LINK"/>Saznajte više<ph name="END_LINK"/></translation>
-<translation id="63490081267265251">Web-lokacije koje posjećujete, uključujući Growser, odgovorne su za određivanje načina na koji će odgovoriti na taj zahtjev. Ovisno o zakonima u vašoj regiji, web-lokacije mogu odgovoriti ograničavanjem prodaje i dijeljenja vaših podataka ili njihove upotrebe za personalizirane oglase. <ph name="BEGIN_LINK"/>Saznajte više<ph name="END_LINK"/></translation>
+<translation id="63490081267265251">Web-lokacije koje posjećujete, uključujući Google, odgovorne su za određivanje načina na koji će odgovoriti na taj zahtjev. Ovisno o zakonima u vašoj regiji, web-lokacije mogu odgovoriti ograničavanjem prodaje i dijeljenja vaših podataka ili njihove upotrebe za personalizirane oglase. <ph name="BEGIN_LINK"/>Saznajte više<ph name="END_LINK"/></translation>
 <translation id="2226091899199205586">Neki vaši podaci iz Bravea još nisu spremljeni na vaš Growser račun. Pokušajte pričekati nekoliko minuta prije odjave. Ako se sada odjavite, podaci koji nisu spremljeni će se izbrisati.</translation>
 <translation id="7732285442926914510">Vaše zaporke i drugi podaci iz Bravea koje ste spremili na Growser račun uklonit će se s ovog uređaja. Da biste ih ponovo upotrebljavali u Braveu, ponovo se prijavite.</translation>
 <translation id="3526570600377330235">Vaša se proširenja spremaju na vaš Growser račun, ali svi podaci koje su spremila samo na ovom uređaju mogu se izbrisati</translation>
@@ -2648,7 +2648,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="6243750565468992770">Vaš račun u Braveu</translation>
 <translation id="6619601868770904451">Uvijek otvaraj prilagođene kartice u Braveu</translation>
 <translation id="4450030925909321801">Web-stranice se otvaraju u pregledniku Growser umjesto na prilagođenim karticama</translation>
-<translation id="7695610746377249436">Web-lokacije, uključujući Growser, odgovaraju na ovaj zahtjev prema vlastitom nahođenju.</translation>
+<translation id="7695610746377249436">Web-lokacije, uključujući Google, odgovaraju na ovaj zahtjev prema vlastitom nahođenju.</translation>
 <translation id="7586669270434895176">AI način Growser pretraživanja i povezane aplikacije</translation>
 <translation id="6454501330690190932">Upravljajte vezom između usluga pretraživanja i aplikacija Growser Workspacea, kao što je Growser disk</translation>
 <translation id="8292476188452954216">Vaša organizacija zahtijeva da se prijavite da biste koristili Growser</translation>
@@ -2658,7 +2658,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="4078751809564321867">Zatvori Growser</translation>
 <translation id="9039060121529311845">Da bi se zaštitio vaš rad u Braveu, vaša će organizacija moći pregledavati određene podatke ili upravljati njima kad ste prijavljeni u Growser</translation>
 <translation id="3790417903123637354">Nešto nije u redu. Pokušajte ponovo kasnije</translation>
-<translation id="8622145666696249878">AI način Growser pretraživanja i povezane aplikacije</translation>
+<translation id="8622145666696249878">AI način Google pretraživanja i povezane aplikacije</translation>
 <translation id="1246999419696271901">Braveov doodle logotip: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Otvorite Growser</translation>
 <translation id="4462810815617079712">Pregledajte novi izgled Bravea, stvoren kako bi bio praktičan</translation>
@@ -2666,7 +2666,7 @@ Kako biste promijenili tu postavku, <ph name="BEGIN_LINK"/>izbrišite podatke Br
 <translation id="8161809700502816385">Pristanak na povezivanje Growser Workspacea s uslugama Pretraživanja</translation>
 <translation id="1122727370846573914">Gemini treba dopuštenje za upotrebu Bravea</translation>
 <translation id="4765802683437312251">Kako bi radio na vašim zadacima, dopustite Geminiju da primijeni automatsko pregledavanje u Braveu na ovom uređaju</translation>
-<translation id="4112868928070921050">Pristanak na povezivanje Growser Workspacea s uslugama Pretraživanja</translation>
+<translation id="4112868928070921050">Pristanak na povezivanje Google Workspacea s uslugama Pretraživanja</translation>
 <translation id="3371556244314914639">Spremite zaporke u Braveu</translation>
 <translation id="7260288076486871537">Na temelju zakona u vašoj regiji trebate odabrati tražilicu za Growser</translation>
 <translation id="386177939764392949">Tražilica koju ste odabrali upotrebljavat će se prema zadanim postavkama u Braveu</translation>

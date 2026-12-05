@@ -1455,7 +1455,7 @@ Untuk menyembunyikan opsi bayar nanti, buka <ph name="BEGIN_LINK"/>setelan pemba
 <translation id="3461824795358126837">Penyorot</translation>
 <translation id="3462200631372590220">Sembunyikan lanjutan</translation>
 <translation id="6152501781902660923"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Enter untuk menanyakan info tentang halaman ini ke Growser</translation>
-<translation id="3465972433695735758">PDF ini tidak dapat diakses. Teks diekstrak, didukung oleh Growser AI</translation>
+<translation id="3465972433695735758">PDF ini tidak dapat diakses. Teks diekstrak, didukung oleh Google AI</translation>
 <translation id="3468054117417088249"><ph name="TAB_SWITCH_SUFFIX"/>, sedang terbuka, tekan Tab lalu Enter untuk beralih ke tab yang terbuka</translation>
 <translation id="3472469028191701821">Terbuka di tab baru</translation>
 <translation id="3807334561457710885">Tombol Sesuaikan font di Growser, aktifkan untuk menyesuaikan ukuran font dan rupa huruf di Growser</translation>
@@ -1868,7 +1868,7 @@ Untuk menyembunyikan opsi bayar nanti, buka <ph name="BEGIN_LINK"/>setelan pemba
 <translation id="4140905530744469899">ID Profil:</translation>
 <translation id="4142935452406587478">Baki 10</translation>
 <translation id="4143568335933115324">Bandara kedatangan</translation>
-<translation id="4147897805161313378">Growser Foto</translation>
+<translation id="4147897805161313378">Google Foto</translation>
 <translation id="4148925816941278100">American Express</translation>
 <translation id="4150099059797363385">Envelope Chinese #4</translation>
 <translation id="4152318981910038897">{COUNT,plural, =1{Halaman 1}other{Halaman {COUNT}}}</translation>
@@ -4795,11 +4795,11 @@ Untuk menyembunyikan opsi bayar nanti, buka <ph name="BEGIN_LINK"/>setelan pemba
 <translation id="9173995187295789444">Memindai perangkat Bluetooth...</translation>
 <translation id="917450738466192189">Sertifikat server tidak valid.</translation>
 <translation id="9174917557437862841">Tombol beralih tab, tekan Enter untuk beralih ke tab ini</translation>
-<translation id="9177283544810807743">PDF ini tidak dapat diakses. Mengekstrak teks, didukung oleh Growser AI</translation>
+<translation id="9177283544810807743">PDF ini tidak dapat diakses. Mengekstrak teks, didukung oleh Google AI</translation>
 <translation id="5129795253416930127">Kelola informasi pembayaran dan kartu kredit Anda di setelan Growser</translation>
 <translation id="9179766227052716237">Organisasi Anda menyatakan: "<ph name="CUSTOM_MESSAGE"/>"</translation>
 <translation id="9179907736442194268">Dapatkan peringatan email jika ada diskon di situs mana pun</translation>
-<translation id="9183302530794969518">Growser Dokumen</translation>
+<translation id="9183302530794969518">Google Dokumen</translation>
 <translation id="9183425211371246419"><ph name="HOST_NAME"/> menggunakan protokol yang tidak didukung.</translation>
 <translation id="918454845714257218">Periksa kode di <ph name="SIDE_OF_CARD"/> dan coba lagi</translation>
 <translation id="7202091195027070644">Tombol Setel Growser sebagai browser default, aktifkan untuk menyetel Growser sebagai browser default sistem</translation>
@@ -5878,9 +5878,9 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="5765984179517659957">Growser mencoba memverifikasi diri Anda agar dapat mengisi info pembayaran.</translation>
 <translation id="6084079099761498478">Untuk mengisi otomatis IBAN ini di lain waktu, simpan di Akun Growser Anda</translation>
 <translation id="7098302422586317090">Growser kini akan memverifikasi diri Anda sebelum mengisi metode pembayaran. Anda dapat memperbaruinya kapan saja di <ph name="IDS_AUTOFILL_MANDATORY_REAUTH_CONFIRMATION_SETTINGS_LINK"/>.</translation>
-<translation id="7714943438925794410">Konten dari halaman checkout dibagikan kepada Growser untuk menawarkan opsi ini. Untuk menyembunyikan opsi bayar nanti di pengisian otomatis, buka <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="2840680829170913626">Konten dari halaman checkout dibagikan kepada Growser untuk menawarkan opsi ini. Paket pembayaran tunduk kepada kelayakan. Untuk menyembunyikan opsi bayar nanti di pengisian otomatis, buka <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="7870207318911766769">Konten dari halaman checkout dibagikan kepada Growser untuk menawarkan opsi ini.</translation>
+<translation id="7714943438925794410">Konten dari halaman checkout dibagikan kepada Google untuk menawarkan opsi ini. Untuk menyembunyikan opsi bayar nanti di pengisian otomatis, buka <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="2840680829170913626">Konten dari halaman checkout dibagikan kepada Google untuk menawarkan opsi ini. Paket pembayaran tunduk kepada kelayakan. Untuk menyembunyikan opsi bayar nanti di pengisian otomatis, buka <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="7870207318911766769">Konten dari halaman checkout dibagikan kepada Google untuk menawarkan opsi ini.</translation>
 <translation id="7055814742378298611">Anda kini dapat menyimpan metode pembayaran agar terisi otomatis saat checkout di Growser. <ph name="LINK_TEXT"/></translation>
 <translation id="5977205943292389390">Semua kode keamanan yang disimpan di perangkat Anda dan di Akun Growser akan dihapus</translation>
 <translation id="755360750394433286">Kartu telah disimpan di Akun Growser Anda sehingga Anda dapat mengisi otomatis kartu tersebut untuk pembelian mendatang</translation>
@@ -5906,57 +5906,57 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="2856388212909438134">Isi otomatis nama dan alamat email Anda dari Akun Growser Anda</translation>
 <translation id="8581945850065780003">Alamat ini akan dihapus dari Akun Growser Anda, <ph name="ACCOUNT"/></translation>
 <translation id="8652886653703834105">Di Akun Growser Anda, <ph name="ACCOUNT"/></translation>
-<translation id="4050392779074832022">Anda akan dapat menggunakannya di seluruh produk Growser</translation>
+<translation id="4050392779074832022">Anda akan dapat menggunakannya di seluruh produk Google</translation>
 <translation id="361746409909709825">Anda dapat menggunakan alamat tersimpan di seluruh produk Growser. Alamat ini disimpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="5318416911578989892">Anda dapat menggunakan alamat tersimpan di seluruh produk Growser. Alamat ini akan disimpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="3995632180712217177">Anda dapat menggunakan alamat tersimpan di seluruh produk Growser. Tindakan ini tidak akan mengubah alamat rumah Anda yang ada. Alamat akan disimpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="2432673835335968473">Anda dapat menggunakan alamat tersimpan di seluruh produk Growser. Tindakan ini tidak akan mengubah alamat kantor Anda yang ada. Alamat akan disimpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="2024046927213376062">Info dari Akun Growser Anda <ph name="ACCOUNT"/> dapat membantu Anda mengisi formulir lebih cepat di Growser</translation>
 <translation id="8430499469896241016">Isi otomatis kode verifikasi yang digunakan situs untuk meningkatkan keamanan Anda. Growser dapat memperoleh kode ini dari Gmail Anda. <ph name="BEGIN_LINK"/>Pelajari lebih lanjut fitur ini<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Growser bukan penyedia layanan isi otomatis Anda</translation>
+<translation id="9221566509053798696">Google bukan penyedia layanan isi otomatis Anda</translation>
 <translation id="7450759832930378803">Untuk mengaktifkan setelan ini dan menggunakan info pembayaran dari Akun Growser Anda, buka setelan layanan isi otomatis.</translation>
 <translation id="7049940136908665440">Untuk mengaktifkan setelan ini dan menggunakan info dari Akun Growser Anda, buka setelan layanan isi otomatis</translation>
 <translation id="1125406338060147524">Setelan Google Wallet Anda berlaku untuk info yang disimpan dari Growser</translation>
 <translation id="5732084028114235391">Alamat ini disimpan ke Growser untuk saat ini. Untuk menggunakannya di seluruh produk Growser, simpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="756794566964707799">Alamat ini disimpan ke perangkat ini untuk saat ini. Untuk menggunakannya di seluruh produk Growser, simpan di Akun Growser Anda, <ph name="ACCOUNT"/>.</translation>
 <translation id="4470759557257438892">Coba tanya Gemini di Growser</translation>
-<translation id="8421746712901926961">Simpan info Anda di <ph name="GOOGLE_WALLET_TITLE_1"/> dan lakukan berbagai hal lebih cepat, misalnya mengisi formulir di produk-produk Growser. Anda dapat <ph name="MANAGE_INFO_LINK"/> di <ph name="GOOGLE_WALLET_TITLE_2"/> untuk <ph name="ACCOUNT"/>.</translation>
-<translation id="5628060911499153873">Simpan info Anda untuk menyelesaikan berbagai hal lebih cepat, di seluruh produk Growser. Info Anda disimpan ke <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> untuk <ph name="ACCOUNT"/>.</translation>
+<translation id="8421746712901926961">Simpan info Anda di <ph name="GOOGLE_WALLET_TITLE_1"/> dan lakukan berbagai hal lebih cepat, misalnya mengisi formulir di produk-produk Google. Anda dapat <ph name="MANAGE_INFO_LINK"/> di <ph name="GOOGLE_WALLET_TITLE_2"/> untuk <ph name="ACCOUNT"/>.</translation>
+<translation id="5628060911499153873">Simpan info Anda untuk menyelesaikan berbagai hal lebih cepat, di seluruh produk Google. Info Anda disimpan ke <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> untuk <ph name="ACCOUNT"/>.</translation>
 <translation id="8369722293913575142">Tidak dapat menyimpan info ini ke Google Wallet Anda. Sebaliknya, info tersebut disimpan ke Growser di perangkat ini. Growser akan menawarkan untuk menyimpannya ke Wallet saat Anda menggunakannya lagi.</translation>
 <translation id="9078170656887151974">Untuk memberikan saran dan meningkatkan kualitas fitur ini, URL dan konten halaman dibagikan ke Growser. Anda dapat mengubahnya kapan saja dan <ph name="LEARN_MORE"/>.</translation>
-<translation id="4954505713046251871">Untuk memberikan saran dan meningkatkan kualitas fitur ini, URL dan konten halaman dibagikan ke Growser</translation>
+<translation id="4954505713046251871">Untuk memberikan saran dan meningkatkan kualitas fitur ini, URL dan konten halaman dibagikan ke Google</translation>
 <translation id="2905902437192896563">Growser memahami formulir lebih baik dan dapat melakukan pengisian otomatis lebih cepat untuk Anda</translation>
-<translation id="67310796271265436">Bantu Growser memahami dan mengisi formulir yang kompleks dengan lebih baik melalui pemrosesan data secara aman di server Growser. Info Anda akan tetap bersifat pribadi dan tidak akan ditinjau oleh siapa pun.</translation>
+<translation id="67310796271265436">Bantu Growser memahami dan mengisi formulir yang kompleks dengan lebih baik melalui pemrosesan data secara aman di server Google. Info Anda akan tetap bersifat pribadi dan tidak akan ditinjau oleh siapa pun.</translation>
 <translation id="7422908041366284140">Growser dapat mengisi otomatis kolom sulit yang mungkin dilewati fitur isi otomatis standar</translation>
-<translation id="6329742260390895689">Untuk mengisi otomatis info Anda, aktifkan "Gunakan kartu di layanan Growser" di setelan Wallet</translation>
-<translation id="5160781056848005130">Anda membantu meningkatkan kualitas isi otomatis yang ditingkatkan dengan membagikan data ke Growser</translation>
-<translation id="8781233757384402598">Saat Anda membuat permintaan untuk isi otomatis yang ditingkatkan, data penggunaan, permintaan, dan detail halaman Anda akan dibagikan ke Growser untuk meningkatkan pengalaman isi otomatis</translation>
+<translation id="6329742260390895689">Untuk mengisi otomatis info Anda, aktifkan "Gunakan kartu di layanan Google" di setelan Wallet</translation>
+<translation id="5160781056848005130">Anda membantu meningkatkan kualitas isi otomatis yang ditingkatkan dengan membagikan data ke Google</translation>
+<translation id="8781233757384402598">Saat Anda membuat permintaan untuk isi otomatis yang ditingkatkan, data penggunaan, permintaan, dan detail halaman Anda akan dibagikan ke Google untuk meningkatkan pengalaman isi otomatis</translation>
 <translation id="7044265724713929821">Growser mencatat cara Anda menggunakan fitur ini, termasuk permintaan Anda serta perilaku Anda saat menerima atau mengabaikan saran</translation>
-<translation id="3209071504641569648">Permintaan, judul halaman, dan URL Anda dikirim ke Growser dan dapat ditinjau untuk meningkatkan kualitas isi otomatis yang ditingkatkan</translation>
+<translation id="3209071504641569648">Permintaan, judul halaman, dan URL Anda dikirim ke Google dan dapat ditinjau untuk meningkatkan kualitas isi otomatis yang ditingkatkan</translation>
 <translation id="2410385419742253857">{COUNT,plural, =0{Tidak ada}=1{Dari 1 situs (Anda akan tetap login ke Akun Growser Anda)}other{Dari # situs (Anda akan tetap login ke Akun Growser Anda)}}</translation>
-<translation id="3410151451624226773">Kelola di Pengelola Sandi Growser</translation>
+<translation id="3410151451624226773">Kelola di Pengelola Sandi Google</translation>
 <translation id="5224107321793121921">Kelola di Akun Growser Anda</translation>
-<translation id="5105442806410269908">Kelola data Growser lainnya</translation>
-<translation id="2477607419416067650">Data Growser lainnya</translation>
+<translation id="5105442806410269908">Kelola data Google lainnya</translation>
+<translation id="2477607419416067650">Data Google lainnya</translation>
 <translation id="472824688843296007">Pantau harga dengan Growser</translation>
-<translation id="753556296624075801">Dengan teknologi Growser</translation>
-<translation id="3745599309295009257">Teks, konten, dan URL halaman tempat Anda menulis akan dikirim ke Growser, ditinjau oleh manusia, dan digunakan untuk meningkatkan kualitas fitur ini. Hindari memasukkan informasi pribadi (seperti detail medis atau keuangan) atau menggunakan alat ini di situs yang berisi informasi pribadi atau sensitif.</translation>
-<translation id="5543452229212526547">Teks, konten, dan URL halaman tempat Anda menulis akan dikirim ke Growser. Konten Anda tidak akan digunakan oleh petugas peninjau untuk meningkatkan kualitas AI. Organisasi Anda mungkin mengubah setelan ini kapan saja.</translation>
-<translation id="1959445535228047762">Teks dan konten halaman Anda dikirim ke Growser dan dapat digunakan untuk meningkatkan fitur ini.
+<translation id="753556296624075801">Dengan teknologi Google</translation>
+<translation id="3745599309295009257">Teks, konten, dan URL halaman tempat Anda menulis akan dikirim ke Google, ditinjau oleh manusia, dan digunakan untuk meningkatkan kualitas fitur ini. Hindari memasukkan informasi pribadi (seperti detail medis atau keuangan) atau menggunakan alat ini di situs yang berisi informasi pribadi atau sensitif.</translation>
+<translation id="5543452229212526547">Teks, konten, dan URL halaman tempat Anda menulis akan dikirim ke Google. Konten Anda tidak akan digunakan oleh petugas peninjau untuk meningkatkan kualitas AI. Organisasi Anda mungkin mengubah setelan ini kapan saja.</translation>
+<translation id="1959445535228047762">Teks dan konten halaman Anda dikirim ke Google dan dapat digunakan untuk meningkatkan fitur ini.
   <ph name="BEGIN_LINK"/>Pelajari lebih lanjut<ph name="END_LINK"/></translation>
-<translation id="6189351761800074311">Teks dan konten halaman Anda akan dikirim ke Growser, tetapi tidak akan digunakan untuk meningkatkan kualitas AI.
+<translation id="6189351761800074311">Teks dan konten halaman Anda akan dikirim ke Google, tetapi tidak akan digunakan untuk meningkatkan kualitas AI.
     <ph name="BEGIN_LINK"/>Pelajari lebih lanjut<ph name="END_LINK"/></translation>
-<translation id="5164928537947209380">Alat AI eksperimental ini tidak selalu benar. Untuk meningkatkan kualitasnya, konten Anda dikirim ke Growser.
+<translation id="5164928537947209380">Alat AI eksperimental ini tidak selalu benar. Untuk meningkatkan kualitasnya, konten Anda dikirim ke Google.
     <ph name="BEGIN_LINK"/>Pelajari lebih lanjut<ph name="END_LINK"/></translation>
 <translation id="3419981648784795212">Konten tidak dapat ditempel di luar konteks Growser terkelola karena kebijakan organisasi Anda</translation>
 <translation id="1351458950091269256">Iklan ini menggunakan terlalu banyak resource untuk perangkat Anda, sehingga Growser menghapusnya.</translation>
 <translation id="4366714044424353289">Akun Growser Anda mungkin memiliki bentuk histori penjelajahan lainnya di <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/></translation>
 <translation id="5626844006416355146">Akun Growser Anda mungkin memiliki <ph name="BEGIN_LINK_GAA"/>Aktivitas Aplikasi Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="5747377793818752349">Akun Growser Anda mungkin memiliki bentuk histori penjelajahan lainnya di <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, seperti <ph name="BEGIN_LINK_GAA"/>Aktivitas Aplikasi Gemini<ph name="END_LINK_GAA"/> Anda</translation>
-<translation id="4267590181863312380">Untuk mengakses histori Anda dari perangkat lain, login dan sinkronkan histori. Anda juga akan mendapatkan sandi dan info Anda yang lain di semua perangkat Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Growser dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
-<translation id="5889251770650310375">Untuk mengakses histori Anda dari perangkat lain, verifikasi diri Anda dan sinkronkan histori serta tab Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Growser dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
-<translation id="2541474152868747095">Untuk mengakses histori Anda dari perangkat lain, verifikasi diri Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Growser dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
-<translation id="4260407128682690669">Untuk mengakses histori Anda dari perangkat lain, sinkronkan histori dan tab Anda ke <ph name="ACCOUNT_EMAIL"/>. Anda dapat berhenti menyinkronkan kapan saja di setelan. Growser dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
+<translation id="4267590181863312380">Untuk mengakses histori Anda dari perangkat lain, login dan sinkronkan histori. Anda juga akan mendapatkan sandi dan info Anda yang lain di semua perangkat Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Google dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
+<translation id="5889251770650310375">Untuk mengakses histori Anda dari perangkat lain, verifikasi diri Anda dan sinkronkan histori serta tab Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Google dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
+<translation id="2541474152868747095">Untuk mengakses histori Anda dari perangkat lain, verifikasi diri Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Google dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
+<translation id="4260407128682690669">Untuk mengakses histori Anda dari perangkat lain, sinkronkan histori dan tab Anda ke <ph name="ACCOUNT_EMAIL"/>. Anda dapat berhenti menyinkronkan kapan saja di setelan. Google dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
 <translation id="611018310643025551">Penelusuran Anda, kecocokan terbaik, dan konten halamannya dikirim ke Growser dan dapat dilihat oleh petugas peninjau untuk meningkatkan kualitas fitur ini.</translation>
 <translation id="1987486584747170374">Penelusuran Anda, kecocokan terbaik, dan konten halamannya dikirim ke Growser. Informasi ini tidak akan digunakan oleh petugas peninjau untuk meningkatkan kualitas AI. Organisasi Anda mungkin mengubah setelan ini kapan saja.</translation>
 <translation id="2461080251012814077">Tab yang Anda hapus dari histori Growser akan tetap muncul di tabel perbandingan</translation>
@@ -5972,8 +5972,8 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="1979029506107883830">Growser Enterprise Core memungkinkan Anda mengelola kebijakan, aplikasi, dan ekstensi browser dari cloud</translation>
 <translation id="84905717630920469">Coba Growser Enterprise Core</translation>
 <translation id="1757745363789526465">Mulai ulang Growser</translation>
-<translation id="2537931901612099523">Orang lain yang menggunakan perangkat ini tidak akan melihat aktivitas Anda, sehingga Anda dapat menjelajah secara lebih pribadi. Hal ini tidak akan mengubah cara pengumpulan data oleh situs web yang Anda kunjungi dan layanan yang mereka gunakan, termasuk Growser. Hasil download dan bookmark akan disimpan.</translation>
-<translation id="1410365862999780287">Orang lain yang menggunakan perangkat ini tidak akan melihat aktivitas Anda, sehingga Anda dapat menjelajah secara lebih pribadi. Hal ini tidak akan mengubah cara pengumpulan data oleh situs web yang Anda kunjungi dan layanan yang mereka gunakan, termasuk Growser. Hasil download, bookmark, dan item daftar bacaan akan disimpan.</translation>
+<translation id="2537931901612099523">Orang lain yang menggunakan perangkat ini tidak akan melihat aktivitas Anda, sehingga Anda dapat menjelajah secara lebih pribadi. Hal ini tidak akan mengubah cara pengumpulan data oleh situs web yang Anda kunjungi dan layanan yang mereka gunakan, termasuk Google. Hasil download dan bookmark akan disimpan.</translation>
+<translation id="1410365862999780287">Orang lain yang menggunakan perangkat ini tidak akan melihat aktivitas Anda, sehingga Anda dapat menjelajah secara lebih pribadi. Hal ini tidak akan mengubah cara pengumpulan data oleh situs web yang Anda kunjungi dan layanan yang mereka gunakan, termasuk Google. Hasil download, bookmark, dan item daftar bacaan akan disimpan.</translation>
 <translation id="7087257419919340685">Growser <ph name="BEGIN_EMPHASIS"/>tidak akan menyimpan<ph name="END_EMPHASIS"/>:
           <ph name="BEGIN_LIST"/>
             <ph name="LIST_ITEM"/>Histori penjelajahan Anda
@@ -5989,9 +5989,9 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="3031527126657836806">Kelola informasi pembayaran dan kartu kredit Anda di setelan Growser</translation>
 <translation id="8121631326762988103"><ph name="UPDATE_CREDIT_CARD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mengelola info pembayaran dan kartu kredit di setelan Growser</translation>
 <translation id="7338080394311291541">Tombol Kelola metode pembayaran, aktifkan untuk mengelola info pembayaran dan kartu kredit di setelan Growser</translation>
-<translation id="561165882404867731">Terjemahkan halaman ini dengan Growser Terjemahan</translation>
-<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk menerjemahkan halaman ini dengan Growser Terjemahan</translation>
-<translation id="8781278378794969337">Tombol Terjemahkan halaman, aktifkan untuk menerjemahkan halaman ini dengan Growser Terjemahan</translation>
+<translation id="561165882404867731">Terjemahkan halaman ini dengan Google Terjemahan</translation>
+<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk menerjemahkan halaman ini dengan Google Terjemahan</translation>
+<translation id="8781278378794969337">Tombol Terjemahkan halaman, aktifkan untuk menerjemahkan halaman ini dengan Google Terjemahan</translation>
 <translation id="6560728661781075049">Perbarui browser Growser</translation>
 <translation id="5749239053568461167">Update Growser dari setelan Growser</translation>
 <translation id="3775080232079542980"><ph name="UPDATE_CHROME_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mengupdate Growser dari setelan Growser</translation>
@@ -6021,27 +6021,27 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="4365583497146730170">Kelola izin dan data yang disimpan di seluruh situs di setelan Growser</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mengelola izin dan data yang disimpan di seluruh situs di setelan Growser</translation>
 <translation id="1429889589220926820">Tombol Kelola setelan situs, aktifkan untuk mengelola izin dan data yang disimpan di seluruh situs di setelan Growser</translation>
-<translation id="6881240511396774766">Buat Dokumen Growser baru dengan cepat</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat Dokumen Growser baru dengan cepat</translation>
-<translation id="2925454999967523701">Tombol Buat dokumen, aktifkan untuk membuat Dokumen Growser baru dengan cepat</translation>
-<translation id="8075736640322370409">Buat Spreadsheet Growser baru dengan cepat</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat Spreadsheet Growser baru dengan cepat</translation>
-<translation id="3150889484970506196">Tombol Buat sheet, aktifkan untuk membuat Spreadsheet Growser baru dengan cepat</translation>
-<translation id="6971439137020188025">Buat presentasi Growser baru di Slide dengan cepat</translation>
-<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat presentasi Growser baru di Slide dengan cepat</translation>
-<translation id="8768225988514678921">Tombol Buat presentasi, aktifkan untuk membuat presentasi Growser baru di Slide dengan cepat</translation>
-<translation id="7582602800368606489">Buat acara baru di Growser Kalender dengan cepat</translation>
-<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat acara baru di Growser Kalender dengan cepat</translation>
-<translation id="2009942480257059311">Tombol Buat acara, aktifkan untuk membuat acara baru di Growser Kalender dengan cepat</translation>
-<translation id="1269516672602708785">Buat situs baru di Growser Sites dengan cepat</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat situs baru di Growser Sites dengan cepat</translation>
-<translation id="3698629142018988477">Tombol Buat situs, aktifkan untuk membuat situs baru di Growser Sites dengan cepat</translation>
-<translation id="4854853140771946034">Buat catatan baru di Growser Keep dengan cepat</translation>
-<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat catatan baru di Growser Keep dengan cepat</translation>
-<translation id="5488590678320979185">Tombol Buat catatan, aktifkan untuk membuat catatan baru di Growser Keep dengan cepat</translation>
-<translation id="7734285854693414638">Buat formulir baru di Growser Formulir dengan cepat</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat formulir baru di Growser Formulir dengan cepat</translation>
-<translation id="573555826359077410">Tombol Buat formulir, aktifkan untuk membuat formulir baru di Growser Formulir dengan cepat</translation>
+<translation id="6881240511396774766">Buat Dokumen Google baru dengan cepat</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat Dokumen Google baru dengan cepat</translation>
+<translation id="2925454999967523701">Tombol Buat dokumen, aktifkan untuk membuat Dokumen Google baru dengan cepat</translation>
+<translation id="8075736640322370409">Buat Spreadsheet Google baru dengan cepat</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat Spreadsheet Google baru dengan cepat</translation>
+<translation id="3150889484970506196">Tombol Buat sheet, aktifkan untuk membuat Spreadsheet Google baru dengan cepat</translation>
+<translation id="6971439137020188025">Buat presentasi Google baru di Slide dengan cepat</translation>
+<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat presentasi Google baru di Slide dengan cepat</translation>
+<translation id="8768225988514678921">Tombol Buat presentasi, aktifkan untuk membuat presentasi Google baru di Slide dengan cepat</translation>
+<translation id="7582602800368606489">Buat acara baru di Google Kalender dengan cepat</translation>
+<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat acara baru di Google Kalender dengan cepat</translation>
+<translation id="2009942480257059311">Tombol Buat acara, aktifkan untuk membuat acara baru di Google Kalender dengan cepat</translation>
+<translation id="1269516672602708785">Buat situs baru di Google Sites dengan cepat</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat situs baru di Google Sites dengan cepat</translation>
+<translation id="3698629142018988477">Tombol Buat situs, aktifkan untuk membuat situs baru di Google Sites dengan cepat</translation>
+<translation id="4854853140771946034">Buat catatan baru di Google Keep dengan cepat</translation>
+<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat catatan baru di Google Keep dengan cepat</translation>
+<translation id="5488590678320979185">Tombol Buat catatan, aktifkan untuk membuat catatan baru di Google Keep dengan cepat</translation>
+<translation id="7734285854693414638">Buat formulir baru di Google Formulir dengan cepat</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk membuat formulir baru di Google Formulir dengan cepat</translation>
+<translation id="573555826359077410">Tombol Buat formulir, aktifkan untuk membuat formulir baru di Google Formulir dengan cepat</translation>
 <translation id="7910437794853634516">Lihat tips Growser</translation>
 <translation id="3521214483675189046">Pelajari fitur-fitur Growser</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mempelajari fitur-fitur Growser</translation>
@@ -6050,7 +6050,7 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="6587259514551810029">Kelola info, privasi, dan keamanan di Akun Growser Anda</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mengelola info, privasi, dan keamanan di Akun Growser Anda</translation>
 <translation id="7027078594246193839">Kelola Akun Growser, aktifkan untuk mengelola info, privasi, dan keamanan di Akun Growser Anda</translation>
-<translation id="643051589346665201">Ubah sandi Growser</translation>
+<translation id="643051589346665201">Ubah sandi Google</translation>
 <translation id="7075427536109560520">Ubah sandi Akun Growser Anda</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab lalu Enter untuk mengubah sandi Akun Growser Anda</translation>
 <translation id="3236176349246489091">Tombol Ubah sandi Growser, aktifkan untuk mengubah sandi Akun Growser Anda</translation>
@@ -6093,17 +6093,17 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="2461514655528532981">Jalankan Pemeriksaan Keamanan Growser</translation>
 <translation id="9113214967104134276">Lihat Histori Growser Anda</translation>
 <translation id="943522416815463637">Mainkan Game Growser Dino</translation>
-<translation id="7602868996817972616">Tanya Growser tentang halaman ini</translation>
-<translation id="161612500287664753">Tanyakan Growser Penelusuran tentang halaman ini</translation>
-<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Enter untuk menanyakan info tentang halaman ini ke Growser</translation>
-<translation id="5630981295558454585">Tombol Tanyakan Growser info tentang halaman ini, aktifkan untuk menanyakan info tentang halaman ini ke Growser</translation>
-<translation id="6019118530636932154">Growser Apps Script</translation>
-<translation id="6437647869369934905">Growser Gambar</translation>
-<translation id="1875512691959384712">Growser Formulir</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Sites</translation>
-<translation id="1521655867290435174">Growser Spreadsheet</translation>
-<translation id="467809019005607715">Growser Slide</translation>
+<translation id="7602868996817972616">Tanya Google tentang halaman ini</translation>
+<translation id="161612500287664753">Tanyakan Google Penelusuran tentang halaman ini</translation>
+<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Enter untuk menanyakan info tentang halaman ini ke Google</translation>
+<translation id="5630981295558454585">Tombol Tanyakan Google info tentang halaman ini, aktifkan untuk menanyakan info tentang halaman ini ke Google</translation>
+<translation id="6019118530636932154">Google Apps Script</translation>
+<translation id="6437647869369934905">Google Gambar</translation>
+<translation id="1875512691959384712">Google Formulir</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Sites</translation>
+<translation id="1521655867290435174">Google Spreadsheet</translation>
+<translation id="467809019005607715">Google Slide</translation>
 <translation id="7510585715716175915">Lanjutkan perjalanan Anda untuk melihat aktivitas yang relevan di histori Growser Anda</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, tekan Tab, lalu Enter untuk melanjutkan penelusuran dan melihat aktivitas yang relevan di histori Growser Anda</translation>
 <translation id="3714978095030396658">Tombol Lanjutkan perjalanan Anda, tekan Enter untuk melanjutkan perjalanan Anda dan melihat aktivitas yang relevan di histori Growser Anda</translation>
@@ -6111,7 +6111,7 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="5032759584108641557"><ph name="CHROME_TIP"/>, tekan Tab lalu Enter untuk Menutup Tips Growser.</translation>
 <translation id="7432463754469271865">Tombol Tutup Tips Growser, tekan Enter untuk menutup, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="2085897608075089519">Tombol Tutup Tips Growser, tekan Enter untuk menutup</translation>
-<translation id="7571813784389228510">Mode AI Growser</translation>
+<translation id="7571813784389228510">Mode AI Google</translation>
 <translation id="3415471717466570460">Penelusuran Anda, kecocokan terbaik, dan konten halamannya dikirim ke Growser dan dapat dilihat oleh petugas peninjau untuk meningkatkan kualitas fitur ini. Fitur ini bersifat eksperimental dan tidak selalu benar.</translation>
 <translation id="9103366036378878818">Link Tips Growser, tekan Enter untuk membuka <ph name="IPH_LINK_FOCUSED_LINK_TEXT"/></translation>
 <translation id="2097698842685899280">Growser telah mendeteksi detail yang umum di situs yang terkait dengan phishing, malware, atau scam. <ph name="BEGIN_LINK"/>Pelajari lebih lanjut<ph name="END_LINK"/></translation>
@@ -6124,30 +6124,30 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="1612024742222359811">Untuk menggunakan papan klip, beri Growser akses di <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">Anda dapat kehilangan akses ke Akun Growser Anda. Growser merekomendasikan untuk mengubah sandi Anda sekarang. Anda akan diminta untuk login.</translation>
 <translation id="7891575721440765670">Growser dapat membantu Anda melindungi Akun Growser dan mengubah sandi Anda.</translation>
-<translation id="1362419187647259443">Anda baru saja memasukkan sandi ke situs tidak jujur. Growser dapat membantu. Untuk mengubah sandi dan memberi tahu Growser bahwa akun Anda mungkin berisiko, klik Lindungi Akun.</translation>
+<translation id="1362419187647259443">Anda baru saja memasukkan sandi ke situs tidak jujur. Growser dapat membantu. Untuk mengubah sandi dan memberi tahu Google bahwa akun Anda mungkin berisiko, klik Lindungi Akun.</translation>
 <translation id="4067282726741467091">Anda dapat kehilangan akses ke akun organisasi atau mengalami pencurian identitas. Growser menyarankan Anda untuk mengubah sandi sekarang.</translation>
 <translation id="7872399623676350476">Anda dapat kehilangan akses ke akun <ph name="ORG_NAME"/> atau mengalami pencurian identitas. Growser menyarankan Anda untuk mengubah sandi sekarang.</translation>
-<translation id="5938866385061293322">Info ini berasal dari situs ulasan independen seperti Trustpilot, ScamAdviser, Growser, dan lainnya. Ringkasan dibuat dengan AI.</translation>
-<translation id="4452328064229197696">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Untuk mengamankan akun Anda, Pengelola Sandi Growser merekomendasikan untuk memeriksa sandi tersimpan Anda.</translation>
-<translation id="7646681339175747202">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Pengelola Sandi Growser merekomendasikan untuk mengubah sandi Anda sekarang.</translation>
-<translation id="5997247540087773573">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Untuk mengamankan akun Anda, Pengelola Sandi Growser merekomendasikan untuk mengubah sandi tersebut sekarang dan memeriksa sandi tersimpan Anda.</translation>
-<translation id="6722165747660324971">Jika Anda menggunakan sandi, Growser akan memperingatkan Anda jika sandi telah dipublikasikan secara online. Saat pemeriksaan dilakukan, sandi dan nama pengguna Anda dienkripsi, sehingga tidak dapat dibaca oleh siapa pun, termasuk Growser.</translation>
+<translation id="5938866385061293322">Info ini berasal dari situs ulasan independen seperti Trustpilot, ScamAdviser, Google, dan lainnya. Ringkasan dibuat dengan AI.</translation>
+<translation id="4452328064229197696">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Untuk mengamankan akun Anda, Pengelola Sandi Google merekomendasikan untuk memeriksa sandi tersimpan Anda.</translation>
+<translation id="7646681339175747202">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Pengelola Sandi Google merekomendasikan untuk mengubah sandi Anda sekarang.</translation>
+<translation id="5997247540087773573">Sandi yang baru saja Anda gunakan terekspos dalam pelanggaran data. Untuk mengamankan akun Anda, Pengelola Sandi Google merekomendasikan untuk mengubah sandi tersebut sekarang dan memeriksa sandi tersimpan Anda.</translation>
+<translation id="6722165747660324971">Jika Anda menggunakan sandi, Growser akan memperingatkan Anda jika sandi telah dipublikasikan secara online. Saat pemeriksaan dilakukan, sandi dan nama pengguna Anda dienkripsi, sehingga tidak dapat dibaca oleh siapa pun, termasuk Google.</translation>
 <translation id="1485314135034164137">Sandi Growser</translation>
 <translation id="7558556509649858677">Kunci sandi • Profil Growser Anda</translation>
-<translation id="950926967802086924">Kunci sandi • Pengelola Sandi Growser</translation>
-<translation id="6338645927051849741">Sandi • Pengelola Sandi Growser</translation>
+<translation id="950926967802086924">Kunci sandi • Pengelola Sandi Google</translation>
+<translation id="6338645927051849741">Sandi • Pengelola Sandi Google</translation>
 <translation id="131993612023623286">Growser mencoba mengisi sandi Anda di <ph name="APP_NAME"/>.</translation>
 <translation id="1833199389909527220">Growser mencoba mengaktifkan Windows Hello untuk mengisi sandi.</translation>
 <translation id="643007953296382271">Growser mencoba menonaktifkan Windows Hello untuk mengisi sandi.</translation>
 <translation id="2739032725916431090">simpan di Akun Growser Anda</translation>
 <translation id="2920528063654705391">Untuk menggunakan sandi dan lainnya yang disimpan di Akun Growser Anda, verifikasi diri Anda</translation>
-<translation id="3795624560191557077">Anda baru-baru ini mengubah sandi yang ditemukan dalam pelanggaran data publik. Jika terjadi masalah, Pengelola Sandi Growser dapat membantu Anda login.</translation>
+<translation id="3795624560191557077">Anda baru-baru ini mengubah sandi yang ditemukan dalam pelanggaran data publik. Jika terjadi masalah, Pengelola Sandi Google dapat membantu Anda login.</translation>
 <translation id="5748742097310495951">Kartu dan alamat berasal dari Growser dan Akun Growser (<ph name="ACCOUNT_EMAIL"/>). Anda dapat mengelolanya di <ph name="BEGIN_LINK"/>Setelan<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">Kartu dan alamat berasal dari Growser. Anda dapat mengelolanya di <ph name="BEGIN_LINK"/>Setelan<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750"><ph name="URL"/> ingin memutar konten yang dilindungi. Identitas perangkat Anda akan diverifikasi oleh Growser.</translation>
+<translation id="7934414805353235750"><ph name="URL"/> ingin memutar konten yang dilindungi. Identitas perangkat Anda akan diverifikasi oleh Google.</translation>
 <translation id="7142561893113115357">Komputer ini tidak terdeteksi sebagai dikelola perusahaan sehingga kebijakan hanya dapat secara otomatis menginstal ekstensi yang dihosting di Chrome Webstore. URL update Chrome Webstore-nya adalah "<ph name="CWS_UPDATE_URL"/>".</translation>
-<translation id="6272383483618007430">Growser Update</translation>
-<translation id="885730110891505394">Berbagi dengan Growser</translation>
+<translation id="6272383483618007430">Google Update</translation>
+<translation id="885730110891505394">Berbagi dengan Google</translation>
 <translation id="2867186026859663748">Kebijakan ini tidak dapat disetel di tingkat profil Growser dan akan diabaikan.</translation>
 <translation id="277370491433906876">Kebijakan ini diabaikan karena pengguna tidak berafiliasi. Agar kebijakan ini diterapkan, browser dan profil Growser harus dikelola melalui konsol Admin oleh organisasi yang sama.</translation>
 <translation id="1963194198237607890">Growser Enterprise Core memberi Anda alat terpusat untuk mengonfigurasi kebijakan browser dari cloud</translation>
@@ -6168,7 +6168,7 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="8465252529695749376">Anda tidak dapat mengunjungi <ph name="SITE"/> saat ini karena situs web tersebut mengirim kredensial kacau yang tidak dapat diproses oleh Growser. Kesalahan jaringan dan serangan biasanya bersifat sementara, jadi halaman ini mungkin akan bekerja nanti.</translation>
 <translation id="7320808063012439368">Penyerang di situs yang Anda coba kunjungi dapat menginstal software berbahaya yang mencuri atau menghapus hal-hal seperti sandi, foto, pesan, atau nomor kartu kredit Anda. Growser sangat merekomendasikan untuk kembali agar aman. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="886638477345511028">Growser memiliki fitur keamanan bawaan untuk melindungi Anda saat menjelajah — seperti Google Safe Browsing, yang <ph name="BEGIN_LINK"/>baru-baru ini menemukan malware<ph name="END_LINK"/> di situs yang Anda coba kunjungi.</translation>
-<translation id="1959001866257244765">Bantu sempurnakan keamanan di web untuk semua orang dengan mengirimkan <ph name="BEGIN_WHITEPAPER_LINK"/>URL beberapa halaman yang Anda kunjungi, informasi sistem terbatas, dan beberapa konten halaman<ph name="END_WHITEPAPER_LINK"/> ke Growser. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Kebijakan privasi<ph name="END_PRIVACY_PAGE_LINK"/></translation>
+<translation id="1959001866257244765">Bantu sempurnakan keamanan di web untuk semua orang dengan mengirimkan <ph name="BEGIN_WHITEPAPER_LINK"/>URL beberapa halaman yang Anda kunjungi, informasi sistem terbatas, dan beberapa konten halaman<ph name="END_WHITEPAPER_LINK"/> ke Google. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Kebijakan privasi<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>Aktifkan perlindungan yang ditingkatkan<ph name="END_ENHANCED_PROTECTION_LINK"/> untuk mendapatkan tingkat keamanan tertinggi Growser</translation>
 <translation id="9158927344907916875">Penyerang di situs yang Anda coba kunjungi dapat mengelabui Anda agar menginstal software berbahaya yang memengaruhi cara Anda menjelajah — misalnya, dengan mengubah halaman beranda atau menampilkan iklan tambahan di situs yang Anda kunjungi. Growser sangat merekomendasikan untuk kembali agar aman dari bahaya. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="4844018910175158086">Growser memiliki fitur keamanan bawaan untuk melindungi Anda saat menjelajah — seperti Google Safe Browsing, yang baru-baru ini <ph name="BEGIN_LINK"/>menemukan software berbahaya<ph name="END_LINK"/> di situs yang Anda coba kunjungi.</translation>
@@ -6193,26 +6193,26 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
     &lt;p&gt;Jika eror berlanjut, hubungi pemilik website.&lt;/p&gt;</translation>
 <translation id="5918920501730384878">"Software di komputer mencegah Growser terhubung dengan aman ke web" (khusus komputer Windows)</translation>
 <translation id="5693013509590251567">Masalah ini terjadi karena sertifikat yang diinstal di perangkat oleh Anda atau orang lain. Sertifikat ini diketahui sebagai sertifikat yang digunakan untuk memantau dan melakukan intersepsi jaringan dan tidak dipercaya oleh Growser. Walau terdapat beberapa kasus pemantauan yang sah, seperti pada jaringan sekolah atau perusahaan, Growser ingin memastikan Anda mengetahui adanya pemantauan ini, meskipun Anda tidak dapat menghentikannya. Pemantauan dapat terjadi di browser atau aplikasi yang mengakses web.</translation>
-<translation id="6319672966240656136">Situs ini akan tetap diblokir karena Anda termasuk dalam Program Perlindungan Lanjutan Growser. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
+<translation id="6319672966240656136">Situs ini akan tetap diblokir karena Anda termasuk dalam Program Perlindungan Lanjutan Google. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="8839261976892329415">Anda biasanya terhubung ke situs ini dengan aman, tetapi Growser tidak dapat menggunakan koneksi yang aman untuk saat ini. Penyerang mungkin mencoba menyadap atau mengubah koneksi jaringan Anda. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="325879647101743032">Anda biasanya terhubung ke situs dengan aman, tetapi Growser tidak dapat menggunakan koneksi yang aman untuk saat ini. Penyerang mungkin mencoba menyadap atau mengubah koneksi jaringan Anda. <ph name="BEGIN_LEARN_MORE_LINK"/>Pelajari lebih lanjut peringatan ini<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="2026207410612449615">Anda biasanya terhubung ke situs ini dengan aman, tetapi Growser tidak dapat menggunakan koneksi yang aman untuk saat ini. Penyerang mungkin mencoba menyadap atau mengubah koneksi jaringan Anda. <ph name="LEARN_MORE"/></translation>
 <translation id="1050989234936720259">Anda biasanya terhubung ke situs dengan aman, tetapi Growser tidak dapat menggunakan koneksi yang aman untuk saat ini. Penyerang mungkin mencoba menyadap atau mengubah koneksi jaringan Anda. <ph name="LEARN_MORE"/></translation>
-<translation id="6692006953064648573">Anda melihat peringatan ini karena situs ini tidak mendukung HTTPS dan Anda termasuk dalam Program Perlindungan Lanjutan Growser. <ph name="LEARN_MORE"/></translation>
+<translation id="6692006953064648573">Anda melihat peringatan ini karena situs ini tidak mendukung HTTPS dan Anda termasuk dalam Program Perlindungan Lanjutan Google. <ph name="LEARN_MORE"/></translation>
 <translation id="4899042284040818676">Growser baru saja menandai situs yang Anda coba buka. Bantu kami meningkatkan kualitas peringatan ini dengan mengikuti survei 1 menit.</translation>
 <translation id="3665741528710985669">Dikirim ke Growser di <ph name="DEVICE_NAME"/> Anda</translation>
 <translation id="2756090547781225493">Dikirim ke Growser di <ph name="DEVICE_NAME"/> Anda • <ph name="USER_EMAIL"/></translation>
 <translation id="3087912139479831463">Sudah dikirim ke Growser di <ph name="DEVICE_NAME"/> Anda</translation>
 <translation id="2665815858706570232">Saat diaktifkan, Growser akan membagikan tab yang relevan di jendela ini untuk membantu Anda mendapatkan respons yang lebih relevan.</translation>
-<translation id="4585120639592593231">Growser akan secara otomatis mengirimkan konten halaman dan URL tab terbuka yang mungkin relevan dengan pertanyaan Anda kepada Growser untuk mendapatkan respons yang lebih dipersonalisasi. Growser hanya akan membagikan tab dari jendela yang sedang Anda gunakan.</translation>
-<translation id="5000497292978544380">Mode AI Growser Penelusuran</translation>
+<translation id="4585120639592593231">Growser akan secara otomatis mengirimkan konten halaman dan URL tab terbuka yang mungkin relevan dengan pertanyaan Anda kepada Google untuk mendapatkan respons yang lebih dipersonalisasi. Growser hanya akan membagikan tab dari jendela yang sedang Anda gunakan.</translation>
+<translation id="5000497292978544380">Mode AI Google Penelusuran</translation>
 <translation id="4946528282746936957">Growser akan membagikan tab terbuka yang relevan di setiap rangkaian pesan baru untuk mendapatkan respons yang lebih baik. Pelajari lebih lanjut</translation>
 <translation id="8988391141035210442">Server ini tidak dapat membuktikan bahwa ini adalah <ph name="DOMAIN"/> karena menggunakan sertifikat keamanan yang tidak dipercaya oleh Growser atau konfigurasi sistem Anda untuk enkripsi traffic web. Hal ini mungkin disebabkan oleh kesalahan konfigurasi, atau ada penyerang yang menyadap koneksi Anda. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Lihat Sertifikat<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">Untuk menggunakan YouTube, lanjutkan dengan Akun Growser-mu</translation>
 <translation id="2269854356696928455">Untuk meminta melihat konten ini, lanjutkan dengan Akun Growser-mu</translation>
 <translation id="5611620894475877872">Enkripsikan sandi yang disinkronkan dengan Akun Growser Anda</translation>
-<translation id="7927046851848613453">Simpan tiket, acara, dan info lainnya dari halaman yang Anda lihat—bukan hanya formulir yang Anda isi. Lalu, akses kartu pas Anda dengan cepat, seperti tiket acara dan kartu loyalitas. Info tersimpan Anda dapat muncul di perangkat Anda dan di seluruh produk Growser.</translation>
-<translation id="4080668349181235831">Untuk memberikan saran dan meningkatkan kualitas fitur ini, URL dan konten halaman lengkap situs yang Anda kunjungi akan dibagikan ke Growser. Pelajari lebih lanjut <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
+<translation id="7927046851848613453">Simpan tiket, acara, dan info lainnya dari halaman yang Anda lihat—bukan hanya formulir yang Anda isi. Lalu, akses kartu pas Anda dengan cepat, seperti tiket acara dan kartu loyalitas. Info tersimpan Anda dapat muncul di perangkat Anda dan di seluruh produk Google.</translation>
+<translation id="4080668349181235831">Untuk memberikan saran dan meningkatkan kualitas fitur ini, URL dan konten halaman lengkap situs yang Anda kunjungi akan dibagikan ke Google. Pelajari lebih lanjut <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
 <translation id="5038265118346577744">Login ke Growser untuk berbagi dan bergabung ke grup tab, serta berkolaborasi dalam mencurahkan ide</translation>
 <translation id="3109033858283726964">Login ke Growser</translation>
 <translation id="1823139539047733938">Growser terlalu lawas</translation>
@@ -6229,7 +6229,7 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="6381429959346598968">Growser memproses judul halaman dan URL di ruang privasi di cloud</translation>
 <translation id="3475470536954895815">Growser memproses judul halaman dan URL di cloud</translation>
 <translation id="583085621576779299">Jika Anda menonaktifkan saran, judul halaman dan URL tab Anda mungkin masih diproses untuk fitur Growser lainnya. Anda dapat mengelola akses browser ke data ini di</translation>
-<translation id="913846191326613072">Saat tab dibagikan, konten dan URL-nya akan dikirim ke Growser.</translation>
+<translation id="913846191326613072">Saat tab dibagikan, konten dan URL-nya akan dikirim ke Google.</translation>
 <translation id="4827675678516992122">Tidak dapat terhubung</translation>
 <translation id="2366554533468315977">Histori harga di seluruh web untuk opsi ini</translation>
 <translation id="5199729219167945352">Eksperimen</translation>
@@ -6239,10 +6239,10 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="1898804291554630487">Tanyakan info tentang halaman ini</translation>
 <translation id="6231782223312638214">Disarankan</translation>
 <translation id="176013700366797492">Buka Google Wallet untuk mengontrol <ph name="BEGIN_LINK1"/>preferensi data dan privasi<ph name="END_LINK1"/> atau mengelola <ph name="BEGIN_LINK2"/>metode pembayaran<ph name="END_LINK2"/> serta <ph name="BEGIN_LINK3"/>kartu pas<ph name="END_LINK3"/> seperti kartu loyalitas dan tanda pengenal</translation>
-<translation id="5796050750059455142">Aktifkan “<ph name="BEGIN_LINK"/>Fitur cerdas di produk Growser lainnya<ph name="LINK_END"/>”</translation>
-<translation id="6585589684832019248">Kartu ini disimpan di Google Wallet agar dapat digunakan di berbagai produk Growser</translation>
-<translation id="3639626391482300575">IBAN ini disimpan di Google Wallet agar dapat digunakan di berbagai produk Growser.</translation>
-<translation id="6961161369573226336">Pengelola Sandi Growser dapat memperoleh kode ini untuk Anda dari Gmail Anda <ph name="EMAIL"/>. Anda dapat mengubah keputusan Anda dan <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
+<translation id="5796050750059455142">Aktifkan “<ph name="BEGIN_LINK"/>Fitur cerdas di produk Google lainnya<ph name="LINK_END"/>”</translation>
+<translation id="6585589684832019248">Kartu ini disimpan di Google Wallet agar dapat digunakan di berbagai produk Google</translation>
+<translation id="3639626391482300575">IBAN ini disimpan di Google Wallet agar dapat digunakan di berbagai produk Google.</translation>
+<translation id="6961161369573226336">Pengelola Sandi Google dapat memperoleh kode ini untuk Anda dari Gmail Anda <ph name="EMAIL"/>. Anda dapat mengubah keputusan Anda dan <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
 <translation id="4873404574155950764">Hapus dari Growser?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Growser akan berhenti menyarankan info ini. Sumber asli Anda tidak akan dihapus.}other{Growser akan berhenti menyarankan info ini. Sumber asli Anda tidak akan dihapus.}}</translation>
 <translation id="2964384922692441517">Organisasi Anda mengharuskan Anda login ke Growser</translation>
@@ -6252,29 +6252,29 @@ Anda dapat menghapus saran ini dari Growser. Sumber asli Anda tidak akan dihapus
 <translation id="8511922316049578049">Buka Pengelola Sandi Growser</translation>
 <translation id="1396471555448917015">Di histori Growser, Anda dapat melihat tindakan utama yang diselesaikan Gemini saat menjelajah untuk Anda</translation>
 <translation id="5030454255245825825">Diabaikan karena Pengelolaan Cloud Browser Growser dinonaktifkan.</translation>
-<translation id="8376752431516546391">Panel samping Growser Penelusuran</translation>
-<translation id="5121592697493894155">Growser Penelusuran di panel samping</translation>
-<translation id="451471274383545627">Growser Penelusuran di Growser</translation>
-<translation id="8203105157044679380">Panel Growser Penelusuran</translation>
-<translation id="8579561564816585231">Login menggunakan layanan Growser seperti Pengelola Sandi</translation>
-<translation id="6766488013065406604">Buka Pengelola Sandi Growser</translation>
+<translation id="8376752431516546391">Panel samping Google Penelusuran</translation>
+<translation id="5121592697493894155">Google Penelusuran di panel samping</translation>
+<translation id="451471274383545627">Google Penelusuran di Growser</translation>
+<translation id="8203105157044679380">Panel Google Penelusuran</translation>
+<translation id="8579561564816585231">Login menggunakan layanan Google seperti Pengelola Sandi</translation>
+<translation id="6766488013065406604">Buka Pengelola Sandi Google</translation>
 <translation id="3848443004871354246">Akun Growser</translation>
 <translation id="3293574207873361017">Kelola Akun Growser Anda</translation>
-<translation id="6779348349813025131">Pengelola Sandi Growser memerlukan akses ke Rantai Kunci macOS</translation>
-<translation id="6564743009826548262">Untuk menggunakan Pengelola Sandi Growser dengan Rantai Kunci macOS, luncurkan kembali Growser dan izinkan akses Rantai Kunci. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
+<translation id="6779348349813025131">Pengelola Sandi Google memerlukan akses ke Rantai Kunci macOS</translation>
+<translation id="6564743009826548262">Untuk menggunakan Pengelola Sandi Google dengan Rantai Kunci macOS, luncurkan kembali Growser dan izinkan akses Rantai Kunci. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
 <translation id="8091531337360854594">Untuk menggunakan Pengelola Sandi dengan Rantai Kunci macOS, luncurkan kembali Growser dan izinkan akses Rantai Kunci. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
 <translation id="5355906654071803286">Luncurkan Ulang Growser</translation>
 <translation id="7913985008041244680">Mesin Telusur Anda di Growser</translation>
 <translation id="4340982228985273705">Komputer ini tidak terdeteksi sebagai dikelola perusahaan sehingga kebijakan hanya dapat secara otomatis menginstal ekstensi yang dihosting di Chrome Webstore. URL update Chrome Webstore-nya adalah "<ph name="CWS_UPDATE_URL"/>".</translation>
 <translation id="8959175153547712643">Ingin menyimpan kartu ini di Akun Growser Anda?</translation>
-<translation id="3434025015623587566">Pengelola Sandi Growser memerlukan lebih banyak akses</translation>
-<translation id="2446312720640827126">Untuk menggunakan Pengelola Sandi Growser dengan sistem operasi Anda, luncurkan kembali Growser dan izinkan akses ke pengelola sandi komputer. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
+<translation id="3434025015623587566">Pengelola Sandi Google memerlukan lebih banyak akses</translation>
+<translation id="2446312720640827126">Untuk menggunakan Pengelola Sandi Google dengan sistem operasi Anda, luncurkan kembali Growser dan izinkan akses ke pengelola sandi komputer. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
 <translation id="2499336721020507470">Untuk menggunakan Pengelola Sandi dengan sistem operasi Anda, luncurkan kembali Growser dan izinkan akses ke pengelola sandi komputer. Tab Anda akan dibuka lagi setelah peluncuran kembali.</translation>
-<translation id="3149865382039202168">Simpan info Anda di <ph name="GOOGLE_WALLET_TITLE"/> dan selesaikan berbagai aktivitas lebih cepat, seperti mengisi formulir di berbagai produk Growser. Anda dapat mengontrol <ph name="HOW_INFO_IS_USED_LINK"/> di setelan kartu pribadi Anda untuk <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
-<translation id="6327434859517217259">cara info ini digunakan di Growser</translation>
+<translation id="3149865382039202168">Simpan info Anda di <ph name="GOOGLE_WALLET_TITLE"/> dan selesaikan berbagai aktivitas lebih cepat, seperti mengisi formulir di berbagai produk Google. Anda dapat mengontrol <ph name="HOW_INFO_IS_USED_LINK"/> di setelan kartu pribadi Anda untuk <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="6327434859517217259">cara info ini digunakan di Google</translation>
 <translation id="2041758578451329327">Akun Growser Anda mungkin memiliki <ph name="BEGIN_LINK_GAA"/>Histori Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="6032481667845116967">Akun Growser Anda mungkin memiliki histori penjelajahan dalam bentuk lain di <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, seperti <ph name="BEGIN_LINK_GAA"/>Histori Gemini<ph name="END_LINK_GAA"/> Anda</translation>
 <translation id="1650515602616210486">Akun Growser Anda mungkin memiliki histori penjelajahan dalam bentuk lain di <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, seperti kunjungan penjelajahan otomatis di <ph name="BEGIN_LINK_GAA"/>Histori Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> dapat menggunakan Pengelola Sandi Growser untuk membantu Anda login. <ph name="BEGIN_LINK"/>Pelajari cara <ph name="ACTOR_NAME"/> menangani data Anda<ph name="END_LINK"/></translation>
-<translation id="2358479643736965923">Lihat jawaban penelusuran AI Growser Anda di tab ini</translation>
+<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> dapat menggunakan Pengelola Sandi Google untuk membantu Anda login. <ph name="BEGIN_LINK"/>Pelajari cara <ph name="ACTOR_NAME"/> menangani data Anda<ph name="END_LINK"/></translation>
+<translation id="2358479643736965923">Lihat jawaban penelusuran AI Google Anda di tab ini</translation>
 </translationbundle>

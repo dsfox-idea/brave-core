@@ -1454,7 +1454,7 @@ Para ocultar as opcións de pago aprazado, vai á <ph name="BEGIN_LINK"/>configu
 <translation id="3461824795358126837">Marcador</translation>
 <translation id="3462200631372590220">Ocultar detalles</translation>
 <translation id="6152501781902660923"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, preme Introducir para preguntarlle a Growser acerca desta páxina</translation>
-<translation id="3465972433695735758">Non se pode acceder a este PDF. Extraeuse o texto coa tecnoloxía da IA de Growser</translation>
+<translation id="3465972433695735758">Non se pode acceder a este PDF. Extraeuse o texto coa tecnoloxía da IA de Google</translation>
 <translation id="3468054117417088249">A pestana <ph name="TAB_SWITCH_SUFFIX"/> está aberta actualmente, preme o tabulador e despois Intro para cambiar á pestana aberta</translation>
 <translation id="3472469028191701821">Ábrese nunha pestana nova</translation>
 <translation id="3807334561457710885">Botón para personalizar os tipos de letra en Growser. Actívao para personalizar os tamaños e os tipos de letra en Growser</translation>
@@ -1868,7 +1868,7 @@ Para ocultar as opcións de pago aprazado, vai á <ph name="BEGIN_LINK"/>configu
 <translation id="4140905530744469899">Código de perfil:</translation>
 <translation id="4142935452406587478">Bandexa 10</translation>
 <translation id="4143568335933115324">Aeroporto de chegada</translation>
-<translation id="4147897805161313378">Growser Fotos</translation>
+<translation id="4147897805161313378">Google Fotos</translation>
 <translation id="4148925816941278100">American Express</translation>
 <translation id="4150099059797363385">Sobre chinés n.º 4</translation>
 <translation id="4152318981910038897">{COUNT,plural, =1{Páxina 1}other{Páxina {COUNT}}}</translation>
@@ -4798,11 +4798,11 @@ Detalles adicionais:
 <translation id="9173995187295789444">Buscando dispositivos Bluetooth…</translation>
 <translation id="917450738466192189">O certificado do servidor non é válido.</translation>
 <translation id="9174917557437862841">Botón de cambio de pestana; preme Intro para cambiar a esta pestana</translation>
-<translation id="9177283544810807743">Non se pode acceder a este PDF. Extraendo texto coa tecnoloxía da IA de Growser</translation>
+<translation id="9177283544810807743">Non se pode acceder a este PDF. Extraendo texto coa tecnoloxía da IA de Google</translation>
 <translation id="5129795253416930127">Xestionar os teus pagos e a información das tarxetas de crédito na configuración de Growser</translation>
 <translation id="9179766227052716237">A túa organización di: "<ph name="CUSTOM_MESSAGE"/>"</translation>
 <translation id="9179907736442194268">Recibe alertas por correo electrónico se baixa o prezo en calquera sitio</translation>
-<translation id="9183302530794969518">Documentos de Growser</translation>
+<translation id="9183302530794969518">Documentos de Google</translation>
 <translation id="9183425211371246419"><ph name="HOST_NAME"/> utiliza un protocolo non compatible.</translation>
 <translation id="918454845714257218">Mira o código na <ph name="SIDE_OF_CARD"/> e téntao de novo</translation>
 <translation id="7202091195027070644">Botón para establecer Growser como navegador predeterminado. Actívao para establecer Growser como navegador predeterminado do sistema</translation>
@@ -5881,9 +5881,9 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="5765984179517659957">Growser está tentando verificar a túa identidade para poder completar a túa información de pago.</translation>
 <translation id="6084079099761498478">Para que a próxima vez se autocomplete este IBAN, gárdao na túa Conta de Growser</translation>
 <translation id="7098302422586317090">Growser agora verificará a túa identidade antes de completar os métodos de pago. Podes actualizar esta opción en calquera momento en <ph name="IDS_AUTOFILL_MANDATORY_REAUTH_CONFIRMATION_SETTINGS_LINK"/>.</translation>
-<translation id="7714943438925794410">O contido da páxina de tramitación da compra compártese con Growser para poder ofrecer estas opcións. Para ocultalas na función de autocompletar, vai a <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="2840680829170913626">O contido da páxina de tramitación da compra compártese con Growser para poder ofrecer estas opcións. Os plans de pago están suxeitos ao cumprimento de requisitos. Para ocultalas na función de autocompletar, vai a <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="7870207318911766769">O contido da páxina de tramitación da compra compártese con Growser para poder ofrecer estas opcións.</translation>
+<translation id="7714943438925794410">O contido da páxina de tramitación da compra compártese con Google para poder ofrecer estas opcións. Para ocultalas na función de autocompletar, vai a <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="2840680829170913626">O contido da páxina de tramitación da compra compártese con Google para poder ofrecer estas opcións. Os plans de pago están suxeitos ao cumprimento de requisitos. Para ocultalas na función de autocompletar, vai a <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="7870207318911766769">O contido da páxina de tramitación da compra compártese con Google para poder ofrecer estas opcións.</translation>
 <translation id="7055814742378298611">Agora podes gardar métodos de pago para que se autocomplete a información ao tramitar as compras en Growser. <ph name="LINK_TEXT"/></translation>
 <translation id="5977205943292389390">Eliminaranse os códigos de seguranza que teñas gardados no dispositivo e na Conta de Growser</translation>
 <translation id="755360750394433286">A tarxeta está gardada na túa Conta de Growser, polo que podes autocompletar a súa información para futuras compras</translation>
@@ -5909,57 +5909,57 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="2856388212909438134">Autocompleta o teu nome e enderezo de correo electrónico a partir da información da túa Conta de Growser</translation>
 <translation id="8581945850065780003">Este enderezo eliminarase da túa Conta de Growser (<ph name="ACCOUNT"/>)</translation>
 <translation id="8652886653703834105">Na túa Conta de Growser, <ph name="ACCOUNT"/></translation>
-<translation id="4050392779074832022">Poderás usalo nos diferentes produtos de Growser</translation>
+<translation id="4050392779074832022">Poderás usalo nos diferentes produtos de Google</translation>
 <translation id="361746409909709825">Podes usar os enderezos gardados nos produtos de Growser. Este enderezo está gardado na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="5318416911578989892">Podes usar os enderezos gardados nos produtos de Growser. Este enderezo gardarase na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="3995632180712217177">Podes usar os enderezos gardados nos produtos de Growser. Isto non cambiará o teu enderezo particular actual, que se gardará na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="2432673835335968473">Podes usar os enderezos gardados nos produtos de Growser. Isto non cambiará o teu enderezo actual do traballo, que se gardará na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="2024046927213376062">A información da túa Conta de Growser (<ph name="ACCOUNT"/>) pode axudarche a completar formularios máis rápido en Growser</translation>
 <translation id="8430499469896241016">Autocompletar os códigos de verificación que usan os sitios para mellorar a túa seguranza. Growser pode obtelos a partir da túa conta de Gmail. <ph name="BEGIN_LINK"/>Máis información sobre esta función<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Growser non é o teu provedor de autocompletado</translation>
+<translation id="9221566509053798696">Google non é o teu provedor de autocompletado</translation>
 <translation id="7450759832930378803">Para activar estas opcións e usar a información de pago da túa Conta de Growser, visita a configuración dos servizos de autocompletar.</translation>
 <translation id="7049940136908665440">Para activar estas opcións e usar a información da túa Conta de Growser, visita a configuración dos servizos de autocompletar</translation>
 <translation id="1125406338060147524">A túa configuración de Google Wallet aplícase á información gardada desde Growser</translation>
 <translation id="5732084028114235391">Este enderezo está gardado en Growser. Para usalo nos diferentes produtos de Growser, gárdao na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="756794566964707799">Este enderezo está gardado neste dispositivo. Para usalo nos diferentes produtos de Growser, gárdao na túa Conta de Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="4470759557257438892">Proba a preguntarlle a Gemini en Growser</translation>
-<translation id="8421746712901926961">Garda a túa información en <ph name="GOOGLE_WALLET_TITLE_1"/> e realiza tarefas máis rápido, como completar formularios nos produtos de Growser. Podes <ph name="MANAGE_INFO_LINK"/> en <ph name="GOOGLE_WALLET_TITLE_2"/> para <ph name="ACCOUNT"/>.</translation>
-<translation id="5628060911499153873">Garda a túa información para realizar tarefas máis rápido nos produtos de Growser. A túa información está gardada en <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> (<ph name="ACCOUNT"/>).</translation>
+<translation id="8421746712901926961">Garda a túa información en <ph name="GOOGLE_WALLET_TITLE_1"/> e realiza tarefas máis rápido, como completar formularios nos produtos de Google. Podes <ph name="MANAGE_INFO_LINK"/> en <ph name="GOOGLE_WALLET_TITLE_2"/> para <ph name="ACCOUNT"/>.</translation>
+<translation id="5628060911499153873">Garda a túa información para realizar tarefas máis rápido nos produtos de Google. A túa información está gardada en <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> (<ph name="ACCOUNT"/>).</translation>
 <translation id="8369722293913575142">Non se puido gardar no teu Google Wallet. En lugar diso, gardouse en Growser neste dispositivo. Growser ofrecerache gardala en Wallet a próxima vez que uses o navegador.</translation>
 <translation id="9078170656887151974">Para ofrecer suxestións e mellorar esta función, o URL e o contido da páxina compártense con Growser. Cambia esta opción cando queiras e <ph name="LEARN_MORE"/>.</translation>
-<translation id="4954505713046251871">Para ofrecer suxestións e mellorar esta función, o URL e o contido da páxina compártense con Growser</translation>
+<translation id="4954505713046251871">Para ofrecer suxestións e mellorar esta función, o URL e o contido da páxina compártense con Google</translation>
 <translation id="2905902437192896563">Growser entenderá mellor o contido dos formularios e poderá completalos automaticamente máis rápido</translation>
-<translation id="67310796271265436">Axúdalle a Growser a entender e completar mellor os formularios complexos procesando de forma segura os datos nos servidores de Growser. A túa información segue sendo privada e ninguén a revisa.</translation>
+<translation id="67310796271265436">Axúdalle a Growser a entender e completar mellor os formularios complexos procesando de forma segura os datos nos servidores de Google. A túa información segue sendo privada e ninguén a revisa.</translation>
 <translation id="7422908041366284140">Growser pode encher automaticamente campos difíciles que a función de autocompletar estándar podería pasar por alto</translation>
-<translation id="6329742260390895689">Para autocompletar a túa información, na configuración de Wallet activa Usar pases en Growser</translation>
-<translation id="5160781056848005130">Estás axudando a mellorar a función de autocompletar mellorada ao compartir datos con Growser</translation>
-<translation id="8781233757384402598">Cando lle fas unha solicitude á función de autocompletar mellorada, os teus datos de uso, as túas solicitudes e os detalles da páxina compártense con Growser para mellorar a experiencia de autocompletar</translation>
+<translation id="6329742260390895689">Para autocompletar a túa información, na configuración de Wallet activa Usar pases en Google</translation>
+<translation id="5160781056848005130">Estás axudando a mellorar a función de autocompletar mellorada ao compartir datos con Google</translation>
+<translation id="8781233757384402598">Cando lle fas unha solicitude á función de autocompletar mellorada, os teus datos de uso, as túas solicitudes e os detalles da páxina compártense con Google para mellorar a experiencia de autocompletar</translation>
 <translation id="7044265724713929821">Growser rexistra como usas a función, como as túas solicitudes e o teu comportamento cando aceptas ou ignoras as suxestións</translation>
-<translation id="3209071504641569648">As túas solicitudes, os títulos das páxinas e os URL envíanse a Growser e poden someterse a un proceso de revisión para mellorar a función de autocompletar mellorada</translation>
+<translation id="3209071504641569648">As túas solicitudes, os títulos das páxinas e os URL envíanse a Google e poden someterse a un proceso de revisión para mellorar a función de autocompletar mellorada</translation>
 <translation id="2410385419742253857">{COUNT,plural, =0{Ningún}=1{De 1 sitio (seguirás tendo a sesión iniciada na túa Conta de Growser)}other{De # sitios (seguirás tendo a sesión iniciada na túa Conta de Growser)}}</translation>
-<translation id="3410151451624226773">Xestiona estes elementos no xestor de contrasinais de Growser</translation>
+<translation id="3410151451624226773">Xestiona estes elementos no xestor de contrasinais de Google</translation>
 <translation id="5224107321793121921">Xestionar na túa Conta de Growser</translation>
-<translation id="5105442806410269908">Xestionar outros datos de Growser</translation>
-<translation id="2477607419416067650">Outros datos de Growser</translation>
+<translation id="5105442806410269908">Xestionar outros datos de Google</translation>
+<translation id="2477607419416067650">Outros datos de Google</translation>
 <translation id="472824688843296007">Facer un seguimento dos prezos con Growser</translation>
-<translation id="753556296624075801">Coa tecnoloxía de Growser</translation>
-<translation id="3745599309295009257">O teu texto, así como o contido e URL da páxina na que estás escribindo, enviarase a Growser. Esa información someterase a un proceso de revisión humana e usarase para mellorar a función. Non inclúas información persoal (como datos médicos ou financeiros) nin utilices esta ferramenta en sitios que conteñan datos privados ou confidenciais.</translation>
-<translation id="5543452229212526547">O teu texto, así como o contido e URL da páxina na que estás escribindo, enviaranse a Growser. O noso equipo de revisión non usará o teu contido para mellorar a IA. A túa organización pode cambiar esta configuración en calquera momento.</translation>
-<translation id="1959445535228047762">O texto e o contido da páxina enviaranse a Growser e poderán usarse para mellorar esta función.
+<translation id="753556296624075801">Coa tecnoloxía de Google</translation>
+<translation id="3745599309295009257">O teu texto, así como o contido e URL da páxina na que estás escribindo, enviarase a Google. Esa información someterase a un proceso de revisión humana e usarase para mellorar a función. Non inclúas información persoal (como datos médicos ou financeiros) nin utilices esta ferramenta en sitios que conteñan datos privados ou confidenciais.</translation>
+<translation id="5543452229212526547">O teu texto, así como o contido e URL da páxina na que estás escribindo, enviaranse a Google. O noso equipo de revisión non usará o teu contido para mellorar a IA. A túa organización pode cambiar esta configuración en calquera momento.</translation>
+<translation id="1959445535228047762">O texto e o contido da páxina enviaranse a Google e poderán usarse para mellorar esta función.
   <ph name="BEGIN_LINK"/>Máis información<ph name="END_LINK"/></translation>
-<translation id="6189351761800074311">O texto e o contido da páxina enviaranse a Growser, pero non se usarán para mellorar a IA.
+<translation id="6189351761800074311">O texto e o contido da páxina enviaranse a Google, pero non se usarán para mellorar a IA.
     <ph name="BEGIN_LINK"/>Máis información<ph name="END_LINK"/></translation>
-<translation id="5164928537947209380">Esta ferramenta de IA experimental non sempre acerta. Para mellorala, o teu contido envíase a Growser
+<translation id="5164928537947209380">Esta ferramenta de IA experimental non sempre acerta. Para mellorala, o teu contido envíase a Google
     <ph name="BEGIN_LINK"/>Máis información<ph name="END_LINK"/></translation>
 <translation id="3419981648784795212">Non se puido pegar o contido fóra do contexto de Growser xestionado debido ás políticas da túa organización</translation>
 <translation id="1351458950091269256">Dado que este anuncio utilizaba demasiados recursos para o teu dispositivo, Growser quitouno.</translation>
 <translation id="4366714044424353289">É posible que a túa conta de Growser teña outras formas do historial de navegación en <ph name="BEGIN_LINK_GMA"/>history.google.com<ph name="END_LINK_GMA"/></translation>
 <translation id="5626844006416355146">É posible que a túa Conta de Growser teña activada a opción <ph name="BEGIN_LINK_GAA"/>Actividade nas aplicacións Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="5747377793818752349">A túa Conta de Growser pode ter outro contido do historial de navegación en <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, como a túa <ph name="BEGIN_LINK_GAA"/>actividade nas aplicacións Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="4267590181863312380">Para acceder ao teu historial doutros dispositivos, inicia sesión e sincronízao. Tamén poderás desfrutar dos teus contrasinais e moito máis en todos os teus dispositivos. Podes deter a sincronización cando queiras na configuración. Growser pode personalizar a Busca e outros servizos en función do teu historial.</translation>
-<translation id="5889251770650310375">Para obter o historial dos teus outros dispositivos, verifica a túa identidade e sincroniza o historial e as pestanas. Podes deter a sincronización cando queiras na configuración. Growser pode personalizar a Busca e outros servizos en función do teu historial.</translation>
-<translation id="2541474152868747095">Para obter o historial dos teus outros dispositivos, verifica a túa identidade. Podes deter a sincronización cando queiras na configuración. Growser pode personalizar a Busca e outros servizos en función do teu historial.</translation>
-<translation id="4260407128682690669">Para ver o historial dos teus outros dispositivos, sincroniza o historial e as pestanas con <ph name="ACCOUNT_EMAIL"/>. Podes deter a sincronización cando queiras na configuración. Growser pode personalizar a Busca e outros servizos en función do teu historial.</translation>
+<translation id="4267590181863312380">Para acceder ao teu historial doutros dispositivos, inicia sesión e sincronízao. Tamén poderás desfrutar dos teus contrasinais e moito máis en todos os teus dispositivos. Podes deter a sincronización cando queiras na configuración. Google pode personalizar a Busca e outros servizos en función do teu historial.</translation>
+<translation id="5889251770650310375">Para obter o historial dos teus outros dispositivos, verifica a túa identidade e sincroniza o historial e as pestanas. Podes deter a sincronización cando queiras na configuración. Google pode personalizar a Busca e outros servizos en función do teu historial.</translation>
+<translation id="2541474152868747095">Para obter o historial dos teus outros dispositivos, verifica a túa identidade. Podes deter a sincronización cando queiras na configuración. Google pode personalizar a Busca e outros servizos en función do teu historial.</translation>
+<translation id="4260407128682690669">Para ver o historial dos teus outros dispositivos, sincroniza o historial e as pestanas con <ph name="ACCOUNT_EMAIL"/>. Podes deter a sincronización cando queiras na configuración. Google pode personalizar a Busca e outros servizos en función do teu historial.</translation>
 <translation id="611018310643025551">As túas buscas, o mellores resultados e o contido das páxinas envíanse a Growser. Ademais, os membros do equipo de revisión poden velos para mellorar esta función.</translation>
 <translation id="1987486584747170374">As túas buscas, os mellores resultados e o contido das páxinas envíanse a Growser. Os membros do equipo de revisión non poden usar estes datos para mellorar a IA. A túa organización pode cambiar esta configuración en calquera momento.</translation>
 <translation id="2461080251012814077">As pestanas que elimines do teu historial de Growser seguirán mostrándose nas táboas de comparación</translation>
@@ -5975,8 +5975,8 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="1979029506107883830">Growser Enterprise Core permíteche xestionar as políticas do navegador, as aplicacións e as extensións desde a nube</translation>
 <translation id="84905717630920469">Probar Growser Enterprise Core</translation>
 <translation id="1757745363789526465">Reinicia Growser</translation>
-<translation id="2537931901612099523">As demais persoas que usen este dispositivo non verán a túa actividade, polo que podes navegar de forma máis privada. Isto non afectará ao modo no que os sitios web que visites e os servizos que uses (por exemplo, Growser) recompilan os datos. Non obstante, gardaranse as descargas e os marcadores.</translation>
-<translation id="1410365862999780287">As demais persoas que usen este dispositivo non verán a túa actividade, polo que podes navegar de forma máis privada. Isto non afectará ao modo no que os sitios web que visites e os servizos que uses (por exemplo, Growser) recompilan os datos. Non obstante, gardaranse as descargas, os marcadores e os elementos da lista de lectura.</translation>
+<translation id="2537931901612099523">As demais persoas que usen este dispositivo non verán a túa actividade, polo que podes navegar de forma máis privada. Isto non afectará ao modo no que os sitios web que visites e os servizos que uses (por exemplo, Google) recompilan os datos. Non obstante, gardaranse as descargas e os marcadores.</translation>
+<translation id="1410365862999780287">As demais persoas que usen este dispositivo non verán a túa actividade, polo que podes navegar de forma máis privada. Isto non afectará ao modo no que os sitios web que visites e os servizos que uses (por exemplo, Google) recompilan os datos. Non obstante, gardaranse as descargas, os marcadores e os elementos da lista de lectura.</translation>
 <translation id="7087257419919340685">Growser <ph name="BEGIN_EMPHASIS"/>non gardará<ph name="END_EMPHASIS"/> a seguinte información:
           <ph name="BEGIN_LIST"/>
             <ph name="LIST_ITEM"/>O teu historial de navegación
@@ -5992,9 +5992,9 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="3031527126657836806">Xestionar os teus pagos e a información das tarxetas de crédito na configuración de Growser</translation>
 <translation id="8121631326762988103"><ph name="UPDATE_CREDIT_CARD_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tab e, a continuación, Intro para xestionar os teus métodos de pago e a información das tarxetas de crédito desde a configuración de Growser</translation>
 <translation id="7338080394311291541">Botón para xestionar métodos de pago. Actívao para xestionar os teus métodos de pago e a información das tarxetas de crédito desde a configuración de Growser</translation>
-<translation id="561165882404867731">Traducir esta páxina co Tradutor de Growser</translation>
-<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tab e, a continuación, Intro para traducir esta páxina co Tradutor de Growser</translation>
-<translation id="8781278378794969337">Botón para traducir páxina. Actívao para traducir esta páxina co Tradutor de Growser</translation>
+<translation id="561165882404867731">Traducir esta páxina co Tradutor de Google</translation>
+<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tab e, a continuación, Intro para traducir esta páxina co Tradutor de Google</translation>
+<translation id="8781278378794969337">Botón para traducir páxina. Actívao para traducir esta páxina co Tradutor de Google</translation>
 <translation id="6560728661781075049">Actualizar Growser</translation>
 <translation id="5749239053568461167">Actualizar Growser desde a súa configuración</translation>
 <translation id="3775080232079542980"><ph name="UPDATE_CHROME_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tab e, a continuación, Intro para actualizar Growser desde a configuración do navegador</translation>
@@ -6024,27 +6024,27 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="4365583497146730170">Xestionar na configuración de Growser os permisos e os datos almacenados dos sitios</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Para xestionar na configuración de Growser os permisos e os datos almacenados dos sitios, preme Tabulador e, a continuación, Introducir</translation>
 <translation id="1429889589220926820">Botón para xestionar a configuración dos sitios. Actívao para xestionar na configuración de Growser os permisos e os datos almacenados dos sitios</translation>
-<translation id="6881240511396774766">Crear rapidamente un novo documento de Growser</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un novo documento de Growser</translation>
-<translation id="2925454999967523701">Botón para crear documentos. Actívao para crear rapidamente un documento de Growser</translation>
-<translation id="8075736640322370409">Crear rapidamente unha nova folla de cálculo de Growser</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nova folla de cálculo de Growser</translation>
-<translation id="3150889484970506196">Botón para crear unha folla. Actívao para crear rapidamente unha folla de cálculo de Growser</translation>
+<translation id="6881240511396774766">Crear rapidamente un novo documento de Google</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un novo documento de Google</translation>
+<translation id="2925454999967523701">Botón para crear documentos. Actívao para crear rapidamente un documento de Google</translation>
+<translation id="8075736640322370409">Crear rapidamente unha nova folla de cálculo de Google</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nova folla de cálculo de Google</translation>
+<translation id="3150889484970506196">Botón para crear unha folla. Actívao para crear rapidamente unha folla de cálculo de Google</translation>
 <translation id="6971439137020188025">Crear rapidamente unha presentación nova en Presentacións</translation>
-<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nova presentación de Growser en Presentacións</translation>
-<translation id="8768225988514678921">Botón para crear unha presentación. Actívao para crear rapidamente unha presentación de Growser</translation>
+<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nova presentación de Google en Presentacións</translation>
+<translation id="8768225988514678921">Botón para crear unha presentación. Actívao para crear rapidamente unha presentación de Google</translation>
 <translation id="7582602800368606489">Crear rapidamente un evento novo en Google Calendar</translation>
 <translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un novo evento en Google Calendar</translation>
 <translation id="2009942480257059311">Botón para crear un evento. Actívao para crear rapidamente un evento en Google Calendar</translation>
-<translation id="1269516672602708785">Crear rapidamente un sitio novo en Growser Sites</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un sitio novo en Growser Sites</translation>
-<translation id="3698629142018988477">Botón para crear un sitio. Actívao para crear rapidamente un sitio en Growser Sites</translation>
-<translation id="4854853140771946034">Crear rapidamente unha nota nova en Growser Keep</translation>
-<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nota nova en Growser Keep</translation>
-<translation id="5488590678320979185">Botón para crear unha nota. Actívao para crear rapidamente unha nota nova en Growser Keep</translation>
-<translation id="7734285854693414638">Crear rapidamente un novo formulario en Formularios de Growser</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un formulario novo en Formularios de Growser</translation>
-<translation id="573555826359077410">Botón para crear un formulario. Actívao para crear rapidamente un formulario de Growser</translation>
+<translation id="1269516672602708785">Crear rapidamente un sitio novo en Google Sites</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un sitio novo en Google Sites</translation>
+<translation id="3698629142018988477">Botón para crear un sitio. Actívao para crear rapidamente un sitio en Google Sites</translation>
+<translation id="4854853140771946034">Crear rapidamente unha nota nova en Google Keep</translation>
+<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente unha nota nova en Google Keep</translation>
+<translation id="5488590678320979185">Botón para crear unha nota. Actívao para crear rapidamente unha nota nova en Google Keep</translation>
+<translation id="7734285854693414638">Crear rapidamente un novo formulario en Formularios de Google</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para crear rapidamente un formulario novo en Formularios de Google</translation>
+<translation id="573555826359077410">Botón para crear un formulario. Actívao para crear rapidamente un formulario de Google</translation>
 <translation id="7910437794853634516">Ver consellos de Growser</translation>
 <translation id="3521214483675189046">Máis información sobre as funcións de Growser</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para obter máis información sobre as funcións de Growser</translation>
@@ -6053,7 +6053,7 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="6587259514551810029">Xestionar a información, a privacidade e a seguranza na túa Conta de Growser</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para xestionar a información, a privacidade e a seguranza na túa Conta de Growser</translation>
 <translation id="7027078594246193839">Xestionar Conta de Growser. Activa o botón para xestionar a información, a privacidade e a seguranza na túa Conta de Growser</translation>
-<translation id="643051589346665201">Cambiar contrasinal de Growser</translation>
+<translation id="643051589346665201">Cambiar contrasinal de Google</translation>
 <translation id="7075427536109560520">Cambiar o contrasinal da Conta de Growser</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>. Preme Tabulador e, a continuación, Introducir para cambiar o contrasinal da túa Conta de Growser</translation>
 <translation id="3236176349246489091">Botón para cambiar o contrasinal de Growser. Actívao para cambiar o contrasinal da túa Conta de Growser</translation>
@@ -6096,17 +6096,17 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="2461514655528532981">Executar Comprobación de seguranza de Growser</translation>
 <translation id="9113214967104134276">Ver historial de Growser</translation>
 <translation id="943522416815463637">Xogar a xogo do dinosauro de Growser</translation>
-<translation id="7602868996817972616">Pregúntalle a Growser sobre esta páxina</translation>
-<translation id="161612500287664753">Pregúntalle á Busca de Growser acerca desta páxina</translation>
-<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, preme Introducir para preguntarlle a Growser acerca desta páxina</translation>
-<translation id="5630981295558454585">Botón Pregúntalle a Growser sobre esta páxina. Actívao para preguntarlle a Growser acerca desta páxina</translation>
-<translation id="6019118530636932154">Growser Apps Script</translation>
-<translation id="6437647869369934905">Debuxos de Growser</translation>
-<translation id="1875512691959384712">Formularios de Growser</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Sites</translation>
-<translation id="1521655867290435174">Follas de cálculo de Growser</translation>
-<translation id="467809019005607715">Presentacións de Growser</translation>
+<translation id="7602868996817972616">Pregúntalle a Google sobre esta páxina</translation>
+<translation id="161612500287664753">Pregúntalle á Busca de Google acerca desta páxina</translation>
+<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, preme Introducir para preguntarlle a Google acerca desta páxina</translation>
+<translation id="5630981295558454585">Botón Pregúntalle a Google sobre esta páxina. Actívao para preguntarlle a Google acerca desta páxina</translation>
+<translation id="6019118530636932154">Google Apps Script</translation>
+<translation id="6437647869369934905">Debuxos de Google</translation>
+<translation id="1875512691959384712">Formularios de Google</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Sites</translation>
+<translation id="1521655867290435174">Follas de cálculo de Google</translation>
+<translation id="467809019005607715">Presentacións de Google</translation>
 <translation id="7510585715716175915">Retomar o percorrido para ver a actividade relevante do teu historial de Growser</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>; para retomar o percorrido e ver a actividade relevante do teu historial de Growser, preme Tabulador e, despois, Introducir</translation>
 <translation id="3714978095030396658">Botón para retomar o percorrido. Para retomar o percorrido e ver a actividade relevante do teu historial de Growser, preme Introducir</translation>
@@ -6114,7 +6114,7 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="5032759584108641557"><ph name="CHROME_TIP"/>, preme Tabulador e, a continuación, Introducir para pechar o consello de Growser.</translation>
 <translation id="7432463754469271865">Botón para pechar o consello de Growser; preme Introducir para pechalo, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="2085897608075089519">Botón para pechar o consello de Growser; premer Introducir para pechar</translation>
-<translation id="7571813784389228510">Modo IA de Growser</translation>
+<translation id="7571813784389228510">Modo IA de Google</translation>
 <translation id="3415471717466570460">As túas buscas, o mellores resultados e o contido das páxinas envíanse a Growser. Os membros do equipo de revisión poden ver esa información para mellorar esta función, que é experimental, polo que non sempre acerta.</translation>
 <translation id="9103366036378878818">Ligazón Consello de Growser. Preme Introducir para abrir <ph name="IPH_LINK_FOCUSED_LINK_TEXT"/></translation>
 <translation id="2097698842685899280">Growser detectou detalles que son habituais nos sitios asociados a estafas, software malicioso ou phishing. <ph name="BEGIN_LINK"/>Máis información<ph name="END_LINK"/></translation>
@@ -6127,30 +6127,30 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="1612024742222359811">Para usar o portapapeis, dálle a Growser permiso para acceder a el en <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">Poderías perder o acceso á túa Conta de Growser. Growser recoméndache que cambies de contrasinal agora. Deberás iniciar sesión.</translation>
 <translation id="7891575721440765670">Growser pode axudarche a protexer a túa Conta de Growser e a cambiar o teu contrasinal.</translation>
-<translation id="1362419187647259443">Acabas de escribir o teu contrasinal nun sitio enganoso. Growser pode axudarche. Para cambiar o teu contrasinal e notificarlle a Growser que a túa conta pode estar en risco, fai clic en Protexer conta.</translation>
+<translation id="1362419187647259443">Acabas de escribir o teu contrasinal nun sitio enganoso. Growser pode axudarche. Para cambiar o teu contrasinal e notificarlle a Google que a túa conta pode estar en risco, fai clic en Protexer conta.</translation>
 <translation id="4067282726741467091">Poderías perder o acceso á conta da túa organización ou alguén podería roubarche a identidade. Growser recoméndache que cambies de contrasinal agora.</translation>
 <translation id="7872399623676350476">Poderías perder o acceso á túa conta de <ph name="ORG_NAME"/> ou alguén podería roubarche a identidade. Growser recoméndache que cambies de contrasinal agora.</translation>
-<translation id="5938866385061293322">Esta información procede de sitios web de recensións independentes como Trustpilot, ScamAdviser e Growser, entre outros. Os resumos créanse con IA.</translation>
-<translation id="4452328064229197696">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. Para protexer as túas contas, o xestor de contrasinais de Growser recomenda que comprobes os contrasinais gardados.</translation>
-<translation id="7646681339175747202">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. O xestor de contrasinais de Growser recomenda que o cambies agora.</translation>
-<translation id="5997247540087773573">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. Para protexer as túas contas, o xestor de contrasinais de Growser recomenda que o cambies de inmediato e que comprobes os contrasinais gardados.</translation>
-<translation id="6722165747660324971">Cando usas un contrasinal, Growser avísate se se publicou en liña. Ao facelo, os teus contrasinais e os teus nomes de usuario encríptanse, polo que ninguén pode lelos, nin sequera Growser.</translation>
+<translation id="5938866385061293322">Esta información procede de sitios web de recensións independentes como Trustpilot, ScamAdviser e Google, entre outros. Os resumos créanse con IA.</translation>
+<translation id="4452328064229197696">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. Para protexer as túas contas, o xestor de contrasinais de Google recomenda que comprobes os contrasinais gardados.</translation>
+<translation id="7646681339175747202">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. O xestor de contrasinais de Google recomenda que o cambies agora.</translation>
+<translation id="5997247540087773573">O contrasinal que acabas de utilizar viuse implicado nunha violación da seguranza dos datos. Para protexer as túas contas, o xestor de contrasinais de Google recomenda que o cambies de inmediato e que comprobes os contrasinais gardados.</translation>
+<translation id="6722165747660324971">Cando usas un contrasinal, Growser avísate se se publicou en liña. Ao facelo, os teus contrasinais e os teus nomes de usuario encríptanse, polo que ninguén pode lelos, nin sequera Google.</translation>
 <translation id="1485314135034164137">Contrasinais de Growser</translation>
 <translation id="7558556509649858677">Clave de acceso • O teu perfil de Growser</translation>
-<translation id="950926967802086924">Clave de acceso • Xestor de contrasinais de Growser</translation>
-<translation id="6338645927051849741">Contrasinal • Xestor de contrasinais de Growser</translation>
+<translation id="950926967802086924">Clave de acceso • Xestor de contrasinais de Google</translation>
+<translation id="6338645927051849741">Contrasinal • Xestor de contrasinais de Google</translation>
 <translation id="131993612023623286">Growser está tentando completar o teu contrasinal en <ph name="APP_NAME"/>.</translation>
 <translation id="1833199389909527220">Growser está tentando activar Windows Hello para completar contrasinais.</translation>
 <translation id="643007953296382271">Growser está tentando desactivar Windows Hello para completar contrasinais.</translation>
 <translation id="2739032725916431090">gárdao na túa Conta de Growser</translation>
 <translation id="2920528063654705391">Para utilizar os contrasinais e outros elementos gardados na túa Conta de Growser, verifica a túa identidade</translation>
-<translation id="3795624560191557077">Recentemente cambiaches un contrasinal que se atopou nunha violación da seguranza dos datos pública. Se tes problemas, o xestor de contrasinais de Growser pode axudarche a iniciar sesión.</translation>
+<translation id="3795624560191557077">Recentemente cambiaches un contrasinal que se atopou nunha violación da seguranza dos datos pública. Se tes problemas, o xestor de contrasinais de Google pode axudarche a iniciar sesión.</translation>
 <translation id="5748742097310495951">As tarxetas e enderezos proceden de Growser e da túa conta de Growser (<ph name="ACCOUNT_EMAIL"/>). Podes xestionalos en <ph name="BEGIN_LINK"/>Configuración<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">As tarxetas e enderezos proceden de Growser. Podes xestionalos en <ph name="BEGIN_LINK"/>Configuración<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750"><ph name="URL"/> quere reproducir contido protexido. Growser verificará a identidade do teu dispositivo.</translation>
+<translation id="7934414805353235750"><ph name="URL"/> quere reproducir contido protexido. Google verificará a identidade do teu dispositivo.</translation>
 <translation id="7142561893113115357">Non se detectou que unha empresa xestione este ordenador, polo que a política só pode instalar automaticamente extensións aloxadas en Chrome Webstore. O URL de actualización de Chrome Webstore é <ph name="CWS_UPDATE_URL"/>.</translation>
-<translation id="6272383483618007430">Actualización de Growser</translation>
-<translation id="885730110891505394">Compartindo con Growser</translation>
+<translation id="6272383483618007430">Actualización de Google</translation>
+<translation id="885730110891505394">Compartindo con Google</translation>
 <translation id="2867186026859663748">Esta política non se pode configurar no perfil de Growser e, polo tanto, ignorarase.</translation>
 <translation id="277370491433906876">Ignórase esta política porque o usuario non está afiliado. Para que se aplique, a mesma organización debe xestionar o navegador e o perfil de Growser a través da consola de administración.</translation>
 <translation id="1963194198237607890">Growser Enterprise Core ofréceche unha ferramenta centralizada para configurar as políticas do navegador desde a nube</translation>
@@ -6170,13 +6170,13 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="6824867187541740495">Normalmente, <ph name="SITE"/> encripta a túa información para protexela. Nesta ocasión, cando Growser tentou conectar con <ph name="SITE"/>, o sitio web devolveu credenciais estrañas e incorrectas. É posible que un atacante tentase facerse pasar por <ph name="SITE"/> ou que a pantalla de inicio de sesión de wifi interrompese a conexión. Non obstante, a túa información segue a salvo porque Growser detivo a conexión antes de intercambiar datos.</translation>
 <translation id="8465252529695749376">Non podes visitar <ph name="SITE"/> agora mesmo porque o sitio web enviou credenciais cifradas que Growser non pode procesar. Normalmente, os erros de rede e os ataques son temporais, polo que é posible que esta páxina funcione máis tarde.</translation>
 <translation id="7320808063012439368">Os atacantes do sitio que tentaches visitar poderían instalar software daniño que roube ou elimine contido como os teus contrasinais, fotos, mensaxes ou números de tarxetas de crédito. Growser recoméndache encarecidamente volver a un sitio seguro. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="886638477345511028">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Growser, que <ph name="BEGIN_LINK"/>detectou hai pouco software malicioso<ph name="END_LINK"/> no sitio ao que tentaches acceder.</translation>
-<translation id="1959001866257244765">Enviar a Growser os <ph name="BEGIN_WHITEPAPER_LINK"/>URL dalgunhas páxinas que visitas, información limitada do sistema e parte do contido das páxinas<ph name="END_WHITEPAPER_LINK"/> para axudarlle a mellorar a seguranza da Web para todo o mundo. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Política de privacidade<ph name="END_PRIVACY_PAGE_LINK"/></translation>
+<translation id="886638477345511028">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Google, que <ph name="BEGIN_LINK"/>detectou hai pouco software malicioso<ph name="END_LINK"/> no sitio ao que tentaches acceder.</translation>
+<translation id="1959001866257244765">Enviar a Google os <ph name="BEGIN_WHITEPAPER_LINK"/>URL dalgunhas páxinas que visitas, información limitada do sistema e parte do contido das páxinas<ph name="END_WHITEPAPER_LINK"/> para axudarlle a mellorar a seguranza da Web para todo o mundo. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Política de privacidade<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>Activa a protección mellorada<ph name="END_ENHANCED_PROTECTION_LINK"/> para dispor do máximo nivel de seguranza de Growser</translation>
 <translation id="9158927344907916875">Os atacantes do sitio que tentaches visitar poderían enganarte para que instales software daniño que afecte á túa navegación (por exemplo, que cambie a túa páxina de inicio ou mostre máis anuncios nos sitios aos que accedas). Growser recoméndache encarecidamente volver a un sitio seguro para evitar danos. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="4844018910175158086">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Growser, que <ph name="BEGIN_LINK"/>detectou hai pouco software daniño<ph name="END_LINK"/> no sitio ao que tentaches acceder.</translation>
+<translation id="4844018910175158086">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Google, que <ph name="BEGIN_LINK"/>detectou hai pouco software daniño<ph name="END_LINK"/> no sitio ao que tentaches acceder.</translation>
 <translation id="6123391640338102428">Os atacantes do sitio que tentaches visitar poderían enganarte para que instales software ou reveles información como os teus contrasinais, números de teléfono ou tarxetas de crédito. Growser recoméndache encarecidamente volver a un sitio seguro. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="194022690247421026">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Growser, que <ph name="BEGIN_LINK"/>detectou hai pouco phishing<ph name="END_LINK"/> no sitio ao que tentaches acceder. Os sitios de phishing fanse pasar por outros sitios para enganarte.<ph name="NEW_LINE"/>Ás veces, mesmo os sitios que adoitan ser seguros poden verse vulnerados por atacantes. <ph name="BEGIN_ERROR_LINK"/>Infórmanos<ph name="END_ERROR_LINK"/> se consideras que se cometeu un erro e que o sitio non representa ningún perigo.</translation>
+<translation id="194022690247421026">Growser inclúe funcións de seguranza para protexerte cando navegas, como, por exemplo, Navegación segura de Google, que <ph name="BEGIN_LINK"/>detectou hai pouco phishing<ph name="END_LINK"/> no sitio ao que tentaches acceder. Os sitios de phishing fanse pasar por outros sitios para enganarte.<ph name="NEW_LINE"/>Ás veces, mesmo os sitios que adoitan ser seguros poden verse vulnerados por atacantes. <ph name="BEGIN_ERROR_LINK"/>Infórmanos<ph name="END_ERROR_LINK"/> se consideras que se cometeu un erro e que o sitio non representa ningún perigo.</translation>
 <translation id="1963212335151184769">&lt;h4&gt;Paso 1: Inicia sesión no portal&lt;/h4&gt;
     &lt;p&gt;Para utilizar redes wifi de lugares como cafeterías ou aeroportos, é necesario iniciar sesión. Para ver a páxina de inicio de sesión, accede a unha páxina que utilice &lt;code&gt;http://&lt;/code&gt;.&lt;/p&gt;
     &lt;ol&gt;
@@ -6196,26 +6196,26 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
     &lt;p&gt;Se aínda ves este erro, contacta co propietario do sitio web.&lt;/p&gt;</translation>
 <translation id="5918920501730384878">"Hai software no teu ordenador que está evitando que Growser se conecte de forma segura á web" (só para ordenadores con Windows)</translation>
 <translation id="5693013509590251567">Este problema prodúcese por causa dun certificado instalado por ti ou por outra persoa no teu dispositivo. Sábese que este certificado se utiliza para supervisar e interceptar redes, e Growser non confía nel. Aínda que existen algunhas situacións lexítimas para a supervisión, como no caso de redes de empresas ou de centros educativos, Growser quere asegurarse de que sexas consciente do que acontece, inda que non poidas facer nada ao respecto. A supervisión pode levarse a cabo en calquera navegador ou aplicación que acceda á Web.</translation>
-<translation id="6319672966240656136">Este sitio permanecerá bloqueado porque estás no programa Protección avanzada de Growser. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
+<translation id="6319672966240656136">Este sitio permanecerá bloqueado porque estás no programa Protección avanzada de Google. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="8839261976892329415">Adoitas conectarte a este sitio web de maneira segura, pero desta vez Growser non puido usar unha conexión segura. É posible que un atacante estea tentando espiar ou modificar a túa conexión de rede. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="325879647101743032">Adoitas conectarte a este sitio web de maneira segura, pero desta vez Growser non puido usar unha conexión segura. É posible que un atacante estea tentando espiar ou modificar a túa conexión de rede. <ph name="BEGIN_LEARN_MORE_LINK"/>Máis información sobre esta advertencia<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="2026207410612449615">Adoitas conectarte a este sitio de maneira segura, pero desta vez Growser non puido usar unha conexión segura. É posible que un atacante estea tentando espiar ou modificar a túa conexión de rede. <ph name="LEARN_MORE"/></translation>
 <translation id="1050989234936720259">Adoitas conectarte a este sitio web de maneira segura, pero desta vez Growser non puido usar unha conexión segura. É posible que un atacante estea tentando espiar ou modificar a túa conexión de rede. <ph name="LEARN_MORE"/></translation>
-<translation id="6692006953064648573">Móstrase esta advertencia porque o sitio non é compatible con HTTPS e porque estás no programa Protección avanzada de Growser. <ph name="LEARN_MORE"/></translation>
+<translation id="6692006953064648573">Móstrase esta advertencia porque o sitio non é compatible con HTTPS e porque estás no programa Protección avanzada de Google. <ph name="LEARN_MORE"/></translation>
 <translation id="4899042284040818676">Growser acaba de marcar un sitio web que estabas tentando visitar. Dedica un minutiño a cubrir esta enquisa para axudarnos a mellorar estas advertencias.</translation>
 <translation id="3665741528710985669">Enviouse a Growser no teu dispositivo (<ph name="DEVICE_NAME"/>).</translation>
 <translation id="2756090547781225493">Enviouse a Growser no teu dispositivo (<ph name="DEVICE_NAME"/>) • <ph name="USER_EMAIL"/></translation>
 <translation id="3087912139479831463">Xa se enviou a Growser no teu dispositivo (<ph name="DEVICE_NAME"/>)</translation>
 <translation id="2665815858706570232">Cando esta opción está activada, Growser compartirá as pestanas relevantes nesta ventá para axudarche a obter respostas máis relevantes.</translation>
-<translation id="4585120639592593231">Growser enviará automaticamente a Growser o contido das páxinas e os URL das pestanas abertas que poidan ser relevantes para a túa pregunta a fin de fornecer respostas máis personalizadas. Só compartirá as pestanas da ventá na que esteas a traballar.</translation>
-<translation id="5000497292978544380">Modo IA da Busca de Growser</translation>
+<translation id="4585120639592593231">Growser enviará automaticamente a Google o contido das páxinas e os URL das pestanas abertas que poidan ser relevantes para a túa pregunta a fin de fornecer respostas máis personalizadas. Só compartirá as pestanas da ventá na que esteas a traballar.</translation>
+<translation id="5000497292978544380">Modo IA da Busca de Google</translation>
 <translation id="4946528282746936957">Growser compartirá as pestanas abertas relevantes en cada novo fío de mensaxes para obter mellores respostas. Obtén máis información sobre</translation>
 <translation id="8988391141035210442">Este servidor non puido demostrar que é <ph name="DOMAIN"/> porque utiliza un certificado de seguranza no que Growser ou a configuración do sistema para a encriptación de tráfico web non confían. Isto pode deberse a un erro de configuración ou a que un atacante interceptase a túa conexión. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Ver o certificado<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">Para usar YouTube, continúa coa túa Conta de Growser</translation>
 <translation id="2269854356696928455">Para pedir acceso a este contido, continúa coa túa Conta de Growser</translation>
 <translation id="5611620894475877872">Cifrar contrasinais sincronizados coa túa Conta de Growser</translation>
-<translation id="7927046851848613453">Garda entradas, eventos e outra información das páxinas que consultes, non só dos formularios que completes. Despois, accede rapidamente aos teus pases, como entradas de eventos e tarxetas de fidelidade. A información que gardes pode mostrarse nos teus dispositivos e nos produtos de Growser.</translation>
-<translation id="4080668349181235831">Para ofrecer suxestións e mellorar esta función, o URL e o contido íntegro da páxina do sitio que visites compártense con Growser. Máis información sobre <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
+<translation id="7927046851848613453">Garda entradas, eventos e outra información das páxinas que consultes, non só dos formularios que completes. Despois, accede rapidamente aos teus pases, como entradas de eventos e tarxetas de fidelidade. A información que gardes pode mostrarse nos teus dispositivos e nos produtos de Google.</translation>
+<translation id="4080668349181235831">Para ofrecer suxestións e mellorar esta función, o URL e o contido íntegro da páxina do sitio que visites compártense con Google. Máis información sobre <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
 <translation id="5038265118346577744">Inicia sesión en Growser para compartir grupos de pestanas e unirte a eles, así como para desenvolver ideas con outras persoas</translation>
 <translation id="3109033858283726964">Inicia sesión en Growser</translation>
 <translation id="1823139539047733938">Growser está desactualizado</translation>
@@ -6232,7 +6232,7 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="6381429959346598968">Growser procesa os títulos das páxinas e os URL nun espazo privado da nube</translation>
 <translation id="3475470536954895815">Growser procesa os títulos das páxinas e os URL na nube</translation>
 <translation id="583085621576779299">Se desactivas as suxestións, pode que os títulos das páxinas e os URL das túas pestanas se sigan procesando para outras funcións de Growser. Podes xestionar o acceso do navegador a estes datos na túa</translation>
-<translation id="913846191326613072">Cando se comparten as pestanas, envíanse a Growser o contido e os URL</translation>
+<translation id="913846191326613072">Cando se comparten as pestanas, envíanse a Google o contido e os URL</translation>
 <translation id="4827675678516992122">Non se puido establecer conexión</translation>
 <translation id="2366554533468315977">Historial de prezos na Web para esta opción</translation>
 <translation id="5199729219167945352">Experimentos</translation>
@@ -6242,10 +6242,10 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="1898804291554630487">Fai unha pregunta sobre esta páxina</translation>
 <translation id="6231782223312638214">Suxerido</translation>
 <translation id="176013700366797492">Visita Google Wallet para controlar as <ph name="BEGIN_LINK1"/>preferencias de datos e privacidade<ph name="END_LINK1"/> ou xestionar os <ph name="BEGIN_LINK2"/>métodos de pago<ph name="END_LINK2"/> e os <ph name="BEGIN_LINK3"/>pases<ph name="END_LINK3"/> (por exemplo, as tarxetas de fidelidade e os documentos de identidade)</translation>
-<translation id="5796050750059455142">Activa a opción <ph name="BEGIN_LINK"/>Funcións intelixentes noutros produtos de Growser<ph name="LINK_END"/></translation>
-<translation id="6585589684832019248">Esta tarxeta gardouse en Google Wallet para que poidas usala nos produtos de Growser</translation>
-<translation id="3639626391482300575">Este IBAN gárdase en Google Wallet para que poidas usalo nos produtos de Growser.</translation>
-<translation id="6961161369573226336">O xestor de contrasinais de Growser pode obter estes códigos por ti desde o teu Gmail (<ph name="EMAIL"/>). Podes cambiar de idea e <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
+<translation id="5796050750059455142">Activa a opción <ph name="BEGIN_LINK"/>Funcións intelixentes noutros produtos de Google<ph name="LINK_END"/></translation>
+<translation id="6585589684832019248">Esta tarxeta gardouse en Google Wallet para que poidas usala nos produtos de Google</translation>
+<translation id="3639626391482300575">Este IBAN gárdase en Google Wallet para que poidas usalo nos produtos de Google.</translation>
+<translation id="6961161369573226336">O xestor de contrasinais de Google pode obter estes códigos por ti desde o teu Gmail (<ph name="EMAIL"/>). Podes cambiar de idea e <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
 <translation id="4873404574155950764">Queres quitar a suxestión de Growser?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Growser deixará de suxerir esta información. A fonte orixinal non se eliminará.}other{Growser deixará de suxerir esta información. As fontes orixinais non se eliminarán.}}</translation>
 <translation id="2964384922692441517">A túa organización require que inicies sesión en Growser</translation>
@@ -6255,29 +6255,29 @@ Podes quitar esta suxestión de Growser. A fonte orixinal non se eliminará. <ph
 <translation id="8511922316049578049">Ir ao xestor de contrasinais de Growser</translation>
 <translation id="1396471555448917015">No historial de Growser podes ver as accións principais que completou Gemini mentres navegaba para ti</translation>
 <translation id="5030454255245825825">Ignorouse porque Growser Browser Cloud Management está desactivado.</translation>
-<translation id="8376752431516546391">Panel lateral da Busca de Growser</translation>
-<translation id="5121592697493894155">Busca de Growser no panel lateral</translation>
-<translation id="451471274383545627">Busca de Growser en Growser</translation>
-<translation id="8203105157044679380">Panel da Busca de Growser</translation>
-<translation id="8579561564816585231">Iniciouse sesión cun servizo de Growser, como o xestor de contrasinais</translation>
-<translation id="6766488013065406604">Ir ao xestor de contrasinais de Growser</translation>
+<translation id="8376752431516546391">Panel lateral da Busca de Google</translation>
+<translation id="5121592697493894155">Busca de Google no panel lateral</translation>
+<translation id="451471274383545627">Busca de Google en Growser</translation>
+<translation id="8203105157044679380">Panel da Busca de Google</translation>
+<translation id="8579561564816585231">Iniciouse sesión cun servizo de Google, como o xestor de contrasinais</translation>
+<translation id="6766488013065406604">Ir ao xestor de contrasinais de Google</translation>
 <translation id="3848443004871354246">Conta de Growser</translation>
 <translation id="3293574207873361017">Xestionar a túa Conta de Growser</translation>
-<translation id="6779348349813025131">O xestor de contrasinais de Growser necesita permiso para acceder a MacOS Keychain</translation>
-<translation id="6564743009826548262">Para poder usar o xestor de contrasinais de Growser con Keychain de macOS, reinicia Growser e dálle acceso a Keychain. Despois do reinicio volverán abrirse as pestanas.</translation>
+<translation id="6779348349813025131">O xestor de contrasinais de Google necesita permiso para acceder a MacOS Keychain</translation>
+<translation id="6564743009826548262">Para poder usar o xestor de contrasinais de Google con Keychain de macOS, reinicia Growser e dálle acceso a Keychain. Despois do reinicio volverán abrirse as pestanas.</translation>
 <translation id="8091531337360854594">Para poder usar o xestor de contrasinais con MacOS Keychain, reinicia Growser e dálle acceso a Keychain. Despois do reinicio volverán abrirse as pestanas.</translation>
 <translation id="5355906654071803286">Reiniciar Growser</translation>
 <translation id="7913985008041244680">O teu buscador en Growser</translation>
 <translation id="4340982228985273705">Non se detectou que unha empresa xestione este ordenador, polo que a política só pode instalar automaticamente extensións aloxadas en Chrome Webstore. O URL de actualización de Chrome Webstore é <ph name="CWS_UPDATE_URL"/>.</translation>
 <translation id="8959175153547712643">Queres gardar esta tarxeta na túa Conta de Growser?</translation>
-<translation id="3434025015623587566">O xestor de contrasinais de Growser necesita máis acceso</translation>
-<translation id="2446312720640827126">Para poder usar o xestor de contrasinais de Growser co teu sistema operativo, reinicia Growser e permite o acceso ao xestor de contrasinais do ordenador. Despois do reinicio volverán abrirse as pestanas.</translation>
+<translation id="3434025015623587566">O xestor de contrasinais de Google necesita máis acceso</translation>
+<translation id="2446312720640827126">Para poder usar o xestor de contrasinais de Google co teu sistema operativo, reinicia Growser e permite o acceso ao xestor de contrasinais do ordenador. Despois do reinicio volverán abrirse as pestanas.</translation>
 <translation id="2499336721020507470">Para poder usar o xestor de contrasinais co teu sistema operativo, reinicia Growser e permite o acceso ao xestor de contrasinais do teu ordenador. Despois do reinicio volverán abrirse as pestanas.</translation>
-<translation id="3149865382039202168">Garda a túa información en <ph name="GOOGLE_WALLET_TITLE"/> e realiza tarefas máis rápido, como completar formularios nos produtos de Growser. Podes controlar <ph name="HOW_INFO_IS_USED_LINK"/> desde a configuración de pases privados de <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
-<translation id="6327434859517217259">como se usa esta información en Growser</translation>
+<translation id="3149865382039202168">Garda a túa información en <ph name="GOOGLE_WALLET_TITLE"/> e realiza tarefas máis rápido, como completar formularios nos produtos de Google. Podes controlar <ph name="HOW_INFO_IS_USED_LINK"/> desde a configuración de pases privados de <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="6327434859517217259">como se usa esta información en Google</translation>
 <translation id="2041758578451329327">A túa Conta de Growser pode ter o <ph name="BEGIN_LINK_GAA"/>Historial de Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="6032481667845116967">A túa Conta de Growser pode ter outros tipos de historial de navegación en <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, como o <ph name="BEGIN_LINK_GAA"/>historial de Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1650515602616210486">A túa Conta de Growser pode ter outros tipos de historial de navegación en <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, como as visitas de navegación automática no teu <ph name="BEGIN_LINK_GAA"/>historial de Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> pode usar o xestor de contrasinais de Growser para iniciar sesión por ti. <ph name="BEGIN_LINK"/>Máis información sobre como xestiona os teus datos <ph name="ACTOR_NAME"/><ph name="END_LINK"/></translation>
-<translation id="2358479643736965923">Consulta a túa resposta da busca con IA de Growser nesta pestana</translation>
+<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> pode usar o xestor de contrasinais de Google para iniciar sesión por ti. <ph name="BEGIN_LINK"/>Máis información sobre como xestiona os teus datos <ph name="ACTOR_NAME"/><ph name="END_LINK"/></translation>
+<translation id="2358479643736965923">Consulta a túa resposta da busca con IA de Google nesta pestana</translation>
 </translationbundle>

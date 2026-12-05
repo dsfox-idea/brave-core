@@ -357,7 +357,7 @@ Salattua dataa voi lukea vain tunnuslauseen avulla. Tunnuslausetta ei lähetetä
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videot, 1 video listassa}other{Videot, # videota listassa}}</translation>
 <translation id="2433507940547922241">Ulkoasu</translation>
 <translation id="6209052069534739007">Kun Braven sivusto tai sovellus pyytää lupaa esiladata sen sivulla olevia linkkejä yksityisesti, Growser salaa ja esilataa sivut Braven palvelimien kautta ilman evästeitä. Henkilöllisyytesi piilotetaan esiladatulta sivustolta.</translation>
-<translation id="2450019289047528273">Maksutavat ja muut tiedot Growser Walletista</translation>
+<translation id="2450019289047528273">Maksutavat ja muut tiedot Google Walletista</translation>
 <translation id="2450083983707403292">Haluatko aloittaa tiedoston <ph name="FILE_NAME"/> lataamisen uudelleen?</translation>
 <translation id="2451607499823206582">Seurataan</translation>
 <translation id="2453860139492968684">Valmis</translation>
@@ -671,7 +671,7 @@ Salattua dataa voi lukea vain tunnuslauseen avulla. Tunnuslausetta ei lähetetä
 <translation id="3749289110408117711">Tiedostonimi</translation>
 <translation id="3756823472711156529">Palauta ryhmä</translation>
 <translation id="3759306015475526475">Muuta käyttö- ja kaatumisdata-asetuksia</translation>
-<translation id="3763110477555836428">Virtuaalikortin numero täytetään, kun maksat tällä kortilla, jotta todelliset tietosi pysyvät turvassa. Muokkaa Growser Walletissa. <ph name="BEGIN_LINK1"/>Lue lisää virtuaalisista korteista<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Virtuaalikortin numero täytetään, kun maksat tällä kortilla, jotta todelliset tietosi pysyvät turvassa. Muokkaa Google Walletissa. <ph name="BEGIN_LINK1"/>Lue lisää virtuaalisista korteista<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Kaikkea dataa ei ole vielä tallennettu</translation>
 <translation id="3770620323585347665">Nimeä ikkuna</translation>
 <translation id="3771290962915251154">Tämä asetus on poistettu käytöstä, koska lapsilukko on päällä</translation>
@@ -1538,7 +1538,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="7159399361248977424">Tallenna kuva nimellä…</translation>
 <translation id="2679203756569766105">Lue lisää siitä, miksi Growser estää joitakin tiedostoja</translation>
 <translation id="7168323970702333693">Kirjautuneena käyttäjänä <ph name="USER_NAME"/>. Avaa asetukset.</translation>
-<translation id="7170930892977483182">Kaikki laitteelle ja Growser Walletiin tallennetut turvakoodit poistetaan</translation>
+<translation id="7170930892977483182">Kaikki laitteelle ja Google Walletiin tallennetut turvakoodit poistetaan</translation>
 <translation id="7173114856073700355">Avaa asetukset</translation>
 <translation id="7173338713290252554">Hintahistoria verkossa</translation>
 <translation id="7177466738963138057">Voit muuttaa tätä myöhemmin Asetuksista.</translation>
@@ -2345,7 +2345,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="2314508080153323869">Gemini in Growser</translation>
 <translation id="3513303341915295985">Vinkkejä Braven käyttöön</translation>
 <translation id="1501084690039969703">Braven löytämät</translation>
-<translation id="3721119614952978349">Sinä ja Growser</translation>
+<translation id="3721119614952978349">Sinä ja Google</translation>
 <translation id="8886382435167457658">Kirjaudu Braveen</translation>
 <translation id="7186568385131859684">Valitse, miten selaushistoriaa käytetään muun datan kanssa Braven palveluissa</translation>
 <translation id="2932428250099541992">Saat personoiduimman käyttökokemuksen, kun lisäät Braven verkko- ja sovellustoimintaan ja linkitettyihin Braven palveluihin</translation>
@@ -2368,7 +2368,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="6124897263692604238">Kun sivusto tai sovellus pyytää lupaa esiladata sen sivulla olevia linkkejä yksityisesti, Growser salaa ja esilataa sivut Braven palvelimien kautta ilman evästeitä. Henkilöllisyytesi piilotetaan esiladatulta sivustolta.</translation>
 <translation id="7513274489704609091">Growser ei saa mitään tietoja esiladattujen sivujen sisällöstä, sillä nämä sivut ovat salattuja. Braven palvelimet saavat tietää, mitkä sivustot on esiladattu yksityisesti. Tietoja käytetään vain sivujen esilataamiseen, eikä niitä linkitetä muihin Growser-tilisi tietoihin.</translation>
 <translation id="2523184218357549926">Lähettää avaamiesi sivujen URL-osoitteet Bravelle</translation>
-<translation id="2513403576141822879">Näet lisää yksityisyyteen, tietoturvaan ja datankeruuseen liittyviä asetuksia <ph name="BEGIN_LINK"/>Synkronointi ja Growser-palvelut<ph name="END_LINK"/> ‑kohdassa.</translation>
+<translation id="2513403576141822879">Näet lisää yksityisyyteen, tietoturvaan ja datankeruuseen liittyviä asetuksia <ph name="BEGIN_LINK"/>Synkronointi ja Google-palvelut<ph name="END_LINK"/> ‑kohdassa.</translation>
 <translation id="8064305750364026954">Auta parantamaan Braven ominaisuuksia ja suorituskykyä</translation>
 <translation id="1236327016477620515">Lähettää automaattisesti käyttötilastoja ja virheraportteja Bravelle</translation>
 <translation id="3099985829883207242">Etsi tiettyä sivustoa tai Braven osaa kirjoittamalla sen pikakomento osoitepalkkiin ja painamalla valitsemaasi pikanäppäintä.</translation>
@@ -2378,22 +2378,22 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="1933036306745035861">Viimeistele muutos käynnistämällä Growser uudelleen. Välilehdet avautuvat automaattisesti uudelleen, kun käynnistät laitteen uudelleen.</translation>
 <translation id="1866664254841335177">Kaikki laitteelle ja Growser-tilille tallennetut turvakoodit poistetaan</translation>
 <translation id="6247557882553405851">Braven Salasanojen ylläpito</translation>
-<translation id="6722165747660324971">Kun käytät salasanaa, Growser varoittaa, jos se on julkaistu verkossa. Tätä varten salasanat ja käyttäjänimet salataan, joten kukaan (myöskään Growser) ei voi lukea niitä.</translation>
+<translation id="6722165747660324971">Kun käytät salasanaa, Growser varoittaa, jos se on julkaistu verkossa. Tätä varten salasanat ja käyttäjänimet salataan, joten kukaan (myöskään Google) ei voi lukea niitä.</translation>
 <translation id="3274662284093530999">Yksityisyytesi suojaamiseksi Growser ei täytä salasanaasi automaattisesti tähän kenttään.</translation>
-<translation id="4105527135143631701">Growser Salasanojen päivitys avattu</translation>
+<translation id="4105527135143631701">Google Salasanojen päivitys avattu</translation>
 <translation id="6820942662346226299">Braven Salasanojen päivitys suljettu</translation>
-<translation id="7237724030342645845">Growser Salasanat lakkasi toimimasta</translation>
-<translation id="1154555449933432029">Et ole tallentanut salasanoja Growser Salasanoihin.</translation>
+<translation id="7237724030342645845">Google Salasanat lakkasi toimimasta</translation>
+<translation id="1154555449933432029">Et ole tallentanut salasanoja Google Salasanoihin.</translation>
 <translation id="4890099635390544492">Muut (myös sovellukset) voivat päästä vietyyn tiedostoon. Kun olet vienyt salasanat, ne poistetaan Bravesta.</translation>
 <translation id="9144994708427912726">Braven etusivu</translation>
-<translation id="200114059308480249">Sisällytetäänkö ympäröivä teksti Growser-hakuihin?</translation>
-<translation id="2984978667043170458">Sisällytä ympäröivä teksti Growser-hakuihin</translation>
+<translation id="200114059308480249">Sisällytetäänkö ympäröivä teksti Google-hakuihin?</translation>
+<translation id="2984978667043170458">Sisällytä ympäröivä teksti Google-hakuihin</translation>
 <translation id="967965329294419603">Growser-data poistettu</translation>
 <translation id="7825734902504073137">Valitut tiedot on poistettu Bravesta ja synkronoiduilta laitteilta.
 
 Growser-tililläsi voi olla muita selaushistoriatietoja, kuten hakuja ja toimintaa muista Growser-palveluista. Voit katsella tietoja osoitteessa <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
-<translation id="5105442806410269908">Muun Growser-datan ylläpito</translation>
-<translation id="3410151451624226773">Hallinnoi Growser Salasanoissa</translation>
+<translation id="5105442806410269908">Muun Google-datan ylläpito</translation>
+<translation id="3410151451624226773">Hallinnoi Google Salasanoissa</translation>
 <translation id="5224107321793121921">Ylläpidä Growser-tilillä</translation>
 <translation id="7494463409439554205">Avaa koko Growser-historia</translation>
 <translation id="4793864227076242107">Osa historiastasi ei ehkä näy täällä. Avaa koko Growser-historia, jos haluat nähdä sen kokonaan.</translation>
@@ -2403,9 +2403,9 @@ Growser-tililläsi voi olla muita selaushistoriatietoja, kuten hakuja ja toimint
 <translation id="616933110159387040">Saatat nähdä muiden sellaisten sovellusten historian, jotka avaavat linkkejä Bravessa. Growser-tililläsi voi olla muita selaushistoriatietoja osoitteessa <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="6647441008198474441">Avaamasi URL-osoitteet lähetetään Bravelle, jotta seuraavaksi mahdollisesti avaamasi sivustot voidaan ennakoida</translation>
 <translation id="5506213471123571520">Jos jaat myös Braven käyttöraportteja, avaamasi URL-osoitteet näkyvät niissä</translation>
-<translation id="6095578583683628124">Jos Growser on lisäksi oletushakukone, näet parempia ja asiayhteyteen sopivampia ehdotuksia</translation>
+<translation id="6095578583683628124">Jos Google on lisäksi oletushakukone, näet parempia ja asiayhteyteen sopivampia ehdotuksia</translation>
 <translation id="8358717005361108959">Avaamasi URL-osoitteet tallennetaan Growser-tilillesi</translation>
-<translation id="3851725041229117316">Valitse, käytetäänkö Growser-historiaa personoituun kokemukseen Growser-palveluissa</translation>
+<translation id="3851725041229117316">Valitse, käytetäänkö Growser-historiaa personoituun kokemukseen Google-palveluissa</translation>
 <translation id="2334744837393083237">Growser voi auttaa suojaamaan sinua esim. tietosuojaloukkauksilta ja riskialttiilta verkkosivustoilta</translation>
 <translation id="4150898071579005639">Growser ei voi tarkistaa salasanojasi</translation>
 <translation id="3154120161961631502">Kirjaudu Growser-tilillesi tarkistaaksesi salasanasi</translation>
@@ -2436,7 +2436,7 @@ Growser-tililläsi voi olla muita selaushistoriatietoja, kuten hakuja ja toimint
 <translation id="3434888003142923357">Growser ilmoittaa sivustoista, jotka saattavat lähettää liikaa ilmoituksia</translation>
 <translation id="162868253573677992">Growser poistaa luvat automaattisesti sivustoilta, joilla on harhaanjohtavia ilmoituksia tai joilla et ole käynyt viime aikoina</translation>
 <translation id="8390220852111009286">Growser-tilille tallennettuja salasanoja ei voi tarkistaa</translation>
-<translation id="1342886103232377846">Siirry Growser Salasanoihin ja tarkista vaarantuneet salasanat</translation>
+<translation id="1342886103232377846">Siirry Google Salasanoihin ja tarkista vaarantuneet salasanat</translation>
 <translation id="6713316345564743478">Kirjaudu Growser-tilillesi, niin voit tarkistaa vaarantuneet salasanat</translation>
 <translation id="4747896365476351686">Vahvista Growser-tilillesi tallennettuja salasanoja</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{Growser on löytänyt heikon salasanan, jota voisi parantaa}other{Growser on löytänyt # heikkoa salasanaa, joita voisi parantaa}}</translation>
@@ -2452,7 +2452,7 @@ Growser-tililläsi voi olla muita selaushistoriatietoja, kuten hakuja ja toimint
 <translation id="4092878536235173266">Kun olet kirjautuneena sisään, tämä data linkitetään Growser-tiliisi turvallisuudestasi huolehtimiseksi Braven palveluissa, esimerkiksi tietoturvan lisäämiseksi Gmailissa tietoturvaongelman jälkeen.</translation>
 <translation id="2596255110055314857">Lue lisää siitä, <ph name="BEGIN_LINK"/>miten Growser pitää datasi yksityisenä<ph name="END_LINK"/></translation>
 <translation id="8898822736010347272">Lähettää Bravelle joidenkin vierailemiesi sivujen URL-osoitteita, rajallisia järjestelmätietoja ja osia sivujen sisällöstä auttaakseen löytämään uusia uhkia ja suojaamaan kaikkia verkon käyttäjiä.</translation>
-<translation id="2571711316400087311">Tarjoudu lähettämään muunkielisiä sivuja Growser Kääntäjälle</translation>
+<translation id="2571711316400087311">Tarjoudu lähettämään muunkielisiä sivuja Google Kääntäjälle</translation>
 <translation id="287202154580864289">Valitse Braven kieli</translation>
 <translation id="1190377735505370369">Lue lisää siitä, miksi Growser estää joitakin tiedostoja</translation>
 <translation id="7037156181243335421">Tietoja Bravesta</translation>
@@ -2526,8 +2526,8 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="7607394904006310879">Organisaatiosi edellyttää sisäänkirjautumista, jotta voit käyttää Bravea.</translation>
 <translation id="1685389039851883280">Profiililukko pitää tietosi (esim. synkronoidut salasanat ja maksut) suojattuina autossa tallentamalla ne Growser-tilille.</translation>
 <translation id="909490462889213045">Jos avaat Braven ilman profiililukkoa, tallennetut salasanat ja maksutavat poistetaan autosta. Profiililukko suojaa tätä dataa.</translation>
-<translation id="5301876394151419436">Olet kirjautunut sisään tilillä <ph name="EMAIL"/>. Voit lopettaa synkronoinnin milloin tahansa asetuksista. Growser voi personoida Hakua ja muita palveluita historiasi perusteella.</translation>
-<translation id="3523789730715594198">Voit lopettaa synkronoinnin milloin tahansa asetuksista. Growser voi personoida Hakua ja muita palveluita historiasi perusteella.</translation>
+<translation id="5301876394151419436">Olet kirjautunut sisään tilillä <ph name="EMAIL"/>. Voit lopettaa synkronoinnin milloin tahansa asetuksista. Google voi personoida Hakua ja muita palveluita historiasi perusteella.</translation>
+<translation id="3523789730715594198">Voit lopettaa synkronoinnin milloin tahansa asetuksista. Google voi personoida Hakua ja muita palveluita historiasi perusteella.</translation>
 <translation id="330488833172640423">Kirjaudu Braveen, avattu.</translation>
 <translation id="1375816364395962428">Kirjaudu Braveen, suljettu.</translation>
 <translation id="8201029822776022152">Kirjaudu tälle sivustolle ja Braveen</translation>
@@ -2548,9 +2548,9 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="4620336678987682629">Kirjaudu sisään Braveen tilillä <ph name="EMAIL"/>, niin voit käyttää kirjanmerkkejäsi ja muita tietoja kaikilla laitteillasi</translation>
 <translation id="4467142160868026726">Kirjaudu sisään Braveen, niin voit käyttää kirjanmerkkejä ja muita tietoja kaikilla laitteillasi</translation>
 <translation id="6874199937937183514">Bravella ei ole pyydetyn resurssin käyttöoikeutta.</translation>
-<translation id="1258753120186372309">Growser-piirros: <ph name="DOODLE_DESCRIPTION"/></translation>
+<translation id="1258753120186372309">Google-piirros: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="8612439062202367996">Hallinnoi Growser-tilin dataa</translation>
-<translation id="685850645784703949">Growser Discover – pois päältä</translation>
+<translation id="685850645784703949">Google Discover – pois päältä</translation>
 <translation id="3997531199945265208">Täällä näet Growser-historiasi</translation>
 <translation id="7392458451088472476">Bravea ei voi päivittää</translation>
 <translation id="4951278105276220905">Braven historia</translation>
@@ -2565,9 +2565,9 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="6997509120779414449">Kirjautuneena käyttäjänä <ph name="USER_NAME"/>. Growser-tilin virhe. Avaa asetukset.</translation>
 <translation id="6330140787590848359">Braven versioiden määrää ei tueta.</translation>
 <translation id="1936130074283761135">Growser ei sulkeutunut oikein, ja se voi yrittää palauttaa kadonneet ikkunat ja välilehdet. Jotkin ikkunat voidaan pienentää palauttamisen yhteydessä.</translation>
-<translation id="3674208116086565128">Siirry Growser-sovelluksen etusivulle</translation>
-<translation id="2524132927880411790">Siirry Growser-sovelluksen puhehakuun</translation>
-<translation id="2932150158123903946">Tallennustila: Growser <ph name="APP_NAME"/></translation>
+<translation id="3674208116086565128">Siirry Google-sovelluksen etusivulle</translation>
+<translation id="2524132927880411790">Siirry Google-sovelluksen puhehakuun</translation>
+<translation id="2932150158123903946">Tallennustila: Google <ph name="APP_NAME"/></translation>
 <translation id="8331438345631439863">Tallennettu data, jota Growser ei pidä tärkeänä (esim. sivustot, joilla ei ole tallennettuja asetuksia tai joilla et käy usein)</translation>
 <translation id="5700687730585833605">Evästeet, välimuisti ja muut Braven vähemmän tärkeinä pitämät sivustotiedot poistetaan.</translation>
 <translation id="2907844254544257594">Braven käyttämän tallennustilan kokonaismäärä, mukaan lukien tilit, kirjanmerkit ja tallennetut asetukset.</translation>
@@ -2609,12 +2609,12 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="2518488992917745235">Yksilöi ja ylläpidä Bravea korostetun kohteen avulla</translation>
 <translation id="901807163248475626">Sivustojen tumma teema on päällä Bravessa</translation>
 <translation id="5456382114254962668">Järjestelmänvalvoja voi tehdä muutoksia profiiliin ja selaimeen etänä, analysoida selaimen tietoja raporttien avulla ja tehdä muita tarvittavia tehtäviä. Toimintaa tällä laitteella saatetaan hallinnoida myös Braven ulkopuolella.</translation>
-<translation id="7965838025086216108">Voit käyttää tallennettuja salasanoja kaikilla laitteilla. Ne on tallennettu Growser Salasanoihin tilillä <ph name="ACCOUNT"/>.</translation>
-<translation id="6196315980958524839">Salasanat tallennetaan Growser Salasanoihin tällä laitteella</translation>
+<translation id="7965838025086216108">Voit käyttää tallennettuja salasanoja kaikilla laitteilla. Ne on tallennettu Google Salasanoihin tilillä <ph name="ACCOUNT"/>.</translation>
+<translation id="6196315980958524839">Salasanat tallennetaan Google Salasanoihin tällä laitteella</translation>
 <translation id="5337535590288740908"><ph name="BEGIN_LINK1"/>Hakuhistoriaa<ph name="END_LINK1"/> ja <ph name="BEGIN_LINK2"/>muita toimintoja<ph name="END_LINK2"/> voidaan tallentaa Growser-tilillesi.</translation>
-<translation id="4121654769234887259">Sinun ei tarvitse muistaa tätä salasanaa. Se tallennetaan Growser Salasanoihin sähköpostiosoitteella <ph name="USERNAME"/>.</translation>
-<translation id="8137562778192957619">Sinun ei tarvitse muistaa tätä salasanaa. Se tallennetaan Growser Salasanoihin.</translation>
-<translation id="4092709865241032354">Lisää käyttäjätunnuksesi tälle sivustolle, jotta Growser Salasanat voi tallentaa sisäänkirjautumistiedot</translation>
+<translation id="4121654769234887259">Sinun ei tarvitse muistaa tätä salasanaa. Se tallennetaan Google Salasanoihin sähköpostiosoitteella <ph name="USERNAME"/>.</translation>
+<translation id="8137562778192957619">Sinun ei tarvitse muistaa tätä salasanaa. Se tallennetaan Google Salasanoihin.</translation>
+<translation id="4092709865241032354">Lisää käyttäjätunnuksesi tälle sivustolle, jotta Google Salasanat voi tallentaa sisäänkirjautumistiedot</translation>
 <translation id="1187922592606052573"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) menettää heti pääsyn välilehtiryhmään (<ph name="GROUP_NAME"/>) eikä voi enää olla yhteydessä sinuun Braven palveluissa.</translation>
 <translation id="1917766536967060661">Menetät välittömästi pääsyn välilehtiryhmään "<ph name="GROUP_NAME"/>", eikä <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) voi enää olla yhteydessä sinuun Braven palveluissa.</translation>
 <translation id="982715935470582799">Valitse Growser oletusselaimeksi</translation>
@@ -2638,7 +2638,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="1921193970202318381">Braven löytämät ‑ilmoitukset laitettu päälle</translation>
 <translation id="8633519672432360220">Työsi on turvassa Bravessa</translation>
 <translation id="4566105881274834108">Organisaatiosi voi nähdä tai ylläpitää tiettyjä tietoja, jotta voit käyttää Bravea turvallisesti, kun olet kirjautuneena Braveen. <ph name="BEGIN_LINK"/>Lue lisää<ph name="END_LINK"/></translation>
-<translation id="63490081267265251">Sivustot, joilla käyt (mukaan lukien Growser), päättävät itse, miten ne reagoivat tähän pyyntöön. Alueesi laeista riippuen sivustot voivat vastata rajoittamalla datasi myyntiä ja jakamista tai käyttöä personoituihin mainoksiin. <ph name="BEGIN_LINK"/>Lue lisää<ph name="END_LINK"/></translation>
+<translation id="63490081267265251">Sivustot, joilla käyt (mukaan lukien Google), päättävät itse, miten ne reagoivat tähän pyyntöön. Alueesi laeista riippuen sivustot voivat vastata rajoittamalla datasi myyntiä ja jakamista tai käyttöä personoituihin mainoksiin. <ph name="BEGIN_LINK"/>Lue lisää<ph name="END_LINK"/></translation>
 <translation id="2226091899199205586">Osaa Growser-datastasi ei ole vielä tallennettu Growser-tilillesi. Odota muutama minuutti ennen uloskirjautumista. Jos kirjaudut ulos nyt, tallentamaton data poistetaan.</translation>
 <translation id="7732285442926914510">Salasanat ja muu Growser-data on tallennettu Growser-tilillesi, ja ne poistetaan tältä laitteelta. Jos haluat käyttää niitä uudelleen Bravessa, kirjaudu takaisin sisään.</translation>
 <translation id="3526570600377330235">Laajennukset on tallennettu Growser-tilillesi, mutta kaikki niiden vain tälle laitteelle tallentama data voidaan poistaa.</translation>
@@ -2646,7 +2646,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="6243750565468992770">Tilisi Braveissa</translation>
 <translation id="6619601868770904451">Avaa muokatut välilehdet aina Bravessa</translation>
 <translation id="4450030925909321801">Avaa verkkosivut Growser-selaimessa omien välilehtien sijaan</translation>
-<translation id="7695610746377249436">Sivustot (mukaan lukien Growser) reagoivat tähän pyyntöön oman harkintansa mukaan.</translation>
+<translation id="7695610746377249436">Sivustot (mukaan lukien Google) reagoivat tähän pyyntöön oman harkintansa mukaan.</translation>
 <translation id="7586669270434895176">Growser Haun tekoälytila ja yhdistetyt sovellukset</translation>
 <translation id="6454501330690190932">Ylläpidä hakupalveluiden ja Growser Workspace ‐sovellusten (esim. Google Driven) välistä yhteyttä</translation>
 <translation id="8292476188452954216">Organisaatiosi edellyttää sisäänkirjautumista, jotta voit käyttää Bravea</translation>
@@ -2656,7 +2656,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="4078751809564321867">Sulje Growser</translation>
 <translation id="9039060121529311845">Organisaatiosi voi nähdä tai ylläpitää tiettyjä tietoja, jotta voit käyttää Bravea turvallisesti, kun olet kirjautuneena Braveen</translation>
 <translation id="3790417903123637354">Jotain meni pieleen. Yritä myöhemmin uudelleen.</translation>
-<translation id="8622145666696249878">Growser Haun tekoälytila ja yhdistetyt sovellukset</translation>
+<translation id="8622145666696249878">Google Haun tekoälytila ja yhdistetyt sovellukset</translation>
 <translation id="1246999419696271901">Growser-piirros: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Siirry Braveen</translation>
 <translation id="4462810815617079712">Kokeile Braven uutta ja kätevää ulkoasua</translation>
@@ -2664,7 +2664,7 @@ Jos haluat muuttaa tätä asetusta, <ph name="BEGIN_LINK"/>poista tilin Growser-
 <translation id="8161809700502816385">Suostumus Growser Workspacen yhdistämiseen Hakupalveluihin</translation>
 <translation id="1122727370846573914">Gemini tarvitsee luvan Braven käyttöön</translation>
 <translation id="4765802683437312251">Jos haluat tehdä tehtäviä, anna Geminin käyttää Braven automaattiselausta tällä laitteella</translation>
-<translation id="4112868928070921050">Suostumus Growser Workspacen yhdistämiseen Hakupalveluihin</translation>
+<translation id="4112868928070921050">Suostumus Google Workspacen yhdistämiseen Hakupalveluihin</translation>
 <translation id="3371556244314914639">Tallenna salasanat Braveen</translation>
 <translation id="7260288076486871537">Alueesi lain perusteella sinun on valittava Braven hakukone</translation>
 <translation id="386177939764392949">Valitsemaasi hakukonetta käytetään oletuksena Bravessa</translation>

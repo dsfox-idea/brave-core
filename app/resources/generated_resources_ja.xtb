@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 個のタブ}other{<ph name="GROUP_TITLE"/> - # 個のタブ}}</translation>
 <translation id="1082214733466244292">このデバイスの一部の機能は、管理者によってブロックされています</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> が Growser 設定を元のデフォルトに戻すことを求めています。これにより、ホームページ、新しいタブの画面、検索エンジンがリセットされ、拡張機能が無効となり、すべてのタブの固定が解除されます。また、その他の一時的なキャッシュ データ（Cookie、コンテンツ データ、サイトデータなど）も消去されます。</translation>
-<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="1082725763867769612">オフライン ファイル</translation>
 <translation id="1083050113196701330">アップデートの確認が正常に完了しました。アップデートはありませんでした</translation>
 <translation id="7867676784813107552">Growser パネル</translation>
@@ -120,7 +120,7 @@
 <translation id="1085064499066015002">すべてのサイトで常に許可</translation>
 <translation id="1085340215550339505">適切なタイミングでパスワードの変更を提案できるように、アクセスしたページのコンテンツと URL がクラウドのプライベート スペースで処理される場合があります</translation>
 <translation id="1085558727130096638"><ph name="OWNER_FIRST_NAME"/> さんと他 <ph name="NUM_OTHER_MEMBERS"/> 人のタブグループに参加</translation>
-<translation id="1086486568852410168">Growser レンズで検索</translation>
+<translation id="1086486568852410168">Google レンズで検索</translation>
 <translation id="1090126737595388931">実行中のバックグラウンド アプリはありません</translation>
 <translation id="109038914521989341">このデータをコピーする理由を入力してください。</translation>
 <translation id="1090541560108055381">ペア設定を行う前に、両方のデバイスでコードが一致しているか確認してください</translation>
@@ -143,7 +143,7 @@
 <translation id="1109482864356262001">モーション センサーまたは光センサーを必要とする機能は動作しなくなります</translation>
 <translation id="1110155001042129815">待機</translation>
 <translation id="111168944932507021">タブグループにフォーカス</translation>
-<translation id="1112227834592480032">Growser レンズボタンをクリックして問題の上にドラッグします</translation>
+<translation id="1112227834592480032">Google レンズボタンをクリックして問題の上にドラッグします</translation>
 <translation id="1112420131909513020">バックグラウンドのタブで Bluetooth が使用されています</translation>
 <translation id="1112998165730922436">キャストを一時停止しました</translation>
 <translation id="1114102982691049955"><ph name="PRINTER_MANUFACTURER"/> <ph name="PRINTER_MODEL"/>（USB）</translation>
@@ -355,7 +355,7 @@
 <translation id="1282689009629709205">スキル ギャラリー</translation>
 <translation id="1284277788676816155">データの保存を許可しない</translation>
 <translation id="1285320974508926690">このサイトは翻訳しない</translation>
-<translation id="1285484354230578868">Growser ドライブ アカウントでのデータの保存</translation>
+<translation id="1285484354230578868">Google ドライブ アカウントでのデータの保存</translation>
 <translation id="1285625592773741684">現在のデータ使用設定はモバイルデータです</translation>
 <translation id="1285815028662278915">モバイルデータ接続がアクセス ポイントに対応していない可能性があります。<ph name="BEGIN_LINK_LEARN_MORE"/>詳細<ph name="END_LINK_LEARN_MORE"/></translation>
 <translation id="1286901453440314450">信頼できない証明書</translation>
@@ -1223,7 +1223,7 @@
 <translation id="2061366302742593739">表示するものがありません</translation>
 <translation id="3767686227734654975">一般に報告されているデータ侵害でパスワードが検出された場合、Growser パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。<ph name="BEGIN_LINK"/>自動パスワード変更の詳細<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">すべてのウィンドウを閉じるときにデータを削除します。データは表示しているサイトと同じように扱われます</translation>
-<translation id="2067778293100584091"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>やポイントカード、ID、特典などの<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="2067778293100584091"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>やポイントカード、ID、特典などの<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="2068581968816126410">複数のデバイスで同じブックマークを使用</translation>
 <translation id="2069020119963193894">サイズ(&amp;S)</translation>
 <translation id="2071393345806050157">ローカルのログ ファイルがありません。</translation>
@@ -1318,7 +1318,7 @@
 <translation id="2145688286532368277">このサイトでは JavaScript の最適化がオフになっています。</translation>
 <translation id="2145917706968602070">スマートフォンが近くにあってロックが解除され、Bluetooth と Wi−Fi がオンになっていることを確認してください</translation>
 <translation id="2146263598007866206">時間節約のために、関連する複数のファイルをまとめて自動的にダウンロードするサイトもあります</translation>
-<translation id="2147402320887035428">このファイルはマルウェアの可能性があります。<ph name="LINE_BREAK"/>Growser セーフ ブラウジングで、このファイルの安全性を確認しています。通常、スキャンには数秒かかります。</translation>
+<translation id="2147402320887035428">このファイルはマルウェアの可能性があります。<ph name="LINE_BREAK"/>Google セーフ ブラウジングで、このファイルの安全性を確認しています。通常、スキャンには数秒かかります。</translation>
 <translation id="2147584561902725329">前回の定期タスクの実行:</translation>
 <translation id="2148219725039824548">共有フォルダのマウントエラー。指定された共有フォルダがネットワークで見つかりませんでした。</translation>
 <translation id="2148248734299717598">左のビューを閉じる</translation>
@@ -1359,7 +1359,7 @@
 <translation id="2184272387334793084">ログインすると、保存済みのパスワードなどをすべてのデバイスで使用できるようになります</translation>
 <translation id="8098574385249290065">サイトで音声が再生される可能性がある場合、Growser で自動的に許可またはブロックする（推奨）</translation>
 <translation id="2184754597051264978">Gemini で <ph name="URL"/> にログインできなくなります</translation>
-<translation id="2186206192313702726">Growser レンズ</translation>
+<translation id="2186206192313702726">Google レンズ</translation>
 <translation id="2186539124645132614">Gemini との新しいチャットを開始</translation>
 <translation id="2187675480456493911">アカウントの他のデバイスと同期しています。他のユーザーが変更した設定は同期されません。<ph name="LINK_BEGIN"/>詳細<ph name="LINK_END"/></translation>
 <translation id="2187906491731510095">拡張機能が更新されました</translation>
@@ -2161,7 +2161,7 @@
 <translation id="2873956234023215251">アプリをインストールできません。エラーが発生しました。</translation>
 <translation id="2874939134665556319">前のトラック</translation>
 <translation id="4156865452842056672">（Growser エラーページ）</translation>
-<translation id="2876369937070532032">セキュリティ上のリスクがある場合に、アクセスした一部のページの URL が Growser に送信されます</translation>
+<translation id="2876369937070532032">セキュリティ上のリスクがある場合に、アクセスした一部のページの URL が Google に送信されます</translation>
 <translation id="2876484123356705658">期間を選択します</translation>
 <translation id="2876556152483133018">サイト内検索</translation>
 <translation id="2877467134191447552">ウェブサイトとアプリへのアクセスに使用するアカウントを追加できます。</translation>
@@ -2254,7 +2254,7 @@
 <translation id="2956070239128776395">セクションがグループにネストされています: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">Gemini からの予期しない結果</translation>
 <translation id="2958721676848865875">拡張機能のパッケージ化に関する警告</translation>
-<translation id="2959474507964749987">この暗号化されたファイルはウイルスやマルウェアの可能性があります。<ph name="LINE_BREAK"/>危険かどうかを確認するには、ファイルとパスワードを Growser セーフ ブラウジングに送信できます。通常、スキャンには数秒かかります。<ph name="LINE_BREAK"/>スキャンするには、ファイルのパスワードを追加してください。</translation>
+<translation id="2959474507964749987">この暗号化されたファイルはウイルスやマルウェアの可能性があります。<ph name="LINE_BREAK"/>危険かどうかを確認するには、ファイルとパスワードを Google セーフ ブラウジングに送信できます。通常、スキャンには数秒かかります。<ph name="LINE_BREAK"/>スキャンするには、ファイルのパスワードを追加してください。</translation>
 <translation id="2961040541145689181">新しいチャット</translation>
 <translation id="2961695502793809356">クリックすると次に進みます。押したまま待つと履歴が表示されます。</translation>
 <translation id="29618148602069201">主題</translation>
@@ -2362,7 +2362,7 @@
 <translation id="3037193115779933814">文字と数字</translation>
 <translation id="3038612606416062604">プリンタを手動で追加</translation>
 <translation id="303955801043931176">タブを閉じました</translation>
-<translation id="3040435070100611531">Growser ウォレットのパス</translation>
+<translation id="3040435070100611531">Google ウォレットのパス</translation>
 <translation id="304169924727249890"><ph name="OWNER_FIRST_NAME"/> さんのタブグループに参加</translation>
 <translation id="3042097545107738107">充電の最適化戦略を変更します。</translation>
 <translation id="3043016484125065343">ブックマークを表示するにはログインしてください</translation>
@@ -3155,7 +3155,7 @@
 <translation id="3708684582558000260">閉じたサイトにデータの送受信の完了を許可しない</translation>
 <translation id="3709244229496787112">ダウンロードの完了前に、ブラウザがシャットダウンされました。</translation>
 <translation id="3709564015493363298">削除, 削除する, セキュリティ, プライバシー, クリーンアップ, ストレージ, リセット, キャッシュ, 遅い, 速度</translation>
-<translation id="3710438437470197252">Growser ドライブで詳細を見る</translation>
+<translation id="3710438437470197252">Google ドライブで詳細を見る</translation>
 <translation id="3710501561113687889">続行すると、<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE"/> からこのサイトに <ph name="FIELDS_STRING"/> が共有されます。</translation>
 <translation id="3711931198657368127">貼り付けて <ph name="URL"/> に移動</translation>
 <translation id="3711945201266135623">プリント サーバーで <ph name="NUM_PRINTERS"/> 個のプリンタが見つかりました</translation>
@@ -4040,7 +4040,7 @@
 <translation id="4481467543947557978">Service Worker</translation>
 <translation id="4482990632723642375">最近閉じたタブ</translation>
 <translation id="4486333480498805415">位置情報の精度</translation>
-<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>や<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>や<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="4488257340342212116">カメラの使用を許可するサイト</translation>
 <translation id="4490798467014431984">拡張機能はこのサイトで許可されていません</translation>
 <translation id="3966104135245031874">Growser アカウントで同期パスワードを暗号化する</translation>
@@ -4415,7 +4415,7 @@
 <translation id="4814114628197290459">IBAN の削除</translation>
 <translation id="4814378367953456825">このフィンガープリントの名前を入力してください</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{1 個のブックマークが削除されました}other{{COUNT} 個のブックマークが削除されました}}</translation>
-<translation id="481689174647911539">このファイルはウイルスや不正なソフトウェアの可能性があります。<ph name="LINE_BREAK"/>Growser セーフ ブラウジングに送信して、安全でないかどうかを確認できます。通常、スキャンには数秒かかります。</translation>
+<translation id="481689174647911539">このファイルはウイルスや不正なソフトウェアの可能性があります。<ph name="LINE_BREAK"/>Google セーフ ブラウジングに送信して、安全でないかどうかを確認できます。通常、スキャンには数秒かかります。</translation>
 <translation id="4818449958253566215">スタート メニューに追加しています</translation>
 <translation id="4819323978093861656">{0,plural, =0{まもなく終了します。}=1{1 秒後に終了します}other{# 秒後に終了します}}</translation>
 <translation id="4819818293886748542">サポートツールのリンクを取得</translation>
@@ -4525,7 +4525,7 @@
 <translation id="4894055916816649664">10 分間のみ</translation>
 <translation id="4895799941222633551">ショートカットを作成(&amp;S)...</translation>
 <translation id="4898913189644355814">サイトが、あなたの使用言語や購入しようとしている商品を保存する場合があります。この情報は、該当のサイトとそのサブドメインで使用されます。</translation>
-<translation id="4899813415889597597">Growser ドライブ アカウントに接続できませんでした</translation>
+<translation id="4899813415889597597">Google ドライブ アカウントに接続できませんでした</translation>
 <translation id="490031510406860025">このサイトでは許可されていません</translation>
 <translation id="4900908761825556116">サイトにデバイスへのウェブアプリのインストールを許可しない</translation>
 <translation id="4901154724271753917">最近閉じたタブを展開する</translation>
@@ -4898,7 +4898,7 @@
 <translation id="5230516054153933099">ウィンドウ</translation>
 <translation id="4179272988780553308">パスワード変更の操作が必要です</translation>
 <translation id="5232607425694431024">ファイルや画像について質問する</translation>
-<translation id="5232714764496316200">Growser レンズで宿題サポート</translation>
+<translation id="5232714764496316200">Google レンズで宿題サポート</translation>
 <translation id="5233231016133573565">プロセス ID</translation>
 <translation id="5233638681132016545">新しいタブ</translation>
 <translation id="5233736638227740678">貼り付け(&amp;P)</translation>
@@ -5045,7 +5045,7 @@
 <translation id="5379140238605961210">マイクへのアクセスを引き続きブロックする</translation>
 <translation id="5382591305415226340">サポートされているリンクを管理</translation>
 <translation id="5384401776498845256">共有を許可する対象</translation>
-<translation id="5386856927586721327"><ph name="LENS_ICON"/> Growser レンズで画面について質問する</translation>
+<translation id="5386856927586721327"><ph name="LENS_ICON"/> Google レンズで画面について質問する</translation>
 <translation id="5387116558048951800"><ph name="CREDENTIAL_TYPE"/> を編集</translation>
 <translation id="538822246583124912">エンタープライズ ポリシーが変更され、ツールバーにテストボタンが追加されました。ボタンをクリックすると、ダイアログを開いてテストを有効にできます。</translation>
 <translation id="5388436023007579456">カメラへのアクセス権を持つアプリとウェブサイト、システム サービスでカメラを使用できます。カメラを使用するには、アプリの再起動やページの更新が必要になることがあります。</translation>
@@ -5180,7 +5180,7 @@
 <translation id="5493455553805432330">削除</translation>
 <translation id="5493792505296048976">画面オン</translation>
 <translation id="5494362494988149300">ダウンロードしたら開く(&amp;D)</translation>
-<translation id="5494439739088303974">Growser レンズを使用して、ページ上のテキストや画像について質問できます</translation>
+<translation id="5494439739088303974">Google レンズを使用して、ページ上のテキストや画像について質問できます</translation>
 <translation id="8279045205539723323">すべてのデバイスでこのパスワードを Growser アカウントに使用するには、本人確認を行ってください</translation>
 <translation id="5494920125229734069">すべて選択</translation>
 <translation id="5495466433285976480">すべてのローカル ユーザー、ファイル、データ、およびその他の設定が次回の再起動後に削除されます。すべてのユーザーは、もう一度ログインする必要があります。</translation>
@@ -5477,7 +5477,7 @@
 <translation id="5784291589716625675">アプリの言語を変更</translation>
 <translation id="7171242884588191792">Growser ファイル ユーティリティ</translation>
 <translation id="5787420647064736989">デバイス名</translation>
-<translation id="5787582109651427233"><ph name="BEGIN_LINK_LOYALTY_CARDS"/>ポイントカード<ph name="END_LINK_LOYALTY_CARDS"/>または Google Pay の<ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>を追加または管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="5787582109651427233"><ph name="BEGIN_LINK_LOYALTY_CARDS"/>ポイントカード<ph name="END_LINK_LOYALTY_CARDS"/>または Google Pay の<ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>を追加または管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="5789581866075720267">このデバイスの <ph name="BRAND"/> にパスワードをインポートするには、CSV ファイルを選択してください。</translation>
 <translation id="5790085346892983794">完了</translation>
 <translation id="5790651917470750848">ポート転送はすでに設定されています</translation>
@@ -5526,9 +5526,9 @@
 <translation id="5828545842856466741">プロファイルを追加...</translation>
 <translation id="5828633471261496623">印刷中...</translation>
 <translation id="5829214552954466783">ユーザー名 <ph name="USER_EMAIL"/> の <ph name="CREDENTIAL_TYPE"/> を共有</translation>
-<translation id="5829544019044013776">Growser ウォレットのお支払い方法の設定</translation>
+<translation id="5829544019044013776">Google ウォレットのお支払い方法の設定</translation>
 <translation id="5830512293931520102">パスワードは暗号化され、誰にも表示されません</translation>
-<translation id="5831217499016131155">Growser ウォレット</translation>
+<translation id="5831217499016131155">Google ウォレット</translation>
 <translation id="583179300286794292"><ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/> としてログインしています</translation>
 <translation id="5831950941058843834"><ph name="SITE_NAME"/> とその下にあるすべてのサイトのサイトデータと権限、およびそのサイトのインストール済みのアプリを削除しますか？</translation>
 <translation id="583281660410589416">不明</translation>
@@ -5957,7 +5957,7 @@
 <translation id="6212752530110374741">リンクをメールで送信</translation>
 <translation id="6213264040363415560">アプリ, デスクトップ, オフライン, 起動, インストール, スタンドアロン</translation>
 <translation id="6214106213498203737">水彩画</translation>
-<translation id="6214157047210274853">Growser ウォレットで編集</translation>
+<translation id="6214157047210274853">Google ウォレットで編集</translation>
 <translation id="621470880408090483">サイトに Bluetooth デバイスへの接続を許可しない</translation>
 <translation id="6215039389782910006">{1,plural, =1{パスワードの安全性を維持するため、1 分間操作を行わないと、<ph name="BRAND"/> がロックされます}other{パスワードの安全性を維持するため、# 分間操作を行わないと、<ph name="BRAND"/> がロックされます}}</translation>
 <translation id="6216239400972191926">不承認のサイトとアプリ</translation>
@@ -6164,7 +6164,7 @@
 <translation id="6395423953133416962"><ph name="BEGIN_LINK1"/>システム情報<ph name="END_LINK1"/>と<ph name="BEGIN_LINK2"/>指標データ<ph name="END_LINK2"/>を送信する</translation>
 <translation id="6398715114293939307">Google Play ストアを削除</translation>
 <translation id="6398765197997659313">全画面表示を終了</translation>
-<translation id="639880411171387127">Growser レンズの選択内容です。Growser レンズの選択内容を削除するには、Enter キーまたは Backspace キーを押します</translation>
+<translation id="639880411171387127">Google レンズの選択内容です。Google レンズの選択内容を削除するには、Enter キーまたは Backspace キーを押します</translation>
 <translation id="6399675241776343019">拒否済み</translation>
 <translation id="6399774419735315745">スパイ</translation>
 <translation id="6400360390396538896"><ph name="ORIGIN"/> では常に許可</translation>
@@ -6603,7 +6603,7 @@
 <translation id="6781284683813954823">Doodle リンク</translation>
 <translation id="6783036716881942511">このデバイスを削除しますか？</translation>
 <translation id="6783667414610055871">Microsoft OneDrive の設定</translation>
-<translation id="678520006562636090"><ph name="DEVICE_TYPE"/> で Growser レンズを試す</translation>
+<translation id="678520006562636090"><ph name="DEVICE_TYPE"/> で Google レンズを試す</translation>
 <translation id="6785594991951195537"><ph name="PASSWORD_DOMAIN"/> を使用する</translation>
 <translation id="6785739405821760313">保存したデスクを表示しています。Tab キーを押して移動できます。</translation>
 <translation id="3970420313383499900"><ph name="FOCUS_TOGGLE_HOTKEY"/> キーで Gemini in Growser を開く</translation>
@@ -6841,7 +6841,7 @@
 <translation id="6978121630131642226">検索エンジン</translation>
 <translation id="6979041727349121225">省エネモード</translation>
 <translation id="6979044105893951891">管理対象のゲスト セッションの開始と終了</translation>
-<translation id="6979158407327259162">Growser ドライブ</translation>
+<translation id="6979158407327259162">Google ドライブ</translation>
 <translation id="6979440798594660689">ミュート（デフォルト）</translation>
 <translation id="6979557074007409812">はい、自分のデータを仕事用とは別に保持します</translation>
 <translation id="6979737339423435258">全期間</translation>
@@ -7206,7 +7206,7 @@
 <translation id="7292147651179697920">保護者の方に [設定] でアクセスを許可してもらってください</translation>
 <translation id="7293774463163321848">検索履歴、Gemini の履歴、パスワードは管理設定で削除できます</translation>
 <translation id="7296503797589217366"><ph name="FOLDER_TITLE"/> フォルダを選択</translation>
-<translation id="7297228218361240128">表示したページ上の情報を Growser ウォレットに保存</translation>
+<translation id="7297228218361240128">表示したページ上の情報を Google ウォレットに保存</translation>
 <translation id="7297726121602187087">暗い緑</translation>
 <translation id="7298195798382681320">推奨</translation>
 <translation id="7299515639584427954">対応リンクを開くデフォルトのアプリを変更しますか？</translation>
@@ -8088,7 +8088,7 @@
 <translation id="804786196054284061">エンドユーザー使用許諾契約</translation>
 <translation id="8048596485169033655">メインノードのアノテーション ファイルをダウンロードしています... <ph name="PERCENT"/>%</translation>
 <translation id="8048977114738515028">デバイスにデスクトップ ショートカットを作成して、このプロファイルに直接アクセスできるようにします</translation>
-<translation id="8049122382261047457">Growser レンズで画像を検索</translation>
+<translation id="8049122382261047457">Google レンズで画像を検索</translation>
 <translation id="8050038245906040378">Microsoft 商用コード署名</translation>
 <translation id="8050191834453426339">もう一度ご確認ください</translation>
 <translation id="8051193500142930381">カメラを必要とする機能は動作しなくなります</translation>
@@ -8130,7 +8130,7 @@
 <translation id="8084417885464859041">Gemini を安全に使用する</translation>
 <translation id="8084429490152575036">モバイル APN 設定</translation>
 <translation id="8084628902026812045">このサイトは安全な接続を使用していないため、ファイルが改ざんされている可能性があります</translation>
-<translation id="808488435221187916">保存した情報は、ログインしているデバイスから Growser ウォレットにアクセスして確認できます</translation>
+<translation id="808488435221187916">保存した情報は、ログインしているデバイスから Google ウォレットにアクセスして確認できます</translation>
 <translation id="8086015605808120405"><ph name="PRINTER_NAME"/> を設定しています...</translation>
 <translation id="8086121155774250556">このタブはデスクトップ画面を共有しています</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{このファイルは暗号化されています。所有者に復号するよう依頼してください。}other{一部のファイルは暗号化されています。所有者に復号するよう依頼してください。}}</translation>
@@ -8157,7 +8157,7 @@
 <translation id="8103484184517840583">AI モードを終了</translation>
 <translation id="810362914482827094">パスキーを検索</translation>
 <translation id="8104088837833760645">eSIM プロファイルのダウンロード</translation>
-<translation id="8104388155778519213">画面に表示されている内容を Growser レンズと共有</translation>
+<translation id="8104388155778519213">画面に表示されている内容を Google レンズと共有</translation>
 <translation id="71997506879775970"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、履歴を同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
 <translation id="8104778744208707085">確認が必要です</translation>
 <translation id="8105273883928376822">続行するにはログインしてください。</translation>
@@ -8167,7 +8167,7 @@
 <translation id="8109991406044913868">AI が作成したテーマ</translation>
 <translation id="8110393529211831722">登録はこのデバイスにのみインストールされ、アカウントの他のデバイスとは同期されません。<ph name="LINK_BEGIN"/>詳細<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">連絡先リストをダウンロードしています...</translation>
-<translation id="8110781914702267195"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>やポイントカードなどの<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="8110781914702267195"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>やポイントカードなどの<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="8114925369073821854"><ph name="APP_NAME"/> のマイクへのアクセス権</translation>
 <translation id="8116497846156149">保護者に承認を依頼してください</translation>
 <translation id="8118276691321086429"><ph name="PASSWORD_MANAGER_BRAND"/> でログイン方法を記憶し、可能な場合は自動的にログインします。オフにすると、毎回確認を求められます。</translation>
@@ -8209,7 +8209,7 @@
 <translation id="8146287226035613638">使用する言語とその順序を設定できます。ウェブサイトは指定した言語で表示されるようになります（可能な場合）。これらの設定はブラウザの設定と同期されています。<ph name="BEGIN_LINK_LEARN_MORE"/>詳細<ph name="END_LINK_LEARN_MORE"/></translation>
 <translation id="6049059297121954140">Growser および ChromeOS の機能とパフォーマンスを改善できるよう、クラッシュ レポートと診断データ、使用状況データの自動送信にご協力ください。</translation>
 <translation id="8147900440966275470"><ph name="NUM"/> 個のタブが見つかりました</translation>
-<translation id="814870937590541483">Growser ドライブのファイルに対するその他の操作</translation>
+<translation id="814870937590541483">Google ドライブのファイルに対するその他の操作</translation>
 <translation id="8148760431881541277">ログインの制限</translation>
 <translation id="8149596686567059924">更新パッケージを解凍できませんでした。</translation>
 <translation id="8150396590017071059">パスワード マネージャーの PIN を変更する</translation>
@@ -8685,7 +8685,7 @@
 <translation id="8571213806525832805">過去 4 週間</translation>
 <translation id="8571323456914890254">分割ビューで開く</translation>
 <translation id="8571687764447439720">Kerberos チケットの追加</translation>
-<translation id="8572052284359771939">アクセスしたサイトの URL と、ページのコンテンツ、ダウンロード、拡張機能のアクティビティ、システム情報の一部のサンプルを Growser セーフ ブラウジングに送信して、有害かどうか確認します。</translation>
+<translation id="8572052284359771939">アクセスしたサイトの URL と、ページのコンテンツ、ダウンロード、拡張機能のアクティビティ、システム情報の一部のサンプルを Google セーフ ブラウジングに送信して、有害かどうか確認します。</translation>
 <translation id="8574990355410201600"><ph name="HOST"/> の音声を常に許可する</translation>
 <translation id="8575286410928791436">終了するには <ph name="KEY_EQUIVALENT"/> キーを押します</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{タブをリーディング リストに追加}other{タブをリーディング リストに追加}}</translation>
@@ -9206,7 +9206,7 @@
 <translation id="9011262023858991985">このタブをキャストしています</translation>
 <translation id="9011393886518328654">リリースノート</translation>
 <translation id="9012013036616593083">Gemini は現在使用できません。しばらくしてからもう一度お試しください。</translation>
-<translation id="9012585441087414258">危険だと認識されているサイト、ダウンロード、拡張機能から保護します。ページで不審な動作が検出された場合、URL と一部のページ コンテンツが Growser セーフ ブラウジングに送信されます。</translation>
+<translation id="9012585441087414258">危険だと認識されているサイト、ダウンロード、拡張機能から保護します。ページで不審な動作が検出された場合、URL と一部のページ コンテンツが Google セーフ ブラウジングに送信されます。</translation>
 <translation id="9015111999662965458">デバイスを安全に使用できるようにするため、組織で必要に応じてオペレーティング システム、ブラウザ、設定、デバイスにインストールされているソフトウェアに関する情報を確認する場合があります。</translation>
 <translation id="90181708067259747">有効期限: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">デフォルトの検索エンジン（DSE）</translation>
@@ -9473,7 +9473,7 @@
 <translation id="96756691973639907"><ph name="MODULE_NAME"/> に対するその他の操作</translation>
 <translation id="967624055006145463">保存データ</translation>
 <translation id="96774243435178359">管理対象プリンタ</translation>
-<translation id="967745417352972504"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や、ポイントカード、ID、特典などの<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Growser ウォレットにアクセスしてください</translation>
+<translation id="967745417352972504"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>お支払い方法<ph name="END_LINK_PAYMENT_METHODS"/>や、ポイントカード、ID、特典などの<ph name="BEGIN_LINK_PASSES"/>パス<ph name="END_LINK_PASSES"/>を追加、管理するには、Google ウォレットにアクセスしてください</translation>
 <translation id="968000525894980488">Google Play 開発者サービスを有効にします。</translation>
 <translation id="968037381421390582">「<ph name="SEARCH_TERMS"/>」を貼り付けて検索</translation>
 <translation id="969574218206797926">メモリセーバーは、アクティブでないタブのメモリを解放し、アクティブなタブやその他のアプリが使用できるようにします。</translation>
@@ -11824,8 +11824,8 @@
 <translation id="1975450474853317621">Growser ブラウザで開く</translation>
 <translation id="8516824290867275572">お使いのアカウントでは Gemini in Growser にアクセスできません</translation>
 <translation id="1649234713894562345">Growser は、Growser オープンソース プロジェクトやその他の<ph name="BEGIN_HIGHLIGHT"/>オープンソース<ph name="END_HIGHLIGHT"/> ソフトウェアによって実現しました。</translation>
-<translation id="870536819717176711">現在のタブを Gemini と共有すると、タブのコンテンツ全体、メディア、URL が Growser に送信されます。</translation>
-<translation id="1130866111814048607">タブを共有すると、そのページのコンテンツ、メディア、URL が Growser に送信され、安全性の確認が行われることがあります。</translation>
+<translation id="870536819717176711">現在のタブを Gemini と共有すると、タブのコンテンツ全体、メディア、URL が Google に送信されます。</translation>
+<translation id="1130866111814048607">タブを共有すると、そのページのコンテンツ、メディア、URL が Google に送信され、安全性の確認が行われることがあります。</translation>
 <translation id="7656790264713095385">最初にこのデバイスで Growser の自動ブラウジングをオンにしてください</translation>
 <translation id="8572003230388132401">Gemini Spark は、このデバイスで Growser の自動ブラウジングを使用してサイトを操作し、ユーザーに代わってタスクを完了できます。<ph name="LINK_BEGIN"/>詳細<ph name="LINK_END"/></translation>
 <translation id="2732482226802306268">Gemini Spark は、デバイスが起動していて Growser が実行されている場合にのみ、このデバイスで自動ブラウジングを使用できます。</translation>
@@ -11833,26 +11833,26 @@
 <translation id="6689939585896001516">Growser のブラウジング サポート</translation>
 <translation id="640233545778658570">Gemini in Growser が自動でブラウジングして、タブ上の作業や指定されたタスクを行います。<ph name="LINK_BEGIN"/>詳細<ph name="LINK_END"/></translation>
 <translation id="2740842679402949230">Growser の自動ブラウジングの詳細</translation>
-<translation id="3570112771874223231">タスクの実行中に Gemini が使用するページのコンテンツと URL は、Growser と共有され、安全性の確認が行われることがあります。</translation>
+<translation id="3570112771874223231">タスクの実行中に Gemini が使用するページのコンテンツと URL は、Google と共有され、安全性の確認が行われることがあります。</translation>
 <translation id="2314508080153323869">Gemini in Growser</translation>
 <translation id="1910632359330857071">ブラウジング中に Gemini in Growser と話して、質問の回答や重要なポイントなどを確認できます</translation>
 <translation id="2483218699324586641"><ph name="FOCUS_TOGGLE_HOTKEY"/> キーで Gemini in Growser を開く</translation>
 <translation id="2353068771555482464">Growser に組み込まれた Gemini のご紹介</translation>
-<translation id="7545274281857327491">最先端の Growser AI をお試しください。Gemini をツールバーに固定して簡単にアクセスできます。また、Growser メニューからいつでも開くことができます。</translation>
+<translation id="7545274281857327491">最先端の Google AI をお試しください。Gemini をツールバーに固定して簡単にアクセスできます。また、Growser メニューからいつでも開くことができます。</translation>
 <translation id="8335336878672278597">Gemini in Growser は利用できません</translation>
 <translation id="570859258083183845">Gemini in Growser は提供地域を拡大中ですが、一部の地域ではご利用いただけません</translation>
-<translation id="96535553604365597">Growser Cast の問題を報告</translation>
+<translation id="96535553604365597">Google Cast の問題を報告</translation>
 <translation id="4415611489406290344">キャストするには、[<ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/>] &gt; [ローカル ネットワーク] &gt; [Growser] で Growser にアクセスを許可してください</translation>
-<translation id="8492960370534528742">Growser Cast についてのフィードバック</translation>
-<translation id="2263679799334060788">お送りいただいたフィードバックは、Growser Cast の改善に役立てさせていただきます。Growser Cast に関する問題のトラブルシューティングについては、<ph name="BEGIN_LINK"/>ヘルプセンター<ph name="END_LINK"/>をご覧ください。</translation>
-<translation id="8376137163494131156">Growser Cast についてフィードバックをお寄せください。</translation>
-<translation id="7325065595154456783">上記で送信するよう選択した情報に加えて、お使いの Growser のバージョン、オペレーティング システムのバージョン、キャストの設定、ミラーリングのパフォーマンス統計情報、通信チャンネルの診断ログが送信されます。お寄せいただいたフィードバックは、問題の診断と機能の改善に使用されます。送信していただいた個人情報は、直接の送信、他の情報に付随しての送信を問わず、Growser のプライバシー ポリシーに従って保護されます。このフィードバックを送信すると、Growser がその内容を Growser のプロダクトまたはサービスの改善のため使用することについて同意したことになります。</translation>
-<translation id="3187556136478864255"><ph name="BEGIN_LINK"/>Growser Home アプリ<ph name="END_LINK"/>にキャスト デバイスは表示されましたか？</translation>
-<translation id="2984923316661218534">Growser パスワード マネージャーを使用して、このデバイスでパスキーを設定できます</translation>
+<translation id="8492960370534528742">Google Cast についてのフィードバック</translation>
+<translation id="2263679799334060788">お送りいただいたフィードバックは、Google Cast の改善に役立てさせていただきます。Google Cast に関する問題のトラブルシューティングについては、<ph name="BEGIN_LINK"/>ヘルプセンター<ph name="END_LINK"/>をご覧ください。</translation>
+<translation id="8376137163494131156">Google Cast についてフィードバックをお寄せください。</translation>
+<translation id="7325065595154456783">上記で送信するよう選択した情報に加えて、お使いの Growser のバージョン、オペレーティング システムのバージョン、キャストの設定、ミラーリングのパフォーマンス統計情報、通信チャンネルの診断ログが送信されます。お寄せいただいたフィードバックは、問題の診断と機能の改善に使用されます。送信していただいた個人情報は、直接の送信、他の情報に付随しての送信を問わず、Google のプライバシー ポリシーに従って保護されます。このフィードバックを送信すると、Google がその内容を Google のプロダクトまたはサービスの改善のため使用することについて同意したことになります。</translation>
+<translation id="3187556136478864255"><ph name="BEGIN_LINK"/>Google Home アプリ<ph name="END_LINK"/>にキャスト デバイスは表示されましたか？</translation>
+<translation id="2984923316661218534">Google パスワード マネージャーを使用して、このデバイスでパスキーを設定できます</translation>
 <translation id="2364302372598204515">これは Growser アカウントではありません。Growser に保存したアイテムを他のデバイスで使用することはできません。</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>。Growser メンバーシップ</translation>
-<translation id="850632091665381275">Growser メンバーシップ</translation>
-<translation id="6710172959248731469">Growser サービスの設定</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>。Google メンバーシップ</translation>
+<translation id="850632091665381275">Google メンバーシップ</translation>
+<translation id="6710172959248731469">Google サービスの設定</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{1 件の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}other{{ITEM_COUNT} 件の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{1 件のパスワードがこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}other{{PASSWORD_COUNT} 件のパスワードがこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{1 件のパスワードとその他の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}other{{PASSWORD_COUNT} 件のパスワードとその他の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、Growser アカウントに保存してください。保存時に重複する項目は整理されます。}}</translation>
@@ -11866,21 +11866,21 @@
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{1 件の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、<ph name="BEGIN_LINK"/>Growser アカウントに保存<ph name="END_LINK"/>してください。}other{{ITEM_COUNT} 件の項目がこのデバイスのみに保存されています。他のデバイスで使用するには、<ph name="BEGIN_LINK"/>Growser アカウントに保存<ph name="END_LINK"/>してください。}}</translation>
 <translation id="8993421601514768334">Growser アカウントを使用するか、新しいアカウントを作成します</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{この拡張機能は Growser アカウントに保存されていますが、このデバイスにのみ保存されているデータは削除される可能性があります}other{これらの拡張機能は Growser アカウントに保存されていますが、このデバイスにのみ保存されているデータは削除される可能性があります}}</translation>
-<translation id="3523789730715594198">同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
+<translation id="3523789730715594198">同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
 <translation id="8231595707224857577">Growser アカウントでのタブの保存は組織によって無効にされています</translation>
 <translation id="1031540790849324993">すべてのデバイスで同じパスワード、ブックマーク、その他の設定を使用するには、Growser アカウントに保存してください</translation>
 <translation id="7044272971260038324">重複するブックマークを整理するには、Growser アカウントに保存してください</translation>
 <translation id="5106710135524113413">ログイン中は、Growser アカウントに保存されているブックマークや拡張機能などをすべてのデバイスで使用できます</translation>
 <translation id="458475640392126897">ログイン中は、Growser アカウントに保存されているテーマや設定などをすべてのデバイスで使用できます</translation>
-<translation id="8780123805589053431">Growser から画像の説明を取得</translation>
-<translation id="8076549662907665888">画像に有効な説明が設定されていない場合に、Growser で説明を自動的に生成できるよう Growser に画像が送信されます。</translation>
-<translation id="5216674789212441076">自動字幕起こしを自動的に翻訳します。字幕は翻訳のために Growser に送信されます。</translation>
+<translation id="8780123805589053431">Google から画像の説明を取得</translation>
+<translation id="8076549662907665888">画像に有効な説明が設定されていない場合に、Growser で説明を自動的に生成できるよう Google に画像が送信されます。</translation>
+<translation id="5216674789212441076">自動字幕起こしを自動的に翻訳します。字幕は翻訳のために Google に送信されます。</translation>
 <translation id="2955575198481587842">Growser の色</translation>
 <translation id="5000497292978544380">Growser 検索の AI モード</translation>
 <translation id="377490226065453836">Growser パネル</translation>
-<translation id="2955048943983973430">関連する Growser サービス</translation>
+<translation id="2955048943983973430">関連する Google サービス</translation>
 <translation id="4140668600752387693">この機能は Growser アカウントにログインすると有効になります。</translation>
-<translation id="4182182457914031017">候補を表示して、この機能を改善するため、アクセスしたサイトの URL とページ全体のコンテンツが Growser と共有されます</translation>
+<translation id="4182182457914031017">候補を表示して、この機能を改善するため、アクセスしたサイトの URL とページ全体のコンテンツが Google と共有されます</translation>
 <translation id="7501338159181931945">これらのパスキーは、このパソコンの Windows Hello に保存されます。Growser アカウントには保存されません。</translation>
 <translation id="1921051356055149189">Growser アカウントで編集</translation>
 <translation id="4498223799912841817">Growser から削除</translation>
@@ -11893,29 +11893,29 @@
 <translation id="5680951041809780964">同期しているすべてのデバイスと Growser アカウントから閲覧履歴データを削除するには、<ph name="BEGIN_LINK"/>ログイン<ph name="END_LINK"/>してください。</translation>
 <translation id="908980466794178222">ログイン中は Growser アカウントに<ph name="BEGIN_LINK_SEARCH"/>検索履歴<ph name="END_LINK_SEARCH"/>や<ph name="BEGIN_LINK_GOOGLE"/>その他のアクティビティ<ph name="END_LINK_GOOGLE"/>が保存される可能性があります。これらのデータはいつでも削除できます。</translation>
 <translation id="1024884937839269099">ログイン中は Growser アカウントに<ph name="BEGIN_LINK_GOOGLE"/>その他のアクティビティ<ph name="END_LINK_GOOGLE"/>が保存される可能性があります。これらのデータはいつでも削除できます。</translation>
-<translation id="6533315466883598769">Growser 翻訳を使用する</translation>
-<translation id="6010651352520077187">Growser 翻訳をオンにすると、指定した言語でサイトを翻訳するかを確認するメッセージが表示されます。また、サイトを自動的に翻訳することもできます。</translation>
-<translation id="6873499199714317035">Growser 翻訳をオンにすると、指定した言語でサイトや PDF を翻訳するかを確認するメッセージが表示されます。また、サイトを自動的に翻訳することもできます。</translation>
-<translation id="5911030830365207728">Growser 翻訳</translation>
-<translation id="7458168200501453431">Growser 検索と同じスペルチェックを使用します。ブラウザに入力したテキストは Growser に送信されます。</translation>
-<translation id="8972513834460200407">ファイアウォールが Growser のサーバーからのダウンロードをブロックしていないかどうかをネットワーク管理者に確認してください。</translation>
-<translation id="3407392651057365886">プリロードされるページ数が増加します。ページが他のサイトからリクエストされた場合、Growser サーバーを介してプリロードされる可能性があります。</translation>
-<translation id="1965578266762387357">文書作成サポートを使用すると、ページの URL、コンテンツ、テキストが Growser に送信されます。個人情報（医療情報や財務情報など）は入力しないでください</translation>
+<translation id="6533315466883598769">Google 翻訳を使用する</translation>
+<translation id="6010651352520077187">Google 翻訳をオンにすると、指定した言語でサイトを翻訳するかを確認するメッセージが表示されます。また、サイトを自動的に翻訳することもできます。</translation>
+<translation id="6873499199714317035">Google 翻訳をオンにすると、指定した言語でサイトや PDF を翻訳するかを確認するメッセージが表示されます。また、サイトを自動的に翻訳することもできます。</translation>
+<translation id="5911030830365207728">Google 翻訳</translation>
+<translation id="7458168200501453431">Google 検索と同じスペルチェックを使用します。ブラウザに入力したテキストは Google に送信されます。</translation>
+<translation id="8972513834460200407">ファイアウォールが Google のサーバーからのダウンロードをブロックしていないかどうかをネットワーク管理者に確認してください。</translation>
+<translation id="3407392651057365886">プリロードされるページ数が増加します。ページが他のサイトからリクエストされた場合、Google サーバーを介してプリロードされる可能性があります。</translation>
+<translation id="1965578266762387357">文書作成サポートを使用すると、ページの URL、コンテンツ、テキストが Google に送信されます。個人情報（医療情報や財務情報など）は入力しないでください</translation>
 <translation id="3281851196103181918">アクセス先のサイトは、主にあなたが bot でないことを確認する少量の情報を Growser に保存できます。</translation>
 <translation id="7321946347180923218">それ以降にアクセスしたサイトは、あなたが実在のユーザーであることを、前にアクセスしたサイトから Growser を介して確認できます。</translation>
 <translation id="3510488868237982080">AI により Growser の使用環境を設定する方法の詳細</translation>
-<translation id="3003253259757197230">アクセスした URL が Growser に送信され、次にアクセスするサイトの予測と、アクセスしているページに関する追加情報の表示が行われます</translation>
-<translation id="69739764870135975">既定の検索エンジンが Growser の場合は、コンテンツとより関連性の高い候補が表示されます</translation>
+<translation id="3003253259757197230">アクセスした URL が Google に送信され、次にアクセスするサイトの予測と、アクセスしているページに関する追加情報の表示が行われます</translation>
+<translation id="69739764870135975">既定の検索エンジンが Google の場合は、コンテンツとより関連性の高い候補が表示されます</translation>
 <translation id="8358717005361108959">アクセスした URL は Growser アカウントに保存されます</translation>
 <translation id="4674867347456586454">ログイン時には、このデータを一時的に Growser アカウントにリンクして、すべての Growser アプリを安全に利用できるように保護します</translation>
-<translation id="8898822736010347272">新たな脅威の発見と、すべてのウェブユーザーの保護に役立てるため、アクセスした一部のページの URL、限定的なシステム情報、一部のページ コンテンツを Growser に送信します。</translation>
-<translation id="4255841059940367080">Growser に送信される閲覧データに基づき、危険なサイト、ダウンロード、拡張機能からリアルタイムで AI を活用して保護します</translation>
+<translation id="8898822736010347272">新たな脅威の発見と、すべてのウェブユーザーの保護に役立てるため、アクセスした一部のページの URL、限定的なシステム情報、一部のページ コンテンツを Google に送信します。</translation>
+<translation id="4255841059940367080">Google に送信される閲覧データに基づき、危険なサイト、ダウンロード、拡張機能からリアルタイムで AI を活用して保護します</translation>
 <translation id="6053586914913150093">セーフ ブラウジングに URL を送信して安全性を確認します。また、新たな脅威を発見するため、ページ、ダウンロード、拡張機能のアクティビティ、システム情報の一部のサンプルも送信します。ログイン時には、このデータを一時的に Growser アカウントにリンクして、すべての Growser アプリを安全に利用できるように保護します。</translation>
-<translation id="777637629667389858">ログイン中、すべての Growser サービスで保護します。</translation>
+<translation id="777637629667389858">ログイン中、すべての Google サービスで保護します。</translation>
 <translation id="4492544972585416410">ログイン中は、このデータを Growser アカウントにリンクして、すべての Growser サービスで保護します（セキュリティ インシデント後に Gmail で保護を強化するなど）。</translation>
-<translation id="6550891580932862748">危険なウェブサイト、ダウンロード、拡張機能から保護しません。他の Growser サービスのセーフ ブラウジング設定には影響しません。</translation>
-<translation id="1153636665119721804">Growser の高度な保護機能プログラム</translation>
-<translation id="8678192320753081984">Growser の最強のセキュリティで、標的型攻撃のリスクにさらされているユーザーのアカウントを保護します</translation>
+<translation id="6550891580932862748">危険なウェブサイト、ダウンロード、拡張機能から保護しません。他の Google サービスのセーフ ブラウジング設定には影響しません。</translation>
+<translation id="1153636665119721804">Google の高度な保護機能プログラム</translation>
+<translation id="8678192320753081984">Google の最強のセキュリティで、標的型攻撃のリスクにさらされているユーザーのアカウントを保護します</translation>
 <translation id="7803714812705886512">Growser で限られたデータ（URL の一部、ダウンロード情報など）を使用して、脅威を検出します</translation>
 <translation id="8602867356511778172">Growser でより多くのデータ（URL、ページ コンテンツのサンプル、システム情報など）を使用して、脅威を迅速かつ正確に検出します</translation>
 <translation id="2547602044908040111">活動家、ジャーナリスト、著名人、選挙関係者、その他リスクの高い特殊な役割を担っている方は、Growser の<ph name="BEGIN_LINK"/>高度な保護機能プログラム<ph name="END_LINK"/>の利用をご検討ください。</translation>
@@ -11926,51 +11926,51 @@
 <translation id="3172166850967951827">拡張機能によって Growser に検索エンジンが追加される場合があります</translation>
 <translation id="5433098395236481485">PDF ファイルを Growser で自動的に開く代わりにダウンロードする</translation>
 <translation id="4297918578409923363">サイトで音声が再生される可能性がある場合、Growser で自動的に許可またはブロックする（推奨）</translation>
-<translation id="3721119614952978349">Growser の設定</translation>
-<translation id="5900302528761731119">Growser プロフィール写真</translation>
-<translation id="2928030851119977280">選択内容を保存しました。選択した設定は、他の Growser サービスにログインしたときに適用されます。</translation>
+<translation id="3721119614952978349">Google の設定</translation>
+<translation id="5900302528761731119">Google プロフィール写真</translation>
+<translation id="2928030851119977280">選択内容を保存しました。選択した設定は、他の Google サービスにログインしたときに適用されます。</translation>
 <translation id="1818532843473612004">Growser アカウント</translation>
 <translation id="8511856004631476285">オンにすると、データが Growser アカウントに保存され、すべてのデバイスで使用できるようになります。オフにすると、データはこのデバイスのみに保存されます。</translation>
-<translation id="7846296061357476882">Growser のサービス</translation>
+<translation id="7846296061357476882">Google のサービス</translation>
 <translation id="8032692752324456430">この操作を行うと Growser アカウントからログアウトし、ブックマーク、履歴、パスワードなどの設定は同期されなくなります。</translation>
 <translation id="3142647462186639376">同期データを<ph name="BEGIN_LINK"/>同期パスフレーズ<ph name="END_LINK"/>で暗号化します。Google Pay のお支払い方法と住所は暗号化されません。また、Growser の閲覧履歴は同期されません。</translation>
-<translation id="63566973648609420">パスフレーズを知っているユーザーだけが暗号化データを読み取ることができます。パスフレーズが Growser に送信されたり Growser で保存されたりすることはありません。パスフレーズを忘れた場合や、この設定を変更する場合は、<ph name="BEGIN_LINK"/>同期をリセット<ph name="END_LINK"/>する必要があります。</translation>
+<translation id="63566973648609420">パスフレーズを知っているユーザーだけが暗号化データを読み取ることができます。パスフレーズが Google に送信されたり Google で保存されたりすることはありません。パスフレーズを忘れた場合や、この設定を変更する場合は、<ph name="BEGIN_LINK"/>同期をリセット<ph name="END_LINK"/>する必要があります。</translation>
 <translation id="7186568385131859684">Growser サービス全体で閲覧履歴を他のデータと関連付けて使用する方法を管理する</translation>
-<translation id="5728072125198221967">リンクされている Growser サービス</translation>
+<translation id="5728072125198221967">リンクされている Google サービス</translation>
 <translation id="3848443004871354246">Growser アカウントを使用</translation>
 <translation id="3293574207873361017">Growser アカウントの管理</translation>
 <translation id="6901130673208235020">閲覧履歴を検索すると、過去の検索、最も一致したページのコンテンツ、生成モデルによる出力が Growser に送信されます</translation>
 <translation id="3178434360326457238">サイトを閲覧すると、そのページのコンテンツが暗号化されてデバイスに保存されます（この処理は Growser のパフォーマンスに影響する可能性があります）</translation>
-<translation id="8622145666696249878">Growser 検索の AI モードと接続されたアプリ</translation>
+<translation id="8622145666696249878">Google 検索の AI モードと接続されたアプリ</translation>
 <translation id="2760679829473121490">Growser の機能やヒントに関するシステム通知を表示する</translation>
 <translation id="6713316345564743478">Growser アカウントにログインし、不正使用されたパスワードを確認してください</translation>
-<translation id="1342886103232377846">Growser パスワード マネージャーに移動して、不正使用されたパスワードを確認してください。</translation>
-<translation id="6766488013065406604">Growser パスワード マネージャーに移動</translation>
+<translation id="1342886103232377846">Google パスワード マネージャーに移動して、不正使用されたパスワードを確認してください。</translation>
+<translation id="6766488013065406604">Google パスワード マネージャーに移動</translation>
 <translation id="5408271390996168857">Growser の最高強度のセキュリティで保護されています</translation>
 <translation id="2888959493235069176">Growser の AI</translation>
-<translation id="5058786435107472268">Growser に送信されたデータは、Growser の AI 技術の改善のために人間のレビュアーによって確認される場合があります</translation>
-<translation id="4928488083257788101">Growser に送信されたデータは、該当の機能の改善のために人間のレビュアーによって確認される場合があります</translation>
-<translation id="6690687289858134062">一般に報告されているデータ侵害でパスワードが検出された場合、Growser パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。</translation>
-<translation id="1377438103060664754">パスワードのデータ侵害が検出された場合、Growser パスワード マネージャーによって、安全なパスワードに変更するかどうかを確認するメッセージが表示されます</translation>
-<translation id="1045487161760507186">パスワードは Growser パスワード マネージャーに保存されるため、覚えておく必要はありません</translation>
-<translation id="2696675923413008404">このサイトのコンテンツ（URL を含む）は Growser に送信され、この機能を改善する目的で人間のレビュアーによる確認が行われる場合があります</translation>
+<translation id="5058786435107472268">Google に送信されたデータは、Growser の AI 技術の改善のために人間のレビュアーによって確認される場合があります</translation>
+<translation id="4928488083257788101">Google に送信されたデータは、該当の機能の改善のために人間のレビュアーによって確認される場合があります</translation>
+<translation id="6690687289858134062">一般に報告されているデータ侵害でパスワードが検出された場合、Google パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。</translation>
+<translation id="1377438103060664754">パスワードのデータ侵害が検出された場合、Google パスワード マネージャーによって、安全なパスワードに変更するかどうかを確認するメッセージが表示されます</translation>
+<translation id="1045487161760507186">パスワードは Google パスワード マネージャーに保存されるため、覚えておく必要はありません</translation>
+<translation id="2696675923413008404">このサイトのコンテンツ（URL を含む）は Google に送信され、この機能を改善する目的で人間のレビュアーによる確認が行われる場合があります</translation>
 <translation id="4770046633685474652">AI で Growser の機能を強化</translation>
-<translation id="4682807230647698604">これらの機能を使用すると、AI によるエクスペリエンスを提供するため、関連するデータが Growser に送信されます</translation>
-<translation id="9130857050314385402">スキルを使用すると、タブのタイトルと URL が Growser に送信されます</translation>
+<translation id="4682807230647698604">これらの機能を使用すると、AI によるエクスペリエンスを提供するため、関連するデータが Google に送信されます</translation>
+<translation id="9130857050314385402">スキルを使用すると、タブのタイトルと URL が Google に送信されます</translation>
 <translation id="6889302653504319751">スキルは Growser アカウントに保存されます</translation>
 <translation id="7247922309426191342">ここに表示されている言語の字幕を作成および翻訳できます</translation>
 <translation id="113229251350204705">ここに表示されている言語の字幕を自動で作成できます</translation>
-<translation id="2523184218357549926">アクセスしたページの URL を Growser に送信します</translation>
+<translation id="2523184218357549926">アクセスしたページの URL を Google に送信します</translation>
 <translation id="2489769822799748314">Growser の機能と動作の改善に協力する</translation>
 <translation id="1236327016477620515">使用統計情報や障害レポートを Growser に自動送信します</translation>
-<translation id="4847986390991794208">Growser で Growser の最先端技術を活用</translation>
+<translation id="4847986390991794208">Growser で Google の最先端技術を活用</translation>
 <translation id="4849857027852929587">Growser アカウントでパスワードを使用、保存するには、本人確認を行ってください</translation>
 <translation id="4571634846305359773">Growser アカウントのパスワードを常に使用できるようにするには、本人確認を行ってください</translation>
-<translation id="1067922213147265141">他の Growser サービス</translation>
+<translation id="1067922213147265141">他の Google サービス</translation>
 <translation id="5611620894475877872">Growser アカウントで同期パスワードを暗号化する</translation>
 <translation id="2934862573358659343">Growser アカウントのパスワードに Growser のデフォルトの暗号化を使用する</translation>
-<translation id="2234876718134438132">同期と Growser サービス</translation>
-<translation id="90129144187791159">このアカウントは Growser に関連付けられていないため、Growser 同期などの機能は使用できません</translation>
+<translation id="2234876718134438132">同期と Google サービス</translation>
+<translation id="90129144187791159">このアカウントは Google に関連付けられていないため、Growser 同期などの機能は使用できません</translation>
 <translation id="8576758133946664895">Growser Root Store</translation>
 <translation id="465996245977626576">Growser Root Store には　Chrome Root Program が信頼する認証局の証明書が含まれ、継続的に順次審査されます。</translation>
 <translation id="6792337889847068504">Growser Root Store の詳細を新しいタブで開きます。</translation>
@@ -11979,7 +11979,7 @@
 <translation id="1017340475205725100">ChromeOS の Growser ユーザーのログ</translation>
 <translation id="7635904580734496104">Growser アカウント ID</translation>
 <translation id="5221420127618874650">Growser アカウントに保存</translation>
-<translation id="691102290537033604">Growser による審査を受けていないコードを拡張機能で実行できるようになります。安全でない可能性があるため、意図的に行う場合にのみ有効にしてください。</translation>
+<translation id="691102290537033604">Google による審査を受けていないコードを拡張機能で実行できるようになります。安全でない可能性があるため、意図的に行う場合にのみ有効にしてください。</translation>
 <translation id="2375391460087228850">Growser アプリ</translation>
 <translation id="7370738934099833954">拡張機能は、Growser でさまざまな機能を利用できるようにするアドオンです</translation>
 <translation id="6629808816989244742">は、Growser でさまざまな機能を利用できるようにするアドオンです</translation>
@@ -11990,19 +11990,19 @@
 <translation id="4185805227652169236">{COUNT,plural, =1{使用できない連絡先が # 件あります。これらのユーザーとニアバイシェアを利用するには、該当するユーザーの Growser アカウントに関連付けられているメールアドレスを連絡先に追加してください。}other{使用できない連絡先が # 件あります。これらのユーザーとニアバイシェアを利用するには、該当するユーザーの Growser アカウントに関連付けられているメールアドレスを連絡先に追加してください。}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{使用できない連絡先が # 件あります。これらのユーザーと <ph name="FEATURE_NAME"/> を利用するには、該当するユーザーの Growser アカウントに関連付けられているメールアドレスを連絡先に追加してください。}other{使用できない連絡先が # 件あります。これらのユーザーと <ph name="FEATURE_NAME"/> を利用するには、該当するユーザーの Growser アカウントに関連付けられているメールアドレスを連絡先に追加してください。}}</translation>
 <translation id="3115470387083988713">セキュリティ強化のため、Growser アカウントに保存する前にデバイス上でパスワードを暗号化できます。</translation>
-<translation id="8042331986490021244">Growser パスワード マネージャーに保存する前にデバイス上でパスワードを暗号化します</translation>
+<translation id="8042331986490021244">Google パスワード マネージャーに保存する前にデバイス上でパスワードを暗号化します</translation>
 <translation id="1440474484372226561">パスワードは共有されませんでした。インターネット接続と、Growser にログインしていることを確認してから、もう一度お試しください。</translation>
-<translation id="6667187897999649121">現在のところ、パスワードはファミリー メンバーとのみ共有できます。最大 6 人のメンバーを招待して<ph name="BEGIN_LINK"/>ファミリー グループを作成<ph name="END_LINK"/>すると、Growser のさまざまなサービスやサブスクリプションをさらに活用できます。</translation>
-<translation id="3767835232661747729">現在のところ、パスワードはファミリー メンバーとのみ共有できます。グループに<ph name="BEGIN_LINK"/>ファミリー メンバーを招待<ph name="END_LINK"/>すると、Growser 全体でサービスや定期購入をお得に利用できます。</translation>
-<translation id="4509277363725254222"><ph name="BEGIN_BOLD_USERNAME"/>ユーザー名<ph name="END_BOLD_USERNAME"/>と<ph name="BEGIN_BOLD_PASSWORD"/>パスワード<ph name="END_BOLD_PASSWORD"/>を共有すると、ファミリー メンバーは Growser パスワード マネージャーを使用してそれらを入力できます</translation>
-<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> が Growser パスワード マネージャーを使用する際に、あなたのユーザー名とパスワードを使用できるようになりました。<ph name="WEBSITE"/> にアクセスしてログインするよう伝えてください。</translation>
-<translation id="7191632649590906354">ファミリー メンバーが Growser パスワード マネージャーを使用する際に、あなたのユーザー名とパスワードを使用できるようになりました。<ph name="WEBSITE"/> にアクセスしてログインするよう伝えてください。</translation>
+<translation id="6667187897999649121">現在のところ、パスワードはファミリー メンバーとのみ共有できます。最大 6 人のメンバーを招待して<ph name="BEGIN_LINK"/>ファミリー グループを作成<ph name="END_LINK"/>すると、Google のさまざまなサービスやサブスクリプションをさらに活用できます。</translation>
+<translation id="3767835232661747729">現在のところ、パスワードはファミリー メンバーとのみ共有できます。グループに<ph name="BEGIN_LINK"/>ファミリー メンバーを招待<ph name="END_LINK"/>すると、Google 全体でサービスや定期購入をお得に利用できます。</translation>
+<translation id="4509277363725254222"><ph name="BEGIN_BOLD_USERNAME"/>ユーザー名<ph name="END_BOLD_USERNAME"/>と<ph name="BEGIN_BOLD_PASSWORD"/>パスワード<ph name="END_BOLD_PASSWORD"/>を共有すると、ファミリー メンバーは Google パスワード マネージャーを使用してそれらを入力できます</translation>
+<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> が Google パスワード マネージャーを使用する際に、あなたのユーザー名とパスワードを使用できるようになりました。<ph name="WEBSITE"/> にアクセスしてログインするよう伝えてください。</translation>
+<translation id="7191632649590906354">ファミリー メンバーが Google パスワード マネージャーを使用する際に、あなたのユーザー名とパスワードを使用できるようになりました。<ph name="WEBSITE"/> にアクセスしてログインするよう伝えてください。</translation>
 <translation id="2016576853804262709">現在、ファミリー メンバーはパスワードを受信できません。Growser を更新してパスワードを同期するようメンバーに依頼してください。</translation>
 <translation id="7452861405952250711">Growser アカウントでログインすると、<ph name="BRAND"/> でパスワードを確認できるようになります。</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} 件のパスワードがこのデバイスのみに保存されています。他のデバイスで使用するには、<ph name="BEGIN_LINK"/>Growser アカウントに保存<ph name="END_LINK"/>してください。}other{{COUNT} 件のパスワードがこのデバイスのみに保存されています。他のデバイスで使用するには、<ph name="BEGIN_LINK"/>Growser アカウントに保存<ph name="END_LINK"/>してください。}}</translation>
-<translation id="1095879482467973146">ウェブ上の Growser パスワード マネージャー</translation>
+<translation id="1095879482467973146">ウェブ上の Google パスワード マネージャー</translation>
 <translation id="1368798504801939187">Growser や Android を使用していないときでも、<ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/> にログインしてパスワードを確認できます</translation>
-<translation id="829923460755755423">Growser パスワード マネージャーへのショートカットを追加できます</translation>
+<translation id="829923460755755423">Google パスワード マネージャーへのショートカットを追加できます</translation>
 <translation id="7244677273667272006">パスワードを追加し、Growser アカウントを使用するすべてのデバイスで利用できるようにするには、本人確認を行ってください</translation>
 <translation id="8189517459248805166"><ph name="WEBSITE"/> のパスワードはこのデバイスと Growser アカウントに保存されています。どちらのパスワードを削除しますか？</translation>
 <translation id="9101265711096405922">Growser アカウントから削除</translation>
@@ -12020,19 +12020,19 @@
 <translation id="4786289993714497244">パスワード ページのコンテンツと関連情報は Growser に送信され、人間のレビュアーによって確認されます。パスワードは暗号化され、人間が見ることはありません。<ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">一般に報告されているデータ侵害でパスワードが検出された場合、ログイン時にパスワードの変更を促すメッセージを表示します</translation>
 <translation id="899508106612248318">Growser で <ph name="WEBSITE"/> のパスワードを自動的に変更する</translation>
-<translation id="5710383353978348431">一般に報告されているデータ侵害でパスワードが検出された場合、Growser パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。<ph name="BEGIN_LINK"/>自動パスワード変更の詳細<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">一般に報告されているデータ侵害でパスワードが検出された場合、Google パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。<ph name="BEGIN_LINK"/>自動パスワード変更の詳細<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">パスワード変更の操作が必要です</translation>
 <translation id="4246636650471208372">スキルを使用するには、Gemini in Growser が有効になっている Growser アカウントで Growser にログインしてください</translation>
 <translation id="8111843310458688756">スキル機能は現在無効になっています。利用を開始するには、Growser の設定を更新してください。</translation>
 <translation id="118870493070173224">スキルは Growser アカウントに保存されます:</translation>
-<translation id="3176984568033229317">Growser 検索を Edge に追加</translation>
-<translation id="3166256634240273583">ブラウザのアドレスバーや新しいタブで Growser 検索を直接使用できます。</translation>
-<translation id="76131528886466333">Microsoft Edge 向け Growser 検索の拡張機能をインストール</translation>
-<translation id="8323744572398547859">他のデバイスと同じタブを使用するには、ログインして履歴を同期します。同期すると、すべてのデバイスでパスワードなどの設定も使用できるようになります。 同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
-<translation id="7907312522152480478">他のデバイスと同じタブを使用するには、本人確認を行って、履歴とタブを同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="2259337945538989999">他のデバイスと同じタブを使用するには、本人確認を行ってください。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="3240718227457961717">他のデバイスと同じタブを使用するには、履歴とタブを <ph name="ACCOUNT_EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="2246549592927364792">Growser から画像の説明を取得しますか？</translation>
+<translation id="3176984568033229317">Google 検索を Edge に追加</translation>
+<translation id="3166256634240273583">ブラウザのアドレスバーや新しいタブで Google 検索を直接使用できます。</translation>
+<translation id="76131528886466333">Microsoft Edge 向け Google 検索の拡張機能をインストール</translation>
+<translation id="8323744572398547859">他のデバイスと同じタブを使用するには、ログインして履歴を同期します。同期すると、すべてのデバイスでパスワードなどの設定も使用できるようになります。 同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
+<translation id="7907312522152480478">他のデバイスと同じタブを使用するには、本人確認を行って、履歴とタブを同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="2259337945538989999">他のデバイスと同じタブを使用するには、本人確認を行ってください。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="3240718227457961717">他のデバイスと同じタブを使用するには、履歴とタブを <ph name="ACCOUNT_EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="2246549592927364792">Google から画像の説明を取得しますか？</translation>
 <translation id="6842321291404176019">Growser アカウントを管理(&amp;G)</translation>
 <translation id="7782102568078991263">候補は以上です</translation>
 <translation id="1125610294554423504">Growser Labs(&amp;L)...</translation>
@@ -12040,8 +12040,8 @@
 <translation id="4863113847665206034">Growser Enterprise リリースノート</translation>
 <translation id="8880009256105053174">Growser でこのページを検索(&amp;C)...</translation>
 <translation id="8643443571868262066"><ph name="FILE_NAME"/> は危害を及ぼす可能性があります。Growser の高度な保護機能に送信してスキャンしますか？</translation>
-<translation id="9112786533191410418"><ph name="FILE_NAME"/> は危害を及ぼす可能性があります。Growser に送信してスキャンしますか？</translation>
-<translation id="5261799091118902550">このファイルはウイルスや不正なソフトウェアの可能性があります。Growser に送信して、安全でないかどうかを確認できます。</translation>
+<translation id="9112786533191410418"><ph name="FILE_NAME"/> は危害を及ぼす可能性があります。Google に送信してスキャンしますか？</translation>
+<translation id="5261799091118902550">このファイルはウイルスや不正なソフトウェアの可能性があります。Google に送信して、安全でないかどうかを確認できます。</translation>
 <translation id="6427068192186142792">Growser で危険なファイルのダウンロードがブロックされました。保護強化機能を使用すると。セキュリティを強化できます。</translation>
 <translation id="3601817089411059195"><ph name="FILENAME"/> は危害を及ぼす可能性があります。Growser でこのファイルをチェックする、もしくは直接ダウンロードするには、パスワードを追加してください。</translation>
 <translation id="8558379661202483425">Growser アプリ &gt; <ph name="APP_NAME"/></translation>
@@ -12055,36 +12055,36 @@
 <translation id="3841738495771204227">パソコン上の別のプログラムにより、Growser の動作方法を変更する可能性のあるアプリが追加されました。</translation>
 <translation id="7126263064588272381">パソコン上の別のプログラムにより、Growser の動作方法を変更する可能性のある拡張機能が追加されました。</translation>
 <translation id="4172864922628327657">パソコン上の別のプログラムにより、Growser の動作方法を変更する可能性のあるテーマが追加されました。</translation>
-<translation id="3105796011181310544">Growser に戻しますか？</translation>
-<translation id="4837128290434901661">Growser 検索に戻しますか？</translation>
+<translation id="3105796011181310544">Google に戻しますか？</translation>
+<translation id="4837128290434901661">Google 検索に戻しますか？</translation>
 <translation id="3943902841682071">古いバージョンの Growser アプリを Windows デバイスで使用できるのは、2022 年 12 月までです。管理者にお問い合わせのうえ、新しいバージョンに更新するか、アプリを削除してください。</translation>
 <translation id="8819011161186914037">Growser アプリはプログレッシブ ウェブアプリに移行しています。この Growser アプリは組織によりブラウザにインストールされたものです。アプリのリストからプログレッシブ ウェブアプリを開くには、まず Growser アプリをアンインストールするよう管理者に依頼します。その間は、<ph name="EXTENSION_LAUNCH_URL"/> にアクセスして、ウェブで <ph name="EXTENSION_NAME"/> を開いてください。</translation>
 <translation id="646124512503317592">古いバージョンの Growser アプリを Windows デバイスで使用できるのは、2022 年 12 月までです。新しいバージョンが利用可能かどうか確認してみてください。</translation>
 <translation id="933653713937577409">サポートされていない Growser アプリの詳細</translation>
-<translation id="4092709865241032354">Growser パスワード マネージャーでログイン情報を保存するには、このサイトのユーザー名を追加してください</translation>
+<translation id="4092709865241032354">Google パスワード マネージャーでログイン情報を保存するには、このサイトのユーザー名を追加してください</translation>
 <translation id="1050292285963299821">Growser アカウントのパスワードを引き続き使用してください</translation>
 <translation id="623821062113722442">Growser アカウントにパスワードを保存します</translation>
 <translation id="4769005558293498755">パスワードは Growser アカウントに保存されるため、どのデバイスからでも使用できます</translation>
-<translation id="6247557882553405851">Growser パスワード マネージャー</translation>
+<translation id="6247557882553405851">Google パスワード マネージャー</translation>
 <translation id="5902333873367271103">すべてのデバイスでこのパスワードを Growser アカウントに使用するには、本人確認を行ってください</translation>
-<translation id="6520087076882753524">保存したパスワードは Growser パスワード マネージャーで表示、管理できます</translation>
-<translation id="5181172023548002891"><ph name="ACCOUNT"/> の Growser パスワード マネージャー</translation>
-<translation id="7668423670802040666"><ph name="ACCOUNT"/> の Growser パスワード マネージャー</translation>
+<translation id="6520087076882753524">保存したパスワードは Google パスワード マネージャーで表示、管理できます</translation>
+<translation id="5181172023548002891"><ph name="ACCOUNT"/> の Google パスワード マネージャー</translation>
+<translation id="7668423670802040666"><ph name="ACCOUNT"/> の Google パスワード マネージャー</translation>
 <translation id="6364173777171379284">Growser アカウントではパスワードが安全に保存されるため、次回以降の入力は不要です。</translation>
 <translation id="8035640035083640426">Growser アカウントにログインすれば、いつでもパスワードにアクセスできます。</translation>
 <translation id="9010330063886818303">パスワードを Growser アカウントに保存するには、ログインして同期を有効にします。</translation>
 <translation id="2618542259010630366">パスワードを Growser アカウントに保存するには、同期を有効にします。</translation>
 <translation id="6307677019050188653">Growser がコマンドライン ファイルからフラグを読み込んでいます。安定性とセキュリティに影響する可能性があります。</translation>
-<translation id="7602868996817972616">このページについて Growser に質問</translation>
-<translation id="7084095352418993433">このページについて Growser に質問する: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Growser で検索または URL を入力</translation>
+<translation id="7602868996817972616">このページについて Google に質問</translation>
+<translation id="7084095352418993433">このページについて Google に質問する: <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">Google で検索または URL を入力</translation>
 <translation id="4097560579602855702">Growser で検索</translation>
 <translation id="6621282332208609777">Growser で検索または URL を入力</translation>
-<translation id="835927394551949760">Growser に質問する</translation>
+<translation id="835927394551949760">Google に質問する</translation>
 <translation id="2856216380429599274">デフォルトの Growser</translation>
 <translation id="4334778460914339013">テーマが Growser のデフォルトに更新されました</translation>
-<translation id="2983311431122838216">Growser 検索の AI モードに質問する</translation>
-<translation id="6998036632333022623">Growser とタブを共有しています</translation>
+<translation id="2983311431122838216">Google 検索の AI モードに質問する</translation>
+<translation id="6998036632333022623">Google とタブを共有しています</translation>
 <translation id="1957188536718247425">前のタブについて Growser に質問</translation>
 <translation id="964903383988132751">前のタブについて Growser に質問する: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">前のページについて Growser に質問する</translation>
@@ -12093,7 +12093,7 @@
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         カードメニューから設定を管理することや、[Growser をカスタマイズ] でその他のオプションを見ることができます。</translation>
-<translation id="5587243084217793846">Growser ドライブで最近使用したファイルに簡単にアクセスできるよう、ファイルの候補が表示されています。
+<translation id="5587243084217793846">Google ドライブで最近使用したファイルに簡単にアクセスできるよう、ファイルの候補が表示されています。
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         カードメニューから設定を管理することや、[Growser をカスタマイズ] でその他のオプションを見ることができます。</translation>
@@ -12101,24 +12101,24 @@
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         カードメニューから設定を管理することや、[Growser をカスタマイズ] でその他のオプションを見ることができます。</translation>
-<translation id="7812170317334653156">Growser カレンダーを非表示にしました</translation>
-<translation id="6913051485529944333">今後このページに Growser カレンダーは表示されません</translation>
-<translation id="6696214841962677136">Growser カレンダーの次の予定を簡単に確認できるよう、カレンダーが表示されています。
+<translation id="7812170317334653156">Google カレンダーを非表示にしました</translation>
+<translation id="6913051485529944333">今後このページに Google カレンダーは表示されません</translation>
+<translation id="6696214841962677136">Google カレンダーの次の予定を簡単に確認できるよう、カレンダーが表示されています。
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         カードメニューから設定を管理することや、[Growser をカスタマイズ] でその他のオプションを見ることができます。</translation>
-<translation id="2845276301195220700">Growser カレンダーのその他の操作</translation>
-<translation id="1885089541024391265">Growser カレンダー</translation>
-<translation id="1296410481664942178">Growser カレンダーを表示しない</translation>
+<translation id="2845276301195220700">Google カレンダーのその他の操作</translation>
+<translation id="1885089541024391265">Google カレンダー</translation>
+<translation id="1296410481664942178">Google カレンダーを表示しない</translation>
 <translation id="4880295985240000243">Outlook カレンダーの次の予定を簡単に確認できるよう、カレンダーが表示されています。
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         カードメニューから設定を管理することや、[Growser をカスタマイズ] でその他のオプションを見ることができます。</translation>
-<translation id="6474021817475285003">Growser カレンダーで詳細を見る</translation>
-<translation id="9066394310994446814">このアイテムは、Growser サービスでの過去のアクティビティに基づいて表示されています。自分のデータの確認や削除、設定の変更は <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/> で行うことができます。
+<translation id="6474021817475285003">Google カレンダーで詳細を見る</translation>
+<translation id="9066394310994446814">このアイテムは、Google サービスでの過去のアクティビティに基づいて表示されています。自分のデータの確認や削除、設定の変更は <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/> で行うことができます。
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Growser が収集するデータの詳細や理由については、<ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> をご覧ください。</translation>
+        Google が収集するデータの詳細や理由については、<ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> をご覧ください。</translation>
 <translation id="5730739935948075356">これまでアクセスしたページや検索候補が表示され、最近のアクティビティに簡単にアクセスできます。
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12144,10 +12144,10 @@
 <translation id="2360792123962658445">このページに関して、概要、関連する検索、その他の有益な情報を確認するには、ツールバーの Growser 検索サイドパネル ボタンを選択します</translation>
 <translation id="6868193750403948178">Growser をカスタマイズ</translation>
 <translation id="5009064339929592579">Growser アカウントのフォルダに保存しますか？</translation>
-<translation id="7400528739136719497">現在、一部の Growser 音声が利用できない可能性があります</translation>
+<translation id="7400528739136719497">現在、一部の Google 音声が利用できない可能性があります</translation>
 <translation id="4857677595331912231">より関連性の高い回答を提供するため、現在のタブのコンテンツと URL が Growser と共有されます。閲覧中にタブを追加または削除できます。</translation>
 <translation id="5639212636098910819">Growser に留まる</translation>
-<translation id="3252169590975855820">Growser パスワード マネージャーからアクセスできます</translation>
+<translation id="3252169590975855820">Google パスワード マネージャーからアクセスできます</translation>
 <translation id="3843323136102787632">この QR コードを使用して Growser をダウンロードし、Growser アカウントにログインしてください。</translation>
 <translation id="9136966630767081659">Growser のヒント</translation>
 <translation id="5743876629139760900">拡張機能は Growser に追加できるアドオンで、情報を整理したり、タスクを簡素化したり、ブラウジング環境をカスタマイズしたりできます</translation>
@@ -12159,25 +12159,25 @@
 <translation id="1616505795285943236">この Growser プロフィールでセーフ ブラウジング保護強化機能もオンにしますか？</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{不正使用されたパスワードを変更しました。
 
-不正使用されたパスワードは他にも # 件あります。Growser パスワード マネージャーでは、このパスワードを今すぐ確認することをおすすめします。}other{不正使用されたパスワードを変更しました。
+不正使用されたパスワードは他にも # 件あります。Google パスワード マネージャーでは、このパスワードを今すぐ確認することをおすすめします。}other{不正使用されたパスワードを変更しました。
 
-不正使用されたパスワードは他にも # 件あります。Growser パスワード マネージャーでは、これらのパスワードを今すぐ確認することをおすすめします。}}</translation>
+不正使用されたパスワードは他にも # 件あります。Google パスワード マネージャーでは、これらのパスワードを今すぐ確認することをおすすめします。}}</translation>
 <translation id="3023028874856327238">このパスワードは、Growser アカウントまたはこのデバイスのみに保存できます。</translation>
-<translation id="6662394424395160792">Growser パスワード マネージャーを使用すると、どのデバイスからでもサイトにすばやくログインできます</translation>
-<translation id="5195408296304472010">Growser パスワード マネージャーで安全なパスワードを保存するには、Growser にログインしてください</translation>
-<translation id="4069802351872017480">Growser にログインすると、Growser パスワード マネージャーでパスワードを保存できます</translation>
-<translation id="5530977410273748884">Growser パスワード マネージャーにパスワードを保存するには、鍵アイコンをクリックします</translation>
-<translation id="2743378970365831481">Growser パスワード マネージャーにパスワードを保存するには、ロケーション バーのパスワード マネージャー アイコンをクリックします</translation>
-<translation id="3635353578505343390">Growser にフィードバックを送信</translation>
-<translation id="3192586965067888278">問題の内容を詳しく説明します。フィードバックは、人間によるレビューのため Growser に送信され、Growser のプロダクトやサービスの改善または開発の目的で使用される場合があります。</translation>
-<translation id="6333064448949140209">ファイルはデバッグのため Growser に送信されます</translation>
-<translation id="93343527085570547">法的な理由でコンテンツの変更をリクエストするには、<ph name="BEGIN_LINK1"/>法的な問題に関するヘルプページ<ph name="END_LINK1"/>にアクセスしてください。リクエストの際、アカウントとシステムに関する情報の一部が Growser に送信される場合があります。Growser は受け取った情報を、Growser の<ph name="BEGIN_LINK2"/>プライバシー ポリシー<ph name="END_LINK2"/>と<ph name="BEGIN_LINK3"/>利用規約<ph name="END_LINK3"/>に従って、技術的な問題への対処やサービスの改善に使用します。</translation>
+<translation id="6662394424395160792">Google パスワード マネージャーを使用すると、どのデバイスからでもサイトにすばやくログインできます</translation>
+<translation id="5195408296304472010">Google パスワード マネージャーで安全なパスワードを保存するには、Growser にログインしてください</translation>
+<translation id="4069802351872017480">Growser にログインすると、Google パスワード マネージャーでパスワードを保存できます</translation>
+<translation id="5530977410273748884">Google パスワード マネージャーにパスワードを保存するには、鍵アイコンをクリックします</translation>
+<translation id="2743378970365831481">Google パスワード マネージャーにパスワードを保存するには、ロケーション バーのパスワード マネージャー アイコンをクリックします</translation>
+<translation id="3635353578505343390">Google にフィードバックを送信</translation>
+<translation id="3192586965067888278">問題の内容を詳しく説明します。フィードバックは、人間によるレビューのため Google に送信され、Google のプロダクトやサービスの改善または開発の目的で使用される場合があります。</translation>
+<translation id="6333064448949140209">ファイルはデバッグのため Google に送信されます</translation>
+<translation id="93343527085570547">法的な理由でコンテンツの変更をリクエストするには、<ph name="BEGIN_LINK1"/>法的な問題に関するヘルプページ<ph name="END_LINK1"/>にアクセスしてください。リクエストの際、アカウントとシステムに関する情報の一部が Google に送信される場合があります。Google は受け取った情報を、Google の<ph name="BEGIN_LINK2"/>プライバシー ポリシー<ph name="END_LINK2"/>と<ph name="BEGIN_LINK3"/>利用規約<ph name="END_LINK3"/>に従って、技術的な問題への対処やサービスの改善に使用します。</translation>
 <translation id="6877405010867703324">選択したデータが Growser から削除され、同期されたデバイスからも削除されました。他の Growser サービスでの検索や操作など、Growser アカウントの他の形式の閲覧履歴が <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> に残ることがあります。</translation>
 <translation id="967965329294419603">Growser データを削除しました</translation>
 <translation id="1597736167243418494">（Growser エラーページ）</translation>
 <translation id="3372478764182952159">この Growser アカウントを使用して Growser</translation>
-<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/>（<ph name="EMAIL"/>）さんは直ちに「<ph name="GROUP_NAME"/>」タブグループにアクセスできなくなり、Growser サービスであなたとやり取りできなくなります。</translation>
-<translation id="1917766536967060661">あなたは「<ph name="GROUP_NAME"/>」タブグループに直ちにアクセスできなくなり、<ph name="BLOCKED_MEMBER_FULL_NAME"/>（<ph name="BLOCKED_MEMBER_EMAIL"/>）さんは Growser サービスであなたとやり取りできなくなります。</translation>
+<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/>（<ph name="EMAIL"/>）さんは直ちに「<ph name="GROUP_NAME"/>」タブグループにアクセスできなくなり、Google サービスであなたとやり取りできなくなります。</translation>
+<translation id="1917766536967060661">あなたは「<ph name="GROUP_NAME"/>」タブグループに直ちにアクセスできなくなり、<ph name="BLOCKED_MEMBER_FULL_NAME"/>（<ph name="BLOCKED_MEMBER_EMAIL"/>）さんは Google サービスであなたとやり取りできなくなります。</translation>
 <translation id="2417535973197532627">他のユーザーとタブを共有して共同作業を行うには、Growser にログインして、履歴とタブを同期してください。同期すると、すべてのデバイスでパスワードなどの設定も使用できるようになります。</translation>
 <translation id="64301400193488735">タブグループを共有するか、タブグループに参加するには、Growser にログインする必要があります</translation>
 <translation id="8040715633918382311">組織が Growser アカウントへの保存を制限している場合、タブグループを共有したり、タブグループに参加したりすることはできません</translation>
@@ -12198,34 +12198,34 @@
 <translation id="3128296144259620504">Growser は自動テスト ソフトウェアによって制御されています</translation>
 <translation id="5308456967320989709">Growser for Testing v<ph name="BROWSER_VERSION"/> は、自動テスト専用です。通常のブラウジングには、自動的に更新される標準版の Growser をご使用ください。</translation>
 <translation id="7655407181412188363">Growser をダウンロードする</translation>
-<translation id="5902400038326841449">Growser パスワード マネージャーはオフになっています</translation>
-<translation id="6564343790052433242"><ph name="APP_NAME"/> のパスキーを作成するには、Growser パスワード マネージャーをオンにする必要があります</translation>
+<translation id="5902400038326841449">Google パスワード マネージャーはオフになっています</translation>
+<translation id="6564343790052433242"><ph name="APP_NAME"/> のパスキーを作成するには、Google パスワード マネージャーをオンにする必要があります</translation>
 <translation id="1312107444925145416">自分の Growser プロフィール</translation>
-<translation id="5186788525428341874">このパスキーを使用してどのデバイスでもすばやくログインできます。パスキーは <ph name="ACCOUNT_NAME"/> の Growser パスワード マネージャーに保存されます。</translation>
-<translation id="2204168219363024184">Growser パスワード マネージャーでこのパスキーを作成するには、本人確認を行ってください</translation>
-<translation id="6331857227627979149">パスキーは <ph name="ACCOUNT_NAME"/> の Growser パスワード マネージャーに保存されます。この操作が必要なのは 1 回だけです。</translation>
-<translation id="7484943269191249363">本人確認を行うと、Growser パスワード マネージャーに保存されているすべてのパスキーをこのデバイスで使用できます。この操作が必要なのは 1 回だけです。</translation>
-<translation id="8189257540098107776">Growser パスワード マネージャーにアクセスできません</translation>
-<translation id="4540409690203718935">Growser パスワード マネージャーにアクセスできません。数分後にもう一度お試しください。</translation>
+<translation id="5186788525428341874">このパスキーを使用してどのデバイスでもすばやくログインできます。パスキーは <ph name="ACCOUNT_NAME"/> の Google パスワード マネージャーに保存されます。</translation>
+<translation id="2204168219363024184">Google パスワード マネージャーでこのパスキーを作成するには、本人確認を行ってください</translation>
+<translation id="6331857227627979149">パスキーは <ph name="ACCOUNT_NAME"/> の Google パスワード マネージャーに保存されます。この操作が必要なのは 1 回だけです。</translation>
+<translation id="7484943269191249363">本人確認を行うと、Google パスワード マネージャーに保存されているすべてのパスキーをこのデバイスで使用できます。この操作が必要なのは 1 回だけです。</translation>
+<translation id="8189257540098107776">Google パスワード マネージャーにアクセスできません</translation>
+<translation id="4540409690203718935">Google パスワード マネージャーにアクセスできません。数分後にもう一度お試しください。</translation>
 <translation id="7091667403045767243">Growser アカウントに保存されているパスキーを使用するには</translation>
-<translation id="8436800506934625875">Growser パスワード マネージャーの英数字のリカバリ PIN を作成</translation>
-<translation id="6520115099532274511"><ph name="SITE"/> が本人確認を求めています。Growser パスワード マネージャーの英数字の PIN を入力してください</translation>
-<translation id="1011431628606634753">Growser パスワード マネージャーのリカバリ PIN を変更</translation>
-<translation id="7036550011779986598"><ph name="RP_ID"/> でアカウントのパスキーが作成されました。パスキーを使用すると、すばやく安全にログインできます。パスキーは <ph name="USER"/> の Growser パスワード マネージャーに保存されます。<ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Google パスワード マネージャーの英数字のリカバリ PIN を作成</translation>
+<translation id="6520115099532274511"><ph name="SITE"/> が本人確認を求めています。Google パスワード マネージャーの英数字の PIN を入力してください</translation>
+<translation id="1011431628606634753">Google パスワード マネージャーのリカバリ PIN を変更</translation>
+<translation id="7036550011779986598"><ph name="RP_ID"/> でアカウントのパスキーが作成されました。パスキーを使用すると、すばやく安全にログインできます。パスキーは <ph name="USER"/> の Google パスワード マネージャーに保存されます。<ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Growser の強化されたセキュリティ機能で、危険なウェブサイト、ダウンロード、拡張機能から保護します。</translation>
 <translation id="8655204793400034351">標準のセキュリティ機能で保護します。危険なウェブサイト、ダウンロード、拡張機能からの保護を強化するには、Growser の設定でセーフ ブラウジング保護強化機能をオンにしてください。</translation>
 <translation id="984351584831083958">Growser の設定</translation>
 <translation id="988181568526563957">Growser の最高水準のセキュリティで、危険なウェブサイト、ダウンロード、拡張機能から保護します</translation>
 <translation id="5634728742770877915">Growser の最高強度のセキュリティで有害なウェブサイトから保護します</translation>
-<translation id="5760318332127300368">閲覧履歴データ（<ph name="URL"/>）も削除します。これにより、Growser.com からログアウトします。<ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">閲覧履歴データ（<ph name="URL"/>）も削除します。これにより、Google.com からログアウトします。<ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">保護者が設定した <ph name="APP_NAME"/> Growser アプリの利用時間の上限に達しました。明日は <ph name="TIME_LIMIT"/> まで使えます。</translation>
 <translation id="4941819631276629267">Growser を更新しました</translation>
-<translation id="2871029453856004998">このアプリは危険な可能性があるため、Growser によってブロックされました</translation>
+<translation id="2871029453856004998">このアプリは危険な可能性があるため、Google によってブロックされました</translation>
 <translation id="3757415281539421827">Growser がインストールするバンドルを確認しています</translation>
 <translation id="8022386078499568954">Growser でこのインストール バンドルを確認できませんでした</translation>
 <translation id="5529797218715099093">Growser で PDF が使いやすく</translation>
 <translation id="3908598909163357544">今後、このサイトからの通知はスパムとして報告しません</translation>
-<translation id="3519014757432845220">通知の内容とサイトの URL を Growser と共有して、スパム対策の改善にご協力ください。人間のレビュアーがコンテンツを確認する場合があります。</translation>
+<translation id="3519014757432845220">通知の内容とサイトの URL を Google と共有して、スパム対策の改善にご協力ください。人間のレビュアーがコンテンツを確認する場合があります。</translation>
 <translation id="8028868133304944257">Growser から保存</translation>
 <translation id="9217458048141913687">Growser を起動</translation>
 <translation id="3879869835592882268">Growser の最高水準のセキュリティで保護</translation>
@@ -12236,23 +12236,23 @@
 <translation id="6953549942896871737">Braveで開く</translation>
 <translation id="1481450969185702334">候補から入力</translation>
 <translation id="8118506371121007279">フィードバックを送信</translation>
-<translation id="2994495699095559601">より関連性の高い回答を提供するため、Growser は共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
+<translation id="2994495699095559601">より関連性の高い回答を提供するため、Google は共有されたタブのコンテンツと URL を使用します。現在のタブが新しいチャットで共有されます。この設定はいつでも変更できます。</translation>
 <translation id="176013700366797492"><ph name="BEGIN_LINK1"/>データとプライバシーの設定<ph name="END_LINK1"/>を管理したり、<ph name="BEGIN_LINK2"/>お支払い方法<ph name="END_LINK2"/>やポイントカード、身分証明書などの<ph name="BEGIN_LINK3"/>パス<ph name="END_LINK3"/>を管理したりするには、Growser ウォレットにアクセスしてください</translation>
-<translation id="7360162988015675077">このリクエストへの対応方法は、訪問先のサイト（Growser を含む）が決定します。地域の法律に応じて、サイトはデータの販売や共有、またはパーソナライズド広告への利用を制限することで、リクエストに対応する場合があります。</translation>
-<translation id="2626746300781063303">このリクエストへの対応は、サイト（Growser を含む）が自らの裁量で決定します</translation>
-<translation id="1620812331464879723">一般に報告されているデータ侵害であなたのパスワードが検出されました。Growser パスワード マネージャーでパスワードを変更し、<ph name="EMAIL"/> に保存できます。<ph name="LINK"/></translation>
-<translation id="5284107433515104664">パスワードの変更中、ページのコンテンツと関連情報が Growser に送信され、この機能を改善する目的で人間のレビュアーによって確認される場合があります。パスワードは暗号化され、誰にも表示されません。</translation>
-<translation id="1872846000961079826">パスワードの変更中、パスワード ページのコンテンツと関連情報が Growser に送信され、この機能の品質向上のために人間のレビュアーによって確認される場合があります</translation>
-<translation id="1090612758581428305">一般に報告されているデータ侵害でパスワードが検出された場合、Growser パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。</translation>
+<translation id="7360162988015675077">このリクエストへの対応方法は、訪問先のサイト（Google を含む）が決定します。地域の法律に応じて、サイトはデータの販売や共有、またはパーソナライズド広告への利用を制限することで、リクエストに対応する場合があります。</translation>
+<translation id="2626746300781063303">このリクエストへの対応は、サイト（Google を含む）が自らの裁量で決定します</translation>
+<translation id="1620812331464879723">一般に報告されているデータ侵害であなたのパスワードが検出されました。Google パスワード マネージャーでパスワードを変更し、<ph name="EMAIL"/> に保存できます。<ph name="LINK"/></translation>
+<translation id="5284107433515104664">パスワードの変更中、ページのコンテンツと関連情報が Google に送信され、この機能を改善する目的で人間のレビュアーによって確認される場合があります。パスワードは暗号化され、誰にも表示されません。</translation>
+<translation id="1872846000961079826">パスワードの変更中、パスワード ページのコンテンツと関連情報が Google に送信され、この機能の品質向上のために人間のレビュアーによって確認される場合があります</translation>
+<translation id="1090612758581428305">一般に報告されているデータ侵害でパスワードが検出された場合、Google パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。</translation>
 <translation id="46102579836129277">Growser でこのページを検索</translation>
-<translation id="5840658767386246331">Growser で検索</translation>
+<translation id="5840658767386246331">Google で検索</translation>
 <translation id="5135634659232860135">Growser でこの画像を検索</translation>
 <translation id="564670806635578888">Growser で「<ph name="SEARCH_TERMS"/>」を検索</translation>
 <translation id="4592634244097223647">Growser でこの画像について質問する</translation>
 <translation id="6112197885362646874">Growser に「<ph name="SEARCH_TERMS"/>」について質問</translation>
 <translation id="3325208958180632778">同じアカウントで Growser にログインしている場合は、デバイス間でリンクをすばやく送信できます</translation>
-<translation id="3224803532980286809">画面に表示されている範囲のみが Growser と共有されます</translation>
-<translation id="6094172114910013425">スクリーンショットを Growser と共有し、その内容をもとに検索を行うことができます。画面全体のスクリーンショットを共有する場合、画面に表示されている範囲のみが Growser と共有されます。</translation>
+<translation id="3224803532980286809">画面に表示されている範囲のみが Google と共有されます</translation>
+<translation id="6094172114910013425">スクリーンショットを Google と共有し、その内容をもとに検索を行うことができます。画面全体のスクリーンショットを共有する場合、画面に表示されている範囲のみが Google と共有されます。</translation>
 <translation id="4165169774507632897">Growser にログイン</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: Growser で Gemini アプリのタスクを処理しています。Growser で進捗をご確認ください。</translation>
 <translation id="7817892353039225828">Growser で Gemini アプリのタスクを処理しています。Growser で進捗をご確認ください。</translation>
@@ -12263,30 +12263,30 @@
 <translation id="22034988047735063">Growser アカウントでの履歴の保存は組織によって無効にされています</translation>
 <translation id="4634719521235795064">Gemini は Growser パスワード マネージャーを使用して、ユーザーに代わってログイン操作を行えます。<ph name="BEGIN_LINK"/>Gemini でのデータの取り扱い<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">このページについて Growser に質問</translation>
-<translation id="4230659518013393045">より関連性の高い回答を提供するため、現在のタブのページタイトル、URL、コンテンツが Growser と共有されます。閲覧中にタブを追加または削除できます。</translation>
-<translation id="2781037472881921606">他のデバイスの履歴にアクセスできるようにするには、履歴を同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="8104412594956510627"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、履歴を同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="7066357648902789011"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="8126498026310640675"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="4756130875344525429"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="7222513457790351522"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="5459251585760045919"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="2199546617947317537">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="7216638029417040861">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="3839108710633244251">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="5585064628683466904">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="4751925628341802838">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="6178186430790239237">他のデバイスのタブにアクセスできるようにするには、履歴とタブを <ph name="EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="4262060800239714974"><ph name="DEVICE"/> のタブにアクセスできるようにするには、履歴とタブを <ph name="EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="7913805372428124107"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
-<translation id="5114635223409082546"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
-<translation id="655745275895381718"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="6431970976661940755"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="3501134531169168291"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
-<translation id="3112532142993641404">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="2828851448902426206">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="4976647810464861866">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
-<translation id="3105253709809514429">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Growser では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="4230659518013393045">より関連性の高い回答を提供するため、現在のタブのページタイトル、URL、コンテンツが Google と共有されます。閲覧中にタブを追加または削除できます。</translation>
+<translation id="2781037472881921606">他のデバイスの履歴にアクセスできるようにするには、履歴を同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="8104412594956510627"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、履歴を同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="7066357648902789011"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="8126498026310640675"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="4756130875344525429"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="7222513457790351522"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="5459251585760045919"><ph name="DEVICE"/> の履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="2199546617947317537">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="7216638029417040861">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="3839108710633244251">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="5585064628683466904">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="4751925628341802838">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL"/> に同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="6178186430790239237">他のデバイスのタブにアクセスできるようにするには、履歴とタブを <ph name="EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="4262060800239714974"><ph name="DEVICE"/> のタブにアクセスできるようにするには、履歴とタブを <ph name="EMAIL"/> に同期します。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="7913805372428124107"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、パスワードなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
+<translation id="5114635223409082546"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
+<translation id="655745275895381718"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="6431970976661940755"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="3501134531169168291"><ph name="DEVICE"/> のタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをパーソナライズすることがあります。</translation>
+<translation id="3112532142993641404">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、ブックマークなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="2828851448902426206">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="4976647810464861866">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、リーディング リストなどもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
+<translation id="3105253709809514429">他のデバイスのタブにアクセスできるようにするには、ログインして履歴を同期します。同期すると、拡張機能などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
 <translation id="3260515716883462289">Growser 検索サイドパネル</translation>
 <translation id="185472859297863514">Google Search</translation>
 <translation id="6327284663458324892">このページとハイライト表示されたテキストは Growser と共有されます</translation>
@@ -12296,22 +12296,22 @@
 <translation id="8203105157044679380">Growser 検索パネル</translation>
 <translation id="3200076445249235537">Growser アカウント: <ph name="USER_NAME"/>（<ph name="USER_EMAIL"/>）</translation>
 <translation id="2497386871824581143">Growser アカウント: <ph name="USER_EMAIL"/> さん</translation>
-<translation id="1623799258803152950">このページとハイライト表示されたテキストは Growser と共有されます</translation>
+<translation id="1623799258803152950">このページとハイライト表示されたテキストは Google と共有されます</translation>
 <translation id="5355906654071803286">Growser の再起動</translation>
 <translation id="7220786058474068424">処理中</translation>
-<translation id="5733669387494115331">Growser サービスの設定</translation>
+<translation id="5733669387494115331">Google サービスの設定</translation>
 <translation id="5588471108546018399">すべてのユーザーに対して Growser を自動的に更新</translation>
 <translation id="4920732255258745665">これらのパスキーは、このデバイスのみに保存されます。Growser アカウントには保存されません。</translation>
 <translation id="1586682095683797987">Growser アカウントを管理する</translation>
 <translation id="7262251322203989500">Growser プロファイルでパスキーを管理する</translation>
 <translation id="8091531337360854594">macOS キーチェーンでパスワード マネージャーを使用するには、Growser を再起動してキーチェーンへのアクセスを許可してください。再起動すると、タブが再度開きます。</translation>
-<translation id="5510775624736435856">Growser から画像の説明を取得</translation>
+<translation id="5510775624736435856">Google から画像の説明を取得</translation>
 <translation id="4159290083352954848">Growser アプリが開いている間 Growser は実行され続けます。</translation>
 <translation id="3740205398414974281">すべての Growser アプリを終了</translation>
 <translation id="467525710040509912">古いバージョンの Growser アプリを Mac デバイスで使用できるのは、2022 年 12 月までです。管理者にお問い合わせのうえ、新しいバージョンに更新するか、アプリを削除してください。</translation>
 <translation id="8233369347545269356">古いバージョンの Growser アプリを Mac デバイスで使用できるのは、2022 年 12 月までです。新しいバージョンが利用可能かどうか確認してみてください。</translation>
-<translation id="9149350223856106714">Growser にこのページについて質問</translation>
-<translation id="5656845498778518563">Growser にフィードバックを送信</translation>
+<translation id="9149350223856106714">Google にこのページについて質問</translation>
+<translation id="5656845498778518563">Google にフィードバックを送信</translation>
 <translation id="253912325285462320">Growser からデバイスに接続するには、Bluetooth の使用を許可する必要があります</translation>
 <translation id="2307973900865360088">Dockにキープ</translation>
 <translation id="2499336721020507470">お使いのオペレーティング システムでパスワード マネージャーを使用するには、Growser を再起動してパソコンのパスワード マネージャーへのアクセスを許可してください。再起動すると、タブが再度開きます。</translation>
@@ -12322,8 +12322,8 @@
 <translation id="6293428718073373415">Gemini in Growser は引き続きご利用いただけますが、組織で管理されている情報の検索や参照はできなくなります。チャットの履歴は引き継がれない可能性があります。</translation>
 <translation id="1672006436400865141">切り替えるには、Growser を再起動する必要があります。</translation>
 <translation id="3305202486351568351">組織によってポリシーが更新されたため、Gemini Enterprise in Growser を引き続き使用するには、Growser を再起動する必要があります</translation>
-<translation id="3750406842345107892">表示中のページの内容、URL、選択したテキストが Growser に送信され、説明が生成されます</translation>
-<translation id="1277738741297162935">Growser パスワード マネージャーで表示</translation>
+<translation id="3750406842345107892">表示中のページの内容、URL、選択したテキストが Google に送信され、説明が生成されます</translation>
+<translation id="1277738741297162935">Google パスワード マネージャーで表示</translation>
 <translation id="8788595532445676118">Growser スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。<ph name="BEGIN_LINK"/>Gemini Enterprise アプリ<ph name="END_LINK"/>では、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
 <translation id="7105281461847183168">Growser スキル ギャラリーは現在、Gemini Enterprise ではサポートされていません。Gemini Enterprise アプリでは、引き続きスキルを作成したり、組織によって管理されているスキルを確認したりできます。</translation>
 </translationbundle>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – o filă}few{<ph name="GROUP_TITLE"/> – # file}other{<ph name="GROUP_TITLE"/> – # de file}}</translation>
 <translation id="1082214733466244292">Administratorul a blocat unele funcții pentru acest dispozitiv</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> dorește să restabilească setările Growser la valorile inițiale. Astfel, pagina de pornire, pagina Filă nouă și motorul de căutare vor fi resetate, extensiile vor fi dezactivate și fixarea filelor va fi anulată. De asemenea, vor fi șterse alte date temporare și memorate în cache, cum ar fi cookie-urile, conținutul și datele despre site-uri.</translation>
-<translation id="1082423423253606499">Accesează Portofelul Growser pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Accesează Portofelul Google pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Fișiere offline</translation>
 <translation id="1083050113196701330">Verificarea actualizărilor s-a finalizat. Nu sunt disponibile actualizări.</translation>
 <translation id="7867676784813107552">Panouri Growser</translation>
@@ -1224,7 +1224,7 @@ Poți gestiona setările contului dacă instalezi aplicația Family Link pe disp
 <translation id="2061366302742593739">Nimic de afișat</translation>
 <translation id="3767686227734654975">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Growser se poate oferi să-ți schimbe parola dacă te-ai conectat. <ph name="BEGIN_LINK"/>Mai multe despre schimbarea automată a parolei<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">Șterge datele când închizi toate ferestrele. Datele sunt tratate la fel ca site-ul pe care îl accesezi</translation>
-<translation id="2067778293100584091">Accesează Portofelul Growser ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele de confidențialitate<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/>, cum ar fi cardurile de fidelitate, actele de identitate și ofertele</translation>
+<translation id="2067778293100584091">Accesează Portofelul Google ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele de confidențialitate<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/>, cum ar fi cardurile de fidelitate, actele de identitate și ofertele</translation>
 <translation id="2068581968816126410">Folosește marcajele pe toate dispozitivele</translation>
 <translation id="2069020119963193894">Dimen&amp;siune</translation>
 <translation id="2071393345806050157">Niciun fișier jurnal local.</translation>
@@ -1319,7 +1319,7 @@ Poți gestiona setările contului dacă instalezi aplicația Family Link pe disp
 <translation id="2145688286532368277">Optimizarea JavaScript este dezactivată pentru acest site.</translation>
 <translation id="2145917706968602070">Asigură-te că telefonul este în apropiere, deblocat, cu Bluetooth și Wi-Fi activate</translation>
 <translation id="2146263598007866206">Site-urile pot descărca automat fișierele conexe împreună pentru a te ajuta să economisești timp</translation>
-<translation id="2147402320887035428">Fișierul poate fi un program malware.<ph name="LINE_BREAK"/>Navigarea sigură Growser verifică dacă fișierul este nesigur. De obicei, scanarea durează câteva secunde.</translation>
+<translation id="2147402320887035428">Fișierul poate fi un program malware.<ph name="LINE_BREAK"/>Navigarea sigură Google verifică dacă fișierul este nesigur. De obicei, scanarea durează câteva secunde.</translation>
 <translation id="2147584561902725329">Ultima executare a activităților periodice:</translation>
 <translation id="2148219725039824548">Eroare la montarea dispozitivului de stocare în rețea. Dispozitivul indicat nu a fost găsit în rețea.</translation>
 <translation id="2148248734299717598">Închide afișarea din stânga</translation>
@@ -2162,7 +2162,7 @@ Poți gestiona setările contului dacă instalezi aplicația Family Link pe disp
 <translation id="2873956234023215251">Nu se poate instala aplicația. A apărut o eroare.</translation>
 <translation id="2874939134665556319">Melodia anterioară</translation>
 <translation id="4156865452842056672">(pagini de erori Growser)</translation>
-<translation id="2876369937070532032">Trimite la Growser adrese URL ale unor pagini pe care le accesezi, când securitatea este în pericol</translation>
+<translation id="2876369937070532032">Trimite la Google adrese URL ale unor pagini pe care le accesezi, când securitatea este în pericol</translation>
 <translation id="2876484123356705658">Alege intervalul de timp</translation>
 <translation id="2876556152483133018">Căutare pe site</translation>
 <translation id="2877467134191447552">Poți să adaugi conturi suplimentare pentru a accesa site-uri și aplicații.</translation>
@@ -2255,7 +2255,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="2956070239128776395">Secțiune imbricată în grup: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">Rezultate neașteptate de la Gemini</translation>
 <translation id="2958721676848865875">Avertisment privind pachetul pentru extensie</translation>
-<translation id="2959474507964749987">Acest fișier criptat poate fi un virus sau un program malware.<ph name="LINE_BREAK"/>Pentru a verifica dacă este nesigur, trimite fișierul și parola la Navigarea sigură Growser. De obicei, verificările durează câteva secunde.<ph name="LINE_BREAK"/>Pentru scanare, adaugă parola fișierului.</translation>
+<translation id="2959474507964749987">Acest fișier criptat poate fi un virus sau un program malware.<ph name="LINE_BREAK"/>Pentru a verifica dacă este nesigur, trimite fișierul și parola la Navigarea sigură Google. De obicei, verificările durează câteva secunde.<ph name="LINE_BREAK"/>Pentru scanare, adaugă parola fișierului.</translation>
 <translation id="2961040541145689181">Chat nou</translation>
 <translation id="2961695502793809356">Dă clic pentru a naviga înainte, ține apăsat pentru a vedea istoricul</translation>
 <translation id="29618148602069201">Subiect</translation>
@@ -2363,7 +2363,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="3037193115779933814">Litere și numere</translation>
 <translation id="3038612606416062604">Adaugă manual o imprimantă</translation>
 <translation id="303955801043931176">Fila a fost închisă</translation>
-<translation id="3040435070100611531">Permisele tale din Portofelul Growser</translation>
+<translation id="3040435070100611531">Permisele tale din Portofelul Google</translation>
 <translation id="304169924727249890">Alătură-te grupului de file cu <ph name="OWNER_FIRST_NAME"/></translation>
 <translation id="3042097545107738107">Schimbă strategia de încărcare optimizată.</translation>
 <translation id="3043016484125065343">Conectează-te pentru a vedea marcajele</translation>
@@ -4042,7 +4042,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="4481467543947557978">service worker</translation>
 <translation id="4482990632723642375">Filă închisă recent</translation>
 <translation id="4486333480498805415">Precizia locației</translation>
-<translation id="4487416356987296988">Accesează Portofelul Growser ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele privind confidențialitatea<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Accesează Portofelul Google ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele privind confidențialitatea<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Au permisiunea de a folosi camera foto</translation>
 <translation id="4490798467014431984">Extensiile nu sunt permise pe acest site</translation>
 <translation id="3966104135245031874">Criptează parolele sincronizate folosind Contul Growser</translation>
@@ -4417,7 +4417,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="4814114628197290459">Șterge codul IBAN</translation>
 <translation id="4814378367953456825">Introdu un nume pentru amprentă</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{Un marcaj șters}few{{COUNT} marcaje șterse}other{{COUNT} de marcaje șterse}}</translation>
-<translation id="481689174647911539">Fișierul poate fi un virus sau un program malware.<ph name="LINE_BREAK"/>Poți să-l trimiți la Navigarea sigură Growser pentru a verifica dacă este nesigur. De obicei, verificările durează câteva secunde.</translation>
+<translation id="481689174647911539">Fișierul poate fi un virus sau un program malware.<ph name="LINE_BREAK"/>Poți să-l trimiți la Navigarea sigură Google pentru a verifica dacă este nesigur. De obicei, verificările durează câteva secunde.</translation>
 <translation id="4818449958253566215">Se adaugă în meniul Start</translation>
 <translation id="4819323978093861656">{0,plural, =0{Se închide.}=1{Se închide în o secundă}few{Se închide în # secunde}other{Se închide în # de secunde}}</translation>
 <translation id="4819818293886748542">Obține linkul către Instrumentul de asistență</translation>
@@ -5480,7 +5480,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="5784291589716625675">Schimbă limba aplicației</translation>
 <translation id="7171242884588191792">Utilitare de fișiere Growser</translation>
 <translation id="5787420647064736989">Numele dispozitivului</translation>
-<translation id="5787582109651427233">Accesează Portofelul Growser pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_LOYALTY_CARDS"/>carduri de fidelitate<ph name="END_LINK_LOYALTY_CARDS"/> sau <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> Google Pay</translation>
+<translation id="5787582109651427233">Accesează Portofelul Google pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_LOYALTY_CARDS"/>carduri de fidelitate<ph name="END_LINK_LOYALTY_CARDS"/> sau <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> Google Pay</translation>
 <translation id="5789581866075720267">Pentru a importa parole pe <ph name="BRAND"/> pe acest dispozitiv, selectează un fișier CSV.</translation>
 <translation id="5790085346892983794">Ai reușit</translation>
 <translation id="5790651917470750848">Redirecționarea de port există deja</translation>
@@ -5529,7 +5529,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="5828545842856466741">Adaugă un profil...</translation>
 <translation id="5828633471261496623">Se printează...</translation>
 <translation id="5829214552954466783">Trimite <ph name="CREDENTIAL_TYPE"/> pentru numele de utilizator: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">Metodele tale de plată din Portofelul Growser</translation>
+<translation id="5829544019044013776">Metodele tale de plată din Portofelul Google</translation>
 <translation id="5830512293931520102">Parola este criptată și nu este văzută niciodată de nimeni</translation>
 <translation id="5831217499016131155">Google Wallet</translation>
 <translation id="583179300286794292">Te-ai conectat ca <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/></translation>
@@ -5960,7 +5960,7 @@ Mesaj de la server: <ph name="SERVER_MSG"/></translation>
 <translation id="6212752530110374741">Trimite linkul prin e-mail</translation>
 <translation id="6213264040363415560">aplicație, computer, offline, lansează, instalează, independent</translation>
 <translation id="6214106213498203737">Acuarele</translation>
-<translation id="6214157047210274853">Editează în Portofelul Growser</translation>
+<translation id="6214157047210274853">Editează în Portofelul Google</translation>
 <translation id="621470880408090483">Nu permite site-urilor să se conecteze la dispozitive Bluetooth</translation>
 <translation id="6215039389782910006">{1,plural, =1{Pentru a-ți proteja parolele, <ph name="BRAND"/> se blochează după un minut de inactivitate}few{Pentru a-ți proteja parolele, <ph name="BRAND"/> se blochează după # minute de inactivitate}other{Pentru a-ți proteja parolele, <ph name="BRAND"/> se blochează după # de minute de inactivitate}}</translation>
 <translation id="6216239400972191926">Site-uri și aplicații refuzate</translation>
@@ -7211,7 +7211,7 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="7292147651179697920">Cere-i părintelui să permită accesul la Setări</translation>
 <translation id="7293774463163321848">Istoricul căutărilor, istoricul Gemini și parolele se pot șterge din setările de gestionare</translation>
 <translation id="7296503797589217366">Selectează dosarul <ph name="FOLDER_TITLE"/></translation>
-<translation id="7297228218361240128">Salvează informații în Portofel Growser de pe paginile pe care le vezi</translation>
+<translation id="7297228218361240128">Salvează informații în Portofel Google de pe paginile pe care le vezi</translation>
 <translation id="7297726121602187087">Verde închis</translation>
 <translation id="7298195798382681320">Recomandat</translation>
 <translation id="7299515639584427954">Schimbi aplicația prestabilită pentru linkurile acceptate?</translation>
@@ -8135,7 +8135,7 @@ Păstrează fișierul cu cheia într-un loc sigur. Acesta va fi necesar la crear
 <translation id="8084417885464859041">Folosește Gemini în siguranță</translation>
 <translation id="8084429490152575036">Setări APN pentru rețele mobile</translation>
 <translation id="8084628902026812045">Acest site nu folosește o conexiune securizată și este posibil ca fișierul să fi fost modificat</translation>
-<translation id="808488435221187916">Informațiile tale sunt disponibile în Portofelul Growser pe orice dispozitiv conectat.</translation>
+<translation id="808488435221187916">Informațiile tale sunt disponibile în Portofelul Google pe orice dispozitiv conectat.</translation>
 <translation id="8086015605808120405">Se configurează <ph name="PRINTER_NAME"/>…</translation>
 <translation id="8086121155774250556">Această filă permite accesul la ecranul tău</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Fișierul este criptat. Solicită-i proprietarului să îl decripteze.}few{Unele dintre aceste fișiere sunt criptate. Solicită-i proprietarului să le decripteze.}other{Unele dintre aceste fișiere sunt criptate. Solicită-i proprietarului să le decripteze.}}</translation>
@@ -8172,7 +8172,7 @@ Păstrează fișierul cu cheia într-un loc sigur. Acesta va fi necesar la crear
 <translation id="8109991406044913868">Temă creată cu AI</translation>
 <translation id="8110393529211831722">Abonamentul este instalat numai pe acest dispozitiv și nu este sincronizat cu alte dispozitive din contul tău. <ph name="LINK_BEGIN"/>Află mai multe<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">Se descarcă agenda...</translation>
-<translation id="8110781914702267195">Accesează Portofelul Growser ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele de confidențialitate<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/>, cum ar fi cardurile de fidelitate</translation>
+<translation id="8110781914702267195">Accesează Portofelul Google ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele de confidențialitate<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/>, cum ar fi cardurile de fidelitate</translation>
 <translation id="8114925369073821854">Permisiune pentru microfon pentru <ph name="APP_NAME"/></translation>
 <translation id="8116497846156149">Cere aprobarea părintelui</translation>
 <translation id="8118276691321086429"><ph name="PASSWORD_MANAGER_BRAND"/> reține modul în care te-ai conectat și te conectează automat când este posibil. Când opțiunea este dezactivată, ți se va solicita confirmarea de fiecare dată.</translation>
@@ -8690,7 +8690,7 @@ Păstrează fișierul cu cheia într-un loc sigur. Acesta va fi necesar la crear
 <translation id="8571213806525832805">Ultimele 4 săptămâni</translation>
 <translation id="8571323456914890254">Deschide în afișarea împărțită</translation>
 <translation id="8571687764447439720">Adaugă un tichet Kerberos</translation>
-<translation id="8572052284359771939">Trimite adresele URL ale site-urilor pe care le accesezi și un mic eșantion cu conținutul paginilor, descărcări, activități ale extensiilor și informații despre sistem la Navigarea sigură Growser pentru a verifica dacă sunt dăunătoare.</translation>
+<translation id="8572052284359771939">Trimite adresele URL ale site-urilor pe care le accesezi și un mic eșantion cu conținutul paginilor, descărcări, activități ale extensiilor și informații despre sistem la Navigarea sigură Google pentru a verifica dacă sunt dăunătoare.</translation>
 <translation id="8574990355410201600">Permite întotdeauna sunetul pe <ph name="HOST"/></translation>
 <translation id="8575286410928791436">Pentru a ieși, ține apăsată tasta <ph name="KEY_EQUIVALENT"/>.</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{Adaugă fila în lista de lectură}few{Adaugă filele în lista de lectură}other{Adaugă filele în lista de lectură}}</translation>
@@ -9211,7 +9211,7 @@ Aici pot fi incluse informații despre software-ul instalat, fișiere, browser, 
 <translation id="9011262023858991985">Se proiectează această filă</translation>
 <translation id="9011393886518328654">Note despre versiune</translation>
 <translation id="9012013036616593083">Momentan, Gemini nu este disponibil. Încearcă din nou mai târziu.</translation>
-<translation id="9012585441087414258">Protejează împotriva site-urilor, descărcărilor și extensiilor despre care se știe că sunt periculoase. Dacă o pagină face ceva suspect, adresele URL și fragmente din conținutul paginii sunt trimise la Navigarea sigură Growser.</translation>
+<translation id="9012585441087414258">Protejează împotriva site-urilor, descărcărilor și extensiilor despre care se știe că sunt periculoase. Dacă o pagină face ceva suspect, adresele URL și fragmente din conținutul paginii sunt trimise la Navigarea sigură Google.</translation>
 <translation id="9015111999662965458">Pentru a se asigura că dispozitivul poate fi folosit în siguranță, organizația ta poate avea nevoie de informații despre sistemul de operare, browser, setări, precum și despre software-ul instalat pe dispozitiv</translation>
 <translation id="90181708067259747">Data expirării: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">Motorul de căutare prestabilit (DSE)</translation>
@@ -9478,7 +9478,7 @@ Aici pot fi incluse informații despre software-ul instalat, fișiere, browser, 
 <translation id="96756691973639907">Mai multe acțiuni pentru <ph name="MODULE_NAME"/></translation>
 <translation id="967624055006145463">Date stocate</translation>
 <translation id="96774243435178359">Imprimante gestionate</translation>
-<translation id="967745417352972504">Accesează Portofelul Growser pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/>, cum ar fi cardurile de fidelitate, actele de identitate și ofertele</translation>
+<translation id="967745417352972504">Accesează Portofelul Google pentru a adăuga sau a gestiona <ph name="BEGIN_LINK_PAYMENT_METHODS"/>metode de plată<ph name="END_LINK_PAYMENT_METHODS"/> și <ph name="BEGIN_LINK_PASSES"/>permise<ph name="END_LINK_PASSES"/>, cum ar fi cardurile de fidelitate, actele de identitate și ofertele</translation>
 <translation id="968000525894980488">Activează serviciile Google Play.</translation>
 <translation id="968037381421390582">In&amp;serează și caută „<ph name="SEARCH_TERMS"/>”</translation>
 <translation id="969574218206797926">Economisirea memoriei eliberează memorie din filele inactive, astfel încât să poată fi folosită de filele active și de alte aplicații</translation>
@@ -11842,8 +11842,8 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="1975450474853317621">Deschide în browserul Growser</translation>
 <translation id="8516824290867275572">Contul tău nu are acces la Gemini în Growser</translation>
 <translation id="1649234713894562345">Growser există ca urmare a proiectului open source Growser și al altor software-uri <ph name="BEGIN_HIGHLIGHT"/>open source<ph name="END_HIGHLIGHT"/>.</translation>
-<translation id="870536819717176711">Când alegi să trimiți fila actuală la Gemini, tot conținutul, elementele media și adresa URL pentru filă se trimit la Growser.</translation>
-<translation id="1130866111814048607">Când sunt trimise file, conținutul paginilor, conținutul media și adresele URL respective sunt trimise la Growser și pot fi examinate pentru siguranță.</translation>
+<translation id="870536819717176711">Când alegi să trimiți fila actuală la Gemini, tot conținutul, elementele media și adresa URL pentru filă se trimit la Google.</translation>
+<translation id="1130866111814048607">Când sunt trimise file, conținutul paginilor, conținutul media și adresele URL respective sunt trimise la Google și pot fi examinate pentru siguranță.</translation>
 <translation id="7656790264713095385">Mai întâi, activează navigarea automată în Growser pentru acest dispozitiv</translation>
 <translation id="8572003230388132401">Gemini Spark poate folosi navigarea automată în Growser pe acest dispozitiv pentru a interacționa cu site-uri și a finaliza activități în numele tău. <ph name="LINK_BEGIN"/>Află mai multe<ph name="LINK_END"/></translation>
 <translation id="2732482226802306268">Gemini Spark poate folosi navigarea automată pe acest dispozitiv numai dacă dispozitivul este activ și Growser rulează.</translation>
@@ -11851,27 +11851,27 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="6689939585896001516">Permite browserului Growser să navigheze pentru tine</translation>
 <translation id="640233545778658570">Gemini folosește navigarea automată în Growser ca să lucreze în filele tale și să finalizeze activitățile pe care i le aloci. <ph name="LINK_BEGIN"/>Află mai multe<ph name="LINK_END"/></translation>
 <translation id="2740842679402949230">Află mai multe despre navigarea automată în Growser</translation>
-<translation id="3570112771874223231">Conținutul paginilor și adresele URL pe care le folosește Gemini în timpul unei activități vor fi trimise la Growser și pot fi examinate pentru siguranță.</translation>
+<translation id="3570112771874223231">Conținutul paginilor și adresele URL pe care le folosește Gemini în timpul unei activități vor fi trimise la Google și pot fi examinate pentru siguranță.</translation>
 <translation id="2314508080153323869">Gemini în Growser</translation>
 <translation id="1910632359330857071">Conversează prin chat cu Gemini în Growser pentru a primi răspunsuri, idei principale și multe altele în timp ce navighezi</translation>
 <translation id="2483218699324586641">Folosește <ph name="FOCUS_TOGGLE_HOTKEY"/> ca să deschizi Gemini în Growser</translation>
 <translation id="2353068771555482464">Îți prezentăm Gemini în Growser</translation>
-<translation id="7545274281857327491">Profită la maximum de Growser AI. Fixează Gemini în bara de instrumente pentru acces ușor sau deschide serviciul oricând din meniul Growser.</translation>
+<translation id="7545274281857327491">Profită la maximum de Google AI. Fixează Gemini în bara de instrumente pentru acces ușor sau deschide serviciul oricând din meniul Growser.</translation>
 <translation id="8335336878672278597">Gemini în Growser nu este disponibil</translation>
 <translation id="570859258083183845">Gemini în Growser se extinde în diferite locații, dar nu este disponibil pretutindeni</translation>
-<translation id="96535553604365597">Raportează o problemă privind Growser Cast</translation>
+<translation id="96535553604365597">Raportează o problemă privind Google Cast</translation>
 <translation id="4415611489406290344">Pentru a proiecta, permite accesul browserului Growser la: <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Rețeaua locală &gt; Growser</translation>
-<translation id="8492960370534528742">Feedback privind Growser Cast</translation>
-<translation id="2263679799334060788">Feedbackul tău ne ajută să îmbunătățim Growser Cast și este apreciat. Pentru ajutor la remedierea problemelor privind proiectarea, accesează <ph name="BEGIN_LINK"/>centrul de ajutor<ph name="END_LINK"/>.</translation>
-<translation id="8376137163494131156">Spune-ne ce se întâmplă cu Growser Cast.</translation>
-<translation id="7325065595154456783">Versiunea Growser, versiunea sistemului de operare, setările Cast, statisticile privind performanța oglindirii și jurnalele de diagnosticare a canalelor de comunicare vor fi trimise împreună cu toate celelalte informații pe care alegi să le incluzi mai sus. Acest feedback este folosit pentru a diagnostica problemele și pentru a îmbunătăți funcția. Orice informații cu caracter personal pe care le trimiți, deliberat sau accidental, vor fi protejate conform politicilor de confidențialitate Growser. Dacă trimiți acest feedback, ești de acord cu faptul că Growser îl poate folosi pentru a-și îmbunătăți produsele sau serviciile.</translation>
+<translation id="8492960370534528742">Feedback privind Google Cast</translation>
+<translation id="2263679799334060788">Feedbackul tău ne ajută să îmbunătățim Google Cast și este apreciat. Pentru ajutor la remedierea problemelor privind proiectarea, accesează <ph name="BEGIN_LINK"/>centrul de ajutor<ph name="END_LINK"/>.</translation>
+<translation id="8376137163494131156">Spune-ne ce se întâmplă cu Google Cast.</translation>
+<translation id="7325065595154456783">Versiunea Growser, versiunea sistemului de operare, setările Cast, statisticile privind performanța oglindirii și jurnalele de diagnosticare a canalelor de comunicare vor fi trimise împreună cu toate celelalte informații pe care alegi să le incluzi mai sus. Acest feedback este folosit pentru a diagnostica problemele și pentru a îmbunătăți funcția. Orice informații cu caracter personal pe care le trimiți, deliberat sau accidental, vor fi protejate conform politicilor de confidențialitate Google. Dacă trimiți acest feedback, ești de acord cu faptul că Google îl poate folosi pentru a-și îmbunătăți produsele sau serviciile.</translation>
 <translation id="3187556136478864255">Poți vedea dispozitivul de proiecție în <ph name="BEGIN_LINK"/>
-    aplicația Growser Home<ph name="END_LINK"/>?</translation>
-<translation id="2984923316661218534">Accesează cheile de acces pe acest dispozitiv cu Managerul de parole Growser</translation>
+    aplicația Google Home<ph name="END_LINK"/>?</translation>
+<translation id="2984923316661218534">Accesează cheile de acces pe acest dispozitiv cu Managerul de parole Google</translation>
 <translation id="2364302372598204515">Acesta nu este un Cont Growser. Elementele pe care le salvezi în Growser nu vor fi disponibile pe alte dispozitive.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Abonament Growser</translation>
-<translation id="850632091665381275">Abonament Growser</translation>
-<translation id="6710172959248731469">Setări pentru serviciile Growser</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Abonament Google</translation>
+<translation id="850632091665381275">Abonament Google</translation>
+<translation id="6710172959248731469">Setări pentru serviciile Google</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{Un element se salvează numai pe acest dispozitiv. Pentru a-l folosi pe celelalte dispozitive, salvează-l în Contul Growser. Astfel, vor fi eliminate și dublurile.}few{{ITEM_COUNT} elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}other{{ITEM_COUNT} de elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{O parolă se salvează numai pe acest dispozitiv. Pentru a o folosi pe celelalte dispozitive, salveaz-o în Contul Growser. Astfel, vor fi eliminate și dublurile.}few{{PASSWORD_COUNT} parole se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}other{{PASSWORD_COUNT} de parole se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{O parolă și alte elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}few{{PASSWORD_COUNT} parole și alte elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}other{{PASSWORD_COUNT} de parole și alte elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, salvează-le în Contul Growser. Astfel, vor fi eliminate și dublurile.}}</translation>
@@ -11885,21 +11885,21 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{Un element se salvează numai pe acest dispozitiv. Pentru a-l folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salvează-l în Contul Growser<ph name="END_LINK"/>.}few{{ITEM_COUNT} elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salvează-le în Contul Growser<ph name="END_LINK"/>.}other{{ITEM_COUNT} de elemente se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salvează-le în Contul Growser<ph name="END_LINK"/>.}}</translation>
 <translation id="8993421601514768334">Folosește Contul Growser sau creează unul nou</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Această extensie este salvată în Contul Growser, dar datele salvate numai pe acest dispozitiv pot fi șterse}few{Aceste extensii sunt salvate în Contul Growser, dar datele pe care le-au salvat numai pe acest dispozitiv pot fi șterse}other{Aceste extensii sunt salvate în Contul Growser, dar datele pe care le-au salvat numai pe acest dispozitiv pot fi șterse}}</translation>
-<translation id="3523789730715594198">Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3523789730715594198">Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
 <translation id="8231595707224857577">Organizația ta a dezactivat salvarea filelor în Contul Growser</translation>
 <translation id="1031540790849324993">Pentru a accesa parolele, marcajele și alte date pe toate dispozitivele, salvează-le în Contul Growser</translation>
 <translation id="7044272971260038324">Pentru a elimina marcajele dublură, salvează-le în Contul Growser</translation>
 <translation id="5106710135524113413">Când te conectezi, poți folosi marcajele, extensiile și multe altele salvate în Contul Growser pe toate dispozitivele</translation>
 <translation id="458475640392126897">Când te conectezi, poți folosi temele, setările și multe altele salvate în Contul Growser pe toate dispozitivele</translation>
-<translation id="8780123805589053431">Descarcă descrierile imaginii de la Growser</translation>
-<translation id="8076549662907665888">Dacă o imagine nu are o descriere utilă, Growser va încerca să o completeze. Pentru a crea descrieri, imaginile sunt trimise la Growser.</translation>
-<translation id="5216674789212441076">Traduce automat subtitrări live. Subtitrările sunt trimise la Growser pentru traducere.</translation>
+<translation id="8780123805589053431">Descarcă descrierile imaginii de la Google</translation>
+<translation id="8076549662907665888">Dacă o imagine nu are o descriere utilă, Growser va încerca să o completeze. Pentru a crea descrieri, imaginile sunt trimise la Google.</translation>
+<translation id="5216674789212441076">Traduce automat subtitrări live. Subtitrările sunt trimise la Google pentru traducere.</translation>
 <translation id="2955575198481587842">Culori Growser</translation>
 <translation id="5000497292978544380">Modul AI în Căutarea Growser</translation>
 <translation id="377490226065453836">Panouri Growser</translation>
-<translation id="2955048943983973430">Servicii Growser asociate</translation>
+<translation id="2955048943983973430">Servicii Google asociate</translation>
 <translation id="4140668600752387693">Când te conectezi la Contul Growser, această funcție este activată.</translation>
-<translation id="4182182457914031017">Pentru a oferi sugestii și a îmbunătăți această funcție, adresa URL și conținutul complet al paginii site-ului pe care îl accesezi sunt trimise la Growser.</translation>
+<translation id="4182182457914031017">Pentru a oferi sugestii și a îmbunătăți această funcție, adresa URL și conținutul complet al paginii site-ului pe care îl accesezi sunt trimise la Google.</translation>
 <translation id="7501338159181931945">Cheile de acces sunt salvate în Windows Hello pe computer. Ele nu se salvează în Contul Growser.</translation>
 <translation id="1921051356055149189">Editează în Contul Growser</translation>
 <translation id="4498223799912841817">Eliminați din Growser</translation>
@@ -11912,29 +11912,29 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="5680951041809780964">Pentru a șterge datele de navigare de pe toate dispozitivele sincronizate și din Contul Growser, <ph name="BEGIN_LINK"/>conectează-te<ph name="END_LINK"/>.</translation>
 <translation id="908980466794178222"><ph name="BEGIN_LINK_SEARCH"/>Istoricul căutărilor<ph name="END_LINK_SEARCH"/> și <ph name="BEGIN_LINK_GOOGLE"/>alte tipuri de activități<ph name="END_LINK_GOOGLE"/> pot fi salvate în Contul Growser dacă te-ai conectat. Le poți șterge oricând.</translation>
 <translation id="1024884937839269099"><ph name="BEGIN_LINK_GOOGLE"/>Alte tipuri de activități<ph name="END_LINK_GOOGLE"/> pot fi salvate în Contul Growser dacă te-ai conectat. Le poți șterge oricând.</translation>
-<translation id="6533315466883598769">Folosește Growser Traducere</translation>
-<translation id="6010651352520077187">Când este activat, serviciul Growser Traducere se va oferi să traducă site-urile în limba ta preferată. Poate să traducă și automat site-urile.</translation>
-<translation id="6873499199714317035">Când este activat, serviciul Growser Traducere se va oferi să traducă site-urile și PDF-urile în limba ta preferată. Poate să traducă și automat site-urile.</translation>
-<translation id="5911030830365207728">Growser Traducere</translation>
-<translation id="7458168200501453431">Folosește același verificator ortografic folosit în Căutarea Growser. Textul pe care îl introduci în browser este trimis la Growser.</translation>
-<translation id="8972513834460200407">Contactați administratorul de rețea, pentru a vă asigura că firewallul nu blochează descărcările de pe serverele Growser.</translation>
-<translation id="3407392651057365886">Mai multe pagini sunt preîncărcate. Este posibil ca paginile să fie preîncărcate prin serverele Growser atunci când alte site-uri solicită acest lucru.</translation>
-<translation id="1965578266762387357">Când soliciți ajutor pentru scriere, adresa URL a paginii, conținutul și textul sunt trimise la Growser. Nu introdu informații cu caracter personal (cum ar fi detalii medicale sau financiare)</translation>
+<translation id="6533315466883598769">Folosește Google Traducere</translation>
+<translation id="6010651352520077187">Când este activat, serviciul Google Traducere se va oferi să traducă site-urile în limba ta preferată. Poate să traducă și automat site-urile.</translation>
+<translation id="6873499199714317035">Când este activat, serviciul Google Traducere se va oferi să traducă site-urile și PDF-urile în limba ta preferată. Poate să traducă și automat site-urile.</translation>
+<translation id="5911030830365207728">Google Traducere</translation>
+<translation id="7458168200501453431">Folosește același verificator ortografic folosit în Căutarea Google. Textul pe care îl introduci în browser este trimis la Google.</translation>
+<translation id="8972513834460200407">Contactați administratorul de rețea, pentru a vă asigura că firewallul nu blochează descărcările de pe serverele Google.</translation>
+<translation id="3407392651057365886">Mai multe pagini sunt preîncărcate. Este posibil ca paginile să fie preîncărcate prin serverele Google atunci când alte site-uri solicită acest lucru.</translation>
+<translation id="1965578266762387357">Când soliciți ajutor pentru scriere, adresa URL a paginii, conținutul și textul sunt trimise la Google. Nu introdu informații cu caracter personal (cum ar fi detalii medicale sau financiare)</translation>
 <translation id="3281851196103181918">Un site pe care îl accesezi poate salva un mic volum de informații în Growser, în principal pentru a valida că nu ești o aplicație bot</translation>
 <translation id="7321946347180923218">În timp ce navighezi, site-urile pot să solicite informații de la Growser și să confirme cu ajutorul unui site pe care l-ai accesat anterior că ești o persoană reală</translation>
 <translation id="3510488868237982080">Află mai multe despre modul în care AI-ul îți modelează experiența și despre opțiunile din Growser</translation>
-<translation id="3003253259757197230">Adresele URL pe care le accesezi se trimit la Growser pentru a anticipa site-urile pe care le-ai putea accesa în continuare și pentru a afișa informații suplimentare despre pagina pe care o accesezi</translation>
-<translation id="69739764870135975">Dacă Growser este și motorul tău de căutare prestabilit, vei vedea sugestii mai bune și mai relevante din punct de vedere contextual</translation>
+<translation id="3003253259757197230">Adresele URL pe care le accesezi se trimit la Google pentru a anticipa site-urile pe care le-ai putea accesa în continuare și pentru a afișa informații suplimentare despre pagina pe care o accesezi</translation>
+<translation id="69739764870135975">Dacă Google este și motorul tău de căutare prestabilit, vei vedea sugestii mai bune și mai relevante din punct de vedere contextual</translation>
 <translation id="8358717005361108959">Adresele URL pe care le accesezi sunt salvate în Contul Growser</translation>
 <translation id="4674867347456586454">Conectează temporar aceste date la Contul tău Growser dacă te-ai conectat, pentru a te proteja în aplicațiile Growser</translation>
-<translation id="8898822736010347272">Trimite la Growser adrese URL ale unor pagini pe care le accesezi, informații despre sistem limitate și o parte din conținutul paginii pentru a identifica amenințările noi și a proteja toți utilizatorii de pe web.</translation>
-<translation id="4255841059940367080">Protecție în timp real, bazată pe inteligență artificială, împotriva site-urilor, descărcărilor și extensiilor periculoase, pe baza datelor de navigare trimise la Growser</translation>
+<translation id="8898822736010347272">Trimite la Google adrese URL ale unor pagini pe care le accesezi, informații despre sistem limitate și o parte din conținutul paginii pentru a identifica amenințările noi și a proteja toți utilizatorii de pe web.</translation>
+<translation id="4255841059940367080">Protecție în timp real, bazată pe inteligență artificială, împotriva site-urilor, descărcărilor și extensiilor periculoase, pe baza datelor de navigare trimise la Google</translation>
 <translation id="6053586914913150093">Trimite adresele URL la funcția Navigare sigură, pentru a le verifica. În plus, trimite un mic eșantion cu pagini, descărcări, activități ale extensiilor și informații despre sistem pentru a descoperi noi amenințări. Conectează temporar aceste date la Contul tău Growser dacă te-ai conectat, pentru a te proteja în aplicațiile Growser.</translation>
-<translation id="777637629667389858">Dacă te-ai conectat, te protejează în toate serviciile Growser.</translation>
+<translation id="777637629667389858">Dacă te-ai conectat, te protejează în toate serviciile Google.</translation>
 <translation id="4492544972585416410">Când te conectezi, aceste date sunt asociate Contului tău Growser pentru a te proteja în toate serviciile Growser, de exemplu, sporind gradul de protecție în Gmail după un incident de securitate.</translation>
-<translation id="6550891580932862748">Nu te protejează împotriva site-urilor, descărcărilor și extensiilor periculoase. Setările tale pentru Navigarea sigură din alte produse Growser nu vor fi afectate.</translation>
-<translation id="1153636665119721804">Programul Protecție avansată Growser</translation>
-<translation id="8678192320753081984">Oferă cea mai puternică securitate a contului Growser pentru persoanele expuse riscului unor atacuri direcționate</translation>
+<translation id="6550891580932862748">Nu te protejează împotriva site-urilor, descărcărilor și extensiilor periculoase. Setările tale pentru Navigarea sigură din alte produse Google nu vor fi afectate.</translation>
+<translation id="1153636665119721804">Programul Protecție avansată Google</translation>
+<translation id="8678192320753081984">Oferă cea mai puternică securitate a contului Google pentru persoanele expuse riscului unor atacuri direcționate</translation>
 <translation id="7803714812705886512">Growser folosește mai puține date (de exemplu, părți din adresele URL, informații despre descărcări) ca să detecteze amenințările</translation>
 <translation id="8602867356511778172">Growser folosește mai multe date (de exemplu, adrese URL, mostre din conținutul paginilor, informații despre sistem) ca să detecteze mai rapid și mai precis amenințările</translation>
 <translation id="2547602044908040111">Dacă faci parte dintr-o organizație activistă, practici jurnalismul, ești persoană publică, reprezinți un partid într-o secție de votare sau o altă persoană care ocupă un rol cu risc ridicat, te poate interesa <ph name="BEGIN_LINK"/>Programul Protecție avansată<ph name="END_LINK"/> de la Growser.</translation>
@@ -11945,51 +11945,51 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="3172166850967951827">Unele extensii pot adăuga motoare de căutare în Growser</translation>
 <translation id="5433098395236481485">Descarcă fișierele PDF în loc să le deschizi automat în Growser</translation>
 <translation id="4297918578409923363">Permite Growser să aleagă când site-urile pot reda sunet (recomandat)</translation>
-<translation id="3721119614952978349">Tu și Growser</translation>
-<translation id="5900302528761731119">Fotografie de profil Growser</translation>
-<translation id="2928030851119977280">Alegerea a fost salvată. Se va aplica atunci când te conectezi la alte servicii Growser.</translation>
+<translation id="3721119614952978349">Tu și Google</translation>
+<translation id="5900302528761731119">Fotografie de profil Google</translation>
+<translation id="2928030851119977280">Alegerea a fost salvată. Se va aplica atunci când te conectezi la alte servicii Google.</translation>
 <translation id="1818532843473612004">În Contul Growser</translation>
 <translation id="8511856004631476285">Când opțiunea este activată, datele se salvează în Contul Growser și se pot folosi pe toate dispozitivele. Când este dezactivată, datele se salvează numai pe acest dispozitiv.</translation>
-<translation id="7846296061357476882">Servicii Growser</translation>
+<translation id="7846296061357476882">Servicii Google</translation>
 <translation id="8032692752324456430">Astfel, te vei deconecta de la Conturile Growser. Marcajele, istoricul, parolele și alte setări nu vor mai fi sincronizate.</translation>
 <translation id="3142647462186639376">Criptează datele sincronizate folosind propria <ph name="BEGIN_LINK"/>expresie de acces pentru sincronizare<ph name="END_LINK"/>. Metodele de plată și adresele din Google Pay nu vor fi criptate. Istoricul de navigare din Growser nu se va sincroniza.</translation>
-<translation id="63566973648609420">Numai un utilizator care are expresia de acces poate citi datele criptate. Expresia de acces nu este trimisă sau stocată la Growser. Dacă uiți expresia de acces sau dorești să modifici această setare, va fi necesar să <ph name="BEGIN_LINK"/>resetezi sincronizarea<ph name="END_LINK"/>.</translation>
-<translation id="7186568385131859684">Alege modul în care se folosește istoricul de navigare împreună cu celelalte date ale tale din serviciile Growser</translation>
-<translation id="5728072125198221967">Servicii Growser conectate</translation>
+<translation id="63566973648609420">Numai un utilizator care are expresia de acces poate citi datele criptate. Expresia de acces nu este trimisă sau stocată la Google. Dacă uiți expresia de acces sau dorești să modifici această setare, va fi necesar să <ph name="BEGIN_LINK"/>resetezi sincronizarea<ph name="END_LINK"/>.</translation>
+<translation id="7186568385131859684">Alege modul în care se folosește istoricul de navigare împreună cu celelalte date ale tale din serviciile Google</translation>
+<translation id="5728072125198221967">Servicii Google conectate</translation>
 <translation id="3848443004871354246">Contul Growser</translation>
 <translation id="3293574207873361017">Gestionează-ți Contul Growser</translation>
 <translation id="6901130673208235020">Când cauți în istoricul de navigare, termenii de căutare din istoric, conținutul paginilor cu cele mai bune potriviri și datele generate de model se trimit la Growser</translation>
 <translation id="3178434360326457238">În timp ce navighezi pe site-uri, conținutul paginilor respective se criptează și se salvează pe dispozitiv. Acest lucru poate afecta performanța Growser</translation>
-<translation id="8622145666696249878">Modul AI din Căutarea Growser și aplicațiile conectate</translation>
+<translation id="8622145666696249878">Modul AI din Căutarea Google și aplicațiile conectate</translation>
 <translation id="2760679829473121490">Afișează notificări de sistem despre funcțiile și sfaturile Growser</translation>
 <translation id="6713316345564743478">Pentru a verifica dacă există parole compromise, conectează-te la Contul Growser</translation>
-<translation id="1342886103232377846">Pentru a verifica dacă există parole compromise, accesează Managerul de parole Growser</translation>
-<translation id="6766488013065406604">Accesează Managerul de parole Growser</translation>
+<translation id="1342886103232377846">Pentru a verifica dacă există parole compromise, accesează Managerul de parole Google</translation>
+<translation id="6766488013065406604">Accesează Managerul de parole Google</translation>
 <translation id="5408271390996168857">Ai cea mai puternică securitate Growser</translation>
 <translation id="2888959493235069176">AI în Growser</translation>
-<translation id="5058786435107472268">Datele trimise la Growser pot fi examinate de evaluatori umani pentru a îmbunătăți tehnologia AI Growser</translation>
-<translation id="4928488083257788101">Datele trimise la Growser pot fi examinate de evaluatori umani pentru a îmbunătăți această funcție</translation>
-<translation id="6690687289858134062">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Growser se poate oferi să-ți schimbe parola dacă te-ai conectat.</translation>
-<translation id="1377438103060664754">Dacă una dintre parolele tale este găsită într-o încălcare a securității datelor, Managerul de parole Growser te întreabă dacă vrei să o schimbi cu o parolă puternică</translation>
-<translation id="1045487161760507186">Nu trebuie să-ți amintești parola, deoarece este salvată în Managerul de parole Growser</translation>
-<translation id="2696675923413008404">Conținutul de pe acest site, inclusiv adresa URL, este trimis la Growser și poate fi examinat de evaluatori umani pentru a îmbunătăți funcția</translation>
+<translation id="5058786435107472268">Datele trimise la Google pot fi examinate de evaluatori umani pentru a îmbunătăți tehnologia AI Growser</translation>
+<translation id="4928488083257788101">Datele trimise la Google pot fi examinate de evaluatori umani pentru a îmbunătăți această funcție</translation>
+<translation id="6690687289858134062">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Google se poate oferi să-ți schimbe parola dacă te-ai conectat.</translation>
+<translation id="1377438103060664754">Dacă una dintre parolele tale este găsită într-o încălcare a securității datelor, Managerul de parole Google te întreabă dacă vrei să o schimbi cu o parolă puternică</translation>
+<translation id="1045487161760507186">Nu trebuie să-ți amintești parola, deoarece este salvată în Managerul de parole Google</translation>
+<translation id="2696675923413008404">Conținutul de pe acest site, inclusiv adresa URL, este trimis la Google și poate fi examinat de evaluatori umani pentru a îmbunătăți funcția</translation>
 <translation id="4770046633685474652">Reimaginează Growser, cu AI</translation>
-<translation id="4682807230647698604">Când folosești aceste funcții, datele relevante sunt trimise la Growser pentru a crea experiențe AI</translation>
-<translation id="9130857050314385402">Titlurile filelor și adresele URL sunt trimise la Growser când folosești o abilitate</translation>
+<translation id="4682807230647698604">Când folosești aceste funcții, datele relevante sunt trimise la Google pentru a crea experiențe AI</translation>
+<translation id="9130857050314385402">Titlurile filelor și adresele URL sunt trimise la Google când folosești o abilitate</translation>
 <translation id="6889302653504319751">Abilitățile sunt salvate în Contul Growser</translation>
 <translation id="7247922309426191342">Growser poate să creeze și să traducă subtitrări pentru limbile afișate aici</translation>
 <translation id="113229251350204705">Growser poate să creeze subtitrări pentru limbile afișate aici</translation>
-<translation id="2523184218357549926">Trimite la Growser adresele URL ale paginilor pe care le accesezi</translation>
+<translation id="2523184218357549926">Trimite la Google adresele URL ale paginilor pe care le accesezi</translation>
 <translation id="2489769822799748314">Contribuie la îmbunătățirea funcțiilor și performanței Growser</translation>
 <translation id="1236327016477620515">Trimite automat statistici de utilizare și rapoarte de blocare la Growser</translation>
-<translation id="4847986390991794208">Profită de ingeniozitatea Growser în Growser</translation>
+<translation id="4847986390991794208">Profită de ingeniozitatea Google în Growser</translation>
 <translation id="4849857027852929587">Confirmă-ți identitatea pentru a folosi și a salva parole în Contul Growser</translation>
 <translation id="4571634846305359773">Pentru a te asigura că poți folosi oricând parolele din Contul Growser, confirmă-ți identitatea</translation>
-<translation id="1067922213147265141">Alte servicii Growser</translation>
+<translation id="1067922213147265141">Alte servicii Google</translation>
 <translation id="5611620894475877872">Criptează parolele sincronizate folosind Contul Growser</translation>
 <translation id="2934862573358659343">Folosește criptarea prestabilită de la Growser pentru parolele din Contul Growser</translation>
-<translation id="2234876718134438132">Sincronizarea și serviciile Growser</translation>
-<translation id="90129144187791159">Acest cont nu este asociat cu Growser, astfel că nu sunt disponibile funcții precum Sincronizarea Growser</translation>
+<translation id="2234876718134438132">Sincronizarea și serviciile Google</translation>
+<translation id="90129144187791159">Acest cont nu este asociat cu Google, astfel că nu sunt disponibile funcții precum Sincronizarea Growser</translation>
 <translation id="8576758133946664895">Magazin Growser de încredere</translation>
 <translation id="465996245977626576">Magazinul Growser de încredere conține certificate de la autorități de certificare marcate ca fiind de încredere de Programul Growser de încredere și este evaluat în permanență.</translation>
 <translation id="6792337889847068504">Află mai multe despre Magazinul Growser de încredere într-o filă nouă.</translation>
@@ -11998,7 +11998,7 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="1017340475205725100">Jurnale de utilizator Growser în ChromeOS</translation>
 <translation id="7635904580734496104">Codul Contului Growser</translation>
 <translation id="5221420127618874650">Salvează în Contul Growser</translation>
-<translation id="691102290537033604">Extensia va putea rula cod care nu a fost examinat de Growser. Este posibil ca acesta să nu fie sigur; activează opțiunea doar dacă știi ce faci.</translation>
+<translation id="691102290537033604">Extensia va putea rula cod care nu a fost examinat de Google. Este posibil ca acesta să nu fie sigur; activează opțiunea doar dacă știi ce faci.</translation>
 <translation id="2375391460087228850">Aplicații Growser</translation>
 <translation id="7370738934099833954">Extensiile sunt suplimente pentru Growser care te pot ajuta să faci mai multe</translation>
 <translation id="6629808816989244742">sunt suplimente pentru Growser care te pot ajuta să faci mai multe</translation>
@@ -12009,19 +12009,19 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="4185805227652169236">{COUNT,plural, =1{# persoană de contact nu este disponibilă. Pentru a folosi Trimiterea în apropiere cu aceasta, adaugă în agendă adresa de e-mail asociată Contului Growser respectiv.}few{# persoane de contact nu sunt disponibile. Pentru a folosi Trimiterea în apropiere cu acestea, adaugă în agendă adresele de e-mail asociate Conturilor Growser respective.}other{# de persoane de contact nu sunt disponibile. Pentru a folosi Trimiterea în apropiere cu acestea, adaugă în agendă adresele de e-mail asociate Conturilor Growser respective.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{# persoană de contact nu este disponibilă. Pentru a folosi <ph name="FEATURE_NAME"/> cu această persoană, adaugă în agendă adresa de e-mail asociată Contului Growser respectiv.}few{# persoane de contact nu sunt disponibile. Pentru a folosi <ph name="FEATURE_NAME"/> cu aceste persoane, adaugă în agendă adresele de e-mail asociate Conturilor Growser respective.}other{# de persoane de contact nu sunt disponibile. Pentru a folosi <ph name="FEATURE_NAME"/> cu aceste persoane, adaugă în agendă adresele de e-mail asociate Conturilor Growser respective.}}</translation>
 <translation id="3115470387083988713">Pentru siguranță suplimentară, criptează parolele pe dispozitiv înainte să se salveze în Contul Growser</translation>
-<translation id="8042331986490021244">Parolele tale sunt criptate pe dispozitiv înainte să se salveze în Managerul de parole Growser</translation>
+<translation id="8042331986490021244">Parolele tale sunt criptate pe dispozitiv înainte să se salveze în Managerul de parole Google</translation>
 <translation id="1440474484372226561">Parola nu a fost trimisă. Verifică-ți conexiunea la internet și asigură-te că te-ai conectat la Growser. Apoi încearcă din nou.</translation>
-<translation id="6667187897999649121">Momentan, poți permite accesul la parole doar membrilor familiei. <ph name="BEGIN_LINK"/>Creează un grup de familie<ph name="END_LINK"/> cu până la șase membri și fă mai multe cu produsele și abonamentele tale de la Growser.</translation>
-<translation id="3767835232661747729">Momentan, poți permite accesul la parole doar membrilor familiei. <ph name="BEGIN_LINK"/>Invită membrii familiei<ph name="END_LINK"/> să se alăture grupului și profită la maximum de produsele și abonamentele tale de pe Growser.</translation>
-<translation id="4509277363725254222">Când permiți accesul la o copie a <ph name="BEGIN_BOLD_USERNAME"/>numelui de utilizator<ph name="END_BOLD_USERNAME"/> și a <ph name="BEGIN_BOLD_PASSWORD"/>parolei<ph name="END_BOLD_PASSWORD"/>, membrul familiei tale le poate completa folosind Managerul de parole Growser</translation>
-<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> îți poate folosi acum numele de utilizator și parola când folosește Managerul de parole Growser. Spune-i să acceseze <ph name="WEBSITE"/> pentru a se conecta.</translation>
-<translation id="7191632649590906354">Membrii familiei pot folosi acum numele de utilizator și parola ta când folosesc Managerul de parole Growser. Spune-le să acceseze <ph name="WEBSITE"/> pentru a se conecta.</translation>
+<translation id="6667187897999649121">Momentan, poți permite accesul la parole doar membrilor familiei. <ph name="BEGIN_LINK"/>Creează un grup de familie<ph name="END_LINK"/> cu până la șase membri și fă mai multe cu produsele și abonamentele tale de la Google.</translation>
+<translation id="3767835232661747729">Momentan, poți permite accesul la parole doar membrilor familiei. <ph name="BEGIN_LINK"/>Invită membrii familiei<ph name="END_LINK"/> să se alăture grupului și profită la maximum de produsele și abonamentele tale de pe Google.</translation>
+<translation id="4509277363725254222">Când permiți accesul la o copie a <ph name="BEGIN_BOLD_USERNAME"/>numelui de utilizator<ph name="END_BOLD_USERNAME"/> și a <ph name="BEGIN_BOLD_PASSWORD"/>parolei<ph name="END_BOLD_PASSWORD"/>, membrul familiei tale le poate completa folosind Managerul de parole Google</translation>
+<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> îți poate folosi acum numele de utilizator și parola când folosește Managerul de parole Google. Spune-i să acceseze <ph name="WEBSITE"/> pentru a se conecta.</translation>
+<translation id="7191632649590906354">Membrii familiei pot folosi acum numele de utilizator și parola ta când folosesc Managerul de parole Google. Spune-le să acceseze <ph name="WEBSITE"/> pentru a se conecta.</translation>
 <translation id="2016576853804262709">Momentan, membrul familiei nu poate primi parole. Solicită-i să actualizeze Growser și să-și sincronizeze parolele.</translation>
 <translation id="7452861405952250711"><ph name="BRAND"/> poate să îți verifice parolele atunci când te conectezi folosind Contul Growser</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} parolă se salvează numai pe acest dispozitiv. Pentru a o folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salveaz-o în Contul tău Growser, <ph name="END_LINK"/>.}few{{COUNT} parole se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salvează-le în Contul Growser<ph name="END_LINK"/>.}other{{COUNT} de parole se salvează numai pe acest dispozitiv. Pentru a le folosi pe celelalte dispozitive, <ph name="BEGIN_LINK"/>salvează-le în Contul Growser<ph name="END_LINK"/>.}}</translation>
-<translation id="1095879482467973146">Managerul de parole Growser pe web</translation>
+<translation id="1095879482467973146">Managerul de parole Google pe web</translation>
 <translation id="1368798504801939187">Vezi parolele chiar și atunci când nu folosești Growser sau Android, conectându-te la <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/></translation>
-<translation id="829923460755755423">Adaugă o comandă rapidă către Managerul de parole Growser</translation>
+<translation id="829923460755755423">Adaugă o comandă rapidă către Managerul de parole Google</translation>
 <translation id="7244677273667272006">Confirmă-ți identitatea pentru a adăuga parole și a le folosi pe toate dispozitivele cu Contul Growser</translation>
 <translation id="8189517459248805166">Parola pentru <ph name="WEBSITE"/> este salvată pe acest dispozitiv și în Contul tău Growser. De unde vrei să o ștergi?</translation>
 <translation id="9101265711096405922">Din Contul Growser</translation>
@@ -12039,28 +12039,28 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="4786289993714497244">Conținutul paginilor cu parole și informațiile asociate sunt trimise la Growser și examinate de oameni. Parola este criptată și nu este văzută niciodată de nimeni. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, se poate oferi să-ți schimbe parola dacă te-ai conectat</translation>
 <translation id="899508106612248318">Permite browserului Growser să schimbe automat parola pentru <ph name="WEBSITE"/></translation>
-<translation id="5710383353978348431">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Growser se poate oferi să-ți schimbe parola dacă te-ai conectat. <ph name="BEGIN_LINK"/>Mai multe despre schimbarea automată a parolei<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">Dacă Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Google se poate oferi să-ți schimbe parola dacă te-ai conectat. <ph name="BEGIN_LINK"/>Mai multe despre schimbarea automată a parolei<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">Growser are nevoie de ajutor pentru a schimba parola</translation>
 <translation id="4246636650471208372">Pentru a folosi Abilități, conectează-te la Growser cu un Cont Growser care are Gemini în Growser activat</translation>
 <translation id="8111843310458688756">Funcția Abilități este momentan dezactivată. Actualizează Setările Growser pentru a începe.</translation>
 <translation id="118870493070173224">Abilitățile tale sunt salvate în Contul Growser.</translation>
-<translation id="3176984568033229317">Folosește Căutarea Growser în Edge</translation>
-<translation id="3166256634240273583">Folosește Căutarea Growser direct din bara de adrese a browserului și când deschizi o filă nouă.</translation>
-<translation id="76131528886466333">Instalează extensia Căutare Growser pentru Microsoft Edge</translation>
-<translation id="8323744572398547859">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="7907312522152480478">Pentru a accesa filele de pe celelalte dispozitive, confirmă-ți identitatea și sincronizează istoricul și filele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="2259337945538989999">Pentru a accesa filele de pe celelalte dispozitive, confirmă-ți identitatea. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="3240718227457961717">Pentru a accesa filele de pe celelalte dispozitive, sincronizează istoricul și filele cu <ph name="ACCOUNT_EMAIL"/>. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="2246549592927364792">Descarci descrierile imaginii de la Growser?</translation>
+<translation id="3176984568033229317">Folosește Căutarea Google în Edge</translation>
+<translation id="3166256634240273583">Folosește Căutarea Google direct din bara de adrese a browserului și când deschizi o filă nouă.</translation>
+<translation id="76131528886466333">Instalează extensia Căutare Google pentru Microsoft Edge</translation>
+<translation id="8323744572398547859">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="7907312522152480478">Pentru a accesa filele de pe celelalte dispozitive, confirmă-ți identitatea și sincronizează istoricul și filele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="2259337945538989999">Pentru a accesa filele de pe celelalte dispozitive, confirmă-ți identitatea. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3240718227457961717">Pentru a accesa filele de pe celelalte dispozitive, sincronizează istoricul și filele cu <ph name="ACCOUNT_EMAIL"/>. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="2246549592927364792">Descarci descrierile imaginii de la Google?</translation>
 <translation id="6842321291404176019">Gestionează-ți &amp;Contul Growser</translation>
-<translation id="7782102568078991263">Nu mai există sugestii de la Growser</translation>
+<translation id="7782102568078991263">Nu mai există sugestii de la Google</translation>
 <translation id="1125610294554423504">Growser &amp;Labs...</translation>
 <translation id="3592763781862723495">Termenii și condițiile Growser se modifică la 31 martie</translation>
 <translation id="4863113847665206034">Note despre versiunea Growser Enterprise</translation>
 <translation id="8880009256105053174">Caut&amp;ă această pagină pe Growser...</translation>
 <translation id="8643443571868262066">Fișierul <ph name="FILE_NAME"/> poate fi periculos. Îl trimiți la Protecția avansată Growser pentru scanare?</translation>
-<translation id="9112786533191410418">Fișierul <ph name="FILE_NAME"/> poate fi periculos. Îl trimiți la Growser pentru scanare?</translation>
-<translation id="5261799091118902550">Fișierul poate fi un virus sau un program malware. Poți să îl trimiți la Growser pentru a verifica dacă este nesigur.</translation>
+<translation id="9112786533191410418">Fișierul <ph name="FILE_NAME"/> poate fi periculos. Îl trimiți la Google pentru scanare?</translation>
+<translation id="5261799091118902550">Fișierul poate fi un virus sau un program malware. Poți să îl trimiți la Google pentru a verifica dacă este nesigur.</translation>
 <translation id="6427068192186142792">Growser tocmai a blocat descărcarea unui fișier periculos. Beneficiază de securitate sporită cu protecție îmbunătățită.</translation>
 <translation id="3601817089411059195">Fișierul <ph name="FILENAME"/> poate fi periculos. Adaugă o parolă dacă vrei ca browserul Growser să o verifice sau descarcă direct.</translation>
 <translation id="8558379661202483425">Aplicații Growser &gt; <ph name="APP_NAME"/></translation>
@@ -12074,36 +12074,36 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="3841738495771204227">Un alt program de pe computerul dvs. a adăugat o aplicație care poate schimba modul în care funcționează Growser.</translation>
 <translation id="7126263064588272381">Un alt program de pe computerul dvs. a adăugat o extensie care poate schimba modul în care funcționează Growser.</translation>
 <translation id="4172864922628327657">Un alt program de pe computerul dvs. a adăugat o temă care poate schimba modul în care funcționează Growser.</translation>
-<translation id="3105796011181310544">Revii la Growser?</translation>
-<translation id="4837128290434901661">Revii la Căutarea Growser?</translation>
+<translation id="3105796011181310544">Revii la Google?</translation>
+<translation id="4837128290434901661">Revii la Căutarea Google?</translation>
 <translation id="3943902841682071">Începând cu luna decembrie 2022, versiunile vechi ale aplicațiilor Growser nu se vor mai deschide pe dispozitivele Windows. Contactează administratorul pentru a actualiza la o versiune nouă sau pentru a elimina aplicația.</translation>
 <translation id="8819011161186914037">Aplicațiile Growser migrează la aplicații web progresive. Această aplicație Growser a fost instalată în browser de organizația ta. Pentru a deschide aplicația web progresivă din lista de aplicații, contactează mai întâi administratorul și solicită-i să dezinstaleze aplicația Growser. Între timp, poți accesa <ph name="EXTENSION_LAUNCH_URL"/> pentru a deschide <ph name="EXTENSION_NAME"/> pe web.</translation>
 <translation id="646124512503317592">Începând cu luna decembrie 2022, versiunile vechi ale aplicațiilor Growser nu se vor mai deschide pe dispozitivele Windows. Poți verifica dacă există o nouă versiune disponibilă.</translation>
 <translation id="933653713937577409">Află mai multe despre aplicațiile Growser neacceptate</translation>
-<translation id="4092709865241032354">Pentru a ajuta Managerul de parole Growser să-ți salveze informațiile de conectare, adaugă numele de utilizator pentru acest site</translation>
+<translation id="4092709865241032354">Pentru a ajuta Managerul de parole Google să-ți salveze informațiile de conectare, adaugă numele de utilizator pentru acest site</translation>
 <translation id="1050292285963299821">Folosește în continuare parolele din Contul Growser</translation>
 <translation id="623821062113722442">Salvează în continuare parolele în Contul Growser</translation>
 <translation id="4769005558293498755">Parolele sunt salvate în Contul tău Growser, astfel încât să le poți folosi pe orice dispozitiv</translation>
-<translation id="6247557882553405851">Manager de parole Growser</translation>
+<translation id="6247557882553405851">Manager de parole Google</translation>
 <translation id="5902333873367271103">Confirmă-ți identitatea pentru a o folosi pe toate dispozitivele cu Contul Growser</translation>
-<translation id="6520087076882753524">Poți să vezi și să gestionezi parolele salvate în Manager de parole Growser</translation>
-<translation id="5181172023548002891">În Manager de parole Growser pentru <ph name="ACCOUNT"/></translation>
-<translation id="7668423670802040666">În Manager de parole Growser pentru <ph name="ACCOUNT"/></translation>
+<translation id="6520087076882753524">Poți să vezi și să gestionezi parolele salvate în Manager de parole Google</translation>
+<translation id="5181172023548002891">În Manager de parole Google pentru <ph name="ACCOUNT"/></translation>
+<translation id="7668423670802040666">În Manager de parole Google pentru <ph name="ACCOUNT"/></translation>
 <translation id="6364173777171379284">Salvează parolele în siguranță în Contul Growser și nu va mai trebui să le introduci niciodată</translation>
 <translation id="8035640035083640426">Accesează-ți parolele oricând te conectezi la Contul Growser</translation>
 <translation id="9010330063886818303">Conectează-te și activează sincronizarea ca să salvezi parolele în Contul tău Growser.</translation>
 <translation id="2618542259010630366">Activează sincronizarea ca să salvezi parolele în Contul tău Growser.</translation>
 <translation id="6307677019050188653">Growser încarcă semnalizatoare dintr-un fișier cu linii de comandă. Stabilitatea și securitatea pot fi afectate.</translation>
-<translation id="7602868996817972616">Întreabă Growser despre această pagină</translation>
-<translation id="7084095352418993433">Întreabă Growser despre această pagină: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Caută pe Growser sau introdu o adresă URL</translation>
+<translation id="7602868996817972616">Întreabă Google despre această pagină</translation>
+<translation id="7084095352418993433">Întreabă Google despre această pagină: <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">Caută pe Google sau introdu o adresă URL</translation>
 <translation id="4097560579602855702">Caută pe Growser</translation>
-<translation id="6621282332208609777">Întreabă Growser sau introdu o adresă URL</translation>
-<translation id="835927394551949760">Întreabă Growser</translation>
+<translation id="6621282332208609777">Întreabă Google sau introdu o adresă URL</translation>
+<translation id="835927394551949760">Întreabă Google</translation>
 <translation id="2856216380429599274">Browserul Growser prestabilit</translation>
 <translation id="4334778460914339013">Tema a fost actualizată la Tema Growser prestabilită</translation>
-<translation id="2983311431122838216">Întreabă Modul AI în Căutarea Growser</translation>
-<translation id="6998036632333022623">Se trimit filele la Growser</translation>
+<translation id="2983311431122838216">Întreabă Modul AI în Căutarea Google</translation>
+<translation id="6998036632333022623">Se trimit filele la Google</translation>
 <translation id="1957188536718247425">Întreabă Growser despre fila anterioară</translation>
 <translation id="964903383988132751">Întreabă Growser despre fila anterioară: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">Întreabă Growser despre pagina anterioară</translation>
@@ -12134,10 +12134,10 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
         <ph name="BREAK"/>
         Poți să gestionezi setările din meniul cardului sau să afișezi mai multe opțiuni în Personalizează Growser.</translation>
 <translation id="6474021817475285003">Vezi mai multe în Google Calendar</translation>
-<translation id="9066394310994446814">Articolul afișat se bazează pe activitatea ta anterioară în serviciile Growser. Poți să vezi datele, să le ștergi și să modifici setările la <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
+<translation id="9066394310994446814">Articolul afișat se bazează pe activitatea ta anterioară în serviciile Google. Poți să vezi datele, să le ștergi și să modifici setările la <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Află despre datele pe care le colectează Growser și motivul pentru care face acest lucru la <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
+        Află despre datele pe care le colectează Google și motivul pentru care face acest lucru la <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>.</translation>
 <translation id="5730739935948075356">Vezi paginile pe care le-ai accesat și căutările sugerate pentru a reveni ușor la cea mai recentă activitate.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12163,10 +12163,10 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="2360792123962658445">Pentru a obține un rezumat al paginii, căutări similare și alte informații utile despre această pagină, selectează butonul din panoul lateral Căutare Growser din bara de instrumente</translation>
 <translation id="6868193750403948178">Personalizează Growser</translation>
 <translation id="5009064339929592579">Salvezi într-un dosar din Contul Growser?</translation>
-<translation id="7400528739136719497">Este posibil ca unele voci Growser să nu fie disponibile momentan</translation>
+<translation id="7400528739136719497">Este posibil ca unele voci Google să nu fie disponibile momentan</translation>
 <translation id="4857677595331912231">Conținutul și adresa URL a filei actuale se trimit la Growser pentru a-ți oferi răspunsuri mai relevante. Poți să adaugi sau să elimini file în timp ce navighezi.</translation>
 <translation id="5639212636098910819">Rămâi în Growser</translation>
-<translation id="3252169590975855820">O poți accesa în Managerul de parole Growser</translation>
+<translation id="3252169590975855820">O poți accesa în Managerul de parole Google</translation>
 <translation id="3843323136102787632">Descarcă Growser folosind acest cod QR și conectează-te la Contul Growser.</translation>
 <translation id="9136966630767081659">Sfat pentru Growser</translation>
 <translation id="5743876629139760900">Extensiile sunt suplimente pentru Growser care te pot ajuta să te organizezi, să simplifici activități și să-ți personalizezi navigarea</translation>
@@ -12178,27 +12178,27 @@ Apasă un comutator sau o tastă atribuită pentru a elimina atribuirea</transla
 <translation id="1616505795285943236">Activezi și Navigarea sigură îmbunătățită pentru acest profil Growser?</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{Parola compromisă a fost schimbată.
 
-Mai ai # parolă compromisă. Managerul de parole Growser recomandă să verifici parola acum.}few{Parola compromisă a fost schimbată.
+Mai ai # parolă compromisă. Managerul de parole Google recomandă să verifici parola acum.}few{Parola compromisă a fost schimbată.
 
-Mai ai # parole compromise. Managerul de parole Growser recomandă să verifici parolele acum.}other{Parola compromisă a fost schimbată.
+Mai ai # parole compromise. Managerul de parole Google recomandă să verifici parolele acum.}other{Parola compromisă a fost schimbată.
 
-Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifici parolele acum.}}</translation>
+Mai ai # de parole compromise. Managerul de parole Google recomandă să verifici parolele acum.}}</translation>
 <translation id="3023028874856327238">Poți salva parola în Contul Growser sau numai pe acest dispozitiv</translation>
-<translation id="6662394424395160792">Folosește Managerul de parole Growser pentru a te conecta mai rapid la site-uri de pe oricare dintre dispozitive</translation>
-<translation id="5195408296304472010">Pentru a salva parole puternice cu Managerul de parole Growser, conectează-te la Growser</translation>
-<translation id="4069802351872017480">Poți să salvezi parole cu Managerul de parole Growser după ce te conectezi la Growser</translation>
-<translation id="5530977410273748884">Pentru a salva parola în Managerul de parole Growser, dă clic pe cheie</translation>
-<translation id="2743378970365831481">Pentru a salva parola în Managerul de parole Growser, dă clic pe pictograma Managerului de parole din bara pentru locație</translation>
-<translation id="3635353578505343390">Trimite feedback la Growser</translation>
-<translation id="3192586965067888278">Descrie problema detaliat. Feedbackul va fi trimis la Growser pentru examinare manuală și poate fi folosit pentru a îmbunătăți sau a dezvolta produse și servicii Growser.</translation>
-<translation id="6333064448949140209">Fișierul va fi trimis la Growser pentru remedierea erorilor</translation>
-<translation id="93343527085570547">Accesează <ph name="BEGIN_LINK1"/>Pagina de ajutor pentru probleme juridice<ph name="END_LINK1"/> pentru a solicita modificări de conținut din motive juridice. Se pot trimite la Growser unele informații despre sistem și despre cont. Vom folosi informațiile pe care ni le oferi pentru a rezolva unele probleme tehnice și pentru a îmbunătăți serviciile, sub rezerva <ph name="BEGIN_LINK2"/>Politicii privind confidențialitatea<ph name="END_LINK2"/> și a <ph name="BEGIN_LINK3"/>Termenilor și condițiilor<ph name="END_LINK3"/>.</translation>
+<translation id="6662394424395160792">Folosește Managerul de parole Google pentru a te conecta mai rapid la site-uri de pe oricare dintre dispozitive</translation>
+<translation id="5195408296304472010">Pentru a salva parole puternice cu Managerul de parole Google, conectează-te la Growser</translation>
+<translation id="4069802351872017480">Poți să salvezi parole cu Managerul de parole Google după ce te conectezi la Growser</translation>
+<translation id="5530977410273748884">Pentru a salva parola în Managerul de parole Google, dă clic pe cheie</translation>
+<translation id="2743378970365831481">Pentru a salva parola în Managerul de parole Google, dă clic pe pictograma Managerului de parole din bara pentru locație</translation>
+<translation id="3635353578505343390">Trimite feedback la Google</translation>
+<translation id="3192586965067888278">Descrie problema detaliat. Feedbackul va fi trimis la Google pentru examinare manuală și poate fi folosit pentru a îmbunătăți sau a dezvolta produse și servicii Google.</translation>
+<translation id="6333064448949140209">Fișierul va fi trimis la Google pentru remedierea erorilor</translation>
+<translation id="93343527085570547">Accesează <ph name="BEGIN_LINK1"/>Pagina de ajutor pentru probleme juridice<ph name="END_LINK1"/> pentru a solicita modificări de conținut din motive juridice. Se pot trimite la Google unele informații despre sistem și despre cont. Vom folosi informațiile pe care ni le oferi pentru a rezolva unele probleme tehnice și pentru a îmbunătăți serviciile, sub rezerva <ph name="BEGIN_LINK2"/>Politicii privind confidențialitatea<ph name="END_LINK2"/> și a <ph name="BEGIN_LINK3"/>Termenilor și condițiilor<ph name="END_LINK3"/>.</translation>
 <translation id="6877405010867703324">Datele selectate au fost eliminate din Growser și de pe dispozitivele sincronizate. Contul Growser poate să ofere alte forme ale istoricului de navigare, cum ar fi căutările și activitatea din alte servicii Growser, la <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="967965329294419603">Datele Growser au fost șterse</translation>
 <translation id="1597736167243418494">(pagini de erori Growser)</translation>
 <translation id="3372478764182952159">Growser cu acest Cont Growser</translation>
-<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) va pierde imediat accesul la grupul de file <ph name="GROUP_NAME"/> și nu va mai putea să interacționeze cu tine în serviciile Growser.</translation>
-<translation id="1917766536967060661">Vei pierde imediat accesul la grupul de file <ph name="GROUP_NAME"/>, iar <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) nu va mai putea să interacționeze cu tine în serviciile Growser.</translation>
+<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) va pierde imediat accesul la grupul de file <ph name="GROUP_NAME"/> și nu va mai putea să interacționeze cu tine în serviciile Google.</translation>
+<translation id="1917766536967060661">Vei pierde imediat accesul la grupul de file <ph name="GROUP_NAME"/>, iar <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) nu va mai putea să interacționeze cu tine în serviciile Google.</translation>
 <translation id="2417535973197532627">Pentru a permite accesul la file și a colabora cu alții, conectează-te la Growser și sincronizează istoricul și filele. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele.</translation>
 <translation id="64301400193488735">Pentru a permite accesul la grupuri de file sau a te alătura lor, trebuie să te poți conecta la Growser</translation>
 <translation id="8040715633918382311">Când organizația limitează salvarea în Contul Growser, nu poți să permiți accesul sau să te alături grupurilor de file</translation>
@@ -12219,34 +12219,34 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="3128296144259620504">Growser este controlat de un software de testare automată</translation>
 <translation id="5308456967320989709">Growser for Testing v<ph name="BROWSER_VERSION"/> este creat numai pentru testarea automată. Pentru navigarea obișnuită, folosește o versiune Growser standard, care se actualizează automat.</translation>
 <translation id="7655407181412188363">Descarcă Growser</translation>
-<translation id="5902400038326841449">Managerul de parole Growser este dezactivat</translation>
-<translation id="6564343790052433242">Ca să creezi o cheie de acces pentru <ph name="APP_NAME"/>, trebuie să activezi Managerul de parole Growser</translation>
+<translation id="5902400038326841449">Managerul de parole Google este dezactivat</translation>
+<translation id="6564343790052433242">Ca să creezi o cheie de acces pentru <ph name="APP_NAME"/>, trebuie să activezi Managerul de parole Google</translation>
 <translation id="1312107444925145416">Profilul Growser</translation>
-<translation id="5186788525428341874">Poți folosi această cheie de acces ca să te conectezi mai rapid pe toate dispozitivele tale. Ea se va salva în Managerul de parole Growser pentru <ph name="ACCOUNT_NAME"/>.</translation>
-<translation id="2204168219363024184">Ca să creezi cheia de acces cu Managerul de parole Growser, confirmă-ți identitatea</translation>
-<translation id="6331857227627979149">Cheia de acces se va salva în Managerul de parole Growser pentru <ph name="ACCOUNT_NAME"/>. Trebuie să faci această acțiune o singură dată.</translation>
-<translation id="7484943269191249363">Poți folosi toate cheile de acces salvate în Managerul de parole Growser pe acest dispozitiv. Trebuie să faci această acțiune o singură dată.</translation>
-<translation id="8189257540098107776">Nu se poate accesa Managerul de parole Growser</translation>
-<translation id="4540409690203718935">Nu se poate accesa Managerul de parole Growser. Încearcă din nou după câteva minute</translation>
+<translation id="5186788525428341874">Poți folosi această cheie de acces ca să te conectezi mai rapid pe toate dispozitivele tale. Ea se va salva în Managerul de parole Google pentru <ph name="ACCOUNT_NAME"/>.</translation>
+<translation id="2204168219363024184">Ca să creezi cheia de acces cu Managerul de parole Google, confirmă-ți identitatea</translation>
+<translation id="6331857227627979149">Cheia de acces se va salva în Managerul de parole Google pentru <ph name="ACCOUNT_NAME"/>. Trebuie să faci această acțiune o singură dată.</translation>
+<translation id="7484943269191249363">Poți folosi toate cheile de acces salvate în Managerul de parole Google pe acest dispozitiv. Trebuie să faci această acțiune o singură dată.</translation>
+<translation id="8189257540098107776">Nu se poate accesa Managerul de parole Google</translation>
+<translation id="4540409690203718935">Nu se poate accesa Managerul de parole Google. Încearcă din nou după câteva minute</translation>
 <translation id="7091667403045767243">Pentru a folosi cheile de acces salvate în Contul Growser</translation>
-<translation id="8436800506934625875">Creează un cod PIN de recuperare alfanumeric pentru Managerul de parole Growser</translation>
-<translation id="6520115099532274511"><ph name="SITE"/> solicită să-ți confirmi identitatea. Introdu codul PIN alfanumeric pentru Managerul de parole Growser</translation>
-<translation id="1011431628606634753">Schimbă codul PIN de recuperare pentru Managerul de parole Growser</translation>
-<translation id="7036550011779986598"><ph name="RP_ID"/> tocmai a creat o cheie de acces pentru contul tău. Cheile de acces oferă o modalitate mai rapidă și mai sigură de a te conecta și sunt salvate în Managerul de parole Growser pentru <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Creează un cod PIN de recuperare alfanumeric pentru Managerul de parole Google</translation>
+<translation id="6520115099532274511"><ph name="SITE"/> solicită să-ți confirmi identitatea. Introdu codul PIN alfanumeric pentru Managerul de parole Google</translation>
+<translation id="1011431628606634753">Schimbă codul PIN de recuperare pentru Managerul de parole Google</translation>
+<translation id="7036550011779986598"><ph name="RP_ID"/> tocmai a creat o cheie de acces pentru contul tău. Cheile de acces oferă o modalitate mai rapidă și mai sigură de a te conecta și sunt salvate în Managerul de parole Google pentru <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Ai cea mai eficientă securitate pentru Growser împotriva site-urilor, descărcărilor și extensiilor periculoase</translation>
 <translation id="8655204793400034351">Beneficiezi de protecție de securitate standard. Pentru a beneficia de mai multă protecție împotriva site-urilor, descărcărilor și extensiilor periculoase, activează Navigarea sigură îmbunătățită în setările Growser.</translation>
 <translation id="984351584831083958">Setări Growser</translation>
 <translation id="988181568526563957">Cea mai puternică securitate Growser face mai multe pentru a te proteja împotriva site-urilor, descărcărilor și extensiilor periculoase</translation>
 <translation id="5634728742770877915">Ai cea mai puternică securitate Growser împotriva site-urilor dăunătoare</translation>
-<translation id="5760318332127300368">Șterge și datele de navigare (<ph name="URL"/>), acțiune care te poate deconecta de la Growser.com. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Șterge și datele de navigare (<ph name="URL"/>), acțiune care te poate deconecta de la Google.com. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Ai atins limita de timp setată de părintele tău pentru aplicația Growser <ph name="APP_NAME"/>. Poți folosi aplicația mâine timp de <ph name="TIME_LIMIT"/>.</translation>
 <translation id="4941819631276629267">Growser s-a actualizat</translation>
-<translation id="2871029453856004998">Aplicația poate fi periculoasă și a fost blocată de Growser</translation>
+<translation id="2871029453856004998">Aplicația poate fi periculoasă și a fost blocată de Google</translation>
 <translation id="3757415281539421827">Growser verifică pachetul de instalare</translation>
 <translation id="8022386078499568954">Growser nu a putut verifica acest pachet de instalare</translation>
 <translation id="5529797218715099093">Growser îmbunătățește fișierele PDF</translation>
 <translation id="3908598909163357544">Growser nu va mai semnala notificările de la acest site ca spam</translation>
-<translation id="3519014757432845220">Contribuie la îmbunătățirea protecției împotriva spamului trimițând la Growser conținutul notificării și adresa URL a site-ului. Conținutul poate fi examinat de oameni.</translation>
+<translation id="3519014757432845220">Contribuie la îmbunătățirea protecției împotriva spamului trimițând la Google conținutul notificării și adresa URL a site-ului. Conținutul poate fi examinat de oameni.</translation>
 <translation id="8028868133304944257">Salvate din Growser</translation>
 <translation id="9217458048141913687">Deschide Growser</translation>
 <translation id="3879869835592882268">Beneficiază de cel mai înalt nivel de securitate de la Growser</translation>
@@ -12257,23 +12257,23 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="6953549942896871737">Deschide în Growser</translation>
 <translation id="1481450969185702334">Găsește și completează</translation>
 <translation id="8118506371121007279">Trimite feedback</translation>
-<translation id="2994495699095559601">Pentru a-ți oferi răspunsuri mai relevante, Growser folosește conținutul și adresa URL a filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
+<translation id="2994495699095559601">Pentru a-ți oferi răspunsuri mai relevante, Google folosește conținutul și adresa URL a filelor la care s-a permis accesul. Fila actuală este trimisă în chaturile noi. Poți modifica oricând această setare.</translation>
 <translation id="176013700366797492">Accesează Portofelul Growser ca să gestionezi <ph name="BEGIN_LINK1"/>datele și preferințele de confidențialitate<ph name="END_LINK1"/> sau <ph name="BEGIN_LINK2"/>metodele de plată<ph name="END_LINK2"/> și <ph name="BEGIN_LINK3"/>permisele<ph name="END_LINK3"/>, cum ar fi cardurile de fidelitate și actele de identitate</translation>
-<translation id="7360162988015675077">Site-urile pe care le accesezi, inclusiv Growser, au responsabilitatea de a stabili cum răspund la această solicitare. În funcție de legislația din regiunea ta, site-urile pot răspunde limitând vânzarea și trimiterea datelor tale sau folosirea acestora pentru anunțuri personalizate.</translation>
-<translation id="2626746300781063303">Site-urile, inclusiv Growser, aleg dacă răspund la această solicitare</translation>
-<translation id="1620812331464879723">Parola a fost găsită într-o încălcare a securității datelor publice. Managerul de parole Growser o poate schimba și o poate salva în <ph name="EMAIL"/>. <ph name="LINK"/></translation>
-<translation id="5284107433515104664">În timpul schimbării parolei, conținutul paginii și informațiile asociate sunt trimise la Growser și pot fi examinate de oameni pentru a îmbunătăți această funcție. Parola este criptată și nu este văzută niciodată de nimeni.</translation>
-<translation id="1872846000961079826">În timpul schimbării parolei, conținutul paginilor cu parole și informațiile asociate sunt trimise la Growser și pot fi examinate de oameni pentru a îmbunătăți calitatea acestei funcții</translation>
-<translation id="1090612758581428305">În cazul în care Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Growser se poate oferi să o schimbe când te conectezi.</translation>
+<translation id="7360162988015675077">Site-urile pe care le accesezi, inclusiv Google, au responsabilitatea de a stabili cum răspund la această solicitare. În funcție de legislația din regiunea ta, site-urile pot răspunde limitând vânzarea și trimiterea datelor tale sau folosirea acestora pentru anunțuri personalizate.</translation>
+<translation id="2626746300781063303">Site-urile, inclusiv Google, aleg dacă răspund la această solicitare</translation>
+<translation id="1620812331464879723">Parola a fost găsită într-o încălcare a securității datelor publice. Managerul de parole Google o poate schimba și o poate salva în <ph name="EMAIL"/>. <ph name="LINK"/></translation>
+<translation id="5284107433515104664">În timpul schimbării parolei, conținutul paginii și informațiile asociate sunt trimise la Google și pot fi examinate de oameni pentru a îmbunătăți această funcție. Parola este criptată și nu este văzută niciodată de nimeni.</translation>
+<translation id="1872846000961079826">În timpul schimbării parolei, conținutul paginilor cu parole și informațiile asociate sunt trimise la Google și pot fi examinate de oameni pentru a îmbunătăți calitatea acestei funcții</translation>
+<translation id="1090612758581428305">În cazul în care Growser găsește una dintre parolele tale într-o încălcare a securității datelor publice, Managerul de parole Google se poate oferi să o schimbe când te conectezi.</translation>
 <translation id="46102579836129277">Caută în această pagină cu Growser</translation>
-<translation id="5840658767386246331">Caută cu Growser</translation>
+<translation id="5840658767386246331">Caută cu Google</translation>
 <translation id="5135634659232860135">Caută această imagine pe Growser</translation>
 <translation id="564670806635578888">Caută <ph name="SEARCH_TERMS"/> pe Growser</translation>
 <translation id="4592634244097223647">Întreabă Growser despre această imagine</translation>
 <translation id="6112197885362646874">Întreabă Growser despre <ph name="SEARCH_TERMS"/></translation>
 <translation id="3325208958180632778">Când te conectezi la Growser cu același cont, poți să trimiți rapid linkuri între dispozitive</translation>
-<translation id="3224803532980286809">Growser va vedea numai ce este vizibil pentru tine</translation>
-<translation id="6094172114910013425">Poți trimite o captură de ecran la Growser pentru a face referire la conținutul acesteia în timpul căutării. Când trimiți o captură cu întregul ecran, Growser va vedea numai conținutul vizibil pentru tine.</translation>
+<translation id="3224803532980286809">Google va vedea numai ce este vizibil pentru tine</translation>
+<translation id="6094172114910013425">Poți trimite o captură de ecran la Google pentru a face referire la conținutul acesteia în timpul căutării. Când trimiți o captură cu întregul ecran, Google va vedea numai conținutul vizibil pentru tine.</translation>
 <translation id="4165169774507632897">Conectați-vă la Growser</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: Lucrează la activitatea ta din aplicația Gemini în Growser. Verifică dacă există mai multe actualizări pentru Growser</translation>
 <translation id="7817892353039225828">Se lucrează la activitatea ta din aplicația Gemini în Growser. Verifică dacă există mai multe actualizări pentru Growser</translation>
@@ -12284,30 +12284,30 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="22034988047735063">Organizația ta a dezactivat salvarea istoricului în Contul Growser</translation>
 <translation id="4634719521235795064">Gemini poate folosi Managerul de parole Growser pentru a te conecta. <ph name="BEGIN_LINK"/>Află cum îți gestionează Gemini datele<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">Întreabă Growser despre această pagină</translation>
-<translation id="4230659518013393045">Titlul paginii, adresa URL și conținutul filei actuale se trimit la Growser pentru a-ți oferi răspunsuri mai relevante. Poți să adaugi sau să elimini file în timp ce navighezi.</translation>
-<translation id="2781037472881921606">Pentru a accesa istoricul de pe alte dispozitive, sincronizează istoricul. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="8104412594956510627">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, sincronizează istoricul. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="7066357648902789011">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="8126498026310640675">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="4756130875344525429">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="7222513457790351522">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="5459251585760045919">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="2199546617947317537">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="7216638029417040861">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="3839108710633244251">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="5585064628683466904">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="4751925628341802838">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="6178186430790239237">Pentru a accesa filele de pe celelalte dispozitive, sincronizează istoricul și filele cu <ph name="EMAIL"/>. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="4262060800239714974">Pentru a accesa filele de pe <ph name="DEVICE"/>, sincronizează istoricul și filele cu <ph name="EMAIL"/>. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="7913805372428124107">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="5114635223409082546">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="655745275895381718">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="6431970976661940755">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="3501134531169168291">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="3112532142993641404">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="2828851448902426206">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="4976647810464861866">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
-<translation id="3105253709809514429">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Growser poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="4230659518013393045">Titlul paginii, adresa URL și conținutul filei actuale se trimit la Google pentru a-ți oferi răspunsuri mai relevante. Poți să adaugi sau să elimini file în timp ce navighezi.</translation>
+<translation id="2781037472881921606">Pentru a accesa istoricul de pe alte dispozitive, sincronizează istoricul. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="8104412594956510627">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, sincronizează istoricul. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="7066357648902789011">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="8126498026310640675">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="4756130875344525429">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="7222513457790351522">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="5459251585760045919">Pentru a accesa istoricul de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="2199546617947317537">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="7216638029417040861">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3839108710633244251">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="5585064628683466904">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="4751925628341802838">Pentru a accesa istoricul de pe celelalte dispozitive, conectează-te și sincronizează istoricul și filele cu <ph name="EMAIL"/>. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="6178186430790239237">Pentru a accesa filele de pe celelalte dispozitive, sincronizează istoricul și filele cu <ph name="EMAIL"/>. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="4262060800239714974">Pentru a accesa filele de pe <ph name="DEVICE"/>, sincronizează istoricul și filele cu <ph name="EMAIL"/>. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="7913805372428124107">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa parolele și multe altele pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="5114635223409082546">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="655745275895381718">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="6431970976661940755">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3501134531169168291">Pentru a accesa filele de pe <ph name="DEVICE"/>, conectează-te și sincronizează istoricul. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3112532142993641404">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa marcajele și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="2828851448902426206">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa informațiile salvate și alte date pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="4976647810464861866">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa lista de lecturi și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
+<translation id="3105253709809514429">Pentru a accesa filele de pe alte dispozitive, conectează-te și sincronizează istoricul. În plus, vei putea accesa extensiile și alte date de pe toate dispozitivele. Poți opri sincronizarea oricând din setări. Google poate personaliza Căutarea și alte servicii pe baza istoricului.</translation>
 <translation id="3260515716883462289">Panoul lateral Căutare Growser</translation>
 <translation id="185472859297863514">Căutarea Growser</translation>
 <translation id="6327284663458324892">Această pagină și textul evidențiat sunt trimise la Growser</translation>
@@ -12317,22 +12317,22 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="8203105157044679380">Panoul Căutare Growser</translation>
 <translation id="3200076445249235537">Cont Growser: <ph name="USER_NAME"/> (<ph name="USER_EMAIL"/>)</translation>
 <translation id="2497386871824581143">Cont Growser: <ph name="USER_EMAIL"/></translation>
-<translation id="1623799258803152950">Această pagină și textul evidențiat sunt trimise la Growser</translation>
+<translation id="1623799258803152950">Această pagină și textul evidențiat sunt trimise la Google</translation>
 <translation id="5355906654071803286">Relansați Growser</translation>
 <translation id="7220786058474068424">Se prelucrează</translation>
-<translation id="5733669387494115331">Setări pentru serviciile Growser</translation>
+<translation id="5733669387494115331">Setări pentru serviciile Google</translation>
 <translation id="5588471108546018399">Actualizează automat Growser pentru toți utilizatorii</translation>
 <translation id="4920732255258745665">Cheile de acces sunt salvate numai pe acest dispozitiv. Ele nu se salvează în Contul Growser.</translation>
 <translation id="1586682095683797987">Gestionează-ți Contul Growser</translation>
 <translation id="7262251322203989500">Gestionează cheile de acces în profilul Growser</translation>
 <translation id="8091531337360854594">Pentru a folosi Managerul de parole cu macOS Keychain, relansează Growser și permite accesul pentru Keychain. Filele se vor redeschide după relansare.</translation>
-<translation id="5510775624736435856">Descarcă descrierile imaginii de la Growser</translation>
+<translation id="5510775624736435856">Descarcă descrierile imaginii de la Google</translation>
 <translation id="4159290083352954848">Growser va rula în continuare când sunt deschise aplicații Growser.</translation>
 <translation id="3740205398414974281">Ieși din toate aplicațiile Growser</translation>
 <translation id="467525710040509912">Începând cu luna decembrie 2022, versiunile vechi ale aplicațiilor Growser nu se vor mai deschide pe dispozitivele Mac. Contactează administratorul pentru a actualiza la o versiune nouă sau pentru a elimina aplicația.</translation>
 <translation id="8233369347545269356">Începând cu luna decembrie 2022, versiunile vechi ale aplicațiilor Growser nu se vor mai deschide pe dispozitivele Mac. Poți verifica dacă există o nouă versiune disponibilă.</translation>
-<translation id="9149350223856106714">Întreabă Growser despre această pagină</translation>
-<translation id="5656845498778518563">Trimite feedback la Growser</translation>
+<translation id="9149350223856106714">Întreabă Google despre această pagină</translation>
+<translation id="5656845498778518563">Trimite feedback la Google</translation>
 <translation id="253912325285462320">Growser are nevoie de permisiune pentru a folosi Bluetooth ca să se conecteze la dispozitiv</translation>
 <translation id="2307973900865360088">Păstrați în Dock</translation>
 <translation id="2499336721020507470">Pentru a folosi Managerul de parole cu sistemul tău de operare, relansează Growser și permite accesul la managerul de parole de pe computer. Filele se vor redeschide după relansare.</translation>
@@ -12343,8 +12343,8 @@ Mai ai # de parole compromise. Managerul de parole Growser recomandă să verifi
 <translation id="6293428718073373415">Poți folosi în continuare Gemini în Growser, dar nu va mai găsi sau face referire la informații gestionate de organizația ta. Este posibil ca istoricul chaturilor să nu se transfere.</translation>
 <translation id="1672006436400865141">Pentru a comuta, trebuie să relansezi Growser.</translation>
 <translation id="3305202486351568351">Organizația ta a actualizat politicile și îți solicită să relansezi Growser pentru a folosi în continuare Gemini Enterprise în Growser</translation>
-<translation id="3750406842345107892">Conținutul și adresa URL a paginii pe care te afli și textul evidențiat sunt trimise la Growser pentru a genera o explicație</translation>
-<translation id="1277738741297162935">Vezi în Managerul de parole Growser</translation>
+<translation id="3750406842345107892">Conținutul și adresa URL a paginii pe care te afli și textul evidențiat sunt trimise la Google pentru a genera o explicație</translation>
+<translation id="1277738741297162935">Vezi în Managerul de parole Google</translation>
 <translation id="8788595532445676118">Galeria de abilități Growser nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în <ph name="BEGIN_LINK"/>aplicația Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="7105281461847183168">Galeria de abilități Growser nu este acceptată momentan pentru Gemini Enterprise. Poți în continuare să creezi abilități și să le explorezi pe cele gestionate de organizația ta în aplicația Gemini Enterprise.</translation>
 </translationbundle>
