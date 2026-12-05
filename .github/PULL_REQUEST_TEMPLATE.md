@@ -1,4 +1,4 @@
-<!-- Growser-448: our template replaces Brave's; see .github/CONTRIBUTING.md -->
+<!-- Growser-448: our template replaces Brave's; see CONTRIBUTING.md -->
 <!-- Link the issue this pull request resolves, if there is one. -->
 - Resolves
 
