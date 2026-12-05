@@ -3,6 +3,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this file,
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import("//brave/app/entitlements.gni")  # Growser-449
 import("//brave/build/config.gni")
 import("//brave/build/mac/config.gni")
 import("//brave/updater/config.gni")
@@ -301,6 +302,13 @@ if (install_omaha4_with_pkg) {
   }
 }
 
+# Growser-449
+copy("copy_provisionprofile") {
+  visibility = [ ":package" ]
+  sources = [ "growser.provisionprofile" ]
+  outputs = [ "$packaging_dir/growser.provisionprofile" ]
+}
+
 action("package") {
   outputs = [
     dmg_path,
@@ -350,17 +358,18 @@ action("package") {
     args += [ "--skip_signing" ]
   }
 
-  # growser (#166): no provisioning profile. Upstream embeds one for an
-  # official build, but a profile is an Apple document tied to an App ID and a
-  # team's distribution certificate - it is what App Store or
-  # special-entitlement distribution needs. We ship Developer ID plus
-  # notarization, which needs none, and we have no profile of our own: the
-  # files in this directory are Brave's, and the copy rule names its output
-  # with a checksum hardcoded from Brave's own (24b4242...), which the signer
-  # then fails to find because it derives the name from the file it expects
-  # (e3e5189...). Turning officialness on (#166) is what first reached this
-  # code, and it fails at the packaging step, after the whole build.
-  # Passing no basename makes parts.py skip the embed entirely.
+  # Growser-449: our own Developer ID profile (App ID org.growser.Browser),
+  # which authorizes the keychain entitlements of
+  # app/app-entitlements-growser.plist - passkeys with Touch ID. Same condition
+  # as those entitlements (app/entitlements.gni): one without the other gets
+  # the app killed at launch. The signer looks for
+  # growser.<identity sha1>.provisionprofile, a name only known while signing,
+  # so the pipeline.py override makes that copy. Brave's profiles here stay
+  # unused.
+  if (growser_mac_provisioned && !skip_signing) {
+    deps += [ ":copy_provisionprofile" ]
+    args += [ "--provisioning_profile_basename=growser" ]
+  }
   if (notarize) {
     args += [ "--notarize" ]
     notary_args = [

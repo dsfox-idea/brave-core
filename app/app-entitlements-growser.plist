@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+  growser#449: the entitlements a signed release needs for passkeys with
+  Touch ID (.webauthn, chrome_web_authentication_delegate.cc) and Secure
+  Payment Confirmation (.secure-payment-confirmation). Both are restricted:
+  they hold only together with build/mac/growser.provisionprofile, which
+  authorizes this App ID and keychain-access-groups <team>.*. Signed without
+  the profile the kernel kills the app at launch (152.26.905.0), so
+  entitlements.gni and build/mac/BUILD.gn add the two under one condition.
+-->
+<plist version="1.0">
+<dict>
+	<key>com.apple.application-identifier</key>
+	<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}</string>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}.webauthn</string>
+		<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}.secure-payment-confirmation</string>
+	</array>
+</dict>
+</plist>

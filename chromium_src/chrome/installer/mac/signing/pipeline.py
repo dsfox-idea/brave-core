@@ -4,6 +4,7 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import os.path
+import shutil  # Growser-449
 import subprocess
 
 import override_utils
@@ -53,6 +54,18 @@ async def _customize_and_sign_chrome(
         # build-release.sh checks spctl on the finished artifact, which is the
         # only place the answer can be true.
         type(base_config).run_spctl_assess = property(lambda self: False)
+
+    # Growser-449: parts.py embeds <basename>.provisionprofile, where the
+    # basename carries the SHA-1 of the signing identity (model.py) - a name
+    # gn cannot know. build/mac/BUILD.gn copies growser.provisionprofile into
+    # the packaging dir; give it the name the signer derives.
+    source_basename = base_config.invoker.args.provisioning_profile_basename
+    profile_basename = dist_config.provisioning_profile_basename
+    if source_basename and profile_basename != source_basename:
+        packaging_dir = paths.packaging_dir(dist_config)
+        shutil.copyfile(
+            os.path.join(packaging_dir, source_basename + '.provisionprofile'),
+            os.path.join(packaging_dir, profile_basename + '.provisionprofile'))
 
     try:
         result = await original_function(paths, dist_config, *args)
