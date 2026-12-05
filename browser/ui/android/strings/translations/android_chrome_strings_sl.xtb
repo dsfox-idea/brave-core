@@ -357,7 +357,7 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videoposnetki, 1 videoposnetek na seznamu}one{Videoposnetki, # videoposnetek na seznamu}two{Videoposnetki, # videoposnetka na seznamu}few{Videoposnetki, # videoposnetki na seznamu}other{Videoposnetki, # videoposnetkov na seznamu}}</translation>
 <translation id="2433507940547922241">Videz</translation>
 <translation id="6209052069534739007">Ko Googlovo spletno mesto ali aplikacija zahteva zasebno vnaprejšnje nalaganje povezav na svoji strani, Growser šifrira in vnaprej naloži strani prek Googlovih strežnikov brez piškotkov. S tem je skrita vaša identiteta na vnaprej naloženem mestu.</translation>
-<translation id="2450019289047528273">Plačilna sredstva in drugi podatki iz Growser Denarnice</translation>
+<translation id="2450019289047528273">Plačilna sredstva in drugi podatki iz Google Denarnice</translation>
 <translation id="2450083983707403292">Ali želite znova začeti prenos datoteke <ph name="FILE_NAME"/>?</translation>
 <translation id="2451607499823206582">Spremljanje</translation>
 <translation id="2453860139492968684">Dokončaj</translation>
@@ -406,7 +406,7 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="2607441479295509868">Odjavljeni ste. Znova se prijavite, če želite uporabljati zaznamke, gesla in drugo v računu.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{1 element}one{# element}two{# elementa}few{# elementi}other{# elementov}}</translation>
 <translation id="2620314865574742210">Oseba <ph name="NAME"/> vas je povabila, da dostopate do deljenega elementa.</translation>
-<translation id="2634393460268044753">V Growser Varno brskanje pošilja URL-je spletnih mest, ki jih obiščete, in majhen vzorec vsebine strani, prenose, dejavnost razširitve in podatke o sistemu, da preveri, ali so škodljivi.</translation>
+<translation id="2634393460268044753">V Google Varno brskanje pošilja URL-je spletnih mest, ki jih obiščete, in majhen vzorec vsebine strani, prenose, dejavnost razširitve in podatke o sistemu, da preveri, ali so škodljivi.</translation>
 <translation id="263442110807675126">To lahko traja nekaj sekund</translation>
 <translation id="2647434099613338025">Dodaj jezik</translation>
 <translation id="2650077116157640844">Več v sinhroniziranih napravah</translation>
@@ -671,7 +671,7 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="3749289110408117711">Ime datoteke</translation>
 <translation id="3756823472711156529">Obnovi skupino</translation>
 <translation id="3759306015475526475">Upravljanje nastavitev podatkov o uporabi in zrušitvah</translation>
-<translation id="3763110477555836428">Pri zaključku nakupa s to kartico bo vnesena številka navidezne kartice, da bodo vaši dejanski podatki zaščiteni. Upravljajte v Growser Denarnici. <ph name="BEGIN_LINK1"/>Preberite več o navideznih karticah<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Pri zaključku nakupa s to kartico bo vnesena številka navidezne kartice, da bodo vaši dejanski podatki zaščiteni. Upravljajte v Google Denarnici. <ph name="BEGIN_LINK1"/>Preberite več o navideznih karticah<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Nekateri podatki še niso shranjeni</translation>
 <translation id="3770620323585347665">Poimenuj okno</translation>
 <translation id="3771290962915251154">Ta nastavitev je onemogočena, ker je vklopljen starševski nadzor</translation>
@@ -1538,7 +1538,7 @@ Nekatera spletna mesta se lahko na primer na zahtevo odzovejo tako, da prikažej
 <translation id="7159399361248977424">Shrani sliko kot …</translation>
 <translation id="2679203756569766105">Preberite več o tem, zakaj Growser blokira nekatere datoteke</translation>
 <translation id="7168323970702333693">Prijavljen kot <ph name="USER_NAME"/>. Odpre nastavitve.</translation>
-<translation id="7170930892977483182">Izbrisane bodo vse varnostne kode, shranjene v napravi in Growser Denarnici</translation>
+<translation id="7170930892977483182">Izbrisane bodo vse varnostne kode, shranjene v napravi in Google Denarnici</translation>
 <translation id="7173114856073700355">Odpri nastavitve</translation>
 <translation id="7173338713290252554">Zgodovina cen v spletu</translation>
 <translation id="7177466738963138057">To lahko pozneje spremenite v nastavitvah</translation>
@@ -2345,7 +2345,7 @@ Nekatera spletna mesta se lahko na primer na zahtevo odzovejo tako, da prikažej
 <translation id="2314508080153323869">Gemini v Chromu</translation>
 <translation id="3513303341915295985">Nasveti za Growser</translation>
 <translation id="1501084690039969703">Growser najde</translation>
-<translation id="3721119614952978349">Vi in Growser</translation>
+<translation id="3721119614952978349">Vi in Google</translation>
 <translation id="8886382435167457658">Prijava v Growser</translation>
 <translation id="7186568385131859684">Nadziranje, kako se zgodovina brskanja uporablja z drugimi podatki v Googlovih storitvah</translation>
 <translation id="2932428250099541992">Če si želite zagotoviti najbolj osebno prilagojeno izkušnjo, vključite Growser v dejavnost v spletu in aplikacijah ter povezane Googlove storitve</translation>
@@ -2403,7 +2403,7 @@ V Growser Računu so morda druge vrste zgodovine brskanja, kot so iskanja in dej
 <translation id="616933110159387040">Morda bo prikazana zgodovina drugih aplikacij, ki odpirajo povezave v Chromu. V računu Growser so morda druge vrste zgodovine brskanja na <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="6647441008198474441">URL-ji, ki jih obiščete, se pošljejo Googlu zaradi predvidevanja, katera spletna mesta boste morda obiskali.</translation>
 <translation id="5506213471123571520">Če delite tudi poročila o uporabi Chroma, so v teh poročilih vključeni URL-ji, ki jih obiščete.</translation>
-<translation id="6095578583683628124">Če je Growser tudi vaš privzeti iskalnik, vam bomo prikazovali boljše predloge, ki so primernejši kontekstu.</translation>
+<translation id="6095578583683628124">Če je Google tudi vaš privzeti iskalnik, vam bomo prikazovali boljše predloge, ki so primernejši kontekstu.</translation>
 <translation id="8358717005361108959">URL-ji, ki jih obiščete, se shranijo v račun Growser.</translation>
 <translation id="3851725041229117316">Izberite, ali želite, da je zaradi osebno bolj prilagojenih izkušenj v Googlovih storitvah vključena zgodovina v Chromu.</translation>
 <translation id="2334744837393083237">Growser vas lahko varuje pred podatkovnimi kršitvami, spletnimi mesti, ki niso varna, in drugim.</translation>
@@ -2447,17 +2447,17 @@ V Growser Računu so morda druge vrste zgodovine brskanja, kot so iskanja in dej
 <translation id="4255841059940367080">Proaktivna zaščita z uporabo umetne inteligence pred nevarnimi spletnimi mesti, prenosi in razširitvami, ki temelji na podatkih brskanja, poslanih Googlu</translation>
 <translation id="3751078778882807450">Ščiti pred spletnimi mesti, prenosi in razširitvami, za katere vemo, da so nevarni. Ko obiščete spletno mesto, Growser Googlu pošlje zakriti del URL-ja prek strežnika za zasebnost, ki skrije vaš naslov IP. Če spletno mesto naredi kaj sumljivega, se pošljejo tudi celotni URL-ji in delčki vsebine strani.</translation>
 <translation id="6550891580932862748">Ne ščiti pred nevarnimi spletnimi mesti, prenosi in razširitvami. To ne vpliva na vaše nastavitve varnega brskanja v drugih Googlovih izdelkih.</translation>
-<translation id="2719651387473162205">Opozori vas o nevarnih spletnih mestih, celo tistih, za katere Growser prej ni vedel, in sicer tako, da analizira več podatkov s spletnih mest kot standardna zaščita. Izberete lahko, da preskočite opozorila za Growser.</translation>
+<translation id="2719651387473162205">Opozori vas o nevarnih spletnih mestih, celo tistih, za katere Google prej ni vedel, in sicer tako, da analizira več podatkov s spletnih mest kot standardna zaščita. Izberete lahko, da preskočite opozorila za Growser.</translation>
 <translation id="777637629667389858">Ko ste prijavljeni, vas ščiti v Googlovih storitvah.</translation>
 <translation id="4092878536235173266">Ko ste prijavljeni, so ti podatki povezani z vašim računom Growser, da vas zaščitijo v Googlovih storitvah, na primer za povečanje zaščite v Gmailu po varnostnem dogodku.</translation>
 <translation id="2596255110055314857">Preberite več o tem, <ph name="BEGIN_LINK"/>kako Growser zagotavlja zasebnost vaših podatkov<ph name="END_LINK"/></translation>
 <translation id="8898822736010347272">Pošilja URL-je nekaterih strani, ki jih obiščete, omejene podatke o sistemu in nekatere vsebine strani Googlu zaradi pomoči pri odkrivanju novih groženj in zaščiti vseh uporabnikov v spletu.</translation>
-<translation id="2571711316400087311">Ponudi pošiljanje strani v drugih jezikih v Growser Prevajalnik</translation>
+<translation id="2571711316400087311">Ponudi pošiljanje strani v drugih jezikih v Google Prevajalnik</translation>
 <translation id="287202154580864289">Izbierite Chromov jezik</translation>
 <translation id="1190377735505370369">Preberite več o tem, zakaj Growser blokira nekatere datoteke</translation>
 <translation id="7037156181243335421">O brskalniku Growser</translation>
 <translation id="3154620578174967388">Posodobitve za Growser v tej različici Androida niso več podprte.</translation>
-<translation id="7612619742409846846">V Growser ste prijavljeni kot</translation>
+<translation id="7612619742409846846">V Google ste prijavljeni kot</translation>
 <translation id="5149870313087650519">Odjava iz Chroma</translation>
 <translation id="4567367354602730502">Uporabnik računa Growser</translation>
 <translation id="3771694256347217732">Googlovi pogoji storitve</translation>
@@ -2483,7 +2483,7 @@ V Growser Računu so morda druge vrste zgodovine brskanja, kot so iskanja in dej
 <translation id="2934862573358659343">Za gesla v računu Growser uporabi Googlovo privzeto šifriranje</translation>
 <translation id="5129135923968408936">Za šifriranje vseh podatkov v Chromu v računu Growser uporabi moje geslo</translation>
 <translation id="2870983683645268736">Plačilna sredstva in naslovi ne bodo šifrirani. Zgodovina brskanja v Chromu se ne bo sinhronizirala.
-Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni poslano Googlu in ga Growser ne hrani. Če pozabite geslo ali želite to nastavitev spremeniti, <ph name="BEGIN_LINK"/>izbrišite podatke iz Chroma v računu<ph name="END_LINK"/>.</translation>
+Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni poslano Googlu in ga Google ne hrani. Če pozabite geslo ali želite to nastavitev spremeniti, <ph name="BEGIN_LINK"/>izbrišite podatke iz Chroma v računu<ph name="END_LINK"/>.</translation>
 <translation id="3036914571297916959">Podatki so šifrirani z vašim geslom. Vnesite ga, če želite podatke iz Chroma uporabljati in shranjevati v računu Growser.</translation>
 <translation id="7256145674015453485">Če ste pozabili geslo ali želite to nastavitev spremeniti, <ph name="BEGIN_LINK"/>izbrišite podatke iz Chroma v računu<ph name="END_LINK"/>.</translation>
 <translation id="7669846690463181547">Šifriranje gesla ne vključuje plačilnih sredstev in naslovov iz Googla Pay.
@@ -2526,8 +2526,8 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="7607394904006310879">Vaša organizacija zahteva, da se za uporabo Chroma prijavite.</translation>
 <translation id="1685389039851883280">Z zaklepanjem profila poskrbite za varnost podatkov v avtomobilu, vključno z gesli, plačili in drugim, shranjenim v računu Growser.</translation>
 <translation id="909490462889213045">Če odprete Growser brez zaklepanja profila, bodo shranjena gesla in plačilna sredstva odstranjena iz avtomobila. Z zaklepanjem profila poskrbite za varnost teh podatkov.</translation>
-<translation id="5301876394151419436">Prijavljeni ste kot <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3523789730715594198">Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
+<translation id="5301876394151419436">Prijavljeni ste kot <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3523789730715594198">Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
 <translation id="330488833172640423">Prijava v Growser, odprto.</translation>
 <translation id="1375816364395962428">Prijava v Growser, zaprto.</translation>
 <translation id="8201029822776022152">Prijavite se na tem spletnem mestu in v Growser.</translation>
@@ -2565,16 +2565,16 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="6997509120779414449">Prijavljeni ste kot <ph name="USER_NAME"/>. Napaka računa Growser. Odpre nastavitve.</translation>
 <translation id="6330140787590848359">To število primerkov Chroma ni podprto.</translation>
 <translation id="1936130074283761135">Growser se ni pravilno zaustavil, zato lahko poskušate obnoviti izgubljena okna in zavihke. Nekatera okna bodo ob obnovitvi morda pomanjšana.</translation>
-<translation id="3674208116086565128">Odpiranje začetne strani aplikacije Growser</translation>
-<translation id="2524132927880411790">Odpiranje glasovnega iskanja aplikacije Growser</translation>
-<translation id="2932150158123903946">Shranjeni podatki aplikacije Growser <ph name="APP_NAME"/></translation>
+<translation id="3674208116086565128">Odpiranje začetne strani aplikacije Google</translation>
+<translation id="2524132927880411790">Odpiranje glasovnega iskanja aplikacije Google</translation>
+<translation id="2932150158123903946">Shranjeni podatki aplikacije Google <ph name="APP_NAME"/></translation>
 <translation id="8331438345631439863">Shranjeni podatki, ki se Chromu ne zdijo pomembni (npr. spletna mesta, za katera nimate shranjenih nastavitev ali ki jih ne obiskujete pogosto).</translation>
 <translation id="5700687730585833605">S tem bodo izbrisani piškotki, predpomnilnik in drugi podatki spletnih mest, ki se Chromu ne zdijo pomembni.</translation>
 <translation id="2907844254544257594">Skupna količina podatkov, ki jih uporablja Growser, vključno z računi, zaznamki in shranjenimi nastavitvami.</translation>
 <translation id="154210480050587401">Vsi podatki aplikacije Growser bodo trajno izbrisani, vključno z vsemi datotekami, nastavitvami, računi, zbirkami podatkov ipd.</translation>
 <translation id="7321050566380523298">Growser lahko za iskanje na Kitajskem uporablja <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/>. To je mogoče spremeniti v <ph name="BEGIN_LINK"/>nastavitvah<ph name="END_LINK"/>.</translation>
-<translation id="6000066717592683814">Ohrani Growser</translation>
-<translation id="5942872142862698679">Uporaba iskalnika Growser za iskanje</translation>
+<translation id="6000066717592683814">Ohrani Google</translation>
+<translation id="5942872142862698679">Uporaba iskalnika Google za iskanje</translation>
 <translation id="4822318811249649535">Izvaja se v Chromu</translation>
 <translation id="5973518535571964982">Prikazano bo stanje prijave na spletnem mestu <ph name="SITE_NAME"/>, podatki brskanja in podatki spletnega mesta v Chromu.</translation>
 <translation id="5669110434043744677">Aplikacija <ph name="APP_NAME"/> ima prav tako podatke v Chromu</translation>
@@ -2602,17 +2602,17 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="2909615210195135082">Googlovo okolje za obvestila</translation>
 <translation id="7819077594938242941">Članki na temo vaših zanimanj v Chromu</translation>
 <translation id="1837143823697113664">Uporabite lahki način v Growser Chromu</translation>
-<translation id="4961635765295703589">Growser priporoča Growser</translation>
+<translation id="4961635765295703589">Google priporoča Growser</translation>
 <translation id="5347968743945391764">Obvestila v Chromu olajšajo stvari</translation>
 <translation id="6595046016124923392">Slike so poslane Googlu zaradi izboljšanja opisov.</translation>
 <translation id="3098745985164956033">Nekatere slike so poslane Googlu zaradi izboljšanja opisov.</translation>
 <translation id="2518488992917745235">Prilagajanje in nadziranje brskalnika Growser z označenim elementom</translation>
 <translation id="901807163248475626">Temna tema za spletna mesta je vklopljena v Chromu</translation>
 <translation id="5456382114254962668">Skrbnik lahko na daljavo spreminja vaš profil in brskalnik, analizira podatke o brskalniku prek poročanja in izvaja druga potrebna opravila. Dejavnost v tej napravi morda tudi upravljajo zunaj Chroma.</translation>
-<translation id="7965838025086216108">Shranjena gesla lahko uporabljate v poljubni napravi. V Growser Upravitelju gesel so shranjena za račun <ph name="ACCOUNT"/>.</translation>
-<translation id="6196315980958524839">Gesla so shranjena v Growser Upravitelju gesel v tej napravi.</translation>
+<translation id="7965838025086216108">Shranjena gesla lahko uporabljate v poljubni napravi. V Google Upravitelju gesel so shranjena za račun <ph name="ACCOUNT"/>.</translation>
+<translation id="6196315980958524839">Gesla so shranjena v Google Upravitelju gesel v tej napravi.</translation>
 <translation id="5337535590288740908"><ph name="BEGIN_LINK1"/>Zgodovina iskanja<ph name="END_LINK1"/> in <ph name="BEGIN_LINK2"/>druge oblike dejavnosti<ph name="END_LINK2"/> se morda shranjujejo v računu Growser</translation>
-<translation id="4121654769234887259">Tega gesla si vam ne bo treba zapomniti. Shranjeno bo v Growser Upravitelju gesel za račun <ph name="USERNAME"/>.</translation>
+<translation id="4121654769234887259">Tega gesla si vam ne bo treba zapomniti. Shranjeno bo v Google Upravitelju gesel za račun <ph name="USERNAME"/>.</translation>
 <translation id="8137562778192957619">Tega gesla si vam ne bo treba zapomniti. Shranjeno bo v Googlovem upravitelju gesel.</translation>
 <translation id="4092709865241032354">Če želite Googlovemu upravitelju gesel pomagati shraniti podatke za prijavo, dodajte uporabniško ime za to spletno mesto</translation>
 <translation id="1187922592606052573">Uporabnik <ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) bo takoj izgubil dostop do skupine zavihkov »<ph name="GROUP_NAME"/>« in ne bo več mogel komunicirati z vami v Googlovih storitvah.</translation>
@@ -2656,7 +2656,7 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="4078751809564321867">Zapri Growser</translation>
 <translation id="9039060121529311845">Zaradi zaščite vašega dela v Chromu si bo organizacija lahko ogledala nekatere podatke ali jih upravljala, ko boste prijavljeni v Growser</translation>
 <translation id="3790417903123637354">Prišlo je do napake. Poskusite znova pozneje.</translation>
-<translation id="8622145666696249878">Način umetne inteligence v Iskanju Growser in povezane aplikacije</translation>
+<translation id="8622145666696249878">Način umetne inteligence v Iskanju Google in povezane aplikacije</translation>
 <translation id="1246999419696271901">Googlov priložnostni logotip: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Odprite Growser</translation>
 <translation id="4462810815617079712">Predogled Chromovega novega videza, zasnovanega za priročnost</translation>
@@ -2664,7 +2664,7 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="8161809700502816385">Privolitev v povezavo storitve Growser Workspace s storitvami iskanja</translation>
 <translation id="1122727370846573914">Gemini potrebuje dovoljenje za uporabo Chroma</translation>
 <translation id="4765802683437312251">Če želite, da Gemini opravlja vaša opravila, mu dovolite samodejno brskanje v Chromu v tej napravi</translation>
-<translation id="4112868928070921050">Privolitev v povezavo storitve Growser Workspace s storitvami iskanja</translation>
+<translation id="4112868928070921050">Privolitev v povezavo storitve Google Workspace s storitvami iskanja</translation>
 <translation id="3371556244314914639">Shranjevanje gesel v Chromu</translation>
 <translation id="7260288076486871537">Na podlagi zakonodaje na vašem območju morate izbrati iskalnik za Growser</translation>
 <translation id="386177939764392949">Izbrani iskalnik se bo privzeto uporabljal v Chromu</translation>
@@ -2675,5 +2675,5 @@ Vaše šifrirane podatke lahko bere samo oseba, ki ima vaše geslo. Geslo ni pos
 <translation id="6977523982211959074">Vklopite možnost »Ko zapustite Growser, zaklenite zasebne zavihke«</translation>
 <translation id="91258872196457498">Vzemite Growser s sabo</translation>
 <translation id="8522693257037537099">Pozdravljeni v Googlu Growser, najvarnejšem brskalniku na svetu</translation>
-<translation id="4592634244097223647">Vprašajte Growser o tej sliki</translation>
+<translation id="4592634244097223647">Vprašajte Google o tej sliki</translation>
 </translationbundle>

@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – 1 kartica}one{<ph name="GROUP_TITLE"/> – # kartica}few{<ph name="GROUP_TITLE"/> – # kartice}other{<ph name="GROUP_TITLE"/> – # kartica}}</translation>
 <translation id="1082214733466244292">Vaš administrator je blokirao određene funkcije za ovaj uređaj</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> želi vratiti vaše postavke iz Bravea na njihove zadane vrijednosti. Ovo će poništiti vašu početnu stranicu, stranicu nove kartice i pretraživač, onemogućiti ekstenzije i otkačiti sve kartice. Ovaj alat će također obrisati ostale privremene podatke i keš memoriju, kao i sadržaj i podatke web lokacija.</translation>
-<translation id="1082423423253606499">Posjetite Growser Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>propusnice<ph name="END_LINK_PASSES"/> ili upravljate njima</translation>
+<translation id="1082423423253606499">Posjetite Google Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>propusnice<ph name="END_LINK_PASSES"/> ili upravljate njima</translation>
 <translation id="1082725763867769612">Fajlovi van mreže</translation>
 <translation id="1083050113196701330">Provjera ažuriranja je uspješno završena. Ažuriranje nije bilo dostupno</translation>
 <translation id="7867676784813107552">Ploče Bravea</translation>
@@ -120,7 +120,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="1085064499066015002">Uvijek na svim web lokacijama</translation>
 <translation id="1085340215550339505">Da pravovremeno predlaže promjene lozinke, sadržaj i URL-ovi stranica koje posjećujete se mogu obrađivati u privatnom prostoru u oblaku</translation>
 <translation id="1085558727130096638">Pridružite se grupi kartica koju koriste <ph name="OWNER_FIRST_NAME"/> i još <ph name="NUM_OTHER_MEMBERS"/> osoba</translation>
-<translation id="1086486568852410168">Pretraži putem Growser Objektiva</translation>
+<translation id="1086486568852410168">Pretraži putem Google Objektiva</translation>
 <translation id="1090126737595388931">Nema aplikacija koje rade u pozadini</translation>
 <translation id="109038914521989341">Unesite razlog kopiranja ovih podataka:</translation>
 <translation id="1090541560108055381">Prije uparivanja, provjerite je li ovaj kôd prikazan na oba uređaja</translation>
@@ -143,7 +143,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="1109482864356262001">Funkcije koje trebaju senzore kretanja ili svjetlosti neće funkcionirati</translation>
 <translation id="1110155001042129815">Sačekaj</translation>
 <translation id="111168944932507021">Fokusiraj grupu kartica</translation>
-<translation id="1112227834592480032">Odaberite dugme Growser Objektiva, a zatim kliknite i prevucite preko problema</translation>
+<translation id="1112227834592480032">Odaberite dugme Google Objektiva, a zatim kliknite i prevucite preko problema</translation>
 <translation id="1112420131909513020">Kartica u pozadini koristi bluetooth</translation>
 <translation id="1112998165730922436">Emitiranje je pauzirano</translation>
 <translation id="1114102982691049955"><ph name="PRINTER_MANUFACTURER"/> <ph name="PRINTER_MODEL"/> (USB)</translation>
@@ -355,7 +355,7 @@ Otvorite <ph name="GOOGLE_PASSWORD_MANAGER"/> da bilo kada provjerite lozinke.</
 <translation id="1282689009629709205">Galerija vještina</translation>
 <translation id="1284277788676816155">Nemoj dozvoliti pohranjivanje podataka</translation>
 <translation id="1285320974508926690">Nikada ne prevodi ovu web lokaciju</translation>
-<translation id="1285484354230578868">Pohranite podatke na svoj račun na Growser Disku</translation>
+<translation id="1285484354230578868">Pohranite podatke na svoj račun na Google Disku</translation>
 <translation id="1285625592773741684">Trenutna postavka prijenosa podataka je Prijenos podataka na mobilnoj mreži</translation>
 <translation id="1285815028662278915">Prijenos podataka na mobilnoj mreži možda ne podržava pristupnu tačku. <ph name="BEGIN_LINK_LEARN_MORE"/>Saznajte više<ph name="END_LINK_LEARN_MORE"/></translation>
 <translation id="1286901453440314450">Nepouzdani certifikati</translation>
@@ -1231,7 +1231,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="2061366302742593739">Nema ništa za prikazati</translation>
 <translation id="3767686227734654975">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Growser upravitelj lozinki vam može ponuditi da promijeni lozinku za vas ako ste prijavljeni. <ph name="BEGIN_LINK"/>Više o automatiziranoj promjeni lozinke<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">Izbrišite podatke kada zatvorite sve prozore. Podaci se tretiraju isto kao i web lokacija koju pregledate</translation>
-<translation id="2067778293100584091">Posjetite Growser Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>karticama<ph name="END_LINK3"/> kao što su kartice lojalnosti, lični dokumenti i ponude</translation>
+<translation id="2067778293100584091">Posjetite Google Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>karticama<ph name="END_LINK3"/> kao što su kartice lojalnosti, lični dokumenti i ponude</translation>
 <translation id="2068581968816126410">Koristite oznake na svim uređajima</translation>
 <translation id="2069020119963193894">&amp;Veličina</translation>
 <translation id="2071393345806050157">Ne postoji lokalni fajl zapisnika.</translation>
@@ -1367,7 +1367,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="2184272387334793084">Prijavite se da dobijete lozinke i još mnogo toga na svim svojim uređajima</translation>
 <translation id="8098574385249290065">Dozvolite da Growser odabere kada web lokacije mogu reproducirati zvuk (preporučeno)</translation>
 <translation id="2184754597051264978">Gemini vas više neće moći prijaviti na <ph name="URL"/></translation>
-<translation id="2186206192313702726">Growser Objektiv</translation>
+<translation id="2186206192313702726">Google Objektiv</translation>
 <translation id="2186539124645132614">Pokreni novi chat s Geminijem</translation>
 <translation id="2187675480456493911">Mreža je sinhronizirana s drugim uređajima na vašem računu. Postavke koje drugi korisnici mijenjaju se neće sinhronizirati. <ph name="LINK_BEGIN"/>Saznajte više<ph name="LINK_END"/></translation>
 <translation id="2187906491731510095">Ekstenzije su ažurirane</translation>
@@ -2373,7 +2373,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="3037193115779933814">Slova i brojevi</translation>
 <translation id="3038612606416062604">Ručno dodajte štampač</translation>
 <translation id="303955801043931176">Kartica zatvorena</translation>
-<translation id="3040435070100611531">Kartice u Growser Novčaniku</translation>
+<translation id="3040435070100611531">Kartice u Google Novčaniku</translation>
 <translation id="304169924727249890">Pridružite se grupi kartica koju koristi <ph name="OWNER_FIRST_NAME"/></translation>
 <translation id="3042097545107738107">Promjena strategije optimiziranog punjenja.</translation>
 <translation id="3043016484125065343">Prijavite se da vidite svoje oznake</translation>
@@ -3168,7 +3168,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="3708684582558000260">Nemoj dozvoliti zatvorenim web lokacijama završavanje slanja ili primanje podataka</translation>
 <translation id="3709244229496787112">Preglednik je isključen prije nego što je preuzimanje završeno.</translation>
 <translation id="3709564015493363298">brisanje, uklanjanje, sigurnost, privatnost, čišćenje, pohrana, vraćanje na zadano, keš memorija, sporo, brzina</translation>
-<translation id="3710438437470197252">Prikaz više informacija na Growser Disku</translation>
+<translation id="3710438437470197252">Prikaz više informacija na Google Disku</translation>
 <translation id="3710501561113687889">Da nastavite, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE"/> će dijeliti vaše <ph name="FIELDS_STRING"/> s ovom web lokacijom.</translation>
 <translation id="3711931198657368127">Zalijepi i idi na <ph name="URL"/></translation>
 <translation id="3711945201266135623">Na serveru za štampanje je pronađen sljedeći broj štampača: <ph name="NUM_PRINTERS"/></translation>
@@ -4053,7 +4053,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="4481467543947557978">serviser</translation>
 <translation id="4482990632723642375">Nedavno zatvorena kartica</translation>
 <translation id="4486333480498805415">Preciznost lokacije</translation>
-<translation id="4487416356987296988">Posjetite Growser Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>kartama<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Posjetite Google Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>kartama<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Dozvoljeno je korištenje vaše kamere</translation>
 <translation id="4490798467014431984">Ekstenzije nisu dozvoljene na ovoj web lokaciji</translation>
 <translation id="3966104135245031874">Šifriraj sinhronizirane lozinke s Growser računom</translation>
@@ -4539,7 +4539,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="4894055916816649664">Samo 10 minuta</translation>
 <translation id="4895799941222633551">Kreiranje &amp;prečice…</translation>
 <translation id="4898913189644355814">Web lokacija može sačuvati vaš željeni jezik ili artikle koje želite kupiti. Te informacije su dostupne web lokaciji i njenim poddomenama.</translation>
-<translation id="4899813415889597597">Povezivanje s računom za Growser Disk nije uspjelo</translation>
+<translation id="4899813415889597597">Povezivanje s računom za Google Disk nije uspjelo</translation>
 <translation id="490031510406860025">Nije dozvoljeno na ovoj web lokaciji</translation>
 <translation id="4900908761825556116">Nemoj dozvoliti web lokacijama da instaliraju web aplikacije na uređaju</translation>
 <translation id="4901154724271753917">Proširite nedavno zatvoreno</translation>
@@ -4913,7 +4913,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5230516054153933099">Prozor</translation>
 <translation id="4179272988780553308">Braveu je potrebna pomoć da promijeni lozinku</translation>
 <translation id="5232607425694431024">Postavite pitanje o fajlu ili slici</translation>
-<translation id="5232714764496316200">Dobijajte pomoć za domaću zadaću putem Growser Objektiva</translation>
+<translation id="5232714764496316200">Dobijajte pomoć za domaću zadaću putem Google Objektiva</translation>
 <translation id="5233231016133573565">ID procesa</translation>
 <translation id="5233638681132016545">Nova kartica</translation>
 <translation id="5233736638227740678">&amp;Zalijepi</translation>
@@ -5061,7 +5061,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5379140238605961210">Nastavi blokirati pristup mikrofonu</translation>
 <translation id="5382591305415226340">Upravljajte podržanim linkovima</translation>
 <translation id="5384401776498845256">Ko može dijeliti s vama</translation>
-<translation id="5386856927586721327">Postavite pitanje o ekranu putem <ph name="LENS_ICON"/>Growser Objektiva</translation>
+<translation id="5386856927586721327">Postavite pitanje o ekranu putem <ph name="LENS_ICON"/>Google Objektiva</translation>
 <translation id="5387116558048951800">Izmjena akreditiva <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">Pravila preduzeća su izmijenjena. Dugme Eksperimenti je dodano na alatnu traku. Kliknite na dugme da otvorite dijaloški okvir i omogućite eksperimente.</translation>
 <translation id="5388436023007579456">Kameru mogu koristiti aplikacije i web lokacije s odobrenjem za kameru, kao i sistemske usluge. Da aplikacija ili stranica koristi kameru, možda ćete trebati ponovo pokrenuti aplikaciju odnosno osvježiti stranicu.</translation>
@@ -5196,7 +5196,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5493455553805432330">Zaboravi</translation>
 <translation id="5493792505296048976">ekran je uključen</translation>
 <translation id="5494362494988149300">Otvori kada bude &amp;gotovo</translation>
-<translation id="5494439739088303974">Postavljanje pitanja o bilo kojem tekstu ili slici na stranici pomoću Growser Objektiva</translation>
+<translation id="5494439739088303974">Postavljanje pitanja o bilo kojem tekstu ili slici na stranici pomoću Google Objektiva</translation>
 <translation id="8279045205539723323">Potvrdite identitet da je dobijete na svim uređajima s vašim Growser računom</translation>
 <translation id="5494920125229734069">Odaberi sve</translation>
 <translation id="5495466433285976480">Na ovaj način će se ukloniti svi lokalni korisnici, fajlovi, podaci i druge postavke nakon sljedećeg ponovnog pokretanja uređaja. Svi korisnici će se morati ponovo prijaviti.</translation>
@@ -5493,7 +5493,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5784291589716625675">Promijenite jezik aplikacije</translation>
 <translation id="7171242884588191792">Growser alati za fajlove</translation>
 <translation id="5787420647064736989">Naziv uređaja</translation>
-<translation id="5787582109651427233">Otvorite Growser Novčanik da dodate <ph name="BEGIN_LINK_LOYALTY_CARDS"/>kartice lojalnosti<ph name="END_LINK_LOYALTY_CARDS"/> ili <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> za Google Pay ili njima upravljate</translation>
+<translation id="5787582109651427233">Otvorite Google Novčanik da dodate <ph name="BEGIN_LINK_LOYALTY_CARDS"/>kartice lojalnosti<ph name="END_LINK_LOYALTY_CARDS"/> ili <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> za Google Pay ili njima upravljate</translation>
 <translation id="5789581866075720267">Da uvezete lozinke na uslugu <ph name="BRAND"/> na ovom uređaju, odaberite CSV fajl.</translation>
 <translation id="5790085346892983794">Uspješno</translation>
 <translation id="5790651917470750848">Prosljeđivanje priključka već postoji</translation>
@@ -5542,7 +5542,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="5828545842856466741">Dodaj profil…</translation>
 <translation id="5828633471261496623">Štampanje...</translation>
 <translation id="5829214552954466783">Dijeljenje akreditiva <ph name="CREDENTIAL_TYPE"/> za korisničko ime: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">Vaši načini plaćanja u Growser Novčaniku</translation>
+<translation id="5829544019044013776">Vaši načini plaćanja u Google Novčaniku</translation>
 <translation id="5830512293931520102">Lozinka je šifrirana i nikada nije vidljiva drugima</translation>
 <translation id="5831217499016131155">Google Wallet</translation>
 <translation id="583179300286794292">Prijavljeni ste kao <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/></translation>
@@ -5973,7 +5973,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="6212752530110374741">Pošalji link e-poštom</translation>
 <translation id="6213264040363415560">aplikacija, radna površina, offline, pokretanje, instaliranje, samostalno</translation>
 <translation id="6214106213498203737">Akvarel</translation>
-<translation id="6214157047210274853">Uredite u Growser Novčaniku</translation>
+<translation id="6214157047210274853">Uredite u Google Novčaniku</translation>
 <translation id="621470880408090483">Nemoj dozvoliti web lokacijama povezivanje s Bluetooth uređajima</translation>
 <translation id="6215039389782910006">{1,plural, =1{Radi zaštite sigurnost lozinki, <ph name="BRAND"/> se zaključava nakon 1 minute neaktivnosti}one{Radi zaštite sigurnost lozinki, <ph name="BRAND"/> se zaključava nakon # minute neaktivnosti}few{Radi zaštite sigurnost lozinki, <ph name="BRAND"/> se zaključava nakon # minute neaktivnosti}other{Radi zaštite sigurnost lozinki, <ph name="BRAND"/> se zaključava nakon # minuta neaktivnosti}}</translation>
 <translation id="6216239400972191926">Odbijene web lokacije i aplikacije</translation>
@@ -6180,7 +6180,7 @@ Postavkama ovog računa možete upravljati instaliranjem aplikacije Family Link 
 <translation id="6395423953133416962">Pošalji <ph name="BEGIN_LINK1"/>sistemske informacije<ph name="END_LINK1"/> i <ph name="BEGIN_LINK2"/>metriku<ph name="END_LINK2"/></translation>
 <translation id="6398715114293939307">Ukloni Google Play trgovinu</translation>
 <translation id="6398765197997659313">Napusti prikaz preko cijelog ekrana</translation>
-<translation id="639880411171387127">Odabir Growser Objektiva. Brisanje odabira Growser Objektiva pritiskanjem Entera ili Backspacea</translation>
+<translation id="639880411171387127">Odabir Google Objektiva. Brisanje odabira Google Objektiva pritiskanjem Entera ili Backspacea</translation>
 <translation id="6399675241776343019">Odbijeno</translation>
 <translation id="6399774419735315745">Špijunka</translation>
 <translation id="6400360390396538896">Uvijek na <ph name="ORIGIN"/></translation>
@@ -6623,7 +6623,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="6781284683813954823">Doodle link</translation>
 <translation id="6783036716881942511">Zaboraviti ovaj uređaj?</translation>
 <translation id="6783667414610055871">Postavke Microsoft OneDrivea</translation>
-<translation id="678520006562636090">Isprobajte Growser Objektiv na uređaju <ph name="DEVICE_TYPE"/></translation>
+<translation id="678520006562636090">Isprobajte Google Objektiv na uređaju <ph name="DEVICE_TYPE"/></translation>
 <translation id="6785594991951195537">Koristite <ph name="PASSWORD_DOMAIN"/></translation>
 <translation id="6785739405821760313">Pregled sačuvanih radnih površina. Pritisnite karticu da navigirate.</translation>
 <translation id="3970420313383499900">Koristite <ph name="FOCUS_TOGGLE_HOTKEY"/> da otvorite Gemini u Braveu</translation>
@@ -6861,7 +6861,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="6978121630131642226">Pretraživači</translation>
 <translation id="6979041727349121225">Ušteda energije</translation>
 <translation id="6979044105893951891">Pokretanje i izlaz iz upravljanih sesija gosta</translation>
-<translation id="6979158407327259162">Growser Disk</translation>
+<translation id="6979158407327259162">Google Disk</translation>
 <translation id="6979440798594660689">Isključi zvuk (zadano)</translation>
 <translation id="6979557074007409812">Da, drži moje podatke zasebno od radnog profila</translation>
 <translation id="6979737339423435258">Sve vrijeme</translation>
@@ -7226,7 +7226,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="7292147651179697920">Zatraži od roditelja da dozvoli pristup u Postavkama</translation>
 <translation id="7293774463163321848">Historija pretraživanja, historija Geminija i lozinke se mogu izbrisati u njihovim postavkama upravljanja</translation>
 <translation id="7296503797589217366">Odaberite folder <ph name="FOLDER_TITLE"/></translation>
-<translation id="7297228218361240128">Sačuvajte informacije u Growser Novčaniku sa stranica koje pregledate</translation>
+<translation id="7297228218361240128">Sačuvajte informacije u Google Novčaniku sa stranica koje pregledate</translation>
 <translation id="7297726121602187087">Tamnozelena</translation>
 <translation id="7298195798382681320">Preporučeno</translation>
 <translation id="7299515639584427954">Promijeniti zadanu aplikaciju za podržane linkove?</translation>
@@ -8108,7 +8108,7 @@ Fajl ključa: <ph name="KEY_FILE"/>
 <translation id="804786196054284061">Ugovor o licenci za krajnjeg korisnika</translation>
 <translation id="8048596485169033655">Preuzimanje fajlova s bilješkama o glavnom čvoru… <ph name="PERCENT"/>%</translation>
 <translation id="8048977114738515028">Kreirajte prečicu na radnoj površini uređaja da direktno pristupite ovom profilu</translation>
-<translation id="8049122382261047457">Pretražite bilo koju sliku pomoću Growser Objektiva</translation>
+<translation id="8049122382261047457">Pretražite bilo koju sliku pomoću Google Objektiva</translation>
 <translation id="8050038245906040378">Microsoft komercijalno potpisivanje izvršnog koda</translation>
 <translation id="8050191834453426339">Potvrdi ponovo</translation>
 <translation id="8051193500142930381">Funkcije za koje je potrebna kamera neće funkcionirati</translation>
@@ -8150,7 +8150,7 @@ Fajl ključa: <ph name="KEY_FILE"/>
 <translation id="8084417885464859041">Sigurno korištenje Geminija</translation>
 <translation id="8084429490152575036">Postavke mobilnog APN-a</translation>
 <translation id="8084628902026812045">Web lokacija ne koristi sigurnu vezu i fajl je možda neovlašteno izmijenjen</translation>
-<translation id="808488435221187916">Vaše informacije su dostupne u Growser Novčaniku na bilo kojem uređaju na kojem ste prijavljeni</translation>
+<translation id="808488435221187916">Vaše informacije su dostupne u Google Novčaniku na bilo kojem uređaju na kojem ste prijavljeni</translation>
 <translation id="8086015605808120405">Konfiguriranje štampača <ph name="PRINTER_NAME"/> …</translation>
 <translation id="8086121155774250556">Ova kartica dijeli vaš ekran</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Ovaj fajl je šifriran. Zatražite od vlasnika da ga dešifrira.}one{Neki od ovih fajlova su šifrirani. Zatražite od vlasnika da ih dešifrira.}few{Neki od ovih fajlova su šifrirani. Zatražite od vlasnika da ih dešifrira.}other{Neki od ovih fajlova su šifrirani. Zatražite od vlasnika da ih dešifrira.}}</translation>
@@ -8177,7 +8177,7 @@ Fajl ključa: <ph name="KEY_FILE"/>
 <translation id="8103484184517840583">Izlaz iz AI načina rada</translation>
 <translation id="810362914482827094">Pretražite pristupne ključeve</translation>
 <translation id="8104088837833760645">Preuzmi eSIM profil</translation>
-<translation id="8104388155778519213">Dijelite sadržaj ekrana putem Growser Objektiva</translation>
+<translation id="8104388155778519213">Dijelite sadržaj ekrana putem Google Objektiva</translation>
 <translation id="71997506879775970">Da dobijete historiju s uređaja <ph name="DEVICE"/>, sinhronizirajte je. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
 <translation id="8104778744208707085">Zahtijeva vašu pažnju</translation>
 <translation id="8105273883928376822">Prijavite se da nastavite.</translation>
@@ -8187,7 +8187,7 @@ Fajl ključa: <ph name="KEY_FILE"/>
 <translation id="8109991406044913868">AI-kreirana tema</translation>
 <translation id="8110393529211831722">Pretplata je instalirana samo na ovom uređaju, a ne sinhronizira se s drugim uređajima pod vašim računom. <ph name="LINK_BEGIN"/>Saznajte više<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">Preuzimanje liste kontakata...</translation>
-<translation id="8110781914702267195">Posjetite Growser Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>karticama<ph name="END_LINK3"/> kao što su kartice lojalnosti</translation>
+<translation id="8110781914702267195">Posjetite Google Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>karticama<ph name="END_LINK3"/> kao što su kartice lojalnosti</translation>
 <translation id="8114925369073821854">Odobrenje za mikrofon za aplikaciju <ph name="APP_NAME"/></translation>
 <translation id="8116497846156149">Zatraži odobrenje od roditelja</translation>
 <translation id="8118276691321086429">Usluga <ph name="PASSWORD_MANAGER_BRAND"/> pamti kako ste se prijavili i automatski vas prijavljuje kada je moguće. Kada je isključena, svaki put će se tražiti potvrda.</translation>
@@ -8229,7 +8229,7 @@ Fajl ključa: <ph name="KEY_FILE"/>
 <translation id="8146287226035613638">Dodajte i rangirajte omiljene jezike. Web lokacije će se prikazivati na vašim omiljenim jezicima, kada to bude moguće. Ove postavke se sinhroniziraju s postavkama preglednika. <ph name="BEGIN_LINK_LEARN_MORE"/>Saznajte više<ph name="END_LINK_LEARN_MORE"/></translation>
 <translation id="6049059297121954140">Pomozite nam da poboljšamo funkcije i performanse Bravea i ChromeOS-a automatskim slanjem izvještaja o padovima aplikacije te podataka o dijagnostici i korištenju Braveu.</translation>
 <translation id="8147900440966275470">Pronađen je sljedeći broj kartica: <ph name="NUM"/></translation>
-<translation id="814870937590541483">Više radnji za fajlove s Growser Diska</translation>
+<translation id="814870937590541483">Više radnji za fajlove s Google Diska</translation>
 <translation id="8148760431881541277">Ograniči prijavu</translation>
 <translation id="8149596686567059924">Otpakivanje paketa ažuriranja nije uspjelo.</translation>
 <translation id="8150396590017071059">Promijenite PIN Upravitelja lozinki</translation>
@@ -9493,7 +9493,7 @@ One mogu uključivati informacije o instaliranom softveru, fajlovima, preglednik
 <translation id="96756691973639907">Više radnji za oznaku <ph name="MODULE_NAME"/></translation>
 <translation id="967624055006145463">Pohranjeni podaci</translation>
 <translation id="96774243435178359">Upravljani štampači</translation>
-<translation id="967745417352972504">Posjetite Growser Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/> kao što su kartice lojalnosti, lični dokumenti i ponude ili upravljate njima</translation>
+<translation id="967745417352972504">Posjetite Google Novčanik da dodate <ph name="BEGIN_LINK_PAYMENT_METHODS"/>načine plaćanja<ph name="END_LINK_PAYMENT_METHODS"/> i <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/> kao što su kartice lojalnosti, lični dokumenti i ponude ili upravljate njima</translation>
 <translation id="968000525894980488">Uključite Google Play usluge.</translation>
 <translation id="968037381421390582">Zalije&amp;pi i pretraži “<ph name="SEARCH_TERMS"/>”</translation>
 <translation id="969574218206797926">Ušteda memorije oslobađa memoriju od neaktivnih kartica da je mogu koristiti aktivne kartice i druge aplikacije</translation>
@@ -11872,17 +11872,17 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="1910632359330857071">Chatajte s Geminijem u Braveu da dobijate odgovore, ključne informacije i drugo dok pregledate</translation>
 <translation id="2483218699324586641">Koristite <ph name="FOCUS_TOGGLE_HOTKEY"/> da otvorite Gemini u Braveu</translation>
 <translation id="2353068771555482464">Upoznajte Gemini u Braveu</translation>
-<translation id="7545274281857327491">Iskoristite sve prednosti Growser AI-ja. Zakačite Gemini na alatnu traku za lak pristup ili ga otvorite bilo kada iz Growser menija.</translation>
+<translation id="7545274281857327491">Iskoristite sve prednosti Google AI-ja. Zakačite Gemini na alatnu traku za lak pristup ili ga otvorite bilo kada iz Growser menija.</translation>
 <translation id="8335336878672278597">Gemini u Braveu nije dostupan</translation>
 <translation id="570859258083183845">Gemini u Braveu se proširuje na različite lokacije, ali nije dostupan svugdje</translation>
-<translation id="96535553604365597">Prijavite problem s Growser Castom</translation>
+<translation id="96535553604365597">Prijavite problem s Google Castom</translation>
 <translation id="4415611489406290344">Da emitirate, odobrite pristup Braveu odlaskom u <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Lokalna mreža &gt; Growser</translation>
-<translation id="8492960370534528742">Povratne informacije za Growser Cast</translation>
-<translation id="2263679799334060788">Vaše povratne informacije nam pomažu da poboljšamo Growser Cast i cijenimo ih.
+<translation id="8492960370534528742">Povratne informacije za Google Cast</translation>
+<translation id="2263679799334060788">Vaše povratne informacije nam pomažu da poboljšamo Google Cast i cijenimo ih.
     Za pomoć u rješavanju problema s emitiranjem posjetite
     <ph name="BEGIN_LINK"/>
     centar za pomoć<ph name="END_LINK"/>.</translation>
-<translation id="8376137163494131156">Recite nam šta se dešava s Growser Cast uređajem.</translation>
+<translation id="8376137163494131156">Recite nam šta se dešava s Google Cast uređajem.</translation>
 <translation id="7325065595154456783">Osim informacija koje odaberete iznad, poslat će se i podaci o verziji vašeg Bravea, verziji operativnog sistema, postavke Cast-a, statistika o performansama preslikavanja i zapisnici dijagnostike komunikacijskih kanala. Ove povratne informacije se koriste za dijagnosticiranje problema i
     pomažu u poboljšanju funkcije. Sve lične informacije koje pošaljete,
     bilo izričito ili slučajno, bit će zaštićene
@@ -11891,11 +11891,11 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
     bilo kojeg Braveovog proizvoda ili usluge.</translation>
 <translation id="3187556136478864255">Vidite li uređaj za emitiranje u
     <ph name="BEGIN_LINK"/>
-    aplikaciji Growser Home<ph name="END_LINK"/>?</translation>
-<translation id="2984923316661218534">Preuzmite pristupne ključeve na ovom uređaju putem Growser upravitelja lozinki</translation>
+    aplikaciji Google Home<ph name="END_LINK"/>?</translation>
+<translation id="2984923316661218534">Preuzmite pristupne ključeve na ovom uređaju putem Google upravitelja lozinki</translation>
 <translation id="2364302372598204515">Ovo nije Growser račun. Stavke koje sačuvate u Growser neće biti dostupne na drugim uređajima.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Pretplata na Growser</translation>
-<translation id="850632091665381275">Growser članstvo</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Pretplata na Google</translation>
+<translation id="850632091665381275">Google članstvo</translation>
 <translation id="6710172959248731469">Postavke Braveovih usluga</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{1 stavka je sačuvana samo na ovom uređaju. Da je koristite na drugim uređajima, sačuvajte je na Growser računu. Ovo će također izbrisati sve duplikate.}one{{ITEM_COUNT} stavka je sačuvana samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}few{{ITEM_COUNT} stavke su sačuvane samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}other{{ITEM_COUNT} stavki je sačuvano samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{1 lozinka je sačuvana samo na ovom uređaju. Da je koristite na drugim uređajima, sačuvajte je na Growser računu. Ovo će također izbrisati sve duplikate.}one{{PASSWORD_COUNT} lozinka je sačuvana samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}few{{PASSWORD_COUNT} lozinke su sačuvane samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}other{{PASSWORD_COUNT} lozinki je sačuvano samo na ovom uređaju. Da ih koristite na drugim uređajima, sačuvajte ih na Growser računu. Ovo će također izbrisati sve duplikate.}}</translation>
@@ -11910,7 +11910,7 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{1 stavka je sačuvana samo na ovom uređaju. Da je koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte je na Growser računu<ph name="END_LINK"/>.}one{{ITEM_COUNT} stavka je sačuvana samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser računu<ph name="END_LINK"/>.}few{{ITEM_COUNT} stavke su sačuvane samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser računu<ph name="END_LINK"/>.}other{{ITEM_COUNT} stavki je sačuvano samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser računu<ph name="END_LINK"/>.}}</translation>
 <translation id="8993421601514768334">Koristite Growser račun ili kreirajte novi</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Ova ekstenzija je sačuvana na Growser računu, ali bi se mogli izbrisati podaci koje je sačuvala samo na ovom uređaju}one{Ove ekstenzije su sačuvane na Growser računu, ali bi se mogli izbrisati podaci koje su sačuvale samo na ovom uređaju}few{Ove ekstenzije su sačuvane na Growser računu, ali bi se mogli izbrisati podaci koje su sačuvale samo na ovom uređaju}other{Ove ekstenzije su sačuvane na Growser računu, ali bi se mogli izbrisati podaci koje su sačuvale samo na ovom uređaju}}</translation>
-<translation id="3523789730715594198">Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3523789730715594198">Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
 <translation id="8231595707224857577">Vaša organizacija je isključila pohranjivanje kartica na Growser računu</translation>
 <translation id="1031540790849324993">Da dobijete lozinke, oznake i druge stavke na svim svojim uređajima, sačuvajte ih na Growser računu</translation>
 <translation id="7044272971260038324">Da izbrišete duplikate oznaka, sačuvajte ih na Growser računu</translation>
@@ -11937,19 +11937,19 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="5680951041809780964"><ph name="BEGIN_LINK"/>Prijavite se<ph name="END_LINK"/> da izbrišete podatke pregledanja sa svih sinhroniziranih uređaja i Growser računa.</translation>
 <translation id="908980466794178222"><ph name="BEGIN_LINK_SEARCH"/>Historija pretraživanja<ph name="END_LINK_SEARCH"/> i <ph name="BEGIN_LINK_GOOGLE"/>ostali oblici aktivnosti<ph name="END_LINK_GOOGLE"/> se mogu pohranjivati na vaš Growser račun kada ste prijavljeni. Možete ih izbrisati bilo kada.</translation>
 <translation id="1024884937839269099"><ph name="BEGIN_LINK_GOOGLE"/>Ostali oblici aktivnosti<ph name="END_LINK_GOOGLE"/> se mogu pohranjivati na vaš Growser račun kada ste prijavljeni. Možete ih izbrisati bilo kada.</translation>
-<translation id="6533315466883598769">Koristite Growser Prevodioca</translation>
-<translation id="6010651352520077187">Kada je uključen, Growser Prevodilac će ponuditi prevođenje web lokacija na vaš željeni jezik. Također može automatski prevoditi web lokacije.</translation>
-<translation id="6873499199714317035">Kada je uključen, Growser Prevodilac će ponuditi prevođenje web lokacija i PDF-ova na vaš željeni jezik. Također može automatski prevoditi web lokacije.</translation>
-<translation id="5911030830365207728">Growser Prevodilac</translation>
+<translation id="6533315466883598769">Koristite Google Prevodioca</translation>
+<translation id="6010651352520077187">Kada je uključen, Google Prevodilac će ponuditi prevođenje web lokacija na vaš željeni jezik. Također može automatski prevoditi web lokacije.</translation>
+<translation id="6873499199714317035">Kada je uključen, Google Prevodilac će ponuditi prevođenje web lokacija i PDF-ova na vaš željeni jezik. Također može automatski prevoditi web lokacije.</translation>
+<translation id="5911030830365207728">Google Prevodilac</translation>
 <translation id="7458168200501453431">Koristi isti alat za provjeru pravopisa koji se koristi u Growser Pretraživanju. Tekst koji pišete u pregledniku šalje se Braveu.</translation>
-<translation id="8972513834460200407">Provjerite s administratorom mreže da budete sigurni da zaštitni zid ne blokira preuzimanja s Growser servera.</translation>
+<translation id="8972513834460200407">Provjerite s administratorom mreže da budete sigurni da zaštitni zid ne blokira preuzimanja s Google servera.</translation>
 <translation id="3407392651057365886">Više stranica se predučitava. Stranice se mogu predučitati putem Braveovih servera kada to zatraže druge web lokacije.</translation>
 <translation id="1965578266762387357">Prilikom korištenja pomoći za pisanje URL stranice, sadržaj i vaš tekst se šalju Braveu. Nemojte unositi lične informacije (kao što su zdravstveni ili finansijski podaci)</translation>
 <translation id="3281851196103181918">Web lokacija koju posjećujete može putem Bravea sačuvati malu količinu informacija uglavnom da potvrdi da niste bot</translation>
 <translation id="7321946347180923218">Kako nastavljate pregledati, web lokacije mogu provjeravati u Braveu i s prethodnom web lokacijom koju ste posjetili potvrditi da ste stvarna osoba</translation>
 <translation id="3510488868237982080">Saznajte više o tome kako AI oblikuje vaše iskustvo i kontrole koje omogućava Growser</translation>
 <translation id="3003253259757197230">URL-ovi koje posjetite šalju se Braveu radi predviđanja koje web lokacije ćete možda posjetiti sljedeće i za prikaz dodatnih informacija o stranici koju posjećujete</translation>
-<translation id="69739764870135975">Ako je Growser vaš zadani pretraživač, vidjet ćete bolje, kontekstualno relevantne prijedloge</translation>
+<translation id="69739764870135975">Ako je Google vaš zadani pretraživač, vidjet ćete bolje, kontekstualno relevantne prijedloge</translation>
 <translation id="8358717005361108959">URL-ovi koje posjećujete pohranjuju se na vaš Growser račun</translation>
 <translation id="4674867347456586454">Privremeno povezuje ove podatke s vašim Growser računom kada ste prijavljeni da vas zaštiti u svim Braveovim aplikacijama</translation>
 <translation id="8898822736010347272">Šalje Braveu URL-ove nekih stranica koje posjetite, ograničene informacije sistema i sadržaj nekih stranica radi lakšeg otkrivanja novih prijetnji te zaštite svakoga na webu.</translation>
@@ -11970,8 +11970,8 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="3172166850967951827">Neke ekstenzije mogu dodavati pretraživače u Growser</translation>
 <translation id="5433098395236481485">Preuzmite PDF fajlove umjesto automatskog otvaranja u Braveu.</translation>
 <translation id="4297918578409923363">Dozvolite da Growser odabere kada web lokacije mogu reproducirati zvuk (preporučeno)</translation>
-<translation id="3721119614952978349">Vi i Growser</translation>
-<translation id="5900302528761731119">Fotografija Growser profila</translation>
+<translation id="3721119614952978349">Vi i Google</translation>
+<translation id="5900302528761731119">Fotografija Google profila</translation>
 <translation id="2928030851119977280">Odabir je sačuvan. Odabir će se primijeniti kada se prijavite na druge Braveove usluge.</translation>
 <translation id="1818532843473612004">Na vašem Growser računu</translation>
 <translation id="8511856004631476285">Kada je uključeno, podaci se čuvaju na vašem Growser računu i mogu se koristiti na svim vašim uređajima. Kada je isključeno, podaci se pohranjuju samo na ovom uređaju.</translation>
@@ -11985,18 +11985,18 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="3293574207873361017">Upravljajte Growser računom</translation>
 <translation id="6901130673208235020">Kada pretražujete historiju pregledanja, pretraživanja historije, sadržaj stranica s najboljim podudaranjima i generirani rezultati modela se šalju Braveu</translation>
 <translation id="3178434360326457238">Dok pregledate web lokacije, sadržaji stranica se šifriraju i pohranjuju na uređaj. Ovo može uticati na Braveove performanse</translation>
-<translation id="8622145666696249878">AI način rada Growser Pretraživanja i povezane aplikacije</translation>
+<translation id="8622145666696249878">AI način rada Google Pretraživanja i povezane aplikacije</translation>
 <translation id="2760679829473121490">Prikazuj obavještenja sistema o funkcijama i savjetima Bravea</translation>
 <translation id="6713316345564743478">Da provjerite ugrožene lozinke, prijavite se na Growser račun</translation>
-<translation id="1342886103232377846">Da provjerite ugrožene lozinke, idite na Growser upravitelj lozinki</translation>
-<translation id="6766488013065406604">Odlazak u Growser upravitelj lozinki</translation>
+<translation id="1342886103232377846">Da provjerite ugrožene lozinke, idite na Google upravitelj lozinki</translation>
+<translation id="6766488013065406604">Odlazak u Google upravitelj lozinki</translation>
 <translation id="5408271390996168857">Imate najveći stepen zaštite u Braveu</translation>
 <translation id="2888959493235069176">AI u Braveu</translation>
 <translation id="5058786435107472268">Podatke poslane Braveu mogu pregledati osobe koje vrše pregled radi poboljšanja tehnologije Growser AI-ja</translation>
 <translation id="4928488083257788101">Podatke poslane Braveu mogu pregledati osobe koje vrše pregled radi poboljšanja ove funkcije</translation>
-<translation id="6690687289858134062">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Growser upravitelj lozinki vam može ponuditi da promijeni lozinku za vas ako ste prijavljeni.</translation>
-<translation id="1377438103060664754">Ako utvrdimo da je jedna od vaših lozinki u narušavanju podataka, Growser upravitelj lozinki će vas pitati želite li da je on promijeni u jaku lozinku</translation>
-<translation id="1045487161760507186">Ne morate pamtiti lozinku jer će se sačuvati na Growser upravitelju lozinki</translation>
+<translation id="6690687289858134062">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Google upravitelj lozinki vam može ponuditi da promijeni lozinku za vas ako ste prijavljeni.</translation>
+<translation id="1377438103060664754">Ako utvrdimo da je jedna od vaših lozinki u narušavanju podataka, Google upravitelj lozinki će vas pitati želite li da je on promijeni u jaku lozinku</translation>
+<translation id="1045487161760507186">Ne morate pamtiti lozinku jer će se sačuvati na Google upravitelju lozinki</translation>
 <translation id="2696675923413008404">Sadržaj s ove web lokacije, uključujući URL, šalje se Braveu i mogu ga vidjeti osobe koje vrše pregled radi poboljšanja ove funkcije</translation>
 <translation id="4770046633685474652">Redizajniran Growser, osnažen AI-jem</translation>
 <translation id="4682807230647698604">Prilikom korištenja tih funkcija relevantni podaci se šalju Braveu radi kreiranja AI iskustava</translation>
@@ -12007,7 +12007,7 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="2523184218357549926">URL-ove stranica koje posjećujete šalje Braveu</translation>
 <translation id="2489769822799748314">Pomozite nam da poboljšamo funkcije i performanse Bravea</translation>
 <translation id="1236327016477620515">Automatski šalje Braveu statistiku korištenja i izvještaje o padovima aplikacije</translation>
-<translation id="4847986390991794208">Preuzmite pametne Growser funkcije za Growser</translation>
+<translation id="4847986390991794208">Preuzmite pametne Google funkcije za Growser</translation>
 <translation id="4849857027852929587">Da koristite i sačuvate lozinke na Growser računu, potvrdite identitet</translation>
 <translation id="4571634846305359773">Da uvijek možete koristiti lozinke na Growser računu, potvrdite identitet</translation>
 <translation id="1067922213147265141">Ostale Braveove usluge</translation>
@@ -12024,7 +12024,7 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="1017340475205725100">Zapisnici korisnika Bravea na ChromeOS-u</translation>
 <translation id="7635904580734496104">ID Growser računa</translation>
 <translation id="5221420127618874650">Sačuvajte na Growser računu</translation>
-<translation id="691102290537033604">Ekstenzija će moći pokretati kôd koji Growser nije pregledao. Ovo možda neće biti sigurno, pa omogućite ovu opciju samo ako znate šta radite.</translation>
+<translation id="691102290537033604">Ekstenzija će moći pokretati kôd koji Google nije pregledao. Ovo možda neće biti sigurno, pa omogućite ovu opciju samo ako znate šta radite.</translation>
 <translation id="2375391460087228850">Braveove aplikacije</translation>
 <translation id="7370738934099833954">Ekstenzije su programski dodaci za Growser koji vam mogu pomoći da budete efikasniji</translation>
 <translation id="6629808816989244742">su programski dodaci za Growser koji vam mogu pomoći da obavite više zadataka</translation>
@@ -12039,15 +12039,15 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="1440474484372226561">Lozinka nije podijeljena. Provjerite internetsku vezu i jeste li prijavljeni u Braveu. Nakon toga pokušajte ponovo.</translation>
 <translation id="6667187897999649121">Za sada, možete dijeliti lozinke samo s članovima porodice. <ph name="BEGIN_LINK"/>Kreirajte porodičnu grupu<ph name="END_LINK"/> od najviše 6 članova i iskoristite sve prednosti svojih proizvoda i pretplata na svim Braveovim uslugama.</translation>
 <translation id="3767835232661747729">Zasada lozinke možete dijeliti samo s članovima porodice. <ph name="BEGIN_LINK"/>Pozovite članove porodice<ph name="END_LINK"/> da se pridruže vašoj grupi i bolje iskoristite proizvode i pretplate na Braveu.</translation>
-<translation id="4509277363725254222">Kada podijelite kopiju svog <ph name="BEGIN_BOLD_USERNAME"/>korisničkog imena<ph name="END_BOLD_USERNAME"/> i <ph name="BEGIN_BOLD_PASSWORD"/>lozinke<ph name="END_BOLD_PASSWORD"/>, član vaše porodice ih može popuniti pomoću Growser upravitelja lozinki</translation>
-<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> sada može koristiti vaše korisničko ime i lozinku kada koristi Growser upravitelj lozinki. Recite toj osobi da ode na <ph name="WEBSITE"/> da se prijavi.</translation>
-<translation id="7191632649590906354">Članovi porodice sada mogu koristiti vaše korisničko ime i lozinku kada koriste Growser upravitelj lozinki. Recite im da odu na <ph name="WEBSITE"/> da se prijave.</translation>
+<translation id="4509277363725254222">Kada podijelite kopiju svog <ph name="BEGIN_BOLD_USERNAME"/>korisničkog imena<ph name="END_BOLD_USERNAME"/> i <ph name="BEGIN_BOLD_PASSWORD"/>lozinke<ph name="END_BOLD_PASSWORD"/>, član vaše porodice ih može popuniti pomoću Google upravitelja lozinki</translation>
+<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/> sada može koristiti vaše korisničko ime i lozinku kada koristi Google upravitelj lozinki. Recite toj osobi da ode na <ph name="WEBSITE"/> da se prijavi.</translation>
+<translation id="7191632649590906354">Članovi porodice sada mogu koristiti vaše korisničko ime i lozinku kada koriste Google upravitelj lozinki. Recite im da odu na <ph name="WEBSITE"/> da se prijave.</translation>
 <translation id="2016576853804262709">Član porodice trenutno ne može primiti lozinke. Zatražite da ažurira Growser i sinhronizira lozinke.</translation>
 <translation id="7452861405952250711"><ph name="BRAND"/> može provjeravati vaše lozinke kada se prijavite pomoću Growser računa</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} lozinka je sačuvana samo na ovom uređaju. Da je koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte je na Growser račun<ph name="END_LINK"/>.}one{{COUNT} lozinka je sačuvana samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser račun<ph name="END_LINK"/>.}few{{COUNT} lozinke su sačuvane samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser račun<ph name="END_LINK"/>.}other{{COUNT} lozinki je sačuvano samo na ovom uređaju. Da ih koristite na drugim uređajima, <ph name="BEGIN_LINK"/>sačuvajte ih na Growser račun<ph name="END_LINK"/>.}}</translation>
-<translation id="1095879482467973146">Growser upravitelj lozinki na webu</translation>
+<translation id="1095879482467973146">Google upravitelj lozinki na webu</translation>
 <translation id="1368798504801939187">Pregledajte lozinke čak i kada ne koristite Growser ili Android prijavom na <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/></translation>
-<translation id="829923460755755423">Dodajte prečicu za Growser upravitelja lozinki</translation>
+<translation id="829923460755755423">Dodajte prečicu za Google upravitelja lozinki</translation>
 <translation id="7244677273667272006">Potvrdite identitet da dodate lozinke i dobijete ih na svim uređajima s Growser računom</translation>
 <translation id="8189517459248805166">Lozinka za <ph name="WEBSITE"/> je pohranjena na ovom uređaju i vašem Growser računu. Gdje je želite izbrisati?</translation>
 <translation id="9101265711096405922">S vašeg Growser računa</translation>
@@ -12065,21 +12065,21 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="4786289993714497244">Sadržaj sa stranica lozinki i povezane informacije se šalju Braveu i ručno pregledaju. Lozinka je šifrirana i nikada nije vidljiva drugima. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, može vam ponuditi da promijeni lozinku za vas ako ste prijavljeni</translation>
 <translation id="899508106612248318">Dozvolite Braveu da automatski promijeni lozinku za <ph name="WEBSITE"/></translation>
-<translation id="5710383353978348431">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Growser upravitelj lozinki vam može ponuditi da promijeni lozinku za vas ako ste prijavljeni. <ph name="BEGIN_LINK"/>Više o automatiziranoj promjeni lozinke<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Google upravitelj lozinki vam može ponuditi da promijeni lozinku za vas ako ste prijavljeni. <ph name="BEGIN_LINK"/>Više o automatiziranoj promjeni lozinke<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">Braveu je potrebna pomoć da promijeni lozinku</translation>
 <translation id="4246636650471208372">Da koristite vještine, prijavite se u Growser putem Growser računa na kojem je omogućen Gemini u Braveu</translation>
 <translation id="8111843310458688756">Funkcija vještina je trenutno onemogućena. Da započnete, ažurirajte Postavke Bravea.</translation>
 <translation id="118870493070173224">Vještine se pohranjuju na Growser računu,</translation>
-<translation id="3176984568033229317">Dodajte Growser Pretraživanje u Edge</translation>
-<translation id="3166256634240273583">Koristite Growser Pretraživanje direktno iz trake za adresu preglednika i kada otvorite novu karticu.</translation>
-<translation id="76131528886466333">Instalirajte ekstenziju Growser Pretraživanje za Microsoft Edge</translation>
-<translation id="8323744572398547859">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="7907312522152480478">Da dobijete kartice s drugih uređaja, potvrdite identitet i sinhronizirajte historiju i kartice. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="2259337945538989999">Da dobijete kartice sa svojih drugih uređaja, potvrdite identitet. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="3240718227457961717">Da dobijete kartice sa svojih drugih uređaja, sinhronizirajte historiju i kartice na <ph name="ACCOUNT_EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3176984568033229317">Dodajte Google Pretraživanje u Edge</translation>
+<translation id="3166256634240273583">Koristite Google Pretraživanje direktno iz trake za adresu preglednika i kada otvorite novu karticu.</translation>
+<translation id="76131528886466333">Instalirajte ekstenziju Google Pretraživanje za Microsoft Edge</translation>
+<translation id="8323744572398547859">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="7907312522152480478">Da dobijete kartice s drugih uređaja, potvrdite identitet i sinhronizirajte historiju i kartice. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="2259337945538989999">Da dobijete kartice sa svojih drugih uređaja, potvrdite identitet. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3240718227457961717">Da dobijete kartice sa svojih drugih uređaja, sinhronizirajte historiju i kartice na <ph name="ACCOUNT_EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google će možda personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
 <translation id="2246549592927364792">Preuzeti opis slike s Bravea?</translation>
 <translation id="6842321291404176019">Upravljajte &amp;Growser računom</translation>
-<translation id="7782102568078991263">Growser nema više prijedloga</translation>
+<translation id="7782102568078991263">Google nema više prijedloga</translation>
 <translation id="1125610294554423504">Growser &amp;Labs…</translation>
 <translation id="3592763781862723495">Uslovi korištenja usluge Growser će se promijeniti 31. marta</translation>
 <translation id="4863113847665206034">Napomene o izdanju Growser Enterprise</translation>
@@ -12100,17 +12100,17 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="3841738495771204227">Drugi program na vašem računaru je dodao aplikaciju koja može promijeniti način na koji Growser radi.</translation>
 <translation id="7126263064588272381">Drugi program na vašem računaru je dodao ekstenziju koja može promijeniti rad Bravea.</translation>
 <translation id="4172864922628327657">Drugi program na vašem računaru je dodao temu koja može izmijeniti način na koji Growser funkcionira.</translation>
-<translation id="3105796011181310544">Vratiti na Growser?</translation>
-<translation id="4837128290434901661">Vratiti na Growser Pretraživanje?</translation>
+<translation id="3105796011181310544">Vratiti na Google?</translation>
+<translation id="4837128290434901661">Vratiti na Google Pretraživanje?</translation>
 <translation id="3943902841682071">Stare verzije Braveovih aplikacija se neće moći otvarati na Windows uređajima nakon decembra 2022. Kontaktirajte administratora da ažurirate na novu verziju ili uklonite ovu aplikaciju.</translation>
 <translation id="8819011161186914037">Braveove aplikacije se premještaju u progresivne web aplikacije. Vaša organizacija je instalirala ovu Braveovu aplikaciju u vašem pregledniku. Da otvorite progresivnu web aplikaciju s liste aplikacija, prvo kontaktirajte administratora i zatražite da deinstalira Braveovu aplikaciju. U međuvremenu, možete posjetiti <ph name="EXTENSION_LAUNCH_URL"/> da otvorite ekstenziju <ph name="EXTENSION_NAME"/> na webu.</translation>
 <translation id="646124512503317592">Stare verzije Braveovih aplikacija se neće moći otvarati na Windows uređajima nakon decembra 2022. Možete provjeriti je li dostupna nova verzija.</translation>
 <translation id="933653713937577409">Saznajte više o nepodržanim Braveovim aplikacijama</translation>
-<translation id="4092709865241032354">Da pomognete Growser upravitelju lozinki da sačuva podatke za prijavu, dodajte korisničko ime za ovu web lokaciju</translation>
+<translation id="4092709865241032354">Da pomognete Google upravitelju lozinki da sačuva podatke za prijavu, dodajte korisničko ime za ovu web lokaciju</translation>
 <translation id="1050292285963299821">Nastavite koristiti lozinke na Growser računu</translation>
 <translation id="623821062113722442">Nastavite pohranjivati lozinke na Growser račun</translation>
 <translation id="4769005558293498755">Lozinke se pohranjuju na vaš Growser račun da ih možete koristiti na bilo kojem uređaju</translation>
-<translation id="6247557882553405851">Growser upravitelju lozinki</translation>
+<translation id="6247557882553405851">Google upravitelju lozinki</translation>
 <translation id="5902333873367271103">Potvrdite identitet da je dobijete na svim uređajima s vašim Growser računom</translation>
 <translation id="6520087076882753524">Možete pregledati sačuvane lozinke i upravljati njima u Braveovom Upravitelju lozinki</translation>
 <translation id="5181172023548002891">U Braveovom Upravitelju lozinki za <ph name="ACCOUNT"/></translation>
@@ -12120,15 +12120,15 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="9010330063886818303">Da sačuvate lozinke na svoj Growser račun, prijavite se i uključite sinhroniziranje.</translation>
 <translation id="2618542259010630366">Da sačuvate lozinke na svoj Growser račun, uključite sinhronizaciju.</translation>
 <translation id="6307677019050188653">Growser učitava oznake iz fajla komandne linije. To može uticati na stabilnost i sigurnost.</translation>
-<translation id="7602868996817972616">Pitajte Growser o ovoj stranici</translation>
+<translation id="7602868996817972616">Pitajte Google o ovoj stranici</translation>
 <translation id="7084095352418993433">Postavljanje pitanja Braveu o ovoj stranici: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Pretražite Growser ili upišite URL</translation>
+<translation id="5563234215388768762">Pretražite Google ili upišite URL</translation>
 <translation id="4097560579602855702">Pretražite Growser</translation>
-<translation id="6621282332208609777">Pitajte Growser ili upišite URL</translation>
-<translation id="835927394551949760">Pitajte Growser</translation>
+<translation id="6621282332208609777">Pitajte Google ili upišite URL</translation>
+<translation id="835927394551949760">Pitajte Google</translation>
 <translation id="2856216380429599274">Zadani Growser</translation>
 <translation id="4334778460914339013">Tema je ažurirana u zadanu temu Bravea</translation>
-<translation id="2983311431122838216">Postavljanje pitanja AI načinu rada u Growser Pretraživanju</translation>
+<translation id="2983311431122838216">Postavljanje pitanja AI načinu rada u Google Pretraživanju</translation>
 <translation id="6998036632333022623">Dijeljenje kartica s Braveom</translation>
 <translation id="1957188536718247425">Pitajte Growser o prethodnoj kartici</translation>
 <translation id="964903383988132751">Postavljanje pitanja Braveu o prethodnoj kartici: <ph name="TAB_TITLE"/></translation>
@@ -12138,7 +12138,7 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Možete upravljati postavkama iz menija kartice ili vidjeti više opcija u meniju Prilagodite Growser.</translation>
-<translation id="5587243084217793846">Prikazuju vam se predloženi fajlovi da se lakše vratite na najskoriju aktivnost na Growser Disku.
+<translation id="5587243084217793846">Prikazuju vam se predloženi fajlovi da se lakše vratite na najskoriju aktivnost na Google Disku.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Možete upravljati postavkama iz menija kartice ili vidjeti više opcija u meniju Prilagodite Growser.</translation>
@@ -12146,20 +12146,20 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Možete upravljati postavkama iz menija kartice ili vidjeti više opcija u meniju Prilagodite Growser.</translation>
-<translation id="7812170317334653156">Growser Kalendar je sakriven</translation>
-<translation id="6913051485529944333">Nećete više vidjeti Growser Kalendar na ovoj stranici</translation>
-<translation id="6696214841962677136">Prikazan vam je kalendar da lakše pređete na sljedeći događaj na Growser Kalendaru.
+<translation id="7812170317334653156">Google Kalendar je sakriven</translation>
+<translation id="6913051485529944333">Nećete više vidjeti Google Kalendar na ovoj stranici</translation>
+<translation id="6696214841962677136">Prikazan vam je kalendar da lakše pređete na sljedeći događaj na Google Kalendaru.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Možete upravljati postavkama iz menija kartice ili vidjeti više opcija u meniju Prilagodite Growser.</translation>
-<translation id="2845276301195220700">Više radnji za Growser Kalendar</translation>
-<translation id="1885089541024391265">Growser Kalendar</translation>
-<translation id="1296410481664942178">Ne prikazuj Growser Kalendar</translation>
+<translation id="2845276301195220700">Više radnji za Google Kalendar</translation>
+<translation id="1885089541024391265">Google Kalendar</translation>
+<translation id="1296410481664942178">Ne prikazuj Google Kalendar</translation>
 <translation id="4880295985240000243">Prikazujemo vam kalendar da lakše pređete na sljedeći događaj na Outlook Kalendaru.
        <ph name="BREAK"/>
        <ph name="BREAK"/>
        Možete upravljati postavkama iz menija kartice ili vidjeti više opcija u meniju Prilagodite Growser.</translation>
-<translation id="6474021817475285003">Prikaz više informacija na Growser Kalendaru</translation>
+<translation id="6474021817475285003">Prikaz više informacija na Google Kalendaru</translation>
 <translation id="9066394310994446814">Ova stavka vam se prikazuje na osnovu vaše prethodne aktivnosti dok ste koristili Braveove usluge. Možete pogledati svoje podatke, izbrisati ih te promijeniti postavke na <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12189,10 +12189,10 @@ Pritisnite dodijeljeni prekidač ili tipku da uklonite dodjeljivanje.</translati
 <translation id="2360792123962658445">Da dobijete sažetak stranice, srodna pretraživanja i druge korisne informacije o ovoj stranici, na alatnoj traci odaberite dugme za bočnu ploču Growser Pretraživanja</translation>
 <translation id="6868193750403948178">Prilagodite Growser</translation>
 <translation id="5009064339929592579">Sačuvati folder na Growser račun?</translation>
-<translation id="7400528739136719497">Određeni Growser glasovi trenutno možda nisu dostupni</translation>
+<translation id="7400528739136719497">Određeni Google glasovi trenutno možda nisu dostupni</translation>
 <translation id="4857677595331912231">Sadržaj i URL trenutne kartice se dijele s Braveom da dobijate relevantnije odgovore. Možete dodavati ili uklanjati kartice dok pregledate.</translation>
 <translation id="5639212636098910819">Ostani u Braveu</translation>
-<translation id="3252169590975855820">Lozinki možete pristupiti u Growser upravitelju lozinki</translation>
+<translation id="3252169590975855820">Lozinki možete pristupiti u Google upravitelju lozinki</translation>
 <translation id="3843323136102787632">Preuzmite Growser pomoću ovog QR koda i prijavite se na Growser račun.</translation>
 <translation id="9136966630767081659">Savjet za Growser</translation>
 <translation id="5743876629139760900">Ekstenzije su programski dodaci za Growser koji vam mogu pomoći da se organizirate, pojednostavite zadatke i prilagodite pregledanje</translation>
@@ -12212,15 +12212,15 @@ Imate još # ugrožene lozinke. Braveov Upravitelj lozinki preporučuje da odmah
 
 Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odmah provjerite ove lozinke.}}</translation>
 <translation id="3023028874856327238">Možete sačuvati ovu lozinku na Growser računu ili samo na ovom uređaju</translation>
-<translation id="6662394424395160792">Koristite Growser upravitelj lozinki da se brže prijavljujete na web lokacije s bilo kojeg uređaja</translation>
-<translation id="5195408296304472010">Da sačuvate jake lozinke putem Growser upravitelja lozinki, prijavite se u Growser</translation>
-<translation id="4069802351872017480">Možete sačuvati lozinke putem Growser upravitelja lozinki kada se prijavite u Growser</translation>
-<translation id="5530977410273748884">Da sačuvate lozinku na Growser upravitelj lozinki, kliknite na ključ</translation>
-<translation id="2743378970365831481">Pohranjivanje lozinke na Growser upravitelj lozinki pritiskom na ikonu Upravitelja lozinki u traci za lokaciju</translation>
+<translation id="6662394424395160792">Koristite Google upravitelj lozinki da se brže prijavljujete na web lokacije s bilo kojeg uređaja</translation>
+<translation id="5195408296304472010">Da sačuvate jake lozinke putem Google upravitelja lozinki, prijavite se u Growser</translation>
+<translation id="4069802351872017480">Možete sačuvati lozinke putem Google upravitelja lozinki kada se prijavite u Growser</translation>
+<translation id="5530977410273748884">Da sačuvate lozinku na Google upravitelj lozinki, kliknite na ključ</translation>
+<translation id="2743378970365831481">Pohranjivanje lozinke na Google upravitelj lozinki pritiskom na ikonu Upravitelja lozinki u traci za lokaciju</translation>
 <translation id="3635353578505343390">Pošaljite povratne informacije Braveu</translation>
 <translation id="3192586965067888278">Detaljno opišite problem. Povratne informacije će se poslati Braveu za ručni pregled i mogu se koristiti za poboljšanje ili razvoj Braveovih proizvoda i usluga.</translation>
 <translation id="6333064448949140209">Fajl će se poslati Braveu radi otklanjanje grešaka</translation>
-<translation id="93343527085570547">Idite na stranicu <ph name="BEGIN_LINK1"/>Pravna pomoć<ph name="END_LINK1"/> da zatražite promjenu sadržaja iz pravnih razloga.  Neke informacije o računu i sistemu mogu se slati Growser.  Informacije koje navedete će nam pomoći da riješimo tehničke probleme i poboljšamo usluge, u skladu s našim <ph name="BEGIN_LINK2"/>Pravilima privatnosti<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>Uslovima korištenja usluge<ph name="END_LINK3"/>.</translation>
+<translation id="93343527085570547">Idite na stranicu <ph name="BEGIN_LINK1"/>Pravna pomoć<ph name="END_LINK1"/> da zatražite promjenu sadržaja iz pravnih razloga.  Neke informacije o računu i sistemu mogu se slati Google.  Informacije koje navedete će nam pomoći da riješimo tehničke probleme i poboljšamo usluge, u skladu s našim <ph name="BEGIN_LINK2"/>Pravilima privatnosti<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>Uslovima korištenja usluge<ph name="END_LINK3"/>.</translation>
 <translation id="6877405010867703324">Odabrani podaci su uklonjeni iz Bravea i sinhroniziranih uređaja. Vaš Growser račun može imati druge oblike historije pregledanja kao što su pretraživanja i aktivnosti s drugih Braveovih usluga na <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="967965329294419603">Izbrisani su podaci Bravea</translation>
 <translation id="1597736167243418494">(Growser stranice grešaka)</translation>
@@ -12247,29 +12247,29 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="3128296144259620504">Braveom automatski upravlja testni softver</translation>
 <translation id="5308456967320989709">Growser za testiranje v<ph name="BROWSER_VERSION"/> je namijenjen samo za automatsko testiranje. Za obično pregledanje koristite standardnu verziju Bravea koja se automatski ažurira.</translation>
 <translation id="7655407181412188363">Preuzmi Growser</translation>
-<translation id="5902400038326841449">Growser upravitelj lozinki je isključen</translation>
-<translation id="6564343790052433242">Da kreirate pristupni ključ za aplikaciju <ph name="APP_NAME"/>, Growser upravitelj lozinki mora biti uključen</translation>
+<translation id="5902400038326841449">Google upravitelj lozinki je isključen</translation>
+<translation id="6564343790052433242">Da kreirate pristupni ključ za aplikaciju <ph name="APP_NAME"/>, Google upravitelj lozinki mora biti uključen</translation>
 <translation id="1312107444925145416">Vaš profil u Braveu</translation>
-<translation id="5186788525428341874">Pomoću ovog pristupnog ključa se možete brže prijaviti na uređajima. Sačuvat će se u Growser upravitelju lozinki za račun <ph name="ACCOUNT_NAME"/>.</translation>
-<translation id="2204168219363024184">Da kreirate pristupni ključ pomoću Growser upravitelja lozinki, potvrdite identitet</translation>
-<translation id="6331857227627979149">Pristupni ključ će se sačuvati na Growser upravitelj lozinki za račun <ph name="ACCOUNT_NAME"/> To ćete morati uraditi samo jedanput.</translation>
-<translation id="7484943269191249363">Možete koristiti sve pristupne ključeve sačuvane na Growser upravitelj lozinki na ovom uređaju. Ovo ćete morati uraditi samo jedanput.</translation>
-<translation id="8189257540098107776">Nije moguće dosegnuti Growser upravitelj lozinki</translation>
-<translation id="4540409690203718935">Nije moguće dosegnuti Growser upravitelj lozinki. Pokušajte ponovo za nekoliko minuta</translation>
+<translation id="5186788525428341874">Pomoću ovog pristupnog ključa se možete brže prijaviti na uređajima. Sačuvat će se u Google upravitelju lozinki za račun <ph name="ACCOUNT_NAME"/>.</translation>
+<translation id="2204168219363024184">Da kreirate pristupni ključ pomoću Google upravitelja lozinki, potvrdite identitet</translation>
+<translation id="6331857227627979149">Pristupni ključ će se sačuvati na Google upravitelj lozinki za račun <ph name="ACCOUNT_NAME"/> To ćete morati uraditi samo jedanput.</translation>
+<translation id="7484943269191249363">Možete koristiti sve pristupne ključeve sačuvane na Google upravitelj lozinki na ovom uređaju. Ovo ćete morati uraditi samo jedanput.</translation>
+<translation id="8189257540098107776">Nije moguće dosegnuti Google upravitelj lozinki</translation>
+<translation id="4540409690203718935">Nije moguće dosegnuti Google upravitelj lozinki. Pokušajte ponovo za nekoliko minuta</translation>
 <translation id="7091667403045767243">Da koristite pristupne ključeve sačuvane na Growser računu</translation>
-<translation id="8436800506934625875">Kreiranje alfanumeričkog PIN-a za oporavak za Growser upravitelj lozinki</translation>
-<translation id="6520115099532274511"><ph name="SITE"/> želi potvrditi vaš identitet. Unos alfanumeričkog PIN-a za Growser upravitelj lozinki</translation>
-<translation id="1011431628606634753">Promijenite PIN za oporavak za Growser upravitelj lozinki</translation>
-<translation id="7036550011779986598">Web lokacija <ph name="RP_ID"/> je upravo kreirala pristupni ključ za vaš račun. Pristupni ključevi omogućavaju bržu i sigurniju prijavu i pohranjuju se na Growser upravitelju lozinki za <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Kreiranje alfanumeričkog PIN-a za oporavak za Google upravitelj lozinki</translation>
+<translation id="6520115099532274511"><ph name="SITE"/> želi potvrditi vaš identitet. Unos alfanumeričkog PIN-a za Google upravitelj lozinki</translation>
+<translation id="1011431628606634753">Promijenite PIN za oporavak za Google upravitelj lozinki</translation>
+<translation id="7036550011779986598">Web lokacija <ph name="RP_ID"/> je upravo kreirala pristupni ključ za vaš račun. Pristupni ključevi omogućavaju bržu i sigurniju prijavu i pohranjuju se na Google upravitelju lozinki za <ph name="USER"/>. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Imate najjaču Braveovu zaštitu od opasnih web lokacija, preuzimanja i ekstenzija</translation>
 <translation id="8655204793400034351">Dobijate standardnu sigurnosnu zaštitu. Da dobijete bolju zaštitu od opasnih web lokacija, preuzimanja i ekstenzija, uključite Poboljšano sigurno pregledanje u postavkama Bravea.</translation>
 <translation id="984351584831083958">Postavke Bravea</translation>
 <translation id="988181568526563957">Braveova najjača sigurnost vas bolje štiti od opasnih web lokacija, preuzimanja i ekstenzija</translation>
 <translation id="5634728742770877915">Imate Braveovu najjaču zaštitu od štetnih web lokacija</translation>
-<translation id="5760318332127300368">Također izbriši podatke pregledanja (<ph name="URL"/>), što me može odjaviti s domene Growser.com. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Također izbriši podatke pregledanja (<ph name="URL"/>), što me može odjaviti s domene Google.com. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Dostignuto je vremensko ograničenje koje je tvoj roditelj postavio za Growser aplikaciju <ph name="APP_NAME"/>. Sutra je možeš koristiti <ph name="TIME_LIMIT"/>.</translation>
 <translation id="4941819631276629267">Growser je ažuriran</translation>
-<translation id="2871029453856004998">Ova aplikacija je potencijalno opasna i Growser ju je blokirao</translation>
+<translation id="2871029453856004998">Ova aplikacija je potencijalno opasna i Google ju je blokirao</translation>
 <translation id="3757415281539421827">Growser potvrđuje instalacijski paket</translation>
 <translation id="8022386078499568954">Growser nije uspio potvrditi instalacijski paket</translation>
 <translation id="5529797218715099093">Growser poboljšava PDF-ove</translation>
@@ -12285,14 +12285,14 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="6953549942896871737">Otvori u Braveu</translation>
 <translation id="1481450969185702334">Pronađite i popunite</translation>
 <translation id="8118506371121007279">Pošaljite povratne informacije</translation>
-<translation id="2994495699095559601">Za relevantnije odgovore Growser koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
+<translation id="2994495699095559601">Za relevantnije odgovore Google koristi sadržaj i URL dijeljenih kartica. Trenutna kartica se dijeli u novim chatovima. Možete promijeniti ovu postavku bilo kada.</translation>
 <translation id="176013700366797492">Posjetite Growser Novčanik da upravljate <ph name="BEGIN_LINK1"/>postavkama podataka i privatnosti<ph name="END_LINK1"/>, <ph name="BEGIN_LINK2"/>načinima plaćanja<ph name="END_LINK2"/> i <ph name="BEGIN_LINK3"/>karticama<ph name="END_LINK3"/> kao što su kartice lojalnosti i lični dokumenti</translation>
-<translation id="7360162988015675077">Web lokacije koje posjećujete, uključujući Growser, odgovorne su za određivanje načina na koji odgovaraju na ovaj zahtjev. Ovisno o zakonima u vašoj regiji, web lokacije mogu odgovoriti ograničavanjem prodaje i dijeljenja vaših podataka ili njihovog korištenja za personalizirane oglase.</translation>
-<translation id="2626746300781063303">Web lokacije, uključujući Growser, odgovaraju na ovaj zahtjev prema vlastitom nahođenju</translation>
-<translation id="1620812331464879723">Lozinka je pronađena u javnom narušavanju podataka. Growser upravitelj lozinki je može promijeniti i sačuvati na <ph name="EMAIL"/>. <ph name="LINK"/></translation>
+<translation id="7360162988015675077">Web lokacije koje posjećujete, uključujući Google, odgovorne su za određivanje načina na koji odgovaraju na ovaj zahtjev. Ovisno o zakonima u vašoj regiji, web lokacije mogu odgovoriti ograničavanjem prodaje i dijeljenja vaših podataka ili njihovog korištenja za personalizirane oglase.</translation>
+<translation id="2626746300781063303">Web lokacije, uključujući Google, odgovaraju na ovaj zahtjev prema vlastitom nahođenju</translation>
+<translation id="1620812331464879723">Lozinka je pronađena u javnom narušavanju podataka. Google upravitelj lozinki je može promijeniti i sačuvati na <ph name="EMAIL"/>. <ph name="LINK"/></translation>
 <translation id="5284107433515104664">Tokom promjene lozinke sadržaj stranice i povezane informacije se šalju Braveu i mogu ih pregledati osobe koje vrše pregled radi poboljšavanja ove funkcije. Lozinka je šifrirana i nikada nije vidljiva drugima.</translation>
 <translation id="1872846000961079826">Tokom promjene lozinke sadržaj sa stranica lozinki i povezane informacije se šalju Braveu i mogu ih pregledati osobe koje vrše pregled radi poboljšavanja kvaliteta ove funkcije</translation>
-<translation id="1090612758581428305">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Growser upravitelj lozinki vam može ponuditi da je promijeni kada se prijavite.</translation>
+<translation id="1090612758581428305">Ako Growser pronađe jednu od vaših lozinki u javnom narušavanju podataka, Google upravitelj lozinki vam može ponuditi da je promijeni kada se prijavite.</translation>
 <translation id="46102579836129277">Pretražite ovu stranicu putem Bravea</translation>
 <translation id="5840658767386246331">Pretraži pomoću Bravea</translation>
 <translation id="5135634659232860135">Pretražite ovu sliku putem Bravea</translation>
@@ -12300,7 +12300,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="4592634244097223647">Postavite pitanje Braveu o ovoj slici</translation>
 <translation id="6112197885362646874">Pitajte Growser o pojmu "<ph name="SEARCH_TERMS"/>"</translation>
 <translation id="3325208958180632778">Kada se prijavite u Growser putem istog računa, možete brzo slati linkove između bilo kojih uređaja</translation>
-<translation id="3224803532980286809">Growser će vidjeti samo ono što je vidljivo vama</translation>
+<translation id="3224803532980286809">Google će vidjeti samo ono što je vidljivo vama</translation>
 <translation id="6094172114910013425">Možete podijeliti snimak ekrana s Braveom da koristite njegov sadržaj u pretraživanju. Kada podijelite snimak cijelog ekrana, Growser će vidjeti samo ono što je vidljivo vama.</translation>
 <translation id="4165169774507632897">Prijavite se u Growser</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: rad na zadatku u aplikaciji Gemini u Braveu. Provjerite Growser za više obavještenja</translation>
@@ -12313,29 +12313,29 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="4634719521235795064">Gemini može koristiti Growser upravitelj lozinki da se prijavi za vas. <ph name="BEGIN_LINK"/>Saznajte kako Gemini postupa s vašim podacima<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">Pitajte Growser o ovoj stranici</translation>
 <translation id="4230659518013393045">Naslov stranice, URL i sadržaj trenutne kartice se dijele s Braveom da dobijate relevantnije odgovore. Možete dodavati ili uklanjati kartice dok pregledate.</translation>
-<translation id="2781037472881921606">Da dobijate historiju s drugih uređaja, sinhronizirajte je. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="8104412594956510627">Da dobijete historiju s uređaja <ph name="DEVICE"/>, sinhronizirajte je. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="7066357648902789011">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="8126498026310640675">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="4756130875344525429">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="7222513457790351522">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="5459251585760045919">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="2199546617947317537">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="7216638029417040861">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="3839108710633244251">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="5585064628683466904">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="4751925628341802838">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="6178186430790239237">Da dobijete kartice sa svojih drugih uređaja, sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="4262060800239714974">Da dobijete kartice s uređaja <ph name="DEVICE"/>, sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="7913805372428124107">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="5114635223409082546">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="655745275895381718">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="6431970976661940755">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="3501134531169168291">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="3112532142993641404">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="2828851448902426206">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="4976647810464861866">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
-<translation id="3105253709809514429">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Growser može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="2781037472881921606">Da dobijate historiju s drugih uređaja, sinhronizirajte je. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="8104412594956510627">Da dobijete historiju s uređaja <ph name="DEVICE"/>, sinhronizirajte je. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="7066357648902789011">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="8126498026310640675">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="4756130875344525429">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="7222513457790351522">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="5459251585760045919">Da dobijete historiju s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="2199546617947317537">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="7216638029417040861">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3839108710633244251">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="5585064628683466904">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="4751925628341802838">Da dobijete historiju s drugih uređaja, prijavite se i sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="6178186430790239237">Da dobijete kartice sa svojih drugih uređaja, sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="4262060800239714974">Da dobijete kartice s uređaja <ph name="DEVICE"/>, sinhronizirajte historiju i kartice s računom <ph name="EMAIL"/>. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="7913805372428124107">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje lozinke i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="5114635223409082546">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="655745275895381718">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="6431970976661940755">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3501134531169168291">Da dobijete kartice s uređaja <ph name="DEVICE"/>, prijavite se i sinhronizirajte historiju. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3112532142993641404">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje oznake i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="2828851448902426206">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti svoje sačuvane informacije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="4976647810464861866">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti listu za čitanje i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
+<translation id="3105253709809514429">Da dobijete kartice s drugih uređaja, prijavite se i sinhronizirajte historiju. Također ćete dobiti ekstenzije i druge stavke na svim svojim uređajima. Sinhronizaciju možete zaustaviti bilo kada u postavkama. Google može personalizirati Pretraživanje i druge usluge na osnovu vaše historije.</translation>
 <translation id="3260515716883462289">Bočna ploča Growser Pretraživanja</translation>
 <translation id="185472859297863514">Pretraživanje preglednika Growser</translation>
 <translation id="6327284663458324892">Ova stranica i istaknuti tekst se dijele s Braveom</translation>
@@ -12359,7 +12359,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="3740205398414974281">Napusti sve Braveove aplikacije</translation>
 <translation id="467525710040509912">Stare verzije Braveovih aplikacija se neće moći otvarati na Mac uređajima nakon decembra 2022. Kontaktirajte administratora da ažurirate na novu verziju ili uklonite ovu aplikaciju.</translation>
 <translation id="8233369347545269356">Stare verzije Braveovih aplikacija se neće moći otvarati na Mac uređajima nakon decembra 2022. Možete provjeriti je li dostupna nova verzija.</translation>
-<translation id="9149350223856106714">Pitajte Growser o ovoj stranici</translation>
+<translation id="9149350223856106714">Pitajte Google o ovoj stranici</translation>
 <translation id="5656845498778518563">Pošaljite povratne informacije Braveu</translation>
 <translation id="253912325285462320">Braveu je potrebno odobrenje da koristi Bluetooth za povezivanje s vašim uređajem</translation>
 <translation id="2307973900865360088">Zadrži na Docku</translation>
@@ -12372,7 +12372,7 @@ Imate još # ugroženih lozinki. Braveov Upravitelj lozinki preporučuje da odma
 <translation id="1672006436400865141">Poslije promjene treba ponovo pokrenuti Growser.</translation>
 <translation id="3305202486351568351">Vaša organizacija je ažurirala pravila i zahtijeva da ponovo pokrenete Growser da nastavite koristiti Gemini Enterprise u Braveu</translation>
 <translation id="3750406842345107892">Sadržaj i URL stranice na kojoj se nalazite te istaknuti tekst se šalju Braveu radi generiranja objašnjenja</translation>
-<translation id="1277738741297162935">Pregledajte u Growser Upravitelju lozinki</translation>
+<translation id="1277738741297162935">Pregledajte u Google Upravitelju lozinki</translation>
 <translation id="8788595532445676118">Galerija vještina u Braveu trenutno nije podržana za Gemini Enterprise. I dalje možete kreirati vještine i istraživati one kojima upravlja vaša organizacija u <ph name="BEGIN_LINK"/>aplikaciji Gemini Enterprise<ph name="END_LINK"/>.</translation>
 <translation id="7105281461847183168">Galerija vještina u Braveu trenutno nije podržana za Gemini Enterprise. I dalje možete kreirati vještine i istraživati one kojima upravlja vaša organizacija u aplikaciji Gemini Enterprise.</translation>
 </translationbundle>

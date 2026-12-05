@@ -371,7 +371,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Fideos, 1 fideo yn y rhestr}zero{Fideos, # fideos yn y rhestr}two{Fideos, # fideo yn y rhestr}few{Fideos, # fideo yn y rhestr}many{Fideos, # fideo yn y rhestr}other{Fideos, # fideo yn y rhestr}}</translation>
 <translation id="2433507940547922241">Gwedd</translation>
 <translation id="6209052069534739007">Pan fydd gwefan neu ap Growser yn gofyn am raglwytho dolenni ar eu tudalen yn breifat, mae Growser yn amgryptio ac yn rhaglwytho tudalennau trwy weinyddion Growser heb gwcis. Mae hyn yn cuddio'ch hunaniaeth o'r wefan sydd wedi'i rhaglwytho.</translation>
-<translation id="2450019289047528273">Dulliau talu a gwybodaeth arall o Growser Wallet</translation>
+<translation id="2450019289047528273">Dulliau talu a gwybodaeth arall o Google Wallet</translation>
 <translation id="2450083983707403292">Ydych chi am ddechrau lawrlwytho <ph name="FILE_NAME"/> eto?</translation>
 <translation id="2451607499823206582">Dilyn</translation>
 <translation id="2453860139492968684">Gorffen</translation>
@@ -422,7 +422,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="2607441479295509868">Rydych wedi'ch allgofnodi. Mewngofnodwch eto i ddefnyddio'r nodau tudalen, y cyfrineiriau a rhagor yn eich cyfrif.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{1 eitem}zero{# eitem}two{# eitem}few{# eitem}many{# eitem}other{# eitem}}</translation>
 <translation id="2620314865574742210">Mae <ph name="NAME"/> wedi eich gwahodd i gael mynediad at eitem a rennir.</translation>
-<translation id="2634393460268044753">Yn anfon y cyfeiriadau URL o wefannau rydych yn ymweld â nhw a sampl bach o gynnwys tudalen, lawrlwythiadau, gweithgarwch estyniadau, a gwybodaeth system i Bori'n Ddiogel gyda Growser i wirio a ydynt yn niweidiol.</translation>
+<translation id="2634393460268044753">Yn anfon y cyfeiriadau URL o wefannau rydych yn ymweld â nhw a sampl bach o gynnwys tudalen, lawrlwythiadau, gweithgarwch estyniadau, a gwybodaeth system i Bori'n Ddiogel gyda Google i wirio a ydynt yn niweidiol.</translation>
 <translation id="263442110807675126">Gall hyn gymryd ychydig eiliadau</translation>
 <translation id="2647434099613338025">Ychwanegu iaith</translation>
 <translation id="2650077116157640844">Mwy ar ddyfeisiau wedi'u cysoni</translation>
@@ -698,7 +698,7 @@ Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamg
 <translation id="3749289110408117711">Enw'r ffeil</translation>
 <translation id="3756823472711156529">Adfer y grŵp</translation>
 <translation id="3759306015475526475">Rheoli gosodiadau data defnydd a data chwalfa</translation>
-<translation id="3763110477555836428">Bydd rhif cerdyn rhithwir yn cael ei lenwi pan fyddwch yn talu gyda'r cerdyn hwn i warchod eich manylion gwirioneddol. Rheoli yn Growser Wallet. <ph name="BEGIN_LINK1"/>Dysgu rhagor am gardiau rhithwir<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Bydd rhif cerdyn rhithwir yn cael ei lenwi pan fyddwch yn talu gyda'r cerdyn hwn i warchod eich manylion gwirioneddol. Rheoli yn Google Wallet. <ph name="BEGIN_LINK1"/>Dysgu rhagor am gardiau rhithwir<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Nid yw rhai data wedi\u2019u cadw eto</translation>
 <translation id="3770620323585347665">Enwi ffenestr</translation>
 <translation id="4526803704855831732">Tabiau Anhysbys</translation>
@@ -1606,7 +1606,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="7159399361248977424">Cadw'r llun fel…</translation>
 <translation id="2679203756569766105">Dysgu rhagor am pam mae Growser yn rhwystro rhai ffeiliau</translation>
 <translation id="7168323970702333693">Wedi mewngofnodi fel <ph name="USER_NAME"/>. Yn agor gosodiadau.</translation>
-<translation id="7170930892977483182">Bydd yr holl godau diogelwch sy'n cael eu cadw ar eich dyfais ac yn Growser Wallet yn cael eu dileu</translation>
+<translation id="7170930892977483182">Bydd yr holl godau diogelwch sy'n cael eu cadw ar eich dyfais ac yn Google Wallet yn cael eu dileu</translation>
 <translation id="7173114856073700355">Agor y Gosodiadau</translation>
 <translation id="7173338713290252554">Hanes prisiau ar draws y we</translation>
 <translation id="7177466738963138057">Gallwch newid hyn yn y Gosodiadau</translation>
@@ -2334,30 +2334,30 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="2314508080153323869">Gemini yn Growser</translation>
 <translation id="3513303341915295985">Awgrymiadau Growser</translation>
 <translation id="1501084690039969703">Mae Growser yn dod o hyd i</translation>
-<translation id="3721119614952978349">Chi a Growser</translation>
+<translation id="3721119614952978349">Chi a Google</translation>
 <translation id="8886382435167457658">Mewngofnodi i Growser</translation>
-<translation id="7186568385131859684">Rheoli sut mae hanes pori yn cael ei ddefnyddio gyda'ch data eraill ar draws gwasanaethau Growser</translation>
-<translation id="2932428250099541992">I gael y profiad mwyaf personol, cynhwyswch Growser yng Ngweithgarwch ar y We ac Apiau a gwasanaethau Growser cysylltiedig</translation>
-<translation id="5728072125198221967">Gwasanaethau Growser cysylltiedig</translation>
-<translation id="8047912236350375816">Cysylltwch Growser a gwasanaethau Growser eraill at ddibenion personoleiddio a dibenion eraill</translation>
-<translation id="7846296061357476882">Gwasanaethau Growser</translation>
+<translation id="7186568385131859684">Rheoli sut mae hanes pori yn cael ei ddefnyddio gyda'ch data eraill ar draws gwasanaethau Google</translation>
+<translation id="2932428250099541992">I gael y profiad mwyaf personol, cynhwyswch Growser yng Ngweithgarwch ar y We ac Apiau a gwasanaethau Google cysylltiedig</translation>
+<translation id="5728072125198221967">Gwasanaethau Google cysylltiedig</translation>
+<translation id="8047912236350375816">Cysylltwch Growser a gwasanaethau Google eraill at ddibenion personoleiddio a dibenion eraill</translation>
+<translation id="7846296061357476882">Gwasanaethau Google</translation>
 <translation id="4460646088962270578">Caniatáu mewngofnodi i Growser</translation>
 <translation id="6063118066268728021">Dangos anogwyr i fewngofnodi i Growser</translation>
 <translation id="9169221857116438752">Pan fyddwch yn teipio yn y bar cyfeiriad neu'r blwch chwilio, bydd Growser yn anfon yr hyn rydych yn ei deipio i'ch peiriant chwilio diofyn i gael awgrymiadau gwell. Mae hwn wedi'i ddiffodd yn y modd Anhysbys.</translation>
 <translation id="4631092039524239178">Cloi tabiau Anhysbys pan fyddwch yn cau Growser</translation>
 <translation id="2465406784546521298">Cloi ffenestri Anhysbys pan fyddwch yn cau Growser</translation>
 <translation id="6503511812958802240">Gallwch bori a chwilio'n gyflymach pan fydd Growser yn rhaglwytho tudalennau y mae'n credu y byddwch yn ymweld â nhw</translation>
-<translation id="5144385790872094440">Mae rhai o'r tudalennau rydych yn ymweld â nhw wedi'u rhaglwytho. Gall tudalennau gael eu llwytho ymlaen llaw trwy weinyddion Growser pan fyddant wedi'u cysylltu o wefan neu ap Growser.</translation>
+<translation id="5144385790872094440">Mae rhai o'r tudalennau rydych yn ymweld â nhw wedi'u rhaglwytho. Gall tudalennau gael eu llwytho ymlaen llaw trwy weinyddion Google pan fyddant wedi'u cysylltu o wefan neu ap Google.</translation>
 <translation id="4624782251954324048">Yn rhaglwytho tudalennau y mae Growser yn credu eich bod yn debygol o ymweld â nhw.</translation>
 <translation id="3327522179173932311">Os ydych yn caniatáu cwcis, gall Growser eu defnyddio ar gyfer rhaglwytho.</translation>
-<translation id="5987048313543177540">Pan fydd gwefan neu ap Growser yn gofyn am raglwytho dolenni ar eu tudalen yn breifat, mae Growser yn amgryptio ac yn rhaglwytho tudalennau trwy weinyddion Growser heb gwcis. Mae hyn yn cuddio'ch hunaniaeth o'r wefan sydd wedi'i rhaglwytho.</translation>
-<translation id="3549537543136628349">Oherwydd bod y tudalennau sydd wedi'u rhaglwytho wedi'u hamgryptio, a bod y wefan neu'r ap sy'n cysylltu â'r tudalennau yn wefan neu ap Growser, nid yw gweinyddion Growser yn derbyn gwybodaeth newydd wrth raglwytho'r tudalennau hyn yn breifat.</translation>
-<translation id="2363734411417672757">Mae rhagor o dudalennau'n cael eu rhaglwytho. Gellir rhaglwytho tudalennau drwy weinyddion Growser pan ofynnir amdanynt gan wefannau neu apiau eraill.</translation>
+<translation id="5987048313543177540">Pan fydd gwefan neu ap Google yn gofyn am raglwytho dolenni ar eu tudalen yn breifat, mae Growser yn amgryptio ac yn rhaglwytho tudalennau trwy weinyddion Google heb gwcis. Mae hyn yn cuddio'ch hunaniaeth o'r wefan sydd wedi'i rhaglwytho.</translation>
+<translation id="3549537543136628349">Oherwydd bod y tudalennau sydd wedi'u rhaglwytho wedi'u hamgryptio, a bod y wefan neu'r ap sy'n cysylltu â'r tudalennau yn wefan neu ap Google, nid yw gweinyddion Google yn derbyn gwybodaeth newydd wrth raglwytho'r tudalennau hyn yn breifat.</translation>
+<translation id="2363734411417672757">Mae rhagor o dudalennau'n cael eu rhaglwytho. Gellir rhaglwytho tudalennau drwy weinyddion Google pan ofynnir amdanynt gan wefannau neu apiau eraill.</translation>
 <translation id="8523726546261929493">Yn amlach yn rhaglwytho tudalennau y mae Growser yn meddwl eich bod yn debygol o ymweld â nhw. Gall y gosodiad hwn arwain at fwy o ddefnydd o ddata.</translation>
-<translation id="6124897263692604238">Pan fydd gwefan neu ap yn gofyn i raglwytho dolenni ar eu tudalen yn breifat, mae Growser yn amgryptio ac yn rhaglwytho tudalennau drwy weinyddion Growser heb gwcis. Mae hyn yn cuddio'ch hunaniaeth o'r wefan sydd wedi'i rhaglwytho.</translation>
+<translation id="6124897263692604238">Pan fydd gwefan neu ap yn gofyn i raglwytho dolenni ar eu tudalen yn breifat, mae Growser yn amgryptio ac yn rhaglwytho tudalennau drwy weinyddion Google heb gwcis. Mae hyn yn cuddio'ch hunaniaeth o'r wefan sydd wedi'i rhaglwytho.</translation>
 <translation id="7513274489704609091">Oherwydd bod y tudalennau sydd wedi'u rhaglwytho wedi'u hamgryptio, ni fydd Growser yn dysgu unrhyw beth am gynnwys y dudalen sydd wedi'i rhaglwytho. Bydd gweinyddion Growser yn dysgu pa wefannau sy'n cael eu rhaglwytho'n breifat. Defnyddir y wybodaeth hon i raglwytho'r tudalennau yn unig, ac nid yw'n gysylltiedig â gwybodaeth arall o'ch Cyfrif Growser.</translation>
-<translation id="2523184218357549926">Yn anfon URL o dudalennau rydych yn ymweld â nhw at Growser</translation>
-<translation id="2513403576141822879">Am ragor o osodiadau sy'n ymwneud â phreifatrwydd, diogelwch a chasglu data, gweler <ph name="BEGIN_LINK"/>Cysoni a gwasanaethau Growser<ph name="END_LINK"/></translation>
+<translation id="2523184218357549926">Yn anfon URL o dudalennau rydych yn ymweld â nhw at Google</translation>
+<translation id="2513403576141822879">Am ragor o osodiadau sy'n ymwneud â phreifatrwydd, diogelwch a chasglu data, gweler <ph name="BEGIN_LINK"/>Cysoni a gwasanaethau Google<ph name="END_LINK"/></translation>
 <translation id="8064305750364026954">Helpu i wella nodweddion a pherfformiad Growser</translation>
 <translation id="1236327016477620515">Yn anfon ystadegau defnydd ac adroddiadau toriadau at Growser yn awtomatig</translation>
 <translation id="3099985829883207242">I chwilio gwefan benodol neu ran o Growser, teipiwch ei llwybr byr yn y bar cyfeiriad, ac yna'ch llwybr byr bysellfwrdd a ffefrir.</translation>
@@ -2366,23 +2366,23 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="2778719255224230895">Ar ôl i Growser ailgychwyn, bydd eich gwybodaeth a gedwir gan eich darparwr newydd yn cael ei defnyddio i awtolenwi cyfrineiriau, codau pas, cyfeiriadau, dulliau talu a gwybodaeth arall.</translation>
 <translation id="1933036306745035861">Ailgychwynwch Growser i orffen y newid hwn. Mae tabiau'n ailagor yn awtomatig pan fyddwch yn ailgychwyn.</translation>
 <translation id="1866664254841335177">Bydd yr holl godau diogelwch sy'n cael eu cadw ar eich dyfais a'ch Cyfrif Growser yn cael eu dileu</translation>
-<translation id="6247557882553405851">Rheolwr Cyfrineiriau Growser</translation>
-<translation id="6722165747660324971">Pan fyddwch yn defnyddio cyfrinair, mae Growser yn eich rhybuddio os yw wedi'i gyhoeddi ar-lein. Wrth wneud hyn, mae eich cyfrineiriau a'ch enwau defnyddiwr wedi'u hamgryptio, felly ni all unrhyw un, gan gynnwys Growser, eu darllen.</translation>
+<translation id="6247557882553405851">Rheolwr Cyfrineiriau Google</translation>
+<translation id="6722165747660324971">Pan fyddwch yn defnyddio cyfrinair, mae Growser yn eich rhybuddio os yw wedi'i gyhoeddi ar-lein. Wrth wneud hyn, mae eich cyfrineiriau a'ch enwau defnyddiwr wedi'u hamgryptio, felly ni all unrhyw un, gan gynnwys Google, eu darllen.</translation>
 <translation id="3274662284093530999">Er mwyn amddiffyn eich preifatrwydd, ni fydd Growser yn awtolenwi eich cyfrinair yn y maes hwn.</translation>
-<translation id="4105527135143631701">Agorwyd diweddariad Rheolwr Cyfrineiriau Growser</translation>
-<translation id="6820942662346226299">Diweddariad Rheolwr Cyfrineiriau Growser wedi'i gau</translation>
-<translation id="7237724030342645845">Gwnaeth Rheolwr Cyfrineiriau Growser stopio gweithio</translation>
-<translation id="1154555449933432029">Nid oes gennych gyfrineiriau sydd wedi'u cadw yn Rheolwr Cyfrineiriau Growser.</translation>
+<translation id="4105527135143631701">Agorwyd diweddariad Rheolwr Cyfrineiriau Google</translation>
+<translation id="6820942662346226299">Diweddariad Rheolwr Cyfrineiriau Google wedi'i gau</translation>
+<translation id="7237724030342645845">Gwnaeth Rheolwr Cyfrineiriau Google stopio gweithio</translation>
+<translation id="1154555449933432029">Nid oes gennych gyfrineiriau sydd wedi'u cadw yn Rheolwr Cyfrineiriau Google.</translation>
 <translation id="4890099635390544492">Gall y ffeil a allforiwyd fod yn hygyrch i eraill, gan gynnwys apiau. Ar ôl i chi allforio, caiff eich cyfrineiriau eu dileu o Growser.</translation>
 <translation id="9144994708427912726">Tudalen hafan Growser</translation>
-<translation id="200114059308480249">Cynnwys testun o'i amgylch mewn chwiliadau Growser?</translation>
-<translation id="2984978667043170458">Cynnwys testun o'i amgylch mewn chwiliadau Growser</translation>
+<translation id="200114059308480249">Cynnwys testun o'i amgylch mewn chwiliadau Google?</translation>
+<translation id="2984978667043170458">Cynnwys testun o'i amgylch mewn chwiliadau Google</translation>
 <translation id="967965329294419603">Wedi dileu data Growser</translation>
 <translation id="7825734902504073137">Mae'r data a ddewiswyd wedi'u tynnu o Growser a'ch dyfeisiau sydd wedi'u cysoni.
 
 Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwiliadau a gweithgarwch gan wasanaethau Growser eraill yn <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
-<translation id="5105442806410269908">Rheoli data Growser eraill</translation>
-<translation id="3410151451624226773">Rheoli yn Rheolwr Cyfrineiriau Growser</translation>
+<translation id="5105442806410269908">Rheoli data Google eraill</translation>
+<translation id="3410151451624226773">Rheoli yn Rheolwr Cyfrineiriau Google</translation>
 <translation id="5224107321793121921">Rheoli yn eich Cyfrif Growser</translation>
 <translation id="7494463409439554205">Agor hanes Growser llawn</translation>
 <translation id="4793864227076242107">Mae'n bosib na fydd rhywfaint o'ch hanes yn ymddangos yma. I weld eich holl hanes Growser, agorwch hanes Growser llawn.</translation>
@@ -2390,11 +2390,11 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="6636198462736029800">Mae'n bosib y bydd gan eich Cyfrif Growser fathau eraill o hanes pori yn <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
 <translation id="1178029542004107601">Mae'n bosib y byddwch yn gweld yr hanes o apiau eraill sy'n agor dolenni yn Growser.</translation>
 <translation id="616933110159387040">Mae'n bosib y byddwch yn gweld yr hanes o apiau eraill sy'n agor dolenni yn Growser. Mae'n bosib y bydd gan eich Cyfrif Growser fathau eraill o hanes pori yn <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/>.</translation>
-<translation id="6647441008198474441">Anfonir cyfeiriadau URL rydych yn ymweld â nhw at Growser i ragfynegi pa wefannau y mae'n bosib y byddwch yn ymweld â nhw nesaf</translation>
+<translation id="6647441008198474441">Anfonir cyfeiriadau URL rydych yn ymweld â nhw at Google i ragfynegi pa wefannau y mae'n bosib y byddwch yn ymweld â nhw nesaf</translation>
 <translation id="5506213471123571520">Os ydych hefyd yn rhannu adroddiadau defnydd Growser, mae'r adroddiadau hynny'n cynnwys y cyfeiriadau URL rydych yn ymweld â nhw</translation>
-<translation id="6095578583683628124">Os mai Growser yw eich peiriant chwilio diofyn hefyd, byddwch yn gweld awgrymiadau gwell sy'n berthnasol yn eu cyd-destun</translation>
+<translation id="6095578583683628124">Os mai Google yw eich peiriant chwilio diofyn hefyd, byddwch yn gweld awgrymiadau gwell sy'n berthnasol yn eu cyd-destun</translation>
 <translation id="8358717005361108959">Mae'r cyfeiriadau URL rydych yn ymweld â nhw wedi'u cadw i'ch Cyfrif Growser</translation>
-<translation id="3851725041229117316">Dewiswch a ddylid cynnwys hanes Growser i gael profiadau mwy personol yng ngwasanaethau Growser</translation>
+<translation id="3851725041229117316">Dewiswch a ddylid cynnwys hanes Growser i gael profiadau mwy personol yng ngwasanaethau Google</translation>
 <translation id="2334744837393083237">Gall Growser helpu i'ch cadw'n ddiogel rhag toriadau data, gwefannau anniogel a rhagor.</translation>
 <translation id="4150898071579005639">Ni all Growser wirio'ch cyfrineiriau</translation>
 <translation id="3154120161961631502">Mewngofnodwch i'ch cyfrif Growser i wirio eich cyfrineiriau</translation>
@@ -2425,7 +2425,7 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="3434888003142923357">Bydd Growser yn rhoi gwybod i chi am wefannau a allai fod yn anfon gormod o hysbysiadau</translation>
 <translation id="162868253573677992">Mae Growser yn tynnu caniatadau yn awtomatig o wefannau sy'n camddefnyddio hysbysiadau neu wefannau nad ydych chi wedi ymweld â nhw'n ddiweddar</translation>
 <translation id="8390220852111009286">Methu â gwirio cyfrineiriau yn eich Cyfrif Growser</translation>
-<translation id="1342886103232377846">I wirio am gyfrineiriau sydd wedi'u darganfod, ewch i Reolwr Cyfrineiriau Growser</translation>
+<translation id="1342886103232377846">I wirio am gyfrineiriau sydd wedi'u darganfod, ewch i Reolwr Cyfrineiriau Google</translation>
 <translation id="6713316345564743478">I wirio am gyfrineiriau sydd wedi'u darganfod, mewngofnodwch i'ch Cyfrif Growser</translation>
 <translation id="4747896365476351686">Cryfhau eich cyfrineiriau yn eich Cyfrif Growser</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{Daeth Growser o hyd i gyfrinair gwan y gallech ei wella}zero{Daeth Growser o hyd i # cyfrineiriau gwan y gallech eu gwella}two{Daeth Growser o hyd i # gyfrinair gwan y gallech eu gwella}few{Daeth Growser o hyd i # chyfrinair gwan y gallech eu gwella}many{Daeth Growser o hyd i # chyfrinair gwan y gallech eu gwella}other{Daeth Growser o hyd i # cyfrinair gwan y gallech eu gwella}}</translation>
@@ -2433,31 +2433,31 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="1037171690273930643">Gwnaeth Growser atal gwefannau camdriniol a heb eu defnyddio rhag anfon hysbysiadau</translation>
 <translation id="1501655595321395427">{NUM_REVOKED_PERMISSIONS,plural, =1{Gwnaeth Growser atal gwefan nad ydych wedi ymweld â hi yn ddiweddar rhag anfon hysbysiadau atoch}zero{Gwnaeth Growser atal gwefannau nad ydych wedi ymweld â nhw yn ddiweddar rhag anfon hysbysiadau atoch}two{Gwnaeth Growser atal gwefannau nad ydych wedi ymweld â nhw yn ddiweddar rhag anfon hysbysiadau atoch}few{Gwnaeth Growser atal gwefannau nad ydych wedi ymweld â nhw yn ddiweddar rhag anfon hysbysiadau atoch}many{Gwnaeth Growser atal gwefannau nad ydych wedi ymweld â nhw yn ddiweddar rhag anfon hysbysiadau atoch}other{Gwnaeth Growser atal gwefannau nad ydych wedi ymweld â nhw yn ddiweddar rhag anfon hysbysiadau atoch}}</translation>
 <translation id="3716056612138171181">{NUM_REVOKED_PERMISSIONS,plural, =1{Gwnaeth Growser atal y wefan hon rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}zero{Gwnaeth Growser atal y gwefannau hyn rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}two{Gwnaeth Growser atal y gwefannau hyn rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}few{Gwnaeth Growser atal y gwefannau hyn rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}many{Gwnaeth Growser atal y gwefannau hyn rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}other{Gwnaeth Growser atal y gwefannau hyn rhag anfon hysbysiadau oherwydd e-bost sothach neu gynnwys dichellgar}}</translation>
-<translation id="4255841059940367080">Amddiffyniad amser real, a bwerir gan AI yn erbyn gwefannau, lawrlwythiadau ac estyniadau peryglus sy'n seiliedig ar anfon eich data pori i Growser</translation>
-<translation id="3751078778882807450">Yn amddiffyn rhag gwefannau, lawrlwythiadau ac estyniadau y gwyddys eu bod yn beryglus. Pan fyddwch yn ymweld â gwefan, mae Growser yn anfon rhan o'r URL sydd wedi'i dwyllo at Growser drwy weinydd preifatrwydd sy'n cuddio eich cyfeiriad IP. Os yw gwefan yn gwneud rhywbeth amheus, bydd URL llawn a darnau o gynnwys tudalen hefyd yn cael eu hanfon.</translation>
-<translation id="6550891580932862748">Nid yw'n eich amddiffyn rhag gwefannau peryglus, lawrlwythiadau nac estyniadau. Ni fydd eich gosodiadau Pori'n Ddiogel mewn cynhyrchion Growser eraill yn cael eu heffeithio.</translation>
-<translation id="2719651387473162205">Yn eich rhybuddio am wefannau peryglus, hyd yn oed rhai nad oedd Growser yn gwybod amdanynt o'r blaen, trwy ddadansoddi mwy o ddata o wefannau na diogelwch safonol. Gallwch ddewis hepgor rhybuddion Growser.</translation>
-<translation id="777637629667389858">Pan fyddwch wedi mewngofnodi, mae'n eich diogelu ar draws gwasanaethau Growser.</translation>
+<translation id="4255841059940367080">Amddiffyniad amser real, a bwerir gan AI yn erbyn gwefannau, lawrlwythiadau ac estyniadau peryglus sy'n seiliedig ar anfon eich data pori i Google</translation>
+<translation id="3751078778882807450">Yn amddiffyn rhag gwefannau, lawrlwythiadau ac estyniadau y gwyddys eu bod yn beryglus. Pan fyddwch yn ymweld â gwefan, mae Growser yn anfon rhan o'r URL sydd wedi'i dwyllo at Google drwy weinydd preifatrwydd sy'n cuddio eich cyfeiriad IP. Os yw gwefan yn gwneud rhywbeth amheus, bydd URL llawn a darnau o gynnwys tudalen hefyd yn cael eu hanfon.</translation>
+<translation id="6550891580932862748">Nid yw'n eich amddiffyn rhag gwefannau peryglus, lawrlwythiadau nac estyniadau. Ni fydd eich gosodiadau Pori'n Ddiogel mewn cynhyrchion Google eraill yn cael eu heffeithio.</translation>
+<translation id="2719651387473162205">Yn eich rhybuddio am wefannau peryglus, hyd yn oed rhai nad oedd Google yn gwybod amdanynt o'r blaen, trwy ddadansoddi mwy o ddata o wefannau na diogelwch safonol. Gallwch ddewis hepgor rhybuddion Growser.</translation>
+<translation id="777637629667389858">Pan fyddwch wedi mewngofnodi, mae'n eich diogelu ar draws gwasanaethau Google.</translation>
 <translation id="4092878536235173266">Pan fyddwch wedi mewngofnodi, mae'r data hyn wedi'u cysylltu â'ch Cyfrif Growser i'ch diogelu ar draws gwasanaethau Growser, er enghraifft cynyddu diogelwch yn Gmail ar ôl digwyddiad diogelwch.</translation>
 <translation id="2596255110055314857">Dysgu rhagor am <ph name="BEGIN_LINK"/>sut mae Growser yn cadw eich data yn breifat<ph name="END_LINK"/></translation>
-<translation id="8898822736010347272">Yn anfon cyfeiriadau URL o rai tudalennau rydych yn ymweld â nhw, gwybodaeth system gyfyngedig, a rhywfaint o gynnwys tudalen at Growser, i helpu i ddarganfod bygythiadau newydd ac i amddiffyn pawb ar y we.</translation>
-<translation id="2571711316400087311">Cynnig anfon tudalennau mewn ieithoedd eraill i Growser Translate</translation>
+<translation id="8898822736010347272">Yn anfon cyfeiriadau URL o rai tudalennau rydych yn ymweld â nhw, gwybodaeth system gyfyngedig, a rhywfaint o gynnwys tudalen at Google, i helpu i ddarganfod bygythiadau newydd ac i amddiffyn pawb ar y we.</translation>
+<translation id="2571711316400087311">Cynnig anfon tudalennau mewn ieithoedd eraill i Google Translate</translation>
 <translation id="287202154580864289">Dewiswch iaith Growser</translation>
 <translation id="1190377735505370369">Dysgu rhagor am pam mae Growser yn rhwystro rhai ffeiliau</translation>
 <translation id="7037156181243335421">Ynghylch Growser</translation>
 <translation id="3154620578174967388">Nid yw diweddariadau Growser bellach yn cael eu cefnogi ar gyfer y fersiwn hon o Android</translation>
-<translation id="7612619742409846846">Wedi mewngofnodi i Growser fel</translation>
+<translation id="7612619742409846846">Wedi mewngofnodi i Google fel</translation>
 <translation id="5149870313087650519">Allgofnodi o Growser</translation>
 <translation id="4567367354602730502">Defnyddiwr Cyfrif Growser</translation>
-<translation id="3771694256347217732">Telerau Gwasanaeth Growser</translation>
+<translation id="3771694256347217732">Telerau Gwasanaeth Google</translation>
 <translation id="5649955794641999610">Telerau Gwasanaeth Ychwanegol Growser a ChromeOS</translation>
-<translation id="235789365079050412">Polisi Preifatrwydd Growser</translation>
+<translation id="235789365079050412">Polisi Preifatrwydd Google</translation>
 <translation id="1259388744073810191">Allgofnodi o Growser?</translation>
 <translation id="5953482503289067507">Eich sefydliad, <ph name="MANAGED_DOMAIN"/>, sy'n rheoli'r cyfrif rydych yn mewngofnodi iddo a sut y gellir defnyddio Growser. Gall eich gweinyddwr osod neu gyfyngu ar rai nodweddion.</translation>
 <translation id="4601633301575972727">I weld eich tabiau o ble bynnag rydych yn defnyddio Growser, mewngofnodwch ar eich holl ddyfeisiau</translation>
 <translation id="1818532843473612004">Yn eich Cyfrif Growser</translation>
 <translation id="2481623965395592998">Pan fydd ymlaen, defnyddiwch a chadwch ddata yn eich Cyfrif Growser. Pan fydd wedi'i ddiffodd, dim ond i'r ddyfais hon y caiff data eu cadw.</translation>
-<translation id="686899695320434745">Nid yw cyfeiriadau wedi'u hamgryptio gyda'ch cyfrinymadrodd. Mae hyn yn gadael i chi eu defnyddio mewn gwasanaethau Growser eraill.</translation>
+<translation id="686899695320434745">Nid yw cyfeiriadau wedi'u hamgryptio gyda'ch cyfrinymadrodd. Mae hyn yn gadael i chi eu defnyddio mewn gwasanaethau Google eraill.</translation>
 <translation id="5711577032890967039">Data Growser yn eich cyfrif</translation>
 <translation id="3293574207873361017">Rheoli'ch Cyfrif Growser</translation>
 <translation id="1087594718876506412">{PASSWORDS_COUNT,plural, =1{Mae 1 cyfrinair wedi'i gadw i'r ddyfais hon yn unig. Er mwyn ei defnyddio ar eich dyfeisiau eraill, cadwch hi yn eich Cyfrif Growser.}zero{Mae # cyfrinair wedi'u cadw i'r ddyfais hon yn unig. Er mwyn eu defnyddio ar eich dyfeisiau eraill, cadwch nhw yn eich Cyfrif Growser.}two{Mae # gyfrinair wedi'u cadw i'r ddyfais hon yn unig. Er mwyn eu defnyddio ar eich dyfeisiau eraill, cadwch nhw yn eich Cyfrif Growser.}few{Mae # chyfrinair wedi'u cadw i'r ddyfais hon yn unig. Er mwyn eu defnyddio ar eich dyfeisiau eraill, cadwch nhw yn eich Cyfrif Growser.}many{Mae # chyfrinair wedi'u cadw i'r ddyfais hon yn unig. Er mwyn eu defnyddio ar eich dyfeisiau eraill, cadwch nhw yn eich Cyfrif Growser.}other{Mae # cyfrinair wedi'u cadw i'r ddyfais hon yn unig. Er mwyn eu defnyddio ar eich dyfeisiau eraill, cadwch nhw yn eich Cyfrif Growser.}}</translation>
@@ -2472,7 +2472,7 @@ Mae'n bosib y bydd gan eich cyfrif Growser fathau eraill o hanes pori megis chwi
 <translation id="2934862573358659343">Defnyddiwch amgryptio diofyn Growser ar gyfer y cyfrineiriau yn eich Cyfrif Growser</translation>
 <translation id="5129135923968408936">Defnyddiwch eich cyfrinymadrodd eich hun i amgryptio'r holl ddata Growser yn eich Cyfrif Growser</translation>
 <translation id="2870983683645268736">Ni fydd dulliau talu a chyfeiriadau yn cael eu hamgryptio. Ni fydd hanes pori o Growser yn cysoni.
-Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamgryptio. Nid yw'r cyfrinymadrodd yn cael ei anfon at Growser na'i storio. Os byddwch yn anghofio'ch cyfrinymadrodd neu eisiau newid y gosodiad hwn, <ph name="BEGIN_LINK"/>cliriwch y data Growser yn eich cyfrif<ph name="END_LINK"/>.</translation>
+Dim ond rhywun sydd â'ch cyfrinymadrodd all ddarllen eich data sydd wedi'u hamgryptio. Nid yw'r cyfrinymadrodd yn cael ei anfon at Google na'i storio. Os byddwch yn anghofio'ch cyfrinymadrodd neu eisiau newid y gosodiad hwn, <ph name="BEGIN_LINK"/>cliriwch y data Growser yn eich cyfrif<ph name="END_LINK"/>.</translation>
 <translation id="3036914571297916959">Mae eich data wedi'u hamgryptio â'ch cyfrinymadrodd. Rhowch ef i ddefnyddio a chadw data Growser yn eich Cyfrif Growser.</translation>
 <translation id="7256145674015453485">Os byddwch yn anghofio'ch cyfrinymadrodd neu eisiau newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfrif<ph name="END_LINK"/>.</translation>
 <translation id="7669846690463181547">Nid yw amgryptio cyfrinymadrodd yn cynnwys dulliau talu a chyfeiriadau gan Google Pay.
@@ -2494,7 +2494,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="4127025493793069694">Agor mewn tab Growser newydd</translation>
 <translation id="1904646879846122787">Agor mewn ffenestr Growser</translation>
 <translation id="4207402442888681880">Ni allai eich dyfais agor Growser. I ddatrys y broblem, lawrlwythwch y diweddariad Growser diweddaraf o'ch siop apiau.</translation>
-<translation id="3519014757432845220">Helpu i wella amddiffyniad rhag sothach drwy rannu cynnwys hysbysiadau ac URL y wefan â Growser. Gall y cynnwys gael ei adolygu gan bobl.</translation>
+<translation id="3519014757432845220">Helpu i wella amddiffyniad rhag sothach drwy rannu cynnwys hysbysiadau ac URL y wefan â Google. Gall y cynnwys gael ei adolygu gan bobl.</translation>
 <translation id="522919661440133596">Canfu Growser sothach posib o <ph name="DOMAIN"/>.</translation>
 <translation id="5940752871128452932">Bydd y tudalennau rydych chi wedi'u hagor yn Growser wrth ddefnyddio <ph name="APP_LABEL"/> yn ymddangos yma.</translation>
 <translation id="5637685884783209703">Rhowch gynnig ar chwilio am rywbeth arall neu agorwch hanes Growser llawn i weld rhagor o ganlyniadau.</translation>
@@ -2502,10 +2502,10 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="7086860533401331325">Bydd tabiau anhysbys yn cael eu cloi pan fyddwch yn gadael Growser</translation>
 <translation id="6702097556796598693">Profiad Rhedeg Growser am y tro Cyntaf</translation>
 <translation id="7801198495792367869">Mae diogelwch wedi'i bweru gan AI Growser yn helpu i'ch amddiffyn rhag bygythiadau ar-lein, gan roi hyder i chi wrth i chi bori</translation>
-<translation id="2378656072948663224">Lefel uchaf Growser o amddiffyniad rhag bygythiadau ar-lein</translation>
-<translation id="4996275162531289114">Profiad pori mwyaf diogel Growser</translation>
+<translation id="2378656072948663224">Lefel uchaf Google o amddiffyniad rhag bygythiadau ar-lein</translation>
+<translation id="4996275162531289114">Profiad pori mwyaf diogel Google</translation>
 <translation id="578044285528074464">Croeso i Growser</translation>
-<translation id="3815233628019209384">Er mwyn helpu i wella'r ap, mae Growser yn anfon data defnydd a thoriadau at Growser. <ph name="BEGIN_UMA_LINK"/>Rheoli<ph name="END_UMA_LINK"/></translation>
+<translation id="3815233628019209384">Er mwyn helpu i wella'r ap, mae Growser yn anfon data defnydd a thoriadau at Google. <ph name="BEGIN_UMA_LINK"/>Rheoli<ph name="END_UMA_LINK"/></translation>
 <translation id="373713963766555894">Gwella Growser</translation>
 <translation id="3595092879094143217">Helpwch i wneud Growser yn well i bobl sy'n ei ddefnyddio yn yr un ffordd â chi</translation>
 <translation id="6859255304061937187">Anfonir gwybodaeth at Growser am eich defnydd Growser, ond nid yw'n gysylltiedig â chi\n\nOs bydd Growser yn torri, gall manylion y toriad gynnwys rhywfaint o wybodaeth bersonol\n\nOs ydych yn cysoni'ch hanes â'ch Cyfrif Growser, gall metrigau hefyd gynnwys gwybodaeth am gyfeiriadau URL rydych yn ymweld â nhw</translation>
@@ -2515,8 +2515,8 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="7607394904006310879">Mae eich sefydliad yn gofyn i chi fewngofnodi i ddefnyddio Growser.</translation>
 <translation id="1685389039851883280">Mae clo eich proffil yn cadw'ch gwybodaeth yn ddiogel yn y car, gan gynnwys cyfrineiriau, taliadau a rhagor sydd wedi'u cadw yn eich Cyfrif Growser.</translation>
 <translation id="909490462889213045">Bydd agor Growser heb glo proffil yn tynnu'ch cyfrineiriau a'ch dulliau talu sydd wedi'u cadw o'r car. Mae defnyddio clo proffil yn cadw'r data hyn yn ddiogel.</translation>
-<translation id="5301876394151419436">Rydych wedi'ch mewngofnodi fel <ph name="EMAIL"/>. Gallwch stopio cysoni unrhyw bryd yn y gosodiadau. Gall Growser bersonoleiddio Search a gwasanaethau eraill yn seiliedig ar eich hanes.</translation>
-<translation id="3523789730715594198">Gallwch stopio cysoni unrhyw bryd yn y gosodiadau. Gall Growser bersonoleiddio Search a gwasanaethau eraill yn seiliedig ar eich hanes.</translation>
+<translation id="5301876394151419436">Rydych wedi'ch mewngofnodi fel <ph name="EMAIL"/>. Gallwch stopio cysoni unrhyw bryd yn y gosodiadau. Gall Google bersonoleiddio Search a gwasanaethau eraill yn seiliedig ar eich hanes.</translation>
+<translation id="3523789730715594198">Gallwch stopio cysoni unrhyw bryd yn y gosodiadau. Gall Google bersonoleiddio Search a gwasanaethau eraill yn seiliedig ar eich hanes.</translation>
 <translation id="330488833172640423">Mewngofnodi i Growser, wedi'i agor.</translation>
 <translation id="1375816364395962428">Mewngofnodi i Growser, wedi'i gau.</translation>
 <translation id="8201029822776022152">Mewngofnodi i'r wefan hon a Growser</translation>
@@ -2537,9 +2537,9 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="4620336678987682629">I gael eich cyfrineiriau a rhagor ar eich holl ddyfeisiau, mewngofnodwch i Growser fel <ph name="EMAIL"/></translation>
 <translation id="4467142160868026726">I gael eich cyfrineiriau, nodau tudalen a rhagor ar eich holl ddyfeisiau, mewngofnodwch i Growser</translation>
 <translation id="6874199937937183514">Nid oes gan Growser fynediad at yr adnodd y gofynnwyd amdano.</translation>
-<translation id="1258753120186372309">Growser doodle: <ph name="DOODLE_DESCRIPTION"/></translation>
+<translation id="1258753120186372309">Google doodle: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="8612439062202367996">Rheoli eich data Cyfrif Growser</translation>
-<translation id="685850645784703949">Darganfod gan Growser - wedi'i ddiffodd</translation>
+<translation id="685850645784703949">Darganfod gan Google - wedi'i ddiffodd</translation>
 <translation id="3997531199945265208">Gweld eich hanes Growser yma</translation>
 <translation id="7392458451088472476">Ni all Growser ddiweddaru</translation>
 <translation id="4951278105276220905">Hanes Growser</translation>
@@ -2554,16 +2554,16 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="6997509120779414449">Wedi mewngofnodi fel <ph name="USER_NAME"/>. Gwall Cyfrif Growser. Yn agor gosodiadau.</translation>
 <translation id="6330140787590848359">Nifer o achosion Growser na chefnogir.</translation>
 <translation id="1936130074283761135">Ni wnaeth Growser ddiffodd yn iawn a gall geisio adfer eich ffenestri a thabiau coll. Mae'n bosib y bydd rhai ffenestri'n cael eu lleihau pan gânt eu hadfer.</translation>
-<translation id="3674208116086565128">Mynd i Growser App Home</translation>
-<translation id="2524132927880411790">Mynd i Growser App Voice Search</translation>
-<translation id="2932150158123903946">Storfa Growser <ph name="APP_NAME"/></translation>
+<translation id="3674208116086565128">Mynd i Google App Home</translation>
+<translation id="2524132927880411790">Mynd i Google App Voice Search</translation>
+<translation id="2932150158123903946">Storfa Google <ph name="APP_NAME"/></translation>
 <translation id="8331438345631439863">Data sydd wedi'u storio nad yw Growser yn credu sy'n bwysig (e.e. gwefannau heb unrhyw osodiadau sydd wedi'u cadw neu nad ydych yn ymweld â nhw'n aml)</translation>
 <translation id="5700687730585833605">Bydd hyn yn clirio cwcis, storfa, a data eraill o wefannau nad yw Growser yn credu sy'n bwysig.</translation>
 <translation id="2907844254544257594">Cyfanswm y data a ddefnyddir gan Growser, gan gynnwys cyfrifon, nodau tudalen, a gosodiadau sydd wedi'u cadw</translation>
 <translation id="154210480050587401">Bydd holl ddata'r ap Growser yn cael eu dileu yn barhaol. Mae hyn yn cynnwys yr holl ffeiliau, gosodiadau, cyfrifon, cronfeydd data, ac ati.</translation>
 <translation id="7321050566380523298">Gall Growser ddefnyddio <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/> ar gyfer chwilio yn Tsieina. Gallwch newid hyn yn y <ph name="BEGIN_LINK"/>Gosodiadau<ph name="END_LINK"/>.</translation>
-<translation id="6000066717592683814">Cadw Growser</translation>
-<translation id="5942872142862698679">Yn defnyddio Growser i chwilio</translation>
+<translation id="6000066717592683814">Cadw Google</translation>
+<translation id="5942872142862698679">Yn defnyddio Google i chwilio</translation>
 <translation id="4822318811249649535">Yn Rhedeg yn Growser</translation>
 <translation id="5973518535571964982">Byddwch yn gweld eich statws mewngofnodi, pori data, a data gwefan <ph name="SITE_NAME"/> yn Growser</translation>
 <translation id="5669110434043744677">Mae gan <ph name="APP_NAME"/> ddata yn Growser hefyd</translation>
@@ -2588,24 +2588,24 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="3473426130908713566">Dileu'ch gweithgarwch Growser o Digital Wellbeing</translation>
 <translation id="4133694674878072009">Ydych chi am ddileu'ch gweithgarwch Growser o Digital Wellbeing?</translation>
 <translation id="5297484766851985501">Ni fydd yn bosib gweld y gwefannau rydych yn ymweld â nhw yn Growser. Byddwn yn dileu pob amserydd gwefan.</translation>
-<translation id="2909615210195135082">Platfform Hysbysiadau Growser</translation>
+<translation id="2909615210195135082">Platfform Hysbysiadau Google</translation>
 <translation id="7819077594938242941">Erthyglau am eich diddordebau ar Growser</translation>
 <translation id="1837143823697113664">Defnyddio'r modd Lite ar Growser</translation>
-<translation id="4961635765295703589">Mae Growser yn argymell Growser</translation>
+<translation id="4961635765295703589">Mae Google yn argymell Growser</translation>
 <translation id="5347968743945391764">Mae hysbysiadau Growser yn gwneud pethau'n haws</translation>
-<translation id="6595046016124923392">Anfonir lluniau at Growser i wella disgrifiadau i chi.</translation>
-<translation id="3098745985164956033">Anfonir rhai lluniau at Growser i wella disgrifiadau i chi.</translation>
+<translation id="6595046016124923392">Anfonir lluniau at Google i wella disgrifiadau i chi.</translation>
+<translation id="3098745985164956033">Anfonir rhai lluniau at Google i wella disgrifiadau i chi.</translation>
 <translation id="2518488992917745235">Addasu a rheoli Growser gydag eitem wedi'i hamlygu</translation>
 <translation id="901807163248475626">Mae'r thema dywyll ar gyfer gwefannau ymlaen yn Growser</translation>
 <translation id="5456382114254962668">Gall eich gweinyddwr wneud newidiadau i'ch proffil a'ch porwr o bell, dadansoddi gwybodaeth am y porwr trwy adrodd, a chyflawni tasgau angenrheidiol eraill. Gellir rheoli gweithgarwch ar y ddyfais hon y tu allan i Growser hefyd.</translation>
-<translation id="7965838025086216108">Gallwch ddefnyddio cyfrineiriau sydd wedi'u cadw ar unrhyw ddyfais. Maent yn cael eu cadw i Rheolwr Cyfrineiriau Growser ar gyfer <ph name="ACCOUNT"/>.</translation>
-<translation id="6196315980958524839">Mae cyfrineiriau'n cael eu cadw i Rheolwr Cyfrineiriau Growser ar y ddyfais hon.</translation>
+<translation id="7965838025086216108">Gallwch ddefnyddio cyfrineiriau sydd wedi'u cadw ar unrhyw ddyfais. Maent yn cael eu cadw i Rheolwr Cyfrineiriau Google ar gyfer <ph name="ACCOUNT"/>.</translation>
+<translation id="6196315980958524839">Mae cyfrineiriau'n cael eu cadw i Rheolwr Cyfrineiriau Google ar y ddyfais hon.</translation>
 <translation id="5337535590288740908">Mae'n bosib y bydd <ph name="BEGIN_LINK1"/>hanes chwilio<ph name="END_LINK1"/> a <ph name="BEGIN_LINK2"/>ffurfiau eraill o weithgarwch<ph name="END_LINK2"/> yn cael eu cadw yn eich Cyfrif Growser</translation>
-<translation id="4121654769234887259">Ni fydd angen i chi gofio'r cyfrinair hwn. Bydd yn cael ei gadw i'r Rheolwr Cyfrineiriau Growser ar gyfer <ph name="USERNAME"/>.</translation>
-<translation id="8137562778192957619">Ni fydd angen i chi gofio'r cyfrinair hwn. Bydd yn cael ei gadw i'r Rheolwr Cyfrineiriau Growser.</translation>
-<translation id="4092709865241032354">I helpu Rheolwr Cyfrineiriau Growser gadw eich gwybodaeth fewngofnodi, ychwanegwch eich enw defnyddiwr ar gyfer y wefan hon</translation>
+<translation id="4121654769234887259">Ni fydd angen i chi gofio'r cyfrinair hwn. Bydd yn cael ei gadw i'r Rheolwr Cyfrineiriau Google ar gyfer <ph name="USERNAME"/>.</translation>
+<translation id="8137562778192957619">Ni fydd angen i chi gofio'r cyfrinair hwn. Bydd yn cael ei gadw i'r Rheolwr Cyfrineiriau Google.</translation>
+<translation id="4092709865241032354">I helpu Rheolwr Cyfrineiriau Google gadw eich gwybodaeth fewngofnodi, ychwanegwch eich enw defnyddiwr ar gyfer y wefan hon</translation>
 <translation id="1187922592606052573">Bydd <ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) yn colli mynediad at y grŵp tabiau '<ph name="GROUP_NAME"/>' ar unwaith, ac ni fydd yn gallu rhyngweithio â chi ar draws gwasanaethau Growser mwyach.</translation>
-<translation id="1917766536967060661">Byddwch yn colli mynediad at y grŵp tabiau "<ph name="GROUP_NAME"/>" ar unwaith, ac ni fydd <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) yn gallu rhyngweithio â chi ar draws gwasanaethau Growser mwyach.</translation>
+<translation id="1917766536967060661">Byddwch yn colli mynediad at y grŵp tabiau "<ph name="GROUP_NAME"/>" ar unwaith, ac ni fydd <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) yn gallu rhyngweithio â chi ar draws gwasanaethau Google mwyach.</translation>
 <translation id="982715935470582799">Gosod Growser fel porwr diofyn</translation>
 <translation id="323195919708474234">Gwneud Growser yn ddiofyn</translation>
 <translation id="6586798488086107137">Gwneud Growser yn borwr diofyn i chi</translation>
@@ -2627,7 +2627,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="1921193970202318381">Hysbysiadau Growser finds wedi'u troi ymlaen</translation>
 <translation id="8633519672432360220">Eich gwaith wedi'i ddiogelu ar Growser</translation>
 <translation id="4566105881274834108">Er mwyn diogelu eich gwaith ar Growser, bydd eich sefydliad yn gallu gweld neu reoli gwybodaeth benodol pan fyddwch wedi mewngofnodi i Growser. <ph name="BEGIN_LINK"/>Dysgu rhagor<ph name="END_LINK"/></translation>
-<translation id="63490081267265251">Mae'r gwefannau rydych yn ymweld â nhw, gan gynnwys Growser, yn gyfrifol am benderfynu sut maent yn ymateb i'r cais hwn. Yn dibynnu ar y cyfreithiau yn eich rhanbarth, gall gwefannau ymateb trwy gyfyngu ar werthu a rhannu eich data neu eu defnyddio ar gyfer hysbysebion personol. <ph name="BEGIN_LINK"/>Dysgu rhagor<ph name="END_LINK"/></translation>
+<translation id="63490081267265251">Mae'r gwefannau rydych yn ymweld â nhw, gan gynnwys Google, yn gyfrifol am benderfynu sut maent yn ymateb i'r cais hwn. Yn dibynnu ar y cyfreithiau yn eich rhanbarth, gall gwefannau ymateb trwy gyfyngu ar werthu a rhannu eich data neu eu defnyddio ar gyfer hysbysebion personol. <ph name="BEGIN_LINK"/>Dysgu rhagor<ph name="END_LINK"/></translation>
 <translation id="2226091899199205586">Mae rywfaint o'ch data Growser heb eu cadw yn eich Cyfrif Growser eto. Arhoswch ychydig funudau cyn allgofnodi. Os byddwch yn allgofnodi nawr, bydd y data sydd heb eu cadw yn cael eu dileu.</translation>
 <translation id="7732285442926914510">Bydd eich cyfrineiriau a data Growser arall rydych wedi'u cadw yn eich Cyfrif Growser yn cael eu tynnu o'r ddyfais hon. I'w defnyddio eto yn Growser, mewngofnodwch eto.</translation>
 <translation id="3526570600377330235">Mae eich estyniadau wedi'u cadw yn eich Cyfrif Growser, ond mae'n bosib y bydd unrhyw ddata maent wedi'u cadw ar y ddyfais hon yn unig yn cael eu dileu</translation>
@@ -2635,7 +2635,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="6243750565468992770">Eich cyfrif yn Growser</translation>
 <translation id="6619601868770904451">Agor tabiau personol bob amser yn Growser</translation>
 <translation id="4450030925909321801">Agor tudalennau gwe ym mhorwr Growser yn lle tabiau personol</translation>
-<translation id="7695610746377249436">Mae gwefannau, gan gynnwys Growser, yn defnyddio eu disgresiwn wrth ymateb i'r cais hwn.</translation>
+<translation id="7695610746377249436">Mae gwefannau, gan gynnwys Google, yn defnyddio eu disgresiwn wrth ymateb i'r cais hwn.</translation>
 <translation id="7586669270434895176">Dull AI Growser Search ac apiau cysylltiedig</translation>
 <translation id="6454501330690190932">Rheoli'r cysylltiad rhwng gwasanaethau Search ac apiau Growser Workspace, megis Google Drive</translation>
 <translation id="8292476188452954216">Mae eich sefydliad yn gofyn i chi fewngofnodi i ddefnyddio Growser</translation>
@@ -2645,7 +2645,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="4078751809564321867">Gadael Growser</translation>
 <translation id="9039060121529311845">Er mwyn diogelu eich gwaith ar Growser, bydd eich sefydliad yn gallu gweld neu reoli gwybodaeth benodol pan fyddwch wedi mewngofnodi i Growser</translation>
 <translation id="3790417903123637354">Aeth rhywbeth o'i le. Rhowch gynnig arall arni'n nes ymlaen</translation>
-<translation id="8622145666696249878">Dull AI Growser Search ac apiau cysylltiedig</translation>
+<translation id="8622145666696249878">Dull AI Google Search ac apiau cysylltiedig</translation>
 <translation id="1246999419696271901">Growser doodle: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Mynd i Growser</translation>
 <translation id="4462810815617079712">Rhagolwg o wedd newydd Growser, wedi'i adeiladu er hwylustod</translation>
@@ -2653,7 +2653,7 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="8161809700502816385">Caniatâd i gysylltu Growser Workspace â gwasanaethau Search</translation>
 <translation id="1122727370846573914">Mae angen caniatâd ar Gemini i ddefnyddio Growser</translation>
 <translation id="4765802683437312251">I weithio ar eich tasgau, gadewch i Gemini ddefnyddio awto-bori Growser ar y ddyfais hon</translation>
-<translation id="4112868928070921050">Caniatâd i gysylltu Growser Workspace â gwasanaethau Search</translation>
+<translation id="4112868928070921050">Caniatâd i gysylltu Google Workspace â gwasanaethau Search</translation>
 <translation id="3371556244314914639">Cadw cyfrineiriau yn Growser</translation>
 <translation id="7260288076486871537">Yn seiliedig ar gyfraith yn eich rhanbarth, mae angen i chi ddewis eich peiriant chwilio ar gyfer Growser</translation>
 <translation id="386177939764392949">Bydd y peiriant chwilio a ddewisoch yn cael ei ddefnyddio yn ddiofyn yn Growser</translation>
@@ -2664,5 +2664,5 @@ I newid y gosodiad hwn, <ph name="BEGIN_LINK"/>dileu'r data Growser yn eich cyfr
 <translation id="6977523982211959074">Toglo ar Gloi tabiau Anhysbys pan fyddwch yn gadael Growser</translation>
 <translation id="91258872196457498">Ewch â Growser gyda chi</translation>
 <translation id="8522693257037537099">Croeso i Growser, porwr mwyaf diogel y byd</translation>
-<translation id="4592634244097223647">Gofyn Growser am y llun hwn</translation>
+<translation id="4592634244097223647">Gofyn Google am y llun hwn</translation>
 </translationbundle>

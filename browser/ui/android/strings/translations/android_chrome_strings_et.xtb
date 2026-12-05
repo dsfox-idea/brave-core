@@ -357,7 +357,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videod, loendis on 1 video}other{Videod, loendis on # videot}}</translation>
 <translation id="2433507940547922241">Välimus</translation>
 <translation id="6209052069534739007">Kui Growser'i sait või rakendus palub lehel olevad lingid privaatselt eellaadida, krüpteerib Growser need lehed ja laadib need Growser'i serverite kaudu ilma küpsisefailideta. See peidab teie identiteedi eellaaditud saidi eest.</translation>
-<translation id="2450019289047528273">Makseviisid ja muu teave Growser Walletist</translation>
+<translation id="2450019289047528273">Makseviisid ja muu teave Google Walletist</translation>
 <translation id="2450083983707403292">Kas soovite faili <ph name="FILE_NAME"/> allalaadimist uuesti alustada?</translation>
 <translation id="2451607499823206582">Jälgitakse</translation>
 <translation id="2453860139492968684">Valmis</translation>
@@ -406,7 +406,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="2607441479295509868">Välja logitud. Oma konto järjehoidjate, paroolide ja muu sisu kasutamiseks logige uuesti sisse.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{1 üksus}other{# üksust}}</translation>
 <translation id="2620314865574742210"><ph name="NAME"/> kutsus teid avama jagatud üksust.</translation>
-<translation id="2634393460268044753">Saadab teie külastatavad URL-id ning lehesisu, allalaadimiste, laienduste tegevuse ja süsteemiteabe väikeseid näidiseid Growser'i ohutu sirvimise teenusele, et kontrollida, kas need on ohutud.</translation>
+<translation id="2634393460268044753">Saadab teie külastatavad URL-id ning lehesisu, allalaadimiste, laienduste tegevuse ja süsteemiteabe väikeseid näidiseid Google'i ohutu sirvimise teenusele, et kontrollida, kas need on ohutud.</translation>
 <translation id="263442110807675126">See võib võtta mõne sekundi.</translation>
 <translation id="2647434099613338025">Lisa keel</translation>
 <translation id="2650077116157640844">Muud saidid sünkroonitud seadmetes</translation>
@@ -671,7 +671,7 @@ Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Paroo
 <translation id="3749289110408117711">Faili nimi</translation>
 <translation id="3756823472711156529">Grupi taastamine</translation>
 <translation id="3759306015475526475">Kasutus- ja krahhiandmete seadete haldamine</translation>
-<translation id="3763110477555836428">Kui maksate selle kaardiga, sisestatakse virtuaalkaardi number, et kaitsta teie tegelikke andmeid. Hallake Growser Walletis. <ph name="BEGIN_LINK1"/>Vaadake lisateavet virtuaalkaartide kohta.<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Kui maksate selle kaardiga, sisestatakse virtuaalkaardi number, et kaitsta teie tegelikke andmeid. Hallake Google Walletis. <ph name="BEGIN_LINK1"/>Vaadake lisateavet virtuaalkaartide kohta.<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Teatud andmeid pole veel salvestatud</translation>
 <translation id="3770620323585347665">Aknale nime määramine</translation>
 <translation id="3771290962915251154">See seade on keelatud, kuna vanemlik järelevalve on sisse lülitatud</translation>
@@ -1538,7 +1538,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="7159399361248977424">Salvesta pilt nimega…</translation>
 <translation id="2679203756569766105">Lisateave selle kohta, miks Growser blokeerib mõned failid</translation>
 <translation id="7168323970702333693">Sisse logitud kasutajana <ph name="USER_NAME"/>. Avab seaded.</translation>
-<translation id="7170930892977483182">Kõik teie seadmesse ja Growser Walletisse salvestatud turvakoodid kustutatakse.</translation>
+<translation id="7170930892977483182">Kõik teie seadmesse ja Google Walletisse salvestatud turvakoodid kustutatakse.</translation>
 <translation id="7173114856073700355">Ava seaded</translation>
 <translation id="7173338713290252554">Hinna ajalugu kogu veebis</translation>
 <translation id="7177466738963138057">Seda saate hiljem muuta jaotises Seaded</translation>
@@ -2345,30 +2345,30 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="2314508080153323869">Gemini Growser'is</translation>
 <translation id="3513303341915295985">Growser’i nõuanded</translation>
 <translation id="1501084690039969703">Growser Finds</translation>
-<translation id="3721119614952978349">Teie ja Growser</translation>
+<translation id="3721119614952978349">Teie ja Google</translation>
 <translation id="8886382435167457658">Logige Growser'i sisse</translation>
-<translation id="7186568385131859684">Hallake, kuidas kasutatakse sirvimisajalugu teie muude andmetega Growser'i teenustes</translation>
-<translation id="2932428250099541992">Kõige isikupärastatuma kasutuskogemuse saamiseks kaasake veebi- ja rakendustegevuste ja lingitud Growser’i teenuste jaotisesse Growser.</translation>
-<translation id="5728072125198221967">Lingitud Growser’i teenused</translation>
-<translation id="8047912236350375816">Linkige Growser ja teised Growser’i teenused isikupärastamiseks ja muudel eesmärkidel</translation>
-<translation id="7846296061357476882">Growser'i teenused</translation>
+<translation id="7186568385131859684">Hallake, kuidas kasutatakse sirvimisajalugu teie muude andmetega Google'i teenustes</translation>
+<translation id="2932428250099541992">Kõige isikupärastatuma kasutuskogemuse saamiseks kaasake veebi- ja rakendustegevuste ja lingitud Google’i teenuste jaotisesse Growser.</translation>
+<translation id="5728072125198221967">Lingitud Google’i teenused</translation>
+<translation id="8047912236350375816">Linkige Growser ja teised Google’i teenused isikupärastamiseks ja muudel eesmärkidel</translation>
+<translation id="7846296061357476882">Google'i teenused</translation>
 <translation id="4460646088962270578">Luba Growser'i sisselogimine</translation>
 <translation id="6063118066268728021">Kuvatakse viibad Growser'i sisselogimiseks</translation>
 <translation id="9169221857116438752">Kui sisestate midagi aadressiribale või otsingukasti, saadab Growser sisestatava teie vaikeotsingumootorile, et saada paremaid soovitusi. Privaatses režiimis on see välja lülitatud.</translation>
 <translation id="4631092039524239178">Lukusta Growser'ist lahkumisel privaatsed vahelehed</translation>
 <translation id="2465406784546521298">Lukustage privaatseid aknaid, kui lahkute Growser'ist</translation>
 <translation id="6503511812958802240">Kui Growser eellaadib lehed, mida võite arvatavasti külastada, võimaldab see teil kiiremini sirvida ja otsida</translation>
-<translation id="5144385790872094440">Mõned teie külastatavad lehed on eellaaditud. Lehed võidakse eellaadida Growser'i serverite kaudu, kui need on lingitud Growser'i saidilt või rakendusest.</translation>
+<translation id="5144385790872094440">Mõned teie külastatavad lehed on eellaaditud. Lehed võidakse eellaadida Google'i serverite kaudu, kui need on lingitud Google'i saidilt või rakendusest.</translation>
 <translation id="4624782251954324048">Eellaadib lehed, mida Growser'i arvates tõenäoliselt külastate.</translation>
 <translation id="3327522179173932311">Kui lubate küpsised, võib Growser neid kasutada eellaadimise jaoks.</translation>
-<translation id="5987048313543177540">Kui Growser'i sait või rakendus palub lehel olevad lingid privaatselt eellaadida, krüpteerib Growser need lehed ja laadib need Growser'i serverite kaudu ilma küpsisefailideta. See peidab teie identiteedi eellaaditud saidi eest.</translation>
-<translation id="3549537543136628349">Kuna eellaaditud saidid on krüpteeritud ja lehtedele linkiv sait või rakendus on Growser'i sait või rakendus, ei võta Growser'i serverid nende lehtede privaatsel eellaadimisel vastu uut teavet.</translation>
-<translation id="2363734411417672757">Rohkem lehti eellaaditakse. Lehed võidakse eellaadida Growser'i serverite kaudu, kui muud saidid või rakendused seda taotlevad.</translation>
+<translation id="5987048313543177540">Kui Google'i sait või rakendus palub lehel olevad lingid privaatselt eellaadida, krüpteerib Growser need lehed ja laadib need Google'i serverite kaudu ilma küpsisefailideta. See peidab teie identiteedi eellaaditud saidi eest.</translation>
+<translation id="3549537543136628349">Kuna eellaaditud saidid on krüpteeritud ja lehtedele linkiv sait või rakendus on Google'i sait või rakendus, ei võta Google'i serverid nende lehtede privaatsel eellaadimisel vastu uut teavet.</translation>
+<translation id="2363734411417672757">Rohkem lehti eellaaditakse. Lehed võidakse eellaadida Google'i serverite kaudu, kui muud saidid või rakendused seda taotlevad.</translation>
 <translation id="8523726546261929493">Lehed, mida Growser'i arvates tõenäoliselt külastate, eellaaditakse sagedamini. See seade võib suurendada andmemahu kasutust.</translation>
-<translation id="6124897263692604238">Kui sait või rakendus palub lehel olevad lingid privaatselt eellaadida, krüpteerib Growser need lehed ja laadib need Growser'i serverite kaudu ilma küpsisefailideta. See peidab teie identiteedi eellaaditud saidi eest.</translation>
+<translation id="6124897263692604238">Kui sait või rakendus palub lehel olevad lingid privaatselt eellaadida, krüpteerib Growser need lehed ja laadib need Google'i serverite kaudu ilma küpsisefailideta. See peidab teie identiteedi eellaaditud saidi eest.</translation>
 <translation id="7513274489704609091">Kuna eellaaditud lehed on krüpteeritud, ei saa Growser eellaaditud lehe sisu kohta teavet. Growser'i serverid saavad teada, millised saidid eellaaditakse privaatselt. Seda teavet kasutatakse ainult lehtede eellaadimiseks ja seda ei seostata teie Growser'i kontol oleva muu teabega.</translation>
-<translation id="2523184218357549926">Saadab Growser'ile teie külastatud lehtede URL-id</translation>
-<translation id="2513403576141822879">Privaatsuse, turvalisuse ning andmete kogumisega seotud lisaseadete nägemiseks avage valik <ph name="BEGIN_LINK"/>Sünkroonimine ja Growser'i teenused<ph name="END_LINK"/></translation>
+<translation id="2523184218357549926">Saadab Google'ile teie külastatud lehtede URL-id</translation>
+<translation id="2513403576141822879">Privaatsuse, turvalisuse ning andmete kogumisega seotud lisaseadete nägemiseks avage valik <ph name="BEGIN_LINK"/>Sünkroonimine ja Google'i teenused<ph name="END_LINK"/></translation>
 <translation id="8064305750364026954">Aidake täiustada Growser'i funktsioone ja toimivust</translation>
 <translation id="1236327016477620515">Growser'ile saadetakse automaatselt kasutusstatistikat ja krahhiaruandeid</translation>
 <translation id="3099985829883207242">Konkreetsel saidil või Growser'i osas otsimiseks sisestage selle otsetee aadressiribale ja lisage oma eelistatud klaviatuuriotsetee.</translation>
@@ -2377,23 +2377,23 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="2778719255224230895">Pärast Growser'i taaskäivitamist kasutatakse teie uuelt pakkujalt salvestatud teavet paroolide, pääsuvõtmete, aadresside, makseviiside ja muu teabe automaatseks täitmiseks.</translation>
 <translation id="1933036306745035861">Selle muudatuse lõpuleviimiseks taaskäivitage Growser. Vahelehed avatakse taaskäivitamise korral automaatselt uuesti.</translation>
 <translation id="1866664254841335177">Kõik teie seadmesse ja Growser’i kontole salvestatud turvakoodid kustutatakse</translation>
-<translation id="6247557882553405851">Growser'i paroolihaldur</translation>
-<translation id="6722165747660324971">Kui kasutate parooli, hoiatab Growser teid, kui see on veebis avalikustatud. Selle käigus on teie paroolid ja kasutajanimed krüpteeritud, et mitte keegi (sh Growser) ei saaks neid lugeda.</translation>
+<translation id="6247557882553405851">Google'i paroolihaldur</translation>
+<translation id="6722165747660324971">Kui kasutate parooli, hoiatab Growser teid, kui see on veebis avalikustatud. Selle käigus on teie paroolid ja kasutajanimed krüpteeritud, et mitte keegi (sh Google) ei saaks neid lugeda.</translation>
 <translation id="3274662284093530999">Teie privaatsuse kaitsmiseks ei sisesta Growser sellele väljale automaatselt parooli.</translation>
-<translation id="4105527135143631701">Growser'i paroolihalduri värskendus on avatud</translation>
-<translation id="6820942662346226299">Growser'i paroolihalduri värskendus on suletud</translation>
-<translation id="7237724030342645845">Growser'i paroolihaldur lõpetas töötamise</translation>
-<translation id="1154555449933432029">Teil pole Growser'i paroolihaldurisse paroole salvestatud.</translation>
+<translation id="4105527135143631701">Google'i paroolihalduri värskendus on avatud</translation>
+<translation id="6820942662346226299">Google'i paroolihalduri värskendus on suletud</translation>
+<translation id="7237724030342645845">Google'i paroolihaldur lõpetas töötamise</translation>
+<translation id="1154555449933432029">Teil pole Google'i paroolihaldurisse paroole salvestatud.</translation>
 <translation id="4890099635390544492">Eksporditud fail võib olla juurdepääsetav teistele, sh rakendustele. Eksportimise järel kustutatakse Growser'ist teie paroolid.</translation>
 <translation id="9144994708427912726">Growser'i avaleht</translation>
-<translation id="200114059308480249">Kas kaasata ümbritsev tekst Growser'i otsingutesse?</translation>
-<translation id="2984978667043170458">Kaasa ümbritsev tekst Growser'i otsingutesse</translation>
+<translation id="200114059308480249">Kas kaasata ümbritsev tekst Google'i otsingutesse?</translation>
+<translation id="2984978667043170458">Kaasa ümbritsev tekst Google'i otsingutesse</translation>
 <translation id="967965329294419603">Growser'i andmed on kustutatud</translation>
 <translation id="7825734902504073137">Valitud andmed eemaldati Growser'ist ja teie sünkroonitud seadmetest.
 
 Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> võib teie Growser'i kontol olla muus vormis sirvimisajalugu, nt otsingud ja tegevused muudes Growser'i teenustes.</translation>
-<translation id="5105442806410269908">Hallake Growser'i muid andmeid</translation>
-<translation id="3410151451624226773">Hallake Growser'i paroolihalduris</translation>
+<translation id="5105442806410269908">Hallake Google'i muid andmeid</translation>
+<translation id="3410151451624226773">Hallake Google'i paroolihalduris</translation>
 <translation id="5224107321793121921">Hallake oma Growser'i kontol</translation>
 <translation id="7494463409439554205">Ava Growser'i täielik ajalugu</translation>
 <translation id="4793864227076242107">Osa teie ajaloost ei pruugita siin kuvada. Growser'i kogu ajaloo vaatamiseks avage Growser'i täielik ajalugu.</translation>
@@ -2401,11 +2401,11 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="6636198462736029800">Aadressil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> võib teie Growser'i kontol olla muus vormis sirvimisajalugu.</translation>
 <translation id="1178029542004107601">Võite näha ajalugu muudest rakendustest, mis avavad linke Growser'is.</translation>
 <translation id="616933110159387040">Võite näha ajalugu muudest rakendustest, mis avavad linke Growser'is. Aadressil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> võib teie Growser'i kontol olla muus vormis sirvimisajalugu.</translation>
-<translation id="6647441008198474441">Teie külastatavad URL-id saadetakse Growser'ile, et prognoosida, milliseid saite võiksite järgmisena külastada</translation>
+<translation id="6647441008198474441">Teie külastatavad URL-id saadetakse Google'ile, et prognoosida, milliseid saite võiksite järgmisena külastada</translation>
 <translation id="5506213471123571520">Kui jagate ka Growser'i kasutusaruandeid, hõlmavad need teie külastatavaid URL-e</translation>
-<translation id="6095578583683628124">Kui Growser on ka teie vaikeotsingumootor, näete paremaid, konteksti suhtes asjakohaseid soovitusi</translation>
+<translation id="6095578583683628124">Kui Google on ka teie vaikeotsingumootor, näete paremaid, konteksti suhtes asjakohaseid soovitusi</translation>
 <translation id="8358717005361108959">Teie külastatavad URL-id salvestatakse teie Growser'i kontole</translation>
-<translation id="3851725041229117316">Valige, kas Growser'i teenustes rohkem isikupärastatud kasutuskogemuse saamiseks kaasata Growser'i ajalugu</translation>
+<translation id="3851725041229117316">Valige, kas Google'i teenustes rohkem isikupärastatud kasutuskogemuse saamiseks kaasata Growser'i ajalugu</translation>
 <translation id="2334744837393083237">Growser aitab teid kaitsta andmetega seotud rikkumiste, ebaturvaliste veebisaitide ja muu eest</translation>
 <translation id="4150898071579005639">Growser ei saa teie paroole kontrollida</translation>
 <translation id="3154120161961631502">Paroolide kontrollimiseks logige sisse oma Growser'i kontole</translation>
@@ -2436,7 +2436,7 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="3434888003142923357">Growser annab teile teada saitidest, mis võivad saata liiga palju märguandeid</translation>
 <translation id="162868253573677992">Growser eemaldab automaatselt load märguandeid kuritarvitavatelt saitidelt ja saitidelt, mida te pole hiljuti külastanud</translation>
 <translation id="8390220852111009286">Ei saa teie Growser'i kontol paroole kontrollida</translation>
-<translation id="1342886103232377846">Ohustatud paroolide kontrollimiseks avage Growser'i paroolihaldur</translation>
+<translation id="1342886103232377846">Ohustatud paroolide kontrollimiseks avage Google'i paroolihaldur</translation>
 <translation id="6713316345564743478">Ohustatud paroolide kontrollimiseks logige sisse oma Growser'i kontole</translation>
 <translation id="4747896365476351686">Tugevdage oma Growser'i kontol oma paroole</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{Growser leidis nõrga parooli, mida saaksite tugevdada}other{Growser leidis # nõrka parooli, mida saaksite tugevdada}}</translation>
@@ -2444,31 +2444,31 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="1037171690273930643">Growser peatas eeskirju rikkuvatel ja külastamata saitidel märguannete saatmise.</translation>
 <translation id="1501655595321395427">{NUM_REVOKED_PERMISSIONS,plural, =1{Growser peatas saidil, mida te pole hiljuti külastanud, märguannete saatmise.}other{Growser peatas saitidel, mida te pole hiljuti külastanud, märguannete saatmise.}}</translation>
 <translation id="3716056612138171181">{NUM_REVOKED_PERMISSIONS,plural, =1{Growser peatas saidil märguannete saatmise rämpssisu või petliku sisu tõttu.}other{Growser peatas saitidel märguannete saatmise rämpssisu või petliku sisu tõttu.}}</translation>
-<translation id="4255841059940367080">Reaalajas ja AI-põhine kaitse ohtlike saitide, allalaadimiste ja laienduste eest, mis põhineb teie sirvimisandmetel, mis saadetakse Growser'ile</translation>
-<translation id="3751078778882807450">Kaitseb teadaolevalt ohtlike veebisaitide, allalaadimiste ja laienduste vastu. Kui külastate saiti, saadab Growser privaatsusserveri kaudu Growser'ile URL-i hägustatud osa, mis peidab teie IP-aadressi. Kui sait teeb midagi kahtlast, saadetakse nii täielikud URL-id kui ka osa lehe sisust.</translation>
-<translation id="6550891580932862748">Ei kaitse teid ohtlike veebisaitide, allalaadimiste ega laienduste eest. See ei mõjuta teie Growser'i ohutu sirvimise seadeid teistes Growser'i teenustes.</translation>
-<translation id="2719651387473162205">Hoiatab teid ohtlike saitide eest, isegi nende eest, millest Growser varem ei teadnud, analüüsides standardse kaitsega võrreldes rohkem saitidelt pärinevaid andmeid. Soovi korral saate Growser'i hoiatused vahele jätta.</translation>
-<translation id="777637629667389858">Kui olete sisse logitud, kaitseb see teid Growser'i teenustes.</translation>
+<translation id="4255841059940367080">Reaalajas ja AI-põhine kaitse ohtlike saitide, allalaadimiste ja laienduste eest, mis põhineb teie sirvimisandmetel, mis saadetakse Google'ile</translation>
+<translation id="3751078778882807450">Kaitseb teadaolevalt ohtlike veebisaitide, allalaadimiste ja laienduste vastu. Kui külastate saiti, saadab Growser privaatsusserveri kaudu Google'ile URL-i hägustatud osa, mis peidab teie IP-aadressi. Kui sait teeb midagi kahtlast, saadetakse nii täielikud URL-id kui ka osa lehe sisust.</translation>
+<translation id="6550891580932862748">Ei kaitse teid ohtlike veebisaitide, allalaadimiste ega laienduste eest. See ei mõjuta teie Google'i ohutu sirvimise seadeid teistes Google'i teenustes.</translation>
+<translation id="2719651387473162205">Hoiatab teid ohtlike saitide eest, isegi nende eest, millest Google varem ei teadnud, analüüsides standardse kaitsega võrreldes rohkem saitidelt pärinevaid andmeid. Soovi korral saate Growser'i hoiatused vahele jätta.</translation>
+<translation id="777637629667389858">Kui olete sisse logitud, kaitseb see teid Google'i teenustes.</translation>
 <translation id="4092878536235173266">Kui olete sisse logitud, lingitakse need andmed teie Growser'i kontoga, et teid Growser'i teenustest kaitsta. Näiteks suurendades pärast turvaintsidenti Gmailis kaitset.</translation>
 <translation id="2596255110055314857">Vaadake lisateavet, <ph name="BEGIN_LINK"/>kuidas Growser teie andmeid privaatsena hoiab<ph name="END_LINK"/></translation>
-<translation id="8898822736010347272">Saadab mõne teie külastatud lehe URL-i, piiratud süsteemiteabe ja mõne lehe sisu Growser'ile, et aidata avastada uusi ohte ja veebis kõiki kaitsta.</translation>
-<translation id="2571711316400087311">Paku muudes keeltes olevate lehtede saatmist teenusele Growser'i tõlge</translation>
+<translation id="8898822736010347272">Saadab mõne teie külastatud lehe URL-i, piiratud süsteemiteabe ja mõne lehe sisu Google'ile, et aidata avastada uusi ohte ja veebis kõiki kaitsta.</translation>
+<translation id="2571711316400087311">Paku muudes keeltes olevate lehtede saatmist teenusele Google'i tõlge</translation>
 <translation id="287202154580864289">Valige Growser'i keel</translation>
 <translation id="1190377735505370369">Lisateave selle kohta, miks Growser blokeerib mõned failid</translation>
 <translation id="7037156181243335421">Teave Growser'i kohta</translation>
 <translation id="3154620578174967388">Selles Androidi versioonis ei toetata enam Growser'i värskendusi</translation>
-<translation id="7612619742409846846">Growser'isse sisse logitud kasutajana</translation>
+<translation id="7612619742409846846">Google'isse sisse logitud kasutajana</translation>
 <translation id="5149870313087650519">Growser'ist väljalogimine</translation>
 <translation id="4567367354602730502">Growser'i konto kasutaja</translation>
-<translation id="3771694256347217732">Growser’i teenusetingimused</translation>
+<translation id="3771694256347217732">Google’i teenusetingimused</translation>
 <translation id="5649955794641999610">Growser'i ja Chrome OS-i lisateenusetingimused</translation>
-<translation id="235789365079050412">Growser'i privaatsuseeskirjad</translation>
+<translation id="235789365079050412">Google'i privaatsuseeskirjad</translation>
 <translation id="1259388744073810191">Kas logida Growser'ist välja?</translation>
 <translation id="5953482503289067507">Teie organisatsioon <ph name="MANAGED_DOMAIN"/> haldab kontot, millele sisse logite, ja Growser'i kasutamist. Teie administraator saab teatud funktsioone seadistada või piirata.</translation>
 <translation id="4601633301575972727">Selleks et näha vahelehti kõikjalt, kus Growser'i kasutate, logige kõigisse oma seadmetesse sisse</translation>
 <translation id="1818532843473612004">Teie Growser’i kontol</translation>
 <translation id="2481623965395592998">Kui see on sees, saate andmeid oma Growser'i kontol kasutada ja salvestada. Kui see on väljas, salvestatakse andmed ainult sellesse seadmesse.</translation>
-<translation id="686899695320434745">Teie parooliga ei krüpteerita aadresse. See võimaldab teil kasutada neid teistes Growser’i teenustes.</translation>
+<translation id="686899695320434745">Teie parooliga ei krüpteerita aadresse. See võimaldab teil kasutada neid teistes Google’i teenustes.</translation>
 <translation id="5711577032890967039">Growser'i andmed teie kontol</translation>
 <translation id="3293574207873361017">Growser'i konto haldamine</translation>
 <translation id="1087594718876506412">{PASSWORDS_COUNT,plural, =1{Üks parool on salvestatud ainult sellesse seadmesse. Selle kasutamiseks muudes seadmetes salvestage see oma Growser’i kontole.}other{# parooli on salvestatud ainult sellesse seadmesse. Nende kasutamiseks muudes seadmetes salvestage need oma Growser'i kontole.}}</translation>
@@ -2483,7 +2483,7 @@ Veebisaidil <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> v�
 <translation id="2934862573358659343">Kasuta Growser'i konto paroolide jaoks Growser'i vaikekrüpteerimist</translation>
 <translation id="5129135923968408936">Kasuta kõigi Growser'i andmete krüpteerimiseks Growser'i kontol minu parooli</translation>
 <translation id="2870983683645268736">Makseviise ja aadresse ei krüpteerita. Growser’i sirvimisajalugu ei sünkroonita.
-Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Parooli ei saadeta Growser’ile ja Growser ei salvesta seda. Kui parooli unustate või soovite seda seadet muuta, <ph name="BEGIN_LINK"/>kustutage oma kontol Growser’i andmed<ph name="END_LINK"/>.</translation>
+Teie krüpteeritud andmeid saab lugeda ainult isik, kes teab teie parooli. Parooli ei saadeta Google’ile ja Google ei salvesta seda. Kui parooli unustate või soovite seda seadet muuta, <ph name="BEGIN_LINK"/>kustutage oma kontol Growser’i andmed<ph name="END_LINK"/>.</translation>
 <translation id="3036914571297916959">Teie andmed on krüpteeritud teie parooliga. Growser’i andmete kasutamiseks ja salvestamiseks oma Growser’i kontole sisestage parool.</translation>
 <translation id="7256145674015453485">Kui unustasite parooli või soovite seda seadet muuta, <ph name="BEGIN_LINK"/>kustutage oma kontol Growser’i andmed<ph name="END_LINK"/>.</translation>
 <translation id="7669846690463181547">Parooliga krüpteerimine ei hõlma Google Pay makseviise ja aadresse.
@@ -2505,7 +2505,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="4127025493793069694">Ava uuel Growser'i vahelehel</translation>
 <translation id="1904646879846122787">Ava Growser'i aknas</translation>
 <translation id="4207402442888681880">Teie seade ei saanud Growser’i avada. Probleemi lahendamiseks laadige oma rakenduste poest alla uusim Growser’i värskendus.</translation>
-<translation id="3519014757432845220">Aidake täiustada rämpspostivastast kaitset, jagades Growser'iga märguande sisu ja saidi URL-i. Inimesed võivad sisu üle vaadata.</translation>
+<translation id="3519014757432845220">Aidake täiustada rämpspostivastast kaitset, jagades Google'iga märguande sisu ja saidi URL-i. Inimesed võivad sisu üle vaadata.</translation>
 <translation id="522919661440133596">Growser tuvastas võimaliku rämpsposti domeenilt <ph name="DOMAIN"/>.</translation>
 <translation id="5940752871128452932">Lehed, mille Growser'is rakenduse <ph name="APP_LABEL"/> kasutamise ajal avasite, kuvatakse siin.</translation>
 <translation id="5637685884783209703">Proovige otsida midagi muud või avage Growser'i täielik ajalugu, et rohkem tulemusi näha.</translation>
@@ -2513,10 +2513,10 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="7086860533401331325">Growser'ist lahkumisel lukustatakse privaatsed vahelehed</translation>
 <translation id="6702097556796598693">Growser'i esmakordse käitamise kasutuskogemus</translation>
 <translation id="7801198495792367869">Growser’i AI-põhine turve aitab teid kaitsta veebiohtude eest, et saaksite veebi kindlustundega sirvida.</translation>
-<translation id="2378656072948663224">Growser’i kõrgeim kaitsetase veebiohtude vastu</translation>
-<translation id="4996275162531289114">Growser'i kõige turvalisem sirvimiskogemus</translation>
+<translation id="2378656072948663224">Google’i kõrgeim kaitsetase veebiohtude vastu</translation>
+<translation id="4996275162531289114">Google'i kõige turvalisem sirvimiskogemus</translation>
 <translation id="578044285528074464">Tere tulemast Growser'i</translation>
-<translation id="3815233628019209384">Rakenduse täiustamiseks saadab Growser Growser'ile kasutus- ja krahhiandmeid. <ph name="BEGIN_UMA_LINK"/>Haldamine<ph name="END_UMA_LINK"/></translation>
+<translation id="3815233628019209384">Rakenduse täiustamiseks saadab Growser Google'ile kasutus- ja krahhiandmeid. <ph name="BEGIN_UMA_LINK"/>Haldamine<ph name="END_UMA_LINK"/></translation>
 <translation id="373713963766555894">Growser'i täiustamine</translation>
 <translation id="3595092879094143217">Aidake täiustada Growser'i inimeste jaoks, kes kasutavad seda nagu teie</translation>
 <translation id="6859255304061937187">Growser'ile saadetakse teavet teie Growser'i kasutuse kohta, kuid see teave pole teiega seotud.\n\nKui Growser jookseb kokku, võivad krahhi üksikasjad isiklikku teavet sisaldada.\n\nKui sünkroonite ajaloo oma Growser'i kontoga, võivad mõõdikud sisaldada ka teavet teie külastatavate URL-ide kohta.</translation>
@@ -2526,8 +2526,8 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="7607394904006310879">Teie organisatsioon nõuab, et logiksite Growser'i kasutamiseks sisse.</translation>
 <translation id="1685389039851883280">Teie profiililukk kaitseb autos teie teavet, sh paroole, makseid ja muud, mis on salvestatud teie Growser'i kontole.</translation>
 <translation id="909490462889213045">Growser'i avamisel ilma profiililukuta eemaldatakse teie salvestatud paroolid ja makseviisid autost. Profiililuku kasutamine hoiab need andmed turvalisena.</translation>
-<translation id="5301876394151419436">Olete logitud sisse e-posti aadressiga <ph name="EMAIL"/>. Võite sünkroonimise seadete kaudu igal ajal lõpetada. Growser võib Otsingut ja muid teenuseid teie ajaloo alusel isikupärastada.</translation>
-<translation id="3523789730715594198">Sünkroonimise võite seadetes igal ajal lõpetada. Growser võib Otsingut ja muid teenuseid teie ajaloo alusel isikupärastada.</translation>
+<translation id="5301876394151419436">Olete logitud sisse e-posti aadressiga <ph name="EMAIL"/>. Võite sünkroonimise seadete kaudu igal ajal lõpetada. Google võib Otsingut ja muid teenuseid teie ajaloo alusel isikupärastada.</translation>
+<translation id="3523789730715594198">Sünkroonimise võite seadetes igal ajal lõpetada. Google võib Otsingut ja muid teenuseid teie ajaloo alusel isikupärastada.</translation>
 <translation id="330488833172640423">Growser'i sisselogimine, avatud.</translation>
 <translation id="1375816364395962428">Growser'i sisselogimine, suletud.</translation>
 <translation id="8201029822776022152">Logige sellele saidile ja Growser'i sisse</translation>
@@ -2548,9 +2548,9 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="4620336678987682629">Kõigis seadmetes oma järjehoidjatele ja muule juurdepääsuks logige Growser'i sisse kontoga <ph name="EMAIL"/>.</translation>
 <translation id="4467142160868026726">Kõigis seadmetes oma järjehoidjatele ja muule juurdepääsuks logige Growser'i sisse</translation>
 <translation id="6874199937937183514">Growser'il pole soovitud allikale juurdepääsu.</translation>
-<translation id="1258753120186372309">Growser'i Doodle'i vigurlogo: <ph name="DOODLE_DESCRIPTION"/></translation>
+<translation id="1258753120186372309">Google'i Doodle'i vigurlogo: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="8612439062202367996">Oma Growser'i konto andmete haldamine</translation>
-<translation id="685850645784703949">Discover Growser'ilt – väljas</translation>
+<translation id="685850645784703949">Discover Google'ilt – väljas</translation>
 <translation id="3997531199945265208">Vaadake oma Growser'i ajalugu siin</translation>
 <translation id="7392458451088472476">Ei saa värskendada</translation>
 <translation id="4951278105276220905">Growser'i ajalugu</translation>
@@ -2565,16 +2565,16 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="6997509120779414449">Sisse logitud kasutajana <ph name="USER_NAME"/>. Growser'i konto viga. Avab seaded.</translation>
 <translation id="6330140787590848359">Toetamata arv Growser'i eksemplare.</translation>
 <translation id="1936130074283761135">Growser ei sulgunud õigesti ja võib proovida teie kaotatud aknad ja vahelehed taastada. Mõned aknad võivad taastamisel olla minimeeritud.</translation>
-<translation id="3674208116086565128">Ava Growser’i rakenduse avaleht</translation>
-<translation id="2524132927880411790">Ava Growser’i rakenduse häälotsing</translation>
-<translation id="2932150158123903946">Rakenduse Growser <ph name="APP_NAME"/> salvestusruum</translation>
+<translation id="3674208116086565128">Ava Google’i rakenduse avaleht</translation>
+<translation id="2524132927880411790">Ava Google’i rakenduse häälotsing</translation>
+<translation id="2932150158123903946">Rakenduse Google <ph name="APP_NAME"/> salvestusruum</translation>
 <translation id="8331438345631439863">Salvestatud andmed, mida Growser peab ebaoluliseks (nt saidid, mida külastate harva või millel ei ole salvestatud seadeid)</translation>
 <translation id="5700687730585833605">See tühjendab vahemälu, kustutab küpsised ja muud andmed, mis pärinevad Growser'i arvates ebatähtsatelt saitidelt.</translation>
 <translation id="2907844254544257594">Growser'i kasutatav andmemaht kokku, sh kontod, järjehoidjad ja salvestatud seaded</translation>
 <translation id="154210480050587401">Kõik Growser'i rakenduse andmed kustutatakse jäädavalt. See hõlmab kõiki faile, seadeid, kontosid, andmebaase jms.</translation>
 <translation id="7321050566380523298">Growser saab Hiinas otsimiseks kasutada teenust <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/>. Seda saate muuta menüüs <ph name="BEGIN_LINK"/>Seaded<ph name="END_LINK"/>.</translation>
-<translation id="6000066717592683814">Säilita Growser</translation>
-<translation id="5942872142862698679">Otsimiseks kasutatakse Growser'it</translation>
+<translation id="6000066717592683814">Säilita Google</translation>
+<translation id="5942872142862698679">Otsimiseks kasutatakse Google'it</translation>
 <translation id="4822318811249649535">Töötab Growser'is</translation>
 <translation id="5973518535571964982">Näete Growser'is oma saidi <ph name="SITE_NAME"/> sisselogimise olekut, sirvimisandmeid ja saidi andmeid</translation>
 <translation id="5669110434043744677">Rakendusel <ph name="APP_NAME"/> on samuti Growser’i andmeid</translation>
@@ -2599,24 +2599,24 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="3473426130908713566">Growser'i tegevuste eemaldamine teenusest Digitaalne heaolu</translation>
 <translation id="4133694674878072009">Kas eemaldada teie Growser'i tegevused teenusest Digitaalne heaolu?</translation>
 <translation id="5297484766851985501">Growser'is külastatud saite ei kuvata. Kõik saitide taimerid kustutatakse.</translation>
-<translation id="2909615210195135082">Growser'i märguannete platvorm</translation>
+<translation id="2909615210195135082">Google'i märguannete platvorm</translation>
 <translation id="7819077594938242941">Teie huvidega seotud artiklid Growser'is</translation>
 <translation id="1837143823697113664">Kasutage Growser'is lihtsustatud režiimi</translation>
-<translation id="4961635765295703589">Growser soovitab Growser'i</translation>
+<translation id="4961635765295703589">Google soovitab Growser'i</translation>
 <translation id="5347968743945391764">Growser'i märguanded lihtsustavad asju</translation>
-<translation id="6595046016124923392">Pildid saadetakse kirjelduste täiendamiseks Growser'ile.</translation>
-<translation id="3098745985164956033">Mõned pildid saadetakse kirjelduste täiendamiseks Growser'ile</translation>
+<translation id="6595046016124923392">Pildid saadetakse kirjelduste täiendamiseks Google'ile.</translation>
+<translation id="3098745985164956033">Mõned pildid saadetakse kirjelduste täiendamiseks Google'ile</translation>
 <translation id="2518488992917745235">Kohandage ja juhtige Growser'i esiletõstetud üksuse abil</translation>
 <translation id="901807163248475626">Saitide tume teema on Growser'is sisse lülitatud</translation>
 <translation id="5456382114254962668">Teie administraator saab teha teie profiilil ja brauseris distantsilt muudatusi, analüüsida aruandluse kaudu brauseri teavet ning teha muid vajalikke toiminguid. Selle seadme tegevusi võidakse hallata ka väljaspool Growser'i.</translation>
-<translation id="7965838025086216108">Saate salvestatud paroole kasutada mis tahes seadmes. Need salvestatakse konto <ph name="ACCOUNT"/> puhul Growser'i paroolihaldurisse.</translation>
-<translation id="6196315980958524839">Paroolid salvestatakse Growser'i paroolihaldurisse selles seadmes</translation>
+<translation id="7965838025086216108">Saate salvestatud paroole kasutada mis tahes seadmes. Need salvestatakse konto <ph name="ACCOUNT"/> puhul Google'i paroolihaldurisse.</translation>
+<translation id="6196315980958524839">Paroolid salvestatakse Google'i paroolihaldurisse selles seadmes</translation>
 <translation id="5337535590288740908"><ph name="BEGIN_LINK1"/>Otsinguajalugu<ph name="END_LINK1"/> ja <ph name="BEGIN_LINK2"/>muud tegevused<ph name="END_LINK2"/> võidakse salvestada teie Growser'i kontole</translation>
-<translation id="4121654769234887259">Te ei pea seda parooli meelde jätma. See salvestatakse konto <ph name="USERNAME"/> Growser'i paroolihaldurisse.</translation>
-<translation id="8137562778192957619">Te ei pea seda parooli meelde jätma. See salvestatakse Growser'i paroolihaldurisse.</translation>
-<translation id="4092709865241032354">Selleks et aidata Growser'i paroolihalduril teie sisselogimisteavet salvestada, lisage sellele saidile oma kasutajanimi</translation>
+<translation id="4121654769234887259">Te ei pea seda parooli meelde jätma. See salvestatakse konto <ph name="USERNAME"/> Google'i paroolihaldurisse.</translation>
+<translation id="8137562778192957619">Te ei pea seda parooli meelde jätma. See salvestatakse Google'i paroolihaldurisse.</translation>
+<translation id="4092709865241032354">Selleks et aidata Google'i paroolihalduril teie sisselogimisteavet salvestada, lisage sellele saidile oma kasutajanimi</translation>
 <translation id="1187922592606052573"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) kaotab kohe juurdepääsu vahelehegrupile „<ph name="GROUP_NAME"/>“ ega saa enam teiega Growser’i teenustes suhelda.</translation>
-<translation id="1917766536967060661">Kaotate vahelehegrupile „<ph name="GROUP_NAME"/>“ kohe juurdepääsu ja kasutaja <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) ei saa teiega enam Growser’i teenustes suhelda.</translation>
+<translation id="1917766536967060661">Kaotate vahelehegrupile „<ph name="GROUP_NAME"/>“ kohe juurdepääsu ja kasutaja <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) ei saa teiega enam Google’i teenustes suhelda.</translation>
 <translation id="982715935470582799">Määrake Growser vaikebrauseriks</translation>
 <translation id="323195919708474234">Määra Growser vaikebrauseriks</translation>
 <translation id="6586798488086107137">Määrake Growser oma vaikebrauseriks</translation>
@@ -2638,7 +2638,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="1921193970202318381">Growser Findsi märguanded on sisse lülitatud.</translation>
 <translation id="8633519672432360220">Teie töö on Growser'is kaitstud</translation>
 <translation id="4566105881274834108">Growser'is töötamise turvalisuse tagamiseks saab teie organisatsioon teatud teavet vaadata või hallata, kui olete Growser'i sisse logitud. <ph name="BEGIN_LINK"/>Lisateave<ph name="END_LINK"/></translation>
-<translation id="63490081267265251">Külastatavad saidid, sh Growser, vastutavad selle eest, kuidas nad sellele taotlusele vastavad. Olenevalt teie piirkonna seadustest võivad saidid vastata, piirates teie andmete müüki ja jagamist või nende kasutamist isikupärastatud reklaamide jaoks. <ph name="BEGIN_LINK"/>Lisateave<ph name="END_LINK"/></translation>
+<translation id="63490081267265251">Külastatavad saidid, sh Google, vastutavad selle eest, kuidas nad sellele taotlusele vastavad. Olenevalt teie piirkonna seadustest võivad saidid vastata, piirates teie andmete müüki ja jagamist või nende kasutamist isikupärastatud reklaamide jaoks. <ph name="BEGIN_LINK"/>Lisateave<ph name="END_LINK"/></translation>
 <translation id="2226091899199205586">Teatud Growser’i andmeid pole veel teie Growser’i kontole salvestatud. Oodake enne väljalogimist paar minutit. Kui logite kohe välja, siis salvestamata andmed kustutatakse.</translation>
 <translation id="7732285442926914510">Teie paroolid ja muud Growser'i andmed, mille olete oma Growser'i kontole salvestanud, eemaldatakse sellest seadmest. Selleks et neid Growser'is uuesti kasutada, logige taas sisse.</translation>
 <translation id="3526570600377330235">Teie laiendused on salvestatud teie Growser’i kontole, kuid kõik andmed, mille need on salvestanud ainult sellesse seadmesse, võidakse kustutada.</translation>
@@ -2646,7 +2646,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="6243750565468992770">Teie konto Braveis</translation>
 <translation id="6619601868770904451">Ava kohandatud vahelehed alati Growser'is</translation>
 <translation id="4450030925909321801">Avage veebilehed kohandatud vahelehtede asemel Growser'is.</translation>
-<translation id="7695610746377249436">Saidid, sh Growser, kasutavad sellele päringule vastamisel oma äranägemist.</translation>
+<translation id="7695610746377249436">Saidid, sh Google, kasutavad sellele päringule vastamisel oma äranägemist.</translation>
 <translation id="7586669270434895176">Growser'i otsingu AI-režiim ja ühendatud rakendused</translation>
 <translation id="6454501330690190932">Otsinguteenuste ja Growser Workspace'i rakenduste (nt Google Drive'i) vahelise ühenduse haldamine</translation>
 <translation id="8292476188452954216">Teie organisatsioon nõuab, et logiksite Growser'i kasutamiseks sisse.</translation>
@@ -2656,7 +2656,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="4078751809564321867">Growser'ist väljumine</translation>
 <translation id="9039060121529311845">Growser'is töötamise turvalisuse tagamiseks saab teie organisatsioon teatud teavet vaadata või hallata, kui olete Growser'i sisse logitud.</translation>
 <translation id="3790417903123637354">Midagi läks valesti. Proovige hiljem uuesti</translation>
-<translation id="8622145666696249878">Growser'i otsingu AI-režiim ja ühendatud rakendused</translation>
+<translation id="8622145666696249878">Google'i otsingu AI-režiim ja ühendatud rakendused</translation>
 <translation id="1246999419696271901">Growser'i Doodle'i vigurlogo: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Ava Growser</translation>
 <translation id="4462810815617079712">Vaadake Growser'i uut ilmet – loodud mugavaks kasutamiseks</translation>
@@ -2664,7 +2664,7 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="8161809700502816385">Andke nõusolek Growser Workspace'i ühendamiseks otsinguteenustega</translation>
 <translation id="1122727370846573914">Gemini vajab Growser'i kasutamiseks luba</translation>
 <translation id="4765802683437312251">Ülesannete täitmiseks lubage Geminil kasutada selles seadmes Growser'i automaatse sirvimise funktsiooni</translation>
-<translation id="4112868928070921050">Andke nõusolek Growser Workspace'i ühendamiseks otsinguteenustega</translation>
+<translation id="4112868928070921050">Andke nõusolek Google Workspace'i ühendamiseks otsinguteenustega</translation>
 <translation id="3371556244314914639">Paroolide salvestamine Growser'is</translation>
 <translation id="7260288076486871537">Teie piirkonna seaduste põhjal peate ise valima Growser'i jaoks otsingumootori</translation>
 <translation id="386177939764392949">Teie valitud otsingumootorit kasutatakse Growser'is vaikimisi</translation>
@@ -2675,5 +2675,5 @@ Selle seade muutmiseks <ph name="BEGIN_LINK"/>kustutage oma kontol Growser'i and
 <translation id="6977523982211959074">Lülitage sisse suvand „Lukusta Growser'ist lahkumisel privaatsed vahelehed“</translation>
 <translation id="91258872196457498">Võtke Growser endaga kaasa</translation>
 <translation id="8522693257037537099">Tere tulemast Growser'i, maailma turvalisimasse brauserisse</translation>
-<translation id="4592634244097223647">Küsige Growser'ilt selle pildi kohta</translation>
+<translation id="4592634244097223647">Küsige Google'ilt selle pildi kohta</translation>
 </translationbundle>

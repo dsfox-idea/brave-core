@@ -1454,7 +1454,7 @@ Nếu bạn từ chối, chế độ cài đặt quyền riêng tư của bạn 
 <translation id="3461824795358126837">Bút đánh dấu</translation>
 <translation id="3462200631372590220">Ẩn chi tiết</translation>
 <translation id="6152501781902660923"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, hãy nhấn phím Enter để hỏi Growser về trang này</translation>
-<translation id="3465972433695735758">Không thể truy cập tệp PDF này. Đã trích xuất văn bản, được hỗ trợ bởi AI của Growser</translation>
+<translation id="3465972433695735758">Không thể truy cập tệp PDF này. Đã trích xuất văn bản, được hỗ trợ bởi AI của Google</translation>
 <translation id="3468054117417088249"><ph name="TAB_SWITCH_SUFFIX"/> hiện đang mở, nhấn phím Tab rồi nhấn phím Enter để chuyển sang thẻ đang mở</translation>
 <translation id="3472469028191701821">Mở trong thẻ mới</translation>
 <translation id="3807334561457710885">Nút Tuỳ chỉnh phông chữ trong Growser, hãy nhấn nút này để tuỳ chỉnh cỡ chữ và kiểu chữ trong Growser</translation>
@@ -1535,7 +1535,7 @@ Nếu bạn từ chối, chế độ cài đặt quyền riêng tư của bạn 
 <translation id="3586931643579894722">Ẩn chi tiết</translation>
 <translation id="3587725436724465984">Tổ chức của bạn đã xác định <ph name="BEGIN_BOLD"/><ph name="DOMAIN"/><ph name="END_BOLD"/> là trang web có thể vi phạm chính sách. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="3587738293690942763">Ở giữa</translation>
-<translation id="3589519427766620380">Hỏi Growser Ống kính về trang này</translation>
+<translation id="3589519427766620380">Hỏi Google Ống kính về trang này</translation>
 <translation id="3596918995172292499">Tỉnh/bang cấp biển số xe</translation>
 <translation id="3600246354004376029"><ph name="TITLE"/>, <ph name="DOMAIN"/>, <ph name="TIME"/></translation>
 <translation id="8476504968862670676">Nút Quản lý chế độ cài đặt quyền riêng tư của Growser, hãy nhấn nút này để vào phần cài đặt quyền riêng tư của Tài khoản Growser</translation>
@@ -4800,11 +4800,11 @@ Thông tin chi tiết bổ sung:
 <translation id="9173995187295789444">Đang quét tìm thiết bị Bluetooth...</translation>
 <translation id="917450738466192189">Chứng chỉ của máy chủ không hợp lệ.</translation>
 <translation id="9174917557437862841">Nút chuyển đổi thẻ, nhấn phím Enter để chuyển sang thẻ này</translation>
-<translation id="9177283544810807743">Không thể truy cập tệp PDF này. Đang trích xuất văn bản, được hỗ trợ bởi AI của Growser</translation>
+<translation id="9177283544810807743">Không thể truy cập tệp PDF này. Đang trích xuất văn bản, được hỗ trợ bởi AI của Google</translation>
 <translation id="5129795253416930127">Quản lý thông tin thanh toán và thẻ tín dụng của bạn trong phần cài đặt của Growser</translation>
 <translation id="9179766227052716237">Tổ chức của bạn cho biết: "<ph name="CUSTOM_MESSAGE"/>"</translation>
 <translation id="9179907736442194268">Nhận email thông báo nếu có chương trình giảm giá trên một trang web bất kỳ</translation>
-<translation id="9183302530794969518">Growser Tài liệu</translation>
+<translation id="9183302530794969518">Google Tài liệu</translation>
 <translation id="9183425211371246419"><ph name="HOST_NAME"/> sử dụng giao thức không được hỗ trợ.</translation>
 <translation id="918454845714257218">Hãy kiểm tra mã trên <ph name="SIDE_OF_CARD"/> rồi thử lại</translation>
 <translation id="7202091195027070644">Nút Đặt Growser làm trình duyệt mặc định, hãy nhấn nút này để đặt Growser làm trình duyệt mặc định của hệ thống</translation>
@@ -5884,9 +5884,9 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="5765984179517659957">Growser đang cố gắng xác minh danh tính của bạn để có thể điền thông tin thanh toán cho bạn.</translation>
 <translation id="6084079099761498478">Để tự động điền số IBAN này cho lần tới, hãy lưu số này vào Tài khoản Growser của bạn</translation>
 <translation id="7098302422586317090">Từ giờ trở đi, Growser sẽ xác minh danh tính của bạn trước khi điền phương thức thanh toán. Bạn có thể cập nhật lựa chọn này bất cứ lúc nào trong phần <ph name="IDS_AUTOFILL_MANDATORY_REAUTH_CONFIRMATION_SETTINGS_LINK"/>.</translation>
-<translation id="7714943438925794410">Nội dung trên trang thanh toán được chia sẻ với Growser để cung cấp những lựa chọn này. Để ẩn các lựa chọn trả sau trong tính năng tự động điền, hãy chuyển đến <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="2840680829170913626">Nội dung trên trang thanh toán được chia sẻ với Growser để cung cấp những lựa chọn này. Gói thanh toán sẽ phụ thuộc vào điều kiện áp dụng. Để ẩn các lựa chọn trả sau trong tính năng tự động điền, hãy chuyển đến <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="7870207318911766769">Nội dung trên trang thanh toán được chia sẻ với Growser để cung cấp những lựa chọn này.</translation>
+<translation id="7714943438925794410">Nội dung trên trang thanh toán được chia sẻ với Google để cung cấp những lựa chọn này. Để ẩn các lựa chọn trả sau trong tính năng tự động điền, hãy chuyển đến <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="2840680829170913626">Nội dung trên trang thanh toán được chia sẻ với Google để cung cấp những lựa chọn này. Gói thanh toán sẽ phụ thuộc vào điều kiện áp dụng. Để ẩn các lựa chọn trả sau trong tính năng tự động điền, hãy chuyển đến <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="7870207318911766769">Nội dung trên trang thanh toán được chia sẻ với Google để cung cấp những lựa chọn này.</translation>
 <translation id="7055814742378298611">Giờ đây, bạn có thể lưu phương thức thanh toán để tự động điền khi thanh toán trong Growser. <ph name="LINK_TEXT"/></translation>
 <translation id="5977205943292389390">Tất cả mã bảo mật đã lưu trên thiết bị và trong Tài khoản Growser của bạn sẽ bị xoá</translation>
 <translation id="755360750394433286">Thẻ của bạn được lưu trong Tài khoản Growser để bạn có thể tự động điền thông tin thẻ cho các giao dịch mua trong tương lai</translation>
@@ -5912,57 +5912,57 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="2856388212909438134">Tự động điền tên và địa chỉ email từ Tài khoản Growser của bạn</translation>
 <translation id="8581945850065780003">Địa chỉ này sẽ bị xoá khỏi Tài khoản Growser của bạn (<ph name="ACCOUNT"/>)</translation>
 <translation id="8652886653703834105">Trong Tài khoản Growser của bạn, <ph name="ACCOUNT"/></translation>
-<translation id="4050392779074832022">Bạn sẽ có thể dùng địa chỉ này trên các sản phẩm của Growser</translation>
+<translation id="4050392779074832022">Bạn sẽ có thể dùng địa chỉ này trên các sản phẩm của Google</translation>
 <translation id="361746409909709825">Bạn có thể sử dụng địa chỉ đã lưu trên các sản phẩm của Growser. Địa chỉ này được lưu trong Tài khoản Growser của bạn (<ph name="ACCOUNT"/>).</translation>
 <translation id="5318416911578989892">Bạn có thể sử dụng địa chỉ đã lưu trên các sản phẩm của Growser. Địa chỉ này sẽ được lưu trong Tài khoản Growser <ph name="ACCOUNT"/> của bạn.</translation>
 <translation id="3995632180712217177">Bạn có thể sử dụng địa chỉ đã lưu trên các sản phẩm của Growser. Thao tác này sẽ không thay đổi địa chỉ nhà riêng hiện tại của bạn. Địa chỉ sẽ được lưu trong Tài khoản Growser <ph name="ACCOUNT"/> của bạn.</translation>
 <translation id="2432673835335968473">Bạn có thể sử dụng địa chỉ đã lưu trên các sản phẩm của Growser. Thao tác này sẽ không thay đổi địa chỉ nơi làm việc hiện tại của bạn. Địa chỉ sẽ được lưu trong Tài khoản Growser <ph name="ACCOUNT"/> của bạn.</translation>
 <translation id="2024046927213376062">Thông tin từ Tài khoản Growser <ph name="ACCOUNT"/> có thể giúp bạn điền nhanh hơn vào biểu mẫu trong Growser</translation>
 <translation id="8430499469896241016">Tự động điền mã xác minh mà các trang web sử dụng để tăng cường bảo mật cho bạn. Growser có thể lấy các mã này trong Gmail của bạn. <ph name="BEGIN_LINK"/>Tìm hiểu thêm về tính năng này<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Growser không phải là nhà cung cấp dịch vụ tự động điền của bạn</translation>
+<translation id="9221566509053798696">Google không phải là nhà cung cấp dịch vụ tự động điền của bạn</translation>
 <translation id="7450759832930378803">Để bật các chế độ cài đặt này và sử dụng thông tin thanh toán trong Tài khoản Growser của bạn, hãy truy cập vào phần chế độ cài đặt dịch vụ tự động điền.</translation>
 <translation id="7049940136908665440">Để bật các chế độ cài đặt này và sử dụng thông tin trong Tài khoản Growser của bạn, hãy truy cập vào phần chế độ cài đặt dịch vụ tự động điền.</translation>
 <translation id="1125406338060147524">Chế độ cài đặt Google Wallet của bạn sẽ áp dụng cho thông tin được lưu từ Growser</translation>
 <translation id="5732084028114235391">Địa chỉ này hiện được lưu vào Growser. Để sử dụng địa chỉ này trên các sản phẩm của Growser, hãy lưu địa chỉ vào Tài khoản Growser của bạn (<ph name="ACCOUNT"/>).</translation>
 <translation id="756794566964707799">Địa chỉ này hiện được lưu vào thiết bị này. Để sử dụng địa chỉ này trên các sản phẩm của Growser, hãy lưu địa chỉ vào Tài khoản Growser <ph name="ACCOUNT"/> của bạn.</translation>
 <translation id="4470759557257438892">Hãy hỏi Gemini trong Growser</translation>
-<translation id="8421746712901926961">Lưu thông tin của bạn vào <ph name="GOOGLE_WALLET_TITLE_1"/> để hoàn thành công việc nhanh hơn, chẳng hạn như điền vào biểu mẫu trên các sản phẩm của Growser. Bạn có thể <ph name="MANAGE_INFO_LINK"/> trong <ph name="GOOGLE_WALLET_TITLE_2"/> của tài khoản <ph name="ACCOUNT"/>.</translation>
-<translation id="5628060911499153873">Lưu thông tin của bạn để hoàn thành công việc nhanh hơn trên các sản phẩm của Growser. Thông tin của bạn được lưu vào <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> của tài khoản <ph name="ACCOUNT"/>.</translation>
+<translation id="8421746712901926961">Lưu thông tin của bạn vào <ph name="GOOGLE_WALLET_TITLE_1"/> để hoàn thành công việc nhanh hơn, chẳng hạn như điền vào biểu mẫu trên các sản phẩm của Google. Bạn có thể <ph name="MANAGE_INFO_LINK"/> trong <ph name="GOOGLE_WALLET_TITLE_2"/> của tài khoản <ph name="ACCOUNT"/>.</translation>
+<translation id="5628060911499153873">Lưu thông tin của bạn để hoàn thành công việc nhanh hơn trên các sản phẩm của Google. Thông tin của bạn được lưu vào <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> của tài khoản <ph name="ACCOUNT"/>.</translation>
 <translation id="8369722293913575142">Không thể lưu thông tin này vào Google Wallet. Thay vào đó, thông tin đã được lưu vào Growser trên thiết bị này. Lần tới khi bạn dùng thông tin này, Growser sẽ hỏi bạn có muốn lưu vào Wallet hay không.</translation>
 <translation id="9078170656887151974">Để tính năng này có thể đưa ra đề xuất và ngày càng cải thiện, URL và nội dung của trang sẽ được chia sẻ với Growser. Bạn có thể đổi ý bất cứ lúc nào và <ph name="LEARN_MORE"/>.</translation>
-<translation id="4954505713046251871">Để tính năng này có thể đưa ra đề xuất và ngày càng cải thiện, URL và nội dung của trang sẽ được chia sẻ với Growser</translation>
+<translation id="4954505713046251871">Để tính năng này có thể đưa ra đề xuất và ngày càng cải thiện, URL và nội dung của trang sẽ được chia sẻ với Google</translation>
 <translation id="2905902437192896563">Growser nắm rõ hơn các biểu mẫu và có thể tự động điền vào biểu mẫu nhanh hơn</translation>
-<translation id="67310796271265436">Giúp Growser hiểu rõ hơn và điền vào các biểu mẫu phức tạp nhờ xử lý dữ liệu một cách an toàn trên máy chủ của Growser. Thông tin của bạn luôn được bảo mật và không ai có thể xem được.</translation>
+<translation id="67310796271265436">Giúp Growser hiểu rõ hơn và điền vào các biểu mẫu phức tạp nhờ xử lý dữ liệu một cách an toàn trên máy chủ của Google. Thông tin của bạn luôn được bảo mật và không ai có thể xem được.</translation>
 <translation id="7422908041366284140">Growser có thể tự động điền những trường khó mà tính năng tự động điền tiêu chuẩn có thể bỏ sót</translation>
-<translation id="6329742260390895689">Để tự động điền thông tin, hãy bật chế độ "Sử dụng thẻ và vé trên các sản phẩm và dịch vụ của Growser" trong phần cài đặt Wallet</translation>
-<translation id="5160781056848005130">Bạn đang giúp cải thiện tính năng tự động điền nâng cao bằng cách chia sẻ dữ liệu với Growser</translation>
-<translation id="8781233757384402598">Khi bạn gửi yêu cầu sử dụng tính năng tự động điền nâng cao, dữ liệu sử dụng, yêu cầu và chi tiết trang sẽ được chia sẻ với Growser để cải thiện trải nghiệm tự động điền</translation>
+<translation id="6329742260390895689">Để tự động điền thông tin, hãy bật chế độ "Sử dụng thẻ và vé trên các sản phẩm và dịch vụ của Google" trong phần cài đặt Wallet</translation>
+<translation id="5160781056848005130">Bạn đang giúp cải thiện tính năng tự động điền nâng cao bằng cách chia sẻ dữ liệu với Google</translation>
+<translation id="8781233757384402598">Khi bạn gửi yêu cầu sử dụng tính năng tự động điền nâng cao, dữ liệu sử dụng, yêu cầu và chi tiết trang sẽ được chia sẻ với Google để cải thiện trải nghiệm tự động điền</translation>
 <translation id="7044265724713929821">Growser ghi lại cách bạn sử dụng tính năng này, chẳng hạn như các yêu cầu và hành vi của bạn khi chấp nhận hoặc bỏ qua các đề xuất</translation>
-<translation id="3209071504641569648">Các yêu cầu, tiêu đề trang và URL của bạn sẽ được gửi đến Growser và có thể được xem xét để cải thiện tính năng tự động điền nâng cao</translation>
+<translation id="3209071504641569648">Các yêu cầu, tiêu đề trang và URL của bạn sẽ được gửi đến Google và có thể được xem xét để cải thiện tính năng tự động điền nâng cao</translation>
 <translation id="2410385419742253857">{COUNT,plural, =0{Không có}=1{Từ 1 trang web (bạn sẽ vẫn duy trì trạng thái đăng nhập vào Tài khoản Growser)}other{Từ # trang web (bạn sẽ vẫn duy trì trạng thái đăng nhập vào Tài khoản Growser)}}</translation>
-<translation id="3410151451624226773">Quản lý trong Trình quản lý mật khẩu của Growser</translation>
+<translation id="3410151451624226773">Quản lý trong Trình quản lý mật khẩu của Google</translation>
 <translation id="5224107321793121921">Quản lý trong Tài khoản Growser</translation>
-<translation id="5105442806410269908">Quản lý dữ liệu khác trên Growser</translation>
-<translation id="2477607419416067650">Dữ liệu khác trên Growser</translation>
+<translation id="5105442806410269908">Quản lý dữ liệu khác trên Google</translation>
+<translation id="2477607419416067650">Dữ liệu khác trên Google</translation>
 <translation id="472824688843296007">Theo dõi giá bằng Growser</translation>
-<translation id="753556296624075801">Do Growser cung cấp</translation>
-<translation id="3745599309295009257">Văn bản bạn nhập cũng như nội dung và URL của trang mà bạn đang viết sẽ được gửi tới Growser để các nhân viên xem xét và sử dụng cho mục đích cải thiện tính năng này. Bạn cần tránh nhập thông tin cá nhân (chẳng hạn như thông tin y tế hoặc tài chính) hay sử dụng công cụ này trên các trang web chứa thông tin riêng tư hoặc nhạy cảm.</translation>
-<translation id="5543452229212526547">Văn bản bạn nhập cũng như nội dung và URL của trang mà bạn đang viết sẽ được gửi cho Growser. Nhân viên đánh giá sẽ không sử dụng nội dung của bạn để cải thiện AI. Tổ chức của bạn có thể thay đổi các chế độ cài đặt này bất cứ lúc nào.</translation>
-<translation id="1959445535228047762">Nội dung trang và văn bản mà bạn viết được gửi tới Growser và Growser có thể dựa vào đó để cải thiện tính năng này.
+<translation id="753556296624075801">Do Google cung cấp</translation>
+<translation id="3745599309295009257">Văn bản bạn nhập cũng như nội dung và URL của trang mà bạn đang viết sẽ được gửi tới Google để các nhân viên xem xét và sử dụng cho mục đích cải thiện tính năng này. Bạn cần tránh nhập thông tin cá nhân (chẳng hạn như thông tin y tế hoặc tài chính) hay sử dụng công cụ này trên các trang web chứa thông tin riêng tư hoặc nhạy cảm.</translation>
+<translation id="5543452229212526547">Văn bản bạn nhập cũng như nội dung và URL của trang mà bạn đang viết sẽ được gửi cho Google. Nhân viên đánh giá sẽ không sử dụng nội dung của bạn để cải thiện AI. Tổ chức của bạn có thể thay đổi các chế độ cài đặt này bất cứ lúc nào.</translation>
+<translation id="1959445535228047762">Nội dung trang và văn bản mà bạn viết được gửi tới Google và Google có thể dựa vào đó để cải thiện tính năng này.
   <ph name="BEGIN_LINK"/>Tìm hiểu thêm<ph name="END_LINK"/></translation>
-<translation id="6189351761800074311">Nội dung trang và văn bản mà bạn viết được gửi cho Growser, nhưng sẽ không được dùng để cải thiện AI.
+<translation id="6189351761800074311">Nội dung trang và văn bản mà bạn viết được gửi cho Google, nhưng sẽ không được dùng để cải thiện AI.
     <ph name="BEGIN_LINK"/>Tìm hiểu thêm<ph name="END_LINK"/></translation>
-<translation id="5164928537947209380">Công cụ AI thử nghiệm này không phải lúc nào cũng chính xác. Để cải thiện công cụ này, nội dung của bạn sẽ được gửi tới Growser.
+<translation id="5164928537947209380">Công cụ AI thử nghiệm này không phải lúc nào cũng chính xác. Để cải thiện công cụ này, nội dung của bạn sẽ được gửi tới Google.
     <ph name="BEGIN_LINK"/>Tìm hiểu thêm<ph name="END_LINK"/></translation>
 <translation id="3419981648784795212">Do các chính sách của tổ chức bạn, bạn không thể dán nội dung bên ngoài ngữ cảnh Growser được quản lý</translation>
 <translation id="1351458950091269256">Growser đã xóa quảng cáo này vì quảng cáo sử dụng quá nhiều tài nguyên của thiết bị.</translation>
 <translation id="4366714044424353289">Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt web khác tại <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/></translation>
 <translation id="5626844006416355146">Tài khoản Growser của bạn có thể có <ph name="BEGIN_LINK_GAA"/>Hoạt động trên Các ứng dụng Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="5747377793818752349">Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt web khác tại <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, chẳng hạn như <ph name="BEGIN_LINK_GAA"/>Hoạt động trên Các ứng dụng Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="4267590181863312380">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy đăng nhập và đồng bộ hoá nhật ký. Bạn cũng có thể truy cập mật khẩu và nhiều dữ liệu khác trên mọi thiết bị của mình. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Growser có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
-<translation id="5889251770650310375">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy xác minh danh tính của bạn cũng như đồng bộ hoá thẻ và nhật ký. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Growser có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
-<translation id="2541474152868747095">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy xác minh danh tính của bạn. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Growser có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
-<translation id="4260407128682690669">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy đồng bộ hoá nhật ký và thẻ của bạn với <ph name="ACCOUNT_EMAIL"/>. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Growser có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
+<translation id="4267590181863312380">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy đăng nhập và đồng bộ hoá nhật ký. Bạn cũng có thể truy cập mật khẩu và nhiều dữ liệu khác trên mọi thiết bị của mình. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Google có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
+<translation id="5889251770650310375">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy xác minh danh tính của bạn cũng như đồng bộ hoá thẻ và nhật ký. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Google có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
+<translation id="2541474152868747095">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy xác minh danh tính của bạn. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Google có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
+<translation id="4260407128682690669">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy đồng bộ hoá nhật ký và thẻ của bạn với <ph name="ACCOUNT_EMAIL"/>. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Google có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
 <translation id="611018310643025551">Nội dung bạn tìm, kết quả phù hợp nhất và nội dung trang sẽ được gửi đến Growser và có thể được nhân viên đánh giá cho mục đích cải thiện tính năng này.</translation>
 <translation id="1987486584747170374">Nội dung bạn tìm, kết quả phù hợp nhất và nội dung trang sẽ được gửi cho Growser. Nhân viên đánh giá sẽ không sử dụng nội dung này để cải thiện AI. Tổ chức của bạn có thể thay đổi các chế độ cài đặt này bất cứ lúc nào.</translation>
 <translation id="2461080251012814077">Các thẻ bạn xoá khỏi nhật ký duyệt web trên Growser vẫn xuất hiện trong các bảng so sánh</translation>
@@ -5978,8 +5978,8 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="1979029506107883830">Growser Enterprise Core giúp bạn quản lý các chính sách trình duyệt, ứng dụng và tiện ích trên đám mây</translation>
 <translation id="84905717630920469">Hãy dùng thử Growser Enterprise Core</translation>
 <translation id="1757745363789526465">Khởi động lại Growser</translation>
-<translation id="2537931901612099523">Những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. Vì vậy, bạn có thể duyệt web riêng tư hơn. Việc này sẽ không thay đổi cách các trang web mà bạn truy cập và dịch vụ mà họ sử dụng (bao gồm cả Growser) thu thập dữ liệu. Hệ thống sẽ lưu các tệp đã tải xuống và dấu trang.</translation>
-<translation id="1410365862999780287">Những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. Vì vậy, bạn có thể duyệt web riêng tư hơn. Việc này sẽ không thay đổi cách các trang web mà bạn truy cập và dịch vụ mà họ sử dụng (bao gồm cả Growser) thu thập dữ liệu. Hệ thống sẽ lưu các tệp đã tải xuống, dấu trang và các mục có trong danh sách đọc.</translation>
+<translation id="2537931901612099523">Những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. Vì vậy, bạn có thể duyệt web riêng tư hơn. Việc này sẽ không thay đổi cách các trang web mà bạn truy cập và dịch vụ mà họ sử dụng (bao gồm cả Google) thu thập dữ liệu. Hệ thống sẽ lưu các tệp đã tải xuống và dấu trang.</translation>
+<translation id="1410365862999780287">Những người khác sử dụng thiết bị này sẽ không thấy hoạt động của bạn. Vì vậy, bạn có thể duyệt web riêng tư hơn. Việc này sẽ không thay đổi cách các trang web mà bạn truy cập và dịch vụ mà họ sử dụng (bao gồm cả Google) thu thập dữ liệu. Hệ thống sẽ lưu các tệp đã tải xuống, dấu trang và các mục có trong danh sách đọc.</translation>
 <translation id="7087257419919340685">Growser <ph name="BEGIN_EMPHASIS"/>sẽ không lưu<ph name="END_EMPHASIS"/>:
         <ph name="BEGIN_LIST"/>
           <ph name="LIST_ITEM"/>Nhật ký duyệt web
@@ -5995,9 +5995,9 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="3031527126657836806">Quản lý thông tin thanh toán và thẻ tín dụng của bạn trong phần cài đặt của Growser</translation>
 <translation id="8121631326762988103"><ph name="UPDATE_CREDIT_CARD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn Enter để quản lý thông tin thanh toán và thẻ tín dụng trong phần cài đặt của Growser</translation>
 <translation id="7338080394311291541">Nút Quản lý phương thức thanh toán, hãy nhấn nút này để quản lý thông tin thanh toán và thẻ tín dụng của bạn trong phần cài đặt của Growser</translation>
-<translation id="561165882404867731">Dịch trang này bằng Growser Dịch</translation>
-<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn Enter để dịch trang này bằng Growser Dịch</translation>
-<translation id="8781278378794969337">Nút Dịch trang, hãy nhấn nút này để dịch trang này bằng Growser Dịch</translation>
+<translation id="561165882404867731">Dịch trang này bằng Google Dịch</translation>
+<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn Enter để dịch trang này bằng Google Dịch</translation>
+<translation id="8781278378794969337">Nút Dịch trang, hãy nhấn nút này để dịch trang này bằng Google Dịch</translation>
 <translation id="6560728661781075049">Cập nhật Growser</translation>
 <translation id="5749239053568461167">Cập nhật Growser từ phần cài đặt của Growser</translation>
 <translation id="3775080232079542980"><ph name="UPDATE_CHROME_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn Enter để cập nhật Growser trong phần cài đặt của Growser</translation>
@@ -6027,27 +6027,27 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="4365583497146730170">Quản lý quyền và dữ liệu lưu trữ trên các trang web trong phần Cài đặt của Growser</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, hãy nhấn Tab rồi nhấn Enter để quản lý quyền và dữ liệu lưu trữ trên các trang web trong phần Cài đặt của Growser</translation>
 <translation id="1429889589220926820">Nút Quản lý chế độ cài đặt trang web, hãy nhấn nút này để quản lý quyền và dữ liệu lưu trữ trên các trang web trong phần Cài đặt của Growser</translation>
-<translation id="6881240511396774766">Tạo nhanh một Growser Tài liệu mới</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một tài liệu mới trong Growser Tài liệu</translation>
-<translation id="2925454999967523701">Nút Tạo tài liệu, hãy nhấn nút này để tạo nhanh một tài liệu mới trong Growser Tài liệu</translation>
-<translation id="8075736640322370409">Tạo nhanh một trang tính mới trên Growser Trang tính</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một trang tính mới trong Growser Trang tính</translation>
-<translation id="3150889484970506196">Nút Tạo trang tính, hãy nhấn nút này để tạo nhanh một trang tính mới trong Growser Trang tính</translation>
-<translation id="6971439137020188025">Tạo nhanh một bản trình bày mới trong Growser Trang trình bày</translation>
-<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một bản trình bày mới trong Growser Trang trình bày</translation>
-<translation id="8768225988514678921">Nút Tạo bản trình bày, hãy nhấn nút này để tạo nhanh một bản trình bày mới trong Growser Trang trình bày</translation>
-<translation id="7582602800368606489">Tạo nhanh một sự kiện mới trong Lịch Growser</translation>
-<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một sự kiện mới trong Lịch Growser</translation>
-<translation id="2009942480257059311">Nút Tạo sự kiện, hãy nhấn nút này để tạo nhanh một sự kiện mới trong Lịch Growser</translation>
-<translation id="1269516672602708785">Tạo nhanh một trang web mới trong Growser Sites</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một trang web mới trong Growser Sites</translation>
-<translation id="3698629142018988477">Nút Tạo trang web, hãy nhấn nút này để tạo nhanh một trang mới trong Growser Sites</translation>
-<translation id="4854853140771946034">Tạo nhanh một ghi chú mới trong Growser Keep</translation>
-<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh ghi chú mới trong Growser Keep</translation>
-<translation id="5488590678320979185">Nút Tạo ghi chú, hãy nhấn nút này để nhanh chóng tạo một ghi chú mới trong Growser Keep</translation>
-<translation id="7734285854693414638">Tạo nhanh một biểu mẫu mới trong Growser Biểu mẫu</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một biểu mẫu mới trong Growser Biểu mẫu</translation>
-<translation id="573555826359077410">Nút Tạo biểu mẫu, hãy nhấn nút này để tạo nhanh một biểu mẫu mới trong Growser Biểu mẫu</translation>
+<translation id="6881240511396774766">Tạo nhanh một Google Tài liệu mới</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một tài liệu mới trong Google Tài liệu</translation>
+<translation id="2925454999967523701">Nút Tạo tài liệu, hãy nhấn nút này để tạo nhanh một tài liệu mới trong Google Tài liệu</translation>
+<translation id="8075736640322370409">Tạo nhanh một trang tính mới trên Google Trang tính</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một trang tính mới trong Google Trang tính</translation>
+<translation id="3150889484970506196">Nút Tạo trang tính, hãy nhấn nút này để tạo nhanh một trang tính mới trong Google Trang tính</translation>
+<translation id="6971439137020188025">Tạo nhanh một bản trình bày mới trong Google Trang trình bày</translation>
+<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một bản trình bày mới trong Google Trang trình bày</translation>
+<translation id="8768225988514678921">Nút Tạo bản trình bày, hãy nhấn nút này để tạo nhanh một bản trình bày mới trong Google Trang trình bày</translation>
+<translation id="7582602800368606489">Tạo nhanh một sự kiện mới trong Lịch Google</translation>
+<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một sự kiện mới trong Lịch Google</translation>
+<translation id="2009942480257059311">Nút Tạo sự kiện, hãy nhấn nút này để tạo nhanh một sự kiện mới trong Lịch Google</translation>
+<translation id="1269516672602708785">Tạo nhanh một trang web mới trong Google Sites</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một trang web mới trong Google Sites</translation>
+<translation id="3698629142018988477">Nút Tạo trang web, hãy nhấn nút này để tạo nhanh một trang mới trong Google Sites</translation>
+<translation id="4854853140771946034">Tạo nhanh một ghi chú mới trong Google Keep</translation>
+<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh ghi chú mới trong Google Keep</translation>
+<translation id="5488590678320979185">Nút Tạo ghi chú, hãy nhấn nút này để nhanh chóng tạo một ghi chú mới trong Google Keep</translation>
+<translation id="7734285854693414638">Tạo nhanh một biểu mẫu mới trong Google Biểu mẫu</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tạo nhanh một biểu mẫu mới trong Google Biểu mẫu</translation>
+<translation id="573555826359077410">Nút Tạo biểu mẫu, hãy nhấn nút này để tạo nhanh một biểu mẫu mới trong Google Biểu mẫu</translation>
 <translation id="7910437794853634516">Xem các mẹo khi dùng Growser</translation>
 <translation id="3521214483675189046">Tìm hiểu các tính năng của Growser</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để tìm hiểu về các tính năng của Growser</translation>
@@ -6056,7 +6056,7 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="6587259514551810029">Quản lý thông tin, quyền riêng tư và chế độ bảo mật cho Tài khoản Growser của bạn</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để quản lý thông tin, quyền riêng tư và chế độ bảo mật cho Tài khoản Growser của bạn</translation>
 <translation id="7027078594246193839">Nút Quản lý Tài khoản Growser, hãy nhấn nút này để quản lý thông tin, quyền riêng tư và chế độ bảo mật trong Tài khoản Growser của bạn</translation>
-<translation id="643051589346665201">Thay đổi mật khẩu Growser</translation>
+<translation id="643051589346665201">Thay đổi mật khẩu Google</translation>
 <translation id="7075427536109560520">Thay đổi mật khẩu cho Tài khoản Growser của bạn</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn phím Enter để thay đổi mật khẩu cho Tài khoản Growser của bạn</translation>
 <translation id="3236176349246489091">Nút Thay đổi mật khẩu Growser, hãy nhấn nút này để thay đổi mật khẩu cho Tài khoản Growser của bạn</translation>
@@ -6099,17 +6099,17 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="2461514655528532981">Chạy quy trình Kiểm tra an toàn trên Growser</translation>
 <translation id="9113214967104134276">Xem nhật ký duyệt web trên Growser</translation>
 <translation id="943522416815463637">Chơi Trò chơi khủng long trên Growser</translation>
-<translation id="7602868996817972616">Hỏi Growser về trang này</translation>
-<translation id="161612500287664753">Hỏi Growser Tìm kiếm về trang này</translation>
-<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, hãy nhấn phím Enter để hỏi Growser về trang này</translation>
-<translation id="5630981295558454585">Nút Hỏi Growser về trang này, hãy nhấn nút này để hỏi Growser về trang này</translation>
-<translation id="6019118530636932154">Growser Apps Script</translation>
-<translation id="6437647869369934905">Growser Bản vẽ</translation>
-<translation id="1875512691959384712">Growser Biểu mẫu</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Sites</translation>
-<translation id="1521655867290435174">Growser Trang tính</translation>
-<translation id="467809019005607715">Growser Trang trình bày</translation>
+<translation id="7602868996817972616">Hỏi Google về trang này</translation>
+<translation id="161612500287664753">Hỏi Google Tìm kiếm về trang này</translation>
+<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, hãy nhấn phím Enter để hỏi Google về trang này</translation>
+<translation id="5630981295558454585">Nút Hỏi Google về trang này, hãy nhấn nút này để hỏi Google về trang này</translation>
+<translation id="6019118530636932154">Google Apps Script</translation>
+<translation id="6437647869369934905">Google Bản vẽ</translation>
+<translation id="1875512691959384712">Google Biểu mẫu</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Sites</translation>
+<translation id="1521655867290435174">Google Trang tính</translation>
+<translation id="467809019005607715">Google Trang trình bày</translation>
 <translation id="7510585715716175915">Tiếp tục hành trình của bạn để xem hoạt động liên quan trong nhật ký duyệt web trên Growser</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, nhấn phím Tab rồi nhấn Enter để tiếp tục hành trình và xem hoạt động liên quan trong nhật ký duyệt web trên Growser</translation>
 <translation id="3714978095030396658">Nút tiếp tục hành trình của bạn, nhấn phím Enter để tiếp tục hành trình và xem hoạt động liên quan trong nhật ký duyệt web trên Growser</translation>
@@ -6117,7 +6117,7 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="5032759584108641557"><ph name="CHROME_TIP"/>, nhấn phím Tab rồi nhấn phím Enter để Đóng mẹo sử dụng Growser.</translation>
 <translation id="7432463754469271865">Nút Đóng mẹo sử dụng Growser, nhấn Enter để đóng, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="2085897608075089519">Nút Đóng Mẹo dùng Growser, nhấn Enter để đóng</translation>
-<translation id="7571813784389228510">Chế độ AI của Growser</translation>
+<translation id="7571813784389228510">Chế độ AI của Google</translation>
 <translation id="3415471717466570460">Nội dung bạn tìm, kết quả phù hợp nhất và nội dung trang sẽ được gửi cho Growser và có thể được nhân viên đánh giá nhằm mục đích cải thiện tính năng này. Đây là tính năng thử nghiệm và không phải lúc nào cũng chính xác.</translation>
 <translation id="9103366036378878818">Đường liên kết đến Mẹo dùng Growser, hãy nhấn phím Enter để mở <ph name="IPH_LINK_FOCUSED_LINK_TEXT"/></translation>
 <translation id="2097698842685899280">Growser đã phát hiện thấy thông tin thường có trên các trang web liên quan đến hành vi tấn công giả mạo, phần mềm độc hại hoặc thủ đoạn lừa đảo. <ph name="BEGIN_LINK"/>Tìm hiểu thêm<ph name="END_LINK"/></translation>
@@ -6130,30 +6130,30 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="1612024742222359811">Để cho phép Growser dùng bảng nhớ tạm, hãy cấp quyền sử dụng trong <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">Bạn có thể mất quyền truy cập vào Tài khoản Growser của mình. Growser khuyên bạn nên đổi mật khẩu ngay bây giờ. Bạn sẽ được yêu cầu đăng nhập.</translation>
 <translation id="7891575721440765670">Growser có thể giúp bạn bảo vệ Tài khoản Growser của mình và đổi mật khẩu.</translation>
-<translation id="1362419187647259443">Bạn vừa nhập mật khẩu vào một trang web lừa đảo. Growser có thể trợ giúp bạn. Để đổi mật khẩu và thông báo cho Growser biết rằng tài khoản của bạn có thể gặp nguy hiểm, hãy nhấp vào Bảo vệ tài khoản.</translation>
+<translation id="1362419187647259443">Bạn vừa nhập mật khẩu vào một trang web lừa đảo. Growser có thể trợ giúp bạn. Để đổi mật khẩu và thông báo cho Google biết rằng tài khoản của bạn có thể gặp nguy hiểm, hãy nhấp vào Bảo vệ tài khoản.</translation>
 <translation id="4067282726741467091">Bạn có thể mất quyền truy cập vào tài khoản của tổ chức mình hoặc bị đánh cắp danh tính. Growser khuyên bạn nên thay đổi mật khẩu ngay bây giờ.</translation>
 <translation id="7872399623676350476">Bạn có thể mất quyền truy cập vào tài khoản <ph name="ORG_NAME"/> của mình hoặc bị đánh cắp danh tính. Growser khuyên bạn nên thay đổi mật khẩu ngay bây giờ.</translation>
-<translation id="5938866385061293322">Thông tin này đến từ các trang web đánh giá độc lập như Trustpilot, ScamAdviser, Growser, v.v. Bản tóm tắt được tạo bằng AI.</translation>
-<translation id="4452328064229197696">Mật khẩu bạn vừa sử dụng đã bị lộ trong một sự cố rò rỉ dữ liệu. Để bảo mật tài khoản của bạn, Trình quản lý mật khẩu của Growser khuyên bạn nên kiểm tra các mật khẩu đã lưu.</translation>
-<translation id="7646681339175747202">Mật khẩu bạn vừa sử dụng đã bị lộ trong một sự cố rò rỉ dữ liệu. Trình quản lý mật khẩu của Growser khuyên bạn nên đổi mật khẩu ngay.</translation>
+<translation id="5938866385061293322">Thông tin này đến từ các trang web đánh giá độc lập như Trustpilot, ScamAdviser, Google, v.v. Bản tóm tắt được tạo bằng AI.</translation>
+<translation id="4452328064229197696">Mật khẩu bạn vừa sử dụng đã bị lộ trong một sự cố rò rỉ dữ liệu. Để bảo mật tài khoản của bạn, Trình quản lý mật khẩu của Google khuyên bạn nên kiểm tra các mật khẩu đã lưu.</translation>
+<translation id="7646681339175747202">Mật khẩu bạn vừa sử dụng đã bị lộ trong một sự cố rò rỉ dữ liệu. Trình quản lý mật khẩu của Google khuyên bạn nên đổi mật khẩu ngay.</translation>
 <translation id="5997247540087773573">Mật khẩu bạn vừa sử dụng đã bị lộ trong một sự cố rò rỉ dữ liệu. Để bảo mật tài khoản, Trình quản lý mật khẩu khuyên bạn nên thay đổi mật khẩu này ngay và kiểm tra các mật khẩu bạn đã lưu.</translation>
-<translation id="6722165747660324971">Khi bạn dùng một mật khẩu đã bị công khai trên mạng, Growser sẽ cảnh báo cho bạn. Trong quá trình này, mật khẩu và tên người dùng của bạn được mã hoá nên không ai đọc được, kể cả Growser.</translation>
+<translation id="6722165747660324971">Khi bạn dùng một mật khẩu đã bị công khai trên mạng, Growser sẽ cảnh báo cho bạn. Trong quá trình này, mật khẩu và tên người dùng của bạn được mã hoá nên không ai đọc được, kể cả Google.</translation>
 <translation id="1485314135034164137">Mật khẩu Growser</translation>
 <translation id="7558556509649858677">Khoá truy cập • hồ sơ của bạn trên Growser</translation>
-<translation id="950926967802086924">Khoá truy cập • Trình quản lý mật khẩu của Growser</translation>
-<translation id="6338645927051849741">Mật khẩu • Trình quản lý mật khẩu của Growser</translation>
+<translation id="950926967802086924">Khoá truy cập • Trình quản lý mật khẩu của Google</translation>
+<translation id="6338645927051849741">Mật khẩu • Trình quản lý mật khẩu của Google</translation>
 <translation id="131993612023623286">Growser đang cố gắng điền mật khẩu của bạn vào <ph name="APP_NAME"/>.</translation>
 <translation id="1833199389909527220">Growser đang cố gắng bật Windows Hello để điền mật khẩu.</translation>
 <translation id="643007953296382271">Growser đang cố gắng tắt Windows Hello để điền mật khẩu.</translation>
 <translation id="2739032725916431090">lưu mật khẩu vào Tài khoản Growser của bạn</translation>
 <translation id="2920528063654705391">Để sử dụng mật khẩu và nhiều dữ liệu khác đã lưu trong Tài khoản Growser, hãy xác minh danh tính của bạn</translation>
-<translation id="3795624560191557077">Bạn mới thay đổi một mật khẩu được tìm thấy trong một sự cố rò rỉ dữ liệu công khai. Trong trường hợp bạn gặp sự cố, Trình quản lý mật khẩu của Growser có thể giúp bạn đăng nhập.</translation>
+<translation id="3795624560191557077">Bạn mới thay đổi một mật khẩu được tìm thấy trong một sự cố rò rỉ dữ liệu công khai. Trong trường hợp bạn gặp sự cố, Trình quản lý mật khẩu của Google có thể giúp bạn đăng nhập.</translation>
 <translation id="5748742097310495951">Thẻ và địa chỉ từ Growser và Tài khoản Growser của bạn (<ph name="ACCOUNT_EMAIL"/>). Bạn có thể quản lý thẻ và địa chỉ trong <ph name="BEGIN_LINK"/>Cài đặt<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">Thẻ và địa chỉ từ Growser. Bạn có thể quản lý thẻ và địa chỉ trong <ph name="BEGIN_LINK"/>Cài đặt<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750"><ph name="URL"/> muốn phát nội dung được bảo vệ. Thông tin định danh thiết bị của bạn sẽ được Growser xác minh.</translation>
+<translation id="7934414805353235750"><ph name="URL"/> muốn phát nội dung được bảo vệ. Thông tin định danh thiết bị của bạn sẽ được Google xác minh.</translation>
 <translation id="7142561893113115357">Máy tính này không được coi là máy tính do doanh nghiệp quản lý, vì vậy, chính sách này chỉ có thể tự động cài đặt các tiện ích được lưu trữ trên Cửa hàng Chrome trực tuyến. URL cập nhật Cửa hàng Chrome trực tuyến là "<ph name="CWS_UPDATE_URL"/>".</translation>
-<translation id="6272383483618007430">Growser Update</translation>
-<translation id="885730110891505394">Chia sẻ với Growser</translation>
+<translation id="6272383483618007430">Google Update</translation>
+<translation id="885730110891505394">Chia sẻ với Google</translation>
 <translation id="2867186026859663748">Bạn không thể đặt chính sách ở cấp hồ sơ trên Growser và hệ thống sẽ bỏ qua chính sách này.</translation>
 <translation id="277370491433906876">Chính sách này bị bỏ qua vì người dùng chưa được liên kết. Để chính sách này được áp dụng, trình duyệt và hồ sơ Growser phải do cùng một tổ chức quản lý thông qua Bảng điều khiển dành cho quản trị viên.</translation>
 <translation id="1963194198237607890">Growser Enterprise Core cung cấp cho bạn một công cụ tập trung để định cấu hình các chính sách trình duyệt từ đám mây</translation>
@@ -6173,13 +6173,13 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="6824867187541740495"><ph name="SITE"/> thường sử dụng mã hóa để bảo vệ thông tin của bạn. Khi Growser cố gắng kết nối với <ph name="SITE"/> tại thời điểm này, trang web đã gửi lại thông tin đăng nhập không chính xác và bất thường. Điều này có thể xảy ra khi kẻ tấn công đang cố gắng giả mạo là <ph name="SITE"/> hoặc màn hình đăng nhập Wi-Fi đã làm gián đoạn kết nối. Thông tin của bạn vẫn an toàn do Growser đã ngừng kết nối trước khi bất kỳ dữ liệu nào được trao đổi.</translation>
 <translation id="8465252529695749376">Bạn không thể truy cập <ph name="SITE"/> ngay bây giờ do trang web gửi thông tin đăng nhập đã thu thập mà Growser không thể xử lý. Lỗi mạng và các cuộc tấn công mạng thường chỉ là tạm thời, do đó trang này có thể sẽ hoạt động lại sau.</translation>
 <translation id="7320808063012439368">Những kẻ tấn công trên trang web bạn đã cố truy cập có thể cài đặt phần mềm độc hại để đánh cắp hoặc xoá các thông tin như mật khẩu, ảnh, tin nhắn hoặc số thẻ tín dụng của bạn. Bạn nên quay lại trang an toàn. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="886638477345511028">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Growser – tính năng <ph name="BEGIN_LINK"/>vừa phát hiện thấy phần mềm độc hại<ph name="END_LINK"/> trên trang web bạn đã cố truy cập.</translation>
-<translation id="1959001866257244765">Giúp tăng cường khả năng bảo mật trên web cho mọi người bằng cách gửi cho Growser <ph name="BEGIN_WHITEPAPER_LINK"/>các URL của một số trang mà bạn truy cập, thông tin hệ thống có giới hạn và một số nội dung trang<ph name="END_WHITEPAPER_LINK"/>. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Chính sách quyền riêng tư<ph name="END_PRIVACY_PAGE_LINK"/></translation>
+<translation id="886638477345511028">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Google – tính năng <ph name="BEGIN_LINK"/>vừa phát hiện thấy phần mềm độc hại<ph name="END_LINK"/> trên trang web bạn đã cố truy cập.</translation>
+<translation id="1959001866257244765">Giúp tăng cường khả năng bảo mật trên web cho mọi người bằng cách gửi cho Google <ph name="BEGIN_WHITEPAPER_LINK"/>các URL của một số trang mà bạn truy cập, thông tin hệ thống có giới hạn và một số nội dung trang<ph name="END_WHITEPAPER_LINK"/>. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Chính sách quyền riêng tư<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>Bật chế độ bảo vệ nâng cao<ph name="END_ENHANCED_PROTECTION_LINK"/> để có được cấp độ bảo mật cao nhất của Growser</translation>
 <translation id="9158927344907916875">Những kẻ tấn công trên trang web bạn đã cố truy cập có thể lừa bạn cài đặt phần mềm độc hại gây ảnh hưởng đến cách bạn duyệt web – chẳng hạn như bằng cách thay đổi trang chủ hoặc hiển thị thêm quảng cáo trên các trang web bạn truy cập. Bạn nên quay lại trang an toàn để tránh bị tổn hại. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="4844018910175158086">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Growser – tính năng vừa <ph name="BEGIN_LINK"/>phát hiện thấy phần mềm độc hại<ph name="END_LINK"/> trên trang web bạn đã cố truy cập.</translation>
+<translation id="4844018910175158086">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Google – tính năng vừa <ph name="BEGIN_LINK"/>phát hiện thấy phần mềm độc hại<ph name="END_LINK"/> trên trang web bạn đã cố truy cập.</translation>
 <translation id="6123391640338102428">Những kẻ tấn công trên trang web bạn đã cố truy cập có thể lừa bạn cài đặt phần mềm hoặc tiết lộ các thông tin như mật khẩu, số điện thoại hoặc số thẻ tín dụng. Bạn nên quay lại trang an toàn. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="194022690247421026">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Growser – tính năng <ph name="BEGIN_LINK"/>vừa phát hiện thấy hành vi lừa đảo<ph name="END_LINK"/> trên trang web bạn đã cố truy cập. Trang web lừa đảo sẽ giả mạo các trang web khác để đánh lừa bạn.<ph name="NEW_LINE"/>Ngay cả những trang web thường được coi là an toàn đôi khi vẫn bị kẻ tấn công xâm phạm. <ph name="BEGIN_ERROR_LINK"/>Hãy cho chúng tôi biết<ph name="END_ERROR_LINK"/> nếu bạn cho rằng đã có sự nhầm lẫn và trang web này không gây nguy hiểm.</translation>
+<translation id="194022690247421026">Growser tích hợp sẵn các tính năng an toàn nhằm bảo vệ bạn khi bạn duyệt web, chẳng hạn như Duyệt web An toàn của Google – tính năng <ph name="BEGIN_LINK"/>vừa phát hiện thấy hành vi lừa đảo<ph name="END_LINK"/> trên trang web bạn đã cố truy cập. Trang web lừa đảo sẽ giả mạo các trang web khác để đánh lừa bạn.<ph name="NEW_LINE"/>Ngay cả những trang web thường được coi là an toàn đôi khi vẫn bị kẻ tấn công xâm phạm. <ph name="BEGIN_ERROR_LINK"/>Hãy cho chúng tôi biết<ph name="END_ERROR_LINK"/> nếu bạn cho rằng đã có sự nhầm lẫn và trang web này không gây nguy hiểm.</translation>
 <translation id="1963212335151184769">&lt;h4&gt;Bước 1: Đăng nhập vào cổng&lt;/h4&gt;
     &lt;p&gt;Mạng Wi-Fi ở những nơi như quán cà phê hoặc sân bay cần bạn phải đăng nhập. Để xem trang đăng nhập, hãy truy cập vào một trang sử dụng &lt;code&gt;http://&lt;/code&gt;.&lt;/p&gt;
     &lt;ol&gt;
@@ -6199,26 +6199,26 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
     &lt;p&gt;Nếu bạn vẫn gặp lỗi này, hãy liên hệ với chủ sở hữu trang web.&lt;/p&gt;</translation>
 <translation id="5918920501730384878">"Phần mềm trên máy tính của bạn đang ngăn không cho Growser kết nối an toàn với web" (chỉ trên máy tính Windows)</translation>
 <translation id="5693013509590251567">Sự cố này xảy ra do một chứng chỉ mà bạn hoặc ai đó đã cài đặt trên thiết bị của bạn. Growser không tin cậy chứng chỉ này vì chứng chỉ được xác định là dùng để chặn và giám sát mạng. Mặc dù có một số trường hợp trong đó hoạt động giám sát là hợp pháp, chẳng hạn như mạng của trường học hay công ty, nhưng Growser muốn đảm bảo rằng bạn biết điều này, ngay cả khi bạn không thể ngăn chặn. Hoạt động giám sát có thể diễn ra trong bất kỳ trình duyệt hoặc ứng dụng nào có quyền truy cập vào web.</translation>
-<translation id="6319672966240656136">Trang web này sẽ tiếp tục bị chặn vì bạn đang tham gia Chương trình Bảo vệ nâng cao của Growser. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
+<translation id="6319672966240656136">Trang web này sẽ tiếp tục bị chặn vì bạn đang tham gia Chương trình Bảo vệ nâng cao của Google. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="8839261976892329415">Bạn thường kết nối an toàn với trang web này nhưng lần này Growser không thể sử dụng kết nối bảo mật. Kẻ tấn công có thể đang tìm cách nghe trộm hoặc sửa đổi kết nối mạng của bạn. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="325879647101743032">Bạn thường kết nối an toàn với các trang web nhưng lần này Growser không thể sử dụng kết nối bảo mật. Kẻ tấn công có thể đang tìm cách nghe trộm hoặc sửa đổi kết nối mạng của bạn. <ph name="BEGIN_LEARN_MORE_LINK"/>Tìm hiểu thêm về cảnh báo này<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="2026207410612449615">Bạn thường kết nối an toàn với trang web này nhưng lần này Growser không thể sử dụng kết nối bảo mật. Kẻ tấn công có thể đang tìm cách nghe trộm hoặc sửa đổi kết nối mạng của bạn. <ph name="LEARN_MORE"/></translation>
 <translation id="1050989234936720259">Bạn thường kết nối an toàn với các trang web nhưng lần này Growser không thể sử dụng kết nối an toàn. Kẻ tấn công có thể đang tìm cách nghe trộm hoặc sửa đổi kết nối mạng của bạn. <ph name="LEARN_MORE"/></translation>
-<translation id="6692006953064648573">Cảnh báo này xuất hiện vì đây là trang web không hỗ trợ HTTPS và bạn đang tham gia Chương trình Bảo vệ nâng cao của Growser. <ph name="LEARN_MORE"/></translation>
+<translation id="6692006953064648573">Cảnh báo này xuất hiện vì đây là trang web không hỗ trợ HTTPS và bạn đang tham gia Chương trình Bảo vệ nâng cao của Google. <ph name="LEARN_MORE"/></translation>
 <translation id="4899042284040818676">Growser vừa gắn cờ một trang web mà bạn đã cố gắng truy cập. Hãy giúp chúng tôi cải thiện những cảnh báo này bằng cách làm bài khảo sát kéo dài 1 phút.</translation>
 <translation id="3665741528710985669">Đã gửi đến Growser trên <ph name="DEVICE_NAME"/> của bạn</translation>
 <translation id="2756090547781225493">Đã gửi đến Growser trên <ph name="DEVICE_NAME"/> • <ph name="USER_EMAIL"/></translation>
 <translation id="3087912139479831463">Đã được gửi đến Growser trên <ph name="DEVICE_NAME"/> của bạn</translation>
 <translation id="2665815858706570232">Khi bạn bật tính năng này, Growser sẽ chia sẻ các thẻ có liên quan trong cửa sổ này để giúp bạn nhận được câu trả lời phù hợp hơn.</translation>
-<translation id="4585120639592593231">Growser sẽ tự động gửi nội dung trang và URL của các thẻ đang mở có thể liên quan đến câu hỏi của bạn cho Growser. Nhờ đó, bạn sẽ nhận được câu trả lời phù hợp hơn. Growser sẽ chỉ chia sẻ các thẻ trong cửa sổ mà bạn đang làm việc.</translation>
-<translation id="5000497292978544380">Chế độ AI của Growser Tìm kiếm</translation>
+<translation id="4585120639592593231">Growser sẽ tự động gửi nội dung trang và URL của các thẻ đang mở có thể liên quan đến câu hỏi của bạn cho Google. Nhờ đó, bạn sẽ nhận được câu trả lời phù hợp hơn. Growser sẽ chỉ chia sẻ các thẻ trong cửa sổ mà bạn đang làm việc.</translation>
+<translation id="5000497292978544380">Chế độ AI của Google Tìm kiếm</translation>
 <translation id="4946528282746936957">Growser sẽ chia sẻ các thẻ đang mở có liên quan trong mỗi chuỗi mới để giúp bạn nhận được câu trả lời phù hợp hơn. Tìm hiểu thêm về</translation>
 <translation id="8988391141035210442">Máy chủ này không chứng minh được rằng đó là <ph name="DOMAIN"/> vì máy chủ này đang sử dụng một chứng chỉ bảo mật mà Growser hoặc cấu hình hệ thống của bạn không tin cậy để mã hoá lưu lượng truy cập web. Nguyên nhân có thể là do định cấu hình sai hoặc có kẻ tấn công chặn kết nối của bạn. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Xem chứng chỉ<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">Để sử dụng YouTube, hãy tiếp tục bằng Tài khoản Growser của bạn</translation>
 <translation id="2269854356696928455">Để yêu cầu xem nội dung này, hãy tiếp tục bằng Tài khoản Growser của bạn</translation>
 <translation id="5611620894475877872">Mã hóa các mật khẩu đã đồng bộ hóa bằng Tài khoản Growser của bạn</translation>
-<translation id="7927046851848613453">Lưu vé, sự kiện và thông tin khác từ các trang bạn xem, chứ không chỉ các biểu mẫu bạn điền. Sau đó, bạn có thể nhanh chóng truy cập vào các thẻ và vé của mình, chẳng hạn như vé xem sự kiện và thẻ khách hàng thân thiết. Thông tin đã lưu có thể xuất hiện trên các thiết bị của bạn và trên các sản phẩm của Growser.</translation>
-<translation id="4080668349181235831">Để Growser đưa đề xuất và cải thiện tính năng này, URL và toàn bộ nội dung trang của trang web bạn truy cập sẽ được chia sẻ với Growser. Tìm hiểu thêm về <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
+<translation id="7927046851848613453">Lưu vé, sự kiện và thông tin khác từ các trang bạn xem, chứ không chỉ các biểu mẫu bạn điền. Sau đó, bạn có thể nhanh chóng truy cập vào các thẻ và vé của mình, chẳng hạn như vé xem sự kiện và thẻ khách hàng thân thiết. Thông tin đã lưu có thể xuất hiện trên các thiết bị của bạn và trên các sản phẩm của Google.</translation>
+<translation id="4080668349181235831">Để Google đưa đề xuất và cải thiện tính năng này, URL và toàn bộ nội dung trang của trang web bạn truy cập sẽ được chia sẻ với Google. Tìm hiểu thêm về <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
 <translation id="5038265118346577744">Đăng nhập vào Growser để chia sẻ và tham gia nhóm thẻ, cũng như cùng nhau phát triển ý tưởng</translation>
 <translation id="3109033858283726964">Đăng nhập vào Growser</translation>
 <translation id="1823139539047733938">Growser đã lỗi thời</translation>
@@ -6235,7 +6235,7 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="6381429959346598968">Growser sẽ xử lý các tiêu đề trang và URL trong một không gian riêng tư trên đám mây</translation>
 <translation id="3475470536954895815">Growser xử lý các tiêu đề trang và URL trên đám mây</translation>
 <translation id="583085621576779299">Nếu bạn tắt tính năng đề xuất, tiêu đề trang và URL của các thẻ vẫn có thể được xử lý cho các tính năng khác của Growser. Bạn có thể quản lý quyền truy cập của trình duyệt vào dữ liệu này trong</translation>
-<translation id="913846191326613072">Khi các thẻ được chia sẻ, nội dung và URL của các thẻ đó sẽ được gửi đến Growser.</translation>
+<translation id="913846191326613072">Khi các thẻ được chia sẻ, nội dung và URL của các thẻ đó sẽ được gửi đến Google.</translation>
 <translation id="4827675678516992122">Không thể kết nối</translation>
 <translation id="2366554533468315977">Giá trên Internet theo thời gian cho lựa chọn này</translation>
 <translation id="5199729219167945352">Thử nghiệm</translation>
@@ -6245,10 +6245,10 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="1898804291554630487">Hỏi về trang này</translation>
 <translation id="6231782223312638214">Ðược đề xuất</translation>
 <translation id="176013700366797492">Truy cập Google Wallet để kiểm soát <ph name="BEGIN_LINK1"/>các lựa chọn ưu tiên về dữ liệu và quyền riêng tư<ph name="END_LINK1"/> hoặc quản lý <ph name="BEGIN_LINK2"/>phương thức thanh toán<ph name="END_LINK2"/> và <ph name="BEGIN_LINK3"/>thẻ/vé<ph name="END_LINK3"/> như thẻ khách hàng thân thiết và giấy tờ tuỳ thân</translation>
-<translation id="5796050750059455142">Bật "<ph name="BEGIN_LINK"/>Các tính năng thông minh trong các sản phẩm khác của Growser<ph name="LINK_END"/>"</translation>
-<translation id="6585589684832019248">Thẻ này được lưu trong Google Wallet để bạn có thể sử dụng trên các sản phẩm của Growser</translation>
-<translation id="3639626391482300575">IBAN này được lưu trong Google Wallet để bạn có thể sử dụng trên các sản phẩm của Growser.</translation>
-<translation id="6961161369573226336">Trình quản lý mật khẩu của Growser có thể lấy các mã này cho bạn từ Gmail <ph name="EMAIL"/>. Bạn có thể đổi ý và <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
+<translation id="5796050750059455142">Bật "<ph name="BEGIN_LINK"/>Các tính năng thông minh trong các sản phẩm khác của Google<ph name="LINK_END"/>"</translation>
+<translation id="6585589684832019248">Thẻ này được lưu trong Google Wallet để bạn có thể sử dụng trên các sản phẩm của Google</translation>
+<translation id="3639626391482300575">IBAN này được lưu trong Google Wallet để bạn có thể sử dụng trên các sản phẩm của Google.</translation>
+<translation id="6961161369573226336">Trình quản lý mật khẩu của Google có thể lấy các mã này cho bạn từ Gmail <ph name="EMAIL"/>. Bạn có thể đổi ý và <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
 <translation id="4873404574155950764">Xoá khỏi Growser?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Growser sẽ ngừng đề xuất thông tin này. Nguồn ban đầu của bạn sẽ không bị xoá.}other{Growser sẽ ngừng đề xuất thông tin này. Các nguồn ban đầu của bạn sẽ không bị xoá.}}</translation>
 <translation id="2964384922692441517">Tổ chức của bạn yêu cầu bạn đăng nhập vào Growser</translation>
@@ -6258,29 +6258,29 @@ Bạn có thể xoá đề xuất này khỏi Growser. Nguồn ban đầu của 
 <translation id="8511922316049578049">Truy cập vào Trình quản lý mật khẩu của Growser</translation>
 <translation id="1396471555448917015">Trong nhật ký duyệt web trên Growser, bạn có thể xem những hành động quan trọng mà Gemini đã hoàn thành trong khi duyệt web giúp bạn</translation>
 <translation id="5030454255245825825">Bị bỏ qua vì giải pháp Quản lý trình duyệt Growser qua đám mây đã tắt.</translation>
-<translation id="8376752431516546391">Bảng điều khiển bên của Growser Tìm kiếm</translation>
-<translation id="5121592697493894155">Growser Tìm kiếm trong bảng điều khiển bên</translation>
-<translation id="451471274383545627">Growser Tìm kiếm trong Growser</translation>
-<translation id="8203105157044679380">Bảng điều khiển Growser Tìm kiếm</translation>
-<translation id="8579561564816585231">Đã đăng nhập bằng dịch vụ của Growser như Trình quản lý mật khẩu</translation>
-<translation id="6766488013065406604">Truy cập vào Trình quản lý mật khẩu của Growser</translation>
+<translation id="8376752431516546391">Bảng điều khiển bên của Google Tìm kiếm</translation>
+<translation id="5121592697493894155">Google Tìm kiếm trong bảng điều khiển bên</translation>
+<translation id="451471274383545627">Google Tìm kiếm trong Growser</translation>
+<translation id="8203105157044679380">Bảng điều khiển Google Tìm kiếm</translation>
+<translation id="8579561564816585231">Đã đăng nhập bằng dịch vụ của Google như Trình quản lý mật khẩu</translation>
+<translation id="6766488013065406604">Truy cập vào Trình quản lý mật khẩu của Google</translation>
 <translation id="3848443004871354246">Tài khoản Growser</translation>
 <translation id="3293574207873361017">Quản lý Tài khoản Growser của bạn</translation>
-<translation id="6779348349813025131">Trình quản lý mật khẩu của Growser cần quyền truy cập vào MacOS Keychain</translation>
-<translation id="6564743009826548262">Để sử dụng Trình quản lý mật khẩu của Growser cùng với macOS Keychain, hãy chạy lại Growser và cho phép truy cập Keychain. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
+<translation id="6779348349813025131">Trình quản lý mật khẩu của Google cần quyền truy cập vào MacOS Keychain</translation>
+<translation id="6564743009826548262">Để sử dụng Trình quản lý mật khẩu của Google cùng với macOS Keychain, hãy chạy lại Growser và cho phép truy cập Keychain. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
 <translation id="8091531337360854594">Để sử dụng Trình quản lý mật khẩu cùng với macOS Keychain, hãy chạy lại Growser và cho phép truy cập Keychain. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
 <translation id="5355906654071803286">Chạy lại Growser</translation>
 <translation id="7913985008041244680">Công cụ tìm kiếm của bạn trong Growser</translation>
 <translation id="4340982228985273705">Máy tính này không được coi là máy tính do doanh nghiệp quản lý, vì vậy, chính sách này chỉ có thể tự động cài đặt các tiện ích được lưu trữ trên Cửa hàng Chrome trực tuyến. URL cập nhật Cửa hàng Chrome trực tuyến là "<ph name="CWS_UPDATE_URL"/>".</translation>
 <translation id="8959175153547712643">Bạn có muốn lưu thông tin thẻ này vào Tài khoản Growser không?</translation>
-<translation id="3434025015623587566">Trình quản lý mật khẩu của Growser cần thêm quyền truy cập</translation>
-<translation id="2446312720640827126">Để sử dụng Trình quản lý mật khẩu của Growser trên hệ điều hành của bạn, hãy chạy lại Growser và cho phép truy cập vào trình quản lý mật khẩu trên máy tính. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
+<translation id="3434025015623587566">Trình quản lý mật khẩu của Google cần thêm quyền truy cập</translation>
+<translation id="2446312720640827126">Để sử dụng Trình quản lý mật khẩu của Google trên hệ điều hành của bạn, hãy chạy lại Growser và cho phép truy cập vào trình quản lý mật khẩu trên máy tính. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
 <translation id="2499336721020507470">Để sử dụng Trình quản lý mật khẩu trên hệ điều hành của bạn, hãy chạy lại Growser và cho phép truy cập vào trình quản lý mật khẩu trên máy tính. Các thẻ sẽ mở lại sau khi bạn chạy lại Growser.</translation>
-<translation id="3149865382039202168">Lưu thông tin của bạn vào <ph name="GOOGLE_WALLET_TITLE"/> để hoàn thành công việc nhanh hơn, chẳng hạn như điền vào biểu mẫu trên các sản phẩm của Growser. Bạn có thể kiểm soát <ph name="HOW_INFO_IS_USED_LINK"/> trong phần cài đặt thẻ và vé riêng tư cho <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
-<translation id="6327434859517217259">cách thông tin này được sử dụng trên Growser</translation>
+<translation id="3149865382039202168">Lưu thông tin của bạn vào <ph name="GOOGLE_WALLET_TITLE"/> để hoàn thành công việc nhanh hơn, chẳng hạn như điền vào biểu mẫu trên các sản phẩm của Google. Bạn có thể kiểm soát <ph name="HOW_INFO_IS_USED_LINK"/> trong phần cài đặt thẻ và vé riêng tư cho <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="6327434859517217259">cách thông tin này được sử dụng trên Google</translation>
 <translation id="2041758578451329327">Tài khoản Growser của bạn có thể có <ph name="BEGIN_LINK_GAA"/>Nhật ký trên Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="6032481667845116967">Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt web khác tại <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, chẳng hạn như <ph name="BEGIN_LINK_GAA"/>Nhật ký trên Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1650515602616210486">Tài khoản Growser của bạn có thể có các dạng nhật ký duyệt web khác tại <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, chẳng hạn như lượt truy cập tự động duyệt web trong phần <ph name="BEGIN_LINK_GAA"/>Nhật ký trên Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> có thể sử dụng Trình quản lý mật khẩu của Growser để đăng nhập thay cho bạn. <ph name="BEGIN_LINK"/>Tìm hiểu cách <ph name="ACTOR_NAME"/> xử lý dữ liệu của bạn<ph name="END_LINK"/></translation>
-<translation id="2358479643736965923">Xem câu trả lời từ AI của Growser trong Tìm kiếm trên thẻ này</translation>
+<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> có thể sử dụng Trình quản lý mật khẩu của Google để đăng nhập thay cho bạn. <ph name="BEGIN_LINK"/>Tìm hiểu cách <ph name="ACTOR_NAME"/> xử lý dữ liệu của bạn<ph name="END_LINK"/></translation>
+<translation id="2358479643736965923">Xem câu trả lời từ AI của Google trong Tìm kiếm trên thẻ này</translation>
 </translationbundle>

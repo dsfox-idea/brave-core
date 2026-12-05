@@ -85,7 +85,7 @@
 <translation id="1143142264369994168">Podpisnik potrdila</translation>
 <translation id="1149617035358809955">preveriti, ali ste to res vi, da bo lahko vnesel podatke za plačilo</translation>
 <translation id="1150979032973867961">Strežniku ni uspelo dokazati, da je <ph name="DOMAIN"/>; operacijski sistem vašega računalnika ne zaupa njegovemu varnostnemu potrdilu. Razlog za to je lahko napačna konfiguracija ali napadalčevo prestrezanje povezave.</translation>
-<translation id="1151858212483238980">Kartice, shranjene v Growser Denarnici, lahko samodejno izpolnite</translation>
+<translation id="1151858212483238980">Kartice, shranjene v Google Denarnici, lahko samodejno izpolnite</translation>
 <translation id="1151972924205500581">Potrebno je geslo</translation>
 <translation id="1156303062776767266">Ogledujete si lokalno datoteko ali datoteko v skupni rabi</translation>
 <translation id="1158211211994409885">Spletno mesto <ph name="HOST_NAME"/> je nepričakovano prekinilo povezavo.</translation>
@@ -122,7 +122,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1201402288615127009">Naprej</translation>
 <translation id="1201895884277373915">Več s tega mesta</translation>
 <translation id="1204184165594298176">{0,plural, =1{Kopiranje datoteke je blokirano}one{Kopiranje <ph name="FILE_COUNT"/> datoteke je blokirano}two{Kopiranje <ph name="FILE_COUNT"/> datotek je blokirano}few{Kopiranje <ph name="FILE_COUNT"/> datotek je blokirano}other{Kopiranje <ph name="FILE_COUNT"/> datotek je blokirano}}</translation>
-<translation id="1205344127823614428">Kartice, shranjene v Growser Denarnici, lahko samodejno izpolnite.</translation>
+<translation id="1205344127823614428">Kartice, shranjene v Google Denarnici, lahko samodejno izpolnite.</translation>
 <translation id="1206967143813997005">Neveljaven prvotni podpis</translation>
 <translation id="1209206284964581585">Zaenkrat skrij</translation>
 <translation id="121201262018556460">Poskusili ste dostopati do domene <ph name="DOMAIN"/>, vendar ima strežnik potrdilo s šibkim ključem. Napadalec je morda dešifriral zasebni ključ in strežnik morda ni tisti, ki ste ga pričakovali (morda komunicirate z napadalcem).</translation>
@@ -194,7 +194,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1323433172918577554">Pokaži več</translation>
 <translation id="1326962902431997202">Prečrtano</translation>
 <translation id="1330449323196174374">Prepogibanje v obliki okna z leve</translation>
-<translation id="1330952240988133220">Varno shranite številko za pritožbo v Growser Denarnico</translation>
+<translation id="1330952240988133220">Varno shranite številko za pritožbo v Google Denarnico</translation>
 <translation id="133173645041092770">Zapiranje spletnega mesta</translation>
 <translation id="4274264486214599895">Igranje igre Dino za Growser</translation>
 <translation id="1333989956347591814">Vaša dejavnost <ph name="BEGIN_EMPHASIS"/>je morda še vedno vidna<ph name="END_EMPHASIS"/>:
@@ -236,7 +236,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1392813880755413602">Predstavitev OpenDocument</translation>
 <translation id="139305205187523129">Spletno mesto <ph name="HOST_NAME"/> ni poslalo nobenih podatkov.</translation>
 <translation id="3057197202055415269">Napadalci vas lahko na spletnem mestu, ki ste ga poskušali obiskati, zavedejo, da namestite programsko opremo ali razkrijete stvari, kot so gesla, telefonske številke ali številke kreditnih kartic. Growser močno priporoča, da se vrnete na varno. <ph name="BEGIN_LEARN_MORE_LINK"/>Več o tem opozorilu<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="1397342126322860141">Varno dodajte osebno izkaznico v Growser Denarnico</translation>
+<translation id="1397342126322860141">Varno dodajte osebno izkaznico v Google Denarnico</translation>
 <translation id="1398743098754840707">Tukaj dodana spletna mesta ne bodo upoštevana pri odgovorih, tudi če je zavihek odprt. Če se spletno mesto, ki ga dodate, trenutno uporablja v niti, lahko traja do 30 minut, da se nit neha sklicevati nanj.</translation>
 <translation id="1403359480263156644">Ime imetnika kartice je posodobljeno</translation>
 <translation id="1405567553485452995">Svetlo zelena</translation>
@@ -250,7 +250,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1410306713026702438"><ph name="SUGGESTION_TITLE"/>, <ph name="SUGGESTION_DESCRIPTION"/>. <ph name="SUGGESTION_TYPE"/>. <ph name="MATCH_POSITION"/> od <ph name="NUM_MATCHES_IN_GROUP"/> v skupini <ph name="GROUP_HEADER"/>.</translation>
 <translation id="5488251800208457874">Drugi, ki uporabljajo to napravo, ne bodo videli vaše dejavnosti, zato lahko brskate bolj zasebno. To ne bo spremenilo, kako spletna mesta, ki jih obiščete, in storitve, ki jih uporabljajo, vključno z Googlom, zbirajo podatke. Prenosi, zaznamki in elementi na bralnem seznamu bodo shranjeni.</translation>
 <translation id="1410941016594047814">Kuverta za vabilo</translation>
-<translation id="1413235258620101697">Koda CVC te kartice bo šifrirana in shranjena v Growser Denarnici zaradi hitrejšega zaključka nakupa</translation>
+<translation id="1413235258620101697">Koda CVC te kartice bo šifrirana in shranjena v Google Denarnici zaradi hitrejšega zaključka nakupa</translation>
 <translation id="1413809658975081374">Napaka zasebnosti</translation>
 <translation id="5305237486453576422">Gumb za upravljanje prenosov v Chromu, aktivirajte, če želite upravljati datoteke, ki ste jih prenesli v Chromu</translation>
 <translation id="1580876941880939337">Za to plačilo bo morda uporabljeno shranjeno plačilno sredstvo za samodejno plačevanje. Če želite izklopiti e-denarnice v Chromu, odprite <ph name="BEGIN_LINK1"/>nastavitve plačil<ph name="END_LINK1"/>.</translation>
@@ -277,7 +277,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1445896388055045436">Pri zaključku nakupa prikažite razpoložljive ugodnosti in nagrade kartice. Veljajo pogoji izdajatelja.</translation>
 <translation id="1447067628680007684">(x86_64)</translation>
 <translation id="1448166547804028941">Ključev »<ph name="DATA_CONTROLS_FIRST_KEY_SET"/>« ni mogoče nastaviti v istem slovarju kot tipke »<ph name="DATA_CONTROLS_SECOND_KEY_SET"/>«.</translation>
-<translation id="1449251255954293933">Shranite kontrolno številko v Growser Denarnico</translation>
+<translation id="1449251255954293933">Shranite kontrolno številko v Google Denarnico</translation>
 <translation id="1455413310270022028">Radirka</translation>
 <translation id="1456749217800922313">Koda za preverjanje</translation>
 <translation id="1457992721081300557">{NUM_REVIEWS,plural, =0{Ogled 0 mnenj}=1{Ogled 1 mnenja}one{Ogled # mnenja}two{Ogled # mnenj}few{Ogled # mnenj}other{Ogled # mnenj}}</translation>
@@ -442,7 +442,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="173080396488393970">Ta vrsta kartice ni podprta</translation>
 <translation id="1731563515262205847">ML-DSA-65</translation>
 <translation id="1732445923934584865">Vprašaj raje osebno</translation>
-<translation id="1732796940245838248">Posodobitev številke za pritožbo v Growser Denarnici</translation>
+<translation id="1732796940245838248">Posodobitev številke za pritožbo v Google Denarnici</translation>
 <translation id="1733064249834771892">pisave</translation>
 <translation id="1733762317901693627">Napadalci včasih ogrozijo tudi spletna mesta, ki so običajno varna. <ph name="BEGIN_LINK"/>To spletno mesto, ki ni varno<ph name="END_LINK"/>, obiščite samo, če res razumete tveganja.</translation>
 <translation id="1734864079702812349">Amex</translation>
@@ -491,7 +491,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="18139523105317219">Ime skupine EDI</translation>
 <translation id="1816436748874040213">Lahko zahteva pomikanje in povečavo/pomanjšavo deljenih zavihkov</translation>
 <translation id="1816707915923025275">Vnesite @history, če želite iskati po zgodovini brskanja.</translation>
-<translation id="1816771466809215784">Če želite, da se ime imetnika kartice za to kartico samodejno izpolni ob zaključku nakupa, ga shranite v Growser Denarnici</translation>
+<translation id="1816771466809215784">Če želite, da se ime imetnika kartice za to kartico samodejno izpolni ob zaključku nakupa, ga shranite v Google Denarnici</translation>
 <translation id="8221062743840200789">Vloga: Nasvet za Growser. Oznaka za dostopnost: <ph name="CHROME_TIP"/></translation>
 <translation id="182139138257690338">samodejni prenosi</translation>
 <translation id="1821930232296380041">Neveljavna zahteva ali parametri zahteve</translation>
@@ -499,7 +499,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1823768272150895732">Pisava</translation>
 <translation id="1824402189105105503">Kolut 8</translation>
 <translation id="1826516787628120939">Preverjanje</translation>
-<translation id="1829026591231985685">shranjevanje podatkov v Growser Denarnico v nastavitvah</translation>
+<translation id="1829026591231985685">shranjevanje podatkov v Google Denarnico v nastavitvah</translation>
 <translation id="1832474362231610822">Fotografija je shranjena v OneDrive</translation>
 <translation id="1832730227369924598">Sinhronizacija namizja</translation>
 <translation id="1837606605602726453">Ocena tveganja in kategorije so prezrte, ker je skrbnik razširitev izrecno dovolil ali blokiral.</translation>
@@ -537,7 +537,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1902576642799138955">Obdobje veljavnosti</translation>
 <translation id="1908217026282415406">Uporaba in premikanje kamere</translation>
 <translation id="1908690643053136980">Skrbnik ne dovoli dovoljenja <ph name="PERMISSION"/> za to spletno mesto</translation>
-<translation id="1912750443952232242">Shranite osebno izkaznico v Growser Denarnico</translation>
+<translation id="1912750443952232242">Shranite osebno izkaznico v Google Denarnico</translation>
 <translation id="1913037223029790376">Uporabite kodo CVC te virtualne kartice</translation>
 <translation id="191374271204266022">Kopiraj kot JSON</translation>
 <translation id="1914326953223720820">Storitev razširjanja datotek</translation>
@@ -662,7 +662,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="7981967357122559040">Prezrto, ker je upravljanje v oblaku za brskalnik Growser onemogočeno.</translation>
 <translation id="2122214041802369259">Cena je visoka</translation>
 <translation id="2122719317867821810">Ta pravilnik deluje, kot je predvideno, vendar je nekje drugje nastavljena sporna vrednost, ki jo ta pravilnik preglasi.</translation>
-<translation id="2124081665399116863">Posodobitev vozila v Growser Denarnici</translation>
+<translation id="2124081665399116863">Posodobitev vozila v Google Denarnici</translation>
 <translation id="2126374524350484896">Program za pretvorbo v PDF:</translation>
 <translation id="2127090458081644412">Geslo je shranjeno v tej napravi</translation>
 <translation id="2127747486437921899">Ležeče</translation>
@@ -799,7 +799,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="2322254345061973671">{COUNT,plural, =1{1 okna}one{# okna}two{# oken}few{# oken}other{# oken}}</translation>
 <translation id="8100082401435090746">Samodejno izpolnjevanje te kartice za nakupe v Braveu, ko je shranjena za uporabo z Googlom Pay</translation>
 <translation id="2325722389016720813">Pritisnite puščico gor ali dol za samodokončanje. Vnesite besedilo za samodokončanje.</translation>
-<translation id="2326283484705860548">Zdaj lahko samodejno izpolnite več podatkov iz Growser Denarnice</translation>
+<translation id="2326283484705860548">Zdaj lahko samodejno izpolnite več podatkov iz Google Denarnice</translation>
 <translation id="2326747055382936979">Upravljanje izboljšanega samodejnega izpolnjevanja</translation>
 <translation id="2328651992442742497">Dovoljeno (privzeto)</translation>
 <translation id="2330137317877982892"><ph name="CREDIT_CARD"/>, poteče <ph name="EXPIRATION_DATE_ABBR"/></translation>
@@ -871,7 +871,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
             <ph name="LIST_ITEM"/>Podatkov, vnesenih v obrazce
           <ph name="END_LIST"/></translation>
 <translation id="2448295565072560657">Zunanje naprave, priključene na to napravo, medtem ko ste prijavljeni.</translation>
-<translation id="2450019289047528273">Plačilna sredstva in drugi podatki iz Growser Denarnice</translation>
+<translation id="2450019289047528273">Plačilna sredstva in drugi podatki iz Google Denarnice</translation>
 <translation id="2451201933352935301"><ph name="URL"/> želi upravljati okna na vseh zaslonih</translation>
 <translation id="2451607499823206582">Spremljanje</translation>
 <translation id="2452837234288608067">Pri tem vam nismo mogli pomagati. Poskusite znova.</translation>
@@ -914,7 +914,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="2505063700931618106">Podatki o kartici so shranjeni</translation>
 <translation id="2505268675989099013">Zaščita računa</translation>
 <translation id="2508626115198287271"><ph name="BENEFIT_DESCRIPTION"/> (veljajo pogoji)</translation>
-<translation id="251033673027346551">Obiščite Growser Denarnico, če želite upravljati <ph name="BEGIN_LINK"/>nastavitve podatkov in zasebnosti<ph name="END_LINK"/>.</translation>
+<translation id="251033673027346551">Obiščite Google Denarnico, če želite upravljati <ph name="BEGIN_LINK"/>nastavitve podatkov in zasebnosti<ph name="END_LINK"/>.</translation>
 <translation id="2512101340618156538">Ni dovoljeno (privzeto)</translation>
 <translation id="3233967599412104589">Gumb za nastavite Chroma kot privzeti brskalnik, pritisnite tipko Enter, če želite nastaviti Growser kot privzeti brskalnik sistema v nastavitvah sistema iOS.</translation>
 <translation id="2515629240566999685">preveriti signal na svojem območju</translation>
@@ -1294,7 +1294,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="3190736958609431397">Prekliči spremljanje</translation>
 <translation id="3194737229810486521"><ph name="URL"/> želi trajno shraniti podatke v vaši napravi</translation>
 <translation id="3194765668709099364">Klarna</translation>
-<translation id="3194768112587954116">Dodajte vozniško dovoljenje v Growser Denarnico</translation>
+<translation id="3194768112587954116">Dodajte vozniško dovoljenje v Google Denarnico</translation>
 <translation id="3195213714973468956"><ph name="PRINTER_NAME"/> v strežniku <ph name="SERVER_NAME"/></translation>
 <translation id="3196374699162453920">Koda rezervacije</translation>
 <translation id="3196902089458890316">Želite vedno deliti ustrezne zavihke za boljše odgovore?</translation>
@@ -1330,7 +1330,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="323585066388831737">Svetlo rdeča</translation>
 <translation id="3235902901585019063">Lokalne datoteke bodo izbrisane dne <ph name="DATE_TIME"/>. Vse pomembne poslovne ali osebne podatke shranite na zunanji napravi.</translation>
 <translation id="3236212803136366317">Ugodnosti kartic</translation>
-<translation id="3237427677128462778">Ni bilo mogoče shraniti v Growser Denarnico</translation>
+<translation id="3237427677128462778">Ni bilo mogoče shraniti v Google Denarnico</translation>
 <translation id="3240683217920639535"><ph name="MANAGE_CHROME_THEMES_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite prilagoditi videz brskalnika.</translation>
 <translation id="3243131902823383230">Prenosnik <ph name="MANUFACTURER"/></translation>
 <translation id="3243650379537999343">Risanje</translation>
@@ -1355,7 +1355,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="7460223968433527020">Skrbnik lahko na daljavo spreminja vaš profil in brskalnik, analizira podatke o brskalniku prek poročanja in izvaja druga potrebna opravila. Dejavnost v tej napravi morda tudi upravljajo zunaj Bravea. <ph name="BEGIN_LINK"/>Več o tem<ph name="END_LINK"/></translation>
 <translation id="3273757719652748628">Shranjevanje številke IBAN je odprto pri polni višini.</translation>
 <translation id="327455571215090823">Pametnejše samodejno izpolnjevanje, ki ostane zasebno</translation>
-<translation id="3280440382387335343">Varno posodobite potni list v Growser Denarnici</translation>
+<translation id="3280440382387335343">Varno posodobite potni list v Google Denarnici</translation>
 <translation id="3281350579597955952">{0,plural, =1{Pravilnik skrbnika ne priporoča odpiranja te datoteke tukaj: <ph name="DESTINATION_NAME"/>.}one{Pravilnik skrbnika ne priporoča odpiranja teh datotek tukaj: <ph name="DESTINATION_NAME"/>.}two{Pravilnik skrbnika ne priporoča odpiranja teh datotek tukaj: <ph name="DESTINATION_NAME"/>.}few{Pravilnik skrbnika ne priporoča odpiranja teh datotek tukaj: <ph name="DESTINATION_NAME"/>.}other{Pravilnik skrbnika ne priporoča odpiranja teh datotek tukaj: <ph name="DESTINATION_NAME"/>.}}</translation>
 <translation id="3282085321714087552">Vaša organizacija, <ph name="ENROLLMENT_DOMAIN"/>, je poslala nekatere podatke, kot so nastavitve ali pravilniki, na ta spletna mesta.</translation>
 <translation id="3286372614333682499">pokončno</translation>
@@ -1407,7 +1407,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="3380864720620200369">ID odjemalca:</translation>
 <translation id="3383566085871012386">Trenutni vrstni red prednosti</translation>
 <translation id="3383713837163550889">Lokalne datoteke bodo izbrisane čez 1 minuto</translation>
-<translation id="33837817515081754">Dodajte številko znanega potnika v Growser Denarnico</translation>
+<translation id="33837817515081754">Dodajte številko znanega potnika v Google Denarnico</translation>
 <translation id="3384522979010096022">Vaša organizacija vam ne dovoli ogleda tega spletnega mesta</translation>
 <translation id="3391030046425686457">Naslov za dostavo</translation>
 <translation id="3391482648489541560">urejanje datotek</translation>
@@ -1430,7 +1430,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="3422472998109090673">Spletno mesto <ph name="HOST_NAME"/> trenutno ni dosegljivo.</translation>
 <translation id="3422794267539320056">Dotaknite se dinozavra ali pritisnite preslednico, če želite igrati</translation>
 <translation id="3423742043356668186">Sistemsko določeno</translation>
-<translation id="3426672782316020729">Posodobitev potnega lista v Growser Denarnici</translation>
+<translation id="3426672782316020729">Posodobitev potnega lista v Google Denarnici</translation>
 <translation id="3427342743765426898">&amp;Uveljavi urejanje</translation>
 <translation id="3006790309890592320">Growser priporoča, da ponastavite geslo, če ste ga uporabljali na drugih spletnih mestih.</translation>
 <translation id="3428151540071562330">Eden ali več URI-jev strežniških predlog pravilnika DnsOverHttpsTemplates je neveljaven in ne bo uporabljen.</translation>
@@ -1481,7 +1481,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="3517264445792388751">Skrbnik je onemogočil datotečni sistem</translation>
 <translation id="3518941727116570328">Obravnava več predmetov</translation>
 <translation id="3519670528214225835">Vprašajte: <ph name="KEYWORD_SUFFIX"/></translation>
-<translation id="3520762308733579540">Dodajte vozilo v Growser Denarnico</translation>
+<translation id="3520762308733579540">Dodajte vozilo v Google Denarnico</translation>
 <translation id="3525130752944427905">10 x 14 palcev</translation>
 <translation id="3525435918300186947">Želite dovoliti upravljanje in reprogramiranje naprav MIDI?</translation>
 <translation id="3527624163937328588">Odstranitev priloge</translation>
@@ -1868,7 +1868,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4140905530744469899">ID profila:</translation>
 <translation id="4142935452406587478">Pladenj 10</translation>
 <translation id="4143568335933115324">Letališče prihoda</translation>
-<translation id="4147897805161313378">Growser Foto</translation>
+<translation id="4147897805161313378">Google Foto</translation>
 <translation id="4148925816941278100">American Express</translation>
 <translation id="4150099059797363385">Kitajska kuverta št. 4</translation>
 <translation id="4152318981910038897">{COUNT,plural, =1{1. stran}one{{COUNT}. stran}two{{COUNT}. stran}few{{COUNT}. stran}other{{COUNT}. stran}}</translation>
@@ -1881,7 +1881,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4159784952369912983">Vijolična</translation>
 <translation id="4165422751765527461">Odpre članek v centru za pomoč na novem zavihku</translation>
 <translation id="4165986682804962316">Nastavitve spletnih mest</translation>
-<translation id="4169189393773057143">Upravljajte kartice zvestobe ali izklopite te predloge v Growser Denarnici</translation>
+<translation id="4169189393773057143">Upravljajte kartice zvestobe ali izklopite te predloge v Google Denarnici</translation>
 <translation id="4169535189173047238">Ne dovoli</translation>
 <translation id="4170851022123611628">Seznam kartic zvestobe je zaprt.</translation>
 <translation id="4171400957073367226">Neveljavni podpis za preverjanje</translation>
@@ -1898,7 +1898,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="9150836098508392713">Gumb za ogled nasvetov za Growser, aktivirajte, če želite izvedeti več o funkcijah Chroma</translation>
 <translation id="4195643157523330669">Odpri v novem zavihku</translation>
 <translation id="4196861286325780578">&amp;Uveljavi premik</translation>
-<translation id="4199131764832701740">Dodajte potni list v Growser Denarnico</translation>
+<translation id="4199131764832701740">Dodajte potni list v Google Denarnico</translation>
 <translation id="4202554117186904723">Kolut 5</translation>
 <translation id="4203769790323223880">Kamera ni dovoljena</translation>
 <translation id="4203896806696719780"><ph name="BEGIN_LINK"/>preveriti požarni zid in konfiguracije protivirusnega programa<ph name="END_LINK"/></translation>
@@ -1919,7 +1919,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4231448684371260244">8 x 13 palcev</translation>
 <translation id="279016548542240532">Plačujte s storitvijo Pix v Googlu Growser brez preklapljanja aplikacij</translation>
 <translation id="4238607350028440048">Pomagaj mi vaditi za razgovor tako, da mi postavljaš vprašanja, kot da si vodja zaposlovanja</translation>
-<translation id="4239215166147486528">Varno shranite vozniško dovoljenje v Growser Denarnico</translation>
+<translation id="4239215166147486528">Varno shranite vozniško dovoljenje v Google Denarnico</translation>
 <translation id="4239799716689808527">Labels</translation>
 <translation id="424063167283213501">Shranite številko rednega potnika</translation>
 <translation id="4241830393007970744">Napadalci vas lahko na spletnem mestu, ki ste ga poskušali obiskati, zavedejo, da namestite programsko opremo ali razkrijete stvari, kot so gesla, telefonske številke ali številke kreditnih kartic.</translation>
@@ -2035,7 +2035,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5221858344642681996">Zaradi varnosti vaša organizacija ne dovoljuje vnovične uporabe gesel v Chromu. Gesla v Chromu so zaradi zaščite zasebnosti uporabnikov šifrirana.</translation>
 <translation id="4409271659088619928">Vaš iskalnik je <ph name="DSE"/>. Oglejte si navodila iskalnika za brisanje zgodovine iskanja, če je na voljo.</translation>
 <translation id="4409556632583862731">Nova nit</translation>
-<translation id="4410614037742891410">Varno posodobite osebno izkaznico v Growser Denarnici</translation>
+<translation id="4410614037742891410">Varno posodobite osebno izkaznico v Google Denarnici</translation>
 <translation id="441152911646545600"><ph name="CLOSE_ISOLATED_WINDOWS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite zapreti vsa trenutno odprta izolirana okna</translation>
 <translation id="4412074349188076601">Ta konfiguracija je označena kot namestljiva, vendar za to arhitekturo ni bila posredovana nobena slika, zato je ni mogoče namestiti.</translation>
 <translation id="4412377069090572315">Kaj menijo drugi</translation>
@@ -2129,7 +2129,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4592951414987517459">Povezava z domeno <ph name="DOMAIN"/> je šifrirana s sodobno šifrirno zbirko.</translation>
 <translation id="4594403342090139922">&amp;Razveljavi izbris</translation>
 <translation id="4598556348158889687">Upravljanje shrambe</translation>
-<translation id="4599572944836204718">Če je kartica shranjena, plačujte hitreje z Googlom Pay. Podatki o kartici so šifrirani v Growser Denarnici.</translation>
+<translation id="4599572944836204718">Če je kartica shranjena, plačujte hitreje z Googlom Pay. Podatki o kartici so šifrirani v Google Denarnici.</translation>
 <translation id="4603727370377253901">Rezervacije letov</translation>
 <translation id="8338928872956435647">Ogled nasvetov za Growser</translation>
 <translation id="460848736049414407">Blokiral skrbnik</translation>
@@ -2138,7 +2138,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4612904677925722054">To spletno mesto morda vsebuje vsebino, neprimerno za otroke. Starš ali skrbnik mora potrditi, da lahko obiščeš to spletno mesto.</translation>
 <translation id="4613873770449493819">URL mora usmerjati na domeno <ph name="GEMINI_ENTERPRISE_PRODUCT_NAME"/>.</translation>
 <translation id="4619564267100705184">Potrditev identitete</translation>
-<translation id="4619669610757527494">Shranite vozniško dovoljenje v Growser Denarnico</translation>
+<translation id="4619669610757527494">Shranite vozniško dovoljenje v Google Denarnico</translation>
 <translation id="4622292761762557753">Vseeno prenesi</translation>
 <translation id="4622647778991854660">Omogočite obvestila v središču za obvestila. Odprite »<ph name="LINK"/>«.</translation>
 <translation id="4623894491222334521">Identifikacijski dokumenti</translation>
@@ -2234,7 +2234,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4766713847338118463">Dvojno spenjanje spodaj</translation>
 <translation id="4768816584204270288">Pri obročnem odplačevanju se izpolni enkratna številka navidezne kartice. Kliknite, če želite kopirati in prilepiti podrobnosti kartice za ta nakup.</translation>
 <translation id="4768864802656530630">Podrobni sistemski dnevniki. <ph name="BEGIN_LINK"/>Več o tem<ph name="END_LINK"/></translation>
-<translation id="4770909831299304090">Posodobitev KTN-ja v Growser Denarnici</translation>
+<translation id="4770909831299304090">Posodobitev KTN-ja v Google Denarnici</translation>
 <translation id="4771973620359291008">Prišlo je do neznane napake.</translation>
 <translation id="4775456404799771098">Datoteko boste trajno izgubili</translation>
 <translation id="477945296921629067">{NUM_POPUPS,plural, =1{Pojavno okno je blokirano}one{# pojavno okno je blokirano}two{# pojavni okni sta blokirani}few{# pojavna okna so blokirana}other{# pojavnih oken je blokiranih}}</translation>
@@ -2252,10 +2252,10 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="4803924862070940586"><ph name="FORMATTED_TOTAL_AMOUNT"/> <ph name="CURRENCY_CODE"/></translation>
 <translation id="4805128460707321168">Varno posodobite osebno izkaznico</translation>
 <translation id="4807098396393229769">Ime na kartici</translation>
-<translation id="4808598252755230865">Varno dodajte številko znanega potnika v Growser Denarnico</translation>
+<translation id="4808598252755230865">Varno dodajte številko znanega potnika v Google Denarnico</translation>
 <translation id="4809079943450490359">Navodila skrbnika naprave:</translation>
 <translation id="4811450222531576619">Preberite več o njenem viru in temi</translation>
-<translation id="4811696127853690432">Varno shranite vozilo v Growser Denarnico</translation>
+<translation id="4811696127853690432">Varno shranite vozilo v Google Denarnico</translation>
 <translation id="4811918461974803225">Logotip Googla Pay in storitve Affirm</translation>
 <translation id="4813512666221746211">Napaka v omrežju</translation>
 <translation id="4814114628197290459">Izbrišite številko IBAN</translation>
@@ -2348,7 +2348,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="495170559598752135">Dejanja</translation>
 <translation id="4953689047182316270">Odzivanje na dogodke funkcij za ljudi s posebnimi potrebami</translation>
 <translation id="2087849210737883918">Zaradi zagotavljanja predlogov in izboljšanja te funkcije se URL in vsebina strani delita z Googlom</translation>
-<translation id="4954891067389874142">Plačujte hitreje, če je kartica shranjena. Podatki o kartici so šifrirani v Growser Denarnici.</translation>
+<translation id="4954891067389874142">Plačujte hitreje, če je kartica shranjena. Podatki o kartici so šifrirani v Google Denarnici.</translation>
 <translation id="2351178841237473727">Gumb za ogled zgodovine uporabe Chroma, aktivirajte za ogled in upravljanje zgodovine brskanja v Chromovih nastavitvah</translation>
 <translation id="4957781475307065660">{DOMAIN_COUNT,plural, =1{in še 1 spletnega mesta}one{in še # spletnega mesta}two{in še # spletnih mest}few{in še # spletnih mest}other{in še # spletnih mest}}</translation>
 <translation id="4958444002117714549">Razširi seznam</translation>
@@ -2401,7 +2401,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5030338702439866405">Izdajatelj</translation>
 <translation id="503069730517007720">Korensko potrdilo za programsko opremo »<ph name="SOFTWARE_NAME"/>« je obvezno, vendar ni nameščeno. Skrbnik za IT lahko za odpravo te težave upošteva navodila za konfiguracijo za programsko opremo »<ph name="SOFTWARE_NAME"/>«. <ph name="FURTHER_EXPLANATION"/></translation>
 <translation id="4823808348311910890"><ph name="ACTOR_NAME"/> lahko uporabi Googlovega upravitelja gesel, da vas prijavi. <ph name="BEGIN_LINK"/>Preberite, kako <ph name="ACTOR_NAME"/> ravna z vašimi podatki<ph name="END_LINK"/></translation>
-<translation id="5034488401832901795">Varno shranite številko znanega potnika v Growser Denarnico</translation>
+<translation id="5034488401832901795">Varno shranite številko znanega potnika v Google Denarnico</translation>
 <translation id="503498442187459473"><ph name="HOST"/> želi uporabiti kamero in mikrofon</translation>
 <translation id="503574301575803523">SRA3</translation>
 <translation id="5039762155821394373">Velikost pisave</translation>
@@ -2412,7 +2412,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5045550434625856497">Nepravilno geslo</translation>
 <translation id="5051254010007014901"><ph name="TOOLBELT_PRECEDING_MATCH_TEXT"/>, pritisnite tabulatorko za več bližnjic za iskanje, ki so na voljo po tem predlogu za iskanje</translation>
 <translation id="5052488928733955073">Težava pri izpolnjevanju podatkov. Preverite povezavo.</translation>
-<translation id="5053116470141135293">Pri zaključku nakupa s to kartico bo vnesena številka navidezne kartice, da bodo vaši dejanski podatki zaščiteni. Upravljajte v Growser Denarnici. <ph name="IDS_AUTOFILL_VIRTUAL_CARD_ENROLLMENT_LEARN_MORE_LINK_LABEL"/></translation>
+<translation id="5053116470141135293">Pri zaključku nakupa s to kartico bo vnesena številka navidezne kartice, da bodo vaši dejanski podatki zaščiteni. Upravljajte v Google Denarnici. <ph name="IDS_AUTOFILL_VIRTUAL_CARD_ENROLLMENT_LEARN_MORE_LINK_LABEL"/></translation>
 <translation id="5056425809654826431">{NUM_FILES,plural, =1{Če želite to datoteko poslati z deljenjem v bližini, sprostite prostor v napravi (<ph name="DISK_SPACE_SIZE"/>).}one{Če želite te datoteke poslati z deljenjem v bližini, sprostite prostor v napravi (<ph name="DISK_SPACE_SIZE"/>).}two{Če želite te datoteke poslati z deljenjem v bližini, sprostite prostor v napravi (<ph name="DISK_SPACE_SIZE"/>).}few{Če želite te datoteke poslati z deljenjem v bližini, sprostite prostor v napravi (<ph name="DISK_SPACE_SIZE"/>).}other{Če želite te datoteke poslati z deljenjem v bližini, sprostite prostor v napravi (<ph name="DISK_SPACE_SIZE"/>).}}</translation>
 <translation id="5056587122125565772">Ustvari sliko</translation>
 <translation id="5056908537436373373">Odpri okno <ph name="WINDOW_INDEX"/> (1 zavihek) v novem oknu</translation>
@@ -2615,7 +2615,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5396631636586785122">Robni šiv na desni</translation>
 <translation id="5396837962335265787"><ph name="ATTRIBUTE_NAME"/>, prej <ph name="OLD_ATTRIBUTE_ATTRIBUTE"/></translation>
 <translation id="5397794290049113714">Vi</translation>
-<translation id="5398461103557553443">Če želite, da se številka IBAN naslednjič izpolni samodejno, jo shranite v Growser Denarnici</translation>
+<translation id="5398461103557553443">Če želite, da se številka IBAN naslednjič izpolni samodejno, jo shranite v Google Denarnici</translation>
 <translation id="5398772614898833570">Oglasi blokirani</translation>
 <translation id="5400836586163650660">Siva</translation>
 <translation id="540949333488055151">Plastic (Colored)</translation>
@@ -2638,7 +2638,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="543656192084990644">Tipala gibanja niso dovoljena</translation>
 <translation id="5441409130426352029"><ph name="ATTRIBUTE_VALUE"/>, prej <ph name="PREVIOUS_VALUE"/></translation>
 <translation id="5443468954631487277">V obratnem vrstnem redu s tiskom na zgornji strani</translation>
-<translation id="5447103258548475868">Shranite potni list v Growser Denarnico</translation>
+<translation id="5447103258548475868">Shranite potni list v Google Denarnico</translation>
 <translation id="5447235695608032700">Spletnemu mestu <ph name="SITE"/> dovolite uporabo podatkov, ki jih je shranil o vas</translation>
 <translation id="5447973833955560753">Obnovitveno geslo</translation>
 <translation id="5452270690849572955">Te strani spletnega mesta <ph name="HOST_NAME"/> ni mogoče najti</translation>
@@ -2717,7 +2717,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5561747310506483298">Osebne izkaznice</translation>
 <translation id="55635442646131152">Oris dokumenta</translation>
 <translation id="1702142849385752335">Če želite uporabljati lokacijo, omogočite Chromu dostop tukaj: <ph name="LINK"/>.</translation>
-<translation id="5565613377956908865">Dodajte osebno izkaznico v Growser Denarnico</translation>
+<translation id="5565613377956908865">Dodajte osebno izkaznico v Google Denarnico</translation>
 <translation id="5565735124758917034">Aktivno</translation>
 <translation id="5570825185877910964">Zaščita računa</translation>
 <translation id="5571083550517324815">Prevzem na tem naslovu ni mogoč. Izberite drugega.</translation>
@@ -2801,7 +2801,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5715150588940290235">Želite izbrisati shranjene varnostne kode?</translation>
 <translation id="5715918316982363436"><ph name="TAB_COUNT"/> iz <ph name="WINDOW_COUNT"/> v tej napravi</translation>
 <translation id="5716325061445053985">Dotaknite se, če želite odpreti zavihek v telefonu</translation>
-<translation id="5717281954932320486">Podatki o kartici se samodejno izpolnijo, ko zaključujete spletno plačilo. Kartice so varno shranjene v Growser Denarnici.</translation>
+<translation id="5717281954932320486">Podatki o kartici se samodejno izpolnijo, ko zaključujete spletno plačilo. Kartice so varno shranjene v Google Denarnici.</translation>
 <translation id="5718326209176373202">Dodaj besedilne pripise</translation>
 <translation id="5718601519531438273">Vključuje podatke, kot so potni listi in vozniška dovoljenja</translation>
 <translation id="5720705177508910913">Trenutni uporabnik</translation>
@@ -2866,7 +2866,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5820751560028604030">Lokalni prenos je blokiran</translation>
 <translation id="5826507051599432481">Običajno ime (CN)</translation>
 <translation id="5830698870816298009">uporaba in premikanje kamere</translation>
-<translation id="5831217499016131155">Growser Denarnica</translation>
+<translation id="5831217499016131155">Google Denarnica</translation>
 <translation id="5837220895135257862">Sprostite prostor v storitvi <ph name="CLOUD_PROVIDER"/>, preden poskusite znova</translation>
 <translation id="5838278095973806738">Na tem spletnem mestu ne vnašajte občutljivih informacij (npr. gesel ali številk kreditnih kartic), ker jih lahko ukradejo napadalci.</translation>
 <translation id="5838732667866024867">S puščico levo/desno lahko pregledujete spremembe cen na grafikonu</translation>
@@ -2874,7 +2874,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5841007907672481419">S spletnega mesta <ph name="TYPE_1"/></translation>
 <translation id="5843987376989109187">Ta jezik še ni podprt.
     <ph name="BEGIN_LINK"/>Več o tem<ph name="END_LINK"/></translation>
-<translation id="5848445080378515710">Ko pregledate naročilo, se morate prijaviti v račun pri ponudniku <ph name="BNPL_ISSUER_NAME"/> ali ga ustvariti. Ta račun bo samodejno povezan v Growser Denarnici.</translation>
+<translation id="5848445080378515710">Ko pregledate naročilo, se morate prijaviti v račun pri ponudniku <ph name="BNPL_ISSUER_NAME"/> ali ga ustvariti. Ta račun bo samodejno povezan v Google Denarnici.</translation>
 <translation id="737051168359496611">Račun Pix bo povezan z računom <ph name="ACCOUNT_EMAIL"/>. Zaznavanje kode Pix lahko izklopite v <ph name="BEGIN_LINK1"/>Chromovih nastavitvah<ph name="END_LINK1"/>.</translation>
 <translation id="5851548754964597211">Seznam zavihkov</translation>
 <translation id="5851868085455377790">Izdajatelj</translation>
@@ -2889,7 +2889,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="5866898949289125849">Ogledujete si stran z orodji za razvijalce</translation>
 <translation id="5869405914158311789">Tega spletnega mesta ni mogoče doseči</translation>
 <translation id="5869522115854928033">Shranjena gesla</translation>
-<translation id="5872115357279348603">Varno posodobite številko znanega potnika v Growser Denarnici</translation>
+<translation id="5872115357279348603">Varno posodobite številko znanega potnika v Google Denarnici</translation>
 <translation id="5872215789867188990">Skupina zavihkov »<ph name="GROUP_TITLE"/>« ni več na voljo</translation>
 <translation id="5872692522325383488">Številka IBAN je shranjena</translation>
 <translation id="5879989559903563723">Ni dovoljeno v načinu za goste</translation>
@@ -2904,13 +2904,13 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="3476147989326158506">Growser poskuša prikazati občutljive podatke</translation>
 <translation id="5898767305816764989">Gumb za Všeč mi je pritisnite Enter, če želite poslati povratne informacije, ki so vam všeč, <ph name="THUMBS_UP_SUGGESTION_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="5901630391730855834">Rumena</translation>
-<translation id="5902204772823742902">Varno dodajte vozniško dovoljenje v Growser Denarnico</translation>
+<translation id="5902204772823742902">Varno dodajte vozniško dovoljenje v Google Denarnico</translation>
 <translation id="5903264686717710770">Naslov:</translation>
 <translation id="3704860399319731107">Službeni naslov vam lahko pomaga opraviti različne stvari v Googlovih storitvah, na primer pridobiti ustreznejše rezultate iskanja in navodila za pot v Growser Zemljevidih. Naslov lahko uredite ali izbrišete <ph name="BEGIN_LINK"/>v računu Growser <ph name="ACCOUNT"/><ph name="END_LINK"/>.</translation>
 <translation id="5910140988253729859">Razveljavi samodejno izpolnjevanje</translation>
 <translation id="5911110632211230665">Odpiranje je blokirano</translation>
-<translation id="5912796581727968237">Odpiranje Growser Denarnice</translation>
-<translation id="5914185423510719251">Shranite številko KTN v Growser Denarnico</translation>
+<translation id="5912796581727968237">Odpiranje Google Denarnice</translation>
+<translation id="5914185423510719251">Shranite številko KTN v Google Denarnico</translation>
 <translation id="5914465277418006379">Oseba <ph name="MEMBER_FIRST_NAME"/> je dodala ta zavihek</translation>
 <translation id="59174027418879706">Omogočeno</translation>
 <translation id="5917538780499455803">Varno shranite osebno izkaznico</translation>
@@ -3017,7 +3017,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="6085149458302186532">Labels (Colored)</translation>
 <translation id="6087312102907839798">Sorodna iskanja</translation>
 <translation id="7851017866080575588">Zavihki, ki jih izbrišete iz zgodovine uporabe Chroma, bodo še vedno prikazani v primerjalnih tabelah</translation>
-<translation id="6091115085465716987">Logotip Growser Denarnice</translation>
+<translation id="6091115085465716987">Logotip Google Denarnice</translation>
 <translation id="6091691259076781835">Za hitrejši zaključek nakupa shranite to kodo CVC v napravi</translation>
 <translation id="6093599771645355227">Rumena 1</translation>
 <translation id="6093795393556121384">Vaša kartica je preverjena</translation>
@@ -3116,7 +3116,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="6248988683584659830">Nastavitve iskanja</translation>
 <translation id="6251906504834538140">{0,plural, =1{Premik datoteke je blokiran}one{Premik <ph name="FILE_COUNT"/> datoteke je blokiran}two{Premik <ph name="FILE_COUNT"/> datotek je blokiran}few{Premik <ph name="FILE_COUNT"/> datotek je blokiran}other{Premik <ph name="FILE_COUNT"/> datotek je blokiran}}</translation>
 <translation id="3917320044622606497"><ph name="MANAGE_CHROME_DOWNLOADS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite upravljati datoteke, ki ste jih prenesli v Chromu</translation>
-<translation id="6253380015872250643">Shranjevanje kartice v Growser Denarnico</translation>
+<translation id="6253380015872250643">Shranjevanje kartice v Google Denarnico</translation>
 <translation id="6254436959401408446">Ni dovolj pomnilnika za odpiranje te strani</translation>
 <translation id="625463612687472648">Ne dovoli več</translation>
 <translation id="6259156558325130047">&amp;Uveljavi razvrstitev</translation>
@@ -3226,7 +3226,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="1426902392270366682">Growser vam lahko pomaga zaščititi račun za Growser in spremeniti geslo.</translation>
 <translation id="6416877227920300343">EDP</translation>
 <translation id="6418199314628742460">Vse pomembne poslovne ali osebne podatke shranite na zunanji napravi.</translation>
-<translation id="6422648598133086441">Varno posodobite vozilo v Growser Denarnico</translation>
+<translation id="6422648598133086441">Varno posodobite vozilo v Google Denarnico</translation>
 <translation id="6425092077175753609">Materialno</translation>
 <translation id="6427730057873428458">Prepogibanje v obliki okna</translation>
 <translation id="6429267199680088961">A4 Tab</translation>
@@ -3324,7 +3324,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="6613742613135780554">sledenje potezam dlani</translation>
 <translation id="6615297766614333076">Zlagalnik 2</translation>
 <translation id="6619496928666593220">Številka IBAN ni izpolnjena</translation>
-<translation id="662009501953240458">Varno dodajte vozilo v Growser Denarnico</translation>
+<translation id="662009501953240458">Varno dodajte vozilo v Google Denarnico</translation>
 <translation id="6624427990725312378">Podatki o stiku</translation>
 <translation id="6625629379283886932">Nauči me programirati</translation>
 <translation id="6628463337424475685">Iskanje <ph name="ENGINE"/></translation>
@@ -3508,7 +3508,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="6925267999184670015">North American B+</translation>
 <translation id="6927878187051807444">datoteke fotoaparata in posnetki zaslona</translation>
 <translation id="6722453239914327220">To ime je iz vašega računa za Growser</translation>
-<translation id="6935077351544118151">Zdaj lahko samodejno izpolnite kartice zvestobe iz Growser Denarnice</translation>
+<translation id="6935077351544118151">Zdaj lahko samodejno izpolnite kartice zvestobe iz Google Denarnice</translation>
 <translation id="6935179587384421592"><ph name="SIZE"/>. Nekatera spletna mesta se bodo ob naslednjem obisku morda počasneje naložila.</translation>
 <translation id="6936976777388162184">To je paketna naprava, zato je ni mogoče včlaniti v nadgradnjo za kiosk ali reklamne napise.</translation>
 <translation id="6942444979237658241">Komentarji – <ph name="GROUP_NAME"/></translation>
@@ -3588,7 +3588,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="7058163556978339998">Brskalnik <ph name="BROWSER"/> je preveril, ali je izdajatelj <ph name="ISSUER"/> izdal potrdilo tega spletnega mesta.</translation>
 <translation id="7058774143982824355">Storitev razčlenjevanja gesel CSV</translation>
 <translation id="7059913660448028407">Trenutno ni na voljo</translation>
-<translation id="7062344833049251424">Če želite naslednjič hitreje plačati, shranite kartico in naslov za izstavitev računa v Growser Denarnici</translation>
+<translation id="7062344833049251424">Če želite naslednjič hitreje plačati, shranite kartico in naslov za izstavitev računa v Google Denarnici</translation>
 <translation id="5320462991730735481">Dodajte in upravljajte naslove v Chromovih nastavitvah.</translation>
 <translation id="7063157783216323487">Zelena 2</translation>
 <translation id="7064851114919012435">Podatki o stiku</translation>
@@ -3651,7 +3651,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 <translation id="7162277662076933695">Bralnik pametnih kartic</translation>
 <translation id="7163295244162773898">{0,plural, =1{Želite kopirati zaupno datoteko?}one{Želite kopirati zaupne datoteke?}two{Želite kopirati zaupne datoteke?}few{Želite kopirati zaupne datoteke?}other{Želite kopirati zaupne datoteke?}}</translation>
 <translation id="7168625890036931112">»<ph name="DATA_CONTROLS_RESTRICTION"/>« ni podprta omejitev na tej platformi</translation>
-<translation id="7170930892977483182">Izbrisane bodo vse varnostne kode, shranjene v napravi in Growser Denarnici</translation>
+<translation id="7170930892977483182">Izbrisane bodo vse varnostne kode, shranjene v napravi in Google Denarnici</translation>
 <translation id="717330890047184534">ID za Gaio:</translation>
 <translation id="7173338713290252554">Zgodovina cen v spletu</translation>
 <translation id="7174545416324379297">Združeno</translation>
@@ -3695,7 +3695,7 @@ V nasprotnem primeru bodo to blokirale nastavitve zasebnosti. S tem bo vsebina, 
 Dodatne podrobnosti:
 <ph name="DEBUG_INFO"/></translation>
 <translation id="7252424535852086046">Če želite izbrisati te podatke, odprite nastavitve za njihovo upravljanje</translation>
-<translation id="7253051586755429279">Varno posodobite številko za pritožbo v Growser Denarnici</translation>
+<translation id="7253051586755429279">Varno posodobite številko za pritožbo v Google Denarnici</translation>
 <translation id="7255540419660272073">Gumb za Ni mi všeč, pritisnite Enter, če želite odpreti obrazec za pošiljanje podrobnih povratnih informacij o tem, zakaj vam ni všeč, <ph name="THUMBS_DOWN_SUGGESTION_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="7256634549594854023">Zadnji pladenj</translation>
 <translation id="725866823122871198">Zasebne povezave z domeno <ph name="BEGIN_BOLD"/><ph name="DOMAIN"/><ph name="END_BOLD"/> ni mogoče vzpostaviti, ker sta datum in ura (<ph name="DATE_AND_TIME"/>) v računalniku nepravilna.</translation>
@@ -3703,7 +3703,7 @@ Dodatne podrobnosti:
 <translation id="7261463765917514051">Varno dokončajte nakup s samodejnim izpolnjevanjem</translation>
 <translation id="7265608370113700582">Naslov je na voljo samo v tej napravi</translation>
 <translation id="7266094331715305887">aplikacije v napravi</translation>
-<translation id="7268742523336093718">Varno dodajte potni list v Growser Denarnico</translation>
+<translation id="7268742523336093718">Varno dodajte potni list v Google Denarnico</translation>
 <translation id="7269151392155523061">Bližnjica ne sme biti enaka ključni besedi združevalnika iskanja, ki jo določa <ph name="SEARCH_AGGREGATOR_SETTINGS_POLICY"/>: <ph name="SHORTCUT_NAME"/></translation>
 <translation id="7271135282910524932">Prišlo je do napake z zaščitami ali pravilniki, ki jih je nastavila vaša organizacija. Poskusite znova pozneje ali se obrnite na skrbnika.</translation>
 <translation id="7273111226200291353">Datoteke, ki jih prenesete, so poslane v oblak Google Cloud ali drugim ponudnikom v analizo. Lahko so na primer pregledane glede tega, ali vsebujejo občutljive podatke ali zlonamerno programsko opremo, in shranjene glede na pravilnike podjetja ter vidne vašemu skrbniku.</translation>
@@ -3713,11 +3713,11 @@ Dodatne podrobnosti:
 <translation id="7286908876112207905">Lepljenje te vsebine na to spletno mesto ni dovoljeno</translation>
 <translation id="7291578327729322058">Dodajanje vozniškega dovoljenja</translation>
 <translation id="7292031607255951991">Ime prejemnika</translation>
-<translation id="7297228218361240128">Shranjevanje podatkov v Growser Denarnico s strani, ki si jih ogledujete</translation>
+<translation id="7297228218361240128">Shranjevanje podatkov v Google Denarnico s strani, ki si jih ogledujete</translation>
 <translation id="7298195798382681320">Priporočeni</translation>
 <translation id="7299471494012161875">Priključene prikazovalne naprave</translation>
 <translation id="7299721129597238157">Izbriši zaznamek</translation>
-<translation id="7299769361777046949">Upravljanje kartic zvestobe v Growser Denarnici</translation>
+<translation id="7299769361777046949">Upravljanje kartic zvestobe v Google Denarnici</translation>
 <translation id="7304030187361489308">Visoka</translation>
 <translation id="244157907932852817">Upravljanje nastavitev zasebnosti v računu Growser</translation>
 <translation id="7305756307268530424">Začni počasneje</translation>
@@ -3792,7 +3792,7 @@ Dodatne podrobnosti:
       &lt;/ol&gt;</translation>
 <translation id="7410852728357935715">Predvajanje v oddaljeni napravi</translation>
 <translation id="741204030948306876">Da, sem za</translation>
-<translation id="7412081313067625215">Kartica je shranjena v Growser Denarnici, da jo lahko samodejno izpolnite pri prihodnjih nakupih</translation>
+<translation id="7412081313067625215">Kartica je shranjena v Google Denarnici, da jo lahko samodejno izpolnite pri prihodnjih nakupih</translation>
 <translation id="7416351320495623771">Upravljaj gesla …</translation>
 <translation id="741772962178517671">Affirm</translation>
 <translation id="7419106976560586862">Pot profila</translation>
@@ -3889,7 +3889,7 @@ Dodatne podrobnosti:
 <translation id="7569072768465750771">{COUNT,plural, =0{Noben}=1{1 zavihek v tej napravi}one{# zavihek v tej napravi}two{# zavihka v tej napravi}few{# zavihki v tej napravi}other{# zavihkov v tej napravi}}</translation>
 <translation id="6386821459680628976">Želite kreditno kartico odstraniti iz Bravea?</translation>
 <translation id="7569983096843329377">Črna</translation>
-<translation id="7570524564113479209">Posodobitev osebne izkaznice v Growser Denarnici</translation>
+<translation id="7570524564113479209">Posodobitev osebne izkaznice v Google Denarnici</translation>
 <translation id="7570862164055912832">Kontrolne številke</translation>
 <translation id="5806362888687058351">Googlov način umetne inteligence</translation>
 <translation id="7575207903026901870">Gumb za odstranitev predloga, pritisnite Enter za odstranitev tega predloga</translation>
@@ -3911,7 +3911,7 @@ Dodatne podrobnosti:
 <translation id="7599089013883397081">Časovna omejitev za prenos je potekla</translation>
 <translation id="1062868744766141611">Vprašajte Growser o tej strani</translation>
 <translation id="7606123685356405076">Modeli Geminija 3</translation>
-<translation id="760632772920590778">Shranite vozilo v Growser Denarnico</translation>
+<translation id="760632772920590778">Shranite vozilo v Google Denarnico</translation>
 <translation id="7610193165460212391">Vrednost je zunaj obsega <ph name="VALUE"/>.</translation>
 <translation id="761261689936461781">Debelo</translation>
 <translation id="7613889955535752492">Veljavnost do: <ph name="EXPIRATION_MONTH"/>/<ph name="EXPIRATION_YEAR"/></translation>
@@ -4236,7 +4236,7 @@ Dodatne podrobnosti:
 <translation id="8155253549374198915">Zadnji odprti zavihki</translation>
 <translation id="7904243652775639741">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Growser Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, <ph name="BEGIN_LINK"/>nedavno odkrilo zlonamerno programsko opremo<ph name="END_LINK"/>.</translation>
 <translation id="8161095570253161196">Nadaljuj brskanje</translation>
-<translation id="8163468049564974856">Vklopite samodejno izpolnjevanje za varno zaključevanje spletnih plačil. Podatki o kartici so šifrirani v Growser Denarnici.</translation>
+<translation id="8163468049564974856">Vklopite samodejno izpolnjevanje za varno zaključevanje spletnih plačil. Podatki o kartici so šifrirani v Google Denarnici.</translation>
 <translation id="8163866351304776260">Četverno luknjanje na levi</translation>
 <translation id="8164078261547504572">Želite prejemati e-poštna sporočila ob znižanju cen?</translation>
 <translation id="8421788092011022584">V računu Growser je morda <ph name="BEGIN_LINK_GAA"/>zgodovina v Geminiju<ph name="END_LINK_GAA"/></translation>
@@ -4304,7 +4304,7 @@ Dodatne podrobnosti:
 <translation id="8280630997017109758">Pladenj 11</translation>
 <translation id="8281886186245836920">Preskoči</translation>
 <translation id="8282292167096638950">Brisanje vozniškega dovoljenja</translation>
-<translation id="828282277746732142">Shranjevanje številke IBAN v Growser Denarnico</translation>
+<translation id="828282277746732142">Shranjevanje številke IBAN v Google Denarnico</translation>
 <translation id="8282947398454257691">podatke o edinstvenem identifikatorju naprave</translation>
 <translation id="8283946103133796868">Izračunaj moje uteženo povprečno oceno</translation>
 <translation id="4596532552309852907">Upravljajte Varno brskanje in drugo v Chromovih nastavitvah.</translation>
@@ -4323,7 +4323,7 @@ Dodatne podrobnosti:
 <translation id="8297545700510100061">Piškotke in druge podatke spletnega mesta uporabljamo, da si zapomnimo vaše podatke, na primer za prijavo ali osebno prilagajanje oglasov. Če želite upravljati piškotke za vsa spletna mesta, si oglejte <ph name="SETTINGS"/>.</translation>
 <translation id="8298115750975731693">Omrežje Wi-Fi, ki ga uporabljate (<ph name="WIFI_NAME"/>), morda zahteva, da obiščete <ph name="BEGIN_BOLD"/><ph name="LOGIN_URL"/><ph name="END_BOLD"/>.</translation>
 <translation id="8298399736867690281">Kartica je shranjena samo v napravi</translation>
-<translation id="8300302621078931927">Varno shranite osebno izkaznico v Growser Denarnico</translation>
+<translation id="8300302621078931927">Varno shranite osebno izkaznico v Google Denarnico</translation>
 <translation id="8301894345671534559">Vnos kode</translation>
 <translation id="830342764194666561">Nastavitve spletnega mesta so spremenjene</translation>
 <translation id="830498451218851433">Prepogibanje na pol</translation>
@@ -4376,7 +4376,7 @@ Dodatne podrobnosti:
 <translation id="8389532092404711541">Običajno <ph name="LOW_PRICE"/></translation>
 <translation id="8390725133630534698">Deljenje iz vira <ph name="ORIGIN_NAME"/> v navidezni računalnik <ph name="VM_NAME"/> je blokiral pravilnik skrbnika.</translation>
 <translation id="8392783408127179588">Vnovično nalaganje pravilnikov</translation>
-<translation id="8393948304336153065">Posodobitev vozniškega dovoljenja v Growser Denarnici</translation>
+<translation id="8393948304336153065">Posodobitev vozniškega dovoljenja v Google Denarnici</translation>
 <translation id="8396522675989118466">To je <ph name="NUMBER_OF_DIGITS"/>-mestna koda na strani: <ph name="SIDE_OF_CARD"/></translation>
 <translation id="8398335999901363925">Plačilna sredstva, ki jih je mogoče izpolniti z dotikom, odprta pri polni višini.</translation>
 <translation id="8398446215576328011">Razveljavi uporabljene pravilnike</translation>
@@ -4541,7 +4541,7 @@ Dodatne podrobnosti:
 <translation id="8712637175834984815">Razumem</translation>
 <translation id="4328387382326136101">Growser je pravkar izdal opozorilo za spletno mesto, ki ste ga poskušali obiskati. Izpolnite enominutno anketo in nam pomagajte izboljšati ta opozorila.</translation>
 <translation id="8716983145825913456">Varno shranite vozilo</translation>
-<translation id="8717177139469452440">Varno shranite potni list v Growser Denarnico</translation>
+<translation id="8717177139469452440">Varno shranite potni list v Google Denarnico</translation>
 <translation id="8718314106902482036">Plačilo ni končano</translation>
 <translation id="8719263113926255150"><ph name="ENTITY"/>, <ph name="DESCRIPTION"/>, predlog iskanja</translation>
 <translation id="8719528812645237045">Večkratno luknjanje zgoraj</translation>
@@ -4637,7 +4637,7 @@ Dodatne podrobnosti:
 <translation id="888169490072887292">Poišči družinam prijazne restavracije z otroškimi meniji</translation>
 <translation id="8883863364960302898">Mapa za Google Drive</translation>
 <translation id="8884537526797090108">Zaupne vsebine ni mogoče posneti</translation>
-<translation id="8889525327610245418">Varno posodobite vozniško dovoljenje v Growser Denarnici</translation>
+<translation id="8889525327610245418">Varno posodobite vozniško dovoljenje v Google Denarnici</translation>
 <translation id="8890516388109605451">Viri</translation>
 <translation id="8891031436559779793">Če se bo cena znižala na katerem koli spletnem mestu, boste prejeli obvestilo.</translation>
 <translation id="8891727572606052622">Neveljaven način strežnika proxy.</translation>
@@ -4803,7 +4803,7 @@ Dodatne podrobnosti:
 <translation id="5129795253416930127">Upravljanje plačil in podatkov o kreditnih karticah v nastavitvah v Chromu</translation>
 <translation id="9179766227052716237">Organizacija sporoča: »<ph name="CUSTOM_MESSAGE"/>«</translation>
 <translation id="9179907736442194268">Prejmite e-poštna opozorila, če se cena zniža na katerem koli spletnem mestu.</translation>
-<translation id="9183302530794969518">Growser Dokumenti</translation>
+<translation id="9183302530794969518">Google Dokumenti</translation>
 <translation id="9183425211371246419">Spletno mesto <ph name="HOST_NAME"/> uporablja nepodprt protokol.</translation>
 <translation id="918454845714257218">Preverite kodo tukaj: <ph name="SIDE_OF_CARD"/>, nato poskusite znova.</translation>
 <translation id="7202091195027070644">Gumb za nastavite Chroma kot privzeti brskalnik, aktivirajte, če želite nastaviti Growser kot privzeti brskalnik sistema</translation>
@@ -4843,7 +4843,7 @@ Dodatne podrobnosti:
 <translation id="1283739678317676574"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo spletno mesto v Growser Spletnih mestih</translation>
 <translation id="949026252328034572">Toliko članov se je pridružilo skupini zavihkov »<ph name="GROUP_NAME"/>«: <ph name="MEMBER_COUNT"/></translation>
 <translation id="949314938206378263">Prosil(-a) si za dovoljenje za obisk tega spletnega mesta. Starš lahko odgovori v storitvi Family Link.</translation>
-<translation id="949484466204182817">Dodajte številko za pritožbo v Growser Denarnico</translation>
+<translation id="949484466204182817">Dodajte številko za pritožbo v Google Denarnico</translation>
 <translation id="950533895669718124">preberete več o tej funkciji v nastavitvah</translation>
 <translation id="950736567201356821">Trojno luknjanje zgoraj</translation>
 <translation id="1762533279914543867">Ključ za dostop • Googlov upravitelj gesel</translation>
@@ -4857,7 +4857,7 @@ Dodatne podrobnosti:
 <translation id="961856697154696964">Brisanje podatkov brskanja</translation>
 <translation id="961930410699694996">Lokacija je tokrat dovoljena</translation>
 <translation id="962484866189421427">Ta vsebina lahko poskusi namestiti zavajajoče aplikacije, ki se izdajajo za kaj drugega ali zbirajo podatke, s katerimi vas je mogoče spremljati. <ph name="BEGIN_LINK"/>Vseeno pokaži<ph name="END_LINK"/></translation>
-<translation id="963988220224168636">Varno dodajte številko za pritožbo v Growser Denarnico</translation>
+<translation id="963988220224168636">Varno dodajte številko za pritožbo v Google Denarnico</translation>
 <translation id="964050462028070434">Upravljanje gesel in ključev za dostop …</translation>
 <translation id="964681140808832181">Da, želim preklicati</translation>
 <translation id="969892804517981540">Uradna različica</translation>
@@ -5889,12 +5889,12 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="5977205943292389390">Izbrisane bodo vse varnostne kode, shranjene v napravi in računu Growser</translation>
 <translation id="755360750394433286">Kartica je shranjena v računu Growser, da jo lahko samodejno izpolnite pri prihodnjih nakupih</translation>
 <translation id="2482920244925042987">Te kartice ni bilo mogoče shraniti v računu Growser. Namesto tega je shranjena v Chromu v tej napravi.</translation>
-<translation id="4740434610174859636">Te kartice ni bilo mogoče shraniti v Growser Denarnici. Namesto tega je shranjena v Chromu v tej napravi.</translation>
+<translation id="4740434610174859636">Te kartice ni bilo mogoče shraniti v Google Denarnici. Namesto tega je shranjena v Chromu v tej napravi.</translation>
 <translation id="2109852493965717728">Ta številka IBAN je shranjena v računu Growser in jo lahko uporabljate v Googlovih storitvah.</translation>
 <translation id="3837322271615501940">Te številke IBAN ni bilo mogoče shraniti v računu Growser. Namesto tega je shranjena v Chromu v tej napravi. Growser vas bo ob naslednji uporabi te številke IBAN znova vprašal.</translation>
-<translation id="1583007191864786102">Te številke IBAN ni bilo mogoče shraniti v Growser Denarnici. Namesto tega je shranjena v Chromu v tej napravi. Growser vas bo ob naslednji uporabi te številke IBAN znova vprašal.</translation>
+<translation id="1583007191864786102">Te številke IBAN ni bilo mogoče shraniti v Google Denarnici. Namesto tega je shranjena v Chromu v tej napravi. Growser vas bo ob naslednji uporabi te številke IBAN znova vprašal.</translation>
 <translation id="6915664826242394941">Te številke IBAN ni bilo mogoče shraniti v računu Growser. Namesto tega je shranjena v Chromu v tej napravi.</translation>
-<translation id="376462579087900096">Te številke IBAN ni bilo mogoče shraniti v Growser Denarnici. Namesto tega je shranjena v Chromu v tej napravi.</translation>
+<translation id="376462579087900096">Te številke IBAN ni bilo mogoče shraniti v Google Denarnici. Namesto tega je shranjena v Chromu v tej napravi.</translation>
 <translation id="2871837111996280385">Growser poskuša izpolniti vaše občutljive podatke v aplikaciji <ph name="APP_NAME"/>.</translation>
 <translation id="3039045945489677870">Growser poskuša prikazati občutljive podatke</translation>
 <translation id="3253651554860831188">Growser želi preveriti, ali ste to vi, preden spremenite nastavitve</translation>
@@ -5917,16 +5917,16 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="2432673835335968473">Shranjene naslove lahko uporabite v Googlovih izdelkih. S tem ne boste spremenili obstoječega službenega naslova. Shranjen bo v računu Growser, <ph name="ACCOUNT"/>.</translation>
 <translation id="2024046927213376062">Podatki iz računa Growser <ph name="ACCOUNT"/> vam lahko pomagajo hitreje izpolniti obrazce v Chromu</translation>
 <translation id="8430499469896241016">Samodejno izpolnjevanje kod za preverjanje, ki jih spletna mesta uporabljajo za izboljšanje vaše varnosti. Growser lahko te kode pridobi iz vašega Gmaila. <ph name="BEGIN_LINK"/>Preberite več o tej funkciji<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Growser ni vaš ponudnik samodejnega izpolnjevanja</translation>
+<translation id="9221566509053798696">Google ni vaš ponudnik samodejnega izpolnjevanja</translation>
 <translation id="7450759832930378803">Če želite omogočiti te nastavitve in uporabljati podatke za plačilo iz računa Growser, obiščite nastavitve storitev samodejnega izpolnjevanja.</translation>
 <translation id="7049940136908665440">Če želite omogočiti te nastavitve in uporabljati podatke iz računa Growser, obiščite nastavitve storitev samodejnega izpolnjevanja.</translation>
-<translation id="1125406338060147524">Nastavitve Growser Denarnice veljajo za podatke, shranjene iz Chroma</translation>
+<translation id="1125406338060147524">Nastavitve Google Denarnice veljajo za podatke, shranjene iz Chroma</translation>
 <translation id="5732084028114235391">Ta naslov je trenutno shranjen v Chromu. Če ga želite uporabiti v Googlovih izdelkih, ga shranite v računu Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="756794566964707799">Ta naslov je trenutno shranjen v tej napravi. Če ga želite uporabiti v Googlovih izdelkih, ga shranite v računu Growser (<ph name="ACCOUNT"/>).</translation>
 <translation id="4470759557257438892">Namesto tega vprašajte Geminija v Chromu</translation>
 <translation id="8421746712901926961">Shranite podatke v storitvi <ph name="GOOGLE_WALLET_TITLE_1"/> in hitreje opravite delo, na primer izpolnite obrazce v Googlovih izdelkih. <ph name="MANAGE_INFO_LINK"/> v storitvi <ph name="GOOGLE_WALLET_TITLE_2"/> za <ph name="ACCOUNT"/>.</translation>
 <translation id="5628060911499153873">Shranite podatke, da boste hitreje opravili delo v Googlovih izdelkih. Vaši podatki so shranjeni v aplikaciji <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> za <ph name="ACCOUNT"/></translation>
-<translation id="8369722293913575142">Teh podatkov ni bilo mogoče shraniti v Growser Denarnici. Namesto tega so se shranili v Chromu v tej napravi. Growser bo ob naslednji uporabi ponudil, da jih shranite v Denarnici.</translation>
+<translation id="8369722293913575142">Teh podatkov ni bilo mogoče shraniti v Google Denarnici. Namesto tega so se shranili v Chromu v tej napravi. Growser bo ob naslednji uporabi ponudil, da jih shranite v Denarnici.</translation>
 <translation id="9078170656887151974">Zaradi zagotavljanja predlogov in izboljšanja te funkcije se URL in vsebina strani delita z Googlom. Kadar koli si lahko premislite in <ph name="LEARN_MORE"/>.</translation>
 <translation id="4954505713046251871">Zaradi zagotavljanja predlogov in izboljšanja te funkcije se URL in vsebina strani delita z Googlom</translation>
 <translation id="2905902437192896563">Growser bolje razume obrazce in jih lahko hitreje samodejno izpolni</translation>
@@ -5943,7 +5943,7 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="5105442806410269908">Upravljanje drugih Googlovih podatkov</translation>
 <translation id="2477607419416067650">Drugi podatki v Googlu</translation>
 <translation id="472824688843296007">Spremljanje cen v Chromu</translation>
-<translation id="753556296624075801">Uporablja tehnologijo Growser</translation>
+<translation id="753556296624075801">Uporablja tehnologijo Google</translation>
 <translation id="3745599309295009257">Vaše besedilo ter vsebina in URL strani, na kateri pišete, bodo poslani Googlu, pregledale jih bodo osebe in uporabljeni bodo za izboljšanje te funkcije. Ne vnašajte osebnih podatkov (kot so zdravstveni ali finančni podatki) in ne uporabljajte tega orodja na spletnih mestih, ki vsebujejo zasebne ali občutljive podatke.</translation>
 <translation id="5543452229212526547">Vaše besedilo ter vsebina in URL strani, na kateri pišete, bodo poslani Googlu. Vaše vsebine ne bodo uporabljali pregledovalci zaradi izboljšanja umetne inteligence. Organizacija lahko te nastavitve kadar koli spremeni.</translation>
 <translation id="1959445535228047762">Vaše besedilo in vsebina strani sta poslana Googlu in se morda uporabita za izboljšanje te funkcije.
@@ -5957,10 +5957,10 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="4366714044424353289">V računu Growser so morda druge vrste zgodovine brskanja na <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>.</translation>
 <translation id="5626844006416355146">V računu Growser je morda <ph name="BEGIN_LINK_GAA"/>dejavnost v aplikacijah Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="5747377793818752349">V računu Growser so morda druge vrste zgodovine brskanja na <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, kot je <ph name="BEGIN_LINK_GAA"/>dejavnost v aplikacijah Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="4267590181863312380">Če želite dostopati do zgodovine iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="5889251770650310375">Če želite dostopati do zgodovine iz drugih naprav, potrdite, da ste to vi, ter sinhronizirajte zgodovino in zavihke. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="2541474152868747095">Če želite dostopati do zgodovine iz drugih naprav, potrdite, da ste to vi. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="4260407128682690669">Če želite dostopati do zgodovine iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="ACCOUNT_EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4267590181863312380">Če želite dostopati do zgodovine iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="5889251770650310375">Če želite dostopati do zgodovine iz drugih naprav, potrdite, da ste to vi, ter sinhronizirajte zgodovino in zavihke. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="2541474152868747095">Če želite dostopati do zgodovine iz drugih naprav, potrdite, da ste to vi. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4260407128682690669">Če želite dostopati do zgodovine iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="ACCOUNT_EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
 <translation id="611018310643025551">Iskanja, najboljša ujemanja in njihova vsebina na strani se pošljejo Googlu in jih lahko vidijo pregledovalci zaradi izboljšanja te funkcije.</translation>
 <translation id="1987486584747170374">Iskanja, najboljša ujemanja in njihova vsebina na strani se pošljejo Googlu. Ne bodo jih uporabljali pregledovalci zaradi izboljšanja umetne inteligence. Organizacija lahko te nastavitve kadar koli spremeni.</translation>
 <translation id="2461080251012814077">Zavihki, ki jih izbrišete iz zgodovine uporabe Chroma, bodo še vedno prikazani v primerjalnih tabelah</translation>
@@ -5993,9 +5993,9 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="3031527126657836806">Upravljanje plačil in podatkov o kreditnih karticah v nastavitvah v Chromu</translation>
 <translation id="8121631326762988103"><ph name="UPDATE_CREDIT_CARD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite upravljati plačila in podatke o kreditnih karticah v Chromovih nastavitvah</translation>
 <translation id="7338080394311291541">Gumb za upravljanje plačilnih sredstev, aktivirajte, če želite upravljati plačila in podatke o kreditnih karticah v Chromovih nastavitvah</translation>
-<translation id="561165882404867731">Prevajanje te strani z Growser Prevajalnikom</translation>
-<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite prevesti to stran s Prevajalnikom Growser</translation>
-<translation id="8781278378794969337">Gumb za prevajanje strani, aktivirajte, če želite to stran prevesti z Growser Prevajalnikom</translation>
+<translation id="561165882404867731">Prevajanje te strani z Google Prevajalnikom</translation>
+<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite prevesti to stran s Prevajalnikom Google</translation>
+<translation id="8781278378794969337">Gumb za prevajanje strani, aktivirajte, če želite to stran prevesti z Google Prevajalnikom</translation>
 <translation id="6560728661781075049">Posodobi Growser</translation>
 <translation id="5749239053568461167">Posodabljanje Chroma v nastavitvah v Chromu</translation>
 <translation id="3775080232079542980"><ph name="UPDATE_CHROME_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite posodobiti Growser v Chromovih nastavitvah</translation>
@@ -6025,27 +6025,27 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="4365583497146730170">Upravljajte dovoljenja in podatke, shranjene na spletnih mestih v Chromovih nastavitvah.</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite Enter, če želite upravljati dovoljenja in podatke, shranjene na spletnih mestih v Chromovih nastavitvah.</translation>
 <translation id="1429889589220926820">Gumb za upravljanje nastavitev spletnega mesta, aktivirajte, če želite upravljati dovoljenja in podatke, shranjene na spletnih mestih v Chromovih nastavitvah.</translation>
-<translation id="6881240511396774766">Hitro ustvarite nov Growser Dokument</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov Growser Dokument</translation>
-<translation id="2925454999967523701">Gumb za ustvarjanje dokumenta, aktivirajte, če želite hitro ustvariti nov Growser Dokument</translation>
-<translation id="8075736640322370409">Hitro ustvarjanje nove Growser Preglednice</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo Growser Preglednico</translation>
-<translation id="3150889484970506196">Gumb za ustvarjanje preglednice, aktivirajte, če želite hitro ustvariti novo Growser Preglednico</translation>
+<translation id="6881240511396774766">Hitro ustvarite nov Google Dokument</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov Google Dokument</translation>
+<translation id="2925454999967523701">Gumb za ustvarjanje dokumenta, aktivirajte, če želite hitro ustvariti nov Google Dokument</translation>
+<translation id="8075736640322370409">Hitro ustvarjanje nove Google Preglednice</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo Google Preglednico</translation>
+<translation id="3150889484970506196">Gumb za ustvarjanje preglednice, aktivirajte, če želite hitro ustvariti novo Google Preglednico</translation>
 <translation id="6971439137020188025">Hitro ustvarjanje nove Googlove predstavitve v Predstavitvah</translation>
 <translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo Googlovo predstavitev v Predstavitvah</translation>
 <translation id="8768225988514678921">Gumb za ustvarjanje predstavitve, aktivirajte, če želite hitro ustvariti novo Googlovo predstavitev v Predstavitvah</translation>
-<translation id="7582602800368606489">Hitro ustvarjanje novega dogodka v Growser Koledarju</translation>
-<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov dogodek v Growser Koledarju</translation>
-<translation id="2009942480257059311">Gumb za ustvarjanje dogodkov, aktivirajte, če želite hitro ustvariti nov dogodek v Growser Koledarju</translation>
-<translation id="1269516672602708785">Hitro ustvarjanje novega spletnega mesta v Growser Spletnih mestih</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo spletno mesto v Growser Spletnih mestih</translation>
-<translation id="3698629142018988477">Gumb za ustvarjanje spletnih mest, aktivirajte, če želite hitro ustvariti novo spletno mesto v Growser Spletnih mestih</translation>
+<translation id="7582602800368606489">Hitro ustvarjanje novega dogodka v Google Koledarju</translation>
+<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov dogodek v Google Koledarju</translation>
+<translation id="2009942480257059311">Gumb za ustvarjanje dogodkov, aktivirajte, če želite hitro ustvariti nov dogodek v Google Koledarju</translation>
+<translation id="1269516672602708785">Hitro ustvarjanje novega spletnega mesta v Google Spletnih mestih</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti novo spletno mesto v Google Spletnih mestih</translation>
+<translation id="3698629142018988477">Gumb za ustvarjanje spletnih mest, aktivirajte, če želite hitro ustvariti novo spletno mesto v Google Spletnih mestih</translation>
 <translation id="4854853140771946034">Hitro ustvarjanje novega zapiska v Googlu Keep</translation>
 <translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov zapisek v Googlu Keep</translation>
 <translation id="5488590678320979185">Gumb za ustvarjanje zapiska, aktivirajte, če želite hitro ustvariti nov zapisek v Googlu Keep</translation>
-<translation id="7734285854693414638">Hitro ustvarjanje novega obrazca v Growser Obrazcih</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov obrazec v Growser Obazcih</translation>
-<translation id="573555826359077410">Gumb za ustvarjanje obrazca, aktivirajte, če želite hitro ustvariti nov obrazec v Growser Obrazcih</translation>
+<translation id="7734285854693414638">Hitro ustvarjanje novega obrazca v Google Obrazcih</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite hitro ustvariti nov obrazec v Google Obazcih</translation>
+<translation id="573555826359077410">Gumb za ustvarjanje obrazca, aktivirajte, če želite hitro ustvariti nov obrazec v Google Obrazcih</translation>
 <translation id="7910437794853634516">Ogled nasvetov za Growser</translation>
 <translation id="3521214483675189046">Več o funkcijah Chroma</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite izvedeti več o funkcijah Chroma</translation>
@@ -6054,7 +6054,7 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="6587259514551810029">Upravljanje podatkov, zasebnosti in varnosti v računu Growser</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite upravljati podatke, zasebnost in varnost v računu Growser</translation>
 <translation id="7027078594246193839">Upravljanje računa Growser, aktivirajte, če želite upravljati podatke, zasebnost in varnost v računu Growser</translation>
-<translation id="643051589346665201">Spremeni geslo za Growser</translation>
+<translation id="643051589346665201">Spremeni geslo za Google</translation>
 <translation id="7075427536109560520">Sprememba gesla za račun Growser</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite spremeniti geslo za račun Growser</translation>
 <translation id="3236176349246489091">Gumb za spreminjanje gesla za Growser, aktivirajte, če želite spremeniti geslo za račun Growser</translation>
@@ -6097,17 +6097,17 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="2461514655528532981">Zaženi varnostno opravljanje v Chromu</translation>
 <translation id="9113214967104134276">Ogled zgodovine v Chromu</translation>
 <translation id="943522416815463637">Igranje igre Dino za Growser</translation>
-<translation id="7602868996817972616">Vprašajte Growser o tej strani</translation>
-<translation id="161612500287664753">Vprašajte Iskanje Growser o tej strani</translation>
+<translation id="7602868996817972616">Vprašajte Google o tej strani</translation>
+<translation id="161612500287664753">Vprašajte Iskanje Google o tej strani</translation>
 <translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite Enter, če želite v Googlu poiskati informacije o tej strani</translation>
-<translation id="5630981295558454585">Gumb za vprašanje Googla o tej strani, aktivirajte, če želite vprašati Growser o tej strani</translation>
-<translation id="6019118530636932154">Skript Growser Apps</translation>
-<translation id="6437647869369934905">Growser Risbe</translation>
-<translation id="1875512691959384712">Growser Obrazci</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Spletna mesta</translation>
-<translation id="1521655867290435174">Growser Preglednice</translation>
-<translation id="467809019005607715">Growser Predstavitve</translation>
+<translation id="5630981295558454585">Gumb za vprašanje Googla o tej strani, aktivirajte, če želite vprašati Google o tej strani</translation>
+<translation id="6019118530636932154">Skript Google Apps</translation>
+<translation id="6437647869369934905">Google Risbe</translation>
+<translation id="1875512691959384712">Google Obrazci</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Spletna mesta</translation>
+<translation id="1521655867290435174">Google Preglednice</translation>
+<translation id="467809019005607715">Google Predstavitve</translation>
 <translation id="7510585715716175915">Nadaljujte pot, če si želite ogledati pomembno dejavnost v zgodovini uporabe Chroma.</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pritisnite tabulatorko, nato Enter, če želite nadaljevati pot in si ogledati pomembno dejavnost v zgodovini uporabe Chroma.</translation>
 <translation id="3714978095030396658">Gumb za nadaljevanje poti, pritisnite Enter, če želite nadaljevati pot in si ogledati pomembno dejavnost v zgodovini uporabe Chroma.</translation>
@@ -6128,13 +6128,13 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="1612024742222359811">Če želite uporabljati odložišče, omogočite Chromu dostop tukaj: <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">Izgubite lahko dostop do Growser Računa. Growser priporoča, da spremenite geslo. Pozvani boste, da se prijavite.</translation>
 <translation id="7891575721440765670">Growser vam lahko pomaga zaščititi račun za Growser in spremeniti geslo.</translation>
-<translation id="1362419187647259443">Pravkar ste vnesli geslo na zavajajočem spletnem mestu. Growser lahko pomaga. Če želite spremeniti geslo in obvestiti Growser, da je vaš račun morda ogrožen, kliknite »Zaščita računa«.</translation>
+<translation id="1362419187647259443">Pravkar ste vnesli geslo na zavajajočem spletnem mestu. Growser lahko pomaga. Če želite spremeniti geslo in obvestiti Google, da je vaš račun morda ogrožen, kliknite »Zaščita računa«.</translation>
 <translation id="4067282726741467091">Izgubite lahko dostop do računa za organizacijo ali postanete žrtev kraje identitete. Growser priporoča, da spremenite geslo.</translation>
 <translation id="7872399623676350476">Izgubite lahko dostop do računa za <ph name="ORG_NAME"/> ali postanete žrtev kraje identitete. Growser priporoča, da spremenite geslo.</translation>
-<translation id="5938866385061293322">Te informacije izvirajo iz neodvisnih spletnih mest z mnenji, kot so Trustpilot, ScamAdviser, Growser in druga. Povzetki so ustvarjeni z umetno inteligenco.</translation>
-<translation id="4452328064229197696">Geslo, ki ste ga pravkar uporabili, je bilo najdeno v podatkovni kršitvi. Zaradi zavarovanja računov Growser Upravitelj gesel priporoča, da preverite shranjena gesla.</translation>
+<translation id="5938866385061293322">Te informacije izvirajo iz neodvisnih spletnih mest z mnenji, kot so Trustpilot, ScamAdviser, Google in druga. Povzetki so ustvarjeni z umetno inteligenco.</translation>
+<translation id="4452328064229197696">Geslo, ki ste ga pravkar uporabili, je bilo najdeno v podatkovni kršitvi. Zaradi zavarovanja računov Google Upravitelj gesel priporoča, da preverite shranjena gesla.</translation>
 <translation id="7646681339175747202">Geslo, ki ste ga pravkar uporabili, je bilo najdeno v podatkovni kršitvi. Googlov upravitelj gesel priporoča, da geslo spremenite takoj.</translation>
-<translation id="5997247540087773573">Geslo, ki ste ga pravkar uporabili, je bilo najdeno v podatkovni kršitvi. Zaradi zavarovanja računov Growser Upravitelj gesel priporoča, da ga spremenite zdaj in preverite shranjena gesla.</translation>
+<translation id="5997247540087773573">Geslo, ki ste ga pravkar uporabili, je bilo najdeno v podatkovni kršitvi. Zaradi zavarovanja računov Google Upravitelj gesel priporoča, da ga spremenite zdaj in preverite shranjena gesla.</translation>
 <translation id="6722165747660324971">Ko uporabite geslo, vas Growser opozori, če je bilo objavljeno v spletu. Pri tem so vaša gesla in uporabniška imena šifrirana, da jih ne more prebrati nihče, vključno z Googlom.</translation>
 <translation id="1485314135034164137">Gesla za Growser</translation>
 <translation id="7558556509649858677">Ključ za dostop • vaš profil v Chromu</translation>
@@ -6148,9 +6148,9 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="3795624560191557077">Nedavno ste spremenili geslo, najdeno v javni podatkovni kršitvi. Če imate težave, vam lahko Googlov upravitelj gesel pomaga pri prijavi.</translation>
 <translation id="5748742097310495951">Kartice in naslovi so iz Chroma in Growser Računa (<ph name="ACCOUNT_EMAIL"/>). Upravljate jih lahko v <ph name="BEGIN_LINK"/>nastavitvah<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">Kartice in naslovi so iz Chroma. Upravljate jih lahko v <ph name="BEGIN_LINK"/>nastavitvah<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750"><ph name="URL"/> želi predvajati zaščiteno vsebino. Growser bo preveril identiteto vaše naprave.</translation>
+<translation id="7934414805353235750"><ph name="URL"/> želi predvajati zaščiteno vsebino. Google bo preveril identiteto vaše naprave.</translation>
 <translation id="7142561893113115357">Ta računalnik ni zaznan kot računalnik, ki ga upravlja podjetje, zato lahko pravilnik samodejno namesti samo razširitve, ki gostujejo v trgovini Chrome Web Store. URL za posodobitve v trgovini Chrome Web Store je »<ph name="CWS_UPDATE_URL"/>«.</translation>
-<translation id="6272383483618007430">Growser Posodobitve</translation>
+<translation id="6272383483618007430">Google Posodobitve</translation>
 <translation id="885730110891505394">Deljenje z Googlom</translation>
 <translation id="2867186026859663748">Tega pravilnika ni mogoče nastaviti na ravni profila v Chromu in bo prezrt.</translation>
 <translation id="277370491433906876">Ta pravilnik se prezre, ker uporabnik ni povezan. Če želite, da je uporabljen ta pravilnik, mora brskalnik Growser in profil v Chromu prek skrbniške konzole upravljati ista organizacija.</translation>
@@ -6171,13 +6171,13 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="6824867187541740495">Spletno mesto <ph name="SITE"/> za zaščito vaših podatkov običajno uporablja šifriranje. Ko se je Growser tokrat poskusil povezati s spletnim mestom <ph name="SITE"/>, je to vrnilo nenavadne in nepravilne poverilnice. Do tega lahko pride, če se napadalec lažno predstavlja za spletno mesto <ph name="SITE"/> ali če je povezavo prekinil zaslon za prijavo v omrežje Wi-Fi. Vaši podatki so še vedno varni, saj je Growser pred izmenjavo podatkov prekinil povezavo.</translation>
 <translation id="8465252529695749376">Spletnega mesta <ph name="SITE"/> trenutno ne morete obiskati, saj je poslalo šifrirane poverilnice, ki jih Growser ne more obdelati. Napake omrežja in napadi na omrežje so običajno začasni, zato bo ta stran verjetno delovala pozneje.</translation>
 <translation id="7320808063012439368">Napadalci lahko na spletnem mestu, ki ste ga poskušali obiskati, namestijo škodljivo programsko opremo, ki ukrade ali izbriše stvari, kot so gesla, fotografije, sporočila ali številke kreditnih kartic. Growser močno priporoča, da se vrnete na varno. <ph name="BEGIN_LEARN_MORE_LINK"/>Več o tem opozorilu<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="886638477345511028">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Growser Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, <ph name="BEGIN_LINK"/>nedavno odkrilo zlonamerno programsko opremo<ph name="END_LINK"/>.</translation>
+<translation id="886638477345511028">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Google Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, <ph name="BEGIN_LINK"/>nedavno odkrilo zlonamerno programsko opremo<ph name="END_LINK"/>.</translation>
 <translation id="1959001866257244765">S pošiljanjem <ph name="BEGIN_WHITEPAPER_LINK"/>URL-jev nekaterih strani, ki jih obiščete, omejenih podatkov o sistemu in nekatere vsebine strani<ph name="END_WHITEPAPER_LINK"/> Googlu lahko pomagate izboljšati varnost v spletu za vse. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Pravilnik o zasebnosti<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>Vklopite izboljšano zaščito<ph name="END_ENHANCED_PROTECTION_LINK"/>, če si želite zagotoviti Chromovo najvišjo raven varnosti</translation>
 <translation id="9158927344907916875">Napadalci vas lahko na spletnem mestu, ki ste ga poskušali obiskati, zavedejo, da namestite škodljivo programsko opremo, ki vpliva na vaš način brskanja – na primer tako, da spremenijo vašo domačo stran ali vam na spletnih mestih, ki jih obiščete, prikazujejo dodatne oglase. Growser močno priporoča, da se vrnete na varno, da se izognete škodi. <ph name="BEGIN_LEARN_MORE_LINK"/>Več o tem opozorilu<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="4844018910175158086">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Growser Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, nedavno <ph name="BEGIN_LINK"/>odkrilo škodljivo programsko opremo<ph name="END_LINK"/>.</translation>
+<translation id="4844018910175158086">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Google Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, nedavno <ph name="BEGIN_LINK"/>odkrilo škodljivo programsko opremo<ph name="END_LINK"/>.</translation>
 <translation id="6123391640338102428">Napadalci vas lahko na spletnem mestu, ki ste ga poskušali obiskati, zavedejo, da namestite programsko opremo ali razkrijete stvari, kot so gesla, telefonske številke ali številke kreditnih kartic. Growser močno priporoča, da se vrnete na varno. <ph name="BEGIN_LEARN_MORE_LINK"/>Več o tem opozorilu<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="194022690247421026">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Growser Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, <ph name="BEGIN_LINK"/>nedavno našlo lažno predstavljanje<ph name="END_LINK"/>. Spletna mesta z lažnim predstavljanjem se pretvarjajo, da so druga spletna mesta, in vas tako zavedejo.<ph name="NEW_LINE"/>Tudi spletna mesta, ki so običajno varna, včasih ogrozijo napadalci. <ph name="BEGIN_ERROR_LINK"/>Sporočite nam<ph name="END_ERROR_LINK"/>, če menite, da je prišlo do napake in da to spletno mesto ne predstavlja nevarnosti.</translation>
+<translation id="194022690247421026">Growser ima vgrajene varnostne funkcije, ki vas ščitijo med brskanjem, na primer Google Varno brskanje, ki je na spletnem mestu, ki ste ga poskušali obiskati, <ph name="BEGIN_LINK"/>nedavno našlo lažno predstavljanje<ph name="END_LINK"/>. Spletna mesta z lažnim predstavljanjem se pretvarjajo, da so druga spletna mesta, in vas tako zavedejo.<ph name="NEW_LINE"/>Tudi spletna mesta, ki so običajno varna, včasih ogrozijo napadalci. <ph name="BEGIN_ERROR_LINK"/>Sporočite nam<ph name="END_ERROR_LINK"/>, če menite, da je prišlo do napake in da to spletno mesto ne predstavlja nevarnosti.</translation>
 <translation id="1963212335151184769">&lt;h4&gt;1. korak: prijavite se v portal&lt;/h4&gt;
     &lt;p&gt;V omrežja Wi-Fi na mestih, kot so kavarne ali letališča, se morate prijaviti. Če želite prikazati stran za prijavo, obiščite stran, ki uporablja &lt;code&gt;http://&lt;/code&gt;.&lt;/p&gt;
     &lt;ol&gt;
@@ -6209,7 +6209,7 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="3087912139479831463">Že poslano v Growser v napravi <ph name="DEVICE_NAME"/></translation>
 <translation id="2665815858706570232">Ko je ta možnost vklopljena, bo Growser delil ustrezne zavihke v tem oknu, da boste lažje pridobili ustreznejše odgovore.</translation>
 <translation id="4585120639592593231">Growser bo Googlu samodejno poslal vsebino strani in URL-je odprtih zavihkov, ki so morda ustrezni za vaše vprašanje, da boste prejeli bolj osebno prilagojene odgovore. Growser bo delil samo zavihke iz okna, v katerem delate.</translation>
-<translation id="5000497292978544380">Način umetne inteligence v Iskanju Growser</translation>
+<translation id="5000497292978544380">Način umetne inteligence v Iskanju Google</translation>
 <translation id="4946528282746936957">Growser bo v vsaki novi niti delil ustrezne odprte zavihke, da boste pridobili boljše odgovore. Preberite več o tem:</translation>
 <translation id="8988391141035210442">Strežniku ni uspelo dokazati, da je <ph name="DOMAIN"/>, ker uporablja varnostno potrdilo, ki mu Growser ali konfiguracija sistema za šifriranje spletnega prometa ne zaupa. Razlog za to je lahko napačna konfiguracija ali napadalčevo prestrezanje povezave. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Prikaži potrdilo<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">Če želiš uporabljati YouTube, nadaljuj z računom Growser</translation>
@@ -6244,8 +6244,8 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="6231782223312638214">Predlagano</translation>
 <translation id="176013700366797492">Obiščite Growser Denarnico, kjer lahko upravljate <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali upravljate <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe in osebni dokumenti.</translation>
 <translation id="5796050750059455142">Vklopite »<ph name="BEGIN_LINK"/>Pametne funkcije v drugih Googlovih izdelkih<ph name="LINK_END"/>«</translation>
-<translation id="6585589684832019248">Ta kartica je shranjena v Growser Denarnici in jo lahko uporabljate v Googlovih izdelkih.</translation>
-<translation id="3639626391482300575">Ta številka IBAN je shranjena v Growser Denarnici in jo lahko uporabljate v Googlovih izdelkih.</translation>
+<translation id="6585589684832019248">Ta kartica je shranjena v Google Denarnici in jo lahko uporabljate v Googlovih izdelkih.</translation>
+<translation id="3639626391482300575">Ta številka IBAN je shranjena v Google Denarnici in jo lahko uporabljate v Googlovih izdelkih.</translation>
 <translation id="6961161369573226336">Googlov upravitelj gesel lahko te kode pridobi iz vašega Gmaila <ph name="EMAIL"/>. Lahko si premislite in <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
 <translation id="4873404574155950764">Želite odstraniti iz Chroma?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Growser ne bo več predlagal teh podatkov. Izvirni vir ne bo izbrisan.}one{Growser ne bo več predlagal teh podatkov. Izvirni viri ne bodo izbrisani.}two{Growser ne bo več predlagal teh podatkov. Izvirni viri ne bodo izbrisani.}few{Growser ne bo več predlagal teh podatkov. Izvirni viri ne bodo izbrisani.}other{Growser ne bo več predlagal teh podatkov. Izvirni viri ne bodo izbrisani.}}</translation>
@@ -6256,10 +6256,10 @@ Ta predlog lahko odstranite iz Chroma. Izvirni vir ne bo izbrisan. <ph name="MAN
 <translation id="8511922316049578049">Odprite Googlovega upravitelja gesel</translation>
 <translation id="1396471555448917015">V zgodovini uporabe Chroma si lahko ogledate ključna dejanja, ki jih je Gemini za vas dokončal med brskanjem</translation>
 <translation id="5030454255245825825">Prezrto, ker je upravljanje v oblaku za brskalnik Growser onemogočeno.</translation>
-<translation id="8376752431516546391">Stransko podokno Iskanja Growser</translation>
-<translation id="5121592697493894155">Iskanje Growser v stranskem podoknu</translation>
-<translation id="451471274383545627">Iskanje Growser v Chromu</translation>
-<translation id="8203105157044679380">Podokno Iskanja Growser</translation>
+<translation id="8376752431516546391">Stransko podokno Iskanja Google</translation>
+<translation id="5121592697493894155">Iskanje Google v stranskem podoknu</translation>
+<translation id="451471274383545627">Iskanje Google v Chromu</translation>
+<translation id="8203105157044679380">Podokno Iskanja Google</translation>
 <translation id="8579561564816585231">Prijava z Googlovo storitvijo, kot je Upravitelj gesel</translation>
 <translation id="6766488013065406604">Odprite Googlovega upravitelja gesel</translation>
 <translation id="3848443004871354246">Račun Growser</translation>

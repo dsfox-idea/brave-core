@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - ۱ زبانه}one{<ph name="GROUP_TITLE"/> - # زبانه}other{<ph name="GROUP_TITLE"/> - # زبانه}}</translation>
 <translation id="1082214733466244292">سرپرستتان برخی‌از عملکردهای این دستگاه را مسدود کرده است</translation>
 <translation id="8073477228424628709">‏<ph name="THIRD_PARTY_TOOL_NAME"/> می‌خواهد تنظیمات Growser شما را به پیش‌فرض‌های اصلی‌شان بازیابی کند. با این کار صفحه اصلی، صفحه زبانه جدید، و موتور جستجویتان بازنشانی می‌شود، افزونه‌های شما غیرفعال می‌شوند و سنجاق همه زبانه‌ها برداشته می‌شود. همچنین سایر داده‌های موقت و داده‌های ذخیره‌شده در حافظه موقت مانند کوکی‌ها، اطلاعات سایت و محتوا پاک می‌شوند.</translation>
-<translation id="1082423423253606499">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزها<ph name="END_LINK_PASSES"/>، به «کیف پول Growser» بروید</translation>
+<translation id="1082423423253606499">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزها<ph name="END_LINK_PASSES"/>، به «کیف پول Google» بروید</translation>
 <translation id="1082725763867769612">فایل‌های آفلاین</translation>
 <translation id="1083050113196701330">بررسی به‌روزرسانی باموفقیت انجام شد. به‌روزرسانی دردسترس نبود</translation>
 <translation id="7867676784813107552">‏پانل‌های Growser</translation>
@@ -120,7 +120,7 @@
 <translation id="1085064499066015002">همیشه در همه سایت‌ها</translation>
 <translation id="1085340215550339505">برای ارائه پیشنهادهای به‌موقع برای تغییر گذرواژه، محتوا و نشانی‌های وب صفحه‌هایی که بازدید می‌کنید می‌توانند در یک فضای خصوصی در فضای ابری پردازش شوند</translation>
 <translation id="1085558727130096638">به «گروه زبانه» با <ph name="OWNER_FIRST_NAME"/> و <ph name="NUM_OTHER_MEMBERS"/> نفر دیگر بپیوندید</translation>
-<translation id="1086486568852410168">‏جستجو با «لنز Growser»</translation>
+<translation id="1086486568852410168">‏جستجو با «لنز Google»</translation>
 <translation id="1090126737595388931">بدون برنامه‌های در حال اجرا در پس‌زمینه</translation>
 <translation id="109038914521989341">لطفاً دلیلی برای کپی کردن این داده وارد کنید:</translation>
 <translation id="1090541560108055381">پیش‌از مرتبط‌سازی، مطمئن شوید این کد در هر دو دستگاه یکی باشد</translation>
@@ -143,7 +143,7 @@
 <translation id="1109482864356262001">ویژگی‌هایی که به حسگرهای حرکتی یا نوری نیاز دارند کار نخواهند کرد</translation>
 <translation id="1110155001042129815">انتظار</translation>
 <translation id="111168944932507021">کانونی کردن گروه زبانه‌ها</translation>
-<translation id="1112227834592480032">‏دکمه «لنز Growser» را انتخاب کنید، سپس روی یکی از مشکلات کلیک کنید و آن را بکشید</translation>
+<translation id="1112227834592480032">‏دکمه «لنز Google» را انتخاب کنید، سپس روی یکی از مشکلات کلیک کنید و آن را بکشید</translation>
 <translation id="1112420131909513020">برگه پس‌زمینه درحال استفاده از بلوتوث است</translation>
 <translation id="1112998165730922436">پخش محتوا موقتاً متوقف شد</translation>
 <translation id="1114102982691049955"><ph name="PRINTER_MANUFACTURER"/> <ph name="PRINTER_MODEL"/> (USB)</translation>
@@ -1233,7 +1233,7 @@
 <translation id="2061366302742593739">چیزی برای نمایش وجود ندارد</translation>
 <translation id="3767686227734654975">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Growser» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد. <ph name="BEGIN_LINK"/>اطلاعات بیشتر درباره «تغییر خودکارشده گذرواژه»<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">با بسته شدن همه پنجره‌ها، داده‌ها حذف می‌شود. با داده‌ها و سایتی که درحال مشاهده هستید یکسان رفتار می‌شود</translation>
-<translation id="2067778293100584091">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/> مثل کارت‌های وفاداری، مدارک شناسایی، و پیشنهادها، از «کیف پول Growser» بازدید کنید</translation>
+<translation id="2067778293100584091">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/> مثل کارت‌های وفاداری، مدارک شناسایی، و پیشنهادها، از «کیف پول Google» بازدید کنید</translation>
 <translation id="2068581968816126410">استفاده از نشانک‌ها در همه دستگاه‌ها</translation>
 <translation id="2069020119963193894">&amp;اندازه</translation>
 <translation id="2071393345806050157">فایل گزارش محلی وجود ندارد.</translation>
@@ -1328,7 +1328,7 @@
 <translation id="2145688286532368277">بهینه‌سازی جاوا اسکریپت برای این سایت خاموش است.</translation>
 <translation id="2145917706968602070">‏مطمئن شوید تلفنتان همین اطراف باشد و قفل آن باز و بلوتوث و Wi-Fi در آن روشن باشد</translation>
 <translation id="2146263598007866206">سایت‌ها شاید به‌طور خودکار فایل‌های مرتبط را با هم بارگیری کنند تا در زمان صرفه‌جویی شود</translation>
-<translation id="2147402320887035428">‏این فایل ممکن است بدافزار باشد.<ph name="LINE_BREAK"/>«مرور ایمن Growser» درحال بررسی است که آیا این فایل ناامن است یا نه. اسکن معمولاً چند ثانیه طول می‌کشد.</translation>
+<translation id="2147402320887035428">‏این فایل ممکن است بدافزار باشد.<ph name="LINE_BREAK"/>«مرور ایمن Google» درحال بررسی است که آیا این فایل ناامن است یا نه. اسکن معمولاً چند ثانیه طول می‌کشد.</translation>
 <translation id="2147584561902725329">آخرین اجرای تکلیف تناوبی:</translation>
 <translation id="2148219725039824548">هنگام نشاندن دستگاه ذخیره‌سازی متصل به شبکه خطایی روی داد. دستگاه ذخیره‌سازی مشخص‌شده در شبکه پیدا نشد.</translation>
 <translation id="2148248734299717598">بستن نمای چپ</translation>
@@ -1369,7 +1369,7 @@
 <translation id="2184272387334793084">به سیستم وارد شوید تا گذرواژه‌ها و موارد دیگر را در همه دستگاه‌هایتان دریافت کنید</translation>
 <translation id="8098574385249290065">‏Growser انتخاب کند سایت‌ها چه موقع صدا پخش کنند (توصیه می‌شود)</translation>
 <translation id="2184754597051264978">‏Gemini دیگر نمی‌تواند شما را به سیستم <ph name="URL"/> وارد کند</translation>
-<translation id="2186206192313702726">‏لنز Growser</translation>
+<translation id="2186206192313702726">‏لنز Google</translation>
 <translation id="2186539124645132614">‏شروع کردن گپ جدید با Gemini</translation>
 <translation id="2187675480456493911">با دستگاه‌های دیگر در حسابتان همگام‌سازی شده است. تنظیماتی که دیگر کاربران تغییر داده‌اند همگام‌سازی نخواهد شد. <ph name="LINK_BEGIN"/>بیشتر بدانید<ph name="LINK_END"/></translation>
 <translation id="2187906491731510095">افزونه‌ها به‌روزرسانی شدند</translation>
@@ -2174,7 +2174,7 @@
 <translation id="2873956234023215251">برنامه نصب نشد. مشکلی پیش آمد.</translation>
 <translation id="2874939134665556319">آهنگ قبلی</translation>
 <translation id="4156865452842056672">‏(صفحه‌های خطای Growser)</translation>
-<translation id="2876369937070532032">‏اگر امنیتتان درخطر باشد، نشانی وب برخی از صفحه‌هایی را که بازدید می‌کنید به Growser می‌فرستد</translation>
+<translation id="2876369937070532032">‏اگر امنیتتان درخطر باشد، نشانی وب برخی از صفحه‌هایی را که بازدید می‌کنید به Google می‌فرستد</translation>
 <translation id="2876484123356705658">انتخاب محدوده زمانی</translation>
 <translation id="2876556152483133018">جستجوی سایت</translation>
 <translation id="2877467134191447552">می‌توانید حساب‌های اضافی‌تان را برای دسترسی به وب‌سایت‌ها و برنامه‌ها اضافه کنید.</translation>
@@ -2267,7 +2267,7 @@
 <translation id="2956070239128776395">بخش در گروه قرار گرفت: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">‏نتایج غیرمنتظره از Gemini</translation>
 <translation id="2958721676848865875">هشدار در مورد بسته‌بندی افزونه</translation>
-<translation id="2959474507964749987">‏این فایل رمزگذاری‌شده ممکن است ویروس یا بدافزار باشد.<ph name="LINE_BREAK"/>برای بررسی ایمن بودن آن، می‌توانید فایل و گذرواژه را به «مرور ایمن Growser» ارسال کنید. اسکن معمولاً چند ثانیه طول می‌کشد.<ph name="LINE_BREAK"/>برای اسکن کردن، گذرواژه فایل را اضافه کنید.</translation>
+<translation id="2959474507964749987">‏این فایل رمزگذاری‌شده ممکن است ویروس یا بدافزار باشد.<ph name="LINE_BREAK"/>برای بررسی ایمن بودن آن، می‌توانید فایل و گذرواژه را به «مرور ایمن Google» ارسال کنید. اسکن معمولاً چند ثانیه طول می‌کشد.<ph name="LINE_BREAK"/>برای اسکن کردن، گذرواژه فایل را اضافه کنید.</translation>
 <translation id="2961040541145689181">گپ جدید</translation>
 <translation id="2961695502793809356">برای رفتن به جلو کلیک کنید، برای دیدن سابقه نگه دارید</translation>
 <translation id="29618148602069201">موضوع</translation>
@@ -2375,7 +2375,7 @@
 <translation id="3037193115779933814">حروف و اعداد</translation>
 <translation id="3038612606416062604">افزودن چاپگری به‌صورت دستی</translation>
 <translation id="303955801043931176">برگه بسته شد</translation>
-<translation id="3040435070100611531">‏مجوزهای شما در «کیف پول Growser»</translation>
+<translation id="3040435070100611531">‏مجوزهای شما در «کیف پول Google»</translation>
 <translation id="304169924727249890">به «گروه زبانه» با <ph name="OWNER_FIRST_NAME"/> بپیوندید</translation>
 <translation id="3042097545107738107">راهبرد شارژ بهینه‌سازی‌شده را تغییر می‌دهد.</translation>
 <translation id="3043016484125065343">برای دیدن نشانک‌ها، به سیستم وارد شوید</translation>
@@ -4055,7 +4055,7 @@
 <translation id="4481467543947557978">عامل خدماتی</translation>
 <translation id="4482990632723642375">زبانه‌ای که اخیراً بسته شده است</translation>
 <translation id="4486333480498805415">دقت مکان</translation>
-<translation id="4487416356987296988">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/>، از «کیف پول Growser» بازدید کنید</translation>
+<translation id="4487416356987296988">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/>، از «کیف پول Google» بازدید کنید</translation>
 <translation id="4488257340342212116">اجازه دارد از دوربین استفاده کند</translation>
 <translation id="4490798467014431984">افزونه‌ها در این سایت مجاز نیست</translation>
 <translation id="3966104135245031874">‏رمزگذاری گذرواژه‌های همگام‌سازی‌شده با «حساب Growser» شما</translation>
@@ -4430,7 +4430,7 @@
 <translation id="4814114628197290459">‏حذف IBAN</translation>
 <translation id="4814378367953456825">نامی برای این اثرانگشت وارد کنید</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{۱ نشانک حذف شد}one{{COUNT} نشانک حذف شد}other{{COUNT} نشانک حذف شد}}</translation>
-<translation id="481689174647911539">‏این فایل ممکن است ویروس یا بدافزار باشد.<ph name="LINE_BREAK"/>می‌توانید آن را برای «مرور ایمن Growser» ارسال کنید تا بررسی کند که ایمن است یا نه. اسکن معمولاً چند ثانیه طول می‌کشد.</translation>
+<translation id="481689174647911539">‏این فایل ممکن است ویروس یا بدافزار باشد.<ph name="LINE_BREAK"/>می‌توانید آن را برای «مرور ایمن Google» ارسال کنید تا بررسی کند که ایمن است یا نه. اسکن معمولاً چند ثانیه طول می‌کشد.</translation>
 <translation id="4818449958253566215">درحال افزودن به «منو شروع»</translation>
 <translation id="4819323978093861656">{0,plural, =0{اکنون بسته می‌شود.}=1{یک ثانیه دیگر بسته می‌شود}one{# ثانیه دیگر بسته می‌شود}other{# ثانیه دیگر بسته می‌شود}}</translation>
 <translation id="4819818293886748542">دریافت پیوند «ابزار پشتیبانی»</translation>
@@ -4915,7 +4915,7 @@
 <translation id="5230516054153933099">پنجره</translation>
 <translation id="4179272988780553308">‏‫Growser برای تغییر دادن گذرواژه‌تان به کمک نیاز دارد</translation>
 <translation id="5232607425694431024">درباره فایل یا تصویر بپرسید</translation>
-<translation id="5232714764496316200">‏از «لنز Growser» برای انجام تکالیف کمک بگیرید</translation>
+<translation id="5232714764496316200">‏از «لنز Google» برای انجام تکالیف کمک بگیرید</translation>
 <translation id="5233231016133573565">شناسه فرایند</translation>
 <translation id="5233638681132016545">زبانه جدید</translation>
 <translation id="5233736638227740678">&amp;جای‌گذاری</translation>
@@ -5063,7 +5063,7 @@
 <translation id="5379140238605961210">ادامه مسدود کردن دسترسی به میکروفون</translation>
 <translation id="5382591305415226340">مدیریت پیوندهای پشتیبانی‌شده</translation>
 <translation id="5384401776498845256">چه کسانی می‌توانند با شما هم‌رسانی کنند</translation>
-<translation id="5386856927586721327">‏با <ph name="LENS_ICON"/>«لنز Growser» درباره صفحه‌نمایش بپرسید</translation>
+<translation id="5386856927586721327">‏با <ph name="LENS_ICON"/>«لنز Google» درباره صفحه‌نمایش بپرسید</translation>
 <translation id="5387116558048951800">ویرایش <ph name="CREDENTIAL_TYPE"/></translation>
 <translation id="538822246583124912">خط‌مشی شرکت تغییر کرد. دکمه آزمایش به نوار ابزار اضافه شد. برای فعال کردن آزمایش‌ها، روی دکمه کلیک کنید تا کادر گفتگو را باز کنید.</translation>
 <translation id="5388436023007579456">برنامه‌ها و وب‌سایت‌های دارای اجازه دوربین، و همچنین خدمات سیستم می‌توانند از دوربین استفاده کنند. برای استفاده از دوربین، شاید لازم باشد برنامه را بازراه‌اندازی کنید یا صفحه را بازآوری کنید.</translation>
@@ -5198,7 +5198,7 @@
 <translation id="5493455553805432330">فراموش کردن</translation>
 <translation id="5493792505296048976">صفحه روشن است</translation>
 <translation id="5494362494988149300">پس از &amp;تکمیل باز شود</translation>
-<translation id="5494439739088303974">‏بااستفاده از «لنز Growser» درباره هر نوشتار یا تصویری در صفحه سؤال کنید</translation>
+<translation id="5494439739088303974">‏بااستفاده از «لنز Google» درباره هر نوشتار یا تصویری در صفحه سؤال کنید</translation>
 <translation id="8279045205539723323">‏هویت خود را درستی‌سنجی کنید تا آن را با «حساب Growser» خود در تمام دستگاه‌ها دریافت کنید</translation>
 <translation id="5494920125229734069">انتخاب همه</translation>
 <translation id="5495466433285976480">با این کار بعد از راه‌اندازی مجدد، همه داده‌ها، فایل‌ها، کاربران محلی و سایر تنظیمات حذف خواهد شد. همه کاربران باید دوباره وارد سیستم شوند.</translation>
@@ -5495,7 +5495,7 @@
 <translation id="5784291589716625675">عوض کردن زبان برنامه</translation>
 <translation id="7171242884588191792">‏امکانات فایل‌ها در Growser</translation>
 <translation id="5787420647064736989">نام دستگاه</translation>
-<translation id="5787582109651427233">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_LOYALTY_CARDS"/>کارت‌های وفاداری<ph name="END_LINK_LOYALTY_CARDS"/> یا <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> Google Pay، به «کیف پول Growser» بروید</translation>
+<translation id="5787582109651427233">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_LOYALTY_CARDS"/>کارت‌های وفاداری<ph name="END_LINK_LOYALTY_CARDS"/> یا <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> Google Pay، به «کیف پول Google» بروید</translation>
 <translation id="5789581866075720267">‏برای وارد کردن گذرواژه‌ها به <ph name="BRAND"/> در این دستگاه، فایل CSV موردنظر را انتخاب کنید.</translation>
 <translation id="5790085346892983794">موفق شدید</translation>
 <translation id="5790651917470750848">بازارسال درگاه ازقبل موجود است</translation>
@@ -5544,7 +5544,7 @@
 <translation id="5828545842856466741">افزودن نمایه…</translation>
 <translation id="5828633471261496623">در حال چاپ...</translation>
 <translation id="5829214552954466783">هم‌رسانی <ph name="CREDENTIAL_TYPE"/> برای نام کاربری: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">‏روش‌های پرداخت شما در «کیف پول Growser»</translation>
+<translation id="5829544019044013776">‏روش‌های پرداخت شما در «کیف پول Google»</translation>
 <translation id="5830512293931520102">گذرواژه شما رمزگذاری شده است و برای هیچ‌کس قابل‌مشاهده نیست</translation>
 <translation id="5831217499016131155">Google Wallet</translation>
 <translation id="583179300286794292">با <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/> به سیستم وارد شده‌اید</translation>
@@ -5975,7 +5975,7 @@
 <translation id="6212752530110374741">پیوند ایمیل</translation>
 <translation id="6213264040363415560">برنامه، رایانه، دسکتاپ، آفلاین، راه‌اندازی، نصب، مستقل</translation>
 <translation id="6214106213498203737">آب‌رنگ</translation>
-<translation id="6214157047210274853">‏ویرایش در «کیف پول Growser»</translation>
+<translation id="6214157047210274853">‏ویرایش در «کیف پول Google»</translation>
 <translation id="621470880408090483">به سایت‌ها اجازه داده نشود به دستگاه‌های بلوتوث متصل شوند</translation>
 <translation id="6215039389782910006">{1,plural, =1{برای حفظ ایمنی گذرواژه‌هایتان، <ph name="BRAND"/> پس‌از یک دقیقه عدم فعالیت قفل می‌شود}one{برای حفظ ایمنی گذرواژه‌هایتان، <ph name="BRAND"/> پس‌از # دقیقه عدم فعالیت قفل می‌شود}other{برای حفظ ایمنی گذرواژه‌هایتان، <ph name="BRAND"/> پس‌از # دقیقه عدم فعالیت قفل می‌شود}}</translation>
 <translation id="6216239400972191926">سایت‌ها و برنامه‌های ردشده</translation>
@@ -6182,7 +6182,7 @@
 <translation id="6395423953133416962">ارسال <ph name="BEGIN_LINK1"/>اطلاعات سیستم<ph name="END_LINK1"/> و <ph name="BEGIN_LINK2"/>معیارها<ph name="END_LINK2"/></translation>
 <translation id="6398715114293939307">‏برداشتن «فروشگاه Google Play»</translation>
 <translation id="6398765197997659313">خروج از حالت تمام صفحه</translation>
-<translation id="639880411171387127">‏انتخاب شما در «لنز Growser». برای حذف کردن انتخابتان در «لنز Growser»، کلید «ورود» یا «پس‌بر» را فشار دهید.</translation>
+<translation id="639880411171387127">‏انتخاب شما در «لنز Google». برای حذف کردن انتخابتان در «لنز Google»، کلید «ورود» یا «پس‌بر» را فشار دهید.</translation>
 <translation id="6399675241776343019">ردشده</translation>
 <translation id="6399774419735315745">جاسوس</translation>
 <translation id="6400360390396538896">همیشه در <ph name="ORIGIN"/></translation>
@@ -6623,7 +6623,7 @@
 <translation id="6781284683813954823">‏پیوند Doodle</translation>
 <translation id="6783036716881942511">این دستگاه فراموش شود؟</translation>
 <translation id="6783667414610055871">‏تنظیمات Microsoft OneDrive</translation>
-<translation id="678520006562636090">‏«لنز Growser» را در <ph name="DEVICE_TYPE"/> امتحان کنید</translation>
+<translation id="678520006562636090">‏«لنز Google» را در <ph name="DEVICE_TYPE"/> امتحان کنید</translation>
 <translation id="6785594991951195537">استفاده از <ph name="PASSWORD_DOMAIN"/></translation>
 <translation id="6785739405821760313">درحال نمایش میزکارهای ذخیره‌شده. برای پیمایش، کلید جهش را فشار دهید.</translation>
 <translation id="3970420313383499900">‏برای باز کردن «Gemini در Growser» از <ph name="FOCUS_TOGGLE_HOTKEY"/> استفاده کنید</translation>
@@ -7226,7 +7226,7 @@
 <translation id="7292147651179697920">از ولی‌تان بخواهید دسترسی را در «تنظیمات» مجاز کند</translation>
 <translation id="7293774463163321848">‏سابقه جستجو، سابقه Gemini، و گذرواژه‌ها را می‌توان در تنظیمات مدیریت آن‌ها حذف کرد</translation>
 <translation id="7296503797589217366">پوشه <ph name="FOLDER_TITLE"/> را انتخاب کنید</translation>
-<translation id="7297228218361240128">‏ذخیره کردن اطلاعات از صفحه‌هایی که بازدید می‌کنید در «کیف پول Growser»</translation>
+<translation id="7297228218361240128">‏ذخیره کردن اطلاعات از صفحه‌هایی که بازدید می‌کنید در «کیف پول Google»</translation>
 <translation id="7297726121602187087">سبز تیره</translation>
 <translation id="7298195798382681320">توصیه می‌شود</translation>
 <translation id="7299515639584427954">برنامه پیش‌فرض برای پیوندهای پشتیبانی‌شده تغییر کند؟</translation>
@@ -8108,7 +8108,7 @@
 <translation id="804786196054284061">قرارداد مجوز کاربر نهایی</translation>
 <translation id="8048596485169033655">درحال بارگیری فایل‌های گزارمان گره اصلی… <ph name="PERCENT"/>٪</translation>
 <translation id="8048977114738515028">ایجاد میانبر میز کار در دستگاهتان برای دسترسی مستقیم به این نمایه</translation>
-<translation id="8049122382261047457">‏جستجوی تصاویر با «لنز Growser»</translation>
+<translation id="8049122382261047457">‏جستجوی تصاویر با «لنز Google»</translation>
 <translation id="8050038245906040378">‏امضای کد تجاری Microsoft</translation>
 <translation id="8050191834453426339">راستی‌آزمایی مجدد</translation>
 <translation id="8051193500142930381">ویژگی‌هایی که به دوربین نیاز دارند کار نخواهند کرد</translation>
@@ -8150,7 +8150,7 @@
 <translation id="8084417885464859041">‏استفاده ایمن از Gemini</translation>
 <translation id="8084429490152575036">تنظیمات «نام نقطه دستیابی» شبکه تلفن همراه</translation>
 <translation id="8084628902026812045">این سایت از اتصال ایمن استفاده نمی‌کند و ممکن است فایل دستکاری شده باشد</translation>
-<translation id="808488435221187916">‏اطلاعات شما در «کیف پول Growser» هر دستگاه وارد‌شده به سیستم دردسترس است</translation>
+<translation id="808488435221187916">‏اطلاعات شما در «کیف پول Google» هر دستگاه وارد‌شده به سیستم دردسترس است</translation>
 <translation id="8086015605808120405">درحال پیکربندی <ph name="PRINTER_NAME"/>…</translation>
 <translation id="8086121155774250556">این زبانه درحال هم‌رسانی صفحه‌نمایش شما است</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{این فایل رمزگذاری شده است. از مالک بخواهید آن را رمزگشایی کند.}one{بعضی از این فایل‌ها رمزگذاری شده‌اند. از مالک بخواهید آن را رمزگشایی کند.}other{بعضی از این فایل‌ها رمزگذاری شده‌اند. از مالک بخواهید آن‌ها را رمزگشایی کند.}}</translation>
@@ -8177,7 +8177,7 @@
 <translation id="8103484184517840583">خروج از «حالت هوشواره‌ای»</translation>
 <translation id="810362914482827094">جستجوی گذرکلیدها</translation>
 <translation id="8104088837833760645">بارگیری نمایه سیم‌کارت داخلی</translation>
-<translation id="8104388155778519213">‏هم‌رسانی آنچه روی صفحه‌نمایش است با «لنز Growser»</translation>
+<translation id="8104388155778519213">‏هم‌رسانی آنچه روی صفحه‌نمایش است با «لنز Google»</translation>
 <translation id="71997506879775970">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، سابقه را همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
 <translation id="8104778744208707085">به رسیدگی شما نیاز دارد</translation>
 <translation id="8105273883928376822">لطفاً برای ادامه به سیستم وارد شوید.</translation>
@@ -8187,7 +8187,7 @@
 <translation id="8109991406044913868">زمینه ساخته‌شده با هوش مصنوعی</translation>
 <translation id="8110393529211831722">اشتراک فقط در این دستگاه نصب شده است و با دیگر دستگاه‌های حسابتان همگام‌سازی نشده است. <ph name="LINK_BEGIN"/>بیشتر بدانید<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">درحال بارگیری فهرست مخاطبین…</translation>
-<translation id="8110781914702267195">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/> مثل کارت‌های وفاداری، از «کیف پول Growser» بازدید کنید</translation>
+<translation id="8110781914702267195">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/> مثل کارت‌های وفاداری، از «کیف پول Google» بازدید کنید</translation>
 <translation id="8114925369073821854">اجازه میکروفون <ph name="APP_NAME"/></translation>
 <translation id="8116497846156149">از ولی درخواست تأییدیه کنید</translation>
 <translation id="8118276691321086429">‫<ph name="PASSWORD_MANAGER_BRAND"/> به‌خاطر می‌آورد چگونه به سیستم وارد شدید و درصورت امکان شما را به‌طور خودکار به سیستم وارد می‌کند. وقتی خاموش باشد، هر بار از شما درخواست می‌شود اطلاعات را تأیید کنید.</translation>
@@ -8705,7 +8705,7 @@
 <translation id="8571213806525832805">۴ هفته گذشته</translation>
 <translation id="8571323456914890254">باز کردن در نمای تقسیم‌شده</translation>
 <translation id="8571687764447439720">‏افزودن بلیت Kerberos</translation>
-<translation id="8572052284359771939">‏نشانی‌های وب سایت‌هایی که بازدید می‌کنید و نمونه کوچکی از محتوای صفحه، بارگیری‌ها، فعالیت افزونه‌ها، و اطلاعات سیستم را برای «مرور ایمن Growser» ارسال می‌کند تا بررسی شود که آن‌ها ایمن هستند یا نه.</translation>
+<translation id="8572052284359771939">‏نشانی‌های وب سایت‌هایی که بازدید می‌کنید و نمونه کوچکی از محتوای صفحه، بارگیری‌ها، فعالیت افزونه‌ها، و اطلاعات سیستم را برای «مرور ایمن Google» ارسال می‌کند تا بررسی شود که آن‌ها ایمن هستند یا نه.</translation>
 <translation id="8574990355410201600">همیشه در <ph name="HOST"/> به صدا اجازه داده شود</translation>
 <translation id="8575286410928791436">برای خارج شدن، <ph name="KEY_EQUIVALENT"/> را نگه دارید</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{افزودن زبانه به فهرست خواندن}one{افزودن زبانه به فهرست خواندن}other{افزودن زبانه‌ها به فهرست خواندن}}</translation>
@@ -9226,7 +9226,7 @@
 <translation id="9011262023858991985">درحال پخش کردن محتوای این زبانه</translation>
 <translation id="9011393886518328654">یادداشت‌های انتشار</translation>
 <translation id="9012013036616593083">‏‫Gemini فعلاً دردسترس نیست. بعداً دوباره امتحان کنید.</translation>
-<translation id="9012585441087414258">‏دربرابر سایت‌ها، بارگیری‌ها، و افزونه‌هایی که خطرناک بودنشان مشخص شده است از شما محافظت می‌کند. اگر صفحه‌ای کار مشکوکی انجام دهد، نشانی‌های وب و بیت‌های محتوای صفحه به «مرور ایمن Growser» ارسال می‌شود.</translation>
+<translation id="9012585441087414258">‏دربرابر سایت‌ها، بارگیری‌ها، و افزونه‌هایی که خطرناک بودنشان مشخص شده است از شما محافظت می‌کند. اگر صفحه‌ای کار مشکوکی انجام دهد، نشانی‌های وب و بیت‌های محتوای صفحه به «مرور ایمن Google» ارسال می‌شود.</translation>
 <translation id="9015111999662965458">برای اطمینان از استفاده ایمن از این دستگاه، سازمان شما ممکن است نیاز داشته باشد اطلاعاتی درباره سیستم‌عامل، مرورگر، تنظیمات، و نرم‌افزارهایی را که در دستگاه نصب شده است مشاهده کند.</translation>
 <translation id="90181708067259747">تاریخ انقضا: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">‏موتور جستجو پیش‌فرض (DSE)</translation>
@@ -9493,7 +9493,7 @@
 <translation id="96756691973639907">کنش‌های بیشتر برای <ph name="MODULE_NAME"/></translation>
 <translation id="967624055006145463">داده ذخیره شد</translation>
 <translation id="96774243435178359">چاپگرهای مدیریت‌شده</translation>
-<translation id="967745417352972504">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزهایی<ph name="END_LINK_PASSES"/> مثل کارت‌های وفاداری، مدارک شناسایی، و پیشنهادها، از «کیف پول Growser» بازدید کنید</translation>
+<translation id="967745417352972504">‏برای افزودن یا مدیریت <ph name="BEGIN_LINK_PAYMENT_METHODS"/>روش‌های پرداخت<ph name="END_LINK_PAYMENT_METHODS"/> و <ph name="BEGIN_LINK_PASSES"/>مجوزهایی<ph name="END_LINK_PASSES"/> مثل کارت‌های وفاداری، مدارک شناسایی، و پیشنهادها، از «کیف پول Google» بازدید کنید</translation>
 <translation id="968000525894980488">‏«خدمات Google Play» را روشن کنید.</translation>
 <translation id="968037381421390582">جای‌گذاری و جستجوی «<ph name="SEARCH_TERMS"/>»</translation>
 <translation id="969574218206797926">«بهینه‌سازی انرژی» حافظه را از برگه‌های غیرفعال آزاد می‌کند تا برگه‌های فعال و برنامه‌های دیگر بتوانند از آن استفاده کنند</translation>
@@ -11854,8 +11854,8 @@ other {# پنجره خصوصی باز}
 <translation id="1975450474853317621">‏باز کردن در مرورگر Growser</translation>
 <translation id="8516824290867275572">‏حساب شما به «Gemini در Growser» دسترسی ندارد</translation>
 <translation id="1649234713894562345">‏ارائه Growser به‌واسطه پروژه متن‌باز Growser و دیگر نرم‌افزارهای <ph name="BEGIN_HIGHLIGHT"/>متن‌باز<ph name="END_HIGHLIGHT"/> ممکن شده است.</translation>
-<translation id="870536819717176711">‏وقتی‌که انتخاب می‌کنید زبانه فعلی را با Gemini هم‌رسانی کنید، محتوای کامل زبانه، رسانه، و نشانی وب آن برای Growser ارسال می‌شوند.</translation>
-<translation id="1130866111814048607">‏زمانی که زبانه‌ها هم‌رسانی می‌شوند، محتوای صفحه، رسانه، و نشانی وب آن‌ها به Growser ارسال می‌شوند و ممکن است برای ایمنی بازبینی شوند.</translation>
+<translation id="870536819717176711">‏وقتی‌که انتخاب می‌کنید زبانه فعلی را با Gemini هم‌رسانی کنید، محتوای کامل زبانه، رسانه، و نشانی وب آن برای Google ارسال می‌شوند.</translation>
+<translation id="1130866111814048607">‏زمانی که زبانه‌ها هم‌رسانی می‌شوند، محتوای صفحه، رسانه، و نشانی وب آن‌ها به Google ارسال می‌شوند و ممکن است برای ایمنی بازبینی شوند.</translation>
 <translation id="7656790264713095385">‏ابتدا، «مرور خودکار Growser» را برای این دستگاه روشن کنید</translation>
 <translation id="8572003230388132401">‏‫Gemini Spark می‌تواند از «مرور خودکار Growser» در این دستگاه برای تعامل با سایت‌ها و تکمیل تکالیف ازطرف شما استفاده کند. <ph name="LINK_BEGIN"/>بیشتر بدانید<ph name="LINK_END"/></translation>
 <translation id="2732482226802306268">‏‫Gemini Spark فقط درصورتی می‌تواند از «مرور خودکار» در این دستگاه استفاده کند که دستگاه روشن باشد و Growser درحال اجرا باشد.</translation>
@@ -11863,22 +11863,22 @@ other {# پنجره خصوصی باز}
 <translation id="6689939585896001516">‏اجازه دهید Growser برایتان مرور کند</translation>
 <translation id="640233545778658570">‏‫«Gemini در Growser» از مرور خودکار برای کار کردن در زبانه‌ها و تکمیل کردن تکلیف‌هایی که به آن می‌دهید استفاده می‌کند. <ph name="LINK_BEGIN"/>بیشتر بدانید<ph name="LINK_END"/></translation>
 <translation id="2740842679402949230">‏درباره مرور خودکار Growser بیشتر بدانید</translation>
-<translation id="3570112771874223231">‏محتوای صفحه و نشانی‌های وبی که Gemini هنگام انجام تکلیف استفاده می‌کند با Growser هم‌رسانی خواهند شد و ممکن است برای ایمنی بازبینی شوند.</translation>
+<translation id="3570112771874223231">‏محتوای صفحه و نشانی‌های وبی که Gemini هنگام انجام تکلیف استفاده می‌کند با Google هم‌رسانی خواهند شد و ممکن است برای ایمنی بازبینی شوند.</translation>
 <translation id="2314508080153323869">‏‫Gemini در Growser</translation>
 <translation id="1910632359330857071">‏با «Gemini در Growser» گپ بزنید تا درحین مرور کردن، پاسخ‌ها، نکته‌های کلیدی، و موارد دیگر را دریافت کنید</translation>
 <translation id="2483218699324586641">‏برای باز کردن «Gemini در Growser» از <ph name="FOCUS_TOGGLE_HOTKEY"/> استفاده کنید</translation>
 <translation id="2353068771555482464">‏آشنایی با Gemini در Growser</translation>
-<translation id="7545274281857327491">‏نهایت استفاده را از «هوشواره‌های Growser» ببرید. برای دسترسی آسان، Gemini را به نوارابزار سنجاق کنید، یا هرزمان خواستید آن را از منو Growser باز کنید.</translation>
+<translation id="7545274281857327491">‏نهایت استفاده را از «هوشواره‌های Google» ببرید. برای دسترسی آسان، Gemini را به نوارابزار سنجاق کنید، یا هرزمان خواستید آن را از منو Growser باز کنید.</translation>
 <translation id="8335336878672278597">‏‫«Gemini در Growser» دردسترس نیست</translation>
 <translation id="570859258083183845">‏«Gemini در Growser» درحال گسترش به مکان‌های مختلف است اما در همه‌جا دردسترس نیست</translation>
-<translation id="96535553604365597">‏گزارش مشکل در Growser Cast</translation>
+<translation id="96535553604365597">‏گزارش مشکل در Google Cast</translation>
 <translation id="4415611489406290344">‏برای پخش کردن محتوا، با رفتن به این نشانی به Growser اجازه دسترسی بدهید: «<ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; شبکه محلی &gt; Growser»</translation>
-<translation id="8492960370534528742">‏بازخورد Growser Cast</translation>
-<translation id="2263679799334060788">‏بازخورد شما به ما کمک می‌کند Growser Cast را بهبود ببخشیم و بابت ارائه آن از شما سپاس‌گزاریم.
+<translation id="8492960370534528742">‏بازخورد Google Cast</translation>
+<translation id="2263679799334060788">‏بازخورد شما به ما کمک می‌کند Google Cast را بهبود ببخشیم و بابت ارائه آن از شما سپاس‌گزاریم.
     برای دریافت راهنمایی درباره عیب‌یابی مشکلات پخش محتوا، لطفاً به
     <ph name="BEGIN_LINK"/>
     مرکز راهنمایی<ph name="END_LINK"/> مراجعه کنید.</translation>
-<translation id="8376137163494131156">‏به ما بگویید Growser Cast چه مشکلی دارد.</translation>
+<translation id="8376137163494131156">‏به ما بگویید Google Cast چه مشکلی دارد.</translation>
 <translation id="7325065595154456783">‏نسخه Growser، نسخه سیستم‌عامل، تنظیمات Cast،
     آمار عملکرد بازتاب، و گزارش‌های عیب‌یابی
     کانال ارتباطی به‌همراه اطلاعاتی که
@@ -11886,16 +11886,16 @@ other {# پنجره خصوصی باز}
     و کمک به بهبود این ویژگی استفاده می‌شود. از همه اطلاعات شخصی‌ای که
 صراحتاً یا به‌طور تصادفی ارسال می‌کنید،
    مطابق با خط‌مشی‌های رازداری ما محافظت خواهد شد.
-   با ارسال این بازخورد، موافقت می‌کنید که Growser می‌تواند از بازخوردتان برای بهبود
-   محصولات یا سرویس‌های Growser استفاده کند.</translation>
+   با ارسال این بازخورد، موافقت می‌کنید که Google می‌تواند از بازخوردتان برای بهبود
+   محصولات یا سرویس‌های Google استفاده کند.</translation>
 <translation id="3187556136478864255">‏آیا می‌توانید دستگاه پخش را در
     <ph name="BEGIN_LINK"/>
-    برنامه Growser Home<ph name="END_LINK"/> ببینید؟</translation>
-<translation id="2984923316661218534">‏گذرکلیدهایتان را با «مدیر گذرواژه Growser» در این دستگاه دریافت کنید</translation>
+    برنامه Google Home<ph name="END_LINK"/> ببینید؟</translation>
+<translation id="2984923316661218534">‏گذرکلیدهایتان را با «مدیر گذرواژه Google» در این دستگاه دریافت کنید</translation>
 <translation id="2364302372598204515">‏این «حساب Growser» نیست. مواردی که در Growser ذخیره می‌کنید در دستگاه‌های دیگر دردسترس نخواهد بود.</translation>
-<translation id="7105387152460258846">‏‫<ph name="PROFILE_NAME"/>. عضویت Growser</translation>
-<translation id="850632091665381275">‏عضویت Growser</translation>
-<translation id="6710172959248731469">‏تنظیمات سرویس‌های Growser</translation>
+<translation id="7105387152460258846">‏‫<ph name="PROFILE_NAME"/>. عضویت Google</translation>
+<translation id="850632091665381275">‏عضویت Google</translation>
+<translation id="6710172959248731469">‏تنظیمات سرویس‌های Google</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{‏‫۱ مورد فقط در این دستگاه ذخیره شده است. برای استفاده از آن در سایر دستگاه‌هایتان، آن را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}one{‏‫{ITEM_COUNT} مورد فقط در این دستگاه ذخیره شده است. برای استفاده از آن در سایر دستگاه‌هایتان، آن را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}other{‏‫{ITEM_COUNT} مورد فقط در این دستگاه ذخیره شده‌اند. برای استفاده از آن‌ها در سایر دستگاه‌هایتان، آن‌ها را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{‏‫۱ گذرواژه فقط در این دستگاه ذخیره شده است. برای استفاده از آن در سایر دستگاه‌هایتان، آن را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}one{‏‫{PASSWORD_COUNT} گذرواژه فقط در این دستگاه ذخیره شده است. برای استفاده از آن در سایر دستگاه‌هایتان، آن را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}other{‏‫{PASSWORD_COUNT} گذرواژه فقط در این دستگاه ذخیره شده‌اند. برای استفاده از آن‌ها در سایر دستگاه‌هایتان، آن‌ها را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{‏‫۱ گذرواژه و موارد دیگر فقط در این دستگاه ذخیره شده‌اند. برای استفاده از آن‌ها در سایر دستگاه‌هایتان، آن‌ها را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}one{‏‫{PASSWORD_COUNT} گذرواژه و موارد دیگر فقط در این دستگاه ذخیره شده‌اند. برای استفاده از آن‌ها در سایر دستگاه‌هایتان، آن‌ها را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}other{‏‫{PASSWORD_COUNT} گذرواژه و موارد دیگر فقط در این دستگاه ذخیره شده‌اند. برای استفاده از آن‌ها در سایر دستگاه‌هایتان، آن‌ها را در «حساب Growser» خود ذخیره کنید. با این کار موارد تکراری نیز پاک خواهند شد.}}</translation>
@@ -11915,15 +11915,15 @@ other {# پنجره خصوصی باز}
 <translation id="7044272971260038324">‏برای پاک کردن نشانک‌های تکراری، آن‌ها را در «حساب Growser» خود ذخیره کنید</translation>
 <translation id="5106710135524113413">‏اکنون که به سیستم وارد شده‌اید، می‌توانید از نشانک‌ها، افزونه‌ها، و سایر موارد ذخیره‌شده در «حساب Growser» خود در همه دستگاه‌هایتان استفاده کنید</translation>
 <translation id="458475640392126897">‏اکنون که به سیستم وارد شده‌اید، می‌توانید از زمینه‌ها، تنظیمات و سایر موارد ذخیره‌شده در «حساب Growser» خود در تمامی دستگاه‌هایتان استفاده کنید</translation>
-<translation id="8780123805589053431">‏دریافت توضیحات تصویر از Growser</translation>
-<translation id="8076549662907665888">‏اگر تصویری توضیح مفیدی نداشته باشد، Growser توضیحی برای شما ارائه خواهد کرد. برای ایجاد توضیحات، تصاویر به Growser ارسال می‌شود.</translation>
-<translation id="5216674789212441076">‏زیرنویس زنده ناشنوایان را به‌طور خودکار ترجمه می‌کند. زیرنویس ناشنوایان برای ترجمه به Growser ارسال می‌شود.</translation>
+<translation id="8780123805589053431">‏دریافت توضیحات تصویر از Google</translation>
+<translation id="8076549662907665888">‏اگر تصویری توضیح مفیدی نداشته باشد، Growser توضیحی برای شما ارائه خواهد کرد. برای ایجاد توضیحات، تصاویر به Google ارسال می‌شود.</translation>
+<translation id="5216674789212441076">‏زیرنویس زنده ناشنوایان را به‌طور خودکار ترجمه می‌کند. زیرنویس ناشنوایان برای ترجمه به Google ارسال می‌شود.</translation>
 <translation id="2955575198481587842">‏رنگ‌های Growser</translation>
 <translation id="5000497292978544380">‏حالت هوشواره‌ای جستجوی Growser</translation>
 <translation id="377490226065453836">‏پانل‌های Growser</translation>
-<translation id="2955048943983973430">‏سرویس‌های Growser مرتبط</translation>
+<translation id="2955048943983973430">‏سرویس‌های Google مرتبط</translation>
 <translation id="4140668600752387693">‏وقتی به «حساب Growser» خود وارد می‌شوید، این ویژگی روشن می‌شود.</translation>
-<translation id="4182182457914031017">‏برای ارائه پیشنهادها و بهبود این ویژگی، نشانی وب و محتوای کامل صفحه سایتی که بازدید می‌کنید با Growser هم‌رسانی می‌شود</translation>
+<translation id="4182182457914031017">‏برای ارائه پیشنهادها و بهبود این ویژگی، نشانی وب و محتوای کامل صفحه سایتی که بازدید می‌کنید با Google هم‌رسانی می‌شود</translation>
 <translation id="7501338159181931945">‏این گذرکلیدها در Windows Hello در این رایانه ذخیره می‌شود. این گذرکلیدها در «حساب Growser» شما ذخیره نمی‌شود.</translation>
 <translation id="1921051356055149189">‏ویرایش در «حساب Growser»</translation>
 <translation id="4498223799912841817">‏حذف از Growser</translation>
@@ -11936,29 +11936,29 @@ other {# پنجره خصوصی باز}
 <translation id="5680951041809780964">‏برای حذف کردن داده‌های مرور از همه دستگاه‌های همگام‌سازی‌شده و «حساب Growser»، <ph name="BEGIN_LINK"/>به سیستم وارد شوید<ph name="END_LINK"/>.</translation>
 <translation id="908980466794178222">‏وقتی به سیستم وارد شده باشید، ممکن است <ph name="BEGIN_LINK_SEARCH"/>سابقه «جستجو»<ph name="END_LINK_SEARCH"/> و <ph name="BEGIN_LINK_GOOGLE"/>انواع دیگر فعالیت<ph name="END_LINK_GOOGLE"/> در «حساب Growser» شما ذخیره شوند. هر زمان خواستید می‌توانید آن‌ها را حذف کنید.</translation>
 <translation id="1024884937839269099">‏وقتی به سیستم وارد شده باشید، ممکن است <ph name="BEGIN_LINK_GOOGLE"/>انواع دیگر فعالیت<ph name="END_LINK_GOOGLE"/> در «حساب Growser» شما ذخیره شوند. هر زمان خواستید می‌توانید آن‌ها را حذف کنید.</translation>
-<translation id="6533315466883598769">‏استفاده از «ترجمه Growser»</translation>
-<translation id="6010651352520077187">‏وقتی روشن باشد، «ترجمه Growser» پیشنهاد می‌کند که سایت‌ها را به زبان برگزیده‌تان ترجمه کند. «ترجمه Growser» می‌تواند سایت‌ها را به‌طور خودکار ترجمه کند.</translation>
-<translation id="6873499199714317035">‏وقتی روشن باشد، «ترجمه Growser» پیشنهاد می‌کند که سایت‌ها و فایل‌های PDF را به زبان ترجیحی ترجمه کند. «ترجمه Growser» می‌تواند سایت‌ها را به‌طور خودکار ترجمه کند.</translation>
-<translation id="5911030830365207728">‏ترجمه Growser</translation>
-<translation id="7458168200501453431">‏از همان غلط‌یاب املا استفاده می‌کند که در جستجوی Growser استفاده می‌شود. نوشتاری که در مرورگر تایپ کرده‌اید برای Growser ارسال می‌شود.</translation>
-<translation id="8972513834460200407">‏لطفاً با سرپرست شبکه خود بررسی کنید تا مطمئن شوید فایروال از بارگیری از سرورهای Growser جلوگیری نمی‌کند.</translation>
-<translation id="3407392651057365886">‏صفحات بیشتری پیش‌بارگیری می‌شوند. اگر درخواست ازطرف سایت‌های دیگر انجام شود، ممکن است صفحات ازطریق سرورهای Growser پیش‌بارگیری شوند.</translation>
-<translation id="1965578266762387357">‏وقتی در نوشتن کمک می‌گیرید، نشانی وب صفحه، محتوا، و نوشتار شما به Growser ارسال می‌شود. اطلاعات شخصی (مانند جزئیات پزشکی یا مالی) را وارد نکنید</translation>
+<translation id="6533315466883598769">‏استفاده از «ترجمه Google»</translation>
+<translation id="6010651352520077187">‏وقتی روشن باشد، «ترجمه Google» پیشنهاد می‌کند که سایت‌ها را به زبان برگزیده‌تان ترجمه کند. «ترجمه Google» می‌تواند سایت‌ها را به‌طور خودکار ترجمه کند.</translation>
+<translation id="6873499199714317035">‏وقتی روشن باشد، «ترجمه Google» پیشنهاد می‌کند که سایت‌ها و فایل‌های PDF را به زبان ترجیحی ترجمه کند. «ترجمه Google» می‌تواند سایت‌ها را به‌طور خودکار ترجمه کند.</translation>
+<translation id="5911030830365207728">‏ترجمه Google</translation>
+<translation id="7458168200501453431">‏از همان غلط‌یاب املا استفاده می‌کند که در جستجوی Google استفاده می‌شود. نوشتاری که در مرورگر تایپ کرده‌اید برای Google ارسال می‌شود.</translation>
+<translation id="8972513834460200407">‏لطفاً با سرپرست شبکه خود بررسی کنید تا مطمئن شوید فایروال از بارگیری از سرورهای Google جلوگیری نمی‌کند.</translation>
+<translation id="3407392651057365886">‏صفحات بیشتری پیش‌بارگیری می‌شوند. اگر درخواست ازطرف سایت‌های دیگر انجام شود، ممکن است صفحات ازطریق سرورهای Google پیش‌بارگیری شوند.</translation>
+<translation id="1965578266762387357">‏وقتی در نوشتن کمک می‌گیرید، نشانی وب صفحه، محتوا، و نوشتار شما به Google ارسال می‌شود. اطلاعات شخصی (مانند جزئیات پزشکی یا مالی) را وارد نکنید</translation>
 <translation id="3281851196103181918">‏سایتی که از آن بازدید می‌کنید می‌تواند مقدار کمی از اطلاعات را در Growser ذخیره کند. این کار عمدتاً برای تأیید اینکه شما روبات نیستید انجام می‌شود</translation>
 <translation id="7321946347180923218">‏همان‌طور که مرور می‌کنید، سایت‌ها می‌توانند ازطریق Growser بررسی کنند و بااستفاده از سایت قبلی که بازدید کرده‌اید درستی‌سنجی کنند که احتمالاً شما شخص واقعی هستید</translation>
 <translation id="3510488868237982080">‏اطلاعات بیشتر درباره اینکه چگونه هوش مصنوعی تجربه شما و کنترل‌های ارائه‌شده از Growser را شکل می‌دهد</translation>
-<translation id="3003253259757197230">‏نشانی‌های وبی که بازدید می‌کنید به Growser ارسال می‌شود تا پیش‌بینی شود ممکن است بعداً از چه سایت‌هایی بازدید کنید و همچنین اطلاعات بیشتری درباره صفحه‌ای که بازدید می‌کنید به شما نشان داده می‌شود</translation>
-<translation id="69739764870135975">‏اگر موتور جستجوی پیش‌فرضتان هم Growser باشد، پیشنهادهای بهتر و مرتبط‌تری درباره موضوع خواهید دید</translation>
+<translation id="3003253259757197230">‏نشانی‌های وبی که بازدید می‌کنید به Google ارسال می‌شود تا پیش‌بینی شود ممکن است بعداً از چه سایت‌هایی بازدید کنید و همچنین اطلاعات بیشتری درباره صفحه‌ای که بازدید می‌کنید به شما نشان داده می‌شود</translation>
+<translation id="69739764870135975">‏اگر موتور جستجوی پیش‌فرضتان هم Google باشد، پیشنهادهای بهتر و مرتبط‌تری درباره موضوع خواهید دید</translation>
 <translation id="8358717005361108959">‏نشانی‌های وبی که بازدید می‌کنید در «حساب Growser» شما ذخیره می‌شوند</translation>
 <translation id="4674867347456586454">‏وقتی به سیستم وارد شده باشید، این داده‌ها را به‌طور موقت به «حساب Growser» شما پیوند می‌دهد تا در همه برنامه‌های Growser از شما محافظت شود</translation>
-<translation id="8898822736010347272">‏نشانی‌های وب بعضی از صفحه‌هایی که بازدید می‌کنید، اطلاعات محدودی از سیستم، و برخی از محتوای صفحه را به Growser ارسال می‌کند تا به کشف تهدیدهای جدید و محافظت از همه افراد در وب کمک کند.</translation>
-<translation id="4255841059940367080">‏محافظت هم‌زمان با بهره‌گیری از هوش مصنوعی دربرابر سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک که براساس داده‌های مرور ارسالی به Growser است</translation>
+<translation id="8898822736010347272">‏نشانی‌های وب بعضی از صفحه‌هایی که بازدید می‌کنید، اطلاعات محدودی از سیستم، و برخی از محتوای صفحه را به Google ارسال می‌کند تا به کشف تهدیدهای جدید و محافظت از همه افراد در وب کمک کند.</translation>
+<translation id="4255841059940367080">‏محافظت هم‌زمان با بهره‌گیری از هوش مصنوعی دربرابر سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک که براساس داده‌های مرور ارسالی به Google است</translation>
 <translation id="6053586914913150093">‏نشانی‌های وب را به «مرور ایمن» ارسال می‌کند تا بررسی شوند. نمونه کوچکی از صفحات، بارگیری‌ها، فعالیت افزونه، و اطلاعات سیستم را هم ارسال می‌کند تا به کشف تهدیدهای جدید کمک کند. وقتی به سیستم وارد می‌شوید، این داده‌ها را به‌طور موقت به «حساب Growser» شما پیوند می‌دهد تا در همه برنامه‌های Growser از شما محافظت شود.</translation>
-<translation id="777637629667389858">‏وقتی به سیستم وارد شده باشید، در سراسر سرویس‌های Growser از شما محافظت می‌کند.</translation>
+<translation id="777637629667389858">‏وقتی به سیستم وارد شده باشید، در سراسر سرویس‌های Google از شما محافظت می‌کند.</translation>
 <translation id="4492544972585416410">‏وقتی به سیستم وارد شده باشید، این داده‌ها به «حساب Growser» شما پیوند داده می‌شود تا از شما در سراسر سرویس‌های Growser محافظت کند؛ مثلاً افزایش محافظت در Gmail پس‌از یک حادثه امنیتی.</translation>
-<translation id="6550891580932862748">‏دربرابر وب‌سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک از شما محافظت نمی‌کند. تنظیمات «مرور ایمن» شما در دیگر محصولات Growser تحت‌تأثیر قرار نخواهد گرفت.</translation>
-<translation id="1153636665119721804">‏برنامه محافظت پیشرفته Growser</translation>
-<translation id="8678192320753081984">‏برای افرادی که درمعرض خطر حمله‌های هدفمند هستند، قدرتمندترین امنیت حساب Growser را ارائه می‌دهد</translation>
+<translation id="6550891580932862748">‏دربرابر وب‌سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک از شما محافظت نمی‌کند. تنظیمات «مرور ایمن» شما در دیگر محصولات Google تحت‌تأثیر قرار نخواهد گرفت.</translation>
+<translation id="1153636665119721804">‏برنامه محافظت پیشرفته Google</translation>
+<translation id="8678192320753081984">‏برای افرادی که درمعرض خطر حمله‌های هدفمند هستند، قدرتمندترین امنیت حساب Google را ارائه می‌دهد</translation>
 <translation id="7803714812705886512">‏‫Growser از داده‌های کمتری (برای مثال، بخش‌هایی از نشانی‌های وب، اطلاعات بارگیری) برای تشخیص تهدید استفاده می‌کند</translation>
 <translation id="8602867356511778172">‏‫Growser از داده‌های بیشتری (برای نمونه، نشانی‌های وب، نمونه‌هایی از محتوای صفحه، اطلاعات سیستم) برای تشخیص سریع‌تر و دقیق‌تر تهدیدها استفاده می‌کند</translation>
 <translation id="2547602044908040111">‏اگر کنشگر، روزنامه‌نگار، چهره همگانی، دست‌اندرکار انتخابات، یا فرد دیگری با نقشی منحصربه‌فرد و پرخطر هستید، ممکن است به <ph name="BEGIN_LINK"/>برنامه محافظت پیشرفته<ph name="END_LINK"/> Growser علاقه‌مند باشید.</translation>
@@ -11969,51 +11969,51 @@ other {# پنجره خصوصی باز}
 <translation id="3172166850967951827">‏بعضی‌از افزونه‌ها می‌توانند موتور جستجو به Growser اضافه کنند</translation>
 <translation id="5433098395236481485">‏بارگیری فایل‌های PDF به‌جای باز کردن خودکار آن‌ها در Growser</translation>
 <translation id="4297918578409923363">‏Growser انتخاب کند سایت‌ها چه موقع صدا پخش کنند (توصیه می‌شود)</translation>
-<translation id="3721119614952978349">‏شما و Growser</translation>
-<translation id="5900302528761731119">‏عکس نمایهٔ Growser</translation>
-<translation id="2928030851119977280">‏انتخاب ذخیره شد. انتخاب شما زمانی اعمال می‌شود که به سیستم دیگر سرویس‌های Growser وارد شوید.</translation>
+<translation id="3721119614952978349">‏شما و Google</translation>
+<translation id="5900302528761731119">‏عکس نمایهٔ Google</translation>
+<translation id="2928030851119977280">‏انتخاب ذخیره شد. انتخاب شما زمانی اعمال می‌شود که به سیستم دیگر سرویس‌های Google وارد شوید.</translation>
 <translation id="1818532843473612004">‏در «حساب Growser»</translation>
 <translation id="8511856004631476285">‏وقتی روشن باشد، داده‌ها در «حساب Growser» شما ذخیره می‌شود و می‌توان از آن‌ها در همه دستگاه‌هایتان استفاده کرد. و اگر خاموش باشد، داده‌ها فقط در این دستگاه ذخیره می‌شود.</translation>
-<translation id="7846296061357476882">‏سرویس‌های Growser</translation>
+<translation id="7846296061357476882">‏سرویس‌های Google</translation>
 <translation id="8032692752324456430">‏با این کار از سیستم حساب Growser خود خارج می‌شوید. نشانک‌ها، سابقه، گذرواژه‌ها و سایر موارد دیگر همگام‌سازی نمی‌شوند.</translation>
 <translation id="3142647462186639376">‏همه داده‌های همگام‌سازی‌شده را با <ph name="BEGIN_LINK"/>گذرعبارت همگام‌سازی<ph name="END_LINK"/> رمزگذاری کنید. روش‌های پرداخت و نشانی‌های ذخیره‌شده در Google Pay رمزگذاری نخواهند شد. سابقه مرور Growser همگام‌سازی نخواهد شد.</translation>
-<translation id="63566973648609420">‏فقط فردی که گذرعبارت شما را دارد می‌تواند اطلاعات رمزگذاری‌شده‌تان را بخواند. این گذرعبارت به Growser ارسال یا در سرورهای آن ذخیره نمی‌شود. اگر گذرعبارتتان را فراموش کنید، باید همگام‌سازی را بازنشانی کنید. <ph name="BEGIN_LINK"/>بازنشانی همگام‌سازی<ph name="END_LINK"/></translation>
-<translation id="7186568385131859684">‏کنترل کنید چگونه از سابقه مرور شما با دیگر داده‌هایتان از همه سرویس‌های Growser استفاده شود</translation>
-<translation id="5728072125198221967">‏سرویس‌های پیوندشده Growser</translation>
+<translation id="63566973648609420">‏فقط فردی که گذرعبارت شما را دارد می‌تواند اطلاعات رمزگذاری‌شده‌تان را بخواند. این گذرعبارت به Google ارسال یا در سرورهای آن ذخیره نمی‌شود. اگر گذرعبارتتان را فراموش کنید، باید همگام‌سازی را بازنشانی کنید. <ph name="BEGIN_LINK"/>بازنشانی همگام‌سازی<ph name="END_LINK"/></translation>
+<translation id="7186568385131859684">‏کنترل کنید چگونه از سابقه مرور شما با دیگر داده‌هایتان از همه سرویس‌های Google استفاده شود</translation>
+<translation id="5728072125198221967">‏سرویس‌های پیوندشده Google</translation>
 <translation id="3848443004871354246">‏‫حساب Growser</translation>
 <translation id="3293574207873361017">‏مدیریت «حساب Growser»</translation>
 <translation id="6901130673208235020">‏وقتی سابقه مرور را جستجو می‌کنید، عبارات جستجوشده در سابقه، محتوای صفحه با منطبق‌ترین نتایج، و خروجی‌های مدل تولیدشده به Growser ارسال می‌شوند</translation>
 <translation id="3178434360326457238">‏وقتی سایت‌ها را مرور می‌کنید، محتوای صفحه آن‌ها به‌صورت رمزگذاری‌شده در دستگاهتان ذخیره می‌شود. این ویژگی ممکن است بر عملکرد Growser تأثیر بگذارد</translation>
-<translation id="8622145666696249878">‏«حالت هوشواره‌ای جستجوی Growser» و برنامه‌های متصل‌شده</translation>
+<translation id="8622145666696249878">‏«حالت هوشواره‌ای جستجوی Google» و برنامه‌های متصل‌شده</translation>
 <translation id="2760679829473121490">‏اعلان‌های سیستم درباره ویژگی‌ها و نکته‌های Growser نشان داده شود</translation>
 <translation id="6713316345564743478">‏برای بررسی گذرواژه‌های لورفته، به سیستم «حساب Growser» خود وارد شوید</translation>
-<translation id="1342886103232377846">‏برای بررسی گذرواژه‌های لورفته، به «مدیر گذرواژه Growser» بروید</translation>
-<translation id="6766488013065406604">‏رفتن به «مدیر گذرواژه Growser»</translation>
+<translation id="1342886103232377846">‏برای بررسی گذرواژه‌های لورفته، به «مدیر گذرواژه Google» بروید</translation>
+<translation id="6766488013065406604">‏رفتن به «مدیر گذرواژه Google»</translation>
 <translation id="5408271390996168857">‏شما قوی‌ترین امنیت Growser را دارید</translation>
 <translation id="2888959493235069176">‏هوشواره در Growser</translation>
-<translation id="5058786435107472268">‏افراد بازبین ممکن است داده‌های ارسال‌شده به Growser را برای بهبود فناوری هوش مصنوعی Growser ببینند</translation>
-<translation id="4928488083257788101">‏افراد بازبین ممکن است داده‌های ارسال‌شده به Growser را برای بهبود این ویژگی ببینند</translation>
-<translation id="6690687289858134062">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Growser» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد.</translation>
-<translation id="1377438103060664754">‏اگر یکی از گذرواژه‌هایتان در یک سرقت اطلاعات شبکه پیدا شود، «مدیر گذرواژه Growser» می‌پرسد آیا مایلید آن را به یک گذرواژه قوی تغییر دهید</translation>
-<translation id="1045487161760507186">‏لازم نیست گذرواژه را به‌خاطر بسپارید چون در «مدیر گذرواژه Growser» برای شما ذخیره می‌شود</translation>
-<translation id="2696675923413008404">‏محتوای این سایت، ازجمله نشانی وب آن، به Growser ارسال می‌شود و افراد بازبین ممکن است این داده‌ها را برای بهبود دادن این ویژگی ببینند.</translation>
+<translation id="5058786435107472268">‏افراد بازبین ممکن است داده‌های ارسال‌شده به Google را برای بهبود فناوری هوش مصنوعی Growser ببینند</translation>
+<translation id="4928488083257788101">‏افراد بازبین ممکن است داده‌های ارسال‌شده به Google را برای بهبود این ویژگی ببینند</translation>
+<translation id="6690687289858134062">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Google» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد.</translation>
+<translation id="1377438103060664754">‏اگر یکی از گذرواژه‌هایتان در یک سرقت اطلاعات شبکه پیدا شود، «مدیر گذرواژه Google» می‌پرسد آیا مایلید آن را به یک گذرواژه قوی تغییر دهید</translation>
+<translation id="1045487161760507186">‏لازم نیست گذرواژه را به‌خاطر بسپارید چون در «مدیر گذرواژه Google» برای شما ذخیره می‌شود</translation>
+<translation id="2696675923413008404">‏محتوای این سایت، ازجمله نشانی وب آن، به Google ارسال می‌شود و افراد بازبین ممکن است این داده‌ها را برای بهبود دادن این ویژگی ببینند.</translation>
 <translation id="4770046633685474652">‏بازطراحی Growser، تقویت‌شده با هوش مصنوعی</translation>
-<translation id="4682807230647698604">‏وقتی از این ویژگی‌ها استفاده می‌کنید، داده‌های مربوطه برای ایجاد تجربه‌های هوش مصنوعی به Growser ارسال می‌شود</translation>
-<translation id="9130857050314385402">‏وقتی که از مهارتی استفاده می‌کنید، عنوان زبانه‌ها و نشانی‌های وب به Growser ارسال می‌شود</translation>
+<translation id="4682807230647698604">‏وقتی از این ویژگی‌ها استفاده می‌کنید، داده‌های مربوطه برای ایجاد تجربه‌های هوش مصنوعی به Google ارسال می‌شود</translation>
+<translation id="9130857050314385402">‏وقتی که از مهارتی استفاده می‌کنید، عنوان زبانه‌ها و نشانی‌های وب به Google ارسال می‌شود</translation>
 <translation id="6889302653504319751">‏«مهارت‌ها» در «حساب Growser» شما ذخیره می‌شوند</translation>
 <translation id="7247922309426191342">‏‫Growser می‌تواند برای زبان‌هایی که در اینجا نشان داده شده است زیرنویس ناشنوایان تولید و ترجمه کند</translation>
 <translation id="113229251350204705">‏‫Growser می‌تواند برای زبان‌هایی که در اینجا نشان داده شده است زیرنویس ناشنوایان ایجاد کند</translation>
-<translation id="2523184218357549926">‏نشانی وب صفحه‌هایی را که بازدید می‌کنید برای Growser ارسال می‌کند</translation>
+<translation id="2523184218357549926">‏نشانی وب صفحه‌هایی را که بازدید می‌کنید برای Google ارسال می‌کند</translation>
 <translation id="2489769822799748314">‏کمک به بهبود ویژگی‌ها و عملکرد Growser</translation>
 <translation id="1236327016477620515">‏به‌طور خودکار آمار کاربرد و گزارش‌های خرابی را به Growser ارسال می‌کند</translation>
-<translation id="4847986390991794208">‏هوشمندی‌های Growser را در Growser دریافت کنید</translation>
+<translation id="4847986390991794208">‏هوشمندی‌های Google را در Growser دریافت کنید</translation>
 <translation id="4849857027852929587">‏برای ذخیره کردن گذرواژه‌ها در «حساب Growser» خود و استفاده کردن از آن‌ها، هویتتان را درستی‌سنجی کنید</translation>
 <translation id="4571634846305359773">‏برای اطمینان از اینکه همیشه می‌توانید از گذرواژه‌های ذخیره‌شده در «حساب Growser» خود استفاده کنید، هویتتان را درستی‌سنجی کنید</translation>
-<translation id="1067922213147265141">‏سایر سرویس‌های Growser</translation>
+<translation id="1067922213147265141">‏سایر سرویس‌های Google</translation>
 <translation id="5611620894475877872">‏رمزگذاری گذرواژه‌های همگام‌سازی‌شده با «حساب Growser» شما</translation>
 <translation id="2934862573358659343">‏استفاده از رمزگذاری پیش‌فرض Growser برای گذرواژه‌های موجود در «حساب Growser» شما</translation>
-<translation id="2234876718134438132">‏همگام‌سازی و سرویس‌های Growser</translation>
-<translation id="90129144187791159">‏این حساب با Growser منسوب نیست، بنابراین ویژگی‌هایی مانند «همگام‌سازی Growser» دردسترس نیست.</translation>
+<translation id="2234876718134438132">‏همگام‌سازی و سرویس‌های Google</translation>
+<translation id="90129144187791159">‏این حساب با Google منسوب نیست، بنابراین ویژگی‌هایی مانند «همگام‌سازی Growser» دردسترس نیست.</translation>
 <translation id="8576758133946664895">Growser Root Store</translation>
 <translation id="465996245977626576">‏‫Growser Root Store حاوی گواهینامه‌هایی از «مراجع صدور گواهینامه» مورداعتماد
       «برنامه Growser Root» است و به‌طور مستمر و پیوسته مرور می‌شود.</translation>
@@ -12023,7 +12023,7 @@ other {# پنجره خصوصی باز}
 <translation id="1017340475205725100">‏گزارش‌های کاربر ChromeOS Growser</translation>
 <translation id="7635904580734496104">‏شناسه «حساب Growser»</translation>
 <translation id="5221420127618874650">‏ذخیره در «حساب Growser»</translation>
-<translation id="691102290537033604">‏این افزونه می‌تواند کدی را اجرا کند که توسط Growser بررسی نشده است. این کار ممکن است ناامن باشد و فقط باید درصورتی این گزینه را فعال کنید که بدانید چه کاری انجام می‌دهید.</translation>
+<translation id="691102290537033604">‏این افزونه می‌تواند کدی را اجرا کند که توسط Google بررسی نشده است. این کار ممکن است ناامن باشد و فقط باید درصورتی این گزینه را فعال کنید که بدانید چه کاری انجام می‌دهید.</translation>
 <translation id="2375391460087228850">‏برنامه‌های Growser</translation>
 <translation id="7370738934099833954">‏افزونه‌ها برافزاهایی برای Growser هستند که می‌توانند به شما کمک کنند کارهای بیشتری انجام دهید</translation>
 <translation id="6629808816989244742">‏برافزاهایی برای Growser هستند که می‌توانند به شما کمک کنند کارهای بیشتری انجام دهید</translation>
@@ -12034,19 +12034,19 @@ other {# پنجره خصوصی باز}
 <translation id="4185805227652169236">{COUNT,plural, =1{‏# مخاطب دردسترس نیست. برای استفاده از «هم‌رسانی با اطراف» با این مخاطب، نشانی ایمیل مرتبط با «حساب Growser» او را به مخاطبین خود اضافه کنید.}one{‏# مخاطب دردسترس نیست. برای استفاده از «هم‌رسانی با اطراف» با این مخاطب، نشانی ایمیل مرتبط با «حساب Growser» او را به مخاطبین خود اضافه کنید.}other{‏# مخاطب دردسترس نیستند. برای استفاده از «هم‌رسانی با اطراف» با این مخاطبین، نشانی‌های ایمیل مرتبط با «حساب‌های Growser» آن‌ها را به مخاطبین خود اضافه کنید.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{‏# مخاطب دردسترس نیست. برای استفاده از <ph name="FEATURE_NAME"/> با آن‌ها، نشانی ایمیل مرتبط با «حساب Growser» آن‌ها را به مخاطبین خود اضافه کنید.}one{‏# مخاطب دردسترس نیست. برای استفاده از <ph name="FEATURE_NAME"/> با آن‌ها، نشانی‌های ایمیل مرتبط با «حساب Growser» آن‌ها را به مخاطبین خود اضافه کنید.}other{‏# مخاطب دردسترس نیست. برای استفاده از <ph name="FEATURE_NAME"/> با آن‌ها، نشانی‌های ایمیل مرتبط با «حساب Growser» آن‌ها را به مخاطبین خود اضافه کنید.}}</translation>
 <translation id="3115470387083988713">‏برای افزایش ایمنی، می‌توانید گذرواژه‌ها را قبل‌از ذخیره شدن در «حساب Growser» در دستگاهتان رمزگذاری کنید</translation>
-<translation id="8042331986490021244">‏گذرواژه‌هایتان قبل‌از ذخیره شدن در «مدیر گذرواژه Growser» در دستگاهتان رمزگذاری می‌شوند</translation>
+<translation id="8042331986490021244">‏گذرواژه‌هایتان قبل‌از ذخیره شدن در «مدیر گذرواژه Google» در دستگاهتان رمزگذاری می‌شوند</translation>
 <translation id="1440474484372226561">‏گذرواژه شما هم‌رسانی نشد. اتصال اینترنت را بررسی کنید و مطمئن شوید که به سیستم Growser وارد شده باشید. سپس، دوباره امتحان کنید.</translation>
-<translation id="6667187897999649121">‏درحال‌حاضر، می‌توانید گذرواژه‌ها را فقط با اعضای خانواده هم‌رسانی کنید. <ph name="BEGIN_LINK"/>گروه خانواده‌ای با حداکثر ۶ عضو ایجاد کنید<ph name="END_LINK"/> و بهره بیشتری از محصولات و اشتراک‌ها در Growser ببرید.</translation>
-<translation id="3767835232661747729">‏درحال‌حاضر، می‌توانید گذرواژه‌ها را فقط با اعضای خانواده هم‌رسانی کنید. <ph name="BEGIN_LINK"/>از اعضای خانواده دعوت کنید<ph name="END_LINK"/> به گروهتان بپیوندند تا از محصولات و اشتراک‌ها در سراسر Growser بهره بیشتری ببرید.</translation>
-<translation id="4509277363725254222">‏وقتی نسخه‌ای از <ph name="BEGIN_BOLD_USERNAME"/>نام کاربری<ph name="END_BOLD_USERNAME"/> و <ph name="BEGIN_BOLD_PASSWORD"/>گذرواژه<ph name="END_BOLD_PASSWORD"/> خود را هم‌رسانی کنید، عضو خانواده‌تان می‌تواند بااستفاده از «مدیر گذرواژه Growser» این اطلاعات را وارد کند</translation>
-<translation id="3618647122592024084">‏اکنون <ph name="RECIPIENT_NAME"/> می‌تواند نام کاربری و گذرواژه شما را هنگام استفاده از «مدیر گذرواژه Growser» به‌کار ببرد. به او بگویید برای ورود به سیستم به <ph name="WEBSITE"/> برود.</translation>
-<translation id="7191632649590906354">‏اکنون اعضای خانواده شما می‌توانند نام کاربری و گذرواژه شما را هنگام استفاده از «مدیر گذرواژه Growser» به‌کار ببرند. به آن‌ها بگویید برای ورود به سیستم به <ph name="WEBSITE"/> بروند.</translation>
+<translation id="6667187897999649121">‏درحال‌حاضر، می‌توانید گذرواژه‌ها را فقط با اعضای خانواده هم‌رسانی کنید. <ph name="BEGIN_LINK"/>گروه خانواده‌ای با حداکثر ۶ عضو ایجاد کنید<ph name="END_LINK"/> و بهره بیشتری از محصولات و اشتراک‌ها در Google ببرید.</translation>
+<translation id="3767835232661747729">‏درحال‌حاضر، می‌توانید گذرواژه‌ها را فقط با اعضای خانواده هم‌رسانی کنید. <ph name="BEGIN_LINK"/>از اعضای خانواده دعوت کنید<ph name="END_LINK"/> به گروهتان بپیوندند تا از محصولات و اشتراک‌ها در سراسر Google بهره بیشتری ببرید.</translation>
+<translation id="4509277363725254222">‏وقتی نسخه‌ای از <ph name="BEGIN_BOLD_USERNAME"/>نام کاربری<ph name="END_BOLD_USERNAME"/> و <ph name="BEGIN_BOLD_PASSWORD"/>گذرواژه<ph name="END_BOLD_PASSWORD"/> خود را هم‌رسانی کنید، عضو خانواده‌تان می‌تواند بااستفاده از «مدیر گذرواژه Google» این اطلاعات را وارد کند</translation>
+<translation id="3618647122592024084">‏اکنون <ph name="RECIPIENT_NAME"/> می‌تواند نام کاربری و گذرواژه شما را هنگام استفاده از «مدیر گذرواژه Google» به‌کار ببرد. به او بگویید برای ورود به سیستم به <ph name="WEBSITE"/> برود.</translation>
+<translation id="7191632649590906354">‏اکنون اعضای خانواده شما می‌توانند نام کاربری و گذرواژه شما را هنگام استفاده از «مدیر گذرواژه Google» به‌کار ببرند. به آن‌ها بگویید برای ورود به سیستم به <ph name="WEBSITE"/> بروند.</translation>
 <translation id="2016576853804262709">‏عضو خانواده‌تان فعلاً نمی‌تواند گذرواژه‌ها را دریافت کند. از او بخواهید Growser را به‌روزرسانی و گذرواژه‌هایش را همگام‌سازی کند.</translation>
 <translation id="7452861405952250711">‏<ph name="BRAND"/> زمانی می‌تواند گذرواژه‌هایتان را بررسی کند که با «حساب Growser» خود به سیستم وارد شوید</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{‏‫{COUNT} گذرواژه فقط در این دستگاه ذخیره شده است. برای استفاده از آن در دستگاه‌های دیگرتان، <ph name="BEGIN_LINK"/>آن را در «حساب Growser» خود ذخیره کنید<ph name="END_LINK"/>.}one{‏‫{COUNT} گذرواژه فقط در این دستگاه ذخیره شده است. برای استفاده از آن در دستگاه‌های دیگرتان، <ph name="BEGIN_LINK"/>آن را در «حساب Growser» خود ذخیره کنید<ph name="END_LINK"/>.}other{‏‫{COUNT} گذرواژه فقط در این دستگاه ذخیره شده است. برای استفاده از آن‌ها در دستگاه‌های دیگرتان، <ph name="BEGIN_LINK"/>آن‌ها را در «حساب Growser» خود ذخیره کنید<ph name="END_LINK"/>.}}</translation>
-<translation id="1095879482467973146">‏«مدیر گذرواژه Growser» در وب</translation>
+<translation id="1095879482467973146">‏«مدیر گذرواژه Google» در وب</translation>
 <translation id="1368798504801939187">‏با وارد شدن به سیستم در <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/>، حتی زمانی‌که از Growser یا Android استفاده نمی‌کنید، گذرواژه‌هایتان را مشاهده کنید</translation>
-<translation id="829923460755755423">‏میان‌بری به «مدیر گذرواژه Growser» اضافه کنید</translation>
+<translation id="829923460755755423">‏میان‌بری به «مدیر گذرواژه Google» اضافه کنید</translation>
 <translation id="7244677273667272006">‏هویت خود را درستی‌سنجی کنید تا بتوانید گذرواژه را اضافه کنید و آن را با «حساب Growser» خود در تمام دستگاه‌ها دریافت کنید</translation>
 <translation id="8189517459248805166">‏گذرواژه شما برای <ph name="WEBSITE"/> در این دستگاه و «حساب Growser» شما ذخیره شده است می‌خواهید کدام‌یک را حذف کنید؟</translation>
 <translation id="9101265711096405922">‏از «حساب Growser» شما.</translation>
@@ -12064,28 +12064,28 @@ other {# پنجره خصوصی باز}
 <translation id="4786289993714497244">‏محتوای صفحه‌های گذرواژه و اطلاعات مرتبط به Growser ارسال می‌شود و افرادی آن‌ها را بازبینی می‌کنند. گذرواژه شما رمزگذاری شده است و برای هیچ‌کس قابل‌مشاهده نیست. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت عمومی اطلاعات شبکه پیدا کند، می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد</translation>
 <translation id="899508106612248318">‏به Growser اجازه دهید گذرواژه <ph name="WEBSITE"/> را به‌طور خودکار تغییر دهد</translation>
-<translation id="5710383353978348431">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Growser» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد. <ph name="BEGIN_LINK"/>اطلاعات بیشتر درباره «تغییر خودکارشده گذرواژه»<ph name="END_LINK"/></translation>
+<translation id="5710383353978348431">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Google» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد دهد گذرواژه را برای شما تغییر دهد. <ph name="BEGIN_LINK"/>اطلاعات بیشتر درباره «تغییر خودکارشده گذرواژه»<ph name="END_LINK"/></translation>
 <translation id="560743248410493208">‏‫Growser برای تغییر دادن گذرواژه‌تان به کمک نیاز دارد</translation>
 <translation id="4246636650471208372">‏برای استفاده از «مهارت‌ها»، با «حساب Growser» که «Gemini در Growser» در آن فعال است به سیستم Growser وارد شوید</translation>
 <translation id="8111843310458688756">‏ویژگی «مهارت‌ها» درحال‌حاضر غیرفعال است. برای شروع به کار، «تنظیمات» Growser را به‌روز کنید.</translation>
 <translation id="118870493070173224">‏مهارت‌هایتان در «حساب Growser» شما ذخیره می‌شود،</translation>
-<translation id="3176984568033229317">‏«جستجوی Growser» را به Edge بیاورید</translation>
-<translation id="3166256634240273583">‏هنگامی که زبانه جدید باز می‌کنید و در نوار نشانی مرورگر هستید، مستقیماً از «جستجوی Growser» استفاده کنید.</translation>
-<translation id="76131528886466333">‏افزونه «جستجوی Growser» را برای Microsoft Edge نصب کنید</translation>
+<translation id="3176984568033229317">‏«جستجوی Google» را به Edge بیاورید</translation>
+<translation id="3166256634240273583">‏هنگامی که زبانه جدید باز می‌کنید و در نوار نشانی مرورگر هستید، مستقیماً از «جستجوی Google» استفاده کنید.</translation>
+<translation id="76131528886466333">‏افزونه «جستجوی Google» را برای Microsoft Edge نصب کنید</translation>
 <translation id="8323744572398547859">‏برای اینکه به زبانه‌های بازشده در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین گذرواژه‌هایتان و اطلاعات دیگر را در همه دستگاه‌هایتان دریافت خواهید کرد. هرزمان بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سرویس‌های دیگر را براساس سابقه‌تان شخصی‌سازی کند.</translation>
 <translation id="7907312522152480478">‏برای اینکه به زبانه‌های بازشده در سایر دستگاه‌ها دسترسی داشته باشید، هویتتان را درستی‌سنجی کنید و سابقه و زبانه‌ها را همگام‌سازی کنید. هرزمان بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سرویس‌های دیگر را براساس سابقه‌تان شخصی‌سازی کند.</translation>
 <translation id="2259337945538989999">‏برای اینکه به زبانه‌های سایر دستگاه‌هایتان دسترسی داشته باشید، هویتتان را درستی‌سنجی کنید. هرزمان بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سرویس‌های دیگر را براساس سابقه‌تان شخصی‌سازی کند.</translation>
 <translation id="3240718227457961717">‏برای اینکه به زبانه‌های بازشده در سایر دستگاه‌ها دسترسی داشته باشید، سابقه و زبانه‌ها را با <ph name="ACCOUNT_EMAIL"/> همگام‌سازی کنید. هرزمان بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سرویس‌های دیگر را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="2246549592927364792">‏توضیحات تصویر از Growser دریافت شود؟</translation>
+<translation id="2246549592927364792">‏توضیحات تصویر از Google دریافت شود؟</translation>
 <translation id="6842321291404176019">‏مدیریت «حساب Growser»</translation>
-<translation id="7782102568078991263">‏پیشنهاد دیگری از Growser وجود ندارد</translation>
+<translation id="7782102568078991263">‏پیشنهاد دیگری از Google وجود ندارد</translation>
 <translation id="1125610294554423504">‏آزمایشی‌های Growser…</translation>
 <translation id="3592763781862723495">‏«شرایط خدمات Growser» در تاریخ ۳۱ مارس تغییر می‌کند</translation>
 <translation id="4863113847665206034">‏یادداشت‌های انتشار Growser Enterprise</translation>
 <translation id="8880009256105053174">‏جستجوی این صفحه با Growser…</translation>
 <translation id="8643443571868262066">‏ممکن است <ph name="FILE_NAME"/> خطرناک باشد. برای اسکن کردن به «محافظت پیشرفته Growser» ارسال شود؟</translation>
-<translation id="9112786533191410418">‏<ph name="FILE_NAME"/> ممکن است خطرناک باشد. برای اسکن کردن به Growser ارسال شود؟</translation>
-<translation id="5261799091118902550">‏این فایل ممکن است ویروس یا بدافزار باشد. می‌توانید آن را برای Growser ارسال کنید تا ایمن بودن آن را بررسی کند.</translation>
+<translation id="9112786533191410418">‏<ph name="FILE_NAME"/> ممکن است خطرناک باشد. برای اسکن کردن به Google ارسال شود؟</translation>
+<translation id="5261799091118902550">‏این فایل ممکن است ویروس یا بدافزار باشد. می‌توانید آن را برای Google ارسال کنید تا ایمن بودن آن را بررسی کند.</translation>
 <translation id="6427068192186142792">‏Growser همین‌حالا از بارگیری فایل خطرناکی جلوگیری کرد. با «محافظت بهبودیافته»، امنیت شما بیش‌از این افزایش خواهد یافت.</translation>
 <translation id="3601817089411059195">‏‫<ph name="FILENAME"/> ممکن است خطرناک باشد. اگر می‌خواهید Growser آن را درستی‌سنجی کند، گذرواژه اضافه کنید یا می‌توانید مستقیماً آن را بارگیری کنید.</translation>
 <translation id="8558379661202483425">‏«برنامه‌های Growser» &gt; «<ph name="APP_NAME"/>»</translation>
@@ -12099,36 +12099,36 @@ other {# پنجره خصوصی باز}
 <translation id="3841738495771204227">‏برنامه‌ای دیگر بر روی رایانه شما یک برنامه را اضافه کرده است که ممکن است نحوه کارکرد Growser را تغییر دهد.</translation>
 <translation id="7126263064588272381">‏برنامه‌ای دیگر بر روی رایانه شما یک برنامه افزودنی را اضافه کرده است که ممکن است نحوه کارکرد Growser را تغییر دهد.</translation>
 <translation id="4172864922628327657">‏برنامه‌ای دیگر بر روی رایانه شما یک زمینه را اضافه کرده است که ممکن است نحوه کارکرد Growser را تغییر دهد.</translation>
-<translation id="3105796011181310544">‏به Growser تغییر می‌دهید؟</translation>
-<translation id="4837128290434901661">‏به «جستجوی Growser» تغییر می‌دهید؟</translation>
+<translation id="3105796011181310544">‏به Google تغییر می‌دهید؟</translation>
+<translation id="4837128290434901661">‏به «جستجوی Google» تغییر می‌دهید؟</translation>
 <translation id="3943902841682071">‏نسخه‌های قدیمی «برنامه‌های Growser» بعداز دسامبر ۲۰۲۲ در دستگاه‌های Windows باز نخواهند شد. برای به‌روزرسانی به نسخه جدید یا برداشتن این برنامه، با سرپرست تماس بگیرید.</translation>
 <translation id="8819011161186914037">‏«برنامه‌های Growser» درحال انتقال به «برنامه‌های وب پیش‌رو» هستند. سازمان شما این «برنامه Growser» را در مرورگرتان نصب کرده است. برای باز کردن «برنامه وب پیش‌رو» از فهرست «برنامه‌ها»، ابتدا با سرپرست تماس بگیرید و از او بخواهید «برنامه Growser» را حذف نصب کند. در این فاصله، می‌توانید برای باز کردن <ph name="EXTENSION_NAME"/> در وب به <ph name="EXTENSION_LAUNCH_URL"/> بروید.</translation>
 <translation id="646124512503317592">‏نسخه‌های قدیمی «برنامه‌های Growser» بعداز دسامبر ۲۰۲۲ در دستگاه‌های Windows باز نخواهند شد. می‌توانید بررسی کنید که آیا نسخه جدیدی دردسترس است یا نه.</translation>
 <translation id="933653713937577409">‏درباره «برنامه‌های Growser» پشتیبانی‌نشده بیشتر بدانید</translation>
-<translation id="4092709865241032354">‏برای اینکه «مدیر گذرواژه Growser» اطلاعات ورود به سیستم شما را ذخیره کند، نام کاربری‌تان در این سایت را اضافه کنید</translation>
+<translation id="4092709865241032354">‏برای اینکه «مدیر گذرواژه Google» اطلاعات ورود به سیستم شما را ذخیره کند، نام کاربری‌تان در این سایت را اضافه کنید</translation>
 <translation id="1050292285963299821">‏همچنان از گذرواژه‌های ذخیره‌شده در «حساب Growser» خود استفاده کنید</translation>
 <translation id="623821062113722442">‏به ذخیره گذرواژه‌ها در «حساب Growser» خود ادامه دهید</translation>
 <translation id="4769005558293498755">‏گذرواژه‌ها در حساب Growser شما ذخیره می‌شود تا بتوانید در همه دستگاه‌هایتان از آن‌ها استفاده کنید</translation>
-<translation id="6247557882553405851">‏مدیر گذرواژه Growser</translation>
+<translation id="6247557882553405851">‏مدیر گذرواژه Google</translation>
 <translation id="5902333873367271103">‏هویت خود را درستی‌سنجی کنید تا آن را با «حساب Growser» خود در تمام دستگاه‌ها دریافت کنید</translation>
-<translation id="6520087076882753524">‏می‌توانید گذرواژه‌های ذخیره‌شده در «مدیر گذرواژه Growser» را مشاهده و مدیریت کنید</translation>
-<translation id="5181172023548002891">‏در «مدیر گذرواژه Growser» برای <ph name="ACCOUNT"/></translation>
-<translation id="7668423670802040666">‏در «مدیر گذرواژه Growser» برای <ph name="ACCOUNT"/></translation>
+<translation id="6520087076882753524">‏می‌توانید گذرواژه‌های ذخیره‌شده در «مدیر گذرواژه Google» را مشاهده و مدیریت کنید</translation>
+<translation id="5181172023548002891">‏در «مدیر گذرواژه Google» برای <ph name="ACCOUNT"/></translation>
+<translation id="7668423670802040666">‏در «مدیر گذرواژه Google» برای <ph name="ACCOUNT"/></translation>
 <translation id="6364173777171379284">‏گذرواژه‌ها به‌طور ایمن در حساب Growser ذخیره می‌شود و هرگز لازم نیست آن‌ها را دوباره تایپ کنید</translation>
 <translation id="8035640035083640426">‏هروقت به سیستم حساب Growser وارد می‌شوید، به گذرواژه‌هایتان دسترسی داشته باشید</translation>
 <translation id="9010330063886818303">‏برای ذخیره گذرواژه در «حساب Growser»، به سیستم وارد شوید و همگام‌سازی را روشن کنید.</translation>
 <translation id="2618542259010630366">‏برای ذخیره گذرواژه‌ها در «حساب Growser»، همگام‌سازی را روشن کنید.</translation>
 <translation id="6307677019050188653">‏‫Growser درحال بار کردن پرچم‌ها از فایل خط فرمان است. ممکن است ثبات و امنیت تحت تأثیر قرار بگیرد.</translation>
-<translation id="7602868996817972616">‏پرسیدن از Growser درباره این صفحه</translation>
-<translation id="7084095352418993433">‏پرسیدن از Growser درباره این صفحه: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">‏جستجو کردن در Growser یا تایپ نشانی وب</translation>
+<translation id="7602868996817972616">‏پرسیدن از Google درباره این صفحه</translation>
+<translation id="7084095352418993433">‏پرسیدن از Google درباره این صفحه: <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">‏جستجو کردن در Google یا تایپ نشانی وب</translation>
 <translation id="4097560579602855702">‏جستجو در Growser</translation>
-<translation id="6621282332208609777">‏از Growser بپرسید یا نشانی وبی تایپ کنید</translation>
-<translation id="835927394551949760">‏از Growser بپرسید</translation>
+<translation id="6621282332208609777">‏از Google بپرسید یا نشانی وبی تایپ کنید</translation>
+<translation id="835927394551949760">‏از Google بپرسید</translation>
 <translation id="2856216380429599274">‏Growser پیش‌فرض</translation>
 <translation id="4334778460914339013">‏زمینه به پیش‌فرض Growser تغییر کرد</translation>
-<translation id="2983311431122838216">‏پرسیدن از «حالت هوشواره‌ای» در «جستجوی Growser»</translation>
-<translation id="6998036632333022623">‏درحال هم‌رسانی زبانه‌ها با Growser</translation>
+<translation id="2983311431122838216">‏پرسیدن از «حالت هوشواره‌ای» در «جستجوی Google»</translation>
+<translation id="6998036632333022623">‏درحال هم‌رسانی زبانه‌ها با Google</translation>
 <translation id="1957188536718247425">‏پرسیدن از Growser درباره زبانه قبلی</translation>
 <translation id="964903383988132751">‏پرسیدن از Growser درباره زبانه قبلی: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">‏پرسیدن از Growser درباره صفحه قبلی</translation>
@@ -12145,24 +12145,24 @@ other {# پنجره خصوصی باز}
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         از منو کارت می‌توانید تنظیمات را مدیریت کنید یا در «سفارشی‌سازی کردن Growser» گزینه‌های بیشتری ببینید.</translation>
-<translation id="7812170317334653156">‏«تقویم Growser» پنهان شد</translation>
-<translation id="6913051485529944333">‏«تقویم Growser» را دیگر در این صفحه نخواهید دید</translation>
-<translation id="6696214841962677136">‏درحال دیدن تقویمتان هستید تا به شما کمک کند به‌راحتی به رویداد بعدی‌تان در «تقویم Growser» بروید.
+<translation id="7812170317334653156">‏«تقویم Google» پنهان شد</translation>
+<translation id="6913051485529944333">‏«تقویم Google» را دیگر در این صفحه نخواهید دید</translation>
+<translation id="6696214841962677136">‏درحال دیدن تقویمتان هستید تا به شما کمک کند به‌راحتی به رویداد بعدی‌تان در «تقویم Google» بروید.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         از منو کارت می‌توانید تنظیمات را مدیریت کنید یا در «سفارشی‌سازی Growser» گزینه‌های بیشتری ببینید.</translation>
-<translation id="2845276301195220700">‏کنش‌های بیشتر برای «تقویم Growser»</translation>
-<translation id="1885089541024391265">‏تقویم Growser</translation>
-<translation id="1296410481664942178">‏«تقویم Growser» نمایش داده نشود</translation>
+<translation id="2845276301195220700">‏کنش‌های بیشتر برای «تقویم Google»</translation>
+<translation id="1885089541024391265">‏تقویم Google</translation>
+<translation id="1296410481664942178">‏«تقویم Google» نمایش داده نشود</translation>
 <translation id="4880295985240000243">‏درحال دیدن تقویمتان هستید تا به شما کمک کند به‌راحتی به رویداد بعدی‌تان در «تقویم Outlook» بروید.
        <ph name="BREAK"/>
        <ph name="BREAK"/>
        از منو کارت می‌توانید تنظیمات را مدیریت کنید یا در «سفارشی‌سازی کردن Growser» گزینه‌های بیشتری ببینید.</translation>
-<translation id="6474021817475285003">‏دیدن موارد بیشتر در «تقویم Growser»</translation>
-<translation id="9066394310994446814">‏این مورد را براساس فعالیت قبلی‌تان هنگام استفاده از سرویس‌های Growser می‌بینید. می‌توانید در <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>، داده‌هایتان را ببینید، آن‌ها را حذف کنید، و تنظیماتتان را تغییر دهید.
+<translation id="6474021817475285003">‏دیدن موارد بیشتر در «تقویم Google»</translation>
+<translation id="9066394310994446814">‏این مورد را براساس فعالیت قبلی‌تان هنگام استفاده از سرویس‌های Google می‌بینید. می‌توانید در <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/>، داده‌هایتان را ببینید، آن‌ها را حذف کنید، و تنظیماتتان را تغییر دهید.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        در <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>، از داده‌هایی که Growser جمع‌آوری می‌کند و علت جمع‌آوری آن‌ها آگاه شوید.</translation>
+        در <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/>، از داده‌هایی که Google جمع‌آوری می‌کند و علت جمع‌آوری آن‌ها آگاه شوید.</translation>
 <translation id="5730739935948075356">‏صفحه‌هایی را که بازدید کرده‌اید و جستجوهای پیشنهادی را در اینجا می‌بینید تا به شما کمک کند به‌راحتی به فعالیت اخیر خود برگردید.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12188,10 +12188,10 @@ other {# پنجره خصوصی باز}
 <translation id="2360792123962658445">‏برای دریافت خلاصه صفحه، جستجوهای مربوط، و اطلاعات مفید دیگری درباره این صفحه، دکمه پانل کناری «جستجوی Growser» را در نوارابزار انتخاب کنید</translation>
 <translation id="6868193750403948178">‏سفارشی‌سازی Growser</translation>
 <translation id="5009064339929592579">‏در پوشه‌ای از «حساب Growser» شما ذخیره شود؟</translation>
-<translation id="7400528739136719497">‏ممکن است برخی‌از صداهای Growser فعلاً دردسترس نباشد</translation>
+<translation id="7400528739136719497">‏ممکن است برخی‌از صداهای Google فعلاً دردسترس نباشد</translation>
 <translation id="4857677595331912231">‏محتوا و نشانی وب زبانه کنونی‌تان برای ارائه پاسخ‌های مربوط‌تر با Growser هم‌رسانی می‌شود. می‌توانید درحین مرور، زبانه‌ها را اضافه کنید یا بردارید.</translation>
 <translation id="5639212636098910819">‏ماندن در Growser</translation>
-<translation id="3252169590975855820">‏در «مدیر گذرواژه Growser» می‌توانید به آن دسترسی داشته باشید</translation>
+<translation id="3252169590975855820">‏در «مدیر گذرواژه Google» می‌توانید به آن دسترسی داشته باشید</translation>
 <translation id="3843323136102787632">‏‫Growser را ازطریق این رمزینه پاسخ‌سریع بارگیری کنید و به سیستم «حساب Growser» خود وارد شوید.</translation>
 <translation id="9136966630767081659">‏نکات Growser</translation>
 <translation id="5743876629139760900">‏افزونه‌ها برافزاهایی برای Growser هستند که می‌توانند به شما کمک کنند منظم بمانید، تکالیف را ساده‌تر کنید، و مرورتان را سفارشی‌سازی کنید</translation>
@@ -12203,27 +12203,27 @@ other {# پنجره خصوصی باز}
 <translation id="1616505795285943236">‏«مرور ایمن پیشرفته» نیز برای این نمایه Growser روشن شود؟</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{‏گذرواژه لورفته باموفقیت تغییر کرد.
 
-# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Growser» توصیه می‌کند این گذرواژه را همین‌حالا بررسی کنید.}one{‏گذرواژه لورفته باموفقیت تغییر کرد.
+# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Google» توصیه می‌کند این گذرواژه را همین‌حالا بررسی کنید.}one{‏گذرواژه لورفته باموفقیت تغییر کرد.
 
-# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Growser» توصیه می‌کند این گذرواژه‌ها را همین‌حالا بررسی کنید.}other{‏گذرواژه لورفته باموفقیت تغییر کرد.
+# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Google» توصیه می‌کند این گذرواژه‌ها را همین‌حالا بررسی کنید.}other{‏گذرواژه لورفته باموفقیت تغییر کرد.
 
-# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Growser» توصیه می‌کند این گذرواژه‌ها را همین‌حالا بررسی کنید.}}</translation>
+# گذرواژه لورفته دیگر دارید. «مدیر گذرواژه Google» توصیه می‌کند این گذرواژه‌ها را همین‌حالا بررسی کنید.}}</translation>
 <translation id="3023028874856327238">‏می‌توانید این گذرواژه را در «حساب Growser» خود یا فقط در این دستگاه ذخیره کنید</translation>
-<translation id="6662394424395160792">‏از «مدیر گذرواژه Growser» برای ورود سریع‌تر به سیستم سایت‌ها از همه دستگاه‌هایتان استفاده کنید</translation>
-<translation id="5195408296304472010">‏برای ذخیره کردن گذرواژه‌های قوی با «مدیر گذرواژه Growser»، به سیستم Growser وارد شوید</translation>
-<translation id="4069802351872017480">‏وقتی به سیستم Growser وارد شده باشید می‌توانید گذرواژه‌ها را با «مدیر گذرواژه Growser» ذخیره کنید</translation>
-<translation id="5530977410273748884">‏برای ذخیره گذرواژه خود در «مدیر گذرواژه Growser»، روی کلید کلیک کنید</translation>
-<translation id="2743378970365831481">‏برای ذخیره گذرواژه خود در «مدیر گذرواژه Growser»، روی نماد «مدیر گذرواژه» در «نوار مکان» کلیک کنید</translation>
-<translation id="3635353578505343390">‏ارسال بازخورد به Growser</translation>
-<translation id="3192586965067888278">‏مشکل را با ذکر جزئیات شرح دهید. بازخورد برای بازبینی انسانی به Growser ارسال می‌شود و ممکن است از آن برای بهبود یا توسعه محصولات و سرویس‌های Growser استفاده شود.</translation>
-<translation id="6333064448949140209">‏فایل برای اشکال‌زدایی به Growser ارسال خواهد شد</translation>
-<translation id="93343527085570547">‏برای درخواست تغییرات محتوا به دلایل قانونی، به <ph name="BEGIN_LINK1"/>صفحه راهنمای حقوقی<ph name="END_LINK1"/> بروید.  ممکن است برخی از اطلاعات حساب و سیستم به Growser ارسال شود.  از اطلاعاتی که به ما ارائه می‌کنید مطابق با <ph name="BEGIN_LINK2"/>خط‌مشی رازداری<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>شرایط و ضوابط<ph name="END_LINK3"/> خود برای کمک به برطرف کردن مشکلات فنی و بهبود سرویس‌هایمان استفاده می‌کنیم.</translation>
+<translation id="6662394424395160792">‏از «مدیر گذرواژه Google» برای ورود سریع‌تر به سیستم سایت‌ها از همه دستگاه‌هایتان استفاده کنید</translation>
+<translation id="5195408296304472010">‏برای ذخیره کردن گذرواژه‌های قوی با «مدیر گذرواژه Google»، به سیستم Growser وارد شوید</translation>
+<translation id="4069802351872017480">‏وقتی به سیستم Growser وارد شده باشید می‌توانید گذرواژه‌ها را با «مدیر گذرواژه Google» ذخیره کنید</translation>
+<translation id="5530977410273748884">‏برای ذخیره گذرواژه خود در «مدیر گذرواژه Google»، روی کلید کلیک کنید</translation>
+<translation id="2743378970365831481">‏برای ذخیره گذرواژه خود در «مدیر گذرواژه Google»، روی نماد «مدیر گذرواژه» در «نوار مکان» کلیک کنید</translation>
+<translation id="3635353578505343390">‏ارسال بازخورد به Google</translation>
+<translation id="3192586965067888278">‏مشکل را با ذکر جزئیات شرح دهید. بازخورد برای بازبینی انسانی به Google ارسال می‌شود و ممکن است از آن برای بهبود یا توسعه محصولات و سرویس‌های Google استفاده شود.</translation>
+<translation id="6333064448949140209">‏فایل برای اشکال‌زدایی به Google ارسال خواهد شد</translation>
+<translation id="93343527085570547">‏برای درخواست تغییرات محتوا به دلایل قانونی، به <ph name="BEGIN_LINK1"/>صفحه راهنمای حقوقی<ph name="END_LINK1"/> بروید.  ممکن است برخی از اطلاعات حساب و سیستم به Google ارسال شود.  از اطلاعاتی که به ما ارائه می‌کنید مطابق با <ph name="BEGIN_LINK2"/>خط‌مشی رازداری<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>شرایط و ضوابط<ph name="END_LINK3"/> خود برای کمک به برطرف کردن مشکلات فنی و بهبود سرویس‌هایمان استفاده می‌کنیم.</translation>
 <translation id="6877405010867703324">‏داده‌های انتخاب‌شده از Growser و دستگاه‌های همگام‌سازی‌شده برداشته شده‌اند. ممکن است حساب Growser شما در <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> شکل‌های دیگری از سابقه مرور (مانند جستجوها و فعالیت از سایر سرویس‌های Growser) داشته باشد.</translation>
 <translation id="967965329294419603">‏داده‌های Growser حذف شد</translation>
 <translation id="1597736167243418494">‏(صفحه‌های خطای Growser)</translation>
 <translation id="3372478764182952159">‏‫Growser با این «حساب Growser»</translation>
-<translation id="2577981599306533385">‏دسترسی <ph name="MEMBER_FULL_NAME"/>‏ (<ph name="EMAIL"/>) به گروه زبانه «<ph name="GROUP_NAME"/>» فوراً برداشته می‌شود و او دیگر نمی‌تواند در سرویس‌های Growser با شما تعامل داشته باشد.</translation>
-<translation id="1917766536967060661">‏دسترسی به گروه زبانه «<ph name="GROUP_NAME"/>» را فوراً ازدست می‌دهید و <ph name="BLOCKED_MEMBER_FULL_NAME"/>‏ (<ph name="BLOCKED_MEMBER_EMAIL"/>) دیگر نمی‌تواند در سرویس‌های Growser با شما تعامل داشته باشد.</translation>
+<translation id="2577981599306533385">‏دسترسی <ph name="MEMBER_FULL_NAME"/>‏ (<ph name="EMAIL"/>) به گروه زبانه «<ph name="GROUP_NAME"/>» فوراً برداشته می‌شود و او دیگر نمی‌تواند در سرویس‌های Google با شما تعامل داشته باشد.</translation>
+<translation id="1917766536967060661">‏دسترسی به گروه زبانه «<ph name="GROUP_NAME"/>» را فوراً ازدست می‌دهید و <ph name="BLOCKED_MEMBER_FULL_NAME"/>‏ (<ph name="BLOCKED_MEMBER_EMAIL"/>) دیگر نمی‌تواند در سرویس‌های Google با شما تعامل داشته باشد.</translation>
 <translation id="2417535973197532627">‏برای هم‌رسانی زبانه‌ها و مشارکت کردن با دیگران، به سیستم Growser وارد شوید و سابقه و زبانه‌ها را همگام‌سازی کنید. همچنین گذرواژه‌هایتان و اطلاعات دیگر را در همه دستگاه‌هایتان دریافت خواهید کرد.</translation>
 <translation id="64301400193488735">‏برای هم‌رسانی کردن گروه‌های زبانه یا پیوستن به آن‌ها، باید بتوانید به سیستم Growser وارد شوید</translation>
 <translation id="8040715633918382311">‏وقتی سازمانتان ذخیره‌سازی در «حساب Growser» شما را محدود می‌کند، نمی‌توانید گروه‌های زبانه را هم‌رسانی کنید یا به آن‌ها بپیوندید</translation>
@@ -12244,34 +12244,34 @@ other {# پنجره خصوصی باز}
 <translation id="3128296144259620504">‏‫Growser توسط نرم‌افزار آزمایش خودکار کنترل می‌شود</translation>
 <translation id="5308456967320989709">‏«Growser ویژه آزمایش» نسخه <ph name="BROWSER_VERSION"/> فقط برای آزمایش خودکار درنظر گرفته است. برای مرور عادی، از نسخه استاندارد Growser که به‌طور خودکار به‌روزرسانی می‌شود استفاده کنید.</translation>
 <translation id="7655407181412188363">‏بارگیری Growser</translation>
-<translation id="5902400038326841449">‏«مدیر گذرواژه Growser» خاموش است</translation>
-<translation id="6564343790052433242">‏برای ایجاد گذرکلید برای <ph name="APP_NAME"/>، «مدیر گذرواژه Growser» باید روشن باشد</translation>
+<translation id="5902400038326841449">‏«مدیر گذرواژه Google» خاموش است</translation>
+<translation id="6564343790052433242">‏برای ایجاد گذرکلید برای <ph name="APP_NAME"/>، «مدیر گذرواژه Google» باید روشن باشد</translation>
 <translation id="1312107444925145416">‏نمایه Growser شما</translation>
-<translation id="5186788525428341874">‏می‌توانید از این گذرکلید برای ورود سریع‌تر به سیستم در همه دستگاه‌هایتان استفاده کنید. این گذرواژه در «مدیر گذرواژه Growser» برای <ph name="ACCOUNT_NAME"/> ذخیره خواهد شد.</translation>
-<translation id="2204168219363024184">‏برای ایجاد این گذرکلید با «مدیر گذرواژه Growser»، هویتتان را درستی‌سنجی کنید</translation>
-<translation id="6331857227627979149">‏گذرکلیدتان در «مدیر گذرواژه Growser» حساب <ph name="ACCOUNT_NAME"/> ذخیره خواهد شد. کافی است فقط یک‌بار این کار را انجام دهید.</translation>
-<translation id="7484943269191249363">‏می‌توانید از همه گذرکلیدهایی که در «مدیر گذرواژه Growser» ذخیره کرده‌اید در این دستگاه استفاده کنید. کافی است فقط یک‌بار این کار را انجام دهید.</translation>
-<translation id="8189257540098107776">‏دسترسی به «مدیر گذرواژه Growser» ممکن نیست</translation>
-<translation id="4540409690203718935">‏دسترسی به «مدیر گذرواژه Growser» ممکن نیست. چند دقیقه دیگر دوباره امتحان کنید</translation>
+<translation id="5186788525428341874">‏می‌توانید از این گذرکلید برای ورود سریع‌تر به سیستم در همه دستگاه‌هایتان استفاده کنید. این گذرواژه در «مدیر گذرواژه Google» برای <ph name="ACCOUNT_NAME"/> ذخیره خواهد شد.</translation>
+<translation id="2204168219363024184">‏برای ایجاد این گذرکلید با «مدیر گذرواژه Google»، هویتتان را درستی‌سنجی کنید</translation>
+<translation id="6331857227627979149">‏گذرکلیدتان در «مدیر گذرواژه Google» حساب <ph name="ACCOUNT_NAME"/> ذخیره خواهد شد. کافی است فقط یک‌بار این کار را انجام دهید.</translation>
+<translation id="7484943269191249363">‏می‌توانید از همه گذرکلیدهایی که در «مدیر گذرواژه Google» ذخیره کرده‌اید در این دستگاه استفاده کنید. کافی است فقط یک‌بار این کار را انجام دهید.</translation>
+<translation id="8189257540098107776">‏دسترسی به «مدیر گذرواژه Google» ممکن نیست</translation>
+<translation id="4540409690203718935">‏دسترسی به «مدیر گذرواژه Google» ممکن نیست. چند دقیقه دیگر دوباره امتحان کنید</translation>
 <translation id="7091667403045767243">‏برای استفاده از گذرکلیدهای ذخیره‌شده در «حساب Growser»</translation>
-<translation id="8436800506934625875">‏پین بازیابی حرفی عددی برای «مدیر گذرواژه Growser» ایجاد کنید</translation>
-<translation id="6520115099532274511">‏‫<ph name="SITE"/> می‌خواهد هویتتان را درستی‌سنجی کند. پین حرفی‌عددی «مدیر گذرواژه Growser» را وارد کنید</translation>
-<translation id="1011431628606634753">‏تغییر پین بازیابی برای «مدیر گذرواژه Growser»</translation>
-<translation id="7036550011779986598">‏<ph name="RP_ID"/> همین حالا گذرکلیدی برای حسابتان ایجاد کرد. گذرکلیدها راهی سریع‌تر و ایمن‌تر برای ورود به سیستم ارائه می‌دهند و در «مدیر گذرواژه Growser» برای <ph name="USER"/> ذخیره می‌شوند. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">‏پین بازیابی حرفی عددی برای «مدیر گذرواژه Google» ایجاد کنید</translation>
+<translation id="6520115099532274511">‏‫<ph name="SITE"/> می‌خواهد هویتتان را درستی‌سنجی کند. پین حرفی‌عددی «مدیر گذرواژه Google» را وارد کنید</translation>
+<translation id="1011431628606634753">‏تغییر پین بازیابی برای «مدیر گذرواژه Google»</translation>
+<translation id="7036550011779986598">‏<ph name="RP_ID"/> همین حالا گذرکلیدی برای حسابتان ایجاد کرد. گذرکلیدها راهی سریع‌تر و ایمن‌تر برای ورود به سیستم ارائه می‌دهند و در «مدیر گذرواژه Google» برای <ph name="USER"/> ذخیره می‌شوند. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">‏از بیشترین میزان امنیت Growser دربرابر وب‌سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک برخوردار هستید</translation>
 <translation id="8655204793400034351">‏از محافظت امنیتی استاندارد برخوردار هستید. برای محافظت بیشتر دربرابر وب‌سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک، «مرور ایمن پیشرفته» را در تنظیمات Growser روشن کنید.</translation>
 <translation id="984351584831083958">‏تنظیمات Growser</translation>
 <translation id="988181568526563957">‏قوی‌ترین ویژگی امنیتی Growser کارهای بیشتری برای محافظت از شما دربرابر وب‌سایت‌ها، بارگیری‌ها، و افزونه‌های خطرناک انجام می‌دهد</translation>
 <translation id="5634728742770877915">‏از قوی‌ترین امنیت Growser دربرابر وب‌سایت‌های مضر برخوردار هستید</translation>
-<translation id="5760318332127300368">‏داده‌های مرور (<ph name="URL"/>) نیز حذف شود. این کار ممکن است شما را از سیستم Growser.com خارج کند. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">‏داده‌های مرور (<ph name="URL"/>) نیز حذف شود. این کار ممکن است شما را از سیستم Google.com خارج کند. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">‏به حداکثر زمانی که ولی‌تان برای برنامه Growser‏ <ph name="APP_NAME"/> تنظیم کرده است رسیده‌اید. می‌توانید فردا به‌مدت <ph name="TIME_LIMIT"/> از آن استفاده کنید.</translation>
 <translation id="4941819631276629267">‏‫Growser به‌روز شد</translation>
-<translation id="2871029453856004998">‏این برنامه بالقوه خطرناک است و Growser آن را مسدود کرده است</translation>
+<translation id="2871029453856004998">‏این برنامه بالقوه خطرناک است و Google آن را مسدود کرده است</translation>
 <translation id="3757415281539421827">‏Growser درحال تأیید بسته نصب است</translation>
 <translation id="8022386078499568954">‏Growser نمی‌تواند این بسته نصب را تأیید کند</translation>
 <translation id="5529797218715099093">‏‫Growser فایل‌های PDF را بهتر می‌کند</translation>
 <translation id="3908598909163357544">‏‫Growser دیگر اعلان‌های این سایت را به‌عنوان هرزنامه پرچم نخواهد زد</translation>
-<translation id="3519014757432845220">‏با هم‌رسانی محتوای اعلان و نشانی وب سایت با Growser، به بهبود محافظت در برابر هرزنامه کمک کنید. محتوا ممکن است توسط انسان ارزیابی شود.</translation>
+<translation id="3519014757432845220">‏با هم‌رسانی محتوای اعلان و نشانی وب سایت با Google، به بهبود محافظت در برابر هرزنامه کمک کنید. محتوا ممکن است توسط انسان ارزیابی شود.</translation>
 <translation id="8028868133304944257">‏ذخیره‌شده از Growser</translation>
 <translation id="9217458048141913687">‏باز کردن Growser</translation>
 <translation id="3879869835592882268">‏دریافت بالاترین امنیت Growser</translation>
@@ -12282,23 +12282,23 @@ other {# پنجره خصوصی باز}
 <translation id="6953549942896871737">‏باز کردن در Growser</translation>
 <translation id="1481450969185702334">پیدا کردن و پر کردن</translation>
 <translation id="8118506371121007279">ارائه بازخورد</translation>
-<translation id="2994495699095559601">‏‫Growser برای ارائه پاسخ‌های مربوط‌تر، از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
+<translation id="2994495699095559601">‏‫Google برای ارائه پاسخ‌های مربوط‌تر، از محتوا و نشانی وب زبانه‌های هم‌رسانی‌شده استفاده می‌کند. زبانه فعلی در گپ‌های جدید هم‌رسانی می‌شود. همیشه می‌توانید این تنظیم را تغییر دهید.</translation>
 <translation id="176013700366797492">‏برای کنترل <ph name="BEGIN_LINK1"/>اولویت‌های حریم خصوصی و داده‌ها<ph name="END_LINK1"/> یا مدیریت <ph name="BEGIN_LINK2"/>روش‌های پرداخت<ph name="END_LINK2"/> و <ph name="BEGIN_LINK3"/>مجوزها<ph name="END_LINK3"/> مثل کارت‌های وفاداری و مدارک شناسایی، از «کیف پول Growser» بازدید کنید.</translation>
-<translation id="7360162988015675077">‏سایت‌هایی که بازدید می‌کنید، ازجمله Growser، مسئول تعیین نحوه پاسخ به این درخواست هستند. بسته به قوانین منطقه‌تان، سایت‌ها ممکن است با محدود کردن فروش و هم‌رسانی داده‌هایتان یا استفاده از آن‌ها برای آگهی‌های شخصی‌سازی‌شده پاسخ دهند.</translation>
-<translation id="2626746300781063303">‏سایت‌ها، ازجمله Growser، هنگام پاسخ به این درخواست به صلاحدید خود عمل می‌کنند</translation>
-<translation id="1620812331464879723">‏گذرواژه شما در یک سرقت عمومی اطلاعات شبکه پیدا شده است. «مدیر گذرواژه Growser» می‌تواند آن را تغییر دهد و در <ph name="EMAIL"/> ذخیره کند. ‫<ph name="LINK"/></translation>
-<translation id="5284107433515104664">‏هنگام تغییر گذرواژه، محتوای صفحه و اطلاعات مرتبط برای Growser ارسال می‌شود و ممکن است برای بهبود این ویژگی، توسط بازبین‌های انسانی بررسی شود. گذرواژه شما رمزگذاری شده است و برای هیچ‌کس قابل‌مشاهده نیست.</translation>
-<translation id="1872846000961079826">‏درطول تغییر گذرواژه، محتوای صفحه‌های گذرواژه و اطلاعات مرتبط به Growser ارسال می‌شود و ممکن است برای بهبود کیفیت این ویژگی بازبینی انسانی شود</translation>
-<translation id="1090612758581428305">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Growser» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد تغییر آن را به شما ارائه دهد.</translation>
+<translation id="7360162988015675077">‏سایت‌هایی که بازدید می‌کنید، ازجمله Google، مسئول تعیین نحوه پاسخ به این درخواست هستند. بسته به قوانین منطقه‌تان، سایت‌ها ممکن است با محدود کردن فروش و هم‌رسانی داده‌هایتان یا استفاده از آن‌ها برای آگهی‌های شخصی‌سازی‌شده پاسخ دهند.</translation>
+<translation id="2626746300781063303">‏سایت‌ها، ازجمله Google، هنگام پاسخ به این درخواست به صلاحدید خود عمل می‌کنند</translation>
+<translation id="1620812331464879723">‏گذرواژه شما در یک سرقت عمومی اطلاعات شبکه پیدا شده است. «مدیر گذرواژه Google» می‌تواند آن را تغییر دهد و در <ph name="EMAIL"/> ذخیره کند. ‫<ph name="LINK"/></translation>
+<translation id="5284107433515104664">‏هنگام تغییر گذرواژه، محتوای صفحه و اطلاعات مرتبط برای Google ارسال می‌شود و ممکن است برای بهبود این ویژگی، توسط بازبین‌های انسانی بررسی شود. گذرواژه شما رمزگذاری شده است و برای هیچ‌کس قابل‌مشاهده نیست.</translation>
+<translation id="1872846000961079826">‏درطول تغییر گذرواژه، محتوای صفحه‌های گذرواژه و اطلاعات مرتبط به Google ارسال می‌شود و ممکن است برای بهبود کیفیت این ویژگی بازبینی انسانی شود</translation>
+<translation id="1090612758581428305">‏اگر Growser یکی از گذرواژه‌هایتان را در سرقت اطلاعات شبکه عمومی پیدا کند، «مدیر گذرواژه Google» می‌تواند درصورتی‌که به سیستم وارد شده باشید پیشنهاد تغییر آن را به شما ارائه دهد.</translation>
 <translation id="46102579836129277">‏جستجو کردن این صفحه با Growser</translation>
-<translation id="5840658767386246331">‏جستجو با Growser</translation>
+<translation id="5840658767386246331">‏جستجو با Google</translation>
 <translation id="5135634659232860135">‏جستجو کردن این تصویر با Growser</translation>
 <translation id="564670806635578888">‏جستجو کردن Growser برای «<ph name="SEARCH_TERMS"/>»</translation>
 <translation id="4592634244097223647">‏پرسیدن از Growser درباره این تصویر</translation>
 <translation id="6112197885362646874">‏پرسیدن از Growser درباره «<ph name="SEARCH_TERMS"/>»</translation>
 <translation id="3325208958180632778">‏وقتی با حساب یکسانی به سیستم Growser وارد شده باشید، می‌توانید به‌سرعت پیوندها را بین دستگاه‌ها ارسال کنید</translation>
-<translation id="3224803532980286809">‏‫Growser فقط آنچه را برای شما نمایان است خواهد دید</translation>
-<translation id="6094172114910013425">‏می‌توانید نماگرفتی را با Growser هم‌رسانی کنید تا بتوانید در جستجوی خود به محتوای آن ارجاع دهید. وقتی نماگرفت کل صفحه‌نمایش را هم‌رسانی می‌کنید، Growser فقط آنچه را که برای شما قابل‌مشاهده است خواهد دید.</translation>
+<translation id="3224803532980286809">‏‫Google فقط آنچه را برای شما نمایان است خواهد دید</translation>
+<translation id="6094172114910013425">‏می‌توانید نماگرفتی را با Google هم‌رسانی کنید تا بتوانید در جستجوی خود به محتوای آن ارجاع دهید. وقتی نماگرفت کل صفحه‌نمایش را هم‌رسانی می‌کنید، Google فقط آنچه را که برای شما قابل‌مشاهده است خواهد دید.</translation>
 <translation id="4165169774507632897">‏ورود به سیستم Growser</translation>
 <translation id="4308342221544099368">‏‫<ph name="TASK_TITLE"/>: درحال کار کردن روی تکلیف «برنامه Gemini» شما در Growser. برای به‌روزرسانی‌های بیشتر، Growser را بررسی کنید</translation>
 <translation id="7817892353039225828">‏درحال کار کردن روی تکلیف «برنامه Gemini» در Growser. برای به‌روزرسانی‌های بیشتر، Growser را بررسی کنید</translation>
@@ -12309,30 +12309,30 @@ other {# پنجره خصوصی باز}
 <translation id="22034988047735063">‏سازمانتان ذخیره‌سازی سابقه در «حساب Growser» شما را خاموش کرده است</translation>
 <translation id="4634719521235795064">‏‫Gemini می‌تواند از «مدیر گذرواژه Growser» برای ورود به سیستم ازطرف شما استفاده کند. <ph name="BEGIN_LINK"/>با نحوه مدیریت داده‌هایتان توسط Gemini آشنا شوید<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">‏پرسیدن از Growser درباره این صفحه</translation>
-<translation id="4230659518013393045">‏عنوان صفحه، نشانی وب و محتوای زبانه فعلی شما برای ارائه پاسخ‌های مربوط‌تر با Growser هم‌رسانی می‌شود. می‌توانید درحین مرور، زبانه‌ها را اضافه کنید یا بردارید.</translation>
-<translation id="2781037472881921606">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، سابقه را همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="8104412594956510627">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، سابقه را همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="7066357648902789011">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین گذرواژه‌هایتان و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="8126498026310640675">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="4756130875344525429">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="7222513457790351522">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="5459251585760045919">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="2199546617947317537">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین گذرواژه‌هایتان و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="7216638029417040861">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="3839108710633244251">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="5585064628683466904">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="4751925628341802838">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="6178186430790239237">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="4262060800239714974">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه خود را با <ph name="EMAIL"/> همگام‌سازی کنید. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="7913805372428124107">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین گذرواژه‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="5114635223409082546">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="655745275895381718">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="6431970976661940755">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="3501134531169168291">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین افزونه‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="3112532142993641404">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="2828851448902426206">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="4976647810464861866">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
-<translation id="3105253709809514429">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Growser ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="4230659518013393045">‏عنوان صفحه، نشانی وب و محتوای زبانه فعلی شما برای ارائه پاسخ‌های مربوط‌تر با Google هم‌رسانی می‌شود. می‌توانید درحین مرور، زبانه‌ها را اضافه کنید یا بردارید.</translation>
+<translation id="2781037472881921606">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، سابقه را همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="8104412594956510627">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، سابقه را همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="7066357648902789011">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین گذرواژه‌هایتان و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="8126498026310640675">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="4756130875344525429">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="7222513457790351522">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="5459251585760045919">‏برای دریافت سابقه خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="2199546617947317537">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین گذرواژه‌هایتان و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="7216638029417040861">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="3839108710633244251">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="5585064628683466904">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="4751925628341802838">‏برای دریافت سابقه خود از سایر دستگاه‌هایتان، به سیستم وارد شوید و سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="6178186430790239237">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، سابقه و زبانه‌ها را با <ph name="EMAIL"/> همگام‌سازی کنید. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="4262060800239714974">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه خود را با <ph name="EMAIL"/> همگام‌سازی کنید. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="7913805372428124107">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین گذرواژه‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="5114635223409082546">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="655745275895381718">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="6431970976661940755">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="3501134531169168291">‏برای دریافت زبانه‌های خود از <ph name="DEVICE"/>، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین افزونه‌ها و سایر اطلاعات را در همه دستگاه‌هایتان دریافت خواهید کرد. هر زمان که بخواهید می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="3112532142993641404">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین نشانک‌ها و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="2828851448902426206">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین به اطلاعات ذخیره‌شده و سایر اطلاعات در همه دستگاه‌هایتان دسترسی خواهید داشت. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="4976647810464861866">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین «فهرست خواندن» و سایر اطلاعات در همه دستگاه‌های شما قابل دسترسی خواهد بود. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
+<translation id="3105253709809514429">‏برای این‌که به زبانه‌های خود در سایر دستگاه‌ها دسترسی داشته باشید، به سیستم وارد شوید و سابقه را همگام‌سازی کنید. همچنین افزونه‌ها و سایر موارد را در همه دستگاه‌هایتان دریافت خواهید کرد. همیشه می‌توانید همگام‌سازی را در تنظیمات متوقف کنید. ‫Google ممکن است «جستجو» و سایر سرویس‌ها را براساس سابقه‌تان شخصی‌سازی کند.</translation>
 <translation id="3260515716883462289">‏پانل کناری «جستجوی Growser»</translation>
 <translation id="185472859297863514">جستجوی Growser</translation>
 <translation id="6327284663458324892">‏این صفحه و نوشتار رنگی‌شده با Growser هم‌رسانی شده است</translation>
@@ -12342,22 +12342,22 @@ other {# پنجره خصوصی باز}
 <translation id="8203105157044679380">‏پانل «جستجوی Growser»</translation>
 <translation id="3200076445249235537">‏حساب Growser: <ph name="USER_NAME"/> (<ph name="USER_EMAIL"/>)</translation>
 <translation id="2497386871824581143">‏حساب Growser: <ph name="USER_EMAIL"/></translation>
-<translation id="1623799258803152950">‏این صفحه و نوشتار رنگی‌شده با Growser هم‌رسانی شده است</translation>
+<translation id="1623799258803152950">‏این صفحه و نوشتار رنگی‌شده با Google هم‌رسانی شده است</translation>
 <translation id="5355906654071803286">‏راه‌اندازی مجدد Growser</translation>
 <translation id="7220786058474068424">در حال پردازش</translation>
-<translation id="5733669387494115331">‏تنظیمات سرویس‌های Growser</translation>
+<translation id="5733669387494115331">‏تنظیمات سرویس‌های Google</translation>
 <translation id="5588471108546018399">‏به‌روزرسانی‌ خودکار Growser برای همه کاربران</translation>
 <translation id="4920732255258745665">‏این گذرکلیدها فقط در این دستگاه ذخیره می‌شود. این گذرکلیدها در «حساب Growser» شما ذخیره نمی‌شود.</translation>
 <translation id="1586682095683797987">‏مدیریت «حساب Growser»</translation>
 <translation id="7262251322203989500">‏مدیریت گذرکلیدها در نمایه Growser</translation>
 <translation id="8091531337360854594">‏برای استفاده از «مدیر گذرواژه» با macOS Keychain، برنامه Growser را مجدداً راه‌اندازی کنید و دسترسی به Keychain را مجاز کنید. پس‌از راه‌اندازی مجدد، برگه‌هایتان دوباره باز می‌شوند.</translation>
-<translation id="5510775624736435856">‏دریافت توضیحات تصویر از Growser</translation>
+<translation id="5510775624736435856">‏دریافت توضیحات تصویر از Google</translation>
 <translation id="4159290083352954848">‏وقتی برنامه‌های Growser باز هستند، Growser همچنان اجرا می‌شود.</translation>
 <translation id="3740205398414974281">‏خروج از همه برنامه‌های Growser</translation>
 <translation id="467525710040509912">‏نسخه‌های قدیمی «برنامه‌های Growser» بعداز دسامبر ۲۰۲۲ در دستگاه‌های Mac باز نخواهند شد. برای به‌روزرسانی به نسخه جدید یا برداشتن این برنامه، با سرپرست تماس بگیرید.</translation>
 <translation id="8233369347545269356">‏نسخه‌های قدیمی «برنامه‌های Growser» بعداز دسامبر ۲۰۲۲ در دستگاه‌های Mac باز نخواهند شد. می‌توانید بررسی کنید که آیا نسخه جدیدی دردسترس است یا نه.</translation>
-<translation id="9149350223856106714">‏پرسیدن از Growser درباره این صفحه</translation>
-<translation id="5656845498778518563">‏ارسال بازخورد به Growser</translation>
+<translation id="9149350223856106714">‏پرسیدن از Google درباره این صفحه</translation>
+<translation id="5656845498778518563">‏ارسال بازخورد به Google</translation>
 <translation id="253912325285462320">‏Growser برای استفاده از بلوتوث به اجازه نیاز دارد تا به دستگاهتان وصل شود</translation>
 <translation id="2307973900865360088">نگه داشتن در نوار ابزار</translation>
 <translation id="2499336721020507470">‏برای استفاده از «مدیر گذرواژه» در سیستم‌عامل خود، برنامه Growser را مجدداً راه‌اندازی کنید و دسترسی به مدیر گذرواژه رایانه‌تان را مجاز کنید. پس‌از راه‌اندازی مجدد، برگه‌هایتان دوباره باز می‌شوند.</translation>
@@ -12368,8 +12368,8 @@ other {# پنجره خصوصی باز}
 <translation id="6293428718073373415">‏می‌توانید به استفاده از «Gemini در Growser» ادامه دهید، اما دیگر اطلاعاتی را که سازمانتان مدیریت می‌کند پیدا نمی‌کند یا به آن‌ها ارجاع نمی‌دهد. ممکن است سابقه گپ شما منتقل نشود.</translation>
 <translation id="1672006436400865141">‏برای جابه‌جایی باید Growser را راه‌اندازی مجدد کنید.</translation>
 <translation id="3305202486351568351">‏سازمانتان خط‌مشی‌ها را به‌روز کرده است و از شما می‌خواهد برای ادامه استفاده از Gemini Enterprise در Growser،‏ Growser را راه‌اندازی مجدد کنید</translation>
-<translation id="3750406842345107892">‏محتوا و نشانی وب صفحه‌ای که در آن هستید و نوشتار برجسته‌شده برای تولید توضیح به Growser ارسال می‌شوند</translation>
-<translation id="1277738741297162935">‏مشاهده در «مدیر گذرواژه Growser»</translation>
+<translation id="3750406842345107892">‏محتوا و نشانی وب صفحه‌ای که در آن هستید و نوشتار برجسته‌شده برای تولید توضیح به Google ارسال می‌شوند</translation>
+<translation id="1277738741297162935">‏مشاهده در «مدیر گذرواژه Google»</translation>
 <translation id="8788595532445676118">‏درحال‌حاضر از گالری مهارت‌های Growser برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در <ph name="BEGIN_LINK"/>برنامه Gemini Enterprise<ph name="END_LINK"/> مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
 <translation id="7105281461847183168">‏درحال‌حاضر از گالری مهارت‌های Growser برای Gemini Enterprise پشتیبانی نمی‌شود. همچنان می‌توانید در برنامه Gemini Enterprise مهارت ایجاد کنید و مهارت‌های مدیریت‌شده توسط سازمانتان را کاوش کنید.</translation>
 </translationbundle>

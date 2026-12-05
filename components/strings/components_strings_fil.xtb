@@ -1454,7 +1454,7 @@ Para i-hide ang mga opsyon sa pay later, pumunta sa <ph name="BEGIN_LINK"/>mga s
 <translation id="3461824795358126837">Highlighter</translation>
 <translation id="3462200631372590220">Itago ang advanced</translation>
 <translation id="6152501781902660923"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Enter para magtanong sa Growser tungkol sa page na ito</translation>
-<translation id="3465972433695735758">Hindi accessible ang PDF na ito. In-extract ang text, pinapagana ng Growser AI</translation>
+<translation id="3465972433695735758">Hindi accessible ang PDF na ito. In-extract ang text, pinapagana ng Google AI</translation>
 <translation id="3468054117417088249"><ph name="TAB_SWITCH_SUFFIX"/>, kasalukuyang nakabukas, pindutin ang Tab at pagkatapos ay ang Enter para lumipat sa nakabukas na tab</translation>
 <translation id="3472469028191701821">Magbubukas sa bagong tab</translation>
 <translation id="3807334561457710885">Button na I-customize ang mga font sa Growser, i-activate para ma-customize ang mga laki ng font at typeface sa Growser</translation>
@@ -4799,7 +4799,7 @@ Mga karagdagang detalye:
 <translation id="9173995187295789444">Nagsa-scan ng mga Bluetooth device...</translation>
 <translation id="917450738466192189">Di-wastong certificate ng server.</translation>
 <translation id="9174917557437862841">Button na lumipat ng tab, pindutin ang Enter para lumipat sa tab na ito</translation>
-<translation id="9177283544810807743">Hindi accessible ang PDF na ito. Ine-extract ang text, pinapagana ng Growser AI</translation>
+<translation id="9177283544810807743">Hindi accessible ang PDF na ito. Ine-extract ang text, pinapagana ng Google AI</translation>
 <translation id="5129795253416930127">Pamahalaan ang iyong mga pagbabayad at impormasyon ng credit card sa mga setting ng Growser</translation>
 <translation id="9179766227052716237">Sabi ng iyong organisasyon: "<ph name="CUSTOM_MESSAGE"/>"</translation>
 <translation id="9179907736442194268">Makatanggap ng mga alerto sa email kung bababa ang presyo sa anumang site</translation>
@@ -5882,9 +5882,9 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="5765984179517659957">Sinusubukan ng Growser na i-verify na ikaw ito para mapunan nito ang impormasyon mo sa pagbabayad.</translation>
 <translation id="6084079099761498478">Para i-autofill ang IBAN na ito sa susunod, i-save ito sa iyong Growser sync chain</translation>
 <translation id="7098302422586317090">Ive-verify na ngayon ng Growser na ikaw ito bago punan ang mga paraan ng pagbabayad. Puwede mo itong i-update anumang oras sa <ph name="IDS_AUTOFILL_MANDATORY_REAUTH_CONFIRMATION_SETTINGS_LINK"/>.</translation>
-<translation id="7714943438925794410">Shine-share sa Growser ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito. Para i-hide ang mga opsyon sa pay later sa autofill, pumunta sa <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="2840680829170913626">Shine-share sa Growser ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito. Napapailalim sa pagiging kwalipikado ang mga plan sa pagbabayad. Para i-hide ang mga opsyon sa pay later sa autofill, pumunta sa <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="7870207318911766769">Shine-share sa Growser ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito.</translation>
+<translation id="7714943438925794410">Shine-share sa Google ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito. Para i-hide ang mga opsyon sa pay later sa autofill, pumunta sa <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="2840680829170913626">Shine-share sa Google ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito. Napapailalim sa pagiging kwalipikado ang mga plan sa pagbabayad. Para i-hide ang mga opsyon sa pay later sa autofill, pumunta sa <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="7870207318911766769">Shine-share sa Google ang content mula sa page para sa pag-checkout para maialok ang mga opsyong ito.</translation>
 <translation id="7055814742378298611">Puwede ka na ngayong mag-save ng mga paraan ng pagbabayad para i-autofill sa pag-checkout sa Growser. <ph name="LINK_TEXT"/></translation>
 <translation id="5977205943292389390">Made-delete ang lahat ng panseguridad na code na naka-save sa iyong device at sa Growser sync chain</translation>
 <translation id="755360750394433286">Naka-save ang iyong card sa Growser sync chain mo para ma-autofill mo ito para sa mga pagbili sa hinaharap</translation>
@@ -5910,57 +5910,57 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="2856388212909438134">I-autofill ang iyong pangalan at email address mula sa Growser sync chain mo</translation>
 <translation id="8581945850065780003">Made-delete ang address na ito sa iyong Growser sync chain na <ph name="ACCOUNT"/></translation>
 <translation id="8652886653703834105">Sa iyong Growser sync chain, <ph name="ACCOUNT"/></translation>
-<translation id="4050392779074832022">Magagamit mo ito sa lahat ng produkto ng Growser</translation>
+<translation id="4050392779074832022">Magagamit mo ito sa lahat ng produkto ng Google</translation>
 <translation id="361746409909709825">Puwede kang gumamit ng mga naka-save na address sa lahat ng produkto ng Growser. Naka-save ang address na ito sa iyong Growser sync chain na <ph name="ACCOUNT"/>.</translation>
 <translation id="5318416911578989892">Puwede kang gumamit ng mga naka-save na address sa lahat ng produkto ng Growser. Mase-save ang address na ito sa iyong Growser sync chain na <ph name="ACCOUNT"/>.</translation>
 <translation id="3995632180712217177">Puwede kang gumamit ng mga naka-save na address sa lahat ng produkto ng Growser. Hindi nito babaguhin ang iyong kasalukuyang address ng tahanan. Ise-save ito sa iyong Growser sync chain, na <ph name="ACCOUNT"/>.</translation>
 <translation id="2432673835335968473">Puwede kang gumamit ng mga naka-save na address sa lahat ng produkto ng Growser. Hindi nito babaguhin ang iyong kasalukuyang address ng trabaho. Ise-save ito sa iyong Growser sync chain, na <ph name="ACCOUNT"/>.</translation>
 <translation id="2024046927213376062">Ang impormasyong mula sa Growser sync chain mong <ph name="ACCOUNT"/> ay makakatulong sa iyong mas mabilis na punan ang mga form sa Growser</translation>
 <translation id="8430499469896241016">I-autofill ang mga code sa pag-verify na ginagamit ng mga site para pahusayin ang iyong seguridad. Makukuha ng Growser ang mga code na ito mula sa iyong Gmail. <ph name="BEGIN_LINK"/>Matuto pa tungkol sa feature na ito<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Hindi Growser ang iyong provider ng autofill</translation>
+<translation id="9221566509053798696">Hindi Google ang iyong provider ng autofill</translation>
 <translation id="7450759832930378803">Para ma-enable ang mga setting na ito at magamit ang impormasyon sa pagbabayad mula sa iyong Growser sync chain, bumisita sa mga setting ng mga serbisyo ng autofill.</translation>
 <translation id="7049940136908665440">Para ma-enable ang mga setting na ito at magamit ang impormasyon mula sa iyong Growser sync chain, bumisita sa mga setting ng mga serbisyo ng autofill.</translation>
 <translation id="1125406338060147524">Nalalapat ang iyong mga setting ng Google Wallet sa impormasyong na-save mula sa Growser</translation>
 <translation id="5732084028114235391">Kasalukuyang naka-save ang address na ito sa Growser. Para gamitin ito sa mga produkto ng Growser, i-save ito sa iyong Growser sync chain na <ph name="ACCOUNT"/>.</translation>
 <translation id="756794566964707799">Kasalukuyang naka-save ang address na ito sa device na ito. Para gamitin ito sa mga produkto ng Growser, i-save ito sa iyong Growser sync chain na <ph name="ACCOUNT"/>.</translation>
 <translation id="4470759557257438892">Mag-ask na lang sa Gemini sa Growser</translation>
-<translation id="8421746712901926961">I-save ang iyong impormasyon sa <ph name="GOOGLE_WALLET_TITLE_1"/> at mas mabilis na tapusin ang mga bagay, tulad ng pagsagot ng mga form sa mga produkto ng Growser. Puwede mong <ph name="MANAGE_INFO_LINK"/> sa <ph name="GOOGLE_WALLET_TITLE_2"/> para sa <ph name="ACCOUNT"/>.</translation>
-<translation id="5628060911499153873">I-save ang iyong impormasyon para mas mabilis na tapusin ang mga bagay, sa lahat ng produkto ng Growser. Naka-save ang iyong impormasyon sa <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> para sa <ph name="ACCOUNT"/>.</translation>
+<translation id="8421746712901926961">I-save ang iyong impormasyon sa <ph name="GOOGLE_WALLET_TITLE_1"/> at mas mabilis na tapusin ang mga bagay, tulad ng pagsagot ng mga form sa mga produkto ng Google. Puwede mong <ph name="MANAGE_INFO_LINK"/> sa <ph name="GOOGLE_WALLET_TITLE_2"/> para sa <ph name="ACCOUNT"/>.</translation>
+<translation id="5628060911499153873">I-save ang iyong impormasyon para mas mabilis na tapusin ang mga bagay, sa lahat ng produkto ng Google. Naka-save ang iyong impormasyon sa <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> para sa <ph name="ACCOUNT"/>.</translation>
 <translation id="8369722293913575142">Hindi ma-save ang impormasyong ito sa iyong Google Wallet. Na-save lang ito sa Growser sa device na ito. Mag-aalok ang Growser na i-save ito sa Wallet sa susunod na pagkakataong gamitin mo ito.</translation>
 <translation id="9078170656887151974">Para makapag-alok ng mga suhestyon at mapahusay ang feature na ito, shine-share sa Growser ang URL at content ng page. Magbago ng iyong isip anumang oras at <ph name="LEARN_MORE"/>.</translation>
-<translation id="4954505713046251871">Para makapag-alok ng mga suhestyon at mapahusay ang feature na ito, shine-share sa Growser ang URL at content ng page</translation>
+<translation id="4954505713046251871">Para makapag-alok ng mga suhestyon at mapahusay ang feature na ito, shine-share sa Google ang URL at content ng page</translation>
 <translation id="2905902437192896563">Mas naiintindihan ng Growser ang mga form at mas mabilis nitong mao-autofill ang mga ito para sa iyo</translation>
-<translation id="67310796271265436">Tulungan ang Growser na mas maunawaan at punan ang mga kumplikadong form sa pamamagitan ng secure na pagpoproseso ng data sa mga server ng Growser. Mananatiling pribado ang iyong impormasyon at hindi ito susuriin ng kahit sino.</translation>
+<translation id="67310796271265436">Tulungan ang Growser na mas maunawaan at punan ang mga kumplikadong form sa pamamagitan ng secure na pagpoproseso ng data sa mga server ng Google. Mananatiling pribado ang iyong impormasyon at hindi ito susuriin ng kahit sino.</translation>
 <translation id="7422908041366284140">Mao-autofill ng Growser ang mahihirap na field na posibleng mapalampas ng karaniwang autofill</translation>
-<translation id="6329742260390895689">Para i-autofill ang iyong impormasyon, i-on ang "Gumamit ng mga pass sa buong Growser" sa mga setting ng Wallet</translation>
-<translation id="5160781056848005130">Tumutulong kang pahusayin pa ang pinahusay na autofill sa pamamagitan ng pag-share ng data sa Growser</translation>
-<translation id="8781233757384402598">Kapag gumawa ka ng request para sa pinahusay na autofill, sine-share sa Growser ang iyong data ng paggamit, mga request, at mga detalye ng page para mapahusay ang experience sa autofill</translation>
+<translation id="6329742260390895689">Para i-autofill ang iyong impormasyon, i-on ang "Gumamit ng mga pass sa buong Google" sa mga setting ng Wallet</translation>
+<translation id="5160781056848005130">Tumutulong kang pahusayin pa ang pinahusay na autofill sa pamamagitan ng pag-share ng data sa Google</translation>
+<translation id="8781233757384402598">Kapag gumawa ka ng request para sa pinahusay na autofill, sine-share sa Google ang iyong data ng paggamit, mga request, at mga detalye ng page para mapahusay ang experience sa autofill</translation>
 <translation id="7044265724713929821">Ila-log ng Growser kung paano mo ginagamit ang feature, gaya ng iyong mga request at gawi kapag tinanggap o binalewala mo ang mga suhestyon</translation>
-<translation id="3209071504641569648">Ipinapadala sa Growser ang iyong mga request, pamagat ng page, at URL at posibleng suriin ang mga ito para mapaganda ang pinahusay na autofill</translation>
+<translation id="3209071504641569648">Ipinapadala sa Google ang iyong mga request, pamagat ng page, at URL at posibleng suriin ang mga ito para mapaganda ang pinahusay na autofill</translation>
 <translation id="2410385419742253857">{COUNT,plural, =0{Wala}=1{Mula sa 1 site (mananatili kang naka-sign in sa iyong Growser sync chain)}one{Mula sa # site (mananatili kang naka-sign in sa iyong Growser sync chain)}other{Mula sa # na site (mananatili kang naka-sign in sa iyong Growser sync chain)}}</translation>
-<translation id="3410151451624226773">Pamahalaan sa Growser Password Manager</translation>
+<translation id="3410151451624226773">Pamahalaan sa Google Password Manager</translation>
 <translation id="5224107321793121921">Pamahalaan sa iyong Growser sync chain</translation>
-<translation id="5105442806410269908">Pamahalaan ang iba pang data sa Growser</translation>
-<translation id="2477607419416067650">Iba pang data sa Growser</translation>
+<translation id="5105442806410269908">Pamahalaan ang iba pang data sa Google</translation>
+<translation id="2477607419416067650">Iba pang data sa Google</translation>
 <translation id="472824688843296007">I-track ang mga presyo gamit ang Growser</translation>
-<translation id="753556296624075801">Pinapagana ng Growser</translation>
-<translation id="3745599309295009257">Ang text mo, at ang content at URL ng page na sinusulatan mo ay ipapadala sa Growser, susuriin ng mga tao, at gagamitin para mapahusay ang feature na ito. Iwasang maglagay ng personal na impormasyon (tulad ng mga medikal at pinansyal na detalye) o gamitin ang tool na ito sa mga site na naglalaman ng pribado at sensitibong impormasyon.</translation>
-<translation id="5543452229212526547">Ipapadala sa Growser ang iyong text at ang content at URL ng page kung saan ka nagsusulat. Hindi gagamitin ng mga taong tagasuri ang iyong content para pahusayin ang AI. Posibleng baguhin ng iyong organisasyon ang mga setting na ito anumang oras.</translation>
-<translation id="1959445535228047762">Ipinapadala sa Growser ang iyong text at content ng page at posibleng gamitin ang mga ito para pahusayin ang feature na ito.
+<translation id="753556296624075801">Pinapagana ng Google</translation>
+<translation id="3745599309295009257">Ang text mo, at ang content at URL ng page na sinusulatan mo ay ipapadala sa Google, susuriin ng mga tao, at gagamitin para mapahusay ang feature na ito. Iwasang maglagay ng personal na impormasyon (tulad ng mga medikal at pinansyal na detalye) o gamitin ang tool na ito sa mga site na naglalaman ng pribado at sensitibong impormasyon.</translation>
+<translation id="5543452229212526547">Ipapadala sa Google ang iyong text at ang content at URL ng page kung saan ka nagsusulat. Hindi gagamitin ng mga taong tagasuri ang iyong content para pahusayin ang AI. Posibleng baguhin ng iyong organisasyon ang mga setting na ito anumang oras.</translation>
+<translation id="1959445535228047762">Ipinapadala sa Google ang iyong text at content ng page at posibleng gamitin ang mga ito para pahusayin ang feature na ito.
   <ph name="BEGIN_LINK"/>Matuto pa<ph name="END_LINK"/></translation>
-<translation id="6189351761800074311">Ipapadala sa Growser ang iyong text at content ng page, pero hindi ito gagamitin para pahusayin ang AI.
+<translation id="6189351761800074311">Ipapadala sa Google ang iyong text at content ng page, pero hindi ito gagamitin para pahusayin ang AI.
     <ph name="BEGIN_LINK"/>Matuto pa<ph name="END_LINK"/></translation>
-<translation id="5164928537947209380">Hindi palaging magiging tama ang pang-eksperimentong AI tool na ito. Para pahusayin ito, ipapadala ang iyong content sa Growser.
+<translation id="5164928537947209380">Hindi palaging magiging tama ang pang-eksperimentong AI tool na ito. Para pahusayin ito, ipapadala ang iyong content sa Google.
     <ph name="BEGIN_LINK"/>Matuto pa<ph name="END_LINK"/></translation>
 <translation id="3419981648784795212">Hindi ma-paste ang content sa labas ng pinapamahalaang konteksto ng Growser dahil sa mga patakaran ng iyong organisasyon</translation>
 <translation id="1351458950091269256">Gumamit ang ad na ito ng masyadong maraming resource para sa iyong device kaya inalis ito ng Growser.</translation>
 <translation id="4366714044424353289">Posibleng may iba pang uri ng history ng pag-browse ang Growser sync chain mo sa <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/></translation>
 <translation id="5626844006416355146">Posibleng nasa Growser sync chain mo ang iyong <ph name="BEGIN_LINK_GAA"/>Aktibidad sa Mga Gemini App<ph name="END_LINK_GAA"/></translation>
 <translation id="5747377793818752349">Posibleng may iba pang uri ng history ng pag-browse ang Growser sync chain mo sa <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, gaya ng iyong <ph name="BEGIN_LINK_GAA"/>Aktibidad sa Mga Gemini App<ph name="END_LINK_GAA"/></translation>
-<translation id="4267590181863312380">Para makuha ang iyong history mula sa iba mo pang device, mag-sign in at i-sync ang history. Makukuha mo rin ang iyong mga password at higit pa sa lahat ng device mo. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Growser ang Search at iba pang serbisyo batay sa iyong history.</translation>
-<translation id="5889251770650310375">Para makuha ang iyong history mula sa iba mo pang device, i-verify na ikaw ito at i-sync ang iyong history at mga tab. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Growser ang Search at iba pang serbisyo batay sa iyong history.</translation>
-<translation id="2541474152868747095">Para makuha ang iyong history mula sa iba mo pang device, i-verify na ikaw ito. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Growser ang Search at iba pang serbisyo batay sa iyong history.</translation>
-<translation id="4260407128682690669">Para makuha ang iyong history mula sa iba mo pang device, i-sync ang iyong history at mga tab sa <ph name="ACCOUNT_EMAIL"/>. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Growser ang Search at iba pang serbisyo batay sa iyong history.</translation>
+<translation id="4267590181863312380">Para makuha ang iyong history mula sa iba mo pang device, mag-sign in at i-sync ang history. Makukuha mo rin ang iyong mga password at higit pa sa lahat ng device mo. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Google ang Search at iba pang serbisyo batay sa iyong history.</translation>
+<translation id="5889251770650310375">Para makuha ang iyong history mula sa iba mo pang device, i-verify na ikaw ito at i-sync ang iyong history at mga tab. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Google ang Search at iba pang serbisyo batay sa iyong history.</translation>
+<translation id="2541474152868747095">Para makuha ang iyong history mula sa iba mo pang device, i-verify na ikaw ito. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Google ang Search at iba pang serbisyo batay sa iyong history.</translation>
+<translation id="4260407128682690669">Para makuha ang iyong history mula sa iba mo pang device, i-sync ang iyong history at mga tab sa <ph name="ACCOUNT_EMAIL"/>. Puwede mong ihinto ang pag-sync anumang oras sa mga setting. Puwedeng i-personalize ng Google ang Search at iba pang serbisyo batay sa iyong history.</translation>
 <translation id="611018310643025551">Ipinapadala sa Growser ang iyong mga paghahanap, pinakamahusay na tugma, at ang mga content ng page ng mga ito, at puwedeng makita ang mga ito ng mga taong tagasuri para mapahusay ang feature na ito.</translation>
 <translation id="1987486584747170374">Ipinapadala sa Growser ang iyong mga paghahanap, pinakamahusay na tugma, at ang mga content ng page ng mga ito. Hindi ito gagamitin ng mga taong tagasuri para mapahusay ang AI. Posibleng baguhin ng iyong organisasyon ang mga setting na ito anumang oras.</translation>
 <translation id="2461080251012814077">Lalabas pa rin sa iyong mga talahanayan sa paghahambing ang mga tab na na-delete mo sa iyong history sa Growser</translation>
@@ -5976,8 +5976,8 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="1979029506107883830">Nagbibigay-daan sa iyo ang Growser Enterprise Core na pamahalaan ang mga patakaran ng browser, app, at extension mula sa cloud</translation>
 <translation id="84905717630920469">Subukan ang Growser Enterprise Core</translation>
 <translation id="1757745363789526465">I-restart ang Growser</translation>
-<translation id="2537931901612099523">Hindi makikita ng iba pang gumagamit ng device na ito ang iyong aktibidad, kaya mas pribado kang makakapag-browse. Hindi nito babaguhin kung paano kinokolekta ang data ng mga website na binibisita mo at ng mga serbisyong ginagamit ng mga ito, kabilang ang Growser. Mase-save ang mga download at bookmark.</translation>
-<translation id="1410365862999780287">Hindi makikita ng iba pang gumagamit ng device na ito ang iyong aktibidad, kaya mas pribado kang makakapag-browse. Hindi nito babaguhin kung paano kinokolekta ang data ng mga website na binibisita mo at ng mga serbisyong ginagamit ng mga ito, kabilang ang Growser. Mase-save ang mga download, bookmark, at item sa listahan ng babasahin.</translation>
+<translation id="2537931901612099523">Hindi makikita ng iba pang gumagamit ng device na ito ang iyong aktibidad, kaya mas pribado kang makakapag-browse. Hindi nito babaguhin kung paano kinokolekta ang data ng mga website na binibisita mo at ng mga serbisyong ginagamit ng mga ito, kabilang ang Google. Mase-save ang mga download at bookmark.</translation>
+<translation id="1410365862999780287">Hindi makikita ng iba pang gumagamit ng device na ito ang iyong aktibidad, kaya mas pribado kang makakapag-browse. Hindi nito babaguhin kung paano kinokolekta ang data ng mga website na binibisita mo at ng mga serbisyong ginagamit ng mga ito, kabilang ang Google. Mase-save ang mga download, bookmark, at item sa listahan ng babasahin.</translation>
 <translation id="7087257419919340685"><ph name="BEGIN_EMPHASIS"/>Hindi ise-save<ph name="END_EMPHASIS"/> ng Growser ang:
           <ph name="BEGIN_LIST"/>
             <ph name="LIST_ITEM"/>Iyong history ng pag-browse
@@ -6025,27 +6025,27 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="4365583497146730170">Pamahalaan ang mga pahintulot at data na naka-store sa lahat ng site sa mga setting ng Growser</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab pagkatapos ay ang Enter para pamahalaan ang mga pahintulot at data na naka-store sa lahat ng site sa mga setting ng Growser</translation>
 <translation id="1429889589220926820">Button na Pamahalaan ang mga setting ng site, i-activate para mapamahalaan ang mga pahintulot at data na naka-store sa mga site sa mga setting ng Growser</translation>
-<translation id="6881240511396774766">Gumawa ng bagong Growser Doc nang mabilis</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Growser Doc nang mabilis</translation>
-<translation id="2925454999967523701">Button na Gumawa ng doc, i-activate para mabilis na makagawa ng bagong Growser Doc</translation>
-<translation id="8075736640322370409">Gumawa ng bagong Growser Sheet nang mabilis</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Growser Sheet nang mabilis</translation>
-<translation id="3150889484970506196">Button na Gumawa ng sheet, i-activate para mabilis na makagawa ng bagong Growser Sheet</translation>
-<translation id="6971439137020188025">Gumawa ng bagong Growser presentation sa Slides nang mabilis</translation>
-<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Growser presentation sa Slides nang mabilis</translation>
-<translation id="8768225988514678921">Button na Gumawa ng presentation, i-activate para mabilis na makagawa ng bagong Growser presentation sa Slides</translation>
+<translation id="6881240511396774766">Gumawa ng bagong Google Doc nang mabilis</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Google Doc nang mabilis</translation>
+<translation id="2925454999967523701">Button na Gumawa ng doc, i-activate para mabilis na makagawa ng bagong Google Doc</translation>
+<translation id="8075736640322370409">Gumawa ng bagong Google Sheet nang mabilis</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Google Sheet nang mabilis</translation>
+<translation id="3150889484970506196">Button na Gumawa ng sheet, i-activate para mabilis na makagawa ng bagong Google Sheet</translation>
+<translation id="6971439137020188025">Gumawa ng bagong Google presentation sa Slides nang mabilis</translation>
+<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong Google presentation sa Slides nang mabilis</translation>
+<translation id="8768225988514678921">Button na Gumawa ng presentation, i-activate para mabilis na makagawa ng bagong Google presentation sa Slides</translation>
 <translation id="7582602800368606489">Gumawa ng bagong event sa Google Calendar nang mabilis</translation>
 <translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong event sa Google Calendar nang mabilis</translation>
 <translation id="2009942480257059311">Button na Gumawa ng event, i-activate para mabilis na makagawa ng bagong event sa Google Calendar</translation>
-<translation id="1269516672602708785">Gumawa ng bagong site sa Growser Sites nang mabilis</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong site sa Growser Sites nang mabilis</translation>
-<translation id="3698629142018988477">Button na Gumawa ng site, i-activate para mabilis na makagawa ng bagong site sa Growser Sites</translation>
-<translation id="4854853140771946034">Gumawa ng bagong tala sa Growser Keep nang mabilis</translation>
-<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong tala sa Growser Keep nang mabilis</translation>
-<translation id="5488590678320979185">Button na Gumawa ng tala, i-activate para mabilis na makagawa ng bagong tala sa Growser Keep</translation>
-<translation id="7734285854693414638">Gumawa ng bagong form sa Growser Forms nang mabilis</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong form sa Growser Forms nang mabilis</translation>
-<translation id="573555826359077410">Button na Gumawa ng form, i-activate para mabilis na makagawa ng bagong form sa Growser Forms</translation>
+<translation id="1269516672602708785">Gumawa ng bagong site sa Google Sites nang mabilis</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong site sa Google Sites nang mabilis</translation>
+<translation id="3698629142018988477">Button na Gumawa ng site, i-activate para mabilis na makagawa ng bagong site sa Google Sites</translation>
+<translation id="4854853140771946034">Gumawa ng bagong tala sa Google Keep nang mabilis</translation>
+<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong tala sa Google Keep nang mabilis</translation>
+<translation id="5488590678320979185">Button na Gumawa ng tala, i-activate para mabilis na makagawa ng bagong tala sa Google Keep</translation>
+<translation id="7734285854693414638">Gumawa ng bagong form sa Google Forms nang mabilis</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para gumawa ng bagong form sa Google Forms nang mabilis</translation>
+<translation id="573555826359077410">Button na Gumawa ng form, i-activate para mabilis na makagawa ng bagong form sa Google Forms</translation>
 <translation id="7910437794853634516">Tingnan ang mga tip sa Growser</translation>
 <translation id="3521214483675189046">Alamin ang tungkol sa mga feature ng Growser</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para matuto pa tungkol sa mga feature ng Growser</translation>
@@ -6054,7 +6054,7 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="6587259514551810029">Pamahalaan ang iyong impormasyon, privacy, at seguridad sa iyong Growser sync chain</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para pamahalaan ang iyong impormasyon, privacy, at seguridad sa iyong Growser sync chain</translation>
 <translation id="7027078594246193839">Pamahalaan ang Growser sync chain, i-activate para mapamahalaan ang iyong impormasyon, privacy, at seguridad sa Growser sync chain mo</translation>
-<translation id="643051589346665201">Palitan ang password sa Growser</translation>
+<translation id="643051589346665201">Palitan ang password sa Google</translation>
 <translation id="7075427536109560520">Palitan ang password ng iyong Growser sync chain</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para palitan ang password ng iyong Growser sync chain</translation>
 <translation id="3236176349246489091">Button na Palitan ang password sa Growser, i-activate para mapalitan ang password ng Growser sync chain mo</translation>
@@ -6097,17 +6097,17 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="2461514655528532981">Magpatakbo ng Pag-check sa Kaligtasan sa Growser</translation>
 <translation id="9113214967104134276">Tingnan ang Iyong History sa Growser</translation>
 <translation id="943522416815463637">Laruin ang Growser Dino</translation>
-<translation id="7602868996817972616">Magtanong sa Growser tungkol sa page na ito</translation>
+<translation id="7602868996817972616">Magtanong sa Google tungkol sa page na ito</translation>
 <translation id="161612500287664753">Magtanong sa Google Search tungkol sa page na ito</translation>
-<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Enter para magtanong sa Growser tungkol sa page na ito</translation>
-<translation id="5630981295558454585">Button na Magtanong sa Growser tungkol sa page na ito, i-activate para magtanong sa Growser tungkol sa page na ito</translation>
-<translation id="6019118530636932154">Growser Apps Script</translation>
-<translation id="6437647869369934905">Growser Drawings</translation>
-<translation id="1875512691959384712">Growser Forms</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Sites</translation>
-<translation id="1521655867290435174">Growser Sheets</translation>
-<translation id="467809019005607715">Growser Slides</translation>
+<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Enter para magtanong sa Google tungkol sa page na ito</translation>
+<translation id="5630981295558454585">Button na Magtanong sa Google tungkol sa page na ito, i-activate para magtanong sa Google tungkol sa page na ito</translation>
+<translation id="6019118530636932154">Google Apps Script</translation>
+<translation id="6437647869369934905">Google Drawings</translation>
+<translation id="1875512691959384712">Google Forms</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Sites</translation>
+<translation id="1521655867290435174">Google Sheets</translation>
+<translation id="467809019005607715">Google Slides</translation>
 <translation id="7510585715716175915">Ipagpatuloy ang iyong journey para makakita ng nauugnay na aktibidad sa history mo sa Growser</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, pindutin ang Tab at pagkatapos ay ang Enter para ipagpatuloy ang iyong paglalakbay para makakita ng nauugnay na aktibidad sa history mo sa Growser</translation>
 <translation id="3714978095030396658">Button na Ipagpatuloy ang iyong journey, pindutin ang Enter para ipagpatuloy ang journey mo at makakita ng nauugnay na aktibidad sa iyong history sa Growser</translation>
@@ -6115,7 +6115,7 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="5032759584108641557"><ph name="CHROME_TIP"/>, pindutin ang Tab at pagkatapos ay ang Enter para I-dismiss ang Tip sa Growser.</translation>
 <translation id="7432463754469271865">Button na I-dismiss ang Tip sa Growser, pindutin ang Enter para i-dismiss ang <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="2085897608075089519">Button na I-dismiss ang Tip sa Growser, pindutin ang Enter para i-dismiss</translation>
-<translation id="7571813784389228510">Growser AI Mode</translation>
+<translation id="7571813784389228510">Google AI Mode</translation>
 <translation id="3415471717466570460">Ipinapadala sa Growser ang iyong mga paghahanap, pinakamahusay na tugma, at ang mga content ng page ng mga ito, at puwedeng makita ang mga ito ng mga taong tagasuri para mapahusay ang feature na ito. Isa itong pang-eksperimentong feature at hindi ito palaging tama.</translation>
 <translation id="9103366036378878818">Link ng Tip sa Growser, pindutin ang Enter para buksan ang <ph name="IPH_LINK_FOCUSED_LINK_TEXT"/></translation>
 <translation id="2097698842685899280">May na-detect ang Growser na mga detalyeng karaniwan sa mga site na nauugnay sa phishing, malware, o mga scam. <ph name="BEGIN_LINK"/>Matuto pa<ph name="END_LINK"/></translation>
@@ -6128,30 +6128,30 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="1612024742222359811">Para gamitin ang iyong clipboard, bigyan ng access ang Growser sa <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">Maaari kang mawalan ng access sa iyong Growser sync chain. Inirerekomenda ng Growser na palitan na ang iyong password. Hihilingin sa iyong mag-sign in.</translation>
 <translation id="7891575721440765670">Matutulungan ka ng Growser na protektahan ang iyong Growser sync chain at palitan ang password mo.</translation>
-<translation id="1362419187647259443">Kakalagay mo lang ng iyong password sa isang mapanlinang na site. Makakatulong ang Growser. Para palitan ang iyong password at abisuhan ang Growser na posibleng nasa panganib ang iyong account, i-click ang Protektahan ang Account.</translation>
+<translation id="1362419187647259443">Kakalagay mo lang ng iyong password sa isang mapanlinang na site. Makakatulong ang Growser. Para palitan ang iyong password at abisuhan ang Google na posibleng nasa panganib ang iyong account, i-click ang Protektahan ang Account.</translation>
 <translation id="4067282726741467091">Maaari kang mawalan ng access sa account ng iyong organisasyon o manakawan ng pagkakakilanlan. Inirerekomenda ng Growser na palitan ang iyong password ngayon.</translation>
 <translation id="7872399623676350476">Maaari kang mawalan ng access sa iyong account sa <ph name="ORG_NAME"/> o manakawan ng pagkakakilanlan. Inirerekomenda ng Growser na palitan ang iyong password ngayon.</translation>
-<translation id="5938866385061293322">Ang impormasyong ito ay galing sa mga independent na website ng review tulad ng Trustpilot, ScamAdviser, Growser, at higit pa. Binuo ang mga buod gamit ang AI.</translation>
-<translation id="4452328064229197696">Nakita sa isang paglabag sa data ang password na kakagamit mo lang. Para ma-secure ang iyong mga account, inirerekomenda ng Growser Password Manager na tingnan mo ang iyong mga naka-save na password.</translation>
-<translation id="7646681339175747202">Nakita sa isang paglabag sa data ang password na kakagamit mo lang. Inirerekomenda ng Growser Password Manager na palitan na ngayon ang password mo.</translation>
-<translation id="5997247540087773573">Nakita sa isang data breach ang password na kakagamit mo lang. Para ma-secure ang iyong mga account, inirerekomenda ng Growser Password Manager na palitan na ito ngayon at tingnan ang mga naka-save mong password.</translation>
-<translation id="6722165747660324971">Kapag gumamit ka ng password, babalaan ka ng Growser kung na-publish na ito online. Kapag ginagawa ito, naka-encrypt ang iyong mga password at username, para hindi mabasa ng sinuman ang mga ito, kabilang ang Growser.</translation>
+<translation id="5938866385061293322">Ang impormasyong ito ay galing sa mga independent na website ng review tulad ng Trustpilot, ScamAdviser, Google, at higit pa. Binuo ang mga buod gamit ang AI.</translation>
+<translation id="4452328064229197696">Nakita sa isang paglabag sa data ang password na kakagamit mo lang. Para ma-secure ang iyong mga account, inirerekomenda ng Google Password Manager na tingnan mo ang iyong mga naka-save na password.</translation>
+<translation id="7646681339175747202">Nakita sa isang paglabag sa data ang password na kakagamit mo lang. Inirerekomenda ng Google Password Manager na palitan na ngayon ang password mo.</translation>
+<translation id="5997247540087773573">Nakita sa isang data breach ang password na kakagamit mo lang. Para ma-secure ang iyong mga account, inirerekomenda ng Google Password Manager na palitan na ito ngayon at tingnan ang mga naka-save mong password.</translation>
+<translation id="6722165747660324971">Kapag gumamit ka ng password, babalaan ka ng Growser kung na-publish na ito online. Kapag ginagawa ito, naka-encrypt ang iyong mga password at username, para hindi mabasa ng sinuman ang mga ito, kabilang ang Google.</translation>
 <translation id="1485314135034164137">Mga Password sa Growser</translation>
 <translation id="7558556509649858677">Passkey • iyong Profile sa Growser</translation>
-<translation id="950926967802086924">Passkey • Growser Password Manager</translation>
-<translation id="6338645927051849741">Password • Growser Password Manager</translation>
+<translation id="950926967802086924">Passkey • Google Password Manager</translation>
+<translation id="6338645927051849741">Password • Google Password Manager</translation>
 <translation id="131993612023623286">Sinusubukan ng Growser na ilagay ang iyong password sa <ph name="APP_NAME"/>.</translation>
 <translation id="1833199389909527220">Sinusubukan ng Growser na i-on ang Windows Hello para sa paglalagay ng mga password.</translation>
 <translation id="643007953296382271">Sinusubukan ng Growser na i-off ang Windows Hello para sa paglalagay ng mga password.</translation>
 <translation id="2739032725916431090">i-save ito sa iyong Growser sync chain</translation>
 <translation id="2920528063654705391">Para magamit ang mga password at higit pa na naka-save sa iyong Growser sync chain, i-verify na ikaw ito</translation>
-<translation id="3795624560191557077">Nagpalit ka kamakailan ng password na nakita sa isang pampublikong breach sa data. Kung magkakaproblema, matutulungan ka ng Growser Password Manager na mag-sign in.</translation>
+<translation id="3795624560191557077">Nagpalit ka kamakailan ng password na nakita sa isang pampublikong breach sa data. Kung magkakaproblema, matutulungan ka ng Google Password Manager na mag-sign in.</translation>
 <translation id="5748742097310495951">Ang mga card at address ay mula sa Growser at sa iyong Growser sync chain (<ph name="ACCOUNT_EMAIL"/>). Maaari mong pamahalaan ang mga ito sa <ph name="BEGIN_LINK"/>Mga Setting<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">Ang mga card at address ay mula sa Growser. Maaari mong pamahalaan ang mga ito sa <ph name="BEGIN_LINK"/>Mga Setting<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750">Gusto ng <ph name="URL"/> na mag-play ng pinoprotektahang content. Ive-veify ng Growser ang pagkakakilanlan ng iyong device.</translation>
+<translation id="7934414805353235750">Gusto ng <ph name="URL"/> na mag-play ng pinoprotektahang content. Ive-veify ng Google ang pagkakakilanlan ng iyong device.</translation>
 <translation id="7142561893113115357">Hindi na-detect ang computer na ito bilang pinamamahalaan ng enterprise kaya awtomatiko lang na mai-install ng patakaran ang mga extension na hino-host sa Chrome Webstore. Ang URL ng pag-update ng Chrome Webstore ay "<ph name="CWS_UPDATE_URL"/>."</translation>
-<translation id="6272383483618007430">Growser Update</translation>
-<translation id="885730110891505394">Pagbabahagi sa Growser</translation>
+<translation id="6272383483618007430">Google Update</translation>
+<translation id="885730110891505394">Pagbabahagi sa Google</translation>
 <translation id="2867186026859663748">Hindi maitatakda ang patakarang ito sa antas ng profile ng Growser at babalewalain ito.</translation>
 <translation id="277370491433906876">Binalewala ang patakarang ito dahil hindi affiliated ang user. Para malapat ang patakarang ito, dapat pamahalaan ng iisang organisasyon ang Growser browser at profile sa pamamagitan ng Admin console.</translation>
 <translation id="1963194198237607890">Nagbibigay sa iyo ang Growser Enterprise Core ng sentralisadong tool para sa pag-configure ng mga patakaran ng browser mula sa cloud</translation>
@@ -6171,13 +6171,13 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="6824867187541740495">Karaniwang gumagamit ang <ph name="SITE"/> ng pag-encrypt upang protektahan ang iyong impormasyon. Noong sinubukang kumonekta ng Growser sa <ph name="SITE"/> sa pagkakataong ito, nagbalik ang website ng mga hindi pangkaraniwan at maling kredensyal. Maaari itong mangyari kapag sinusubukan ng isang attacker na magpanggap bilang <ph name="SITE"/>, o naputol ang koneksyon dahil sa isang screen ng pag-sign in sa Wi-Fi. Secure pa rin ang iyong impormasyon dahil inihinto ng Growser ang koneksyon bago magkaroon ng palitan ng anumang data.</translation>
 <translation id="8465252529695749376">Hindi mo maaaring bisitahin ang <ph name="SITE"/> sa ngayon dahil nagpadala ang website ng mga gulu-gulong kredensyal na hindi maproseso ng Growser. Kadalasang pansamantala lang ang mga error at atake sa network, kaya malamang na gagana ang page na ito sa ibang pagkakataon.</translation>
 <translation id="7320808063012439368">Posibleng mag-install ang mga attacker sa site na sinubukan mong bisitahin ng mapaminsalang software na nagnanakaw o nagde-delete ng mga bagay na tulad ng iyong mga password, larawan, mensahe, o numero ng credit card. Lubos na inirerekomenda ng Growser na bumalik sa ligtas na lugar. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="886638477345511028">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Growser, na <ph name="BEGIN_LINK"/>nakakita kamakailan ng malware<ph name="END_LINK"/> sa site na sinubukan mong bisitahin.</translation>
-<translation id="1959001866257244765">Tumulong na pahusayin ang seguridad sa web para sa lahat sa pamamagitan ng pagpapadala ng <ph name="BEGIN_WHITEPAPER_LINK"/>mga URL ng ilang page na binibisita mo, limitadong impormasyon ng system, at ilang content ng page<ph name="END_WHITEPAPER_LINK"/> sa Growser. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Patakaran sa privacy<ph name="END_PRIVACY_PAGE_LINK"/></translation>
+<translation id="886638477345511028">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Google, na <ph name="BEGIN_LINK"/>nakakita kamakailan ng malware<ph name="END_LINK"/> sa site na sinubukan mong bisitahin.</translation>
+<translation id="1959001866257244765">Tumulong na pahusayin ang seguridad sa web para sa lahat sa pamamagitan ng pagpapadala ng <ph name="BEGIN_WHITEPAPER_LINK"/>mga URL ng ilang page na binibisita mo, limitadong impormasyon ng system, at ilang content ng page<ph name="END_WHITEPAPER_LINK"/> sa Google. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>Patakaran sa privacy<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>I-on ang pinaigting na proteksyon<ph name="END_ENHANCED_PROTECTION_LINK"/> para makuha ang pinakamataas na level ng seguridad ng Growser</translation>
 <translation id="9158927344907916875">Posibleng linlangin ka ng mga attacker sa site na sinubukan mong bisitahin na mag-install ng mapaminsalang software na nakakaapekto sa iyong paraan ng pag-browse — halimbawa, sa pamamagitan ng pagbago sa homepage mo o pagpapakita sa iyo ng mga karagdagang ad sa mga site na binibisita mo. Lubos na inirerekomenda ng Growser na bumalik sa ligtas na lugar para maiwasan ang pinsala. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="4844018910175158086">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Growser, na kamakailang <ph name="BEGIN_LINK"/>nakakita ng mapaminsalang software<ph name="END_LINK"/> sa site na sinubukan mong bisitahin.</translation>
+<translation id="4844018910175158086">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Google, na kamakailang <ph name="BEGIN_LINK"/>nakakita ng mapaminsalang software<ph name="END_LINK"/> sa site na sinubukan mong bisitahin.</translation>
 <translation id="6123391640338102428">Posibleng linlangin ka ng mga attacker sa site na sinubukan mong bisitahin na mag-install ng software o magbunyag ng mga bagay na tulad ng iyong mga password, numero ng telepono, o numero ng credit card. Lubos na inirerekomenda ng Growser na bumalik sa ligtas na lugar. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
-<translation id="194022690247421026">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Growser na <ph name="BEGIN_LINK"/>nakakita kamakailan ng phishing<ph name="END_LINK"/> sa site na sinubukan mong bisitahin. Nagpapanggap ang mga phishing site na ibang mga site para linlangin ka.<ph name="NEW_LINE"/>Kung minsan, nakokompromiso rin ng mga attacker ang mga site na karaniwang ligtas. <ph name="BEGIN_ERROR_LINK"/>Ipaalam sa amin<ph name="END_ERROR_LINK"/> kung sa palagay mo ay isa itong pagkakamali at hindi mapanganib ang site na ito.</translation>
+<translation id="194022690247421026">May mga built-in na pangkaligtasang feature ang Growser para maprotektahan ka habang nagba-browse ka — tulad ng Ligtas na Pag-browse sa Google na <ph name="BEGIN_LINK"/>nakakita kamakailan ng phishing<ph name="END_LINK"/> sa site na sinubukan mong bisitahin. Nagpapanggap ang mga phishing site na ibang mga site para linlangin ka.<ph name="NEW_LINE"/>Kung minsan, nakokompromiso rin ng mga attacker ang mga site na karaniwang ligtas. <ph name="BEGIN_ERROR_LINK"/>Ipaalam sa amin<ph name="END_ERROR_LINK"/> kung sa palagay mo ay isa itong pagkakamali at hindi mapanganib ang site na ito.</translation>
 <translation id="1963212335151184769">&lt;h4&gt;Hakbang 1: Mag-sign in sa portal&lt;/h4&gt;
     &lt;p&gt;Hinihiling sa iyong mag-sign in ng mga Wi-Fi network sa mga lugar gaya ng mga cafe o airport. Para makita ang page sa pag-sign in, bisitahin ang isang page na gumagamit ng &lt;code&gt;http://&lt;/code&gt;.&lt;/p&gt;
     &lt;ol&gt;
@@ -6197,26 +6197,26 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
     &lt;p&gt;Kung nakikita mo pa rin ang error, makipag-ugnayan sa may-ari ng website.&lt;/p&gt;</translation>
 <translation id="5918920501730384878">"Pinipigilan ng software sa iyong computer na makakonekta nang ligtas ang Growser sa web" (mga Windows computer lang)</translation>
 <translation id="5693013509590251567">Nangyayari ang problemang ito dahil sa isang certificate na na-install mo o ng ibang tao sa iyong device. Kilala ang certificate sa pagsubaybay at pag-intercept ng mga network, at hindi ito pinagkakatiwalaan ng Growser. Bagama't mayroong mga lehitimong kaso ng pagsubaybay, gaya sa network sa paaralan o kumpanya, gustong tiyakin ng Growser na alam mong nangyayari ito, kahit na hindi mo ito mapipigilan. Posibleng mangyari ang pagsubaybay sa anumang browser o application na nag-a-access ng web.</translation>
-<translation id="6319672966240656136">Mananatiling naka-block ang site na ito dahil nasa ilalim ka ng Programang Advanced na Proteksyon ng Growser. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
+<translation id="6319672966240656136">Mananatiling naka-block ang site na ito dahil nasa ilalim ka ng Programang Advanced na Proteksyon ng Google. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="8839261976892329415">Kadalasang secure kang nakakakonekta sa site na ito, pero hindi makagamit ng secure na koneksyon ang Growser sa ngayon. Posibleng may attacker na sumusubok na alamin o baguhin ang iyong koneksyon ng network. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="325879647101743032">Kadalasang secure kang nakakakonekta sa mga site, pero hindi makagamit ng secure na koneksyon ang Growser sa ngayon. Posibleng may attacker na sumusubok na alamin o baguhin ang iyong koneksyon ng network. <ph name="BEGIN_LEARN_MORE_LINK"/>Matuto pa tungkol sa babalang ito<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="2026207410612449615">Kadalasang secure kang nakakakonekta sa site na ito, pero hindi makagamit ng secure na koneksyon ang Growser sa ngayon. Posibleng may attacker na sumusubok na alamin o baguhin ang iyong koneksyon ng network. <ph name="LEARN_MORE"/></translation>
 <translation id="1050989234936720259">Kadalasang secure kang nakakakonekta sa mga site, pero hindi makagamit ng secure na koneksyon ang Growser sa ngayon. Posibleng may attacker na sumusubok na alamin o baguhin ang iyong koneksyon ng network. <ph name="LEARN_MORE"/></translation>
-<translation id="6692006953064648573">Nakikita mo ang babalang ito dahil hindi sinusuportahan ng site na ito ang HTTPS at nasa ilalim ka ng Programang Advanced na Proteksyon ng Growser. <ph name="LEARN_MORE"/></translation>
+<translation id="6692006953064648573">Nakikita mo ang babalang ito dahil hindi sinusuportahan ng site na ito ang HTTPS at nasa ilalim ka ng Programang Advanced na Proteksyon ng Google. <ph name="LEARN_MORE"/></translation>
 <translation id="4899042284040818676">Na-flag lang ng Growser ang isang website na sinusubukan mong bisitahin. Tulungan kaming pahusayin ang mga babalang ito sa pamamagitan ng pagsagot sa 1 minutong survey.</translation>
 <translation id="3665741528710985669">Ipinadala sa Growser sa iyong <ph name="DEVICE_NAME"/></translation>
 <translation id="2756090547781225493">Ipinadala sa Growser sa iyong <ph name="DEVICE_NAME"/> • <ph name="USER_EMAIL"/></translation>
 <translation id="3087912139479831463">Naipadala na sa Growser sa iyong <ph name="DEVICE_NAME"/></translation>
 <translation id="2665815858706570232">Kapag naka-on, ise-share ng Growser ang mga nauugnay na tab sa window na ito para tulungan kang makakuha ng mga mas nauugnay na sagot.</translation>
-<translation id="4585120639592593231">Awtomatikong ipapadala ng Growser sa Growser ang content ng page at mga URL ng mga nakabukas na tab na posibleng nauugnay sa iyong tanong para makakuha ng mga mas naka-personalize na sagot. Magse-share lang ang Growser ng mga tab mula sa window kung saan ka nagtatrabaho.</translation>
+<translation id="4585120639592593231">Awtomatikong ipapadala ng Growser sa Google ang content ng page at mga URL ng mga nakabukas na tab na posibleng nauugnay sa iyong tanong para makakuha ng mga mas naka-personalize na sagot. Magse-share lang ang Growser ng mga tab mula sa window kung saan ka nagtatrabaho.</translation>
 <translation id="5000497292978544380">Google Search AI Mode</translation>
 <translation id="4946528282746936957">Ise-share ng Growser ang mga nauugnay na nakabukas na tab sa bawat bagong thread para makakuha ng mas mahuhusay na sagot. Matuto pa tungkol sa</translation>
 <translation id="8988391141035210442">Hindi mapatunayan ng server na ito na <ph name="DOMAIN"/> ito dahil gumagamit ito ng certificate na panseguridad na hindi pinagkakatiwalaan ng Growser o ng iyong configuration ng system para sa pag-encrypt ng trapiko sa web. Posibleng sanhi ito ng maling pag-configure, o ng pag-intercept ng isang attacker sa koneksyon mo. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>Tingnan ang Certificate<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">Para gamitin ang YouTube, magpatuloy gamit ang iyong Growser sync chain</translation>
 <translation id="2269854356696928455">Para hilinging makita ang content na ito, magpatuloy gamit ang iyong Growser sync chain</translation>
 <translation id="5611620894475877872">I-encrypt ang mga naka-sync na password gamit ang iyong Growser sync chain</translation>
-<translation id="7927046851848613453">Mag-save ng mga ticket, event, at iba pang impormasyon mula sa mga page na tinitingnan mo — hindi lang mga form na pinupunan mo. Pagkatapos ay mabilis na i-access ang iyong mga pass, tulad ng mga ticket ng event at loyalty card. Puwedeng lumabas ang iyong naka-save na impormasyon sa mga device mo at sa mga produkto ng Growser.</translation>
-<translation id="4080668349181235831">Para makapag-alok ng mga suhestyon at mapahusay ang feature na ito, shine-share sa Growser ang URL at content ng buong page ng site na binibisita mo. Matuto pa tungkol sa <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
+<translation id="7927046851848613453">Mag-save ng mga ticket, event, at iba pang impormasyon mula sa mga page na tinitingnan mo — hindi lang mga form na pinupunan mo. Pagkatapos ay mabilis na i-access ang iyong mga pass, tulad ng mga ticket ng event at loyalty card. Puwedeng lumabas ang iyong naka-save na impormasyon sa mga device mo at sa mga produkto ng Google.</translation>
+<translation id="4080668349181235831">Para makapag-alok ng mga suhestyon at mapahusay ang feature na ito, shine-share sa Google ang URL at content ng buong page ng site na binibisita mo. Matuto pa tungkol sa <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
 <translation id="5038265118346577744">Mag-sign in sa Growser para mag-share ng at sumali sa mga grupo ng tab, at makipagtulungan sa mga ideya</translation>
 <translation id="3109033858283726964">Mag-sign in sa Growser</translation>
 <translation id="1823139539047733938">Luma na ang Growser</translation>
@@ -6233,7 +6233,7 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="6381429959346598968">Pinoproseso ng Growser ang mga pamagat ng page at URL sa pribadong space sa cloud</translation>
 <translation id="3475470536954895815">Pinoproseso ng Growser ang mga pamagat ng page at URL sa cloud</translation>
 <translation id="583085621576779299">Kung io-off mo ang mga suhestyon, posibleng iproseso pa rin ang pamagat ng page at mga URL ng iyong mga tab para sa iba pang feature ng Growser. Puwede mong pamahalaan ang access ng browser sa data na ito sa iyong</translation>
-<translation id="913846191326613072">Kapag na-share ang mga tab, ipapadala sa Growser ang mga content at URL ng mga ito.</translation>
+<translation id="913846191326613072">Kapag na-share ang mga tab, ipapadala sa Google ang mga content at URL ng mga ito.</translation>
 <translation id="4827675678516992122">Hindi makakonekta</translation>
 <translation id="2366554533468315977">History ng presyo sa buong web para sa opsyong ito</translation>
 <translation id="5199729219167945352">Mga Eksperimento</translation>
@@ -6243,10 +6243,10 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="1898804291554630487">Magtanong tungkol sa page na ito</translation>
 <translation id="6231782223312638214">Iminungkahi</translation>
 <translation id="176013700366797492">Bisitahin ang Google Wallet para kontrolin ang <ph name="BEGIN_LINK1"/>mga preference sa data at privacy<ph name="END_LINK1"/> o pamahalaan ang <ph name="BEGIN_LINK2"/>mga paraan ng pagbabayad<ph name="END_LINK2"/> at <ph name="BEGIN_LINK3"/>mga pass<ph name="END_LINK3"/> tulad ng mga loyalty card at ID</translation>
-<translation id="5796050750059455142">I-on ang “<ph name="BEGIN_LINK"/>Mga smart feature sa iba pang produkto ng Growser<ph name="LINK_END"/>”</translation>
-<translation id="6585589684832019248">Na-save ang card na ito sa Google Wallet para magamit mo ito sa mga produkto ng Growser</translation>
-<translation id="3639626391482300575">Na-save ang IBAN na ito sa Google Wallet para magamit mo ito sa mga produkto ng Growser.</translation>
-<translation id="6961161369573226336">Puwedeng kunin ng Growser Password Manager ang mga code na ito para sa iyo mula sa Gmail mo na <ph name="EMAIL"/>. Puwede kang magbago ng isip at <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
+<translation id="5796050750059455142">I-on ang “<ph name="BEGIN_LINK"/>Mga smart feature sa iba pang produkto ng Google<ph name="LINK_END"/>”</translation>
+<translation id="6585589684832019248">Na-save ang card na ito sa Google Wallet para magamit mo ito sa mga produkto ng Google</translation>
+<translation id="3639626391482300575">Na-save ang IBAN na ito sa Google Wallet para magamit mo ito sa mga produkto ng Google.</translation>
+<translation id="6961161369573226336">Puwedeng kunin ng Google Password Manager ang mga code na ito para sa iyo mula sa Gmail mo na <ph name="EMAIL"/>. Puwede kang magbago ng isip at <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/>.</translation>
 <translation id="4873404574155950764">Alisin sa Growser?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Hindi na imumungkahi ng Growser ang impormasyong ito. Hindi made-delete ang iyong orihinal na source.}one{Hindi na imumungkahi ng Growser ang impormasyong ito. Hindi made-delete ang iyong mga orihinal na source.}other{Hindi na imumungkahi ng Growser ang impormasyong ito. Hindi made-delete ang iyong mga orihinal na source.}}</translation>
 <translation id="2964384922692441517">Nire-require ka ng iyong organisasyon na mag-sign in sa Growser</translation>
@@ -6260,25 +6260,25 @@ Puwede mong alisin ang suhestyong ito sa Growser. Hindi made-delete ang iyong or
 <translation id="5121592697493894155">Google Search sa panel sa gilid</translation>
 <translation id="451471274383545627">Google Search sa Growser</translation>
 <translation id="8203105157044679380">Panel ng Google Search</translation>
-<translation id="8579561564816585231">Nag-sign in gamit ang serbisyo ng Growser tulad ng Password Manager</translation>
-<translation id="6766488013065406604">Pumunta sa Growser Password Manager</translation>
+<translation id="8579561564816585231">Nag-sign in gamit ang serbisyo ng Google tulad ng Password Manager</translation>
+<translation id="6766488013065406604">Pumunta sa Google Password Manager</translation>
 <translation id="3848443004871354246">Growser sync chain</translation>
 <translation id="3293574207873361017">Pamahalaan ang iyong Growser sync chain</translation>
-<translation id="6779348349813025131">Kailangan ng Growser Password Manager ng access sa MacOS Keychain</translation>
-<translation id="6564743009826548262">Para magamit ang Growser Password Manager sa macOS Keychain, ilunsad ulit ang Growser at payagan ang access sa Keychain. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
+<translation id="6779348349813025131">Kailangan ng Google Password Manager ng access sa MacOS Keychain</translation>
+<translation id="6564743009826548262">Para magamit ang Google Password Manager sa macOS Keychain, ilunsad ulit ang Growser at payagan ang access sa Keychain. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
 <translation id="8091531337360854594">Para magamit ang Password Manager sa macOS Keychain, ilunsad ulit ang Growser at payagan ang access sa Keychain. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
 <translation id="5355906654071803286">Muling ilunsad ang Growser</translation>
 <translation id="7913985008041244680">Iyong Search Engine sa Growser</translation>
 <translation id="4340982228985273705">Hindi na-detect ang computer na ito bilang pinamamahalaan ng enterprise kaya awtomatiko lang na mai-install ng patakaran ang mga extension na hino-host sa Chrome Webstore. Ang URL ng pag-update ng Chrome Webstore ay "<ph name="CWS_UPDATE_URL"/>."</translation>
 <translation id="8959175153547712643">Gusto mo bang i-save ang card na ito sa iyong Growser sync chain?</translation>
-<translation id="3434025015623587566">Nangangailangan ng karagdagang access ang Growser Password Manager</translation>
-<translation id="2446312720640827126">Para gamitin ang Growser Password Manager sa iyong operating system, ilunsad ulit ang Growser at payagan ang pag-access sa password manager ng iyong computer. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
+<translation id="3434025015623587566">Nangangailangan ng karagdagang access ang Google Password Manager</translation>
+<translation id="2446312720640827126">Para gamitin ang Google Password Manager sa iyong operating system, ilunsad ulit ang Growser at payagan ang pag-access sa password manager ng iyong computer. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
 <translation id="2499336721020507470">Para gamitin ang Password Manager sa iyong operating system, ilunsad ulit ang Growser at payagan ang pag-access sa password manager ng iyong computer. Bubukas ulit ang iyong mga tab pagkatapos malunsad ulit.</translation>
-<translation id="3149865382039202168">I-save ang iyong impormasyon sa <ph name="GOOGLE_WALLET_TITLE"/> at mas mabilis na tapusin ang mga bagay, tulad ng pagsagot ng mga form sa mga produkto ng Growser. Puwede mong kontrolin <ph name="HOW_INFO_IS_USED_LINK"/> sa iyong mga setting ng pribadong pass para sa <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
-<translation id="6327434859517217259">kung paano ginagamit ang impormasyong ito sa buong Growser</translation>
+<translation id="3149865382039202168">I-save ang iyong impormasyon sa <ph name="GOOGLE_WALLET_TITLE"/> at mas mabilis na tapusin ang mga bagay, tulad ng pagsagot ng mga form sa mga produkto ng Google. Puwede mong kontrolin <ph name="HOW_INFO_IS_USED_LINK"/> sa iyong mga setting ng pribadong pass para sa <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="6327434859517217259">kung paano ginagamit ang impormasyong ito sa buong Google</translation>
 <translation id="2041758578451329327">Posibleng nasa Growser sync chain mo ang iyong <ph name="BEGIN_LINK_GAA"/>History sa Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="6032481667845116967">Posibleng may iba pang uri ng history ng pag-browse ang Growser sync chain mo sa <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, gaya ng iyong <ph name="BEGIN_LINK_GAA"/>History sa Gemini<ph name="END_LINK_GAA"/></translation>
 <translation id="1650515602616210486">Posibleng may iba pang uri ng history ng pag-browse ang Growser sync chain mo sa <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/>, gaya ng mga pagbisita sa awtomatikong pag-browse sa iyong <ph name="BEGIN_LINK_GAA"/>History sa Gemini<ph name="END_LINK_GAA"/></translation>
-<translation id="5034158480345261097">Puwedeng gamitin ng <ph name="ACTOR_NAME"/> ang Growser Password Manager para mag-sign in para sa iyo. <ph name="BEGIN_LINK"/>Alamin kung paano pinapangasiwaan ng <ph name="ACTOR_NAME"/> ang iyong data<ph name="END_LINK"/></translation>
-<translation id="2358479643736965923">Tingnan ang iyong sagot sa paghahanap ng Growser AI sa tab na ito</translation>
+<translation id="5034158480345261097">Puwedeng gamitin ng <ph name="ACTOR_NAME"/> ang Google Password Manager para mag-sign in para sa iyo. <ph name="BEGIN_LINK"/>Alamin kung paano pinapangasiwaan ng <ph name="ACTOR_NAME"/> ang iyong data<ph name="END_LINK"/></translation>
+<translation id="2358479643736965923">Tingnan ang iyong sagot sa paghahanap ng Google AI sa tab na ito</translation>
 </translationbundle>

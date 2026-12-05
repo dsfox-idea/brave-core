@@ -1454,7 +1454,7 @@
 <translation id="3461824795358126837">ຕົວໄຮໄລ້</translation>
 <translation id="3462200631372590220">ເຊື່ອງ​ຂັ້ນສູງ</translation>
 <translation id="6152501781902660923"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Enter ເພື່ອຖາມ Growser ກ່ຽວກັບໜ້ານີ້</translation>
-<translation id="3465972433695735758">ບໍ່ສາມາດເຂົ້າເຖິງ PDF ນີ້ໄດ້. ສະກັດຂໍ້ຄວາມແລ້ວ, ຂັບເຄື່ອນໂດຍ Growser AI</translation>
+<translation id="3465972433695735758">ບໍ່ສາມາດເຂົ້າເຖິງ PDF ນີ້ໄດ້. ສະກັດຂໍ້ຄວາມແລ້ວ, ຂັບເຄື່ອນໂດຍ Google AI</translation>
 <translation id="3468054117417088249"><ph name="TAB_SWITCH_SUFFIX"/>, ເປີດຢູ່ໃນຂະນະນີ້, ກະລຸນາກົດແຖບ ແລ້ວກົດ Enter ເພື່ອປ່ຽນເປັນແຖບທີ່ເປີດຢູ່</translation>
 <translation id="3472469028191701821">ເປີດໃນແຖບໃໝ່</translation>
 <translation id="3807334561457710885">ປຸ່ມປັບແຕ່ງຟອນໃນ Growser, ເປີດນຳໃຊ້ເພື່ອປັບແຕ່ງຂະໜາດຟອນ ແລະ ແບບອັກສອນໃນ Growser</translation>
@@ -1868,7 +1868,7 @@
 <translation id="4140905530744469899">ID ໂປຣໄຟລ໌:</translation>
 <translation id="4142935452406587478">ຖາດ 10</translation>
 <translation id="4143568335933115324">ສະໜາມບິນປາຍທາງ</translation>
-<translation id="4147897805161313378">Growser ຮູບພາບ</translation>
+<translation id="4147897805161313378">Google ຮູບພາບ</translation>
 <translation id="4148925816941278100">ບັດ American Express</translation>
 <translation id="4150099059797363385">Envelope Chinese #4</translation>
 <translation id="4152318981910038897">{COUNT,plural, =1{ໜ້າ 1}other{ໜ້າ {COUNT}}}</translation>
@@ -4798,7 +4798,7 @@
 <translation id="9173995187295789444">ກຳລັງສະແກນຫາອຸປະກອນ Bluetooth...</translation>
 <translation id="917450738466192189">ໃບຢັ້ງຢືນຂອງເຊີບເວີໃຊ້ບໍ່ໄດ້.</translation>
 <translation id="9174917557437862841">ແຕະປຸ່ມສະຫຼັບ, ກົດ Enter ເພື່ອປ່ຽນເປັນແຖບນີ້</translation>
-<translation id="9177283544810807743">ບໍ່ສາມາດເຂົ້າເຖິງ PDF ນີ້ໄດ້. ກຳລັງສະກັດຂໍ້ຄວາມ, ຂັບເຄື່ອນໂດຍ Growser AI</translation>
+<translation id="9177283544810807743">ບໍ່ສາມາດເຂົ້າເຖິງ PDF ນີ້ໄດ້. ກຳລັງສະກັດຂໍ້ຄວາມ, ຂັບເຄື່ອນໂດຍ Google AI</translation>
 <translation id="5129795253416930127">ຈັດການການຈ່າຍເງິນ ແລະ ຂໍ້ມູນບັດເຄຣດິດຂອງທ່ານໃນການຕັ້ງຄ່າ Growser</translation>
 <translation id="9179766227052716237">ອົງກອນຂອງທ່ານເວົ້າວ່າ: "<ph name="CUSTOM_MESSAGE"/>"</translation>
 <translation id="9179907736442194268">ຮັບການເຕືອນອີເມວຫາກລາຄາຫຼຸດລົງຢູ່ເວັບໄຊໃດໜຶ່ງ</translation>
@@ -5881,9 +5881,9 @@
 <translation id="5765984179517659957">Growser ກຳລັງພະຍາຍາມຢັ້ງຢືນວ່າແມ່ນທ່ານເພື່ອໃຫ້ສາມາດຕື່ມຂໍ້ມູນການຈ່າຍເງິນຂອງທ່ານໄດ້.</translation>
 <translation id="6084079099761498478">ເພື່ອຕື່ມຂໍ້ມູນ IBAN ນີ້ອັດຕະໂນມັດໃນເທື່ອຕໍ່ໄປ, ໃຫ້ບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="7098302422586317090">ຕອນນີ້ Growser ຈະຢັ້ງຢືນວ່າມັນແມ່ນທ່ານກ່ອນທີ່ຈະຕື່ມຂໍ້ມູນໃສ່ໃນວິທີການຈ່າຍເງິນ. ທ່ານສາມາດອັບເດດສິ່ງນີ້ຕອນໃດກໍໄດ້ໃນ <ph name="IDS_AUTOFILL_MANDATORY_REAUTH_CONFIRMATION_SETTINGS_LINK"/>.</translation>
-<translation id="7714943438925794410">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Growser ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້. ເພື່ອເຊື່ອງຕົວເລືອກຈ່າຍພາຍຫຼັງໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ, ໃຫ້ເຂົ້າໄປ <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="2840680829170913626">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Growser ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້. ແພັກເກດການຈ່າຍເງິນຂຶ້ນຢູ່ກັບການມີສິດ. ເພື່ອເຊື່ອງຕົວເລືອກຈ່າຍພາຍຫຼັງໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ, ໃຫ້ເຂົ້າໄປ <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
-<translation id="7870207318911766769">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Growser ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້.</translation>
+<translation id="7714943438925794410">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Google ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້. ເພື່ອເຊື່ອງຕົວເລືອກຈ່າຍພາຍຫຼັງໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ, ໃຫ້ເຂົ້າໄປ <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="2840680829170913626">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Google ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້. ແພັກເກດການຈ່າຍເງິນຂຶ້ນຢູ່ກັບການມີສິດ. ເພື່ອເຊື່ອງຕົວເລືອກຈ່າຍພາຍຫຼັງໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ, ໃຫ້ເຂົ້າໄປ <ph name="IDS_AUTOFILL_CARD_BNPL_SELECT_PROVIDER_FOOTNOTE_HIDE_OPTION_PAYMENT_SETTINGS_LINK_TEXT"/>.</translation>
+<translation id="7870207318911766769">ລະບົບຈະແບ່ງປັນເນື້ອຫາຈາກໜ້າຈ່າຍເງິນກັບ Google ເພື່ອສະເໜີຕົວເລືອກເຫຼົ່ານີ້.</translation>
 <translation id="7055814742378298611">ຕອນນີ້ທ່ານສາມາດບັນທຶກວິທີການຈ່າຍເງິນເພື່ອຕື່ມຂໍ້ມູນອັດຕະໂນມັດເມື່ອຈ່າຍເງິນໃນ Growser ໄດ້ແລ້ວ. <ph name="LINK_TEXT"/></translation>
 <translation id="5977205943292389390">ລະຫັດຄວາມປອດໄພທັງໝົດທີ່ບັນທຶກໄວ້ຢູ່ອຸປະກອນຂອງທ່ານ ແລະ ໃນບັນຊີ Growser ຈະຖືກລຶບອອກ</translation>
 <translation id="755360750394433286">ລະບົບບັນທຶກບັດຂອງທ່ານໄວ້ໃນບັນຊີ Growser ຂອງທ່ານເພື່ອໃຫ້ທ່ານສາມາດຕື່ມຂໍ້ມູນອັດຕະໂນມັດສຳລັບການຊື້ໃນອະນາຄົດໄດ້</translation>
@@ -5909,57 +5909,57 @@
 <translation id="2856388212909438134">ຕື່ມຂໍ້ມູນຊື່ ແລະ ທີ່ຢູ່ອີເມວຂອງທ່ານຈາກບັນຊີ Growser ຂອງທ່ານອັດຕະໂນມັດ</translation>
 <translation id="8581945850065780003">ທີ່ຢູ່ນີ້ຈະຖືກລຶບອອກຈາກບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/></translation>
 <translation id="8652886653703834105">ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/></translation>
-<translation id="4050392779074832022">ທ່ານຈະສາມາດໃຊ້ທີ່ຢູ່ໃນທົ່ວທຸກຜະລິດຕະພັນ Growser ໄດ້</translation>
+<translation id="4050392779074832022">ທ່ານຈະສາມາດໃຊ້ທີ່ຢູ່ໃນທົ່ວທຸກຜະລິດຕະພັນ Google ໄດ້</translation>
 <translation id="361746409909709825">ທ່ານສາມາດໃຊ້ທີ່ຢູ່ທີ່ບັນທຶກໄວ້ທົ່ວຜະລິດຕະພັນ Growser ໄດ້. ໂດຍທີ່ຢູ່ນີ້ຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານທີ່ຊື່ວ່າ, <ph name="ACCOUNT"/>.</translation>
 <translation id="5318416911578989892">ທ່ານສາມາດໃຊ້ທີ່ຢູ່ທີ່ບັນທຶກໄວ້ທົ່ວຜະລິດຕະພັນ Growser ໄດ້. ທີ່ຢູ່ນີ້ຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/>.</translation>
 <translation id="3995632180712217177">ທ່ານສາມາດໃຊ້ທີ່ຢູ່ທີ່ບັນທຶກໄວ້ທົ່ວຜະລິດຕະພັນ Growser ໄດ້. ການດໍາເນີນການນີ້ຈະບໍ່ປ່ຽນທີ່ຢູ່ເຮືອນທີ່ມີຢູ່ຂອງທ່ານ. ມັນຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/>.</translation>
 <translation id="2432673835335968473">ທ່ານສາມາດໃຊ້ທີ່ຢູ່ທີ່ບັນທຶກໄວ້ທົ່ວຜະລິດຕະພັນ Growser ໄດ້. ການດໍາເນີນການນີ້ຈະບໍ່ປ່ຽນທີ່ຢູ່ບ່ອນເຮັດວຽກທີ່ມີຢູ່ຂອງທ່ານ. ມັນຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/>.</translation>
 <translation id="2024046927213376062">ຂໍ້ມູນຈາກບັນຊີ Growser <ph name="ACCOUNT"/> ຂອງທ່ານສາມາດຊ່ວຍໃຫ້ທ່ານຕື່ມຂໍ້ມູນແບບຟອມໃນ Growser ໄດ້ໄວຂຶ້ນ</translation>
 <translation id="8430499469896241016">ຕື່ມຂໍ້ມູນລະຫັດການຢັ້ງຢືນທີ່ເວັບໄຊໃຊ້ໂດຍອັດຕະໂນມັດເພື່ອເພີ່ມຄວາມປອດໄພຂອງທ່ານ. Growser ສາມາດຮັບລະຫັດເຫຼົ່ານີ້ໄດ້ຈາກ Gmail ຂອງທ່ານ. <ph name="BEGIN_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຸນສົມບັດນີ້<ph name="LINK_END"/></translation>
-<translation id="9221566509053798696">Growser ບໍ່ແມ່ນຜູ້ໃຫ້ບໍລິການຕື່ມຂໍ້ມູນອັດຕະໂນມັດຂອງທ່ານ</translation>
+<translation id="9221566509053798696">Google ບໍ່ແມ່ນຜູ້ໃຫ້ບໍລິການຕື່ມຂໍ້ມູນອັດຕະໂນມັດຂອງທ່ານ</translation>
 <translation id="7450759832930378803">ເພື່ອເປີດໃຊ້ການຕັ້ງຄ່າເຫຼົ່ານີ້ ແລະ ໃຊ້ຂໍ້ມູນການຈ່າຍເງິນຈາກບັນຊີ Growser ຂອງທ່ານ, ໃຫ້ເຂົ້າເບິ່ງການຕັ້ງຄ່າບໍລິການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ.</translation>
 <translation id="7049940136908665440">ເພື່ອເປີດໃຊ້ການຕັ້ງຄ່າເຫຼົ່ານີ້ ແລະ ໃຊ້ຂໍ້ມູນຈາກບັນຊີ Growser ຂອງທ່ານ, ໃຫ້ເຂົ້າເບິ່ງການຕັ້ງຄ່າບໍລິການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ</translation>
 <translation id="1125406338060147524">ການຕັ້ງຄ່າ Google Wallet ຂອງທ່ານຈະມີຜົນກັບຂໍ້ມູນທີ່ບັນທຶກຈາກ Growser</translation>
 <translation id="5732084028114235391">ປັດຈຸບັນທີ່ຢູ່ນີ້ຖືກບັນທຶກໃສ່ Growser ແລ້ວ. ເພື່ອໃຊ້ມັນທົ່ວຜະລິດຕະພັນ Growser, ໃຫ້ບັນທຶກມັນໃສ່ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/>.</translation>
 <translation id="756794566964707799">ປັດຈຸບັນນີ້ທີ່ຢູ່ນີ້ຖືກບັນທຶກໃສ່ອຸປະກອນນີ້ແລ້ວ. ເພື່ອໃຊ້ມັນທົ່ວຜະລິດຕະພັນ Growser, ໃຫ້ບັນທຶກມັນໃສ່ໃນບັນຊີ Growser ຂອງທ່ານ, <ph name="ACCOUNT"/>.</translation>
 <translation id="4470759557257438892">ຖາມ Gemini ໃນ Growser ແທນ</translation>
-<translation id="8421746712901926961">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE_1"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ, ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Growser. ທ່ານສາມາດ <ph name="MANAGE_INFO_LINK"/> ໃນ <ph name="GOOGLE_WALLET_TITLE_2"/> ສຳລັບ <ph name="ACCOUNT"/> ໄດ້.</translation>
-<translation id="5628060911499153873">ບັນທຶກຂໍ້ມູນຂອງທ່ານເພື່ອເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນໃນຜະລິດຕະພັນຕ່າໆຂອງ Growser. ລະບົບຈະບັນທຶກຂໍ້ມູນຂອງທ່ານໄວ້ໃນ <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> ສຳລັບ <ph name="ACCOUNT"/>.</translation>
+<translation id="8421746712901926961">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE_1"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ, ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Google. ທ່ານສາມາດ <ph name="MANAGE_INFO_LINK"/> ໃນ <ph name="GOOGLE_WALLET_TITLE_2"/> ສຳລັບ <ph name="ACCOUNT"/> ໄດ້.</translation>
+<translation id="5628060911499153873">ບັນທຶກຂໍ້ມູນຂອງທ່ານເພື່ອເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນໃນຜະລິດຕະພັນຕ່າໆຂອງ Google. ລະບົບຈະບັນທຶກຂໍ້ມູນຂອງທ່ານໄວ້ໃນ <ph name="IDS_AUTOFILL_GOOGLE_WALLET_TITLE"/> ສຳລັບ <ph name="ACCOUNT"/>.</translation>
 <translation id="8369722293913575142">ບໍ່ສາມາດບັນທຶກຂໍ້ມູນນີ້ໃສ່ໃນ Google Wallet ຂອງທ່ານໄດ້. ແຕ່ບັນທຶກໃສ່ໃນ Growser ຢູ່ອຸປະກອນນີ້ແທນ. Growser ຈະສະເໜີໃຫ້ບັນທຶກໃສ່ໃນ Wallet ເມື່ອທ່ານນຳໃຊ້ໃນເທື່ອຕໍ່ໄປ.</translation>
 <translation id="9078170656887151974">ເພື່ອສະເໜີການແນະນຳ ແລະ ປັບປຸງຄຸນສົມບັດນີ້, URL ແລະ ເນື້ອຫາຂອງໜ້າຈະຖືກແບ່ງປັນໃຫ້ກັບ Growser. ທ່ານສາມາດປ່ຽນໃຈຕອນໃດກໍໄດ້ ແລະ <ph name="LEARN_MORE"/>.</translation>
-<translation id="4954505713046251871">ເພື່ອສະເໜີການແນະນຳ ແລະ ປັບປຸງຄຸນສົມບັດນີ້, URL ແລະ ເນື້ອຫາຂອງໜ້າຈະຖືກແບ່ງປັນໃຫ້ກັບ Growser</translation>
+<translation id="4954505713046251871">ເພື່ອສະເໜີການແນະນຳ ແລະ ປັບປຸງຄຸນສົມບັດນີ້, URL ແລະ ເນື້ອຫາຂອງໜ້າຈະຖືກແບ່ງປັນໃຫ້ກັບ Google</translation>
 <translation id="2905902437192896563">Growser ເຂົ້າໃຈແບບຟອມດີຂຶ້ນ ແລະ ສາມາດຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໂດຍອັດຕະໂນມັດໃຫ້ທ່ານໄດ້</translation>
-<translation id="67310796271265436">ຊ່ວຍໃຫ້ Growser ເຂົ້າໃຈ ແລະ ຕື່ມຂໍ້ມູນໃນແບບຟອມທີ່ຊັບຊ້ອນໄດ້ດີຍິ່ງຂຶ້ນໂດຍການປະມວນຜົນຂໍ້ມູນຢູ່ເຊີບເວີຂອງ Growser ຢ່າງປອດໄພ. ຂໍ້ມູນຂອງທ່ານຈະຍັງຄົງເປັນສ່ວນຕົວ ແລະ ຈະບໍ່ມີໃຜກວດສອບ.</translation>
+<translation id="67310796271265436">ຊ່ວຍໃຫ້ Growser ເຂົ້າໃຈ ແລະ ຕື່ມຂໍ້ມູນໃນແບບຟອມທີ່ຊັບຊ້ອນໄດ້ດີຍິ່ງຂຶ້ນໂດຍການປະມວນຜົນຂໍ້ມູນຢູ່ເຊີບເວີຂອງ Google ຢ່າງປອດໄພ. ຂໍ້ມູນຂອງທ່ານຈະຍັງຄົງເປັນສ່ວນຕົວ ແລະ ຈະບໍ່ມີໃຜກວດສອບ.</translation>
 <translation id="7422908041366284140">Growser ສາມາດຕື່ມຂໍ້ມູນໃສ່ໃນຊ່ອງທີ່ຕື່ມຍາກໄດ້ໂດຍອັດຕະໂນມັດ ເຊິ່ງການຕື່ມຂໍ້ມູນອັດຕະໂນມັດມາດຕະຖານອາດພາດໄປ</translation>
-<translation id="6329742260390895689">ເພື່ອຕື່ມຂໍ້ມູນຂອງທ່ານໂດຍອັດຕະໂນມັດ, ໃຫ້ເປີດ "ໃຊ້ປີ້ໃນ Growser" ໃນການຕັ້ງຄ່າ Wallet</translation>
-<translation id="5160781056848005130">ທ່ານກຳລັງຊ່ວຍປັບປຸງການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນໂດຍການແບ່ງປັນຂໍ້ມູນກັບ Growser</translation>
-<translation id="8781233757384402598">ເມື່ອທ່ານສົ່ງຄຳຮ້ອງຂໍສຳລັບການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນ, ລະບົບຈະແບ່ງປັນຂໍ້ມູນການນຳໃຊ້, ຄຳຮ້ອງຂໍ ແລະ ລາຍລະອຽດໜ້າຂອງທ່ານກັບ Growser ເພື່ອປັບປຸງປະສົບການໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ</translation>
+<translation id="6329742260390895689">ເພື່ອຕື່ມຂໍ້ມູນຂອງທ່ານໂດຍອັດຕະໂນມັດ, ໃຫ້ເປີດ "ໃຊ້ປີ້ໃນ Google" ໃນການຕັ້ງຄ່າ Wallet</translation>
+<translation id="5160781056848005130">ທ່ານກຳລັງຊ່ວຍປັບປຸງການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນໂດຍການແບ່ງປັນຂໍ້ມູນກັບ Google</translation>
+<translation id="8781233757384402598">ເມື່ອທ່ານສົ່ງຄຳຮ້ອງຂໍສຳລັບການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນ, ລະບົບຈະແບ່ງປັນຂໍ້ມູນການນຳໃຊ້, ຄຳຮ້ອງຂໍ ແລະ ລາຍລະອຽດໜ້າຂອງທ່ານກັບ Google ເພື່ອປັບປຸງປະສົບການໃນການຕື່ມຂໍ້ມູນອັດຕະໂນມັດ</translation>
 <translation id="7044265724713929821">Growser ຈະບັນທຶກວິທີທີ່ທ່ານໃຊ້ຄຸນສົມບັດນີ້ ເຊັ່ນ: ຄຳຮ້ອງຂໍ ແລະ ພຶດຕິກຳຂອງທ່ານເມື່ອທ່ານຍອມຮັບ ຫຼື ບໍ່ສົນໃຈຄຳແນະນຳ</translation>
-<translation id="3209071504641569648">ລະບົບຈະສົ່ງຄຳຮ້ອງຂໍ, ຊື່ໜ້າ ແລະ URL ຂອງທ່ານໄປຫາ Growser ແລະ ອາດມີການກວດສອບເພື່ອປັບປຸງການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນ</translation>
+<translation id="3209071504641569648">ລະບົບຈະສົ່ງຄຳຮ້ອງຂໍ, ຊື່ໜ້າ ແລະ URL ຂອງທ່ານໄປຫາ Google ແລະ ອາດມີການກວດສອບເພື່ອປັບປຸງການຕື່ມຂໍ້ມູນອັດຕະໂນມັດທີ່ປັບປຸງໃຫ້ດີຂຶ້ນ</translation>
 <translation id="2410385419742253857">{COUNT,plural, =0{ບໍ່ມີ}=1{ຈາກ 1 ເວັບໄຊ (ທ່ານຈະເຂົ້າສູ່ລະບົບບັນຊີ Growser ຂອງທ່ານຕໍ່ໄປ)}other{ຈາກ # ເວັບໄຊ (ທ່ານຈະເຂົ້າສູ່ລະບົບບັນຊີ Growser ຂອງທ່ານຕໍ່ໄປ)}}</translation>
-<translation id="3410151451624226773">ຈັດການໃນຕົວຈັດການລະຫັດຜ່ານ Growser</translation>
+<translation id="3410151451624226773">ຈັດການໃນຕົວຈັດການລະຫັດຜ່ານ Google</translation>
 <translation id="5224107321793121921">ຈັດການໃນບັນຊີ Growser ຂອງທ່ານ</translation>
-<translation id="5105442806410269908">ຈັດການຂໍ້ມູນອື່ນໆໃນ Growser</translation>
-<translation id="2477607419416067650">ຂໍ້ມູນອື່ນໆໃນ Growser</translation>
+<translation id="5105442806410269908">ຈັດການຂໍ້ມູນອື່ນໆໃນ Google</translation>
+<translation id="2477607419416067650">ຂໍ້ມູນອື່ນໆໃນ Google</translation>
 <translation id="472824688843296007">ຕິດຕາມລາຄາດ້ວຍ Growser</translation>
-<translation id="753556296624075801">ຂັບເຄື່ອນໂດຍ Growser</translation>
-<translation id="3745599309295009257">ຂໍ້ຄວາມຂອງທ່ານ ແລະ ເນື້ອຫາ ແລະ URL ຂອງໜ້າທີ່ທ່ານກໍາລັງຂຽນຈະຖືກສົ່ງໄປຫາ Growser, ຖືກທົບທວນຄືນໂດຍຄົນ ແລະ ຖືກນໍາໃຊ້ເພື່ອປັບປຸງຄຸນນະສົມບັດນີ້. ຫຼີກເວັ້ນການໃສ່ຂໍ້ມູນສ່ວນຕົວ (ເຊັ່ນ: ລາຍລະອຽດທາງການແພດ ຫຼື ທາງດ້ານການເງິນ) ຫຼື ໃຊ້ເຄື່ອງມືນີ້ຢູ່ເວັບໄຊທີ່ມີຂໍ້ມູນສ່ວນຕົວ ຫຼື ຂໍ້ມູນລະອຽດອ່ອນ.</translation>
-<translation id="5543452229212526547">ລະບົບຈະສົ່ງຂໍ້ຄວາມຂອງທ່ານ ແລະ ເນື້ອຫາ ຮວມທັງ URL ຂອງໜ້າທີ່ທ່ານຂຽນໄປຫາ Growser. ທີມງານກວດສອບຈະບໍ່ໃຊ້ເນື້ອຫາຂອງທ່ານເພື່ອປັບປຸງ AI. ອົງກອນຂອງທ່ານອາດປ່ຽນການຕັ້ງຄ່າເຫຼົ່ານີ້ໄດ້ທຸກເວລາ.</translation>
-<translation id="1959445535228047762">ຂໍ້ຄວາມ ແລະ ເນື້ອຫາໜ້າເວັບຂອງທ່ານຈະຖືກສົ່ງໄປຫາ Growser ແລະ ອາດຈະຖືກໃຊ້ເພື່ອປັບປຸງຄຸນສົມບັດນີ້.
+<translation id="753556296624075801">ຂັບເຄື່ອນໂດຍ Google</translation>
+<translation id="3745599309295009257">ຂໍ້ຄວາມຂອງທ່ານ ແລະ ເນື້ອຫາ ແລະ URL ຂອງໜ້າທີ່ທ່ານກໍາລັງຂຽນຈະຖືກສົ່ງໄປຫາ Google, ຖືກທົບທວນຄືນໂດຍຄົນ ແລະ ຖືກນໍາໃຊ້ເພື່ອປັບປຸງຄຸນນະສົມບັດນີ້. ຫຼີກເວັ້ນການໃສ່ຂໍ້ມູນສ່ວນຕົວ (ເຊັ່ນ: ລາຍລະອຽດທາງການແພດ ຫຼື ທາງດ້ານການເງິນ) ຫຼື ໃຊ້ເຄື່ອງມືນີ້ຢູ່ເວັບໄຊທີ່ມີຂໍ້ມູນສ່ວນຕົວ ຫຼື ຂໍ້ມູນລະອຽດອ່ອນ.</translation>
+<translation id="5543452229212526547">ລະບົບຈະສົ່ງຂໍ້ຄວາມຂອງທ່ານ ແລະ ເນື້ອຫາ ຮວມທັງ URL ຂອງໜ້າທີ່ທ່ານຂຽນໄປຫາ Google. ທີມງານກວດສອບຈະບໍ່ໃຊ້ເນື້ອຫາຂອງທ່ານເພື່ອປັບປຸງ AI. ອົງກອນຂອງທ່ານອາດປ່ຽນການຕັ້ງຄ່າເຫຼົ່ານີ້ໄດ້ທຸກເວລາ.</translation>
+<translation id="1959445535228047762">ຂໍ້ຄວາມ ແລະ ເນື້ອຫາໜ້າເວັບຂອງທ່ານຈະຖືກສົ່ງໄປຫາ Google ແລະ ອາດຈະຖືກໃຊ້ເພື່ອປັບປຸງຄຸນສົມບັດນີ້.
   <ph name="BEGIN_LINK"/>ສຶກສາເພີ່ມເຕີມ<ph name="END_LINK"/></translation>
-<translation id="6189351761800074311">ລະບົບຈະສົ່ງຂໍ້ຄວາມ ແລະ ເນື້ອຫາໜ້າເວັບຂອງທ່ານໄປຫາ Growser, ແຕ່ຈະບໍ່ນຳໄປໃຊ້ໃນການປັບປຸງ AI.
+<translation id="6189351761800074311">ລະບົບຈະສົ່ງຂໍ້ຄວາມ ແລະ ເນື້ອຫາໜ້າເວັບຂອງທ່ານໄປຫາ Google, ແຕ່ຈະບໍ່ນຳໄປໃຊ້ໃນການປັບປຸງ AI.
     <ph name="BEGIN_LINK"/>ສຶກສາເພີ່ມເຕີມ<ph name="END_LINK"/></translation>
-<translation id="5164928537947209380">ເຄື່ອງມື AI ທົດລອງນີ້ຈະບໍ່ຖືກຕ້ອງສະເໝີໄປ. ເພື່ອປັບປຸງມັນ, ເນື້ອຫາຂອງທ່ານໄດ້ຖືກສົ່ງໃຫ້ Growser.
+<translation id="5164928537947209380">ເຄື່ອງມື AI ທົດລອງນີ້ຈະບໍ່ຖືກຕ້ອງສະເໝີໄປ. ເພື່ອປັບປຸງມັນ, ເນື້ອຫາຂອງທ່ານໄດ້ຖືກສົ່ງໃຫ້ Google.
     <ph name="BEGIN_LINK"/>ສຶກສາເພີ່ມເຕີມ<ph name="END_LINK"/></translation>
 <translation id="3419981648784795212">ບໍ່ສາມາດວາງເນື້ອຫາພາຍນອກບໍລິບົດ Growser ທີ່ມີການຈັດການໄດ້ເນື່ອງຈາກນະໂຍບາຍຂອງອົງກອນຂອງທ່ານ</translation>
 <translation id="1351458950091269256">ໂຄສະນານີ້ໃຊ້ຊັບພະຍາກອນຫຼາຍເກີນໄປສຳລັບອຸປະກອນຂອງທ່ານ, ສະນັ້ນ Growser ໄດ້ລຶບມັນອອກແລ້ວ.</translation>
 <translation id="4366714044424353289">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/></translation>
 <translation id="5626844006416355146">ບັນຊີ Growser ຂອງທ່ານອາດມີ <ph name="BEGIN_LINK_GAA"/>ການເຄື່ອນໄຫວແອັບ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="5747377793818752349">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: <ph name="BEGIN_LINK_GAA"/>ການເຄື່ອນໄຫວແອັບ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
-<translation id="4267590181863312380">ເພື່ອຮັບປະ​ຫວັດ​ຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ໃຫ້ເຂົ້າສູ່ລະບົບ ແລະ ຊິ້ງປະຫວັດ. ນອກຈາກນີ້, ທ່ານຍັງຈະຮັບລະຫັດຜ່ານ ແລະ ຂໍ້ມູນອື່ນໆໃນອຸປະກອນທຸກເຄື່ອງຂອງທ່ານໄດ້ນຳ. ທ່ານສາມາດຢຸດຊິ້ງຂໍ້ມູນຕອນໃດກໍໄດ້ໃນການຕັ້ງຄ່າ. Growser ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອ້າງອີງໃສ່ປະຫວັດຂອງທ່ານ.</translation>
-<translation id="5889251770650310375">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ໃຫ້ຢັ້ງຢືນຕົວຕົນ ຮວມທັງຊິ້ງປະຫວັດ ແລະ ແຖບຂອງທ່ານ. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Growser ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
-<translation id="2541474152868747095">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ກະລຸນາຢັ້ງຢືນວ່າແມ່ນທ່ານ. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Growser ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
-<translation id="4260407128682690669">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນຂອງທ່ານ, ໃຫ້ຊິ້ງປະຫວັດ ແລະ ແຖບຂອງທ່ານກັບ <ph name="ACCOUNT_EMAIL"/>. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Growser ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
+<translation id="4267590181863312380">ເພື່ອຮັບປະ​ຫວັດ​ຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ໃຫ້ເຂົ້າສູ່ລະບົບ ແລະ ຊິ້ງປະຫວັດ. ນອກຈາກນີ້, ທ່ານຍັງຈະຮັບລະຫັດຜ່ານ ແລະ ຂໍ້ມູນອື່ນໆໃນອຸປະກອນທຸກເຄື່ອງຂອງທ່ານໄດ້ນຳ. ທ່ານສາມາດຢຸດຊິ້ງຂໍ້ມູນຕອນໃດກໍໄດ້ໃນການຕັ້ງຄ່າ. Google ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອ້າງອີງໃສ່ປະຫວັດຂອງທ່ານ.</translation>
+<translation id="5889251770650310375">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ໃຫ້ຢັ້ງຢືນຕົວຕົນ ຮວມທັງຊິ້ງປະຫວັດ ແລະ ແຖບຂອງທ່ານ. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Google ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
+<translation id="2541474152868747095">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນໆ, ກະລຸນາຢັ້ງຢືນວ່າແມ່ນທ່ານ. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Google ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
+<translation id="4260407128682690669">ເພື່ອເບິ່ງປະຫວັດຂອງທ່ານຈາກອຸປະກອນອື່ນຂອງທ່ານ, ໃຫ້ຊິ້ງປະຫວັດ ແລະ ແຖບຂອງທ່ານກັບ <ph name="ACCOUNT_EMAIL"/>. ທ່ານສາມາດຢຸດການຊິ້ງໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ. Google ອາດປັບແຕ່ງການຊອກຫາ ແລະ ບໍລິການອື່ນໆໃຫ້ເປັນແບບສ່ວນຕົວໂດຍອີງຕາມປະຫວັດຂອງທ່ານ.</translation>
 <translation id="611018310643025551">ລະບົບຈະສົ່ງການຊອກຫາຂອງທ່ານ, ຜົນຮັບທີ່ກົງກັນທີ່ສຸດ ແລະ ເນື້ອຫາໃນໜ້າໄປຫາ Growser ແລະ ທີມງານກວດສອບອາດເຫັນຂໍ້ມູນດັ່ງກ່າວເພື່ອນຳໄປໃຊ້ປັບປຸງຄຸນສົມບັດນີ້.</translation>
 <translation id="1987486584747170374">ລະບົບຈະສົ່ງການຊອກຫາຂອງທ່ານ, ຜົນຮັບທີ່ກົງກັນທີ່ສຸດ ແລະ ເນື້ອຫາໃນໜ້າໄປຫາ Growser. ທີມງານກວດສອບຈະບໍ່ໃຊ້ຂໍ້ມູນດັ່ງກ່າວເພື່ອປັບປຸງ AI. ອົງກອນຂອງທ່ານອາດປ່ຽນການຕັ້ງຄ່າເຫຼົ່ານີ້ໄດ້ທຸກເວລາ.</translation>
 <translation id="2461080251012814077">ແຖບທີ່ທ່ານລຶບອອກຈາກປະຫວັດ Growser ຂອງທ່ານຈະຍັງຄົງສະແດງໃນຕາຕະລາງປຽບທຽບຂອງທ່ານ</translation>
@@ -5975,8 +5975,8 @@
 <translation id="1979029506107883830">Growser Enterprise Core ໃຫ້ທ່ານຈັດການນະໂຍບາຍຂອງໂປຣແກຣມທ່ອງເວັບ, ແອັບ ແລະ ສ່ວນຂະຫຍາຍຈາກຄລາວ</translation>
 <translation id="84905717630920469">ລອງໃຊ້ Growser Enterprise Core</translation>
 <translation id="1757745363789526465">ປິດເປີດ Growser ຄືນໃໝ່</translation>
-<translation id="2537931901612099523">ຄົນອື່ນໆທີ່ໃຊ້ອຸປະກອນນີ້ຈະບໍ່ເຫັນການເຄື່ອນໄຫວຂອງທ່ານ, ດັ່ງນັ້ນທ່ານຈຶ່ງສາມາດທ່ອງເວັບໄດ້ແບບສ່ວນຕົວຫຼາຍຂຶ້ນ. ໂໝດນີ້ຈະບໍ່ປ່ຽນວິທີຮວບຮວມຂໍ້ມູນໂດຍເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງ ແລະ ບໍລິການທີ່ເວັບໄຊເຫຼົ່ານັ້ນໃຊ້, ເຊິ່ງຮວມທັງ Growser. ລະບົບຈະບັນທຶກລາຍການທີ່ດາວໂຫຼດ ແລະ ບຸກມາກໄວ້.</translation>
-<translation id="1410365862999780287">ຄົນອື່ນໆທີ່ໃຊ້ອຸປະກອນນີ້ຈະບໍ່ເຫັນການເຄື່ອນໄຫວຂອງທ່ານ, ດັ່ງນັ້ນທ່ານຈຶ່ງສາມາດທ່ອງເວັບໄດ້ແບບສ່ວນຕົວຫຼາຍຂຶ້ນ. ໂໝດນີ້ຈະບໍ່ປ່ຽນວິທີຮວບຮວມຂໍ້ມູນໂດຍເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງ ແລະ ບໍລິການທີ່ເວັບໄຊເຫຼົ່ານັ້ນໃຊ້, ເຊິ່ງຮວມທັງ Growser. ລະບົບຈະບັນທຶກລາຍການທີ່ດາວໂຫຼດ, ບຸກມາກ ແລະ ລາຍຊື່ການອ່ານໄວ້.</translation>
+<translation id="2537931901612099523">ຄົນອື່ນໆທີ່ໃຊ້ອຸປະກອນນີ້ຈະບໍ່ເຫັນການເຄື່ອນໄຫວຂອງທ່ານ, ດັ່ງນັ້ນທ່ານຈຶ່ງສາມາດທ່ອງເວັບໄດ້ແບບສ່ວນຕົວຫຼາຍຂຶ້ນ. ໂໝດນີ້ຈະບໍ່ປ່ຽນວິທີຮວບຮວມຂໍ້ມູນໂດຍເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງ ແລະ ບໍລິການທີ່ເວັບໄຊເຫຼົ່ານັ້ນໃຊ້, ເຊິ່ງຮວມທັງ Google. ລະບົບຈະບັນທຶກລາຍການທີ່ດາວໂຫຼດ ແລະ ບຸກມາກໄວ້.</translation>
+<translation id="1410365862999780287">ຄົນອື່ນໆທີ່ໃຊ້ອຸປະກອນນີ້ຈະບໍ່ເຫັນການເຄື່ອນໄຫວຂອງທ່ານ, ດັ່ງນັ້ນທ່ານຈຶ່ງສາມາດທ່ອງເວັບໄດ້ແບບສ່ວນຕົວຫຼາຍຂຶ້ນ. ໂໝດນີ້ຈະບໍ່ປ່ຽນວິທີຮວບຮວມຂໍ້ມູນໂດຍເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງ ແລະ ບໍລິການທີ່ເວັບໄຊເຫຼົ່ານັ້ນໃຊ້, ເຊິ່ງຮວມທັງ Google. ລະບົບຈະບັນທຶກລາຍການທີ່ດາວໂຫຼດ, ບຸກມາກ ແລະ ລາຍຊື່ການອ່ານໄວ້.</translation>
 <translation id="7087257419919340685">Growser <ph name="BEGIN_EMPHASIS"/>ຈະບໍ່ບັນທຶກ<ph name="END_EMPHASIS"/> ຂໍ້ມູນຕໍ່ໄປນີ້:
           <ph name="BEGIN_LIST"/>
             <ph name="LIST_ITEM"/>ປະຫວັດການທ່ອງເວັບຂອງທ່ານ
@@ -5992,9 +5992,9 @@
 <translation id="3031527126657836806">ຈັດການການຈ່າຍເງິນ ແລະ ຂໍ້ມູນບັດເຄຣດິດຂອງທ່ານໃນການຕັ້ງຄ່າ Growser</translation>
 <translation id="8121631326762988103"><ph name="UPDATE_CREDIT_CARD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດແຖບ ຈາກນັ້ນກົດ Enter ເພື່ອຈັດການການຈ່າຍເງິນ ແລະ ຂໍ້ມູນບັດເຄຣດິດຂອງທ່ານໃນການຕັ້ງຄ່າ Growser</translation>
 <translation id="7338080394311291541">ປຸ່ມຈັດການວິທີການຈ່າຍເງິນ, ເປີດນຳໃຊ້ເພື່ອຈັດການການຈ່າຍເງິນ ແລະ ຂໍ້ມູນບັດເຄຣດິດຂອງທ່ານໃນການຕັ້ງຄ່າ Growser</translation>
-<translation id="561165882404867731">ແປໜ້ານີ້ດ້ວຍ Growser ແປພາສາ</translation>
-<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດແຖບ ຈາກນັ້ນກົດ Enter ເພື່ອແປໜ້ານີ້ດ້ວຍ Growser ແປພາສາ</translation>
-<translation id="8781278378794969337">ປຸ່ມແປພາສາໜ້າເວັບ, ເປີດນຳໃຊ້ເພື່ອແປພາສາໜ້າເວັບນີ້ດ້ວຍ Growser ແປພາສາ</translation>
+<translation id="561165882404867731">ແປໜ້ານີ້ດ້ວຍ Google ແປພາສາ</translation>
+<translation id="4509074745930862522"><ph name="TRANSLATE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດແຖບ ຈາກນັ້ນກົດ Enter ເພື່ອແປໜ້ານີ້ດ້ວຍ Google ແປພາສາ</translation>
+<translation id="8781278378794969337">ປຸ່ມແປພາສາໜ້າເວັບ, ເປີດນຳໃຊ້ເພື່ອແປພາສາໜ້າເວັບນີ້ດ້ວຍ Google ແປພາສາ</translation>
 <translation id="6560728661781075049">ອັບ​ເດດ Growser</translation>
 <translation id="5749239053568461167">ອັບເດດ Growser ຈາກການຕັ້ງຄ່າ Growser ຂອງທ່ານ</translation>
 <translation id="3775080232079542980"><ph name="UPDATE_CHROME_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດແຖບ ຈາກນັ້ນ Enter ເພື່ອອັບເດດ Growser ຈາກການຕັ້ງຄ່າ Growser ຂອງທ່ານ</translation>
@@ -6024,27 +6024,27 @@
 <translation id="4365583497146730170">ຈັດການການອະນຸຍາດ ແລະ ຂໍ້ມູນທີ່ຈັດເກັບໄວ້ໃນເວັບໄຊຕ່າງໆໃນການຕັ້ງຄ່າ Growser</translation>
 <translation id="8325032626069388113"><ph name="MANAGE_SITE_SETTINGS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອຈັດການການອະນຸຍາດ ແລະ ຂໍ້ມູນທີ່ຈັດເກັບໄວ້ໃນເວັບໄຊຕ່າງໆໃນການຕັ້ງຄ່າ Growser</translation>
 <translation id="1429889589220926820">ປຸ່ມຈັດການການຕັ້ງຄ່າເວັບໄຊ, ເປີດນຳໃຊ້ເພື່ອຈັດການການອະນຸຍາດ ແລະ ຂໍ້ມູນທີ່ຈັດເກັບໃນທົ່ວເວັບໄຊໃນການຕັ້ງຄ່າ Growser</translation>
-<translation id="6881240511396774766">ສ້າງ Growser Doc ໃໝ່ຢ່າງວ່ອງໄວ</translation>
-<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງ Growser Doc ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="2925454999967523701">ປຸ່ມສ້າງເອກະສານ, ເປີດນຳໃຊ້ເພື່ອສ້າງ Growser Doc ໃໝ່ຢ່າງວ່ອງໄວ</translation>
-<translation id="8075736640322370409">ສ້າງ Growser Sheet ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງ Growser Sheet ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="3150889484970506196">ປຸ່ມສ້າງຊີດ, ເປີດນຳໃຊ້ເພື່ອສ້າງ Growser Sheet ໃໝ່ຢ່າງວ່ອງໄວ</translation>
-<translation id="6971439137020188025">ສ້າງພຣີເຊັນເທເຊິນ Growser ໃໝ່ໃນ Slides ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງພຣີເຊັນເທເຊິນ Growser ໃໝ່ໃນ Slides ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="8768225988514678921">ປຸ່ມສ້າງພຣີເຊັນເທເຊິນ, ເປີດນຳໃຊ້ເພື່ອສ້າງພຣີເຊັນເທເຊິນຂອງ Growser ໃໝ່ໃນ Slides ຢ່າງວ່ອງໄວ</translation>
-<translation id="7582602800368606489">ສ້າງນັດໝາຍໃໝ່ໃນ Growser ປະຕິທິນໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງນັດໝາຍໃໝ່ໃນ Growser ປະຕິທິນໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="2009942480257059311">ປຸ່ມສ້າງກິດຈະກຳ, ເປີດນຳໃຊ້ເພື່ອສ້າງກິດຈະກຳໃໝ່ໃນ Growser ປະຕິທິນຢ່າງວ່ອງໄວ</translation>
-<translation id="1269516672602708785">ສ້າງເວັບໄຊໃໝ່ໃນ Growser Sites ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງເວັບໄຊໃໝ່ໃນ Growser Sites ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="3698629142018988477">ປຸ່ມສ້າງເວັບໄຊ, ເປີດນຳໃຊ້ເພື່ອສ້າງເວັບໄຊໃໝ່ໃນ Growser Sites ຢ່າງວ່ອງໄວ</translation>
-<translation id="4854853140771946034">ສ້າງບັນທຶກໃໝ່ໃນ Growser Keep ໄດ້ຢ່າງງ່າຍດາຍ</translation>
-<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງບັນທຶກໃໝ່ໃນ Growser Keep ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="5488590678320979185">ປຸ່ມສ້າງບັນທຶກ, ເປີດນຳໃຊ້ເພື່ອສ້າງບັນທຶກໃໝ່ໃນ Growser Keep ຢ່າງວ່ອງໄວ</translation>
-<translation id="7734285854693414638">ສ້າງແບບຟອມໃໝ່ໃນ Growser Forms ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງແບບຟອມໃໝ່ໃນ Growser Forms ໄດ້ຢ່າງວ່ອງໄວ</translation>
-<translation id="573555826359077410">ປຸ່ມສ້າງແບບຟອມ, ເປີດນຳໃຊ້ເພື່ອສ້າງແບບຟອມໃໝ່ໃນ Growser Forms ຢ່າງວ່ອງໄວ</translation>
+<translation id="6881240511396774766">ສ້າງ Google Doc ໃໝ່ຢ່າງວ່ອງໄວ</translation>
+<translation id="3848487483475744267"><ph name="CREATE_GOOGLE_DOC_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງ Google Doc ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="2925454999967523701">ປຸ່ມສ້າງເອກະສານ, ເປີດນຳໃຊ້ເພື່ອສ້າງ Google Doc ໃໝ່ຢ່າງວ່ອງໄວ</translation>
+<translation id="8075736640322370409">ສ້າງ Google Sheet ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="4825496307559726072"><ph name="CREATE_GOOGLE_SHEET_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງ Google Sheet ໃໝ່ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="3150889484970506196">ປຸ່ມສ້າງຊີດ, ເປີດນຳໃຊ້ເພື່ອສ້າງ Google Sheet ໃໝ່ຢ່າງວ່ອງໄວ</translation>
+<translation id="6971439137020188025">ສ້າງພຣີເຊັນເທເຊິນ Google ໃໝ່ໃນ Slides ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="3727101516080730231"><ph name="CREATE_GOOGLE_SLIDE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງພຣີເຊັນເທເຊິນ Google ໃໝ່ໃນ Slides ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="8768225988514678921">ປຸ່ມສ້າງພຣີເຊັນເທເຊິນ, ເປີດນຳໃຊ້ເພື່ອສ້າງພຣີເຊັນເທເຊິນຂອງ Google ໃໝ່ໃນ Slides ຢ່າງວ່ອງໄວ</translation>
+<translation id="7582602800368606489">ສ້າງນັດໝາຍໃໝ່ໃນ Google ປະຕິທິນໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="3259648571731540213"><ph name="CREATE_GOOGLE_CALENDAR_EVENT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງນັດໝາຍໃໝ່ໃນ Google ປະຕິທິນໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="2009942480257059311">ປຸ່ມສ້າງກິດຈະກຳ, ເປີດນຳໃຊ້ເພື່ອສ້າງກິດຈະກຳໃໝ່ໃນ Google ປະຕິທິນຢ່າງວ່ອງໄວ</translation>
+<translation id="1269516672602708785">ສ້າງເວັບໄຊໃໝ່ໃນ Google Sites ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="947370374845726940"><ph name="CREATE_GOOGLE_SITE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງເວັບໄຊໃໝ່ໃນ Google Sites ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="3698629142018988477">ປຸ່ມສ້າງເວັບໄຊ, ເປີດນຳໃຊ້ເພື່ອສ້າງເວັບໄຊໃໝ່ໃນ Google Sites ຢ່າງວ່ອງໄວ</translation>
+<translation id="4854853140771946034">ສ້າງບັນທຶກໃໝ່ໃນ Google Keep ໄດ້ຢ່າງງ່າຍດາຍ</translation>
+<translation id="377451872037045164"><ph name="CREATE_GOOGLE_KEEP_NOTE_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງບັນທຶກໃໝ່ໃນ Google Keep ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="5488590678320979185">ປຸ່ມສ້າງບັນທຶກ, ເປີດນຳໃຊ້ເພື່ອສ້າງບັນທຶກໃໝ່ໃນ Google Keep ຢ່າງວ່ອງໄວ</translation>
+<translation id="7734285854693414638">ສ້າງແບບຟອມໃໝ່ໃນ Google Forms ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="8028698320761417183"><ph name="CREATE_GOOGLE_FORM_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສ້າງແບບຟອມໃໝ່ໃນ Google Forms ໄດ້ຢ່າງວ່ອງໄວ</translation>
+<translation id="573555826359077410">ປຸ່ມສ້າງແບບຟອມ, ເປີດນຳໃຊ້ເພື່ອສ້າງແບບຟອມໃໝ່ໃນ Google Forms ຢ່າງວ່ອງໄວ</translation>
 <translation id="7910437794853634516">ເບິ່ງເຄັດລັບ Growser</translation>
 <translation id="3521214483675189046">ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຸນສົມບັດ Growser</translation>
 <translation id="6977244704202863509"><ph name="SEE_CHROME_TIPS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອສຶກສາກ່ຽວກັບຄຸນສົມບັດ Growser</translation>
@@ -6053,7 +6053,7 @@
 <translation id="6587259514551810029">ຈັດການຂໍ້ມູນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພຂອງທ່ານໃນບັນຊີ Growser ທ່ານ</translation>
 <translation id="6318426022395646384"><ph name="MANAGE_GOOGLE_ACCOUNT_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອຈັດການຂໍ້ມູນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພຂອງທ່ານໃນບັນຊີ Growser ທ່ານ</translation>
 <translation id="7027078594246193839">ຈັດການບັນຊີ Growser, ເປີດນຳໃຊ້ເພື່ອຈັດການຂໍ້ມູນ, ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພຂອງທ່ານໃນບັນຊີ Growser ຂອງທ່ານ</translation>
-<translation id="643051589346665201">ປ່ຽນລະຫັດຜ່ານ Growser</translation>
+<translation id="643051589346665201">ປ່ຽນລະຫັດຜ່ານ Google</translation>
 <translation id="7075427536109560520">ປ່ຽນລະຫັດຜ່ານບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="1981261052647342250"><ph name="CHANGE_GOOGLE_PASSWORD_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອປ່ຽນລະຫັດຜ່ານບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="3236176349246489091">ປຸ່ມປ່ຽນລະຫັດຜ່ານ Growser, ເປີດນຳໃຊ້ເພື່ອປ່ຽນລະຫັດຜ່ານບັນຊີ Growser ຂອງທ່ານ</translation>
@@ -6096,17 +6096,17 @@
 <translation id="2461514655528532981">ເປີດໃຊ້ການກວດສອບຄວາມປອດໄພ Growser</translation>
 <translation id="9113214967104134276">ເບິ່ງປະຫວັດ Growser ຂອງທ່ານ</translation>
 <translation id="943522416815463637">ຫຼິ້ນເກມ Growser Dino</translation>
-<translation id="7602868996817972616">ຖາມ Growser ກ່ຽວກັບໜ້ານີ້</translation>
+<translation id="7602868996817972616">ຖາມ Google ກ່ຽວກັບໜ້ານີ້</translation>
 <translation id="161612500287664753">ຖາມ Google Search ກ່ຽວກັບໜ້ານີ້</translation>
-<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Enter ເພື່ອຖາມ Growser ກ່ຽວກັບໜ້ານີ້</translation>
-<translation id="5630981295558454585">ເປີດນຳໃຊ້ປຸ່ມຖາມ Growser ກ່ຽວກັບໜ້ານີ້, ເພື່ອຖາມ Growser ກ່ຽວກັບໜ້ານີ້</translation>
-<translation id="6019118530636932154">Growser Apps Script</translation>
-<translation id="6437647869369934905">Growser Drawings</translation>
-<translation id="1875512691959384712">Growser Forms</translation>
-<translation id="2072011841331007013">Growser Jamboard</translation>
-<translation id="9026253329950610248">Growser Sites</translation>
-<translation id="1521655867290435174">Growser Sheets</translation>
-<translation id="467809019005607715">Growser Slides</translation>
+<translation id="3462288464915106745"><ph name="CONTEXTUAL_SEARCH_OPEN_LENS_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Enter ເພື່ອຖາມ Google ກ່ຽວກັບໜ້ານີ້</translation>
+<translation id="5630981295558454585">ເປີດນຳໃຊ້ປຸ່ມຖາມ Google ກ່ຽວກັບໜ້ານີ້, ເພື່ອຖາມ Google ກ່ຽວກັບໜ້ານີ້</translation>
+<translation id="6019118530636932154">Google Apps Script</translation>
+<translation id="6437647869369934905">Google Drawings</translation>
+<translation id="1875512691959384712">Google Forms</translation>
+<translation id="2072011841331007013">Google Jamboard</translation>
+<translation id="9026253329950610248">Google Sites</translation>
+<translation id="1521655867290435174">Google Sheets</translation>
+<translation id="467809019005607715">Google Slides</translation>
 <translation id="7510585715716175915">ສືບຕໍ່ບັນທຶກຂອງທ່ານເພື່ອເບິ່ງການເຄື່ອນໄຫວທີ່ກ່ຽວຂ້ອງໃນປະຫວັດ Growser ຂອງທ່ານ</translation>
 <translation id="2895764667636768344"><ph name="HISTORY_CLUSTERS_SEARCH_FOCUSED_FRIENDLY_MATCH_TEXT"/>, ກົດ Tab, ຈາກນັ້ນກົດ Enter ເພື່ອສືບຕໍ່ການສຳຫຼວດຂອງທ່ານ ແລະ ເບິ່ງການເຄື່ອນໄຫວທີ່ກ່ຽວຂ້ອງໃນປະຫວັດ Growser ຂອງທ່ານ</translation>
 <translation id="3714978095030396658">ປຸ່ມສືບຕໍ່ບັນທຶກຂອງທ່ານ, ກົດ Enter ເພື່ອສືບຕໍ່ບັນທຶກຂອງທ່ານ ແລະ ເບິ່ງການເຄື່ອນໄຫວທີ່ກ່ຽວຂ້ອງໃນປະຫວັດ Growser ຂອງທ່ານ</translation>
@@ -6114,7 +6114,7 @@
 <translation id="5032759584108641557"><ph name="CHROME_TIP"/>, ກົດ Tab ຈາກນັ້ນກົດ Enter ເພື່ອປິດເຄັດລັບ Growser.</translation>
 <translation id="7432463754469271865">ປຸ່ມປິດເຄັດລັບ Growser, ກົດ Enter ເພື່ອປິດ, <ph name="REMOVE_BUTTON_FOCUSED_FRIENDLY_MATCH_TEXT"/></translation>
 <translation id="2085897608075089519">ປຸ່ມປິດເຄັດລັບສຳລັບ Growser, ກົດ Enter ເພື່ອປິດ</translation>
-<translation id="7571813784389228510">ໂໝດ Growser AI</translation>
+<translation id="7571813784389228510">ໂໝດ Google AI</translation>
 <translation id="3415471717466570460">ລະບົບຈະສົ່ງການຊອກຫາຂອງທ່ານ, ຜົນຮັບທີ່ກົງກັນທີ່ສຸດ ແລະ ເນື້ອຫາໃນໜ້າໄປຫາ Growser ແລະ ທີມງານກວດສອບອາດເຫັນຂໍ້ມູນດັ່ງກ່າວເພື່ອນຳໄປໃຊ້ປັບປຸງຄຸນສົມບັດນີ້. ຄຸນສົມບັດນີ້ເປັນເວີຊັນທົດລອງ ແລະ ອາດເຮັດວຽກໄດ້ບໍ່ຖືກຕ້ອງສະເໝີໄປ.</translation>
 <translation id="9103366036378878818">ລິ້ງເຄັດລັບ Growser, ກົດ Enter ເພື່ອເປີດ <ph name="IPH_LINK_FOCUSED_LINK_TEXT"/></translation>
 <translation id="2097698842685899280">Growser ກວດພົບລາຍລະອຽດທີ່ພົບເຫັນທົ່ວໄປໃນເວັບໄຊທີ່ກ່ຽວຂ້ອງກັບການຫຼອກເອົາຂໍ້ມູນ, ເມົາແວ ຫຼື ສະແກມ. <ph name="BEGIN_LINK"/>ສຶກສາເພີ່ມເຕີມ<ph name="END_LINK"/></translation>
@@ -6127,30 +6127,30 @@
 <translation id="1612024742222359811">ເພື່ອໃຊ້ຄລິບບອດຂອງທ່ານ, ກະລຸນາມອບສິດເຂົ້າເຖິງໃຫ້ Growser ໃນ <ph name="LINK"/>.</translation>
 <translation id="3620727327079734151">ທ່ານອາດສູນເສຍສິດເຂົ້າເຖິງບັນຊີ Growser ຂອງທ່ານໄດ້. Growser ແນະນຳໃຫ້ປ່ຽນລະຫັດຜ່ານຕອນນີ້ເລີຍ. ທ່ານຈະຖືກຮ້ອງຂໍໃຫ້ເຂົ້າສູ່ລະບົບ.</translation>
 <translation id="7891575721440765670">Growser ສາມາດຊ່ວຍທ່ານປົກປ້ອງບັນຊີ Growser ຂອງທ່ານ ແລະ ປ່ຽນລະຫັດຜ່ານຂອງທ່ານໄດ້.</translation>
-<translation id="1362419187647259443">ທ່ານຫາກໍປ້ອນລະຫັດຜ່ານຂອງທ່ານໃສ່ເວັບໄຊຫຼອກລວງ. Growser ສາມາດຊ່ວຍໄດ້. ເພື່ອປ່ຽນລະຫັດຜ່ານຂອງທ່ານ ແລະ ແຈ້ງບອກ Growser ວ່າບັນຊີຂອງທ່ານອາດຈະມີຄວາມສ່ຽງ, ກະລຸນາຄລິກປົກປ້ອງບັນຊີ.</translation>
+<translation id="1362419187647259443">ທ່ານຫາກໍປ້ອນລະຫັດຜ່ານຂອງທ່ານໃສ່ເວັບໄຊຫຼອກລວງ. Growser ສາມາດຊ່ວຍໄດ້. ເພື່ອປ່ຽນລະຫັດຜ່ານຂອງທ່ານ ແລະ ແຈ້ງບອກ Google ວ່າບັນຊີຂອງທ່ານອາດຈະມີຄວາມສ່ຽງ, ກະລຸນາຄລິກປົກປ້ອງບັນຊີ.</translation>
 <translation id="4067282726741467091">ທ່ານອາດຈະສູນເສຍການເຂົ້າເຖິງບັນຊີຂອງອົງການຂອງທ່ານ ຫຼື ປະສົບກັບການລັກໃຊ້ຕົວຕົນ. Growser ແນະນຳໃຫ້ປ່ຽນລະຫັດຜ່ານຂອງທ່ານດຽວນີ້.</translation>
 <translation id="7872399623676350476">ທ່ານສາມາດສູນເສຍການເຂົ້າເຖິງບັນຊີ <ph name="ORG_NAME"/> ຂອງທ່ານ ຫຼື ປະສົບກັບການຖືກລັກໃຊ້ຕົວຕົນ. Growser ຂໍແນະນຳໃຫ້ປ່ຽນລະຫັດຜ່ານຂອງທ່ານດຽວນີ້.</translation>
-<translation id="5938866385061293322">ຂໍ້ມູນນີ້ມາຈາກເວັບໄຊຕິຊົມທີ່ເປັນເອກະລາດເຊັ່ນ: Trustpilot, ScamAdviser, Growser ແລະ ອື່ນໆອີກ. ບົດສະຫຼຸບແມ່ນສ້າງດ້ວຍ AI.</translation>
-<translation id="4452328064229197696">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ເພື່ອຮັກສາຄວາມປອດໄພໃຫ້ບັນຊີຂອງທ່ານ, ຕົວຈັດການລະຫັດຜ່ານ Growser ແນະນຳໃຫ້ກວດສອບລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ຂອງທ່ານ.</translation>
-<translation id="7646681339175747202">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ຕົວຈັດການລະຫັດຜ່ານ Growser ແນະນຳໃຫ້ປ່ຽນລະຫັດຜ່ານຂອງທ່ານດຽວນີ້.</translation>
-<translation id="5997247540087773573">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ເພື່ອຮັກສາຄວາມປອດໄພໃຫ້ບັນຊີຂອງທ່ານ, ຕົວຈັດການລະຫັດຜ່ານ Growser ແນະນຳໃຫ້ປ່ຽນມັນດຽວນີ້ແລ້ວຈາກນັ້ນກວດສອບລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ຂອງທ່ານ.</translation>
-<translation id="6722165747660324971">ເມື່ອທ່ານໃຊ້ລະຫັດຜ່ານ, Growser ຈະເຕືອນທ່ານຫາກມີການເຜີຍແຜ່ລະຫັດຜ່ານທາງອອນລາຍ. ໃນເວລາກວດສອບ, ລະຫັດຜ່ານ ແລະ ຊື່ຜູ້ໃຊ້ຂອງທ່ານຈະຖືກເຂົ້າລະຫັດໄວ້, ເພື່ອບໍ່ໃຫ້ໃຜກໍຕາມສາມາດອ່ານຂໍ້ມູນດັ່ງກ່າວໄດ້, ຮວມທັງ Growser ນຳ.</translation>
+<translation id="5938866385061293322">ຂໍ້ມູນນີ້ມາຈາກເວັບໄຊຕິຊົມທີ່ເປັນເອກະລາດເຊັ່ນ: Trustpilot, ScamAdviser, Google ແລະ ອື່ນໆອີກ. ບົດສະຫຼຸບແມ່ນສ້າງດ້ວຍ AI.</translation>
+<translation id="4452328064229197696">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ເພື່ອຮັກສາຄວາມປອດໄພໃຫ້ບັນຊີຂອງທ່ານ, ຕົວຈັດການລະຫັດຜ່ານ Google ແນະນຳໃຫ້ກວດສອບລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ຂອງທ່ານ.</translation>
+<translation id="7646681339175747202">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ຕົວຈັດການລະຫັດຜ່ານ Google ແນະນຳໃຫ້ປ່ຽນລະຫັດຜ່ານຂອງທ່ານດຽວນີ້.</translation>
+<translation id="5997247540087773573">ພົບລະຫັດຜ່ານທີ່ທ່ານຫາກໍໃຊ້ນັ້ນໃນການຮົ່ວໄຫຼຂໍ້ມູນ. ເພື່ອຮັກສາຄວາມປອດໄພໃຫ້ບັນຊີຂອງທ່ານ, ຕົວຈັດການລະຫັດຜ່ານ Google ແນະນຳໃຫ້ປ່ຽນມັນດຽວນີ້ແລ້ວຈາກນັ້ນກວດສອບລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ຂອງທ່ານ.</translation>
+<translation id="6722165747660324971">ເມື່ອທ່ານໃຊ້ລະຫັດຜ່ານ, Growser ຈະເຕືອນທ່ານຫາກມີການເຜີຍແຜ່ລະຫັດຜ່ານທາງອອນລາຍ. ໃນເວລາກວດສອບ, ລະຫັດຜ່ານ ແລະ ຊື່ຜູ້ໃຊ້ຂອງທ່ານຈະຖືກເຂົ້າລະຫັດໄວ້, ເພື່ອບໍ່ໃຫ້ໃຜກໍຕາມສາມາດອ່ານຂໍ້ມູນດັ່ງກ່າວໄດ້, ຮວມທັງ Google ນຳ.</translation>
 <translation id="1485314135034164137">ລະຫັດຜ່ານຂອງ Growser</translation>
 <translation id="7558556509649858677">ກະແຈຜ່ານ • ໂປຣໄຟລ໌ Growser ຂອງທ່ານ</translation>
-<translation id="950926967802086924">ກະແຈຜ່ານ • ຕົວຈັດການລະຫັດຜ່ານ Growser</translation>
-<translation id="6338645927051849741">ລະຫັດຜ່ານ • ຕົວຈັດການລະຫັດຜ່ານ Growser</translation>
+<translation id="950926967802086924">ກະແຈຜ່ານ • ຕົວຈັດການລະຫັດຜ່ານ Google</translation>
+<translation id="6338645927051849741">ລະຫັດຜ່ານ • ຕົວຈັດການລະຫັດຜ່ານ Google</translation>
 <translation id="131993612023623286">Growser ຍັງຄົງກຳລັງພະຍາຍາມຕື່ມລະຫັດຜ່ານຂອງທ່ານຢູ່ <ph name="APP_NAME"/> ຢູ່.</translation>
 <translation id="1833199389909527220">Growser ກຳລັງພະຍາຍາມເປີດໃຊ້ Windows Hello ສຳລັບການຕື່ມລະຫັດຜ່ານ.</translation>
 <translation id="643007953296382271">Growser ກຳລັງພະຍາຍາມປິດ Windows Hello ສຳລັບການຕື່ມລະຫັດຜ່ານ.</translation>
 <translation id="2739032725916431090">ບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="2920528063654705391">ເພື່ອໃຊ້ລະຫັດຜ່ານ ແລະ ອື່ນໆເພີ່ມເຕີມທີ່ບັນທຶກໄວ້ໃນບັນຊີ Growser ຂອງທ່ານ, ໃຫ້ຢັ້ງຢືນວ່າມັນແມ່ນທ່ານ</translation>
-<translation id="3795624560191557077">ເມື່ອບໍ່ດົນມານີ້ທ່ານໄດ້ປ່ຽນລະຫັດຜ່ານທີ່ພົບເຫັນຢູ່ໃນການລະເມີດຂໍ້ມູນສາທາລະນະ. ໃນກໍລະນີທີ່ມີບັນຫາ, ຕົວຈັດການລະຫັດຜ່ານ Growser ສາມາດຊ່ວຍທ່ານເຂົ້າສູ່ລະບົບໄດ້.</translation>
+<translation id="3795624560191557077">ເມື່ອບໍ່ດົນມານີ້ທ່ານໄດ້ປ່ຽນລະຫັດຜ່ານທີ່ພົບເຫັນຢູ່ໃນການລະເມີດຂໍ້ມູນສາທາລະນະ. ໃນກໍລະນີທີ່ມີບັນຫາ, ຕົວຈັດການລະຫັດຜ່ານ Google ສາມາດຊ່ວຍທ່ານເຂົ້າສູ່ລະບົບໄດ້.</translation>
 <translation id="5748742097310495951">ບັດ ແລະ ທີ່ຢູ່ມາຈາກ Growser ແລະ ບັນຊີ Growser ຂອງທ່ານ (<ph name="ACCOUNT_EMAIL"/>). ທ່ານສາມາດຈັດການພວກມັນໄດ້ໃນ <ph name="BEGIN_LINK"/>ການຕັ້ງຄ່າ<ph name="END_LINK"/>.</translation>
 <translation id="6827399997598211909">ບັດ ແລະ ທີ່ຢູ່ມາຈາກ Growser. ທ່ານສາມາດຈັດການພວກມັນໄດ້ໃນ <ph name="BEGIN_LINK"/>ການຕັ້ງຄ່າ<ph name="END_LINK"/>.</translation>
-<translation id="7934414805353235750"><ph name="URL"/> ຕ້ອງການຫຼິ້ນເນື້ອຫາທີ່ມີການປ້ອງກັນໄວ້. ຕົວຕົນຂອງອຸປະກອນຂອງທ່ານຈະຖືກພິສູດຢືນຢັນໂດຍ Growser.</translation>
+<translation id="7934414805353235750"><ph name="URL"/> ຕ້ອງການຫຼິ້ນເນື້ອຫາທີ່ມີການປ້ອງກັນໄວ້. ຕົວຕົນຂອງອຸປະກອນຂອງທ່ານຈະຖືກພິສູດຢືນຢັນໂດຍ Google.</translation>
 <translation id="7142561893113115357">ບໍ່ມີການກວດເຫັນວ່າຄອມພິວເຕີນີ້ເປັນຄອມພິວເຕີທີ່ຈັດການໂດຍອົງກອນ. ສະນັ້ນ, ນະໂຍບາຍສາມາດຕິດຕັ້ງໄດ້ແຕ່ສ່ວນຂະຫຍາຍທີ່ມີໂຮສໃນ Chrome Webstore ໂດຍອັດຕະໂນມັດເທົ່ານັ້ນ. URL ການອັບເດດ Chrome Webstore ແມ່ນ "<ph name="CWS_UPDATE_URL"/>".</translation>
-<translation id="6272383483618007430">Growser Update</translation>
-<translation id="885730110891505394">ການແບ່ງປັນກັບ Growser</translation>
+<translation id="6272383483618007430">Google Update</translation>
+<translation id="885730110891505394">ການແບ່ງປັນກັບ Google</translation>
 <translation id="2867186026859663748">ບໍ່ສາມາດຕັ້ງນະໂຍບາຍນີ້ຢູ່ລະດັບໂປຣໄຟລ໌ Growser ໄດ້ ແລະ ລະບົບຈະບໍ່ສົນໃຈ.</translation>
 <translation id="277370491433906876">ນະໂຍບາຍນີ້ຖືກລະເລີຍເນື່ອງຈາກຜູ້ໃຊ້ບໍ່ກ່ຽວຂ້ອງ. ຖ້າຕ້ອງການໃຊ້ນະໂຍບາຍນີ້, ອົງກອນດຽວກັນຈະຕ້ອງຈັດການໂປຣແກຣມທ່ອງເວັບ Growser ແລະ ໂປຣໄຟລ໌ຜ່ານຄອນໂຊຜູ້ເບິ່ງແຍງລະບົບ.</translation>
 <translation id="1963194198237607890">Growser Enterprise Core ມີເຄື່ອງມືສ່ວນກາງສຳລັບຕັ້ງຄ່ານະໂຍບາຍໂປຣແກຣມທ່ອງເວັບຈາກຄລາວ</translation>
@@ -6171,7 +6171,7 @@
 <translation id="8465252529695749376">ທ່ານບໍ່ສາມາດເຂົ້າເບິ່ງ <ph name="SITE"/> ໄດ້ດຽວນີ້ ເພາະວ່າເວັບໄຊທ໌ໄດ້ສົ່ງການຢັ້ງຢືນລົບກວນທີ່ Growser ບໍ່ສາມາດປະມວນຜົນໄດ້. ໂດຍປົກກະຕິນັ້ນ ຄວາມຂັດຂ້ອງຂອງເຄືອຂ່າຍ ແລະການໂຈມຕີເຄືອຂ່າຍຈະຊົ່ວຄາວເທົ່ານັ້ນ, ດັ່ງນັ້ນ ໜ້ານີ້ອາດຈະກັບມາໃຊ້ງານໄດ້ໃນພາຍຫຼັງ.</translation>
 <translation id="7320808063012439368">ຜູ້ໂຈມຕີຢູ່ເວັບໄຊທີ່ທ່ານພະຍາຍາມເຂົ້າເບິ່ງອາດຈະຫຼອກລວງໃຫ້ທ່ານຕິດຕັ້ງຊອບແວທີ່ເປັນອັນຕະລາຍເຊິ່ງຈະລັກ ຫຼື ລຶບຂໍ້ມູນຕ່າງໆ ເຊັ່ນ: ລະຫັດຜ່ານ, ຮູບພາບ, ຂໍ້ຄວາມ ຫຼື ໝາຍເລກບັດເຄຣດິດຂອງທ່ານ. Growser ຂໍແນະນຳຢ່າງຍິ່ງໃຫ້ກັບໄປຫາຄວາມປອດໄພ. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="886638477345511028">Growser ມີຄຸນສົມບັດຄວາມປອດໄພໃນຕົວເພື່ອປົກປ້ອງທ່ານໃນລະຫວ່າງທີ່ທ່ານທ່ອງເວັບ — ເຊັ່ນ: Google Safe Browsing, ເຊິ່ງ <ph name="BEGIN_LINK"/>ພົບເມົາແວເມື່ອບໍ່ດົນມານີ້<ph name="END_LINK"/> ຢູ່ເວັບໄຊທີ່ທ່ານພະຍາຍາມເຂົ້າເບິ່ງ.</translation>
-<translation id="1959001866257244765">ຊ່ວຍປັບປຸງຄວາມປອດໄພຂອງເວັບໄຊສຳລັບທຸກຄົນໂດຍການສົ່ງ <ph name="BEGIN_WHITEPAPER_LINK"/>URL ຂອງບາງໜ້າເວັບທີ່ທ່ານເຂົ້າເບິ່ງ, ຂໍ້ມູນລະບົບແບບຈຳກັດ ແລະ ບາງເນື້ອຫາໃນໜ້າເວັບ<ph name="END_WHITEPAPER_LINK"/> ໄປໃຫ້ Growser. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ<ph name="END_PRIVACY_PAGE_LINK"/></translation>
+<translation id="1959001866257244765">ຊ່ວຍປັບປຸງຄວາມປອດໄພຂອງເວັບໄຊສຳລັບທຸກຄົນໂດຍການສົ່ງ <ph name="BEGIN_WHITEPAPER_LINK"/>URL ຂອງບາງໜ້າເວັບທີ່ທ່ານເຂົ້າເບິ່ງ, ຂໍ້ມູນລະບົບແບບຈຳກັດ ແລະ ບາງເນື້ອຫາໃນໜ້າເວັບ<ph name="END_WHITEPAPER_LINK"/> ໄປໃຫ້ Google. <ph name="BEGIN_PRIVACY_PAGE_LINK"/>ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ<ph name="END_PRIVACY_PAGE_LINK"/></translation>
 <translation id="8492941296276124082"><ph name="BEGIN_ENHANCED_PROTECTION_LINK"/>ເປີດການປົກປ້ອງທີ່ປັບປຸງດີຂຶ້ນ<ph name="END_ENHANCED_PROTECTION_LINK"/> ເພື່ອໃຫ້ Growser ຮັກສາຄວາມປອດໄພໃນລະດັບສູງສຸດ</translation>
 <translation id="9158927344907916875">ຜູ້ໂຈມຕີຢູ່ເວັບໄຊທີ່ທ່ານພະຍາຍາມເຂົ້າເບິ່ງອາດຈະຫຼອກລວງໃຫ້ທ່ານຕິດຕັ້ງຊອບແວທີ່ເປັນອັນຕະລາຍເຊິ່ງສົ່ງຜົນກະທົບຕໍ່ວິທີການທ່ອງເວັບຂອງທ່ານ — ຕົວຢ່າງ: ໂດຍການປ່ຽນໜ້າຫຼັກຂອງທ່ານ ຫຼື ສະແດງໂຄສະນາເພີ່ມເຕີມຢູ່ເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງ. Growser ຂໍແນະນຳຢ່າງຍິ່ງໃຫ້ກັບໄປຫາຄວາມປອດໄພເພື່ອຫຼີກເວັ້ນອັນຕະລາຍ. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="4844018910175158086">Growser ມີຄຸນສົມບັດຄວາມປອດໄພໃນຕົວເພື່ອປົກປ້ອງທ່ານໃນລະຫວ່າງທີ່ທ່ານທ່ອງເວັບ — ເຊັ່ນ: Google Safe Browsing, ເຊິ່ງ <ph name="BEGIN_LINK"/>ພົບຊອບແວທີ່ເປັນອັນຕະລາຍ<ph name="END_LINK"/> ເມື່ອບໍ່ດົນມານີ້ຢູ່ເວັບໄຊທີ່ທ່ານພະຍາຍາມເຂົ້າເບິ່ງ.</translation>
@@ -6196,26 +6196,26 @@
     &lt;p&gt;ຖ້າທ່ານຍັງເຫັນຄວາມຜິດພາດ, ກະລຸນາຕິດຕໍ່ກັບເຈົ້າຂອງເວັບໄຊ.&lt;/p&gt;</translation>
 <translation id="5918920501730384878">"ຊອບແວຢູ່ໃນຄອມພິວເຕີຂອງທ່ານກຳລັງປ້ອງກັນບໍ່ໃຫ້ Growser ເຊື່ອມຕໍ່ກັບເວັບໄຊໄດ້ຢ່າງປອດໄພ" (ຄອມພິວເຕີ Windows ເທົ່ານັ້ນ)</translation>
 <translation id="5693013509590251567">ບັນຫານີ້ເກີດຂຶ້ນເນື່ອງຈາກໃບຮັບຮອງທີ່ທ່ານ ຫຼື ຄົນອື່ນຕິດຕັ້ງໃນອຸປະກອນຂອງທ່ານ. ເປັນທີ່ຮູ້ກັນວ່າໃບຮັບຮອງນີ້ຖືກໃຊ້ເພື່ອຕິດຕາມ ແລະ ສະກັດກັ້ນເຄືອຂ່າຍ ແລະ Growser ບໍ່ເຊື່ອຖືໃບຮັບຮອງນີ້. ເຖິງແມ່ນວ່າຈະມີບາງກໍລະນີທີ່ການຕິດຕາມອາດຈະຖືກກົດໝາຍ ເຊັ່ນ: ໃນເຄືອຂ່າຍຂອງໂຮງຮຽນ ຫຼື ບໍລິສັດ, ແຕ່ Growser ກໍຍັງຕ້ອງການໃຫ້ແນ່ໃຈວ່າທ່ານຮັບຮູ້ວ່າມີການຕິດຕາມເບິ່ງ ເຖິງແມ່ນວ່າທ່ານບໍ່ສາມາດຢຸດມັນໄດ້ກໍຕາມ. ການຕິດຕາມອາດຈະເກີດຂຶ້ນໃນໂປຣແກຣມທ່ອງເວັບ ຫຼື ແອັບພລິເຄຊັນໃດໆກໍຕາມທີ່ເຂົ້າເຖິງເວັບໄຊໄດ້.</translation>
-<translation id="6319672966240656136">ເວັບໄຊນີ້ຈະຍັງຖືກບລັອກຢູ່ ຍ້ອນວ່າທ່ານຢູ່ພາຍໃຕ້ໂປຣແກຣມການປົກປ້ອງຂັ້ນສູງຂອງ Growser. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
+<translation id="6319672966240656136">ເວັບໄຊນີ້ຈະຍັງຖືກບລັອກຢູ່ ຍ້ອນວ່າທ່ານຢູ່ພາຍໃຕ້ໂປຣແກຣມການປົກປ້ອງຂັ້ນສູງຂອງ Google. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="8839261976892329415">ໂດຍປົກກະຕິແລ້ວທ່ານຈະເຊື່ອມຕໍ່ກັບເວັບໄຊນີ້ຢ່າງປອດໄພ, ແຕ່ Growser ບໍ່ສາມາດໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພໄດ້ໃນເວລານີ້. ຜູ້ໂຈມຕີອາດກຳລັງພະຍາຍາມລັກຟັງ ຫຼື ແກ້ໄຂການເຊື່ອມຕໍ່ເຄືອຂ່າຍຂອງທ່ານ. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="325879647101743032">ໂດຍປົກກະຕິແລ້ວທ່ານຈະເຊື່ອມຕໍ່ກັບເວັບໄຊຕ່າງໆຢ່າງປອດໄພ, ແຕ່ Growser ບໍ່ສາມາດໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພໄດ້ໃນເວລານີ້. ຜູ້ໂຈມຕີອາດກຳລັງພະຍາຍາມລັກຟັງ ຫຼື ແກ້ໄຂການເຊື່ອມຕໍ່ເຄືອຂ່າຍຂອງທ່ານ. <ph name="BEGIN_LEARN_MORE_LINK"/>ສຶກສາເພີ່ມເຕີມກ່ຽວກັບຄຳເຕືອນນີ້<ph name="END_LEARN_MORE_LINK"/></translation>
 <translation id="2026207410612449615">ໂດຍປົກກະຕິແລ້ວທ່ານຈະເຊື່ອມຕໍ່ກັບເວັບໄຊນີ້ຢ່າງປອດໄພ, ແຕ່ Growser ບໍ່ສາມາດໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພໄດ້ໃນເວລານີ້. ຜູ້ໂຈມຕີອາດກຳລັງພະຍາຍາມລັກຟັງ ຫຼື ແກ້ໄຂການເຊື່ອມຕໍ່ເຄືອຂ່າຍຂອງທ່ານ. <ph name="LEARN_MORE"/></translation>
 <translation id="1050989234936720259">ໂດຍປົກກະຕິແລ້ວທ່ານຈະເຊື່ອມຕໍ່ກັບເວັບໄຊຕ່າງໆຢ່າງປອດໄພ, ແຕ່ Growser ບໍ່ສາມາດໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພໄດ້ໃນເວລານີ້. ຜູ້ໂຈມຕີອາດກຳລັງພະຍາຍາມລັກຟັງ ຫຼື ແກ້ໄຂການເຊື່ອມຕໍ່ເຄືອຂ່າຍຂອງທ່ານ. <ph name="LEARN_MORE"/></translation>
-<translation id="6692006953064648573">ທ່ານເຫັນຄຳເຕືອນນີ້ເນື່ອງຈາກເວັບໄຊນີ້ບໍ່ຮອງຮັບ HTTPS ແລະ ທ່ານຢູ່ພາຍໃຕ້ໂປຣແກຣມການປົກປ້ອງຂັ້ນສູງຂອງ Growser. <ph name="LEARN_MORE"/></translation>
+<translation id="6692006953064648573">ທ່ານເຫັນຄຳເຕືອນນີ້ເນື່ອງຈາກເວັບໄຊນີ້ບໍ່ຮອງຮັບ HTTPS ແລະ ທ່ານຢູ່ພາຍໃຕ້ໂປຣແກຣມການປົກປ້ອງຂັ້ນສູງຂອງ Google. <ph name="LEARN_MORE"/></translation>
 <translation id="4899042284040818676">Growser ຫາກໍປັກທຸງເວັບໄຊທີ່ທ່ານພະຍາຍາມເຂົ້າເບິ່ງ. ຊ່ວຍພວກເຮົາປັບປຸງຄຳເຕືອນເຫຼົ່ານີ້ໂດຍການຕອບແບບສຳຫຼວດ 1 ນາທີ.</translation>
 <translation id="3665741528710985669">ສົ່ງໄປຫາ Growser ຢູ່ <ph name="DEVICE_NAME"/> ຂອງທ່ານແລ້ວ</translation>
 <translation id="2756090547781225493">ສົ່ງໄປຫາ Growser ຢູ່ <ph name="DEVICE_NAME"/> • <ph name="USER_EMAIL"/> ຂອງທ່ານແລ້ວ.</translation>
 <translation id="3087912139479831463">ສົ່ງໄປຫາ Growser ຢູ່ <ph name="DEVICE_NAME"/> ຂອງທ່ານແລ້ວ</translation>
 <translation id="2665815858706570232">ເມື່ອເປີດໄວ້, Growser ຈະແບ່ງປັນແຖບທີ່ກ່ຽວຂ້ອງໃນໜ້າຈໍນີ້ເພື່ອຊ່ວຍໃຫ້ທ່ານໄດ້ຮັບຄຳຕອບທີ່ກ່ຽວຂ້ອງຫຼາຍຂຶ້ນ.</translation>
-<translation id="4585120639592593231">Growser ຈະສົ່ງເນື້ອຫາໃນໜ້າ ແລະ URL ຂອງແຖບທີ່ເປີດຢູ່ເຊິ່ງອາດກ່ຽວຂ້ອງກັບຄຳຖາມຂອງທ່ານໄປຫາ Growser ໂດຍອັດຕະໂນມັດເພື່ອໃຫ້ໄດ້ຄຳຕອບທີ່ປັບແຕ່ງສ່ວນຕົວຫຼາຍຂຶ້ນ. Growser ຈະແບ່ງປັນສະເພາະແຖບຈາກໜ້າຈໍທີ່ທ່ານກຳລັງເຮັດວຽກຢູ່ເທົ່ານັ້ນ.</translation>
-<translation id="5000497292978544380">ໂໝດ AI ຂອງ Growser ຊອກຫາ</translation>
+<translation id="4585120639592593231">Growser ຈະສົ່ງເນື້ອຫາໃນໜ້າ ແລະ URL ຂອງແຖບທີ່ເປີດຢູ່ເຊິ່ງອາດກ່ຽວຂ້ອງກັບຄຳຖາມຂອງທ່ານໄປຫາ Google ໂດຍອັດຕະໂນມັດເພື່ອໃຫ້ໄດ້ຄຳຕອບທີ່ປັບແຕ່ງສ່ວນຕົວຫຼາຍຂຶ້ນ. Growser ຈະແບ່ງປັນສະເພາະແຖບຈາກໜ້າຈໍທີ່ທ່ານກຳລັງເຮັດວຽກຢູ່ເທົ່ານັ້ນ.</translation>
+<translation id="5000497292978544380">ໂໝດ AI ຂອງ Google ຊອກຫາ</translation>
 <translation id="4946528282746936957">Growser ຈະແບ່ງປັນແຖບທີ່ເປີດຢູ່ເຊິ່ງກ່ຽວຂ້ອງໃນແຕ່ລະຫົວຂໍ້ໃໝ່ເພື່ອໃຫ້ໄດ້ຮັບຄຳຕອບທີ່ດີຂຶ້ນ. ສຶກສາເພີ່ມເຕີມກ່ຽວກັບ</translation>
 <translation id="8988391141035210442">ເຊີບເວີນີ້ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າມັນແມ່ນ <ph name="DOMAIN"/> ເນື່ອງຈາກມັນກຳລັງໃຊ້ໃບຮັບຮອງຄວາມປອດໄພທີ່ Growser ຫຼື ການຕັ້ງຄ່າລະບົບຂອງທ່ານສຳລັບການເຂົ້າລະຫັດທຣາບຟິກເວັບບໍ່ເຊື່ອຖື. ນີ້ອາດເກີດຈາກການຕັ້ງຄ່າຜິດ ຫຼື ມີຜູ້ໂຈມຕີສະກັດກັ້ນການເຊື່ອມຕໍ່ຂອງທ່ານ. <ph name="BEGIN_VIEW_CERTIFICATE_LINK"/>ເບິ່ງໃບຮັບຮອງ<ph name="END_VIEW_CERTIFICATE_LINK"/></translation>
 <translation id="4247609850715295749">ເພື່ອໃຊ້ YouTube, ໃຫ້ດຳເນີນການຕໍ່ດ້ວຍບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="2269854356696928455">ເພື່ອຂໍເບິ່ງເນື້ອຫານີ້, ໃຫ້ດຳເນີນການຕໍ່ດ້ວຍບັນຊີ Growser ຂອງທ່ານ</translation>
 <translation id="5611620894475877872">ເຂົ້າລະຫັດລະຫັດຜ່ານທີ່ຊິ້ງຂໍ້ມູນໄວ້ດ້ວຍບັນຊີ Growser ຂອງທ່ານ</translation>
-<translation id="7927046851848613453">ບັນທຶກປີ້, ກິດຈະກຳ ແລະ ຂໍ້ມູນອື່ນໆຈາກໜ້າທີ່ທ່ານເບິ່ງ — ບໍ່ແມ່ນພຽງແຕ່ແບບຟອມທີ່ທ່ານຕື່ມຂໍ້ມູນ. ຈາກນັ້ນເຂົ້າເຖິງປີ້ຂອງທ່ານໄດ້ຢ່າງວ່ອງໄວ, ເຊັ່ນ: ປີ້ເຂົ້າງານ ແລະ ບັດສະມາຊິກ. ຂໍ້ມູນທີ່ບັນທຶກໄວ້ຂອງທ່ານສາມາດປາກົດຢູ່ອຸປະກອນຂອງທ່ານ ແລະ ໃນທົ່ວຜະລິດຕະພັນ Growser ໄດ້.</translation>
-<translation id="4080668349181235831">ເພື່ອສະເໜີການແນະນຳ ແລະ ປັບປຸງຄຸນສົມບັດນີ້, URL ແລະ ເນື້ອຫາໜ້າເຕັມຂອງເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງຈະຖືກແບ່ງປັນກັບ Growser. ສຶກສາເພີ່ມເຕີມກ່ຽວກັບ <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
+<translation id="7927046851848613453">ບັນທຶກປີ້, ກິດຈະກຳ ແລະ ຂໍ້ມູນອື່ນໆຈາກໜ້າທີ່ທ່ານເບິ່ງ — ບໍ່ແມ່ນພຽງແຕ່ແບບຟອມທີ່ທ່ານຕື່ມຂໍ້ມູນ. ຈາກນັ້ນເຂົ້າເຖິງປີ້ຂອງທ່ານໄດ້ຢ່າງວ່ອງໄວ, ເຊັ່ນ: ປີ້ເຂົ້າງານ ແລະ ບັດສະມາຊິກ. ຂໍ້ມູນທີ່ບັນທຶກໄວ້ຂອງທ່ານສາມາດປາກົດຢູ່ອຸປະກອນຂອງທ່ານ ແລະ ໃນທົ່ວຜະລິດຕະພັນ Google ໄດ້.</translation>
+<translation id="4080668349181235831">ເພື່ອສະເໜີການແນະນຳ ແລະ ປັບປຸງຄຸນສົມບັດນີ້, URL ແລະ ເນື້ອຫາໜ້າເຕັມຂອງເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງຈະຖືກແບ່ງປັນກັບ Google. ສຶກສາເພີ່ມເຕີມກ່ຽວກັບ <ph name="IDS_WALLET_WALLETABLE_PASS_CONSENT_DIALOG_LEARN_MORE"/>.</translation>
 <translation id="5038265118346577744">ເຂົ້າສູ່ລະບົບ Growser ເພື່ອແບ່ງປັນ ແລະ ເຂົ້າຮ່ວມກຸ່ມແຖບ, ຮວມທັງເຮັດວຽກຮ່ວມກັນກ່ຽວກັບແນວຄິດຕ່າງໆ</translation>
 <translation id="3109033858283726964">ເຂົ້າສູ່ລະບົບ Growser</translation>
 <translation id="1823139539047733938">Growser ລ້າສະໄໝແລ້ວ</translation>
@@ -6232,7 +6232,7 @@
 <translation id="6381429959346598968">Growser ຈະປະມວນຜົນຊື່ໜ້າ ແລະ URL ໃນພື້ນທີ່ສ່ວນບຸກຄົນໃນຄລາວ</translation>
 <translation id="3475470536954895815">Growser ຈະປະມວນຜົນຊື່ໜ້າ ແລະ URL ໃນຄລາວ</translation>
 <translation id="583085621576779299">ຫາກທ່ານປິດການແນະນຳ, ລະບົບອາດຍັງຄົງປະມວນຜົນຊື່ໜ້າ ແລະ URL ຂອງແຖບຂອງທ່ານເພື່ອໃຊ້ກັບຄຸນສົມບັດອື່ນໆຂອງ Growser. ທ່ານສາມາດຈັດການການເຂົ້າເຖິງຂໍ້ມູນນີ້ຂອງໂປຣແກຣມທ່ອງເວັບໄດ້ໃນ</translation>
-<translation id="913846191326613072">ເມື່ອແບ່ງປັນແຖບແລ້ວ, ລະບົບຈະສົ່ງເນື້ອຫາ ແລະ URL ຂອງໜ້າເວັບໄປຫາ Growser.</translation>
+<translation id="913846191326613072">ເມື່ອແບ່ງປັນແຖບແລ້ວ, ລະບົບຈະສົ່ງເນື້ອຫາ ແລະ URL ຂອງໜ້າເວັບໄປຫາ Google.</translation>
 <translation id="4827675678516992122">ບໍ່ສາມາດເຊື່ອມຕໍ່ໄດ້</translation>
 <translation id="2366554533468315977">ປະຫວັດລາຄາໃນທົ່ວເວັບສຳລັບຕົວເລືອກນີ້</translation>
 <translation id="5199729219167945352">ການທົດລອງ</translation>
@@ -6242,10 +6242,10 @@
 <translation id="1898804291554630487">ສອບຖາມກ່ຽວກັບໜ້ານີ້</translation>
 <translation id="6231782223312638214">ແນະ​ນໍາແລ້ວ</translation>
 <translation id="176013700366797492">ເຂົ້າເບິ່ງ Google Wallet ເພື່ອຄວບຄຸມ <ph name="BEGIN_LINK1"/>ຄ່າກຳນົດຂໍ້ມູນ ແລະ ຄວາມເປັນສ່ວນຕົວ<ph name="END_LINK1"/> ຫຼື ຈັດການ <ph name="BEGIN_LINK2"/>ວິທີການຈ່າຍເງິນ<ph name="END_LINK2"/> ແລະ <ph name="BEGIN_LINK3"/>ບັດ<ph name="END_LINK3"/> ເຊັ່ນ: ບັດສະມາຊິກ ແລະ ບັດປະຈຳຕົວ</translation>
-<translation id="5796050750059455142">ເປີດໃຊ້ “<ph name="BEGIN_LINK"/>ຄຸນສົມບັດອັດສະລິຍະໃນຜະລິດຕະພັນອື່ນໆຂອງ Growser<ph name="LINK_END"/>”</translation>
-<translation id="6585589684832019248">ລະບົບຈະບັນທຶກບັດນີ້ໄວ້ໃນ Google Wallet ເພື່ອໃຫ້ທ່ານສາມາດໃຊ້ໃນຜະລິດຕະພັນຕ່າງໆຂອງ Growser ໄດ້</translation>
-<translation id="3639626391482300575">ລະບົບຈະບັນທຶກ IBAN ນີ້ໄວ້ໃນ Google Wallet ເພື່ອໃຫ້ທ່ານສາມາດໃຊ້ໃນຜະລິດຕະພັນຕ່າງໆຂອງ Growser ໄດ້.</translation>
-<translation id="6961161369573226336">ຕົວຈັດການລະຫັດຜ່ານ Growser ສາມາດຮັບລະຫັດເຫຼົ່ານີ້ໃຫ້ທ່ານໄດ້ຈາກ Gmail <ph name="EMAIL"/> ຂອງທ່ານ. ທ່ານສາມາດປ່ຽນໃຈ ແລະ <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/> ໄດ້.</translation>
+<translation id="5796050750059455142">ເປີດໃຊ້ “<ph name="BEGIN_LINK"/>ຄຸນສົມບັດອັດສະລິຍະໃນຜະລິດຕະພັນອື່ນໆຂອງ Google<ph name="LINK_END"/>”</translation>
+<translation id="6585589684832019248">ລະບົບຈະບັນທຶກບັດນີ້ໄວ້ໃນ Google Wallet ເພື່ອໃຫ້ທ່ານສາມາດໃຊ້ໃນຜະລິດຕະພັນຕ່າງໆຂອງ Google ໄດ້</translation>
+<translation id="3639626391482300575">ລະບົບຈະບັນທຶກ IBAN ນີ້ໄວ້ໃນ Google Wallet ເພື່ອໃຫ້ທ່ານສາມາດໃຊ້ໃນຜະລິດຕະພັນຕ່າງໆຂອງ Google ໄດ້.</translation>
+<translation id="6961161369573226336">ຕົວຈັດການລະຫັດຜ່ານ Google ສາມາດຮັບລະຫັດເຫຼົ່ານີ້ໃຫ້ທ່ານໄດ້ຈາກ Gmail <ph name="EMAIL"/> ຂອງທ່ານ. ທ່ານສາມາດປ່ຽນໃຈ ແລະ <ph name="IDS_AUTOFILL_GMAIL_OTP_OPT_IN_LEARN_MORE_LINK"/> ໄດ້.</translation>
 <translation id="4873404574155950764">ລຶບອອກຈາກ Growser ບໍ?</translation>
 <translation id="1531050553285971367">{NUM_SOURCES,plural, =1{Growser ຈະຢຸດແນະນຳຂໍ້ມູນນີ້. ລະບົບຈະບໍ່ລຶບແຫຼ່ງຂໍ້ມູນຕົ້ນສະບັບຂອງທ່ານ.}other{Growser ຈະຢຸດແນະນຳຂໍ້ມູນນີ້. ແຫຼ່ງຂໍ້ມູນຕົ້ນສະບັບຂອງທ່ານຈະບໍ່ຖືກລຶບ.}}</translation>
 <translation id="2964384922692441517">ອົງກອນຂອງທ່ານກຳນົດໃຫ້ທ່ານຕ້ອງເຂົ້າສູ່ລະບົບ Growser</translation>
@@ -6255,29 +6255,29 @@
 <translation id="8511922316049578049">ໄປທີ່ຕົວຈັດການລະຫັດຜ່ານ Growser</translation>
 <translation id="1396471555448917015">ໃນປະຫວັດ Growser, ທ່ານຈະເຫັນການດຳເນີນການສຳຄັນທີ່ Gemini ເຮັດສຳເລັດແລ້ວໃນລະຫວ່າງທີ່ທ່ອງເວັບໃຫ້ທ່ານ</translation>
 <translation id="5030454255245825825">ເພີກເສີຍເນື່ອງຈາກການຈັດການຄລາວຂອງໂປຣແກຣມທ່ອງເວັບ Growser ປິດການນຳໃຊ້ຢູ່.</translation>
-<translation id="8376752431516546391">ແຜງຄວບຄຸມດ້ານຂ້າງຂອງ Growser ຊອກຫາ</translation>
-<translation id="5121592697493894155">Growser ຊອກຫາໃນແຜງຄວບຄຸມດ້ານຂ້າງ</translation>
-<translation id="451471274383545627">Growser ຊອກຫາໃນ Growser</translation>
-<translation id="8203105157044679380">ແຜງ Growser ຊອກຫາ</translation>
-<translation id="8579561564816585231">ເຂົ້າສູ່ລະບົບໂດຍໃຊ້ບໍລິການ Growser ເຊັ່ນ: ຕົວຈັດການລະຫັດຜ່ານ</translation>
-<translation id="6766488013065406604">ໄປທີ່ຕົວຈັດການລະຫັດຜ່ານ Growser</translation>
+<translation id="8376752431516546391">ແຜງຄວບຄຸມດ້ານຂ້າງຂອງ Google ຊອກຫາ</translation>
+<translation id="5121592697493894155">Google ຊອກຫາໃນແຜງຄວບຄຸມດ້ານຂ້າງ</translation>
+<translation id="451471274383545627">Google ຊອກຫາໃນ Growser</translation>
+<translation id="8203105157044679380">ແຜງ Google ຊອກຫາ</translation>
+<translation id="8579561564816585231">ເຂົ້າສູ່ລະບົບໂດຍໃຊ້ບໍລິການ Google ເຊັ່ນ: ຕົວຈັດການລະຫັດຜ່ານ</translation>
+<translation id="6766488013065406604">ໄປທີ່ຕົວຈັດການລະຫັດຜ່ານ Google</translation>
 <translation id="3848443004871354246">ບັນຊີ Growser</translation>
 <translation id="3293574207873361017">ຈັດການບັນຊີ Growser ຂອງທ່ານ</translation>
-<translation id="6779348349813025131">ຕົວຈັດການລະຫັດຜ່ານ Growser ຕ້ອງການສິດເຂົ້າເຖິງ Keychain ຂອງ MacOS</translation>
-<translation id="6564743009826548262">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Growser ດ້ວຍ Keychain ຂອງ macOS, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ມີການເຂົ້າເຖິງ Keychain. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
+<translation id="6779348349813025131">ຕົວຈັດການລະຫັດຜ່ານ Google ຕ້ອງການສິດເຂົ້າເຖິງ Keychain ຂອງ MacOS</translation>
+<translation id="6564743009826548262">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Google ດ້ວຍ Keychain ຂອງ macOS, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ມີການເຂົ້າເຖິງ Keychain. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
 <translation id="8091531337360854594">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານດ້ວຍ Keychain ຂອງ macOS, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ມີການເຂົ້າເຖິງ Keychain. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
 <translation id="5355906654071803286">ເປີດໃຊ້ Growser ຄືນໃໝ່</translation>
 <translation id="7913985008041244680">ໂປຣແກຣມຊອກຫາຂອງທ່ານໃນ Growser</translation>
 <translation id="4340982228985273705">ບໍ່ມີການກວດເຫັນວ່າຄອມພິວເຕີນີ້ເປັນຄອມພິວເຕີທີ່ຈັດການໂດຍອົງກອນ. ສະນັ້ນ, ນະໂຍບາຍສາມາດຕິດຕັ້ງໄດ້ແຕ່ສ່ວນຂະຫຍາຍທີ່ມີໂຮສໃນ Chrome Webstore ໂດຍອັດຕະໂນມັດເທົ່ານັ້ນ. URL ການອັບເດດ Chrome Webstore ແມ່ນ "<ph name="CWS_UPDATE_URL"/>".</translation>
 <translation id="8959175153547712643">ທ່ານຕ້ອງການບັນທຶກບັດນີ້ໄວ້ໃນບັນຊີ Growser ຂອງທ່ານບໍ?</translation>
-<translation id="3434025015623587566">ຕົວຈັດການລະຫັດຜ່ານ Growser ຕ້ອງການສິດເຂົ້າເຖິງເພີ່ມເຕີມ</translation>
-<translation id="2446312720640827126">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Growser ກັບລະບົບປະຕິບັດການຂອງທ່ານ, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ເຂົ້າເຖິງຕົວຈັດການລະຫັດຜ່ານຂອງຄອມພິວເຕີຂອງທ່ານ. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
+<translation id="3434025015623587566">ຕົວຈັດການລະຫັດຜ່ານ Google ຕ້ອງການສິດເຂົ້າເຖິງເພີ່ມເຕີມ</translation>
+<translation id="2446312720640827126">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Google ກັບລະບົບປະຕິບັດການຂອງທ່ານ, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ເຂົ້າເຖິງຕົວຈັດການລະຫັດຜ່ານຂອງຄອມພິວເຕີຂອງທ່ານ. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
 <translation id="2499336721020507470">ເພື່ອໃຊ້ຕົວຈັດການລະຫັດຜ່ານກັບລະບົບປະຕິບັດການຂອງທ່ານ, ໃຫ້ເລີ່ມເປີດໃຊ້ Growser ຄືນໃໝ່ ແລະ ອະນຸຍາດໃຫ້ເຂົ້າເຖິງຕົວຈັດການລະຫັດຜ່ານຂອງຄອມພິວເຕີຂອງທ່ານ. ແຖບຂອງທ່ານຈະເປີດຄືນໃໝ່ຫຼັງຈາກທີ່ເລີ່ມເປີດໃຊ້ໃໝ່.</translation>
-<translation id="3149865382039202168">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Growser. ທ່ານສາມາດຄວບຄຸມ <ph name="HOW_INFO_IS_USED_LINK"/> ໄດ້ໃນການຕັ້ງຄ່າປີ້ສ່ວນຕົວຂອງທ່ານສຳລັບ <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
-<translation id="6327434859517217259">ວິທີທີ່ພວກເຮົາໃຊ້ຂໍ້ມູນນີ້ໃນ Growser</translation>
+<translation id="3149865382039202168">ບັນທຶກຂໍ້ມູນຂອງທ່ານໃນ <ph name="GOOGLE_WALLET_TITLE"/> ແລະ ເຮັດສິ່ງຕ່າງໆໃຫ້ສຳເລັດໄວຂຶ້ນ ເຊັ່ນ: ການຕື່ມຂໍ້ມູນໃສ່ແບບຟອມໃນຜະລິດຕະພັນຕ່າງໆຂອງ Google. ທ່ານສາມາດຄວບຄຸມ <ph name="HOW_INFO_IS_USED_LINK"/> ໄດ້ໃນການຕັ້ງຄ່າປີ້ສ່ວນຕົວຂອງທ່ານສຳລັບ <ph name="ACCOUNT"/>. <ph name="PRIVACY_POLICY_LINK"/></translation>
+<translation id="6327434859517217259">ວິທີທີ່ພວກເຮົາໃຊ້ຂໍ້ມູນນີ້ໃນ Google</translation>
 <translation id="2041758578451329327">ບັນຊີ Growser ຂອງທ່ານອາດມີ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="6032481667845116967">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
 <translation id="1650515602616210486">ບັນຊີ Growser ຂອງທ່ານອາດມີປະຫວັດການທ່ອງເວັບຮູບແບບອື່ນໆຢູ່ <ph name="BEGIN_LINK_GMA"/>myactivity.google.com<ph name="END_LINK_GMA"/> ເຊັ່ນ: ການເຂົ້າເບິ່ງຈາກການທ່ອງເວັບອັດຕະໂນມັດໃນ <ph name="BEGIN_LINK_GAA"/>ປະຫວັດ Gemini<ph name="END_LINK_GAA"/> ຂອງທ່ານ</translation>
-<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> ສາມາດໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Growser ເພື່ອເຂົ້າສູ່ລະບົບໃຫ້ທ່ານໄດ້. <ph name="BEGIN_LINK"/>ສຶກສາວິທີທີ່ <ph name="ACTOR_NAME"/> ຈັດການຂໍ້ມູນຂອງທ່ານ<ph name="END_LINK"/></translation>
-<translation id="2358479643736965923">ເບິ່ງຄຳຕອບຈາກການຊອກຫາດ້ວຍ Growser AI ຂອງທ່ານໃນແຖບນີ້</translation>
+<translation id="5034158480345261097"><ph name="ACTOR_NAME"/> ສາມາດໃຊ້ຕົວຈັດການລະຫັດຜ່ານ Google ເພື່ອເຂົ້າສູ່ລະບົບໃຫ້ທ່ານໄດ້. <ph name="BEGIN_LINK"/>ສຶກສາວິທີທີ່ <ph name="ACTOR_NAME"/> ຈັດການຂໍ້ມູນຂອງທ່ານ<ph name="END_LINK"/></translation>
+<translation id="2358479643736965923">ເບິ່ງຄຳຕອບຈາກການຊອກຫາດ້ວຍ Google AI ຂອງທ່ານໃນແຖບນີ້</translation>
 </translationbundle>

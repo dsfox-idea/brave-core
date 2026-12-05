@@ -27,7 +27,8 @@ issue.
 ## Sending a change
 
 1. Fork this repository and branch off `build-line`, our trunk. Pull requests
-   go to `build-line`; `master` is a stale copy of Brave's and is never built.
+   go to `build-line`; `master` is an old line of ours, frozen since August 2026,
+   and is never built.
 2. Build as [brave-core's README](README.md) describes, with this
    repository checked out as `src/brave`.
 3. Keep one subject per pull request and per commit, and add tests for the

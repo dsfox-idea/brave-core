@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> - 1 Sekme}other{<ph name="GROUP_TITLE"/> - # Sekme}}</translation>
 <translation id="1082214733466244292">Yöneticiniz bu cihazın bazı işlevlerini engelledi</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/>, Growser ayarlarınızı orijinal varsayılan değerlerine geri yüklemek istiyor. Bu işlem ana sayfanızı, yeni sekme sayfanızı ve arama motorunuzu sıfırlayacak, uzantılarınızı devre dışı bırakacak ve tüm sekmelerinizin sabitlemesini kaldıracaktır. Ayrıca çerezler, içerik ve site verileri gibi geçici ve önbelleğe alınmış diğer veriler temizlenecektir.</translation>
-<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
+<translation id="1082423423253606499"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Google Cüzdan'ı ziyaret edin</translation>
 <translation id="1082725763867769612">Çevrimdışı dosyalar</translation>
 <translation id="1083050113196701330">Güncelleme kontrolü başarıyla tamamlandı. Kullanılabilir güncelleme yoktu</translation>
 <translation id="7867676784813107552">Growser Panelleri</translation>
@@ -1224,7 +1224,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2061366302742593739">Gösterilecek bir şey yok</translation>
 <translation id="3767686227734654975">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Growser Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir. <ph name="BEGIN_LINK"/>Otomatik şifre değişikliği hakkında daha fazla bilgi edinin<ph name="END_LINK"/>.</translation>
 <translation id="206308717637808771">Tüm pencereleri kapattığınızda verileri silin. Veriler, görüntülediğiniz siteyle aynı şekilde işlenir</translation>
-<translation id="2067778293100584091"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve bağlılık kartları, kimlikler ve teklifler gibi <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Growser Cüzdan'ı ziyaret edin.</translation>
+<translation id="2067778293100584091"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve bağlılık kartları, kimlikler ve teklifler gibi <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Google Cüzdan'ı ziyaret edin.</translation>
 <translation id="2068581968816126410">Yer işaretlerini cihazlarınız arasında kullanın</translation>
 <translation id="2069020119963193894">&amp;Boyutunu değiştir</translation>
 <translation id="2071393345806050157">Yerel günlük dosyası yok.</translation>
@@ -1319,7 +1319,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2145688286532368277">JavaScript optimizasyonu bu site için devre dışı.</translation>
 <translation id="2145917706968602070">Telefonunuzun yakında bulunduğundan, kilidinin ve Bluetooth ile kablosuz bağlantının da açık olduğundan emin olun.</translation>
 <translation id="2146263598007866206">Zamandan tasarruf etmeniz için siteler ilgili dosyaları otomatik olarak indirebilir</translation>
-<translation id="2147402320887035428">Bu dosya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Growser Güvenli Tarama bu dosyanın güvenli olup olmadığını kontrol ediyor. Tarama işlemi genellikle birkaç saniye sürer.</translation>
+<translation id="2147402320887035428">Bu dosya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Google Güvenli Tarama bu dosyanın güvenli olup olmadığını kontrol ediyor. Tarama işlemi genellikle birkaç saniye sürer.</translation>
 <translation id="2147584561902725329">Son Periyodik Görev Çalıştırma:</translation>
 <translation id="2148219725039824548">Paylaşım eklenirken hata oluştu. Belirtilen paylaşım ağda bulunamadı.</translation>
 <translation id="2148248734299717598">Sol görünümü kapat</translation>
@@ -2162,7 +2162,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2873956234023215251">Uygulama yüklenemiyor. Bir hata oluştu.</translation>
 <translation id="2874939134665556319">Önceki parça</translation>
 <translation id="4156865452842056672">(Growser hata sayfaları)</translation>
-<translation id="2876369937070532032">Güvenliğiniz risk altında olduğunda ziyaret ettiğiniz bazı sayfaların URL'lerini Growser'a gönderir</translation>
+<translation id="2876369937070532032">Güvenliğiniz risk altında olduğunda ziyaret ettiğiniz bazı sayfaların URL'lerini Google'a gönderir</translation>
 <translation id="2876484123356705658">Zaman aralığı seçin</translation>
 <translation id="2876556152483133018">Site arama</translation>
 <translation id="2877467134191447552">Web sitelerine ve uygulamalara erişmek için ek hesaplarınızı ekleyebilirsiniz.</translation>
@@ -2255,7 +2255,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="2956070239128776395">Grupta iç içe yerleşmiş bölüm: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">Gemini'dan beklenmedik sonuçlar</translation>
 <translation id="2958721676848865875">Uzantı paketleme uyarısı</translation>
-<translation id="2959474507964749987">Bu şifrelenmiş dosya, virüs veya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Güvenli olup olmadığını kontrol etmek için dosyayı ve şifreyi Growser Güvenli Tarama'ya gönderebilirsiniz. Taramalar genellikle birkaç saniye sürer.<ph name="LINE_BREAK"/>Taramak için dosyanın şifresini ekleyin.</translation>
+<translation id="2959474507964749987">Bu şifrelenmiş dosya, virüs veya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Güvenli olup olmadığını kontrol etmek için dosyayı ve şifreyi Google Güvenli Tarama'ya gönderebilirsiniz. Taramalar genellikle birkaç saniye sürer.<ph name="LINE_BREAK"/>Taramak için dosyanın şifresini ekleyin.</translation>
 <translation id="2961040541145689181">Yeni sohbet</translation>
 <translation id="2961695502793809356">İlerlemek için tıkla, geçmişi görmek için tıklayıp tut</translation>
 <translation id="29618148602069201">Konu</translation>
@@ -2363,7 +2363,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="3037193115779933814">Harfler ve Sayılar</translation>
 <translation id="3038612606416062604">Manuel olarak yazıcı ekleyin</translation>
 <translation id="303955801043931176">Sekme kapatıldı</translation>
-<translation id="3040435070100611531">Growser Cüzdan kartlarınız</translation>
+<translation id="3040435070100611531">Google Cüzdan kartlarınız</translation>
 <translation id="304169924727249890"><ph name="OWNER_FIRST_NAME"/> kullanıcısının bulunduğu sekme grubuna katılın</translation>
 <translation id="3042097545107738107">Optimize edilmiş şarj stratejisini değiştirin.</translation>
 <translation id="3043016484125065343">Yer işaretlerinizi görmek için oturum açın</translation>
@@ -4041,7 +4041,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="4481467543947557978">hizmet çalışanı</translation>
 <translation id="4482990632723642375">Son Kapatılan Sekme</translation>
 <translation id="4486333480498805415">Konum doğruluğu</translation>
-<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
+<translation id="4487416356987296988"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Google Cüzdan'ı ziyaret edin</translation>
 <translation id="4488257340342212116">Kameranızı kullanmasına izin verilenler</translation>
 <translation id="4490798467014431984">Bu sitede uzantılara izin verilmiyor</translation>
 <translation id="3966104135245031874">Senkronize edilen şifreleri Growser Hesabınızla şifreleyin</translation>
@@ -4416,7 +4416,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG"/></translation>
 <translation id="4814114628197290459">IBAN'ı silin</translation>
 <translation id="4814378367953456825">Bu parmak izi için bir ad girin</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{1 yer işareti silindi}other{{COUNT} yer işareti silindi}}</translation>
-<translation id="481689174647911539">Bu dosya virüs veya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Güvenli olup olmadığını kontrol etmek için Growser Güvenli Tarama'ya gönderebilirsiniz. Taramalar genellikle birkaç saniye sürer.</translation>
+<translation id="481689174647911539">Bu dosya virüs veya kötü amaçlı yazılım olabilir.<ph name="LINE_BREAK"/>Güvenli olup olmadığını kontrol etmek için Google Güvenli Tarama'ya gönderebilirsiniz. Taramalar genellikle birkaç saniye sürer.</translation>
 <translation id="4818449958253566215">Başlat menüsüne ekleniyor</translation>
 <translation id="4819323978093861656">{0,plural, =0{Şimdi kapatılıyor.}=1{1 saniye sonra kapatılacak}other{# saniye sonra kapatılacak}}</translation>
 <translation id="4819818293886748542">Destek aracı bağlantısı alın</translation>
@@ -5481,7 +5481,7 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
 <translation id="5784291589716625675">Uygulama dilini değiştir</translation>
 <translation id="7171242884588191792">Growser Dosya Yardımcı Programları</translation>
 <translation id="5787420647064736989">Cihaz adı</translation>
-<translation id="5787582109651427233"><ph name="BEGIN_LINK_LOYALTY_CARDS"/>Bağlılık kartları<ph name="END_LINK_LOYALTY_CARDS"/> veya Google Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>ödeme yöntemleri<ph name="END_LINK_PAYMENT_METHODS"/> eklemek ya da bunları yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
+<translation id="5787582109651427233"><ph name="BEGIN_LINK_LOYALTY_CARDS"/>Bağlılık kartları<ph name="END_LINK_LOYALTY_CARDS"/> veya Google Pay <ph name="BEGIN_LINK_PAYMENT_METHODS"/>ödeme yöntemleri<ph name="END_LINK_PAYMENT_METHODS"/> eklemek ya da bunları yönetmek için Google Cüzdan'ı ziyaret edin</translation>
 <translation id="5789581866075720267">Şifreleri bu cihazdaki <ph name="BRAND"/> hizmetine aktarmak için bir CSV dosyası seçin</translation>
 <translation id="5790085346892983794">Başarılı</translation>
 <translation id="5790651917470750848">Bağlantı noktası yönlendirme zaten var</translation>
@@ -5530,9 +5530,9 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
 <translation id="5828545842856466741">Profil ekle...</translation>
 <translation id="5828633471261496623">Yazdırılıyor...</translation>
 <translation id="5829214552954466783"><ph name="USER_EMAIL"/> kullanıcı adı için <ph name="CREDENTIAL_TYPE"/> bilgisini paylaş</translation>
-<translation id="5829544019044013776">Growser Cüzdan'daki ödeme yöntemleriniz</translation>
+<translation id="5829544019044013776">Google Cüzdan'daki ödeme yöntemleriniz</translation>
 <translation id="5830512293931520102">Şifreniz şifrelenir ve başkaları tarafından görülmez</translation>
-<translation id="5831217499016131155">Growser Cüzdan</translation>
+<translation id="5831217499016131155">Google Cüzdan</translation>
 <translation id="583179300286794292"><ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/> olarak oturum açıldı</translation>
 <translation id="5831950941058843834"><ph name="SITE_NAME"/> sitesi, buna bağlı tüm siteler ve yüklü uygulamasındaki site verileri ile izinler silinsin mi?</translation>
 <translation id="583281660410589416">Bilinmiyor</translation>
@@ -5961,7 +5961,7 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
 <translation id="6212752530110374741">Bağlantıyı E-posta ile Gönder</translation>
 <translation id="6213264040363415560">uygulama, masaüstü, çevrimdışı, başlat, yükle, bağımsız</translation>
 <translation id="6214106213498203737">Sulu boya</translation>
-<translation id="6214157047210274853">Growser Cüzdan'da düzenle</translation>
+<translation id="6214157047210274853">Google Cüzdan'da düzenle</translation>
 <translation id="621470880408090483">Sitelerin Bluetooth cihazlara bağlanmasına izin verme</translation>
 <translation id="6215039389782910006">{1,plural, =1{<ph name="BRAND"/>, şifrelerinizin güvenliğini sağlamak için 1 dakika işlem yapılmadığında kilitlenir}other{<ph name="BRAND"/>, şifrelerinizin güvenliğini sağlamak için # dakika işlem yapılmadığında kilitlenir}}</translation>
 <translation id="6216239400972191926">Reddedilen siteler ve uygulamalar</translation>
@@ -7210,7 +7210,7 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="7292147651179697920">Anne veya babanızdan Ayarlar'da erişime izin vermesini isteyin.</translation>
 <translation id="7293774463163321848">Arama geçmişi, Gemini geçmişi ve şifreler, kendi yönetim ayarlarından silinebilir.</translation>
 <translation id="7296503797589217366"><ph name="FOLDER_TITLE"/> klasörünü seçin</translation>
-<translation id="7297228218361240128">Görüntülediğiniz sayfalardaki bilgileri Growser Cüzdan'a kaydedin</translation>
+<translation id="7297228218361240128">Görüntülediğiniz sayfalardaki bilgileri Google Cüzdan'a kaydedin</translation>
 <translation id="7297726121602187087">Koyu yeşil</translation>
 <translation id="7298195798382681320">Önerilenler</translation>
 <translation id="7299515639584427954">Desteklenen bağlantılar için varsayılan uygulama değiştirilsin mi?</translation>
@@ -8134,7 +8134,7 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
 <translation id="8084417885464859041">Gemini'ı güvenli bir şekilde kullanın</translation>
 <translation id="8084429490152575036">Hücresel APN ayarları</translation>
 <translation id="8084628902026812045">Bu sitede güvenli bir bağlantı kullanılmadığı için dosyayla oynanmış olabilir</translation>
-<translation id="808488435221187916">Oturum açılmış tüm cihazlarda Growser Cüzdan'dan bilgilerinize erişebilirsiniz.</translation>
+<translation id="808488435221187916">Oturum açılmış tüm cihazlarda Google Cüzdan'dan bilgilerinize erişebilirsiniz.</translation>
 <translation id="8086015605808120405"><ph name="PRINTER_NAME"/> yapılandırılıyor...</translation>
 <translation id="8086121155774250556">Bu sekme, ekranınızı paylaşıyor</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Bu dosya şifrelenmiş. Dosyanın sahibinden şifreyi çözmesini isteyin.}other{Bu dosyaların bazıları şifrelenmiş. Dosyaların sahibinden şifreleri çözmesini isteyin.}}</translation>
@@ -8171,7 +8171,7 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
 <translation id="8109991406044913868">Yapay zeka tarafından üretilmiş tema</translation>
 <translation id="8110393529211831722">Abonelik yalnızca bu cihaza yüklenir ve hesabınızın altındaki diğer cihazlarla senkronize edilmez. <ph name="LINK_BEGIN"/>Daha fazla bilgi<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">Kişi listesi indiriliyor...</translation>
-<translation id="8110781914702267195"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerinizi<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve bağlılık kartları gibi <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
+<translation id="8110781914702267195"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerinizi<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve bağlılık kartları gibi <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Google Cüzdan'ı ziyaret edin</translation>
 <translation id="8114925369073821854"><ph name="APP_NAME"/> mikrofon izni</translation>
 <translation id="8116497846156149">Anne veya babanızdan onay isteyin</translation>
 <translation id="8118276691321086429"><ph name="PASSWORD_MANAGER_BRAND"/>, nasıl oturum açtığınızı hatırlar ve mümkün olduğunda oturumunuzu otomatik olarak açar. Bu özellik kapalıyken her defasında işlemi onaylamanız istenir.</translation>
@@ -8689,7 +8689,7 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
 <translation id="8571213806525832805">Son 4 hafta</translation>
 <translation id="8571323456914890254">Bölünmüş görünümde aç</translation>
 <translation id="8571687764447439720">Kerberos bileti ekle</translation>
-<translation id="8572052284359771939">Ziyaret ettiğiniz sitelerin URL'lerinin yanı sıra sayfa içeriği, indirmeler, uzantı etkinliği ve sistem bilgilerinin küçük bir örneğini Growser Güvenli Tarama'ya göndererek bunların zararlı olup olmadığını kontrol eder.</translation>
+<translation id="8572052284359771939">Ziyaret ettiğiniz sitelerin URL'lerinin yanı sıra sayfa içeriği, indirmeler, uzantı etkinliği ve sistem bilgilerinin küçük bir örneğini Google Güvenli Tarama'ya göndererek bunların zararlı olup olmadığını kontrol eder.</translation>
 <translation id="8574990355410201600"><ph name="HOST"/> sitesinde sese her zaman izin ver</translation>
 <translation id="8575286410928791436">Çıkmak için <ph name="KEY_EQUIVALENT"/> tuşunu basılı tutun.</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{Okuma listesine sekme ekle}other{Okuma listesine sekme ekle}}</translation>
@@ -9210,7 +9210,7 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP 
 <translation id="9011262023858991985">Bu sekme yayınlanıyor</translation>
 <translation id="9011393886518328654">Sürüm notları</translation>
 <translation id="9012013036616593083">Gemini şu anda kullanılamıyor. Daha sonra tekrar deneyin.</translation>
-<translation id="9012585441087414258">Tehlikeli olduğu bilinen web siteleri, indirmeler ve uzantılara karşı koruma sağlar. Bir sayfa şüpheli işlem gerçekleştirirse URL'ler ve sayfa içeriğinin bir kısmı Growser Güvenli Tarama'ya gönderilir.</translation>
+<translation id="9012585441087414258">Tehlikeli olduğu bilinen web siteleri, indirmeler ve uzantılara karşı koruma sağlar. Bir sayfa şüpheli işlem gerçekleştirirse URL'ler ve sayfa içeriğinin bir kısmı Google Güvenli Tarama'ya gönderilir.</translation>
 <translation id="9015111999662965458">Kuruluşunuzun, bu cihazın güvenli bir şekilde kullanıldığından emin olmak için işletim sistemi, tarayıcısı, ayarları ve cihazda hangi yazılımların yüklü olduğu ile ilgili bilgileri görmesi gerekebilir</translation>
 <translation id="90181708067259747">Son kullanım tarihi: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">Varsayılan Arama Motoru (DSE)</translation>
@@ -9477,7 +9477,7 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP 
 <translation id="96756691973639907"><ph name="MODULE_NAME"/> ile ilgili diğer işlemler</translation>
 <translation id="967624055006145463">Depolanan veriler</translation>
 <translation id="96774243435178359">Yönetilen yazıcılar</translation>
-<translation id="967745417352972504"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve bağlılık kartları, kimlikler ve teklifler gibi <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Growser Cüzdan'ı ziyaret edin</translation>
+<translation id="967745417352972504"><ph name="BEGIN_LINK_PAYMENT_METHODS"/>Ödeme yöntemlerini<ph name="END_LINK_PAYMENT_METHODS"/> ve bağlılık kartları, kimlikler ve teklifler gibi <ph name="BEGIN_LINK_PASSES"/>kartları<ph name="END_LINK_PASSES"/> eklemek veya yönetmek için Google Cüzdan'ı ziyaret edin</translation>
 <translation id="968000525894980488">Google Play hizmetlerini açın.</translation>
 <translation id="968037381421390582">Ya&amp;pıştır ve “<ph name="SEARCH_TERMS"/>” Sorgusunu Ara</translation>
 <translation id="969574218206797926">Bellek Tasarrufu, etkin olmayan sekmelerdeki bellekte yer açarak bu belleği, etkin sekmelerin ve diğer uygulamaların kullanmasını sağlar</translation>
@@ -11837,8 +11837,8 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="1975450474853317621">Growser tarayıcıda aç</translation>
 <translation id="8516824290867275572">Hesabınızın Growser'da Gemini'a erişimi yok</translation>
 <translation id="1649234713894562345">Growser, Growser açık kaynak projesi ve diğer <ph name="BEGIN_HIGHLIGHT"/>açık kaynak <ph name="END_HIGHLIGHT"/>yazılımlar ile oluşturulmuştur.</translation>
-<translation id="870536819717176711">Geçerli sekmeyi Gemini ile paylaşmayı seçtiğinizde sekmenin tüm içeriği, medyası ve URL'si Growser'a gönderilir.</translation>
-<translation id="1130866111814048607">Paylaşılan sekmelerin sayfa içerikleri, medya ve URL'leri Growser'a gönderilir ve güvenlik açısından incelenebilir.</translation>
+<translation id="870536819717176711">Geçerli sekmeyi Gemini ile paylaşmayı seçtiğinizde sekmenin tüm içeriği, medyası ve URL'si Google'a gönderilir.</translation>
+<translation id="1130866111814048607">Paylaşılan sekmelerin sayfa içerikleri, medya ve URL'leri Google'a gönderilir ve güvenlik açısından incelenebilir.</translation>
 <translation id="7656790264713095385">Öncelikle bu cihazda Growser otomatik gezinme özelliğini açın</translation>
 <translation id="8572003230388132401">Gemini Spark, sitelerle etkileşimde bulunmak ve sizin adınıza görevleri tamamlamak için bu cihazda Growser otomatik gezinme özelliğini kullanabilir. <ph name="LINK_BEGIN"/>Daha fazla bilgi edinin<ph name="LINK_END"/>.</translation>
 <translation id="2732482226802306268">Gemini Spark, bu cihazda otomatik gezinme özelliğini yalnızca cihaz uyanıkken ve Growser çalışırken kullanabilir.</translation>
@@ -11846,26 +11846,26 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="6689939585896001516">Growser'un sizin için göz atmasına izin verin</translation>
 <translation id="640233545778658570">Growser'da Gemini, sekmelerinizde çalışmak ve verdiğiniz görevleri tamamlamak için otomatik göz atma özelliğini kullanır. <ph name="LINK_BEGIN"/>Daha fazla bilgi edinin<ph name="LINK_END"/>.</translation>
 <translation id="2740842679402949230">Growser otomatik gezinme hakkında daha fazla bilgi</translation>
-<translation id="3570112771874223231">Gemini'ın bir görev sırasında kullandığı sayfa içeriği ve URL'ler Growser ile paylaşılır ve güvenlik açısından incelenebilir.</translation>
+<translation id="3570112771874223231">Gemini'ın bir görev sırasında kullandığı sayfa içeriği ve URL'ler Google ile paylaşılır ve güvenlik açısından incelenebilir.</translation>
 <translation id="2314508080153323869">Growser'da Gemini</translation>
 <translation id="1910632359330857071">İnternette gezinirken yanıtlar, önemli noktalar ve daha fazlasını almak için Growser'da Gemini ile sohbet edin</translation>
 <translation id="2483218699324586641">Growser'da Gemini'ı açmak için <ph name="FOCUS_TOGGLE_HOTKEY"/> tuşlarını kullanın</translation>
 <translation id="2353068771555482464">Growser'da Gemini ile tanışın</translation>
-<translation id="7545274281857327491">Growser AI'ın en iyi özelliklerinden yararlanın. Kolay erişim için Gemini'ı araç çubuğunuza sabitleyin veya istediğiniz zaman Growser menüsünden açın.</translation>
+<translation id="7545274281857327491">Google AI'ın en iyi özelliklerinden yararlanın. Kolay erişim için Gemini'ı araç çubuğunuza sabitleyin veya istediğiniz zaman Growser menüsünden açın.</translation>
 <translation id="8335336878672278597">Growser'da Gemini kullanılamıyor</translation>
 <translation id="570859258083183845">Growser'da Gemini farklı bölgelerde yayınlanıyor ancak henüz her yerde kullanılamaz</translation>
-<translation id="96535553604365597">Growser Cast ile ilgili bir sorun bildir</translation>
+<translation id="96535553604365597">Google Cast ile ilgili bir sorun bildir</translation>
 <translation id="4415611489406290344">Yayınlamak için Growser'a <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Yerel Ağ &gt; Growser bölümünden erişim izni verin</translation>
-<translation id="8492960370534528742">Growser Cast Geri Bildirimi</translation>
-<translation id="2263679799334060788">Geri bildirimleriniz Growser Cast'i iyileştirmemize yardımcı olacağından bizim için çok önemlidir. Yayınlamayla ilgili sorunların giderilmesinde yardım almak için lütfen <ph name="BEGIN_LINK"/>yardım merkezine<ph name="END_LINK"/> bakın.</translation>
-<translation id="8376137163494131156">Growser Cast ile yaşadığınız deneyim hakkında bize bilgi verin.</translation>
-<translation id="7325065595154456783">Yukarıda dahil etmeyi seçtiğiniz tüm bilgilere ek olarak Growser sürümünüz, işletim sisteminizin sürümü, Growser Cast ayarlarınız, yansıtma performansı istatistikleriniz ve iletişim kanalı teşhis günlükleriniz gönderilecektir. Bu geri bildirim, sorunları teşhis etmek ve özelliği iyileştirmeye yardımcı olmak için kullanılacaktır. Gönderdiğiniz tüm kişisel bilgiler, ister açıkça ister kazayla belirtilmiş olsun, gizlilik politikalarımıza uygun olarak korunacaktır. Bu geri bildirimi göndererek, Growser'ın, sağladığınız geri bildirimi herhangi bir Growser ürününü veya hizmetini iyileştirmek amacıyla kullanabileceğini kabul etmiş olursunuz.</translation>
-<translation id="3187556136478864255">Yayın cihazınızı <ph name="BEGIN_LINK"/>Growser Home uygulamasında<ph name="END_LINK"/> görebiliyor musunuz?</translation>
-<translation id="2984923316661218534">Growser Şifre Yöneticisi ile geçiş anahtarlarınızı bu cihazda kullanın</translation>
+<translation id="8492960370534528742">Google Cast Geri Bildirimi</translation>
+<translation id="2263679799334060788">Geri bildirimleriniz Google Cast'i iyileştirmemize yardımcı olacağından bizim için çok önemlidir. Yayınlamayla ilgili sorunların giderilmesinde yardım almak için lütfen <ph name="BEGIN_LINK"/>yardım merkezine<ph name="END_LINK"/> bakın.</translation>
+<translation id="8376137163494131156">Google Cast ile yaşadığınız deneyim hakkında bize bilgi verin.</translation>
+<translation id="7325065595154456783">Yukarıda dahil etmeyi seçtiğiniz tüm bilgilere ek olarak Growser sürümünüz, işletim sisteminizin sürümü, Google Cast ayarlarınız, yansıtma performansı istatistikleriniz ve iletişim kanalı teşhis günlükleriniz gönderilecektir. Bu geri bildirim, sorunları teşhis etmek ve özelliği iyileştirmeye yardımcı olmak için kullanılacaktır. Gönderdiğiniz tüm kişisel bilgiler, ister açıkça ister kazayla belirtilmiş olsun, gizlilik politikalarımıza uygun olarak korunacaktır. Bu geri bildirimi göndererek, Google'ın, sağladığınız geri bildirimi herhangi bir Google ürününü veya hizmetini iyileştirmek amacıyla kullanabileceğini kabul etmiş olursunuz.</translation>
+<translation id="3187556136478864255">Yayın cihazınızı <ph name="BEGIN_LINK"/>Google Home uygulamasında<ph name="END_LINK"/> görebiliyor musunuz?</translation>
+<translation id="2984923316661218534">Google Şifre Yöneticisi ile geçiş anahtarlarınızı bu cihazda kullanın</translation>
 <translation id="2364302372598204515">Bu bir Growser Hesabı değil. Growser'a kaydettiğiniz öğeler diğer cihazlarda kullanılamaz.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Growser üyeliği</translation>
-<translation id="850632091665381275">Growser üyeliği</translation>
-<translation id="6710172959248731469">Growser hizmetleri ayarları</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Google üyeliği</translation>
+<translation id="850632091665381275">Google üyeliği</translation>
+<translation id="6710172959248731469">Google hizmetleri ayarları</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{1 öğe yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}other{{ITEM_COUNT} öğe yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}}</translation>
 <translation id="4054638287667531642">{PASSWORD_COUNT,plural, =1{1 şifre yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}other{{PASSWORD_COUNT} şifre yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}}</translation>
 <translation id="3935056408011619616">{PASSWORD_COUNT,plural, =1{1 şifre ve diğer öğeler yalnızca bu cihaza kayıtlı. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}other{{PASSWORD_COUNT} şifre ve diğer öğeler yalnızca bu cihaza kayıtlı. Diğer cihazlarınızda kullanmak için Growser Hesabınıza kaydedin. Bu işlem, kopya öğeleri de temizler.}}</translation>
@@ -11879,21 +11879,21 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{1 öğe yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanmak için <ph name="BEGIN_LINK"/>Growser Hesabınıza kaydedin<ph name="END_LINK"/>.}other{{ITEM_COUNT} öğe yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanabilmek için <ph name="BEGIN_LINK"/>Growser Hesabınıza<ph name="END_LINK"/> kaydedin.}}</translation>
 <translation id="8993421601514768334">Growser Hesabınızı kullanın veya yeni bir hesap oluşturun</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Bu uzantı Growser Hesabınıza kaydedilir, ancak yalnızca bu cihaza kaydettiği veriler silinebilir}other{Bu uzantılar Growser Hesabınıza kaydedilir, ancak yalnızca bu cihaza kaydettikleri veriler silinebilir}}</translation>
-<translation id="3523789730715594198">Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3523789730715594198">Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
 <translation id="8231595707224857577">Kuruluşunuz, sekmeleri Growser Hesabınıza kaydetmeyi devre dışı bıraktı</translation>
 <translation id="1031540790849324993">Şifrelerinizi, yer işaretlerinizi ve diğer öğelerinizi tüm cihazlarınızda kullanmak için Growser Hesabınıza kaydedin</translation>
 <translation id="7044272971260038324">Yinelenen yer işaretlerini temizlemek için yer işaretlerini Growser Hesabınıza kaydedin</translation>
 <translation id="5106710135524113413">Oturumunuz açıkken Growser Hesabınızda kayıtlı yer işaretleri, uzantılar ve diğer öğeleri tüm cihazlarınızda kullanabilirsiniz</translation>
 <translation id="458475640392126897">Oturumunuz açıkken Growser Hesabınızda temalar, ayarlar ve diğer öğeleri tüm cihazlarınızda kullanabilirsiniz.</translation>
-<translation id="8780123805589053431">Growser'dan resim açıklamaları al</translation>
-<translation id="8076549662907665888">Bir resmin işe yarar bir açıklaması yoksa, Growser sizin için bir açıklama sağlamaya çalışır. Açıklama oluşturmak için resimler Growser'a gönderilir.</translation>
-<translation id="5216674789212441076">Canlı altyazıları otomatik olarak çevirir. Altyazılar, çeviri için Growser'a gönderilir.</translation>
+<translation id="8780123805589053431">Google'dan resim açıklamaları al</translation>
+<translation id="8076549662907665888">Bir resmin işe yarar bir açıklaması yoksa, Growser sizin için bir açıklama sağlamaya çalışır. Açıklama oluşturmak için resimler Google'a gönderilir.</translation>
+<translation id="5216674789212441076">Canlı altyazıları otomatik olarak çevirir. Altyazılar, çeviri için Google'a gönderilir.</translation>
 <translation id="2955575198481587842">Growser Renkleri</translation>
 <translation id="5000497292978544380">Growser Arama AI Modu</translation>
 <translation id="377490226065453836">Growser Panelleri</translation>
-<translation id="2955048943983973430">İlgili Growser hizmetleri</translation>
+<translation id="2955048943983973430">İlgili Google hizmetleri</translation>
 <translation id="4140668600752387693">Growser Hesabınızda oturum açtığınızda bu özellik devreye girer.</translation>
-<translation id="4182182457914031017">Size özel öneriler sunulabilmesi ve bu özelliğin iyileştirilmesi için ziyaret ettiğiniz sitenin URL'si ve sayfanın tüm içeriği Growser ile paylaşılır</translation>
+<translation id="4182182457914031017">Size özel öneriler sunulabilmesi ve bu özelliğin iyileştirilmesi için ziyaret ettiğiniz sitenin URL'si ve sayfanın tüm içeriği Google ile paylaşılır</translation>
 <translation id="7501338159181931945">Bu geçiş anahtarları bu bilgisayarda Windows Hello'ya kaydedilir. Growser Hesabınıza kaydedilmezler.</translation>
 <translation id="1921051356055149189">Growser Hesabı'nda düzenle</translation>
 <translation id="4498223799912841817">Growser'dan kaldır</translation>
@@ -11906,29 +11906,29 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="5680951041809780964">Tarama verilerini senkronize edilmiş tüm cihazlarınızdan ve Growser Hesabınızdan silmek için <ph name="BEGIN_LINK"/>oturum açın<ph name="END_LINK"/>.</translation>
 <translation id="908980466794178222"><ph name="BEGIN_LINK_SEARCH"/>Arama geçmişi<ph name="END_LINK_SEARCH"/> ve <ph name="BEGIN_LINK_GOOGLE"/>diğer etkinlik biçimleri<ph name="END_LINK_GOOGLE"/>, oturum açtığınızda Growser Hesabınıza kaydedilebilir. Bunları istediğiniz zaman silebilirsiniz.</translation>
 <translation id="1024884937839269099"><ph name="BEGIN_LINK_GOOGLE"/>Diğer etkinlik biçimleri<ph name="END_LINK_GOOGLE"/>, oturum açtığınızda Growser Hesabı'nıza kaydedilebilir. Bunları istediğiniz zaman silebilirsiniz.</translation>
-<translation id="6533315466883598769">Growser Çeviri'yi kullan</translation>
-<translation id="6010651352520077187">Bu ayar açıkken Growser Çeviri, siteleri tercih ettiğiniz dile çevirmeyi önerir. Ayrıca, siteleri otomatik olarak da çevirebilir.</translation>
-<translation id="6873499199714317035">Bu ayar açıkken Growser Çeviri, siteleri ve PDF'leri tercih ettiğiniz dile çevirmeyi önerir. Ayrıca, siteleri otomatik olarak da çevirebilir.</translation>
-<translation id="5911030830365207728">Growser Çeviri</translation>
-<translation id="7458168200501453431">Growser Arama'da kullanılan yazım denetleyiciyi kullanır. Tarayıcıda yazdığınız metin Growser'a gönderilir.</translation>
-<translation id="8972513834460200407">Güvenlik duvarının, Growser sunucularından yapılan indirme işlemlerini engellemediğinden emin olmak için lütfen ağ yöneticinizle görüşün.</translation>
-<translation id="3407392651057365886">Daha fazla sayfa önceden yüklenir. Diğer siteler istediğinde sayfalar Growser sunucuları aracılığıyla önceden yüklenebilir.</translation>
-<translation id="1965578266762387357">Yazma konusunda yardım aldığınızda sayfanın URL'si, içeriği ve metniniz Growser'a gönderilir. Kişisel bilgiler (ör. tıbbi veya finansal bilgiler) girmeyin.</translation>
+<translation id="6533315466883598769">Google Çeviri'yi kullan</translation>
+<translation id="6010651352520077187">Bu ayar açıkken Google Çeviri, siteleri tercih ettiğiniz dile çevirmeyi önerir. Ayrıca, siteleri otomatik olarak da çevirebilir.</translation>
+<translation id="6873499199714317035">Bu ayar açıkken Google Çeviri, siteleri ve PDF'leri tercih ettiğiniz dile çevirmeyi önerir. Ayrıca, siteleri otomatik olarak da çevirebilir.</translation>
+<translation id="5911030830365207728">Google Çeviri</translation>
+<translation id="7458168200501453431">Google Arama'da kullanılan yazım denetleyiciyi kullanır. Tarayıcıda yazdığınız metin Google'a gönderilir.</translation>
+<translation id="8972513834460200407">Güvenlik duvarının, Google sunucularından yapılan indirme işlemlerini engellemediğinden emin olmak için lütfen ağ yöneticinizle görüşün.</translation>
+<translation id="3407392651057365886">Daha fazla sayfa önceden yüklenir. Diğer siteler istediğinde sayfalar Google sunucuları aracılığıyla önceden yüklenebilir.</translation>
+<translation id="1965578266762387357">Yazma konusunda yardım aldığınızda sayfanın URL'si, içeriği ve metniniz Google'a gönderilir. Kişisel bilgiler (ör. tıbbi veya finansal bilgiler) girmeyin.</translation>
 <translation id="3281851196103181918">Ziyaret ettiğiniz bir site, esasen bot olmadığınızı doğrulayan az miktarda bilgiyi Growser'a kaydedebilir</translation>
 <translation id="7321946347180923218">Siz sitelere göz atarken siteler de Growser'dan kontrol ederek ziyaret ettiğiniz önceki bir siteden büyük olasılıkla gerçek bir kişi olduğunuzu doğrular</translation>
 <translation id="3510488868237982080">Yapay zekanın deneyiminizi nasıl şekillendirdiği ve Growser tarafından sağlanan denetimler hakkında daha fazla bilgi edinin</translation>
-<translation id="3003253259757197230">Ziyaret ettiğiniz URL'ler, daha sonra hangi siteleri ziyaret edebileceğinizi tahmin etmek ve ziyaret ettiğiniz sayfa hakkında size ek bilgi göstermek için Growser'a gönderilir</translation>
-<translation id="69739764870135975">Growser'ı varsayılan arama motorunuz olarak da kullanıyorsanız bağlamla daha alakalı, daha iyi öneriler görürsünüz</translation>
+<translation id="3003253259757197230">Ziyaret ettiğiniz URL'ler, daha sonra hangi siteleri ziyaret edebileceğinizi tahmin etmek ve ziyaret ettiğiniz sayfa hakkında size ek bilgi göstermek için Google'a gönderilir</translation>
+<translation id="69739764870135975">Google'ı varsayılan arama motorunuz olarak da kullanıyorsanız bağlamla daha alakalı, daha iyi öneriler görürsünüz</translation>
 <translation id="8358717005361108959">Ziyaret ettiğiniz URL'ler Growser Hesabınıza kaydedilir</translation>
 <translation id="4674867347456586454">Sizi Growser uygulamalarında korumak için oturumunuz açıkken bu verileri geçici olarak Growser Hesabınıza bağlar.</translation>
-<translation id="8898822736010347272">Yeni tehditleri keşfetmeye ve web'deki herkesi korumaya yardımcı olmak için, ziyaret ettiğiniz bazı sayfaların URL'lerini, sınırlı sistem bilgilerini ve bazı sayfa içeriklerini Growser'a gönderir.</translation>
-<translation id="4255841059940367080">Tarama verilerinizin Growser'a gönderilmesi aracılığıyla tehlikeli siteler, indirmeler ve uzantılara karşı anlık, yapay zeka destekli koruma sağlar.</translation>
+<translation id="8898822736010347272">Yeni tehditleri keşfetmeye ve web'deki herkesi korumaya yardımcı olmak için, ziyaret ettiğiniz bazı sayfaların URL'lerini, sınırlı sistem bilgilerini ve bazı sayfa içeriklerini Google'a gönderir.</translation>
+<translation id="4255841059940367080">Tarama verilerinizin Google'a gönderilmesi aracılığıyla tehlikeli siteler, indirmeler ve uzantılara karşı anlık, yapay zeka destekli koruma sağlar.</translation>
 <translation id="6053586914913150093">URL'leri kontrol etmek için Güvenli Tarama'ya gönderir. Ayrıca yeni tehditlerin keşfedilmesine yardımcı olmak için sayfalar, indirmeler, uzantı etkinliği ve sistem bilgilerinden küçük bir örnek gönderir. Sizi Growser uygulamalarında korumak için oturumunuz açıkken bu verileri geçici olarak Growser Hesabınıza bağlar.</translation>
-<translation id="777637629667389858">Oturum açtığınızda Growser hizmetlerinde korunmanızı sağlar.</translation>
+<translation id="777637629667389858">Oturum açtığınızda Google hizmetlerinde korunmanızı sağlar.</translation>
 <translation id="4492544972585416410">Oturum açtığınızda bu veriler, Growser hizmetlerinde korunmanızı sağlamak için Growser Hesabınıza bağlanır. Örneğin, bir güvenlik olayından sonra Gmail'deki koruma artırılır.</translation>
-<translation id="6550891580932862748">Sizi tehlikeli web siteleri, indirmeler ve uzantılara karşı korumaz. Diğer Growser ürünlerindeki Güvenli Tarama ayarlarınız etkilenmez.</translation>
-<translation id="1153636665119721804">Growser Gelişmiş Koruma Programı</translation>
-<translation id="8678192320753081984">Hedeflenmiş saldırı riskiyle karşı karşıya olan kullanıcılar için Growser'ın en güçlü hesap güvenliğini sağlar</translation>
+<translation id="6550891580932862748">Sizi tehlikeli web siteleri, indirmeler ve uzantılara karşı korumaz. Diğer Google ürünlerindeki Güvenli Tarama ayarlarınız etkilenmez.</translation>
+<translation id="1153636665119721804">Google Gelişmiş Koruma Programı</translation>
+<translation id="8678192320753081984">Hedeflenmiş saldırı riskiyle karşı karşıya olan kullanıcılar için Google'ın en güçlü hesap güvenliğini sağlar</translation>
 <translation id="7803714812705886512">Growser, tehditleri algılamak için daha az veri (ör. URL'lerin bir kısmı, indirme bilgileri) kullanır</translation>
 <translation id="8602867356511778172">Growser, tehditleri daha hızlı ve daha doğru bir şekilde algılamak için daha fazla veri (ör. URL'ler, sayfa içeriği örnekleri, sistem bilgileri) kullanır</translation>
 <translation id="2547602044908040111">Aktivist, gazeteci, tanınmış kişi, seçim görevlisi veya benzersiz şekilde yüksek riskli bir görev ya da role sahipseniz Growser'ın <ph name="BEGIN_LINK"/>Gelişmiş Koruma Programı<ph name="END_LINK"/>'na kaydolabilirsiniz.</translation>
@@ -11939,51 +11939,51 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="3172166850967951827">Bazı uzantılar Growser'a arama motoru ekleyebilir</translation>
 <translation id="5433098395236481485">PDF dosyalarını Growser'da otomatik olarak açmak yerine indir</translation>
 <translation id="4297918578409923363">Sitelerin ne zaman ses çalacağını Growser'un seçmesine izin verin (önerilir)</translation>
-<translation id="3721119614952978349">Siz ve Growser</translation>
-<translation id="5900302528761731119">Growser Profil fotoğrafı</translation>
-<translation id="2928030851119977280">Seçim kaydedildi. Seçiminiz diğer Growser hizmetlerinde oturum açtığınızda geçerli olur.</translation>
+<translation id="3721119614952978349">Siz ve Google</translation>
+<translation id="5900302528761731119">Google Profil fotoğrafı</translation>
+<translation id="2928030851119977280">Seçim kaydedildi. Seçiminiz diğer Google hizmetlerinde oturum açtığınızda geçerli olur.</translation>
 <translation id="1818532843473612004">Growser Hesabınızda</translation>
 <translation id="8511856004631476285">Bu ayar açıldığında veriler Growser Hesabınıza kaydedilir ve tüm cihazlarınızda kullanılabilir. Devre dışı bırakıldığında veriler yalnızca bu cihaza kaydedilir.</translation>
-<translation id="7846296061357476882">Growser hizmetleri</translation>
+<translation id="7846296061357476882">Google hizmetleri</translation>
 <translation id="8032692752324456430">Bu işlem Growser hesaplarınızın oturumunu kapatacak. Yer işaretleriniz, şifreleriniz ve diğer içerikler artık senkronize edilmeyecek.</translation>
 <translation id="3142647462186639376">Senkronize edilen verileri kendi <ph name="BEGIN_LINK"/>senkronizasyon parolanızla<ph name="END_LINK"/> şifreleyin. Google Pay'deki ödeme yöntemleri ve adresler şifrelenmez. Growser'daki tarama geçmişi senkronize edilmez.</translation>
-<translation id="63566973648609420">Yalnızca parolanızı bilen biri, şifrelenmiş verilerinizi okuyabilir. Parola Growser'a gönderilmez veya Growser tarafından saklanmaz. Parolanızı unutursanız veya bu ayarı değiştirmek isterseniz <ph name="BEGIN_LINK"/>senkronizasyonu sıfırlamanız<ph name="END_LINK"/> gerekir.</translation>
-<translation id="7186568385131859684">Tarama geçmişinizin Growser hizmetlerinde diğer verilerinizle nasıl kullanıldığını kontrol edin</translation>
-<translation id="5728072125198221967">Bağlı Growser hizmetleri</translation>
+<translation id="63566973648609420">Yalnızca parolanızı bilen biri, şifrelenmiş verilerinizi okuyabilir. Parola Google'a gönderilmez veya Google tarafından saklanmaz. Parolanızı unutursanız veya bu ayarı değiştirmek isterseniz <ph name="BEGIN_LINK"/>senkronizasyonu sıfırlamanız<ph name="END_LINK"/> gerekir.</translation>
+<translation id="7186568385131859684">Tarama geçmişinizin Google hizmetlerinde diğer verilerinizle nasıl kullanıldığını kontrol edin</translation>
+<translation id="5728072125198221967">Bağlı Google hizmetleri</translation>
 <translation id="3848443004871354246">Growser Hesabı</translation>
 <translation id="3293574207873361017">Growser Hesabınızı yönetin</translation>
 <translation id="6901130673208235020">Tarama geçmişinde arama yaptığınızda geçmiş aramalarınız, en iyi eşleşmelerin sayfa içeriği ve üretilen model çıktıları Growser'a gönderilir</translation>
 <translation id="3178434360326457238">Göz attığınız sitelerin sayfa içerikleri şifrelenerek cihazınıza kaydedilir. Bu durum Growser'un performansını etkileyebilir</translation>
-<translation id="8622145666696249878">Growser Arama AI Modu ve bağlı uygulamalar</translation>
+<translation id="8622145666696249878">Google Arama AI Modu ve bağlı uygulamalar</translation>
 <translation id="2760679829473121490">Growser özellikleri ve ipuçları hakkında sistem bildirimlerini göster</translation>
 <translation id="6713316345564743478">Sızdırılmış şifre olup olmadığını kontrol etmek için Growser Hesabınızda oturum açın</translation>
-<translation id="1342886103232377846">Sızdırılmış şifre olup olmadığını kontrol etmek için Growser Şifre Yöneticisi'ne gidin</translation>
-<translation id="6766488013065406604">Growser Şifre Yöneticisi'ne gidin</translation>
+<translation id="1342886103232377846">Sızdırılmış şifre olup olmadığını kontrol etmek için Google Şifre Yöneticisi'ne gidin</translation>
+<translation id="6766488013065406604">Google Şifre Yöneticisi'ne gidin</translation>
 <translation id="5408271390996168857">Growser'un en güçlü güvenlik avantajına sahipsiniz</translation>
 <translation id="2888959493235069176">Growser'da yapay zeka</translation>
-<translation id="5058786435107472268">Growser'a gönderilen veriler, Growser yapay zeka teknolojisinin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir.</translation>
-<translation id="4928488083257788101">Growser'a gönderilen veriler bu özelliğin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir.</translation>
-<translation id="6690687289858134062">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Growser Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir.</translation>
-<translation id="1377438103060664754">Growser Şifre Yöneticisi, şifrelerinizden biri veri ihlaline karışırsa şifrenin güçlü bir şifreyle değiştirilmesini isteyip istemediğinizi sorar</translation>
-<translation id="1045487161760507186">Growser Şifre Yöneticisi'ne kaydedilen şifreyi hatırlamanız gerekmez</translation>
-<translation id="2696675923413008404">Bu sitedeki içerikler (URL'si dahil) Growser'a gönderilir ve bu özelliğin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir</translation>
+<translation id="5058786435107472268">Google'a gönderilen veriler, Growser yapay zeka teknolojisinin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir.</translation>
+<translation id="4928488083257788101">Google'a gönderilen veriler bu özelliğin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir.</translation>
+<translation id="6690687289858134062">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Google Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir.</translation>
+<translation id="1377438103060664754">Google Şifre Yöneticisi, şifrelerinizden biri veri ihlaline karışırsa şifrenin güçlü bir şifreyle değiştirilmesini isteyip istemediğinizi sorar</translation>
+<translation id="1045487161760507186">Google Şifre Yöneticisi'ne kaydedilen şifreyi hatırlamanız gerekmez</translation>
+<translation id="2696675923413008404">Bu sitedeki içerikler (URL'si dahil) Google'a gönderilir ve bu özelliğin geliştirilmesi için inceleme uzmanları tarafından görüntülenebilir</translation>
 <translation id="4770046633685474652">Yapay zeka ile güçlendirilmiş Growser'u yeniden keşfedin</translation>
-<translation id="4682807230647698604">Bu özellikleri kullandığınızda ilgili veriler yapay zeka deneyimleri oluşturmak için Growser'a gönderilir.</translation>
-<translation id="9130857050314385402">Beceri kullandığınızda sekme başlıkları ve URL'ler Growser'a gönderilir</translation>
+<translation id="4682807230647698604">Bu özellikleri kullandığınızda ilgili veriler yapay zeka deneyimleri oluşturmak için Google'a gönderilir.</translation>
+<translation id="9130857050314385402">Beceri kullandığınızda sekme başlıkları ve URL'ler Google'a gönderilir</translation>
 <translation id="6889302653504319751">Beceriler Growser Hesabınıza kaydedilir</translation>
 <translation id="7247922309426191342">Growser, burada gösterilen diller için altyazı oluşturabilir ve çevirebilir</translation>
 <translation id="113229251350204705">Growser, burada gösterilen diller için altyazı oluşturabilir</translation>
-<translation id="2523184218357549926">Ziyaret ettiğiniz sayfaların URL'lerini Growser'a gönderir</translation>
+<translation id="2523184218357549926">Ziyaret ettiğiniz sayfaların URL'lerini Google'a gönderir</translation>
 <translation id="2489769822799748314">Growser'un özelliklerini ve performansını iyileştirmeye yardımcı ol</translation>
 <translation id="1236327016477620515">Kullanım istatistiklerini ve kilitlenme raporlarını Growser'a otomatik olarak gönderir</translation>
-<translation id="4847986390991794208">Growser zekası Growser'da</translation>
+<translation id="4847986390991794208">Google zekası Growser'da</translation>
 <translation id="4849857027852929587">Şifreleri kullanmak ve Growser Hesabınıza kaydetmek için kimliğinizi doğrulayın</translation>
 <translation id="4571634846305359773">Growser Hesabınızdaki şifreleri her zaman kullanabildiğinizden emin olmak için kimliğinizi doğrulayın</translation>
-<translation id="1067922213147265141">Diğer Growser hizmetleri</translation>
+<translation id="1067922213147265141">Diğer Google hizmetleri</translation>
 <translation id="5611620894475877872">Senkronize edilen şifreleri Growser Hesabınızla şifreleyin</translation>
 <translation id="2934862573358659343">Growser Hesabınızdaki şifreler için Growser'ın varsayılan şifrelemesini kullanın</translation>
-<translation id="2234876718134438132">Senkronizasyon ve Growser hizmetleri</translation>
-<translation id="90129144187791159">Bu hesap Growser ile ilişkilendirilmediğinden Growser Senkronizasyonu gibi özellikler kullanılamaz</translation>
+<translation id="2234876718134438132">Senkronizasyon ve Google hizmetleri</translation>
+<translation id="90129144187791159">Bu hesap Google ile ilişkilendirilmediğinden Growser Senkronizasyonu gibi özellikler kullanılamaz</translation>
 <translation id="8576758133946664895">Growser Root Store</translation>
 <translation id="465996245977626576">Growser Root Store, Chrome Root Program'ın sertifika yetkililerinden alınan sertifikaları
       içerir ve sürekli olarak incelenir.</translation>
@@ -11993,7 +11993,7 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="1017340475205725100">ChromeOS Growser Kullanıcı Günlükleri</translation>
 <translation id="7635904580734496104">Growser Hesabı kimliği</translation>
 <translation id="5221420127618874650">Growser Hesabıma kaydet</translation>
-<translation id="691102290537033604">Uzantı, Growser tarafından incelenmemiş kodları çalıştırabilecek. Bu işlem güvenli olmayabilir. Yalnızca sonuçlarını biliyorsanız bu seçeneği etkinleştirin.</translation>
+<translation id="691102290537033604">Uzantı, Google tarafından incelenmemiş kodları çalıştırabilecek. Bu işlem güvenli olmayabilir. Yalnızca sonuçlarını biliyorsanız bu seçeneği etkinleştirin.</translation>
 <translation id="2375391460087228850">Growser Uygulamaları</translation>
 <translation id="7370738934099833954">Uzantılar, Growser'da daha fazlasını yapmanıza yardımcı olan eklentilerdir</translation>
 <translation id="6629808816989244742">Growser'da daha fazlasını yapmanıza yardımcı olan eklentilerdir</translation>
@@ -12004,19 +12004,19 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="4185805227652169236">{COUNT,plural, =1{# kişiye bağlanılamıyor. Yakındakilerle Paylaş özelliğini bu kişilerle kullanabilmek için bu kişilerin Growser Hesaplarıyla ilişkilendirilmiş e-posta adreslerini kişilerinize ekleyin.}other{# kişiye bağlanılamıyor. Yakındakilerle Paylaş özelliğini bu kişilerle kullanabilmek için bu kişilerin Growser Hesaplarıyla ilişkilendirilmiş e-posta adreslerini kişilerinize ekleyin.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{# kişiye bağlanılamıyor. <ph name="FEATURE_NAME"/> özelliğini bu kişiyle kullanabilmek için ilgili kişinin Growser Hesabıyla ilişkilendirilmiş e-posta adresini kişilerinize ekleyin.}other{# kişiye bağlanılamıyor. <ph name="FEATURE_NAME"/> özelliğini bu kişilerle kullanabilmek için ilgili kişilerin Growser Hesaplarıyla ilişkilendirilmiş e-posta adreslerini kişilerinize ekleyin.}}</translation>
 <translation id="3115470387083988713">Ek güvenlik için, Growser Hesabınıza kaydedilmeden önce şifrelerinizi cihazınızda şifreleyebilirsiniz</translation>
-<translation id="8042331986490021244">Şifreleriniz Growser Şifre Yöneticisi'ne kaydedilmeden önce cihazınızda şifrelenir</translation>
+<translation id="8042331986490021244">Şifreleriniz Google Şifre Yöneticisi'ne kaydedilmeden önce cihazınızda şifrelenir</translation>
 <translation id="1440474484372226561">Şifreniz paylaşılamadı. İnternet bağlantınızı kontrol edin ve Growser'da oturum açtığınızdan emin olun. Daha sonra tekrar deneyin.</translation>
-<translation id="6667187897999649121">Şu anda şifreleri yalnızca aile üyelerinizle paylaşabilirsiniz. En fazla 6 üye içeren bir <ph name="BEGIN_LINK"/>aile grubu oluşturun<ph name="END_LINK"/>, Growser'daki ürün ve aboneliklerinizden daha fazla yararlanın.</translation>
-<translation id="3767835232661747729">Şu anda şifreleri yalnızca aile üyelerinizle paylaşabilirsiniz. Grubunuza katılmaları için <ph name="BEGIN_LINK"/>aile üyelerini davet edip<ph name="END_LINK"/> Growser'daki ürünlerinizden ve aboneliklerinizden daha fazla yararlanın.</translation>
-<translation id="4509277363725254222"><ph name="BEGIN_BOLD_USERNAME"/>Kullanıcı adınız<ph name="END_BOLD_USERNAME"/> ve <ph name="BEGIN_BOLD_PASSWORD"/>şifrenizin<ph name="END_BOLD_PASSWORD"/> bir kopyasını paylaştığınızda aile üyeniz Growser Şifre Yöneticisi'ni kullanarak bu bilgileri doldurabilir</translation>
-<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/>, artık Growser Şifre Yöneticisi üzerinden sizin kullanıcı adınızı ve şifrenizi kullanabilir. <ph name="WEBSITE"/> adresine gidip oturum açmasını söyleyin.</translation>
-<translation id="7191632649590906354">Aile üyeleriniz artık Growser Şifre Yöneticisi'ni kullanırken sizin kullanıcı adınızı ve şifrenizi kullanabilir. <ph name="WEBSITE"/> adresine giderek oturum açmasını söyleyin.</translation>
+<translation id="6667187897999649121">Şu anda şifreleri yalnızca aile üyelerinizle paylaşabilirsiniz. En fazla 6 üye içeren bir <ph name="BEGIN_LINK"/>aile grubu oluşturun<ph name="END_LINK"/>, Google'daki ürün ve aboneliklerinizden daha fazla yararlanın.</translation>
+<translation id="3767835232661747729">Şu anda şifreleri yalnızca aile üyelerinizle paylaşabilirsiniz. Grubunuza katılmaları için <ph name="BEGIN_LINK"/>aile üyelerini davet edip<ph name="END_LINK"/> Google'daki ürünlerinizden ve aboneliklerinizden daha fazla yararlanın.</translation>
+<translation id="4509277363725254222"><ph name="BEGIN_BOLD_USERNAME"/>Kullanıcı adınız<ph name="END_BOLD_USERNAME"/> ve <ph name="BEGIN_BOLD_PASSWORD"/>şifrenizin<ph name="END_BOLD_PASSWORD"/> bir kopyasını paylaştığınızda aile üyeniz Google Şifre Yöneticisi'ni kullanarak bu bilgileri doldurabilir</translation>
+<translation id="3618647122592024084"><ph name="RECIPIENT_NAME"/>, artık Google Şifre Yöneticisi üzerinden sizin kullanıcı adınızı ve şifrenizi kullanabilir. <ph name="WEBSITE"/> adresine gidip oturum açmasını söyleyin.</translation>
+<translation id="7191632649590906354">Aile üyeleriniz artık Google Şifre Yöneticisi'ni kullanırken sizin kullanıcı adınızı ve şifrenizi kullanabilir. <ph name="WEBSITE"/> adresine giderek oturum açmasını söyleyin.</translation>
 <translation id="2016576853804262709">Aile üyeniz şu anda şifre alamıyor. Bu kişiden Growser'u güncellemesini ve şifrelerini senkronize etmesini isteyin.</translation>
 <translation id="7452861405952250711"><ph name="BRAND"/>, Growser Hesabınızla oturum açtığınızda şifrelerinizi kontrol edebilir.</translation>
 <translation id="8051536782001444699">{COUNT,plural, =1{{COUNT} şifre yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanabilmek için <ph name="BEGIN_LINK"/>Growser Hesabınıza kaydedin<ph name="END_LINK"/>.}other{{COUNT} şifre yalnızca bu cihaza kaydedilir. Diğer cihazlarınızda kullanabilmek için <ph name="BEGIN_LINK"/>Growser Hesabınıza<ph name="END_LINK"/> kaydedin.}}</translation>
-<translation id="1095879482467973146">Web'de Growser Şifre Yöneticisi</translation>
+<translation id="1095879482467973146">Web'de Google Şifre Yöneticisi</translation>
 <translation id="1368798504801939187">Growser veya Android kullanmıyorken bile <ph name="BEGIN_LINK"/>passwords.google.com<ph name="END_LINK"/> adresinde oturum açarak şifrelerinizi görüntüleyebilirsiniz.</translation>
-<translation id="829923460755755423">Growser Şifre Yöneticisi için kısayol ekleyin</translation>
+<translation id="829923460755755423">Google Şifre Yöneticisi için kısayol ekleyin</translation>
 <translation id="7244677273667272006">Growser Hesabınızla şifre eklemek ve bu şifrelere tüm cihazlarınızdan erişmek için kimliğinizi doğrulayın</translation>
 <translation id="8189517459248805166"><ph name="WEBSITE"/> şifreniz hem bu cihazda hem de Growser Hesabınızda kayıtlı. Hangisini silmek istiyorsunuz?</translation>
 <translation id="9101265711096405922">Growser Hesabınızdan</translation>
@@ -12034,28 +12034,28 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="4786289993714497244">Şifre sayfalarındaki içerikler ve ilgili bilgiler Growser'a gönderilir ve gerçek kişiler tarafından incelenir. Şifreniz şifrelenir ve başkaları tarafından görülmez. <ph name="PASSWORD_CHANGE"/></translation>
 <translation id="2497768362231462367">Growser, şifrelerinizden birinin herkese açık bir veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa şifrenizi sizin için değiştirmeyi önerebilir</translation>
 <translation id="899508106612248318">Growser'un <ph name="WEBSITE"/> web sitesinin şifresini otomatik olarak değiştirmesine izin verir</translation>
-<translation id="5710383353978348431">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Growser Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir. <ph name="BEGIN_LINK"/>Otomatik şifre değişikliği hakkında daha fazla bilgi edinin<ph name="END_LINK"/>.</translation>
+<translation id="5710383353978348431">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Google Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir. <ph name="BEGIN_LINK"/>Otomatik şifre değişikliği hakkında daha fazla bilgi edinin<ph name="END_LINK"/>.</translation>
 <translation id="560743248410493208">Growser'un şifrenizi değiştirmesi için yardıma ihtiyacı var</translation>
 <translation id="4246636650471208372">Skills'i kullanmak için Growser'da Gemini'ın etkin olduğu bir Growser Hesabı ile oturum açın</translation>
 <translation id="8111843310458688756">Beceriler özelliği şu anda devre dışı. Başlamak için Growser ayarlarınızı güncelleyin.</translation>
 <translation id="118870493070173224">Becerileriniz şu Growser Hesabınıza kaydedilir:</translation>
-<translation id="3176984568033229317">Growser Arama'yı Edge'e taşıyın</translation>
-<translation id="3166256634240273583">Growser Arama'yı doğrudan tarayıcınızın adres çubuğundan ve yeni bir sekme açtığınızda kullanın.</translation>
-<translation id="76131528886466333">Microsoft Edge için Growser Arama uzantısını yükleyin</translation>
-<translation id="8323744572398547859">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="7907312522152480478">Diğer cihazlarınızdaki sekmeleri görmek için kimliğinizi doğrulayıp geçmişinizi ve sekmelerinizi senkronize edin. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="2259337945538989999">Diğer cihazlarınızdaki sekmelerinize ulaşmak için kimliğinizi doğrulayın. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="3240718227457961717">Diğer cihazlarınızdaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="ACCOUNT_EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="2246549592927364792">Growser'dan resim açıklamaları alınsın mı?</translation>
+<translation id="3176984568033229317">Google Arama'yı Edge'e taşıyın</translation>
+<translation id="3166256634240273583">Google Arama'yı doğrudan tarayıcınızın adres çubuğundan ve yeni bir sekme açtığınızda kullanın.</translation>
+<translation id="76131528886466333">Microsoft Edge için Google Arama uzantısını yükleyin</translation>
+<translation id="8323744572398547859">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="7907312522152480478">Diğer cihazlarınızdaki sekmeleri görmek için kimliğinizi doğrulayıp geçmişinizi ve sekmelerinizi senkronize edin. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="2259337945538989999">Diğer cihazlarınızdaki sekmelerinize ulaşmak için kimliğinizi doğrulayın. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3240718227457961717">Diğer cihazlarınızdaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="ACCOUNT_EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman Ayarlar'dan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="2246549592927364792">Google'dan resim açıklamaları alınsın mı?</translation>
 <translation id="6842321291404176019">&amp;Growser Hesabınızı Yönetin</translation>
-<translation id="7782102568078991263">Growser'dan başka öneri yok</translation>
+<translation id="7782102568078991263">Google'dan başka öneri yok</translation>
 <translation id="1125610294554423504">Growser &amp;Labs...</translation>
 <translation id="3592763781862723495">Growser'un Hizmet Şartları 31 Mart'ta değişiyor</translation>
 <translation id="4863113847665206034">Growser Enterprise sürüm notları</translation>
 <translation id="8880009256105053174">Bu sayfayı Growser'da a&amp;ra...</translation>
 <translation id="8643443571868262066"><ph name="FILE_NAME"/> tehlikeli olabilir. Dosya taranmak üzere Growser Gelişmiş Koruma'ya gönderilsin mi?</translation>
-<translation id="9112786533191410418"><ph name="FILE_NAME"/> tehlikeli olabilir. Taranmak üzere Growser'a gönderilsin mi?</translation>
-<translation id="5261799091118902550">Bu dosya virüs veya kötü amaçlı yazılım olabilir. Güvenli olup olmadığını kontrol etmek için Growser'a gönderebilirsiniz.</translation>
+<translation id="9112786533191410418"><ph name="FILE_NAME"/> tehlikeli olabilir. Taranmak üzere Google'a gönderilsin mi?</translation>
+<translation id="5261799091118902550">Bu dosya virüs veya kötü amaçlı yazılım olabilir. Güvenli olup olmadığını kontrol etmek için Google'a gönderebilirsiniz.</translation>
 <translation id="6427068192186142792">Growser az önce tehlikeli bir dosyanın indirilmesini engelledi. Gelişmiş koruma ile daha güçlü güvenlikten yararlanın.</translation>
 <translation id="3601817089411059195"><ph name="FILENAME"/> tehlikeli olabilir. Growser'un doğrulamasını istiyorsanız bir şifre ekleyebilir veya dosyayı doğrudan indirebilirsiniz.</translation>
 <translation id="8558379661202483425">Growser Uygulamaları &gt; <ph name="APP_NAME"/></translation>
@@ -12069,36 +12069,36 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="3841738495771204227">Bilgisayarınızdaki başka bir program, Growser'un çalışma şeklini değiştirebilecek bir uygulama ekledi.</translation>
 <translation id="7126263064588272381">Bilgisayarınızdaki başka bir program, Growser'un çalışma şeklini değiştirebilecek bir uzantı ekledi.</translation>
 <translation id="4172864922628327657">Bilgisayarınızdaki başka bir program, Growser'un çalışma şeklini değiştirebilecek bir tema ekledi.</translation>
-<translation id="3105796011181310544">Growser’a geri dönmek ister misiniz?</translation>
-<translation id="4837128290434901661">Growser Arama’ya geri dönmek ister misiniz?</translation>
+<translation id="3105796011181310544">Google’a geri dönmek ister misiniz?</translation>
+<translation id="4837128290434901661">Google Arama’ya geri dönmek ister misiniz?</translation>
 <translation id="3943902841682071">Growser Uygulamalarının eski sürümleri Aralık 2022'den sonra Windows cihazlarda açılmayacaktır. Yeni sürüme güncellemek veya bu uygulamayı kaldırmak için yöneticinizle iletişime geçin.</translation>
 <translation id="8819011161186914037">Growser uygulamaları, progresif web uygulamalarına (pwa) taşınıyor. Bu Growser uygulaması, kuruluşunuz tarafından tarayıcınıza yüklenmiş. Uygulamalar listesinden progresif web uygulamasını (pwa) açmak için öncelikle yöneticinizle iletişime geçip Growser uygulamasını kaldırmasını isteyin. Dilerseniz <ph name="EXTENSION_NAME"/> uzantısını web'de açmak için <ph name="EXTENSION_LAUNCH_URL"/> adresini ziyaret edebilirsiniz.</translation>
 <translation id="646124512503317592">Growser Uygulamalarının eski sürümleri Aralık 2022'den sonra Windows cihazlarda açılmayacaktır. Yeni bir sürümün olup olmadığını kontrol edebilirsiniz.</translation>
 <translation id="933653713937577409">Desteklenmeyen Growser uygulamaları hakkında daha fazla bilgi edinin</translation>
-<translation id="4092709865241032354">Growser Şifre Yöneticisi'nin oturum açma bilgilerinizi kaydetmesini sağlamak için bu sitedeki kullanıcı adınızı ekleyin</translation>
+<translation id="4092709865241032354">Google Şifre Yöneticisi'nin oturum açma bilgilerinizi kaydetmesini sağlamak için bu sitedeki kullanıcı adınızı ekleyin</translation>
 <translation id="1050292285963299821">Growser Hesabınızdaki şifreleri kullanmaya devam edin</translation>
 <translation id="623821062113722442">Şifreleri Growser Hesabınıza kaydetmeye devam edin</translation>
 <translation id="4769005558293498755">Şifreler Growser Hesabınıza kaydedildiğinden bunları herhangi bir cihazda kullanabilirsiniz</translation>
-<translation id="6247557882553405851">Growser Şifre Yöneticisi</translation>
+<translation id="6247557882553405851">Google Şifre Yöneticisi</translation>
 <translation id="5902333873367271103">Growser Hesabınızla tüm cihazlarda kullanmak için kimliğinizi doğrulayın</translation>
-<translation id="6520087076882753524">Growser Şifre Yöneticisi'nde kayıtlı şifreleri görüntüleyebilir ve yönetebilirsiniz</translation>
-<translation id="5181172023548002891"><ph name="ACCOUNT"/> için Growser Şifre Yöneticisi'ne</translation>
-<translation id="7668423670802040666"><ph name="ACCOUNT"/> için Growser Şifre Yöneticisi'nde</translation>
+<translation id="6520087076882753524">Google Şifre Yöneticisi'nde kayıtlı şifreleri görüntüleyebilir ve yönetebilirsiniz</translation>
+<translation id="5181172023548002891"><ph name="ACCOUNT"/> için Google Şifre Yöneticisi'ne</translation>
+<translation id="7668423670802040666"><ph name="ACCOUNT"/> için Google Şifre Yöneticisi'nde</translation>
 <translation id="6364173777171379284">Şifrelerinizi Growser Hesabınızda güvenle kaydederek bir daha hiç yazmak zorunda kalmayın</translation>
 <translation id="8035640035083640426">Growser Hesabınıza her giriş yaptığınızda şifrelerinize erişin</translation>
 <translation id="9010330063886818303">Şifreleri Growser Hesabınıza kaydetmek için oturum açın ve senkronizasyonu etkinleştirin.</translation>
 <translation id="2618542259010630366">Şifreleri Growser Hesabınıza kaydetmek için senkronizasyonu açın.</translation>
 <translation id="6307677019050188653">Growser, komut satırı dosyasından flag'leri yüklüyor. Kararlılık ve güvenlik etkilenebilir.</translation>
 <translation id="7602868996817972616">Growser'a bu sayfa hakkında soru sor</translation>
-<translation id="7084095352418993433">Growser'a bu sayfa hakkında soru sorun: <ph name="PAGE_TITLE"/></translation>
-<translation id="5563234215388768762">Growser'da arayın veya URL'yi yazın</translation>
+<translation id="7084095352418993433">Google'a bu sayfa hakkında soru sorun: <ph name="PAGE_TITLE"/></translation>
+<translation id="5563234215388768762">Google'da arayın veya URL'yi yazın</translation>
 <translation id="4097560579602855702">Growser’da Ara</translation>
-<translation id="6621282332208609777">Growser'a sorun veya URL'yi yazın</translation>
+<translation id="6621282332208609777">Google'a sorun veya URL'yi yazın</translation>
 <translation id="835927394551949760">Growser'a Sor</translation>
 <translation id="2856216380429599274">Growser Varsayılanı</translation>
 <translation id="4334778460914339013">Tema, varsayılan Growser temasına güncellendi</translation>
-<translation id="2983311431122838216">Growser Arama'da AI Modu'na sorun</translation>
-<translation id="6998036632333022623">Sekmeler Growser ile paylaşılıyor</translation>
+<translation id="2983311431122838216">Google Arama'da AI Modu'na sorun</translation>
+<translation id="6998036632333022623">Sekmeler Google ile paylaşılıyor</translation>
 <translation id="1957188536718247425">Growser'a önceki sekme hakkında soru sor</translation>
 <translation id="964903383988132751">Growser'a önceki sekme hakkında soru sor: <ph name="TAB_TITLE"/></translation>
 <translation id="1168799042879144934">Growser'a önceki sayfa hakkında soru sor</translation>
@@ -12115,24 +12115,24 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Ayarları kart menüsünden yönetebilir veya Growser'u Özelleştir bölümünden daha fazla seçeneğe erişebilirsiniz.</translation>
-<translation id="7812170317334653156">Growser Takvim gizlendi</translation>
-<translation id="6913051485529944333">Bu sayfada bir daha Growser Takvim'i görmeyeceksiniz</translation>
-<translation id="6696214841962677136">Takviminiz, Growser Takvim'de bir sonraki etkinliğinize kolayca gitmenize yardımcı olmak için gösteriliyor.
+<translation id="7812170317334653156">Google Takvim gizlendi</translation>
+<translation id="6913051485529944333">Bu sayfada bir daha Google Takvim'i görmeyeceksiniz</translation>
+<translation id="6696214841962677136">Takviminiz, Google Takvim'de bir sonraki etkinliğinize kolayca gitmenize yardımcı olmak için gösteriliyor.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Ayarları kart menüsünden yönetebilir veya Growser'u Özelleştir bölümünden daha fazla seçeneğe erişebilirsiniz.</translation>
-<translation id="2845276301195220700">Growser Takvim için diğer işlemler</translation>
-<translation id="1885089541024391265">Growser Takvim</translation>
-<translation id="1296410481664942178">Growser Takvim'i gösterme</translation>
+<translation id="2845276301195220700">Google Takvim için diğer işlemler</translation>
+<translation id="1885089541024391265">Google Takvim</translation>
+<translation id="1296410481664942178">Google Takvim'i gösterme</translation>
 <translation id="4880295985240000243">Takviminiz, Outlook Takvim'de bir sonraki etkinliğinize kolayca gitmenize yardımcı olmak için gösteriliyor.
        <ph name="BREAK"/>
         <ph name="BREAK"/>
         Ayarları kart menüsünden yönetebilir veya Growser'u Özelleştir bölümünden daha fazla seçeneğe erişebilirsiniz.</translation>
-<translation id="6474021817475285003">Growser Takvim'de daha fazlasını görün</translation>
-<translation id="9066394310994446814">Bunu, daha önce Growser hizmetlerini kullandığınız için görüyorsunuz. Verilerinizi <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/> adresinde görebilir, silebilir ve değiştirebilirsiniz.
+<translation id="6474021817475285003">Google Takvim'de daha fazlasını görün</translation>
+<translation id="9066394310994446814">Bunu, daha önce Google hizmetlerini kullandığınız için görüyorsunuz. Verilerinizi <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/> adresinde görebilir, silebilir ve değiştirebilirsiniz.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Growser'ın hangi verileri neden topladığıyla ilgili bilgi edinmek için <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> sayfasına bakın.</translation>
+        Google'ın hangi verileri neden topladığıyla ilgili bilgi edinmek için <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> sayfasına bakın.</translation>
 <translation id="5730739935948075356">En son etkinliğinize kolayca geri dönmenize yardımcı olması için ziyaret ettiğiniz sayfaları ve önerilen aramaları görüyorsunuz.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12158,10 +12158,10 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="2360792123962658445">Sayfa özetini, ilgili aramaları ve bu sayfa hakkındaki diğer faydalı bilgileri almak için araç çubuğunda Growser Arama yan panel düğmesini seçin</translation>
 <translation id="6868193750403948178">Growser'u özelleştir</translation>
 <translation id="5009064339929592579">Growser Hesabınızdaki bir klasöre kaydedilsin mi?</translation>
-<translation id="7400528739136719497">Bazı Growser sesleri şu anda kullanılamayabilir</translation>
+<translation id="7400528739136719497">Bazı Google sesleri şu anda kullanılamayabilir</translation>
 <translation id="4857677595331912231">Geçerli sekmenizin içeriği ve URL'si, size daha alakalı yanıtlar vermek için Growser ile paylaşılır. Göz atarken sekme ekleyebilir veya kaldırabilirsiniz.</translation>
 <translation id="5639212636098910819">Growser'da Kal</translation>
-<translation id="3252169590975855820">Growser Şifre Yöneticisi'nden erişebilirsiniz</translation>
+<translation id="3252169590975855820">Google Şifre Yöneticisi'nden erişebilirsiniz</translation>
 <translation id="3843323136102787632">Bu QR koduyla Growser'u indirin ve Growser Hesabınızda oturum açın.</translation>
 <translation id="9136966630767081659">Growser ipucu</translation>
 <translation id="5743876629139760900">Uzantılar, Growser'a ekleyip düzenli kalmanıza, görevleri basitleştirmenize ve tarama deneyiminizi özelleştirmenize yardımcı olabilecek eklentilerdir</translation>
@@ -12173,25 +12173,25 @@ Atamayı kaldırmak için atanmış bir anahtara veya tuşa basın.</translation
 <translation id="1616505795285943236">Bu Growser profili için Gelişmiş Güvenli Tarama da etkinleştirilsin mi?</translation>
 <translation id="6595408197871512625">{COUNT,plural, =1{Sızdırılmış şifre değiştirildi.
 
-Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreyi hemen kontrol etmenizi öneriyor.}other{Sızdırılmış şifre değiştirildi.
+Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreyi hemen kontrol etmenizi öneriyor.}other{Sızdırılmış şifre değiştirildi.
 
-Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri hemen kontrol etmenizi öneriyor.}}</translation>
+Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri hemen kontrol etmenizi öneriyor.}}</translation>
 <translation id="3023028874856327238">Bu şifreyi Growser Hesabınızda veya yalnızca bu cihazda kaydedebilirsiniz</translation>
-<translation id="6662394424395160792">Growser Şifre Yöneticisi'ni kullanarak tüm cihazlarınızdan sitelerde daha hızlı oturum açın</translation>
-<translation id="5195408296304472010">Güçlü şifreleri Growser Şifre Yöneticisi'ne kaydetmek için Growser'da oturum açın</translation>
-<translation id="4069802351872017480">Growser'da oturumunuz açıkken Growser Şifre Yöneticisi ile şifreleri kaydedebilirsiniz</translation>
-<translation id="5530977410273748884">Şifrenizi Growser Şifre Yöneticisi'ne kaydetmek için anahtarı tıklayın</translation>
-<translation id="2743378970365831481">Şifrenizi Growser Şifre Yöneticisi'ne kaydetmek için Konum Çubuğu'ndaki Şifre Yöneticisi simgesini tıklayın</translation>
-<translation id="3635353578505343390">Growser'a geri bildirim gönder</translation>
-<translation id="3192586965067888278">Sorunu ayrıntılı bir şekilde açıklayın. Uzman incelemesi için Growser'a gönderilen geri bildirimler, Growser ürün ve hizmetlerinin iyileştirilmesi ya da geliştirilmesi için kullanılabilir.</translation>
-<translation id="6333064448949140209">Dosya, hata ayıklama amacıyla Growser'a gönderilecektir</translation>
-<translation id="93343527085570547">Yasal nedenlerle içerik değişikliği talebinde bulunmak için <ph name="BEGIN_LINK1"/>Yasal Yardım sayfasına<ph name="END_LINK1"/> gidin. Bazı hesap ve sistem bilgileri Growser'a gönderilebilir. Bize verdiğiniz bilgileri, <ph name="BEGIN_LINK2"/>Gizlilik Politikası<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>Hizmet Şartları<ph name="END_LINK3"/>'na tabi olarak hizmetlerimizi iyileştirmek ve teknik sorunları gidermek için kullanırız.</translation>
+<translation id="6662394424395160792">Google Şifre Yöneticisi'ni kullanarak tüm cihazlarınızdan sitelerde daha hızlı oturum açın</translation>
+<translation id="5195408296304472010">Güçlü şifreleri Google Şifre Yöneticisi'ne kaydetmek için Growser'da oturum açın</translation>
+<translation id="4069802351872017480">Growser'da oturumunuz açıkken Google Şifre Yöneticisi ile şifreleri kaydedebilirsiniz</translation>
+<translation id="5530977410273748884">Şifrenizi Google Şifre Yöneticisi'ne kaydetmek için anahtarı tıklayın</translation>
+<translation id="2743378970365831481">Şifrenizi Google Şifre Yöneticisi'ne kaydetmek için Konum Çubuğu'ndaki Şifre Yöneticisi simgesini tıklayın</translation>
+<translation id="3635353578505343390">Google'a geri bildirim gönder</translation>
+<translation id="3192586965067888278">Sorunu ayrıntılı bir şekilde açıklayın. Uzman incelemesi için Google'a gönderilen geri bildirimler, Google ürün ve hizmetlerinin iyileştirilmesi ya da geliştirilmesi için kullanılabilir.</translation>
+<translation id="6333064448949140209">Dosya, hata ayıklama amacıyla Google'a gönderilecektir</translation>
+<translation id="93343527085570547">Yasal nedenlerle içerik değişikliği talebinde bulunmak için <ph name="BEGIN_LINK1"/>Yasal Yardım sayfasına<ph name="END_LINK1"/> gidin. Bazı hesap ve sistem bilgileri Google'a gönderilebilir. Bize verdiğiniz bilgileri, <ph name="BEGIN_LINK2"/>Gizlilik Politikası<ph name="END_LINK2"/> ve <ph name="BEGIN_LINK3"/>Hizmet Şartları<ph name="END_LINK3"/>'na tabi olarak hizmetlerimizi iyileştirmek ve teknik sorunları gidermek için kullanırız.</translation>
 <translation id="6877405010867703324">Seçilen veriler Growser'dan ve senkronize edilen cihazlardan kaldırıldı. <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> adresinde, diğer Growser hizmetlerinden yapılan aramalar ve etkinlikler gibi Growser Hesabınızla ilişkili başka biçimlerde tarama geçmişi bulunabilir.</translation>
 <translation id="967965329294419603">Growser verileri silindi</translation>
 <translation id="1597736167243418494">(Growser hata sayfaları)</translation>
 <translation id="3372478764182952159">bu Growser Hesabı ile Growser'da</translation>
-<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>), <ph name="GROUP_NAME"/> sekme grubuna erişimi anında kaybeder ve artık Growser hizmetlerinde sizinle etkileşim kuramaz.</translation>
-<translation id="1917766536967060661">"<ph name="GROUP_NAME"/>" sekme grubuna erişiminizi anında kaybedersiniz ve <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) artık Growser hizmetlerinde sizinle etkileşim kuramaz.</translation>
+<translation id="2577981599306533385"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>), <ph name="GROUP_NAME"/> sekme grubuna erişimi anında kaybeder ve artık Google hizmetlerinde sizinle etkileşim kuramaz.</translation>
+<translation id="1917766536967060661">"<ph name="GROUP_NAME"/>" sekme grubuna erişiminizi anında kaybedersiniz ve <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) artık Google hizmetlerinde sizinle etkileşim kuramaz.</translation>
 <translation id="2417535973197532627">Sekmeleri paylaşmak ve diğer kullanıcılarla ortak çalışma yapmak için Growser'da oturum açıp geçmişinizi ve sekmelerinizi senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz.</translation>
 <translation id="64301400193488735">Sekme gruplarını paylaşmak veya bunlara katılmak için Growser'da oturum açabilmeniz gerekir</translation>
 <translation id="8040715633918382311">Kuruluşunuz, Growser Hesabınıza kaydetme işlemini kısıtladığında sekme gruplarını paylaşamaz veya bunlara katılamazsınız</translation>
@@ -12212,34 +12212,34 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="3128296144259620504">Growser otomatik test yazılımı tarafından kontrol ediliyor</translation>
 <translation id="5308456967320989709">Growser for Testing <ph name="BROWSER_VERSION"/> sürümü, yalnızca otomatik test amaçlıdır. Normal tarama için Growser'un otomatik olarak güncellenen standart bir sürümünü kullanın.</translation>
 <translation id="7655407181412188363">Growser'u indir</translation>
-<translation id="5902400038326841449">Growser Şifre Yöneticisi devre dışı</translation>
-<translation id="6564343790052433242"><ph name="APP_NAME"/> için geçiş anahtarı oluşturmak istiyorsanız Growser Şifre Yöneticisi'nin etkin olması gerekir</translation>
+<translation id="5902400038326841449">Google Şifre Yöneticisi devre dışı</translation>
+<translation id="6564343790052433242"><ph name="APP_NAME"/> için geçiş anahtarı oluşturmak istiyorsanız Google Şifre Yöneticisi'nin etkin olması gerekir</translation>
 <translation id="1312107444925145416">Growser profiliniz</translation>
-<translation id="5186788525428341874">Cihazlarınızda daha hızlı oturum açmak için bu geçiş anahtarını kullanabilirsiniz. <ph name="ACCOUNT_NAME"/> için Growser Şifre Yöneticisi'ne kaydedilir.</translation>
-<translation id="2204168219363024184">Bu geçiş anahtarını Growser Şifre Yöneticisi ile oluşturmak için kimliğinizi doğrulayın</translation>
-<translation id="6331857227627979149">Bu geçiş anahtarı, <ph name="ACCOUNT_NAME"/> için Growser Şifre Yöneticisi'ne kaydedilecek. Bunu yalnızca bir kez yapmanız gerekir.</translation>
-<translation id="7484943269191249363">Growser Şifre Yöneticisi'ne kaydedilen tüm geçiş anahtarlarınızı bu cihazda kullanabilirsiniz. Bunu yalnızca bir kez yapmanız gerekir.</translation>
-<translation id="8189257540098107776">Growser Şifre Yöneticisi'ne erişilemiyor</translation>
-<translation id="4540409690203718935">Growser Şifre Yöneticisi'ne erişilemiyor. Birkaç dakika içinde tekrar deneyin.</translation>
+<translation id="5186788525428341874">Cihazlarınızda daha hızlı oturum açmak için bu geçiş anahtarını kullanabilirsiniz. <ph name="ACCOUNT_NAME"/> için Google Şifre Yöneticisi'ne kaydedilir.</translation>
+<translation id="2204168219363024184">Bu geçiş anahtarını Google Şifre Yöneticisi ile oluşturmak için kimliğinizi doğrulayın</translation>
+<translation id="6331857227627979149">Bu geçiş anahtarı, <ph name="ACCOUNT_NAME"/> için Google Şifre Yöneticisi'ne kaydedilecek. Bunu yalnızca bir kez yapmanız gerekir.</translation>
+<translation id="7484943269191249363">Google Şifre Yöneticisi'ne kaydedilen tüm geçiş anahtarlarınızı bu cihazda kullanabilirsiniz. Bunu yalnızca bir kez yapmanız gerekir.</translation>
+<translation id="8189257540098107776">Google Şifre Yöneticisi'ne erişilemiyor</translation>
+<translation id="4540409690203718935">Google Şifre Yöneticisi'ne erişilemiyor. Birkaç dakika içinde tekrar deneyin.</translation>
 <translation id="7091667403045767243">Growser Hesabınızda kayıtlı geçiş anahtarlarını kullanmak için</translation>
-<translation id="8436800506934625875">Growser Şifre Yöneticisi için alfanümerik kurtarma PIN'i oluşturun</translation>
-<translation id="6520115099532274511"><ph name="SITE"/>, kimliğinizi doğrulamak istiyor. Growser Şifre Yöneticisi için alfanümerik PIN'inizi girin</translation>
-<translation id="1011431628606634753">Growser Şifre Yöneticisi için kurtarma PIN'inizi değiştirin</translation>
-<translation id="7036550011779986598"><ph name="RP_ID"/>, hesabınız için geçiş anahtarı oluşturdu. Geçiş anahtarlarını kullanarak hem daha hızlı hem de güvenle oturum açabilirsiniz. Geçiş anahtarınız, <ph name="USER"/> için Growser Şifre Yöneticisi'ne kaydedilir. <ph name="LEARN_MORE"/></translation>
+<translation id="8436800506934625875">Google Şifre Yöneticisi için alfanümerik kurtarma PIN'i oluşturun</translation>
+<translation id="6520115099532274511"><ph name="SITE"/>, kimliğinizi doğrulamak istiyor. Google Şifre Yöneticisi için alfanümerik PIN'inizi girin</translation>
+<translation id="1011431628606634753">Google Şifre Yöneticisi için kurtarma PIN'inizi değiştirin</translation>
+<translation id="7036550011779986598"><ph name="RP_ID"/>, hesabınız için geçiş anahtarı oluşturdu. Geçiş anahtarlarını kullanarak hem daha hızlı hem de güvenle oturum açabilirsiniz. Geçiş anahtarınız, <ph name="USER"/> için Google Şifre Yöneticisi'ne kaydedilir. <ph name="LEARN_MORE"/></translation>
 <translation id="7235174765652505791">Tehlikeli web siteleri, indirmeler ve uzantılara karşı Growser'un en güçlü güvenlik avantajına sahipsiniz.</translation>
 <translation id="8655204793400034351">Standart güvenlik korumasına sahipsiniz. Tehlikeli web siteleri, indirmeler ve uzantılara karşı daha fazla koruma elde etmek için Growser ayarlarında Gelişmiş Güvenli Tarama'yı etkinleştirin.</translation>
 <translation id="984351584831083958">Growser ayarları</translation>
 <translation id="988181568526563957">Growser’un en güçlü güvenlik özelliği sizi tehlikeli web sitelerinden, indirmelerden ve uzantılardan korumak için daha fazlasını yapar</translation>
 <translation id="5634728742770877915">Zararlı web sitelerine karşı Growser'un en güçlü güvenlik avantajına sahipsiniz</translation>
-<translation id="5760318332127300368">Ayrıca tarama verilerini (<ph name="URL"/>) sil. Bu işlem Growser.com oturumunuzu kapatabilir. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Ayrıca tarama verilerini (<ph name="URL"/>) sil. Bu işlem Google.com oturumunuzu kapatabilir. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Ebeveyninizin <ph name="APP_NAME"/> Growser uygulaması için belirlediği süre sınırına ulaştınız. Bu uygulamayı yarın <ph name="TIME_LIMIT"/> kullanabilirsiniz.</translation>
 <translation id="4941819631276629267">Growser güncellendi</translation>
-<translation id="2871029453856004998">Bu uygulama tehlikeli olabilir ve Growser tarafından engellenmiştir</translation>
+<translation id="2871029453856004998">Bu uygulama tehlikeli olabilir ve Google tarafından engellenmiştir</translation>
 <translation id="3757415281539421827">Growser, yükleme paketini doğruluyor</translation>
 <translation id="8022386078499568954">Growser bu yükleme paketini doğrulayamadı</translation>
 <translation id="5529797218715099093">Growser, PDF'leri daha iyi hale getirir</translation>
 <translation id="3908598909163357544">Growser, bu siteden gönderilen bildirimleri spam olarak işaretlemeyi durduracak</translation>
-<translation id="3519014757432845220">Bildirim içeriğini ve sitenin URL'sini Growser ile paylaşarak spam korumasını iyileştirmeye yardımcı olun. İçerik, gerçek kişiler tarafından incelenebilir.</translation>
+<translation id="3519014757432845220">Bildirim içeriğini ve sitenin URL'sini Google ile paylaşarak spam korumasını iyileştirmeye yardımcı olun. İçerik, gerçek kişiler tarafından incelenebilir.</translation>
 <translation id="8028868133304944257">Growser'dan kaydedilenler</translation>
 <translation id="9217458048141913687">Growser'u aç</translation>
 <translation id="3879869835592882268">Growser’un en güçlü güvenlik özelliklerinden faydalanın</translation>
@@ -12250,23 +12250,23 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="6953549942896871737">Growser'da aç</translation>
 <translation id="1481450969185702334">Bul ve doldur</translation>
 <translation id="8118506371121007279">Geri bildirim gönder</translation>
-<translation id="2994495699095559601">Growser, daha alakalı yanıtlar vermek için paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
+<translation id="2994495699095559601">Google, daha alakalı yanıtlar vermek için paylaşılan sekmelerin içeriğini ve URL'sini kullanır. Mevcut sekmeniz yeni sohbetlerde paylaşılır. Bu ayarı dilediğiniz zaman değiştirebilirsiniz.</translation>
 <translation id="176013700366797492"><ph name="BEGIN_LINK1"/>Veri ve gizlilik tercihlerini<ph name="END_LINK1"/> kontrol etmek veya <ph name="BEGIN_LINK2"/>ödeme yöntemlerini<ph name="END_LINK2"/> ve bağlılık kartları ile kimlikler gibi <ph name="BEGIN_LINK3"/>kartları<ph name="END_LINK3"/> yönetmek için Growser Cüzdan'ı ziyaret edin.</translation>
-<translation id="7360162988015675077">Bu isteğe nasıl yanıt vereceklerini belirlemekten Growser dahil olmak üzere ziyaret ettiğiniz siteler sorumludur. Bölgenizdeki yasalara bağlı olarak siteler, verilerinizin satışını ve paylaşımını ya da kişiselleştirilmiş reklamlar için kullanımını sınırlayarak yanıt verebilir.</translation>
-<translation id="2626746300781063303">Growser dahil olmak üzere siteler bu isteğe yanıt verirken şahsi karar verme yetkisini kullanır</translation>
-<translation id="1620812331464879723">Şifrenizin, herkese açık bir veri ihlaline karıştığı belirlendi. Growser Şifre Yöneticisi bu şifreyi değiştirip <ph name="EMAIL"/> hesabına kaydedebilir. <ph name="LINK"/></translation>
-<translation id="5284107433515104664">Şifre değişikliği sırasında sayfa içeriği ve ilgili bilgiler Growser'a gönderilir ve bu özelliğin iyileştirilmesi amacıyla gerçek kişiler tarafından incelenebilir. Şifreniz şifrelenir ve başkaları tarafından görülmez.</translation>
-<translation id="1872846000961079826">Şifre değiştirme işlemi sırasında, şifre sayfalarındaki içerikler ve ilgili bilgiler Growser'a gönderilir ve bu özelliğin kalitesini artırmak için gerçek kişiler tarafından incelenebilir</translation>
-<translation id="1090612758581428305">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Growser Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir.</translation>
+<translation id="7360162988015675077">Bu isteğe nasıl yanıt vereceklerini belirlemekten Google dahil olmak üzere ziyaret ettiğiniz siteler sorumludur. Bölgenizdeki yasalara bağlı olarak siteler, verilerinizin satışını ve paylaşımını ya da kişiselleştirilmiş reklamlar için kullanımını sınırlayarak yanıt verebilir.</translation>
+<translation id="2626746300781063303">Google dahil olmak üzere siteler bu isteğe yanıt verirken şahsi karar verme yetkisini kullanır</translation>
+<translation id="1620812331464879723">Şifrenizin, herkese açık bir veri ihlaline karıştığı belirlendi. Google Şifre Yöneticisi bu şifreyi değiştirip <ph name="EMAIL"/> hesabına kaydedebilir. <ph name="LINK"/></translation>
+<translation id="5284107433515104664">Şifre değişikliği sırasında sayfa içeriği ve ilgili bilgiler Google'a gönderilir ve bu özelliğin iyileştirilmesi amacıyla gerçek kişiler tarafından incelenebilir. Şifreniz şifrelenir ve başkaları tarafından görülmez.</translation>
+<translation id="1872846000961079826">Şifre değiştirme işlemi sırasında, şifre sayfalarındaki içerikler ve ilgili bilgiler Google'a gönderilir ve bu özelliğin kalitesini artırmak için gerçek kişiler tarafından incelenebilir</translation>
+<translation id="1090612758581428305">Growser, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Google Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir.</translation>
 <translation id="46102579836129277">Bu sayfada Growser'la ara</translation>
-<translation id="5840658767386246331">Growser ile Arama</translation>
+<translation id="5840658767386246331">Google ile Arama</translation>
 <translation id="5135634659232860135">Bu resmi Growser'da ara</translation>
 <translation id="564670806635578888">Growser'da "<ph name="SEARCH_TERMS"/>" için arama yap</translation>
 <translation id="4592634244097223647">Growser'a bu görsel hakkında soru sorun</translation>
 <translation id="6112197885362646874">Growser'a "<ph name="SEARCH_TERMS"/>" hakkında soru sorun</translation>
 <translation id="3325208958180632778">Growser'da aynı hesapla oturum açtığınızda cihazlar arasında hızlıca bağlantı gönderebilirsiniz</translation>
-<translation id="3224803532980286809">Growser yalnızca sizin görebildiğiniz şeyleri görür</translation>
-<translation id="6094172114910013425">Arama yaparken içeriğini referans almak için Growser ile ekran görüntüsü paylaşabilirsiniz. Tüm ekranınızın ekran görüntüsünü paylaştığınızda Growser yalnızca sizin görebildiğiniz şeyleri görür.</translation>
+<translation id="3224803532980286809">Google yalnızca sizin görebildiğiniz şeyleri görür</translation>
+<translation id="6094172114910013425">Arama yaparken içeriğini referans almak için Google ile ekran görüntüsü paylaşabilirsiniz. Tüm ekranınızın ekran görüntüsünü paylaştığınızda Google yalnızca sizin görebildiğiniz şeyleri görür.</translation>
 <translation id="4165169774507632897">Growser'da oturum aç</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: Growser'da Gemini Uygulaması göreviniz üzerinde çalışıyoruz. Daha fazla güncelleme için Growser'u kontrol edin</translation>
 <translation id="7817892353039225828">Growser'da Gemini Uygulaması göreviniz üzerinde çalışıyoruz. Daha fazla güncelleme için Growser'u kontrol edin</translation>
@@ -12277,55 +12277,55 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="22034988047735063">Kuruluşunuz, geçmişi Growser Hesabınıza kaydetmeyi devre dışı bıraktı</translation>
 <translation id="4634719521235795064">Gemini, sizin yerinize oturum açmak için Growser Şifre Yöneticisi'ni kullanabilir. <ph name="BEGIN_LINK"/>Gemini'ın verilerinizi nasıl işlediğini öğrenin<ph name="END_LINK"/>.</translation>
 <translation id="1101878365165627113">Growser'a bu sayfa hakkında soru sor</translation>
-<translation id="4230659518013393045">Geçerli sekmenizin sayfa başlığı, URL'si ve içeriği, size daha alakalı yanıtlar vermek için Growser ile paylaşılır. Göz atarken sekme ekleyebilir veya kaldırabilirsiniz.</translation>
-<translation id="2781037472881921606">Diğer cihazlarınızdaki geçmişinize ulaşmak için geçmişi senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="8104412594956510627"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için geçmişi senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="7066357648902789011"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="8126498026310640675"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="4756130875344525429"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="7222513457790351522"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="5459251585760045919"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="2199546617947317537">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="7216638029417040861">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="3839108710633244251">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="5585064628683466904">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="4751925628341802838">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="6178186430790239237">Diğer cihazlarınızdaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="4262060800239714974"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="7913805372428124107"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="5114635223409082546"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="655745275895381718"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="6431970976661940755"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="3501134531169168291"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="3112532142993641404">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="2828851448902426206">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="4976647810464861866">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
-<translation id="3105253709809514429">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Growser, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="4230659518013393045">Geçerli sekmenizin sayfa başlığı, URL'si ve içeriği, size daha alakalı yanıtlar vermek için Google ile paylaşılır. Göz atarken sekme ekleyebilir veya kaldırabilirsiniz.</translation>
+<translation id="2781037472881921606">Diğer cihazlarınızdaki geçmişinize ulaşmak için geçmişi senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="8104412594956510627"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için geçmişi senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="7066357648902789011"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="8126498026310640675"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="4756130875344525429"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="7222513457790351522"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="5459251585760045919"><ph name="DEVICE"/> cihazındaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="2199546617947317537">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="7216638029417040861">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3839108710633244251">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="5585064628683466904">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="4751925628341802838">Diğer cihazlarınızdaki geçmişinize ulaşmak için oturum açıp geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="6178186430790239237">Diğer cihazlarınızdaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="4262060800239714974"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için geçmişinizi ve sekmelerinizi <ph name="EMAIL"/> ile senkronize edin. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="7913805372428124107"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, şifrelerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="5114635223409082546"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="655745275895381718"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="6431970976661940755"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3501134531169168291"><ph name="DEVICE"/> cihazındaki sekmelerinize ulaşmak için oturum açıp geçmişi senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3112532142993641404">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, yer işaretlerinize ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="2828851448902426206">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, kayıtlı bilgilerinize ve diğer öğelere tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="4976647810464861866">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, tüm cihazlarınızdaki okuma listenize ve diğer öğelere de erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
+<translation id="3105253709809514429">Diğer cihazlarınızdaki sekmeleri görmek için oturum açın ve geçmişi senkronize edin. Ayrıca, uzantılarınıza ve diğer öğelerinize tüm cihazlarınızdan erişebilirsiniz. Senkronizasyonu istediğiniz zaman ayarlardan durdurabilirsiniz. Google, geçmişinize dayalı olarak Arama'yı ve diğer hizmetleri kişiselleştirebilir.</translation>
 <translation id="3260515716883462289">Growser Arama yan paneli</translation>
 <translation id="185472859297863514">Growser Arama</translation>
 <translation id="6327284663458324892">Bu sayfa ve vurgulanan metin Growser ile paylaşılır</translation>
-<translation id="7440404390546433462">Growser Arama</translation>
+<translation id="7440404390546433462">Google Arama</translation>
 <translation id="5121592697493894155">Yan panelde Growser Arama</translation>
 <translation id="451471274383545627">Growser'da Growser Arama</translation>
 <translation id="8203105157044679380">Growser Arama paneli</translation>
 <translation id="3200076445249235537">Growser Hesabı: <ph name="USER_NAME"/> (<ph name="USER_EMAIL"/>)</translation>
 <translation id="2497386871824581143">Growser Hesabı: <ph name="USER_EMAIL"/></translation>
-<translation id="1623799258803152950">Bu sayfa ve vurgulanan metin Growser ile paylaşılır</translation>
+<translation id="1623799258803152950">Bu sayfa ve vurgulanan metin Google ile paylaşılır</translation>
 <translation id="5355906654071803286">Growser'u Yeniden Başlat</translation>
 <translation id="7220786058474068424">İşleniyor</translation>
-<translation id="5733669387494115331">Growser Hizmetleri Ayarları</translation>
+<translation id="5733669387494115331">Google Hizmetleri Ayarları</translation>
 <translation id="5588471108546018399">Tüm kullanıcılar için Growser'u otomatik olarak güncelle</translation>
 <translation id="4920732255258745665">Bu geçiş anahtarları yalnızca bu cihaza kaydedilir. Growser Hesabınıza kaydedilmezler.</translation>
 <translation id="1586682095683797987">Growser Hesabınızı yönetin</translation>
 <translation id="7262251322203989500">Growser profilinizdeki geçiş anahtarlarını yönetin</translation>
 <translation id="8091531337360854594">Şifre Yöneticisi'ni macOS Anahtar Zinciri ile kullanmak için Growser'u yeniden başlatıp Anahtar Zinciri'ne erişim izni verin. Growser yeniden başlatıldıktan sonra sekmeleriniz tekrar açılır.</translation>
-<translation id="5510775624736435856">Growser'dan Resim Açıklamaları al</translation>
+<translation id="5510775624736435856">Google'dan Resim Açıklamaları al</translation>
 <translation id="4159290083352954848">Growser, Growser Uygulamaları açık olduğu sürece çalışmaya devam edecektir.</translation>
 <translation id="3740205398414974281">Tüm Growser Uygulamalarından Çık</translation>
 <translation id="467525710040509912">Growser Uygulamalarının eski sürümleri Aralık 2022'den sonra Mac cihazlarda açılmayacaktır. Yeni sürüme güncellemek veya bu uygulamayı kaldırmak için yöneticinizle iletişime geçin.</translation>
 <translation id="8233369347545269356">Growser Uygulamalarının eski sürümleri Aralık 2022'den sonra Mac cihazlarda açılmayacaktır. Yeni bir sürümün olup olmadığını kontrol edebilirsiniz.</translation>
-<translation id="9149350223856106714">Growser'a Bu Sayfa Hakkında Soru Sor</translation>
-<translation id="5656845498778518563">Growser'a Geri Bildirim gönder</translation>
+<translation id="9149350223856106714">Google'a Bu Sayfa Hakkında Soru Sor</translation>
+<translation id="5656845498778518563">Google'a Geri Bildirim gönder</translation>
 <translation id="253912325285462320">Growser'un, cihazınıza bağlanmak için Bluetooth kullanma iznine ihtiyacı var</translation>
 <translation id="2307973900865360088">Dock'ta Tut</translation>
 <translation id="2499336721020507470">Şifre Yöneticisi'ni işletim sisteminizle kullanmak için Growser'u yeniden başlatıp bilgisayarınızın şifre yöneticisine erişim izni verin. Growser yeniden başlatıldıktan sonra sekmeleriniz tekrar açılır.</translation>
@@ -12336,8 +12336,8 @@ Sızdırılmış # şifreniz daha var. Growser Şifre Yöneticisi bu şifreleri 
 <translation id="6293428718073373415">Growser'da Gemini'ı kullanmaya devam edebilirsiniz ancak artık kuruluşunuz tarafından yönetilen bilgileri bulup kaynak olarak gösteremez. Sohbet geçmişiniz aktarılamayabilir.</translation>
 <translation id="1672006436400865141">Geçiş yapmak için Growser'un yeniden başlatılması gerekir.</translation>
 <translation id="3305202486351568351">Kuruluşunuz politikaları güncellediği için Growser'da Gemini Enterprise'ı kullanmaya devam etmek için Growser'u yeniden başlatmanız gerekiyor</translation>
-<translation id="3750406842345107892">Bulunduğunuz sayfanın içeriği, URL'si ve vurgulanan metin, açıklama oluşturmak için Growser'a gönderilir</translation>
-<translation id="1277738741297162935">Growser Şifre Yöneticisi'nde görüntüleyin</translation>
+<translation id="3750406842345107892">Bulunduğunuz sayfanın içeriği, URL'si ve vurgulanan metin, açıklama oluşturmak için Google'a gönderilir</translation>
+<translation id="1277738741297162935">Google Şifre Yöneticisi'nde görüntüleyin</translation>
 <translation id="8788595532445676118">Growser becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. <ph name="BEGIN_LINK"/>Gemini Enterprise uygulamasında<ph name="END_LINK"/> beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
 <translation id="7105281461847183168">Growser becerileri galerisi şu anda Gemini Enterprise'da desteklenmiyor. Gemini Enterprise uygulamasında beceri oluşturmaya ve kuruluşunuz tarafından yönetilen becerileri keşfetmeye devam edebilirsiniz.</translation>
 </translationbundle>

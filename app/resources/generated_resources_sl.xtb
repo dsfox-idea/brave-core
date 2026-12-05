@@ -108,7 +108,7 @@
 <translation id="1081956462909987459">{NUM_TABS,plural, =1{<ph name="GROUP_TITLE"/> – 1 zavihek}one{<ph name="GROUP_TITLE"/> – # zavihek}two{<ph name="GROUP_TITLE"/> – # zavihka}few{<ph name="GROUP_TITLE"/> – # zavihki}other{<ph name="GROUP_TITLE"/> – # zavihkov}}</translation>
 <translation id="1082214733466244292">Skrbnik je blokiral nekatere funkcije za to napravo.</translation>
 <translation id="8073477228424628709"><ph name="THIRD_PARTY_TOOL_NAME"/> želi vaše nastavitve za Growser ponastaviti na izvirne privzete nastavitve. S tem bodo ponastavljeni domača stran, nov zavihek s povezavami in iskalnik ter onemogočene razširitve in odpeti vsi zavihki. S tem bodo tudi izbrisani začasni in predpomnjeni podatki, kot so piškotki, vsebina in podatki spletnih mest.</translation>
-<translation id="1082423423253606499">Obiščite Growser Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/></translation>
+<translation id="1082423423253606499">Obiščite Google Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/></translation>
 <translation id="1082725763867769612">Datoteke brez povezave</translation>
 <translation id="1083050113196701330">Preverjanje posodobitev je bilo uspešno dokončano. Posodobitev ni bila na voljo.</translation>
 <translation id="7867676784813107552">Podokna v Chromu</translation>
@@ -1233,7 +1233,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="2061366302742593739">Nič za pokazati</translation>
 <translation id="3767686227734654975">Če Growser v javni podatkovni kršitvi najde eno od vaših gesel, vam lahko Googlov upravitelj gesel ponudi, da ga spremeni, če ste prijavljeni. <ph name="BEGIN_LINK"/>Več o samodejni spremembi gesla<ph name="END_LINK"/></translation>
 <translation id="206308717637808771">Izbrišite podatke, ko zaprete vsa okna. Podatki se obravnavajo enako kot spletno mesto, ki si ga ogledujete.</translation>
-<translation id="2067778293100584091">Obiščite Growser Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe, osebni dokumenti in ponudbe</translation>
+<translation id="2067778293100584091">Obiščite Google Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe, osebni dokumenti in ponudbe</translation>
 <translation id="2068581968816126410">Uporaba zaznamkov v vseh napravah</translation>
 <translation id="2069020119963193894">&amp;Velikost</translation>
 <translation id="2071393345806050157">Ni lokalne dnevniške datoteke.</translation>
@@ -1328,7 +1328,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="2145688286532368277">Optimizacija JavaScripta je za to spletno mesto izklopljena.</translation>
 <translation id="2145917706968602070">Preverite, ali imate telefon v bližini, ali je odklenjen ter ima vklopljeno povezavo Bluetooth in omrežje Wi-Fi</translation>
 <translation id="2146263598007866206">Spletna mesta lahko skupaj samodejno prenesejo sorodne datoteke in vam tako prihranijo čas.</translation>
-<translation id="2147402320887035428">Ta datoteka je morda zlonamerna programska oprema.<ph name="LINE_BREAK"/>Growser Varno brskanje preverja, ali ta datoteka ni varna – pregled običajno traja nekaj sekund.</translation>
+<translation id="2147402320887035428">Ta datoteka je morda zlonamerna programska oprema.<ph name="LINE_BREAK"/>Google Varno brskanje preverja, ali ta datoteka ni varna – pregled običajno traja nekaj sekund.</translation>
 <translation id="2147584561902725329">Zadnje izvajanje periodičnega opravila:</translation>
 <translation id="2148219725039824548">Napaka pri vpenjanju datotečnega sredstva v skupni rabi. Določeno datotečno sredstvo v skupni rabi ni bilo najdeno v omrežju.</translation>
 <translation id="2148248734299717598">Zapiranje levega pogleda</translation>
@@ -2267,7 +2267,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="2956070239128776395">Razdelek je ugnezden v skupini: <ph name="ERROR_LINE"/></translation>
 <translation id="2957987442574819977">Nepričakovani rezultati Geminija</translation>
 <translation id="2958721676848865875">Opozorilo glede pakiranja razširitve</translation>
-<translation id="2959474507964749987">Ta šifrirana datoteka je morda virus ali zlonamerna programska oprema.<ph name="LINE_BREAK"/>Če želite preveriti, ali ni varna, lahko datoteko in geslo pošljete Growser Varnemu brskanju. Pregledi običajno trajajo nekaj sekund.<ph name="LINE_BREAK"/>Če želite pregledati, dodajte geslo datoteke.</translation>
+<translation id="2959474507964749987">Ta šifrirana datoteka je morda virus ali zlonamerna programska oprema.<ph name="LINE_BREAK"/>Če želite preveriti, ali ni varna, lahko datoteko in geslo pošljete Google Varnemu brskanju. Pregledi običajno trajajo nekaj sekund.<ph name="LINE_BREAK"/>Če želite pregledati, dodajte geslo datoteke.</translation>
 <translation id="2961040541145689181">Nov klepet</translation>
 <translation id="2961695502793809356">Kliknite, če želite nadaljevati, za ogled zgodovine pa zadržite</translation>
 <translation id="29618148602069201">Motiv</translation>
@@ -2375,7 +2375,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="3037193115779933814">Črke in številke</translation>
 <translation id="3038612606416062604">Ročno dodajanje tiskalnika</translation>
 <translation id="303955801043931176">Zavihek je zaprt</translation>
-<translation id="3040435070100611531">Vaše kartice v Growser Denarnici</translation>
+<translation id="3040435070100611531">Vaše kartice v Google Denarnici</translation>
 <translation id="304169924727249890">Pridružite se skupini zavihkov z osebo <ph name="OWNER_FIRST_NAME"/></translation>
 <translation id="3042097545107738107">Spremenite strategijo optimiziranega polnjenja.</translation>
 <translation id="3043016484125065343">Prijavite se, če si želite ogledati zaznamke</translation>
@@ -4055,7 +4055,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="4481467543947557978">proces storitve</translation>
 <translation id="4482990632723642375">Nedavno zaprti zavihek</translation>
 <translation id="4486333480498805415">Natančnost zaznavanja lokacije</translation>
-<translation id="4487416356987296988">Obiščite Growser Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/></translation>
+<translation id="4487416356987296988">Obiščite Google Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/></translation>
 <translation id="4488257340342212116">Dovoljena je uporaba kamere</translation>
 <translation id="4490798467014431984">Razširitve na tem spletnem mestu niso dovoljene</translation>
 <translation id="3966104135245031874">Šifriranje sinhroniziranih gesel z računom Growser</translation>
@@ -4430,7 +4430,7 @@ Nastavitve tega računa je mogoče upravljati z namestitvijo aplikacije Family L
 <translation id="4814114628197290459">Izbrišite številko IBAN</translation>
 <translation id="4814378367953456825">Vnesite ime za ta prstni odtis</translation>
 <translation id="4816336393325437908">{COUNT,plural, =1{1 zaznamek je izbrisan}one{{COUNT} zaznamek je izbrisan}two{{COUNT} zaznamka sta izbrisana}few{{COUNT} zaznamki so izbrisani}other{{COUNT} zaznamkov je izbrisanih}}</translation>
-<translation id="481689174647911539">Ta datoteka je morda virus ali zlonamerna programska oprema.<ph name="LINE_BREAK"/>Lahko jo pošljete Growser Varnemu brskanju, da preveri, ali je varna. Pregled običajno traja nekaj sekund.</translation>
+<translation id="481689174647911539">Ta datoteka je morda virus ali zlonamerna programska oprema.<ph name="LINE_BREAK"/>Lahko jo pošljete Google Varnemu brskanju, da preveri, ali je varna. Pregled običajno traja nekaj sekund.</translation>
 <translation id="4818449958253566215">Dodajanje v meni Start</translation>
 <translation id="4819323978093861656">{0,plural, =0{Zapiranje.}=1{Zapiranje čez: 1 sekundo}one{Zapiranje čez: # sekundo}two{Zapiranje čez: # sekundi}few{Zapiranje čez: # sekunde}other{Zapiranje čez: # sekund}}</translation>
 <translation id="4819818293886748542">Pridobivanje povezave do orodja za podporo</translation>
@@ -5496,7 +5496,7 @@ Poskrbite, da ne boste razkrili morebitnih občutljivih podatkov.</translation>
 <translation id="5784291589716625675">Spreminjanje jezika aplikacije</translation>
 <translation id="7171242884588191792">Chromova orodja za datoteke</translation>
 <translation id="5787420647064736989">Ime naprave</translation>
-<translation id="5787582109651427233">Obiščite Growser Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_LOYALTY_CARDS"/>kartice zvestobe<ph name="END_LINK_LOYALTY_CARDS"/> ali <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> v Googlu Pay.</translation>
+<translation id="5787582109651427233">Obiščite Google Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_LOYALTY_CARDS"/>kartice zvestobe<ph name="END_LINK_LOYALTY_CARDS"/> ali <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> v Googlu Pay.</translation>
 <translation id="5789581866075720267">Če želite v tej napravi uvoziti gesla za računa <ph name="BRAND"/>, izberite datoteko CSV.</translation>
 <translation id="5790085346892983794">Uspešno</translation>
 <translation id="5790651917470750848">Posredovanje vrat že obstaja</translation>
@@ -5545,9 +5545,9 @@ Poskrbite, da ne boste razkrili morebitnih občutljivih podatkov.</translation>
 <translation id="5828545842856466741">Dodajanje profila …</translation>
 <translation id="5828633471261496623">Tiskanje ...</translation>
 <translation id="5829214552954466783">Deljenje poverilnice <ph name="CREDENTIAL_TYPE"/> za uporabniško ime: <ph name="USER_EMAIL"/></translation>
-<translation id="5829544019044013776">Vaša plačilna sredstva v Growser Denarnici</translation>
+<translation id="5829544019044013776">Vaša plačilna sredstva v Google Denarnici</translation>
 <translation id="5830512293931520102">Vaše geslo je šifrirano in ga nihče ne vidi</translation>
-<translation id="5831217499016131155">Growser Denarnica</translation>
+<translation id="5831217499016131155">Google Denarnica</translation>
 <translation id="583179300286794292">Prijavljeni ste kot <ph name="SPAN_START"/><ph name="DRIVE_ACCOUNT_EMAIL"/><ph name="SPAN_END"/></translation>
 <translation id="5831950941058843834">Želite izbrisati podatke spletnega mesta in dovoljenja za <ph name="SITE_NAME"/>, vsa njegova podrejena spletna mesta in njegovo nameščeno aplikacijo?</translation>
 <translation id="583281660410589416">Neznano</translation>
@@ -5976,7 +5976,7 @@ Poskrbite, da ne boste razkrili morebitnih občutljivih podatkov.</translation>
 <translation id="6212752530110374741">Pošlji povezavo po e-pošti</translation>
 <translation id="6213264040363415560">aplikacija, namizni računalnik, brez povezave, zagon, namestitev, samostojno</translation>
 <translation id="6214106213498203737">Akvarel</translation>
-<translation id="6214157047210274853">Uredi v Growser Denarnici</translation>
+<translation id="6214157047210274853">Uredi v Google Denarnici</translation>
 <translation id="621470880408090483">Spletnim mestom ni dovoljeno povezovanje z napravami Bluetooth.</translation>
 <translation id="6215039389782910006">{1,plural, =1{Zaradi zagotavljanja varnosti gesel se <ph name="BRAND"/> zaklene po 1 minuti nedejavnosti.}one{Zaradi zagotavljanja varnosti gesel se <ph name="BRAND"/> zaklene po # minuti nedejavnosti.}two{Zaradi zagotavljanja varnosti gesel se <ph name="BRAND"/> zaklene po # minutah nedejavnosti.}few{Zaradi zagotavljanja varnosti gesel se <ph name="BRAND"/> zaklene po # minutah nedejavnosti.}other{Zaradi zagotavljanja varnosti gesel se <ph name="BRAND"/> zaklene po # minutah nedejavnosti.}}</translation>
 <translation id="6216239400972191926">Zavrnjena spletna mesta in aplikacije</translation>
@@ -7231,7 +7231,7 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="7292147651179697920">Prosi starša, da v nastavitvah omogoči dostop</translation>
 <translation id="7293774463163321848">Zgodovino iskanja, zgodovino Geminija in gesla lahko izbrišete v nastavitvah upravljanja</translation>
 <translation id="7296503797589217366">Izberite mapo <ph name="FOLDER_TITLE"/></translation>
-<translation id="7297228218361240128">Shranjevanje podatkov v Growser Denarnico s strani, ki si jih ogledujete</translation>
+<translation id="7297228218361240128">Shranjevanje podatkov v Google Denarnico s strani, ki si jih ogledujete</translation>
 <translation id="7297726121602187087">Temno zelena</translation>
 <translation id="7298195798382681320">Priporočeni</translation>
 <translation id="7299515639584427954">Želite spremeniti privzeto aplikacijo za podprte povezave?</translation>
@@ -8155,7 +8155,7 @@ Datoteko s ključem shranite na varnem. Potrebovali jo boste za izdelavo novih r
 <translation id="8084417885464859041">Varno uporabljajte Geminija</translation>
 <translation id="8084429490152575036">Nastavitve APN-ja pri mobilnem omrežju</translation>
 <translation id="8084628902026812045">To spletno mesto ne uporablja varne povezave in v datoteko so morda posegali</translation>
-<translation id="808488435221187916">Vaši podatki so na voljo v Growser Denarnici v kateri koli napravi, v kateri ste prijavljeni</translation>
+<translation id="808488435221187916">Vaši podatki so na voljo v Google Denarnici v kateri koli napravi, v kateri ste prijavljeni</translation>
 <translation id="8086015605808120405">Konfiguriranje tiskalnika <ph name="PRINTER_NAME"/> ...</translation>
 <translation id="8086121155774250556">Ta zavihek souporablja vaš zaslon</translation>
 <translation id="80866457114322936">{NUM_FILES,plural, =1{Ta datoteka je šifrirana. Lastnika datoteke prosite, da jo dešifrira.}one{Nekatere te datoteke so šifrirane. Lastnika teh datotek prosite, da jih dešifrira.}two{Nekatere te datoteke so šifrirane. Lastnika teh datotek prosite, da jih dešifrira.}few{Nekatere te datoteke so šifrirane. Lastnika teh datotek prosite, da jih dešifrira.}other{Nekatere te datoteke so šifrirane. Lastnika teh datotek prosite, da jih dešifrira.}}</translation>
@@ -8192,7 +8192,7 @@ Datoteko s ključem shranite na varnem. Potrebovali jo boste za izdelavo novih r
 <translation id="8109991406044913868">Tema, ustvarjena z umetno inteligenco</translation>
 <translation id="8110393529211831722">Naročnina je nameščena samo v tej napravi in ni sinhronizirana z drugimi napravami v računu. <ph name="LINK_BEGIN"/>Več o tem<ph name="LINK_END"/></translation>
 <translation id="8110489095782891123">Prenašanje seznama stikov …</translation>
-<translation id="8110781914702267195">Obiščite Growser Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe.</translation>
+<translation id="8110781914702267195">Obiščite Google Denarnico, če želite upravljati <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe.</translation>
 <translation id="8114925369073821854">Dovoljenje za mikrofon za aplikacijo <ph name="APP_NAME"/></translation>
 <translation id="8116497846156149">Prosi starša za odobritev</translation>
 <translation id="8118276691321086429"><ph name="PASSWORD_MANAGER_BRAND"/> si zapomni način vaše prijave in vas samodejno prijavi, ko je to mogoče. Če je ta možnost izklopljena, boste vsakič pozvani k potrditvi.</translation>
@@ -8710,7 +8710,7 @@ Datoteko s ključem shranite na varnem. Potrebovali jo boste za izdelavo novih r
 <translation id="8571213806525832805">Zadnji 4 tedni</translation>
 <translation id="8571323456914890254">Odpri v razdeljenem pogledu</translation>
 <translation id="8571687764447439720">Dodajanje kartončka za Kerberos</translation>
-<translation id="8572052284359771939">V Growser Varno brskanje pošilja URL-je spletnih mest, ki jih obiščete, in majhen vzorec vsebine strani, prenose, dejavnost razširitve in podatke o sistemu, da preveri, ali so škodljivi.</translation>
+<translation id="8572052284359771939">V Google Varno brskanje pošilja URL-je spletnih mest, ki jih obiščete, in majhen vzorec vsebine strani, prenose, dejavnost razširitve in podatke o sistemu, da preveri, ali so škodljivi.</translation>
 <translation id="8574990355410201600">Vedno dovoli zvok na spletnem mestu <ph name="HOST"/></translation>
 <translation id="8575286410928791436">Držite kombinacijo tipk <ph name="KEY_EQUIVALENT"/> za izhod</translation>
 <translation id="8576885347118332789">{NUM_TABS,plural, =1{Dodaj zavihek na bralni seznam}one{Dodaj zavihke na bralni seznam}two{Dodaj zavihke na bralni seznam}few{Dodaj zavihke na bralni seznam}other{Dodaj zavihke na bralni seznam}}</translation>
@@ -9231,7 +9231,7 @@ To lahko vključuje podatke o nameščeni programski opremi, datotekah, brskalni
 <translation id="9011262023858991985">Predvajanje tega zavihka</translation>
 <translation id="9011393886518328654">Opombe ob izdaji</translation>
 <translation id="9012013036616593083">Gemini trenutno ni na voljo. Poskusite pozneje.</translation>
-<translation id="9012585441087414258">Ščiti pred spletnimi mesti, prenosi in razširitvami, za katere vemo, da so nevarni. Če se na strani zgodi kaj sumljivega, se URL-ji in delčki vsebine strani pošljejo v Growser Varno brskanje.</translation>
+<translation id="9012585441087414258">Ščiti pred spletnimi mesti, prenosi in razširitvami, za katere vemo, da so nevarni. Če se na strani zgodi kaj sumljivega, se URL-ji in delčki vsebine strani pošljejo v Google Varno brskanje.</translation>
 <translation id="9015111999662965458">Zaradi zagotavljanja varne uporabe naprave si mora organizacija morda ogledati podatke o operacijskem sistemu, brskalniku, nastavitvah in podatke o tem, katera programska oprema je nameščena v napravi.</translation>
 <translation id="90181708067259747">Datum poteka veljavnosti: <ph name="CARD"/></translation>
 <translation id="9018677074423884999">Privzeti iskalnik</translation>
@@ -9498,7 +9498,7 @@ To lahko vključuje podatke o nameščeni programski opremi, datotekah, brskalni
 <translation id="96756691973639907">Več dejanj za <ph name="MODULE_NAME"/></translation>
 <translation id="967624055006145463">Shranjeni podatki</translation>
 <translation id="96774243435178359">Upravljani tiskalniki</translation>
-<translation id="967745417352972504">Obiščite Growser Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/>, kot so kartice zvestobe, osebni dokumenti in ponudbe</translation>
+<translation id="967745417352972504">Obiščite Google Denarnico, če želite dodati ali upravljati <ph name="BEGIN_LINK_PAYMENT_METHODS"/>plačilna sredstva<ph name="END_LINK_PAYMENT_METHODS"/> in <ph name="BEGIN_LINK_PASSES"/>kartice<ph name="END_LINK_PASSES"/>, kot so kartice zvestobe, osebni dokumenti in ponudbe</translation>
 <translation id="968000525894980488">Vklopite storitve Google Play</translation>
 <translation id="968037381421390582">&amp;Prilepi in poišči »<ph name="SEARCH_TERMS"/>«</translation>
 <translation id="969574218206797926">Varčevanje s pomnilnikom sprosti pomnilnik z neaktivnih zavihkov, da ga lahko uporabljajo aktivni zavihki in druge aplikacije.</translation>
@@ -11884,27 +11884,27 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="570859258083183845">Gemini v Chromu se širi na različne lokacije, vendar ni na voljo povsod</translation>
 <translation id="96535553604365597">Prijava težave z Googlom Cast</translation>
 <translation id="4415611489406290344">Če želite predvajati, omogočite Chromu dostop v: <ph name="IDS_MEDIA_ROUTER_LOCAL_DISCOVERY_PERMISSION_REJECTED_LINK"/> &gt; Lokalno omrežje &gt; Growser.</translation>
-<translation id="8492960370534528742">Povratne informacije za Growser Cast</translation>
-<translation id="2263679799334060788">Hvala za povratne informacije, saj lahko z njimi izboljšamo Growser Cast.
+<translation id="8492960370534528742">Povratne informacije za Google Cast</translation>
+<translation id="2263679799334060788">Hvala za povratne informacije, saj lahko z njimi izboljšamo Google Cast.
     Če želite pomoč pri odpravljanju težav s predvajanjem, se obrnite na
     <ph name="BEGIN_LINK"/>
     center za pomoč<ph name="END_LINK"/>.</translation>
 <translation id="8376137163494131156">Povejte nam, kaj se dogaja z Googlom Cast.</translation>
 <translation id="7325065595154456783">Poleg podatkov, ki jih izberete zgoraj, so poslani tudi različica Chroma,
-    različica operacijskega sistema, nastavitve za Growser Cast, statistični podatki
+    različica operacijskega sistema, nastavitve za Google Cast, statistični podatki
     o izvajanju zrcaljenja in diagnostični dnevniki komunikacijskih kanalov.
     Te povratne informacije uporabljamo za diagnosticiranje težav in izboljšanje funkcije.
     Če namerno ali nenamerno pošljete katere koli osebne podatke,
     jih varujemo v skladu z našimi pravilniki o zasebnosti.
     Če pošljete te povratne informacije, se strinjate,
-    da lahko Growser poslane informacije uporabi za izboljšanje katerega koli
+    da lahko Google poslane informacije uporabi za izboljšanje katerega koli
     svojega izdelka ali storitve.</translation>
 <translation id="3187556136478864255">Ali je napravo za predvajanje mogoče videti v
     <ph name="BEGIN_LINK"/>
-    aplikaciji Growser Home<ph name="END_LINK"/>?</translation>
+    aplikaciji Google Home<ph name="END_LINK"/>?</translation>
 <translation id="2984923316661218534">Prejmite ključe za dostop v tej napravi z Googlovim upraviteljem gesel</translation>
 <translation id="2364302372598204515">To ni račun Growser. Elementi, ki jih shranite v Growser, ne bodo na voljo v drugih napravah.</translation>
-<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Naročnina Growser</translation>
+<translation id="7105387152460258846"><ph name="PROFILE_NAME"/>. Naročnina Google</translation>
 <translation id="850632091665381275">Googlova naročnina</translation>
 <translation id="6710172959248731469">Nastavitve Googlovih storitev</translation>
 <translation id="4969336592509599857">{ITEM_COUNT,plural, =1{1 element je shranjen samo v tej napravi. Če ga želite uporabiti v drugih napravah, ga shranite v računu Growser. S tem boste počistili tudi vse dvojnike.}one{{ITEM_COUNT} element je shranjen samo v tej napravi. Če jih želite uporabljati v drugih napravah, jih shranite v računu Growser. S tem boste počistili tudi vse dvojnike.}two{{ITEM_COUNT} elementa sta shranjena samo v tej napravi. Če jih želite uporabljati v drugih napravah, jih shranite v računu Growser. S tem boste počistili tudi vse dvojnike.}few{{ITEM_COUNT} elementi so shranjeni samo v tej napravi. Če jih želite uporabljati v drugih napravah, jih shranite v računu Growser. S tem boste počistili tudi vse dvojnike.}other{{ITEM_COUNT} elementov je shranjenih samo v tej napravi. Če jih želite uporabljati v drugih napravah, jih shranite v računu Growser. S tem boste počistili tudi vse dvojnike.}}</translation>
@@ -11920,7 +11920,7 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="5312888548294933729">{ITEM_COUNT,plural, =1{1 element je shranjen samo v tej napravi. Če ga želite uporabiti v drugih napravah, <ph name="BEGIN_LINK"/>ga shranite v računu Growser<ph name="END_LINK"/>.}one{{ITEM_COUNT} element je shranjen samo v tej napravi. Če jih želite uporabljati v drugih napravah, <ph name="BEGIN_LINK"/>jih shranite v računu Growser<ph name="END_LINK"/>.}two{{ITEM_COUNT} elementa sta shranjena samo v tej napravi. Če ju želite uporabljati v drugih napravah, <ph name="BEGIN_LINK"/>ju shranite v računu Growser<ph name="END_LINK"/>.}few{{ITEM_COUNT} elementi so shranjeni samo v tej napravi. Če jih želite uporabljati v drugih napravah, <ph name="BEGIN_LINK"/>jih shranite v računu Growser<ph name="END_LINK"/>.}other{{ITEM_COUNT} elementov je shranjenih samo v tej napravi. Če jih želite uporabljati v drugih napravah, <ph name="BEGIN_LINK"/>jih shranite v računu Growser<ph name="END_LINK"/>.}}</translation>
 <translation id="8993421601514768334">Uporabite račun Growser ali ustvarite novega</translation>
 <translation id="4459190615037709719">{ACCOUNT_EXTENSIONS_COUNT,plural, =1{Ta razširitev je shranjena v računu Growser, vendar se lahko izbrišejo vsi podatki, ki jih je shranila samo v tej napravi}one{Te razširitve so shranjene v računu Growser, vendar se lahko izbrišejo vsi podatki, ki so jih shranile samo v tej napravi}two{Te razširitve so shranjene v računu Growser, vendar se lahko izbrišejo vsi podatki, ki so jih shranile samo v tej napravi}few{Te razširitve so shranjene v računu Growser, vendar se lahko izbrišejo vsi podatki, ki so jih shranile samo v tej napravi}other{Te razširitve so shranjene v računu Growser, vendar se lahko izbrišejo vsi podatki, ki so jih shranile samo v tej napravi}}</translation>
-<translation id="3523789730715594198">Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3523789730715594198">Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
 <translation id="8231595707224857577">Vaša organizacija je izklopila shranjevanje zavihkov v računu Growser</translation>
 <translation id="1031540790849324993">Če želite uporabljati shranjena gesla, zaznamke in drugo v vseh svojih napravah, jih shranit v račun Growser</translation>
 <translation id="7044272971260038324">Če želite počistiti podvojene zaznamke, jih shranite v račun Growser</translation>
@@ -11947,11 +11947,11 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="5680951041809780964">Če želite izbrisati podatke brskanja iz vseh sinhroniziranih naprav in računa Growser, <ph name="BEGIN_LINK"/>se prijavite<ph name="END_LINK"/>.</translation>
 <translation id="908980466794178222"><ph name="BEGIN_LINK_SEARCH"/>Zgodovina iskanja<ph name="END_LINK_SEARCH"/> in <ph name="BEGIN_LINK_GOOGLE"/>druge oblike dejavnosti<ph name="END_LINK_GOOGLE"/> se morda shranjujejo v računu Growser, ko ste prijavljeni. Izbrišete jih lahko kadar koli.</translation>
 <translation id="1024884937839269099">Ko ste prijavljeni, se v računu Growser morda shranjujejo <ph name="BEGIN_LINK_GOOGLE"/>druge oblike dejavnosti<ph name="END_LINK_GOOGLE"/>. Izbrišete jih lahko kadar koli.</translation>
-<translation id="6533315466883598769">Uporaba Growser Prevajalnika</translation>
-<translation id="6010651352520077187">Če je ta možnost vklopljena, bo Growser Prevajalnik ponudil prevajanje spletnih mest v želeni jezik. Samodejno lahko prevaja tudi spletna mesta.</translation>
-<translation id="6873499199714317035">Če je ta možnost vklopljena, bo Growser Prevajalnik ponudil prevajanje spletnih mest in datotek PDF v želeni jezik. Samodejno lahko prevaja tudi spletna mesta.</translation>
-<translation id="5911030830365207728">Growser Prevajalnik</translation>
-<translation id="7458168200501453431">Uporablja isto preverjanje črkovanja, kot se uporablja v Iskanju Growser. Besedilo, ki ga vnesete v brskalniku, je poslano Googlu.</translation>
+<translation id="6533315466883598769">Uporaba Google Prevajalnika</translation>
+<translation id="6010651352520077187">Če je ta možnost vklopljena, bo Google Prevajalnik ponudil prevajanje spletnih mest v želeni jezik. Samodejno lahko prevaja tudi spletna mesta.</translation>
+<translation id="6873499199714317035">Če je ta možnost vklopljena, bo Google Prevajalnik ponudil prevajanje spletnih mest in datotek PDF v želeni jezik. Samodejno lahko prevaja tudi spletna mesta.</translation>
+<translation id="5911030830365207728">Google Prevajalnik</translation>
+<translation id="7458168200501453431">Uporablja isto preverjanje črkovanja, kot se uporablja v Iskanju Google. Besedilo, ki ga vnesete v brskalniku, je poslano Googlu.</translation>
 <translation id="8972513834460200407">Pri skrbniku omrežja se prepričajte, da požarni zid ne blokira prenosov iz Googlovih strežnikov.</translation>
 <translation id="3407392651057365886">Več strani je vnaprej naloženih. Strani so morda vnaprej naložene prek Googlovih strežnikov, ko tako zahtevajo druga spletna mesta.</translation>
 <translation id="1965578266762387357">Ko prejmete pomoč za pisanje, se URL strani, vsebina in besedilo pošljejo Googlu. Ne vnašajte osebnih podatkov (kot so zdravstveni ali finančni podatki)</translation>
@@ -11959,7 +11959,7 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="7321946347180923218">Med brskanjem se lahko spletna mesta obrnejo na Growser in pri prejšnjem spletnem mestu, ki ste ga obiskali, potrdijo, da ste verjetno resnična oseba.</translation>
 <translation id="3510488868237982080">Preberite več o tem, kako umetna inteligenca oblikuje vašo izkušnjo in kontrolnike, ki jih zagotavlja Growser</translation>
 <translation id="3003253259757197230">URL-ji, ki jih obiščete, se pošljejo Googlu zaradi predvidevanja, katera spletna mesta boste morda obiskali, in zaradi prikaza dodatnih informacij o strani, ki ste jo obiskali</translation>
-<translation id="69739764870135975">Če je Growser tudi vaš privzeti iskalnik, vam bomo prikazovali boljše predloge, ki so primernejši kontekstu.</translation>
+<translation id="69739764870135975">Če je Google tudi vaš privzeti iskalnik, vam bomo prikazovali boljše predloge, ki so primernejši kontekstu.</translation>
 <translation id="8358717005361108959">URL-ji, ki jih obiščete, se shranijo v račun Growser.</translation>
 <translation id="4674867347456586454">Te podatke začasno poveže z vašim računom Growser, če ste prijavljeni, zaradi zagotavljanja zaščite v Googlovih aplikacijah.</translation>
 <translation id="8898822736010347272">Pošilja URL-je nekaterih strani, ki jih obiščete, omejene podatke o sistemu in nekatere vsebine strani Googlu zaradi pomoči pri odkrivanju novih groženj in zaščiti vseh uporabnikov v spletu.</translation>
@@ -11980,8 +11980,8 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="3172166850967951827">Nekatere razširitve lahko v Growser dodajo iskalnike.</translation>
 <translation id="5433098395236481485">Prenesi datoteke PDF namesto njihovega samodejnega odpiranja v Chromu</translation>
 <translation id="4297918578409923363">Naj Growser izbere, kdaj lahko spletna mesta predvajajo zvok (priporočeno)</translation>
-<translation id="3721119614952978349">Vi in Growser</translation>
-<translation id="5900302528761731119">Fotografija profila Growser</translation>
+<translation id="3721119614952978349">Vi in Google</translation>
+<translation id="5900302528761731119">Fotografija profila Google</translation>
 <translation id="2928030851119977280">Izbira je shranjena. Uporabljena bo, ko se prijavite v druge Googlove storitve.</translation>
 <translation id="1818532843473612004">V računu za Growser</translation>
 <translation id="8511856004631476285">Če je vklopljeno, se podatki shranjujejo v računu Growser in jih je mogoče uporabljati v vseh vaših napravah. Če je izklopljeno, se podatki shranjujejo samo v tej napravi.</translation>
@@ -11995,7 +11995,7 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="3293574207873361017">Upravljanje računa Growser</translation>
 <translation id="6901130673208235020">Ko iščete po zgodovini brskanja, so vaša iskanja iz zgodovine, vsebina strani z najboljšimi ujemanji in generirani izhodni rezultati modela poslani Googlu</translation>
 <translation id="3178434360326457238">Med brskanjem po spletnih mestih se vsebina njihovih strani šifrira in shrani v vaši napravi. To lahko vpliva na delovanje Chroma.</translation>
-<translation id="8622145666696249878">Način umetne inteligence v Iskanju Growser in povezane aplikacije</translation>
+<translation id="8622145666696249878">Način umetne inteligence v Iskanju Google in povezane aplikacije</translation>
 <translation id="2760679829473121490">Prikaz sistemskih obvestil o funkcijah in nasvetih Chroma</translation>
 <translation id="6713316345564743478">Če želite preveriti, ali so gesla ogrožena, se prijavite v račun Growser</translation>
 <translation id="1342886103232377846">Če želite preveriti, ali so gesla ogrožena, odprite Googlovega upravitelja gesel</translation>
@@ -12034,7 +12034,7 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="1017340475205725100">Uporabniški dnevniki Chroma za ChromeOS</translation>
 <translation id="7635904580734496104">ID računa Growser</translation>
 <translation id="5221420127618874650">Shrani v računu Growser</translation>
-<translation id="691102290537033604">Razširitev bo lahko izvajala kodo, ki je Growser ni pregledal. Morda ni varna. Omogočite jo samo, če veste, kaj počnete.</translation>
+<translation id="691102290537033604">Razširitev bo lahko izvajala kodo, ki je Google ni pregledal. Morda ni varna. Omogočite jo samo, če veste, kaj počnete.</translation>
 <translation id="2375391460087228850">Aplikacije za Growser</translation>
 <translation id="7370738934099833954">Razširitve so dodatki za Growser, ki vam lahko pomagajo, da naredite več</translation>
 <translation id="6629808816989244742">so dodatki za Growser, ki vam lahko pomagajo opraviti več</translation>
@@ -12045,7 +12045,7 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="4185805227652169236">{COUNT,plural, =1{# stik ni na voljo. Če želite s tem stikom uporabljati funkcijo Deljenje v bližini, mu dodajte e-poštni naslov, povezan z njegovim računom Growser.}one{# stik ni na voljo. Če želite s temi stiki uporabljati funkcijo Deljenje v bližini, jim dodajte e-poštni naslov, povezan z njihovimi računi Growser.}two{# stika nista na voljo. Če želite s temi stiki uporabljati funkcijo Deljenje v bližini, jim dodajte e-poštni naslov, povezan z njihovimi računi Growser.}few{# stiki niso na voljo. Če želite s temi stiki uporabljati funkcijo Deljenje v bližini, jim dodajte e-poštni naslov, povezan z njihovimi računi Growser.}other{# stikov ni na voljo. Če želite s temi stiki uporabljati funkcijo Deljenje v bližini, jim dodajte e-poštni naslov, povezan z njihovimi računi Growser.}}</translation>
 <translation id="7856350431205081986">{COUNT,plural, =1{# stik ni na voljo. Če želite s tem stikom uporabljati funkcijo <ph name="FEATURE_NAME"/>, v stike dodajte e-poštni naslov, povezan z njegovim računom Growser.}one{# stik ni na voljo. Če želite s temi stiki uporabljati funkcijo <ph name="FEATURE_NAME"/>, v stike dodajte e-poštne naslove, povezane z njihovimi računi Growser.}two{# stika nista na voljo. Če želite s temi stiki uporabljati funkcijo <ph name="FEATURE_NAME"/>, v stike dodajte e-poštne naslove, povezane z njihovimi računi Growser.}few{# stiki niso na voljo. Če želite s temi stiki uporabljati funkcijo <ph name="FEATURE_NAME"/>, v stike dodajte e-poštne naslove, povezane z njihovimi računi Growser.}other{# stikov ni na voljo. Če želite s temi stiki uporabljati funkcijo <ph name="FEATURE_NAME"/>, v stike dodajte e-poštne naslove, povezane z njihovimi računi Growser.}}</translation>
 <translation id="3115470387083988713">Zaradi dodatne varnosti lahko šifrirate gesla v napravi, preden se shranijo v računu Growser.</translation>
-<translation id="8042331986490021244">Gesla so šifrirana v napravi, preden se shranijo v Growser Upravitelju gesel.</translation>
+<translation id="8042331986490021244">Gesla so šifrirana v napravi, preden se shranijo v Google Upravitelju gesel.</translation>
 <translation id="1440474484372226561">Geslo ni bilo deljeno. Preverite internetno povezavo in se prepričajte, ali ste prijavljeni v Growser. Nato poskusite znova.</translation>
 <translation id="6667187897999649121">Za zdaj lahko gesla delite samo z družinskimi člani. <ph name="BEGIN_LINK"/>Ustvarite skupino družinskih članov<ph name="END_LINK"/>, v kateri je do 6 članov, ter še bolje izkoristite svoje izdelke in naročnine v Googlu.</translation>
 <translation id="3767835232661747729">Za zdaj lahko gesla delite samo z družinskimi člani. <ph name="BEGIN_LINK"/>Povabite družinske člane<ph name="END_LINK"/>, da se pridružijo vaši skupini, ter še bolje izkoristite svoje izdelke in naročnine v Googlu.</translation>
@@ -12080,13 +12080,13 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="4246636650471208372">Če želite uporabljati veščine, se prijavite v Growser z računom Growser, v katerem je omogočen Gemini v Chromu</translation>
 <translation id="8111843310458688756">Funkcija veščin je trenutno onemogočena. Če želite začeti, posodobite nastavitve Chroma.</translation>
 <translation id="118870493070173224">Veščine se shranijo v račun Growser,</translation>
-<translation id="3176984568033229317">Uporabljajte Iskanje Growser v brskalniku Edge</translation>
-<translation id="3166256634240273583">Uporabljajte Iskanje Growser neposredno v naslovni vrstici brskalnika in ko odprete nov zavihek.</translation>
-<translation id="76131528886466333">Namestitev razširitve Iskanja Growser za Microsoft Edge</translation>
-<translation id="8323744572398547859">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="7907312522152480478">Če želite dostopati do zavihkov iz drugih naprav, potrdite, da ste to vi, ter sinhronizirajte zgodovino in zavihke. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="2259337945538989999">Če želite dostopati do zavihkov iz drugih naprav, potrdite, da ste to vi. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3240718227457961717">Če želite pridobiti zavihke iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="ACCOUNT_EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3176984568033229317">Uporabljajte Iskanje Google v brskalniku Edge</translation>
+<translation id="3166256634240273583">Uporabljajte Iskanje Google neposredno v naslovni vrstici brskalnika in ko odprete nov zavihek.</translation>
+<translation id="76131528886466333">Namestitev razširitve Iskanja Google za Microsoft Edge</translation>
+<translation id="8323744572398547859">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="7907312522152480478">Če želite dostopati do zavihkov iz drugih naprav, potrdite, da ste to vi, ter sinhronizirajte zgodovino in zavihke. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="2259337945538989999">Če želite dostopati do zavihkov iz drugih naprav, potrdite, da ste to vi. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3240718227457961717">Če želite pridobiti zavihke iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="ACCOUNT_EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
 <translation id="2246549592927364792">Želite pridobivati opise slik iz Googla?</translation>
 <translation id="6842321291404176019">Upravljanje računa &amp;Growser</translation>
 <translation id="7782102568078991263">Nič več Googlovih predlogov</translation>
@@ -12110,8 +12110,8 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="3841738495771204227">Drug program v računalniku je dodal aplikacijo, ki lahko spremeni način delovanja Chroma.</translation>
 <translation id="7126263064588272381">Drug program v računalniku je dodal razširitev, ki lahko spremeni način delovanja Chroma.</translation>
 <translation id="4172864922628327657">Drug program v računalniku je dodal temo, ki lahko spremeni način delovanja Chroma.</translation>
-<translation id="3105796011181310544">Želite preklopiti nazaj na Growser?</translation>
-<translation id="4837128290434901661">Želite preklopiti nazaj na Iskanje Growser?</translation>
+<translation id="3105796011181310544">Želite preklopiti nazaj na Google?</translation>
+<translation id="4837128290434901661">Želite preklopiti nazaj na Iskanje Google?</translation>
 <translation id="3943902841682071">Stare različice aplikacij za Growser se po decembru 2022 ne bodo odprle v napravah s sistemom Windows. Obrnite se na skrbnika, da to aplikacijo posodobi na novo različico ali jo odstrani.</translation>
 <translation id="8819011161186914037">Aplikacije za Growser se selijo v moderne spletne aplikacije. To aplikacijo za Growser je v brskalnik namestila organizacija. Če želite odpreti moderno spletno aplikacijo na seznamu aplikacij, se najprej obrnite na skrbnika in ga prosite, naj odstrani aplikacijo za Growser. V tem času lahko obiščete spletno mesto <ph name="EXTENSION_LAUNCH_URL"/> in odprete razširitev <ph name="EXTENSION_NAME"/> v spletu.</translation>
 <translation id="646124512503317592">Stare različice aplikacij za Growser se po decembru 2022 ne bodo odprle v napravah s sistemom Windows. Preverite lahko, ali je na voljo nova različica.</translation>
@@ -12130,15 +12130,15 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
 <translation id="9010330063886818303">Če želite shraniti gesla v račun Growser, se prijavite in vklopite sinhronizacijo.</translation>
 <translation id="2618542259010630366">Če želite shraniti gesla v račun Growser, vklopite sinhronizacijo.</translation>
 <translation id="6307677019050188653">Growser nalaga zastavice iz datoteke ukazne vrstice. To lahko vpliva na stabilnost in varnost.</translation>
-<translation id="7602868996817972616">Vprašajte Growser o tej strani</translation>
-<translation id="7084095352418993433">Vprašajte Growser o tej strani: <ph name="PAGE_TITLE"/></translation>
+<translation id="7602868996817972616">Vprašajte Google o tej strani</translation>
+<translation id="7084095352418993433">Vprašajte Google o tej strani: <ph name="PAGE_TITLE"/></translation>
 <translation id="5563234215388768762">Iščite v Googlu ali vnesite URL</translation>
 <translation id="4097560579602855702">Iščite v Googlu</translation>
-<translation id="6621282332208609777">Vprašajte Growser ali vnesite URL</translation>
+<translation id="6621282332208609777">Vprašajte Google ali vnesite URL</translation>
 <translation id="835927394551949760">Postavljanje vprašanj Googlu</translation>
 <translation id="2856216380429599274">Privzeti Growser</translation>
 <translation id="4334778460914339013">Tema je posodobljena na privzeto za Growser</translation>
-<translation id="2983311431122838216">Vprašajte način umetne inteligence v Iskanju Growser</translation>
+<translation id="2983311431122838216">Vprašajte način umetne inteligence v Iskanju Google</translation>
 <translation id="6998036632333022623">Deljenje zavihkov z Googlom</translation>
 <translation id="1957188536718247425">Vprašajte Growser o prejšnjem zavihku</translation>
 <translation id="964903383988132751">Vprašajte Growser o prejšnjem zavihku: <ph name="TAB_TITLE"/></translation>
@@ -12156,24 +12156,24 @@ Pritisnite dodeljeno stikalo ali tipko, če želite odstraniti dodelitev.</trans
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Upravljate lahko nastavitve v meniju kartice ali si ogledate več možnosti v razdelku za prilagajanje Chroma.</translation>
-<translation id="7812170317334653156">Growser Koledar je skrit</translation>
-<translation id="6913051485529944333">Growser Koledar na tej strani ne bo več prikazan</translation>
-<translation id="6696214841962677136">Koledar je prikazan, da se lahko laže pomaknete na naslednji dogodek v Growser Koledarju.
+<translation id="7812170317334653156">Google Koledar je skrit</translation>
+<translation id="6913051485529944333">Google Koledar na tej strani ne bo več prikazan</translation>
+<translation id="6696214841962677136">Koledar je prikazan, da se lahko laže pomaknete na naslednji dogodek v Google Koledarju.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
         Upravljate lahko nastavitve v meniju kartice ali si ogledate več možnosti v razdelku za prilagajanje Chroma.</translation>
-<translation id="2845276301195220700">Več dejanj za Growser Koledar</translation>
-<translation id="1885089541024391265">Growser Koledar</translation>
-<translation id="1296410481664942178">Ne prikaži Growser Koledarja</translation>
+<translation id="2845276301195220700">Več dejanj za Google Koledar</translation>
+<translation id="1885089541024391265">Google Koledar</translation>
+<translation id="1296410481664942178">Ne prikaži Google Koledarja</translation>
 <translation id="4880295985240000243">Koledar je prikazan, da se lahko laže pomaknete na naslednji dogodek v koledarju storitve Outlook.
        <ph name="BREAK"/>
         <ph name="BREAK"/>
         Upravljate lahko nastavitve v meniju kartice ali si ogledate več možnosti v razdelku za prilagajanje Chroma.</translation>
-<translation id="6474021817475285003">Več v Growser Koledarju</translation>
+<translation id="6474021817475285003">Več v Google Koledarju</translation>
 <translation id="9066394310994446814">To je prikazano na podlagi prejšnje dejavnosti pri uporabi Googlovih storitev. Na <ph name="BEGIN_LINK1"/>myactivity.google.com<ph name="END_LINK1"/> si lahko ogledate svoje podatke, jih izbrišete in spremenite nastavitve.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
-        Na <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> lahko preberete o podatkih, ki jih Growser izbira, in zakaj jih zbira.</translation>
+        Na <ph name="BEGIN_LINK2"/>policies.google.com<ph name="END_LINK2"/> lahko preberete o podatkih, ki jih Google izbira, in zakaj jih zbira.</translation>
 <translation id="5730739935948075356">Prikazane so strani, ki ste jih obiskali, in predlagana iskanja, s katerimi se boste lažje vrnili k nedavni dejavnosti.
         <ph name="BREAK"/>
         <ph name="BREAK"/>
@@ -12278,10 +12278,10 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="984351584831083958">Chromove nastavitve</translation>
 <translation id="988181568526563957">Chromova najmočnejša zaščita vas bolje varuje pred nevarnimi spletnimi mesti, prenosi in razširitvami.</translation>
 <translation id="5634728742770877915">Uporabljate Chromovo najmočnejšo zaščito pred škodljivimi spletnimi mesti</translation>
-<translation id="5760318332127300368">Izbriši tudi podatke brskanja (<ph name="URL"/>), s čimer ste lahko odjavljeni iz domene Growser.com. <ph name="LEARN_MORE"/></translation>
+<translation id="5760318332127300368">Izbriši tudi podatke brskanja (<ph name="URL"/>), s čimer ste lahko odjavljeni iz domene Google.com. <ph name="LEARN_MORE"/></translation>
 <translation id="1916731013081269326">Dosegel(-la) si časovno omejitev, ki jo je starš nastavil za aplikacijo <ph name="APP_NAME"/> za Growser. Jutri jo lahko uporabljaš <ph name="TIME_LIMIT"/>.</translation>
 <translation id="4941819631276629267">Growser je bil posodobljen</translation>
-<translation id="2871029453856004998">Ta aplikacija je morebiti nevarna in jo je Growser blokiral</translation>
+<translation id="2871029453856004998">Ta aplikacija je morebiti nevarna in jo je Google blokiral</translation>
 <translation id="3757415281539421827">Growser preverja namestitveni paket</translation>
 <translation id="8022386078499568954">Growser ni uspel preveriti tega namestitvenega svežnja</translation>
 <translation id="5529797218715099093">Growser izboljša PDF-je</translation>
@@ -12297,7 +12297,7 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="6953549942896871737">Odpri v Chromu</translation>
 <translation id="1481450969185702334">Iskanje in izpolnjevanje</translation>
 <translation id="8118506371121007279">Pošiljanje povratnih informacij</translation>
-<translation id="2994495699095559601">Growser uporablja vsebino in URL deljenih zavihkov, da vam zagotovi ustreznejše odgovore. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
+<translation id="2994495699095559601">Google uporablja vsebino in URL deljenih zavihkov, da vam zagotovi ustreznejše odgovore. Trenutni zavihek se deli v novih klepetih. To nastavitev lahko kadar koli spremenite.</translation>
 <translation id="176013700366797492">Obiščite Growser Denarnico, kjer lahko upravljate <ph name="BEGIN_LINK1"/>nastavitve podatkov in zasebnosti<ph name="END_LINK1"/> ali upravljate <ph name="BEGIN_LINK2"/>plačilna sredstva<ph name="END_LINK2"/> in <ph name="BEGIN_LINK3"/>kartice<ph name="END_LINK3"/>, kot so kartice zvestobe in osebni dokumenti.</translation>
 <translation id="7360162988015675077">Spletna mesta, ki jih obiščete, vključno z Googlom, so odgovorna za določanje, kako se odzovejo na to zahtevo. Spletna mesta se lahko glede na zakonodajo v vaši regiji odzovejo tako, da omejijo prodajo in deljenje vaših podatkov ali njihovo uporabo za osebno prilagojene oglase.</translation>
 <translation id="2626746300781063303">Spletna mesta, vključno z Googlom, se na to zahtevo odzivajo po lastni presoji</translation>
@@ -12312,8 +12312,8 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="4592634244097223647">Vprašajte Growser o tej sliki</translation>
 <translation id="6112197885362646874">Vprašajte Growser o tem: »<ph name="SEARCH_TERMS"/>«</translation>
 <translation id="3325208958180632778">Ko ste v Chromu prijavljeni z istim računom, lahko hitro pošiljate povezave med poljubnimi napravami</translation>
-<translation id="3224803532980286809">Growser bo videl samo tisto, kar je vidno vam</translation>
-<translation id="6094172114910013425">Posnetek zaslona lahko delite z Googlom, da se boste v iskanju lahko sklicevali na njegovo vsebino. Ko delite posnetek celotnega zaslona, bo Growser videl samo to, kar je vidno vam.</translation>
+<translation id="3224803532980286809">Google bo videl samo tisto, kar je vidno vam</translation>
+<translation id="6094172114910013425">Posnetek zaslona lahko delite z Googlom, da se boste v iskanju lahko sklicevali na njegovo vsebino. Ko delite posnetek celotnega zaslona, bo Google videl samo to, kar je vidno vam.</translation>
 <translation id="4165169774507632897">Prijava v Growser</translation>
 <translation id="4308342221544099368"><ph name="TASK_TITLE"/>: Obdelovanje opravila aplikacije Gemini v Chromu. Preverite, ali so v Chromu na voljo dodatne posodobitve.</translation>
 <translation id="7817892353039225828">Obdelovanje opravila aplikacije Gemini v Chromu. Preverite, ali so v Chromu na voljo dodatne posodobitve.</translation>
@@ -12325,29 +12325,29 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="4634719521235795064">Gemini lahko uporabi Googlovega upravitelja gesel, da vas prijavi. <ph name="BEGIN_LINK"/>Preberite, kako Gemini ravna z vašimi podatki<ph name="END_LINK"/></translation>
 <translation id="1101878365165627113">Vprašajte Growser o tej strani</translation>
 <translation id="4230659518013393045">Naslov strani, URL in vsebina trenutnega zavihka se zaradi zagotavljanja ustreznejših odgovorov delijo z Googlom. Med brskanjem lahko dodate ali odstranite zavihke.</translation>
-<translation id="2781037472881921606">Če želite dostopati do zgodovine iz drugih naprav, sinhronizirajte zgodovino. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="8104412594956510627">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, sinhronizirajte zgodovino. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="7066357648902789011">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="8126498026310640675">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="4756130875344525429">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="7222513457790351522">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="5459251585760045919">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="2199546617947317537">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="7216638029417040861">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3839108710633244251">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="5585064628683466904">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="4751925628341802838">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="6178186430790239237">Če želite pridobiti zavihke iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="4262060800239714974">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="7913805372428124107">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="5114635223409082546">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="655745275895381718">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="6431970976661940755">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3501134531169168291">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3112532142993641404">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="2828851448902426206">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="4976647810464861866">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
-<translation id="3105253709809514429">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Growser lahko prilagodi Iskanje Growser in druge storitve glede na vašo zgodovino.</translation>
+<translation id="2781037472881921606">Če želite dostopati do zgodovine iz drugih naprav, sinhronizirajte zgodovino. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="8104412594956510627">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, sinhronizirajte zgodovino. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="7066357648902789011">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="8126498026310640675">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4756130875344525429">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="7222513457790351522">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="5459251585760045919">Če želite dostopati do zgodovine iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="2199546617947317537">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="7216638029417040861">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3839108710633244251">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="5585064628683466904">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4751925628341802838">Če želite dostopati do zgodovine iz drugih naprav, se prijavite ter sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="6178186430790239237">Če želite pridobiti zavihke iz drugih naprav, sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4262060800239714974">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, sinhronizirajte zgodovino in zavihke z računom <ph name="EMAIL"/>. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="7913805372428124107">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi gesla in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="5114635223409082546">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="655745275895381718">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="6431970976661940755">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3501134531169168291">Če želite dostopati do zavihkov iz naprave <ph name="DEVICE"/>, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3112532142993641404">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi zaznamke in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="2828851448902426206">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi shranjene informacije in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="4976647810464861866">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi bralni seznam in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
+<translation id="3105253709809514429">Če želite dostopati do zavihkov iz drugih naprav, se prijavite in sinhronizirajte zgodovino. V vseh svojih napravah boste imeli na voljo tudi razširitve in drugo. Sinhronizacijo lahko kadar koli ustavite v nastavitvah. Google lahko prilagodi Iskanje Google in druge storitve glede na vašo zgodovino.</translation>
 <translation id="3260515716883462289">Stransko podokno Iskanja Growser</translation>
 <translation id="185472859297863514">Iskanje na Growser</translation>
 <translation id="6327284663458324892">Ta stran in označeno besedilo sta deljena z Googlom</translation>
@@ -12371,7 +12371,7 @@ Imate še # ogroženih gesel. Googlov upravitelj gesel priporoča, da takoj prev
 <translation id="3740205398414974281">Zapri vse aplikacije za Growser</translation>
 <translation id="467525710040509912">Stare različice aplikacij za Growser se po decembru 2022 ne bodo odprle v napravah Mac. Obrnite se na skrbnika, da to aplikacijo posodobi na novo različico ali jo odstrani.</translation>
 <translation id="8233369347545269356">Stare različice aplikacij za Growser se po decembru 2022 ne bodo odprle v napravah Mac. Preverite lahko, ali je na voljo nova različica.</translation>
-<translation id="9149350223856106714">Vprašajte Growser o tej strani</translation>
+<translation id="9149350223856106714">Vprašajte Google o tej strani</translation>
 <translation id="5656845498778518563">Pošiljanje povratnih informacij Googlu</translation>
 <translation id="253912325285462320">Growser za vzpostavitev povezave z napravo potrebuje dovoljenje za uporabo Bluetootha.</translation>
 <translation id="2307973900865360088">Obdrži zasidrano</translation>

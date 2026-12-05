@@ -357,7 +357,7 @@ Vaše šifrovaná data mohou číst pouze uživatelé, kteří mají vaši heslo
 <translation id="2427025860753516072">{FILE_COUNT,plural, =1{Videa, 1 video v seznamu}few{Videa, # videa v seznamu}many{Videa, # videa v seznamu}other{Videa, # videí v seznamu}}</translation>
 <translation id="2433507940547922241">Vzhled</translation>
 <translation id="6209052069534739007">Když web nebo aplikace Growser požádá o soukromé předběžné načtení odkazů na stránce, Growser stránky zašifruje a předběžně načte prostřednictvím serverů Growser bez souborů cookie. To před předběžně načítaným webem skryje vaši identitu.</translation>
-<translation id="2450019289047528273">Platební metody a další informace z Peněženky Growser</translation>
+<translation id="2450019289047528273">Platební metody a další informace z Peněženky Google</translation>
 <translation id="2450083983707403292">Chcete soubor <ph name="FILE_NAME"/> začít stahovat znovu?</translation>
 <translation id="2451607499823206582">Sledování</translation>
 <translation id="2453860139492968684">Dokončit</translation>
@@ -406,7 +406,7 @@ Vaše šifrovaná data mohou číst pouze uživatelé, kteří mají vaši heslo
 <translation id="2607441479295509868">Jste odhlášeni. Pokud chcete používat záložky, hesla a další položky ve svém účtu, znovu se přihlaste.</translation>
 <translation id="2616989802003447151">{COUNT,plural, =1{1 položka}few{# položky}many{# položky}other{# položek}}</translation>
 <translation id="2620314865574742210"><ph name="NAME"/> vás zve k přístupu ke sdílené položce.</translation>
-<translation id="2634393460268044753">Odesílá adresy URL navštívených webů a malý vzorek obsahu stránek, stažených souborů, aktivity rozšíření a systémových informací do Bezpečného prohlížení Growser k ověření, zda nejsou škodlivé.</translation>
+<translation id="2634393460268044753">Odesílá adresy URL navštívených webů a malý vzorek obsahu stránek, stažených souborů, aktivity rozšíření a systémových informací do Bezpečného prohlížení Google k ověření, zda nejsou škodlivé.</translation>
 <translation id="263442110807675126">Může to chvíli trvat</translation>
 <translation id="2647434099613338025">Přidat jazyk</translation>
 <translation id="2650077116157640844">Další informace o synchronizovaných zařízeních</translation>
@@ -671,7 +671,7 @@ Vaše šifrovaná data mohou číst pouze uživatelé, kteří mají vaši heslo
 <translation id="3749289110408117711">Název souboru</translation>
 <translation id="3756823472711156529">Obnovit skupinu</translation>
 <translation id="3759306015475526475">Spravovat nastavení údajů o využití a selhání</translation>
-<translation id="3763110477555836428">Při placení touto kartou se vyplní číslo virtuální karty, aby byly vaše skutečné údaje chráněny. Tuto funkci můžete spravovat v Peněžence Growser. <ph name="BEGIN_LINK1"/>Další informace o virtuálních kartách<ph name="END_LINK1"/></translation>
+<translation id="3763110477555836428">Při placení touto kartou se vyplní číslo virtuální karty, aby byly vaše skutečné údaje chráněny. Tuto funkci můžete spravovat v Peněžence Google. <ph name="BEGIN_LINK1"/>Další informace o virtuálních kartách<ph name="END_LINK1"/></translation>
 <translation id="376561056759077985">Některá data ještě nejsou uložena</translation>
 <translation id="3770620323585347665">Pojmenovat okno</translation>
 <translation id="3771290962915251154">Toto nastavení je vypnuto, protože je zapnutá rodičovská kontrola</translation>
@@ -1538,7 +1538,7 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="7159399361248977424">Uložit obrázek jako…</translation>
 <translation id="2679203756569766105">Další informace o tom, proč Growser některé soubory blokuje</translation>
 <translation id="7168323970702333693">Jste přihlášeni jako <ph name="USER_NAME"/>. Otevře nastavení.</translation>
-<translation id="7170930892977483182">Všechny bezpečnostní kódy uložené v zařízení a v Peněžence Growser se vymažou</translation>
+<translation id="7170930892977483182">Všechny bezpečnostní kódy uložené v zařízení a v Peněžence Google se vymažou</translation>
 <translation id="7173114856073700355">Otevřít nastavení</translation>
 <translation id="7173338713290252554">Historie cen na webu</translation>
 <translation id="7177466738963138057">Svoji volbu můžete později změnit v nabídce Nastavení</translation>
@@ -2347,30 +2347,30 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="2314508080153323869">Gemini v Chromu</translation>
 <translation id="3513303341915295985">Tipy Growser</translation>
 <translation id="1501084690039969703">Growser Finds</translation>
-<translation id="3721119614952978349">Vy a Growser</translation>
+<translation id="3721119614952978349">Vy a Google</translation>
 <translation id="8886382435167457658">Přihlásit se do Chromu</translation>
-<translation id="7186568385131859684">Mějte pod kontrolou, jak se historie prohlížení používá s vašimi dalšími daty ve službách Growser</translation>
-<translation id="2932428250099541992">Pokud chcete získat maximálně přizpůsobené prostředí, zahrňte Growser do Aktivity na webu a v aplikacích a do propojených služeb Growser</translation>
-<translation id="5728072125198221967">Propojené služby Growser</translation>
-<translation id="8047912236350375816">Propojte Growser a další služby Growser pro personalizaci a další účely</translation>
-<translation id="7846296061357476882">Služby Growser</translation>
+<translation id="7186568385131859684">Mějte pod kontrolou, jak se historie prohlížení používá s vašimi dalšími daty ve službách Google</translation>
+<translation id="2932428250099541992">Pokud chcete získat maximálně přizpůsobené prostředí, zahrňte Growser do Aktivity na webu a v aplikacích a do propojených služeb Google</translation>
+<translation id="5728072125198221967">Propojené služby Google</translation>
+<translation id="8047912236350375816">Propojte Growser a další služby Google pro personalizaci a další účely</translation>
+<translation id="7846296061357476882">Služby Google</translation>
 <translation id="4460646088962270578">Povolit přihlášení do Chromu</translation>
 <translation id="6063118066268728021">Zobrazuje výzvy k přihlášení do Chromu</translation>
 <translation id="9169221857116438752">Když zadáváte text do adresního řádku nebo vyhledávacího pole, Growser zasílá vámi psaný text do vašeho výchozího vyhledávače, aby byla zobrazena lepší doporučení. To je v soukromém režimu vypnuto.</translation>
 <translation id="4631092039524239178">Zamknout soukromé záložky při opuštění prohlížeče Growser</translation>
 <translation id="2465406784546521298">Zamkněte soukromá okna, když opouštíte Growser</translation>
 <translation id="6503511812958802240">Když bude Growser předběžně načítat stránky, které byste podle něj mohli navštívit, budete moci procházet web a vyhledávat rychleji.</translation>
-<translation id="5144385790872094440">Některé stránky, které navštěvujete, se načítají předběžně. Pokud na stránky odkazuje web nebo aplikace Growser, mohou se předběžně načíst prostřednictvím serverů Growser.</translation>
+<translation id="5144385790872094440">Některé stránky, které navštěvujete, se načítají předběžně. Pokud na stránky odkazuje web nebo aplikace Google, mohou se předběžně načíst prostřednictvím serverů Google.</translation>
 <translation id="4624782251954324048">Předběžně načítá stránky, o kterých si Growser myslí, že byste je mohli navštívit.</translation>
 <translation id="3327522179173932311">Pokud máte povolené soubory cookie, může je Growser používat k předběžnému načítání.</translation>
-<translation id="5987048313543177540">Když web nebo aplikace Growser požádá o soukromé předběžné načtení odkazů na stránce, Growser stránky zašifruje a předběžně načte prostřednictvím serverů Growser bez souborů cookie. To před předběžně načítaným webem skryje vaši identitu.</translation>
-<translation id="3549537543136628349">Protože jsou předběžně načítané stránky zašifrované a weby nebo aplikace, které na ně odkazují, jsou weby nebo aplikace Growser, servery Growser při soukromém předběžném načítání těchto stránek neobdrží nové informace.</translation>
-<translation id="2363734411417672757">Předběžně se načítá více stránek. Stránky, o které žádají jiné weby nebo aplikace, se mohou předběžně načíst prostřednictvím serverů Growser.</translation>
+<translation id="5987048313543177540">Když web nebo aplikace Google požádá o soukromé předběžné načtení odkazů na stránce, Growser stránky zašifruje a předběžně načte prostřednictvím serverů Google bez souborů cookie. To před předběžně načítaným webem skryje vaši identitu.</translation>
+<translation id="3549537543136628349">Protože jsou předběžně načítané stránky zašifrované a weby nebo aplikace, které na ně odkazují, jsou weby nebo aplikace Google, servery Google při soukromém předběžném načítání těchto stránek neobdrží nové informace.</translation>
+<translation id="2363734411417672757">Předběžně se načítá více stránek. Stránky, o které žádají jiné weby nebo aplikace, se mohou předběžně načíst prostřednictvím serverů Google.</translation>
 <translation id="8523726546261929493">Častěji předběžně načítá stránky, které byste podle Chromu mohli navštívit. Toto nastavení může vést ke zvýšenému využití dat.</translation>
-<translation id="6124897263692604238">Když web nebo aplikace požádá o soukromé předběžné načtení odkazů na stránce, Growser stránky zašifruje a předběžně načte prostřednictvím serverů Growser bez souborů cookie. To před předběžně načítaným webem skryje vaši identitu.</translation>
+<translation id="6124897263692604238">Když web nebo aplikace požádá o soukromé předběžné načtení odkazů na stránce, Growser stránky zašifruje a předběžně načte prostřednictvím serverů Google bez souborů cookie. To před předběžně načítaným webem skryje vaši identitu.</translation>
 <translation id="7513274489704609091">Protože jsou předběžně načítané stránky zašifrované, Growser nedozví nic o jejich obsahu. Servery Growser se dozví, které weby se soukromě předběžně načítají. Tyto informace se používají pouze k předběžnému načítání stránek a nejsou spojeny s jinými informacemi z vašeho účtu Growser.</translation>
 <translation id="2523184218357549926">Odesílá do Googlu adresy URL stránek, které navštěvujete</translation>
-<translation id="2513403576141822879">Další nastavení související s ochranou soukromí, zabezpečením a shromažďováním dat naleznete v části <ph name="BEGIN_LINK"/>Synchronizace a služby Growser<ph name="END_LINK"/></translation>
+<translation id="2513403576141822879">Další nastavení související s ochranou soukromí, zabezpečením a shromažďováním dat naleznete v části <ph name="BEGIN_LINK"/>Synchronizace a služby Google<ph name="END_LINK"/></translation>
 <translation id="8064305750364026954">Pomozte zlepšovat funkce a výkon Chromu</translation>
 <translation id="1236327016477620515">Automaticky odesílá statistiky o využívání a zprávy o selhání do Googlu</translation>
 <translation id="3099985829883207242">Pokud chcete prohledat konkrétní web nebo část Chromu, zadejte do adresního řádku jejich zkratku a poté stiskněte svoji preferovanou klávesovou zkratku.</translation>
@@ -2379,13 +2379,13 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="2778719255224230895">Po restartu Chromu se k automatickému vyplňování hesel, přístupových klíčů, adres, platebních metod a dalších informací budou používat vaše uložené informace od nového poskytovatele.</translation>
 <translation id="1933036306745035861">K dokončení této změny restartujte Growser. Karty se po restartu automaticky znovu otevřou.</translation>
 <translation id="1866664254841335177">Všechny bezpečnostní kódy uložené v zařízení a v účtu Growser budou smazány</translation>
-<translation id="6247557882553405851">Správce hesel Growser</translation>
-<translation id="6722165747660324971">Když použijete heslo, Growser vás upozorní, pokud bylo zveřejněno online. Vaše hesla a uživatelská jména jsou při tom šifrována, takže je nemůže nikdo zobrazit (ani Growser).</translation>
+<translation id="6247557882553405851">Správce hesel Google</translation>
+<translation id="6722165747660324971">Když použijete heslo, Growser vás upozorní, pokud bylo zveřejněno online. Vaše hesla a uživatelská jména jsou při tom šifrována, takže je nemůže nikdo zobrazit (ani Google).</translation>
 <translation id="3274662284093530999">Aby Growser chránil vaše soukromí, nebude do tohoto pole automaticky vyplňovat heslo.</translation>
-<translation id="4105527135143631701">Otevřel se panel k aktualizaci Správce hesel Growser</translation>
-<translation id="6820942662346226299">Panel k aktualizaci Správce hesel Growser se zavřel</translation>
-<translation id="7237724030342645845">Správce hesel Growser přestal fungovat</translation>
-<translation id="1154555449933432029">Ve Správci hesel Growser nemáte uložená hesla.</translation>
+<translation id="4105527135143631701">Otevřel se panel k aktualizaci Správce hesel Google</translation>
+<translation id="6820942662346226299">Panel k aktualizaci Správce hesel Google se zavřel</translation>
+<translation id="7237724030342645845">Správce hesel Google přestal fungovat</translation>
+<translation id="1154555449933432029">Ve Správci hesel Google nemáte uložená hesla.</translation>
 <translation id="4890099635390544492">Exportovaný soubor může být přístupný ostatním, včetně aplikací. Po exportu budou vaše hesla z Chromu smazána.</translation>
 <translation id="9144994708427912726">Domovská stránka Chromu</translation>
 <translation id="200114059308480249">Zahrnovat při vyhledávání na Googlu okolní text?</translation>
@@ -2395,7 +2395,7 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 
 Na stránce <ph name="BEGIN_LINK"/>history.google.com<ph name="END_LINK"/> mohou být k dispozici další druhy historie prohlížení zaznamenané ve vašem účtu Growser, například vyhledávací dotazy a aktivita z ostatních služeb Growser.</translation>
 <translation id="5105442806410269908">Spravovat další data na Googlu</translation>
-<translation id="3410151451624226773">Spravovat ve Správci hesel Growser</translation>
+<translation id="3410151451624226773">Spravovat ve Správci hesel Google</translation>
 <translation id="5224107321793121921">Spravovat v účtu Growser</translation>
 <translation id="7494463409439554205">Otevřít úplnou historii Chromu</translation>
 <translation id="4793864227076242107">Je možné, že se zde nezobrazuje část vaší historie. Pokud chcete vidět celou svou historii Chromu, otevřete ji.</translation>
@@ -2405,9 +2405,9 @@ Na stránce <ph name="BEGIN_LINK"/>history.google.com<ph name="END_LINK"/> mohou
 <translation id="616933110159387040">Můžete vidět historii z jiných aplikací, které otevírají odkazy v Chromu. Na stránce <ph name="BEGIN_LINK"/>myactivity.google.com<ph name="END_LINK"/> mohou být k dispozici další druhy historie prohlížení zaznamenané ve vašem účtu Growser.</translation>
 <translation id="6647441008198474441">Navštívené adresy URL se odesílají do Googlu, aby mohl předvídat, které weby byste mohli navštívit jako další</translation>
 <translation id="5506213471123571520">Pokud také sdílíte přehledy využití Chromu, budou zahrnovat adresy URL, které navštěvujete</translation>
-<translation id="6095578583683628124">Pokud je Growser zároveň váš výchozí vyhledávač, budou se zobrazovat lepší, kontextově relevantní návrhy</translation>
+<translation id="6095578583683628124">Pokud je Google zároveň váš výchozí vyhledávač, budou se zobrazovat lepší, kontextově relevantní návrhy</translation>
 <translation id="8358717005361108959">Navštívené adresy URL se ukládají do vašeho účtu Growser</translation>
-<translation id="3851725041229117316">Zvolte, zda pro lépe personalizované prostředí ve službách Growser chcete zahrnout historii Chromu</translation>
+<translation id="3851725041229117316">Zvolte, zda pro lépe personalizované prostředí ve službách Google chcete zahrnout historii Chromu</translation>
 <translation id="2334744837393083237">Growser vás pomáhá chránit před porušeními zabezpečení údajů, nebezpečnými weby a dalšími hrozbami</translation>
 <translation id="4150898071579005639">Growser nemůže zkontrolovat vaše hesla</translation>
 <translation id="3154120161961631502">Pokud chcete zkontrolovat hesla, přihlaste se k účtu Growser</translation>
@@ -2438,7 +2438,7 @@ Na stránce <ph name="BEGIN_LINK"/>history.google.com<ph name="END_LINK"/> mohou
 <translation id="3434888003142923357">Growser vás bude informovat o webech, které odesílají příliš mnoho oznámení</translation>
 <translation id="162868253573677992">Growser automaticky odebírá oprávnění webům, které zneužívají oznámení nebo které jste v poslední době nenavštívili</translation>
 <translation id="8390220852111009286">Hesla ve vašem účtu Growser nelze zkontrolovat</translation>
-<translation id="1342886103232377846">Pokud chcete zkontrolovat, zda nedošlo k prolomení hesel, přejděte do Správce hesel Growser</translation>
+<translation id="1342886103232377846">Pokud chcete zkontrolovat, zda nedošlo k prolomení hesel, přejděte do Správce hesel Google</translation>
 <translation id="6713316345564743478">Pokud chcete zkontrolovat, zda nedošlo k prolomení hesel, přihlaste se k účtu Growser</translation>
 <translation id="4747896365476351686">Zesilte hesla ve svém účtu Growser</translation>
 <translation id="1941724586069480197">{NUM_PASSWORDS,plural, =1{Growser našel slabé heslo, které byste mohli vylepšit}few{Growser našel # slabá hesla, která byste mohli vylepšit}many{Growser našel # slabého hesla, které byste mohli vylepšit}other{Growser našel # slabých hesel, která byste mohli vylepšit}}</translation>
@@ -2448,13 +2448,13 @@ Na stránce <ph name="BEGIN_LINK"/>history.google.com<ph name="END_LINK"/> mohou
 <translation id="3716056612138171181">{NUM_REVOKED_PERMISSIONS,plural, =1{Growser tomuto webu kvůli spamu nebo klamavému obsahu zablokoval odesílání oznámení}few{Growser těmto webům kvůli spamu nebo klamavému obsahu zablokoval odesílání oznámení}many{Growser těmto webům kvůli spamu nebo klamavému obsahu zablokoval odesílání oznámení}other{Growser těmto webům kvůli spamu nebo klamavému obsahu zablokoval odesílání oznámení}}</translation>
 <translation id="4255841059940367080">Proaktivní ochrana před nebezpečnými weby, soubory ke stažení a rozšířeními založená na umělé inteligenci a odesílání údajů o prohlížení do Googlu</translation>
 <translation id="3751078778882807450">Chrání před weby, soubory ke stažení a rozšířeními, o kterých je známo, že jsou nebezpečné. Když navštívíte nějaký web, Growser odešle obfuskovanou část adresy URL do Googlu prostřednictvím serveru pro ochranu soukromí, který skryje vaši IP adresu. Pokud web provede něco podezřelého, odešlou se také úplné adresy URL a části obsahu stránky.</translation>
-<translation id="6550891580932862748">Nebudete chráněni před nebezpečnými weby, soubory ke stažení a rozšířeními. Vaše nastavení Bezpečného prohlížení v jiných službách Growser nebude dotčeno.</translation>
-<translation id="2719651387473162205">Varuje vás před nebezpečnými weby (včetně těch, o kterých Growser dříve nevěděl) tím, že analyzuje více dat z webů než standardní ochrana. Upozornění prohlížeče Growser můžete přeskočit.</translation>
-<translation id="777637629667389858">Když jste přihlášeni, chrání vás ve službách Growser.</translation>
+<translation id="6550891580932862748">Nebudete chráněni před nebezpečnými weby, soubory ke stažení a rozšířeními. Vaše nastavení Bezpečného prohlížení v jiných službách Google nebude dotčeno.</translation>
+<translation id="2719651387473162205">Varuje vás před nebezpečnými weby (včetně těch, o kterých Google dříve nevěděl) tím, že analyzuje více dat z webů než standardní ochrana. Upozornění prohlížeče Growser můžete přeskočit.</translation>
+<translation id="777637629667389858">Když jste přihlášeni, chrání vás ve službách Google.</translation>
 <translation id="4092878536235173266">Když jste přihlášeni, jsou tato data propojena s vaším účtem Growser, aby vás ve službách Growser bylo možné lépe chránit, například zvýšit ochranu v Gmailu po bezpečnostním incidentu.</translation>
 <translation id="2596255110055314857"><ph name="BEGIN_LINK"/>Další informace o tom, jak Growser uchovává vaše data v soukromí<ph name="END_LINK"/></translation>
 <translation id="8898822736010347272">Odesílá adresy URL některých navštívených stránek, omezené informace o systému a část obsahu stránek do Googlu a pomáhá tak objevovat nové hrozby a chránit všechny uživatele internetu.</translation>
-<translation id="2571711316400087311">Nabízet odeslání stránek v jiných jazycích do Překladače Growser</translation>
+<translation id="2571711316400087311">Nabízet odeslání stránek v jiných jazycích do Překladače Google</translation>
 <translation id="287202154580864289">Vyberte jazyk Chromu</translation>
 <translation id="1190377735505370369">Další informace o tom, proč Growser některé soubory blokuje</translation>
 <translation id="7037156181243335421">O aplikaci Growser</translation>
@@ -2462,15 +2462,15 @@ Na stránce <ph name="BEGIN_LINK"/>history.google.com<ph name="END_LINK"/> mohou
 <translation id="7612619742409846846">Jste přihlášeni do Googlu jako</translation>
 <translation id="5149870313087650519">Odhlášení z Chromu</translation>
 <translation id="4567367354602730502">Uživatel účtu Growser</translation>
-<translation id="3771694256347217732">Smluvní podmínky společnosti Growser</translation>
+<translation id="3771694256347217732">Smluvní podmínky společnosti Google</translation>
 <translation id="5649955794641999610">Dodatečné smluvní podmínky prohlížeče Growser a systému ChromeOS</translation>
-<translation id="235789365079050412">Zásady ochrany soukromí Growser</translation>
+<translation id="235789365079050412">Zásady ochrany soukromí Google</translation>
 <translation id="1259388744073810191">Odhlásit se z Chromu?</translation>
 <translation id="5953482503289067507">Účet, ke kterému jste přihlášeni, a možné způsoby používání prohlížeče Growser spravuje organizace <ph name="MANAGED_DOMAIN"/>. Váš administrátor může nastavit nebo omezit určité funkce.</translation>
 <translation id="4601633301575972727">Chcete-li mít své karty k dispozici všude, kde používáte Growser, na všech zařízeních se přihlaste</translation>
 <translation id="1818532843473612004">V účtu Growser</translation>
 <translation id="2481623965395592998">Když je tato možnost zapnutá, používají a ukládají se data ve vašem účtu Growser. Když je vypnutá, ukládají se data pouze do tohoto zařízení.</translation>
-<translation id="686899695320434745">Adresy se nešifrují pomocí vaší heslové fráze. Můžete je tak používat v jiných službách Growser.</translation>
+<translation id="686899695320434745">Adresy se nešifrují pomocí vaší heslové fráze. Můžete je tak používat v jiných službách Google.</translation>
 <translation id="5711577032890967039">Data Chromu ve vašem účtu</translation>
 <translation id="3293574207873361017">Spravovat účet Growser</translation>
 <translation id="1087594718876506412">{PASSWORDS_COUNT,plural, =1{1 heslo je uloženo pouze na tomto zařízení. Pokud ji chcete používat i na jiných zařízeních, uložte ji do svého účtu Growser.}few{# hesla jsou uložena pouze na tomto zařízení. Pokud je chcete používat i na jiných zařízeních, uložte je do svého účtu Growser.}many{# hesla je uloženo pouze na tomto zařízení. Pokud je chcete používat i na jiných zařízeních, uložte je do svého účtu Growser.}other{# hesel je uloženo pouze na tomto zařízení. Pokud je chcete používat i na jiných zařízeních, uložte je do svého účtu Growser.}}</translation>
@@ -2528,8 +2528,8 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="7607394904006310879">Vaše organizace vyžaduje, abyste se k používání Chromu přihlásili.</translation>
 <translation id="1685389039851883280">Zámek profilu udržuje vaše údaje v autě v bezpečí, včetně hesel, plateb a dalších dat uložených ve vašem účtu Growser.</translation>
 <translation id="909490462889213045">Otevřením Chromu bez zámku profilu odstraníte z auta uložená hesla a platební metody. Použití zámku profilu zajišťuje, aby tato data byla v bezpečí.</translation>
-<translation id="5301876394151419436">Jste přihlášeni jako <ph name="EMAIL"/>. Synchronizaci můžete v nastavení kdykoli zastavit. Growser může personalizovat Vyhledávání a další služby na základě vaší historie.</translation>
-<translation id="3523789730715594198">Synchronizaci můžete v nastavení kdykoli zastavit. Growser může personalizovat Vyhledávání a další služby na základě vaší historie.</translation>
+<translation id="5301876394151419436">Jste přihlášeni jako <ph name="EMAIL"/>. Synchronizaci můžete v nastavení kdykoli zastavit. Google může personalizovat Vyhledávání a další služby na základě vaší historie.</translation>
+<translation id="3523789730715594198">Synchronizaci můžete v nastavení kdykoli zastavit. Google může personalizovat Vyhledávání a další služby na základě vaší historie.</translation>
 <translation id="330488833172640423">Přihlášení do Chromu, otevřeno.</translation>
 <translation id="1375816364395962428">Přihlášení do Chromu, zavřeno.</translation>
 <translation id="8201029822776022152">Přihlásit se na tento web a do Chromu</translation>
@@ -2550,7 +2550,7 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="4620336678987682629">Pokud své záložky a další položky chcete mít na všech svých zařízeních, přihlaste se do Chromu jako <ph name="EMAIL"/></translation>
 <translation id="4467142160868026726">Pokud své záložky a další položky chcete mít na všech svých zařízeních, přihlaste se do Chromu</translation>
 <translation id="6874199937937183514">Growser k požadovanému zdroji nemá přístup.</translation>
-<translation id="1258753120186372309">Sváteční logo Growser: <ph name="DOODLE_DESCRIPTION"/></translation>
+<translation id="1258753120186372309">Sváteční logo Google: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="8612439062202367996">Spravovat data v účtu Growser</translation>
 <translation id="685850645784703949">Kanál Objevit od Googlu – vypnuto</translation>
 <translation id="3997531199945265208">Zde si můžete prohlédnout svou historii Chromu</translation>
@@ -2567,16 +2567,16 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="6997509120779414449">Jste přihlášeni jako <ph name="USER_NAME"/>. Chyba účtu Growser. Otevře nastavení.</translation>
 <translation id="6330140787590848359">Nepodporovaný počet instancí Chromu.</translation>
 <translation id="1936130074283761135">Growser nebyl řádně ukončen a může se pokusit obnovit ztracená okna a karty. Některá okna se možná při obnovení minimalizují.</translation>
-<translation id="3674208116086565128">Přejít na domovskou kartu aplikace Growser</translation>
-<translation id="2524132927880411790">Přejděte na Hlasové vyhledávání v aplikaci Growser</translation>
-<translation id="2932150158123903946">Úložiště aplikace Growser <ph name="APP_NAME"/></translation>
+<translation id="3674208116086565128">Přejít na domovskou kartu aplikace Google</translation>
+<translation id="2524132927880411790">Přejděte na Hlasové vyhledávání v aplikaci Google</translation>
+<translation id="2932150158123903946">Úložiště aplikace Google <ph name="APP_NAME"/></translation>
 <translation id="8331438345631439863">Uložená data, která Growser nepovažuje za důležitá (např. weby bez uložených nastavení nebo weby, které nenavštěvujete často)</translation>
 <translation id="5700687730585833605">Tímto vymažete soubory cookie, mezipaměť a další data webů, která Growser považuje za nedůležitá.</translation>
 <translation id="2907844254544257594">Celkové množství dat využívané prohlížečem Growser, včetně účtů, záložek a uložených nastavení</translation>
 <translation id="154210480050587401">Všechna data aplikace Growser budou trvale smazána. Zahrnuje to soubory, nastavení, účty, databáze apod.</translation>
 <translation id="7321050566380523298">Growser může v Číně k vyhledávání používat službu <ph name="BEGIN_BOLD"/>Sogou<ph name="END_BOLD"/>. Tuto volbu můžete změnit v <ph name="BEGIN_LINK"/>Nastavení<ph name="END_LINK"/>.</translation>
-<translation id="6000066717592683814">Ponechat Growser</translation>
-<translation id="5942872142862698679">K vyhledávání se používá Growser</translation>
+<translation id="6000066717592683814">Ponechat Google</translation>
+<translation id="5942872142862698679">K vyhledávání se používá Google</translation>
 <translation id="4822318811249649535">Spuštěno v Chromu</translation>
 <translation id="5973518535571964982">Uvidíte stav přihlášení, údaje o prohlížení a data webu <ph name="SITE_NAME"/> v Chromu</translation>
 <translation id="5669110434043744677">Aplikace <ph name="APP_NAME"/> má také data v Chromu</translation>
@@ -2601,24 +2601,24 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="3473426130908713566">Odstranit vaši aktivitu v Chromu z digitální rovnováhy</translation>
 <translation id="4133694674878072009">Odstranit vaši aktivitu v Chromu z digitální rovnováhy?</translation>
 <translation id="5297484766851985501">Weby navštívené v Chromu se nebudou zobrazovat. Všechny časovače webů budou smazány.</translation>
-<translation id="2909615210195135082">Growser Notifications Platform</translation>
+<translation id="2909615210195135082">Google Notifications Platform</translation>
 <translation id="7819077594938242941">Články o vašich zájmech v Chromu</translation>
 <translation id="1837143823697113664">Používejte v prohlížeči Growser zjednodušený režim</translation>
-<translation id="4961635765295703589">Growser doporučuje prohlížeč Growser</translation>
+<translation id="4961635765295703589">Google doporučuje prohlížeč Growser</translation>
 <translation id="5347968743945391764">Oznámení v Chromu vám usnadní život</translation>
 <translation id="6595046016124923392">Za účelem zlepšení popisů se obrázky odesílají do Googlu.</translation>
 <translation id="3098745985164956033">Za účelem zlepšení popisů se některé obrázky odesílají do Googlu</translation>
 <translation id="2518488992917745235">Přizpůsobit a ovládat Growser se zvýrazněnou položkou</translation>
 <translation id="901807163248475626">V Chromu je pro weby zapnutý tmavý motiv</translation>
 <translation id="5456382114254962668">Administrátor může vzdálené měnit nastavení profilu a prohlížeče, analyzovat informace o prohlížeči prostřednictvím přehledů a provádět další nezbytné úkoly. Aktivita na tomto zařízení může být spravována také mimo Growser.</translation>
-<translation id="7965838025086216108">Uložená hesla můžete používat v libovolném zařízení. Ukládají se do Správce hesel Growser pro účet <ph name="ACCOUNT"/>.</translation>
-<translation id="6196315980958524839">Hesla se ukládají do Správce hesel Growser pouze na tomto zařízení</translation>
+<translation id="7965838025086216108">Uložená hesla můžete používat v libovolném zařízení. Ukládají se do Správce hesel Google pro účet <ph name="ACCOUNT"/>.</translation>
+<translation id="6196315980958524839">Hesla se ukládají do Správce hesel Google pouze na tomto zařízení</translation>
 <translation id="5337535590288740908"><ph name="BEGIN_LINK1"/>Historie vyhledávání<ph name="END_LINK1"/> a <ph name="BEGIN_LINK2"/>další typy aktivity<ph name="END_LINK2"/> se mohou ukládat do vašeho účtu Growser</translation>
-<translation id="4121654769234887259">Toto heslo si nebudete muset pamatovat. Uloží se do Správce hesel Growser pro účet <ph name="USERNAME"/>.</translation>
-<translation id="8137562778192957619">Toto heslo si nebudete muset pamatovat. Uloží se do Správce hesel Growser.</translation>
-<translation id="4092709865241032354">Pomozte Správci hesel Growser s uložením vašich přihlašovacích údajů tím, že zadáte své uživatelské jméno pro tento web</translation>
+<translation id="4121654769234887259">Toto heslo si nebudete muset pamatovat. Uloží se do Správce hesel Google pro účet <ph name="USERNAME"/>.</translation>
+<translation id="8137562778192957619">Toto heslo si nebudete muset pamatovat. Uloží se do Správce hesel Google.</translation>
+<translation id="4092709865241032354">Pomozte Správci hesel Google s uložením vašich přihlašovacích údajů tím, že zadáte své uživatelské jméno pro tento web</translation>
 <translation id="1187922592606052573"><ph name="MEMBER_FULL_NAME"/> (<ph name="EMAIL"/>) hned přijde o přístup ke skupině karet „<ph name="GROUP_NAME"/>“ a už s vámi nebude moct komunikovat ve službách Growser.</translation>
-<translation id="1917766536967060661">Hned přijdete o přístup ke skupině karet <ph name="GROUP_NAME"/> a <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) už s vámi nebude moct komunikovat ve službách Growser.</translation>
+<translation id="1917766536967060661">Hned přijdete o přístup ke skupině karet <ph name="GROUP_NAME"/> a <ph name="BLOCKED_MEMBER_FULL_NAME"/> (<ph name="BLOCKED_MEMBER_EMAIL"/>) už s vámi nebude moct komunikovat ve službách Google.</translation>
 <translation id="982715935470582799">Nastavte si Growser jako výchozí prohlížeč</translation>
 <translation id="323195919708474234">Nastavit Growser jako výchozí</translation>
 <translation id="6586798488086107137">Nastavte si Growser jako výchozí prohlížeč</translation>
@@ -2658,7 +2658,7 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="4078751809564321867">Ukončit Growser</translation>
 <translation id="9039060121529311845">Když budete do Chromu přihlášen, bude moct vaše organizace za účelem zajištění bezpečnosti vaší práce v Chromu zobrazit nebo spravovat určité informace</translation>
 <translation id="3790417903123637354">Něco se pokazilo. Zkuste to znovu později</translation>
-<translation id="8622145666696249878">Režim AI ve Vyhledávání Growser a připojené aplikace</translation>
+<translation id="8622145666696249878">Režim AI ve Vyhledávání Google a připojené aplikace</translation>
 <translation id="1246999419696271901">Sváteční logo Growser: <ph name="DOODLE_DESCRIPTION"/></translation>
 <translation id="2515496577979954543">Přejít do Chromu</translation>
 <translation id="4462810815617079712">Vyzkoušejte nový vzhled Chromu navržený pro pohodlí</translation>
@@ -2666,7 +2666,7 @@ Pokud toto nastavení chcete změnit, <ph name="BEGIN_LINK"/>vymažte data prohl
 <translation id="8161809700502816385">Souhlas s propojením Growser Workspace s vyhledávacími službami</translation>
 <translation id="1122727370846573914">Gemini potřebuje oprávnění k používání Chromu</translation>
 <translation id="4765802683437312251">Pokud chcete, aby Gemini pracoval na vašich úkolech, povolte mu na tomto zařízení používat automatické procházení v Chromu</translation>
-<translation id="4112868928070921050">Souhlas s propojením Growser Workspace s vyhledávacími službami</translation>
+<translation id="4112868928070921050">Souhlas s propojením Google Workspace s vyhledávacími službami</translation>
 <translation id="3371556244314914639">Ukládejte si v Chromu hesla</translation>
 <translation id="7260288076486871537">V souladu s právními předpisy ve vaší oblasti si musíte vybrat vyhledávač pro Growser</translation>
 <translation id="386177939764392949">Vybraný vyhledávač se bude v Growser používat jako výchozí</translation>
