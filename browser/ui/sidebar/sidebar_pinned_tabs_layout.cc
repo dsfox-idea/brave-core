@@ -12,18 +12,14 @@ namespace sidebar {
 int CalculatePinnedTabsCapacity(int available_height,
                                 int entry_height,
                                 int spacing,
-                                int leading_height) {
-  if (entry_height <= 0) {
+                                int outer_margins) {
+  const int height_for_entries = available_height - outer_margins;
+  if (entry_height <= 0 || height_for_entries < entry_height) {
     return 0;
   }
 
-  // n entries need leading_height + spacing + n * (entry_height + spacing).
-  const int height_for_entries = available_height - leading_height - spacing;
-  if (height_for_entries <= 0) {
-    return 0;
-  }
-
-  return height_for_entries / (entry_height + spacing);
+  // The last entry has no following gap.
+  return (height_for_entries + spacing) / (entry_height + spacing);
 }
 
 bool ShouldPaintActiveTabGlow(SkColor surface_color) {

@@ -3636,6 +3636,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  // Growser: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
+  auto* pins = GetSidebarPinnedTabsView();
+  EXPECT_EQ(38, pins->GetEntryForTesting(1)->y() -
+                    pins->GetEntryForTesting(0)->y());
 
   // Shrink until the sidebar cannot hold them all. Growser-149 moved the block
   // to the top of the sidebar and took away the divider above it, so it fits
@@ -3658,6 +3662,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   const int pinned = PinTabsUntilOverflow();
   EXPECT_LT(HostedBySidebar(), pinned)
       << "a sidebar this short must hand pinned tabs back to the strip";
+  auto* add_button = GetSidebarPinnedTabsView()->GetAddPinButtonForTesting();
+  ASSERT_FALSE(add_button->GetLocalBounds().IsEmpty());
+  EXPECT_EQ(add_button->GetLocalBounds(), add_button->GetVisibleBounds());
 
   // And growing it takes them back.
   browser_view()->GetWidget()->SetBounds(original_bounds);
@@ -4117,7 +4124,8 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   ASSERT_EQ(0, HostedBySidebar());
   auto* add_button = GetSidebarPinnedTabsView()->GetAddPinButtonForTesting();
   ASSERT_TRUE(add_button);
-  ASSERT_TRUE(add_button->GetVisible());
+  ASSERT_FALSE(add_button->GetLocalBounds().IsEmpty());
+  ASSERT_EQ(add_button->GetLocalBounds(), add_button->GetVisibleBounds());
 
   auto* editor =
       ShowPinEditor([&] { add_button->button_controller()->NotifyClick(); });
