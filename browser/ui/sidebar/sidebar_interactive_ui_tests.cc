@@ -5,20 +5,43 @@
 
 #include <algorithm>
 
+#include "base/test/run_until.h"  // Growser-gh61
 #include "brave/browser/ui/sidebar/sidebar_browsertest_base.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_model.h"
+#include "brave/browser/ui/sidebar/sidebar_service_factory.h"  // Growser-gh61
+#include "brave/browser/ui/views/frame/brave_browser_view.h"  // Growser-gh61
+#include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"  // Growser-gh61
+#include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"  // Growser-gh61
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh61
 #include "brave/components/sidebar/browser/sidebar_item.h"
+#include "brave/components/sidebar/browser/sidebar_service.h"  // Growser-gh61
+#include "chrome/app/chrome_command_ids.h"  // Growser-gh61
+#include "chrome/browser/profiles/profile.h"  // Growser-gh61
+#include "chrome/browser/ui/accelerator_table.h"  // Growser-gh61
+#include "chrome/browser/ui/browser_commands.h"  // Growser-gh61
+#include "chrome/browser/ui/browser_tabstrip.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_window.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/test/base/interactive_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "chrome/test/interaction/interactive_browser_test.h"
+#include "components/prefs/pref_service.h"  // Growser-gh61
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
+#include "ui/base/accelerators/accelerator.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/events/base_event_utils.h"  // Growser-gh61
+#include "ui/events/event.h"  // Growser-gh61
+#include "ui/views/controls/label.h"  // Growser-gh61
+#include "ui/views/test/views_test_utils.h"  // Growser-gh61
+#include "ui/views/view_utils.h"  // Growser-gh61
+#include "ui/views/widget/widget.h"  // Growser-gh61
+#include "ui/views/widget/widget_delegate.h"  // Growser-gh61
+#include "ui/views/window/non_client_view.h"  // Growser-gh61
 #include "url/gurl.h"
+#include "url/url_constants.h"  // Growser-gh61
 
 namespace sidebar {
 
@@ -99,5 +122,121 @@ IN_PROC_BROWSER_TEST_F(SidebarInteractiveUITest, IterateBuiltInWebTypeTest) {
   EXPECT_EQ(0, tab_model()->active_index());
 }
 #endif  // BUILDFLAG(ENABLE_BRAVE_WALLET)
+
+// Growser-gh61: a pinned entry's hover popup opens only in an active window
+// (SidebarPinnedTabView::ShowHoverPopup), and only this binary can make a
+// window active. In the sharded browser_tests on Windows the window was active
+// in some runs and not in others, so these tests live here.
+class SidebarPinnedTabHoverInteractiveUITest : public SidebarBrowserTest {
+ protected:
+  void SetUpOnMainThread() override {
+    SidebarBrowserTest::SetUpOnMainThread();
+    SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+        ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
+    for (int i = 0; i < 3; i++) {
+      chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+      tab_model()->SetTabPinned(i, true);
+    }
+    browser()->GetProfile()->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs,
+                                                    true);
+    views::test::RunScheduledLayout(browser_view());
+    browser_view()->DeprecatedLayoutImmediately();
+    ASSERT_GE(GetSidebarPinnedTabsView()->hosted_count(), 3);
+    ASSERT_TRUE(ui_test_utils::BringBrowserWindowToFront(browser()));
+  }
+
+  static ui::MouseEvent MouseEventAt(ui::EventType type, const gfx::Point& p) {
+    return ui::MouseEvent(type, p, p, ui::EventTimeForNow(), ui::EF_NONE,
+                          ui::EF_NONE);
+  }
+
+  // Hovers |entry| and returns the popup once its timer has shown it. A real
+  // macOS window reports visible a moment after ShowInactive(), so this waits
+  // for the window, not only for the widget to exist.
+  const views::Widget* Hover(SidebarPinnedTabView* entry) {
+    const gfx::Point center = entry->GetLocalBounds().CenterPoint();
+    entry->OnMouseEntered(MouseEventAt(ui::EventType::kMouseEntered, center));
+    EXPECT_TRUE(base::test::RunUntil([&] {
+      const auto* popup = entry->GetHoverPopupForTesting();
+      return popup && popup->IsVisible();
+    }));
+    return entry->GetHoverPopupForTesting();
+  }
+
+  void Unhover(SidebarPinnedTabView* entry) {
+    const gfx::Point center = entry->GetLocalBounds().CenterPoint();
+    entry->OnMouseExited(MouseEventAt(ui::EventType::kMouseExited, center));
+  }
+
+  // The shortcut label of |popup|, or null when it shows only the title.
+  static const views::Label* ShortcutOf(const views::Widget* popup) {
+    const auto& labels =
+        popup->widget_delegate()->GetContentsView()->children();
+    return labels.size() == 2 ? views::AsViewClass<views::Label>(labels[1])
+                              : nullptr;
+  }
+
+  static std::u16string ShortcutText(int command_id) {
+    ui::Accelerator accelerator;
+    EXPECT_TRUE(GetAcceleratorForCommandId(command_id, &accelerator));
+    return accelerator.GetShortcutText();
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabHoverInteractiveUITest,
+                       HoverPopupShowsTheTabSelectionShortcut) {
+  auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(1);
+  const auto* popup = Hover(entry);
+  ASSERT_TRUE(popup);
+  EXPECT_FALSE(popup->IsActive());
+
+  // The drawn bubble, not the window: on Windows the window includes the
+  // shadow, which may lie over the entry.
+  const views::View* frame = popup->non_client_view()->frame_view();
+  gfx::Rect bubble = frame->GetContentsBounds();
+  views::View::ConvertRectToScreen(frame, &bubble);
+  EXPECT_LE(bubble.bottom(), entry->GetBoundsInScreen().y())
+      << "bubble " << bubble.ToString() << ", entry "
+      << entry->GetBoundsInScreen().ToString();
+
+  const auto* shortcut = ShortcutOf(popup);
+  ASSERT_TRUE(shortcut);
+  EXPECT_EQ(shortcut->GetText(), ShortcutText(IDC_SELECT_TAB_1));
+
+  chrome::ExecuteCommand(browser(), IDC_SELECT_TAB_1);
+  EXPECT_EQ(tab_model()->active_index(), 1);
+  Unhover(entry);
+  EXPECT_FALSE(entry->GetHoverPopupForTesting());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabHoverInteractiveUITest,
+                       HoverPopupShowsLastTabShortcutOnlyForItsTarget) {
+  for (int i = tab_model()->IndexOfFirstNonPinnedTab(); i < 9; ++i) {
+    chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+    tab_model()->SetTabPinned(tab_model()->count() - 1, true);
+  }
+  auto* widget = browser_view()->GetWidget();
+  gfx::Rect bounds = widget->GetWindowBoundsInScreen();
+  bounds.set_height(900);
+  widget->SetBounds(bounds);
+  views::test::RunScheduledLayout(browser_view());
+  ASSERT_GE(GetSidebarPinnedTabsView()->hosted_count(), 9);
+
+  // The ninth entry is not the last tab, so Ctrl+9 would not select it.
+  auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(8);
+  const auto* popup = Hover(entry);
+  ASSERT_TRUE(popup);
+  EXPECT_FALSE(ShortcutOf(popup));
+  Unhover(entry);
+
+  // With the trailing tab gone it is, and the popup says so.
+  ASSERT_EQ(tab_model()->count(), 10);
+  tab_model()->CloseWebContentsAt(9, TabCloseTypes::CLOSE_NONE);
+  popup = Hover(entry);
+  ASSERT_TRUE(popup);
+  const auto* shortcut = ShortcutOf(popup);
+  ASSERT_TRUE(shortcut);
+  EXPECT_EQ(shortcut->GetText(), ShortcutText(IDC_SELECT_LAST_TAB));
+}
 
 }  // namespace sidebar

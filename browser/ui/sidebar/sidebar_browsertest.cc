@@ -94,7 +94,6 @@
 #include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
 #include "chrome/browser/themes/theme_service.h"
 #include "chrome/browser/themes/theme_service_factory.h"
-#include "chrome/browser/ui/accelerator_table.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -142,7 +141,6 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
-#include "ui/base/accelerators/accelerator.h"             // Growser-gh61
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/ui_base_features.h"
@@ -165,7 +163,6 @@
 #include "ui/views/controls/resize_area.h"
 #include "ui/views/controls/button/button_controller.h"  // Growser-gh61
 #include "ui/views/controls/button/label_button.h"
-#include "ui/views/controls/label.h"  // Growser-gh61
 #include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
@@ -3840,76 +3837,6 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
 
   // Past the end, and past the pinned tabs, there is no tab to ask about.
   EXPECT_FALSE(view->GetTabForEntryForTesting(kPinnedTabCount));
-}
-
-// Growser-gh61
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       HoverPopupShowsTheTabSelectionShortcut) {
-  SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-
-  auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(1);
-  const gfx::Point center = entry->GetLocalBounds().CenterPoint();
-  entry->OnMouseEntered(MouseEventAt(ui::EventType::kMouseEntered, center));
-
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return entry->GetHoverPopupForTesting() != nullptr; }));
-  const auto* popup = entry->GetHoverPopupForTesting();
-  EXPECT_TRUE(popup->IsVisible());
-  EXPECT_FALSE(popup->IsActive());
-  EXPECT_LE(popup->GetClientAreaBoundsInScreen().bottom(),
-            entry->GetBoundsInScreen().y());
-
-  const auto& labels = popup->widget_delegate()->GetContentsView()->children();
-  ASSERT_EQ(labels.size(), 2u);
-  const auto* shortcut = views::AsViewClass<views::Label>(labels[1]);
-  ASSERT_TRUE(shortcut);
-  ui::Accelerator accelerator;
-  ASSERT_TRUE(GetAcceleratorForCommandId(IDC_SELECT_TAB_1, &accelerator));
-  EXPECT_EQ(shortcut->GetText(), accelerator.GetShortcutText());
-
-  chrome::ExecuteCommand(browser(), IDC_SELECT_TAB_1);
-  EXPECT_EQ(tab_model()->active_index(), 1);
-  entry->OnMouseExited(MouseEventAt(ui::EventType::kMouseExited, center));
-  EXPECT_FALSE(entry->GetHoverPopupForTesting());
-}
-
-// Growser-gh61
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       HoverPopupShowsLastTabShortcutOnlyForItsTarget) {
-  for (int i = kPinnedTabCount; i < 9; ++i) {
-    chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
-    tab_model()->SetTabPinned(tab_model()->count() - 1, true);
-  }
-  auto* widget = browser_view()->GetWidget();
-  gfx::Rect bounds = widget->GetWindowBoundsInScreen();
-  bounds.set_height(900);
-  widget->SetBounds(bounds);
-  SetShowPinnedTabs(true);
-  ASSERT_GE(HostedBySidebar(), 9);
-
-  auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(8);
-  const gfx::Point center = entry->GetLocalBounds().CenterPoint();
-  entry->OnMouseEntered(MouseEventAt(ui::EventType::kMouseEntered, center));
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return entry->GetHoverPopupForTesting() != nullptr; }));
-  const auto* popup = entry->GetHoverPopupForTesting();
-  EXPECT_EQ(popup->widget_delegate()->GetContentsView()->children().size(), 1u);
-  entry->OnMouseExited(MouseEventAt(ui::EventType::kMouseExited, center));
-
-  ASSERT_EQ(tab_model()->count(), 10);
-  tab_model()->CloseWebContentsAt(9, TabCloseTypes::CLOSE_NONE);
-  entry->OnMouseEntered(MouseEventAt(ui::EventType::kMouseEntered, center));
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return entry->GetHoverPopupForTesting() != nullptr; }));
-  popup = entry->GetHoverPopupForTesting();
-  const auto& labels = popup->widget_delegate()->GetContentsView()->children();
-  ASSERT_EQ(labels.size(), 2u);
-  const auto* shortcut = views::AsViewClass<views::Label>(labels[1]);
-  ASSERT_TRUE(shortcut);
-  ui::Accelerator accelerator;
-  ASSERT_TRUE(GetAcceleratorForCommandId(IDC_SELECT_LAST_TAB, &accelerator));
-  EXPECT_EQ(shortcut->GetText(), accelerator.GetShortcutText());
 }
 
 // Growser-186: the entry draws the icon the STRIP draws, not the one the page

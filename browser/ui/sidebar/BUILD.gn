@@ -270,6 +270,14 @@ source_set("interactive_ui_tests") {
     ":sidebar_impl",
     ":test_support",
     "//base",
+    "//base/test:test_support",  # Growser-gh61
+    "//brave/app:command_ids",  # Growser-gh61
+    "//brave/browser/ui/views/sidebar",  # Growser-gh61
+    "//chrome/browser",  # Growser-gh61
+    "//chrome/browser/profiles:profile",  # Growser-gh61
+    "//components/prefs",  # Growser-gh61
+    "//ui/events",  # Growser-gh61
+    "//ui/gfx",  # Growser-gh61
     "//brave/browser/ui",
     "//brave/browser/ui/views/frame",
     "//brave/browser/ui/views/frame/split_view",
