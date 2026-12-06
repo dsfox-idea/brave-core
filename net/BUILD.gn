@@ -10,6 +10,7 @@ source_set("unit_tests") {
   sources = [
     "base/brave_host_port_pair_unittest.cc",
     "decentralized_dns/constants_unittest.cc",
+    "extras/sqlite/growser_cookie_plaintext_encryption_unittest.cc",  # Growser-451
     "http/partitioned_host_state_map_unittest.cc",
     "http/transport_security_state_unittest.cc",
   ]
@@ -25,10 +26,14 @@ source_set("unit_tests") {
     "//base",
     "//base/test:test_support",
     "//brave/net/base:unit_tests",
+    "//crypto",  # Growser-451
     "//net",
     "//net:test_support",
+    "//net:extras",  # Growser-451
     "//net/http:transport_security_state_unittest_data_default",
     "//net/tools/huffman_trie:huffman_trie_generator_sources",
+    "//sql",  # Growser-451
+    "//sql:test_support",  # Growser-451
     "//testing/gtest",
     "//url",
   ]
