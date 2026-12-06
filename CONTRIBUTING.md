@@ -37,6 +37,22 @@ issue.
 5. Mark every line you change in Chromium or upstream Brave code with a
    `// Growser` comment, so the change is easy to find on the next upstream
    merge. The maintainer adds the tracker number when merging.
+6. A new file starts with your own copyright line and the MPL-2.0 notice,
+   in the comment style of the file type:
+
+   ```
+   Copyright (c) <year> <your name>. All rights reserved.
+   This Source Code Form is subject to the terms of the Mozilla Public
+   License, v. 2.0. If a copy of the MPL was not distributed with this file,
+   You can obtain one at https://mozilla.org/MPL/2.0/.
+   ```
+
+   A file you only edit keeps its header.
+7. If your change builds on another open pull request, branch from that
+   pull request's branch and make it the base of yours; say so in the
+   description. They are merged bottom up, and the base is switched to
+   `main` once the lower one is in. Bring a branch up to date by merging,
+   not by force-pushing over commits a reviewer has seen.
 
 A pull request is merged after the maintainer has built it and run the
 release checks locally. Changes that are useful to every Brave user belong
