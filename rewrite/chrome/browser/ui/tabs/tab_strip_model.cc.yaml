@@ -129,3 +129,24 @@ substitutions:
                 continue;
               }
               \1
+
+  - description: Keep user-closed sidebar pins in the strip for discard.
+    regex:
+      re_pattern: '(void TabStripModel::CloseTabs\([\s\S]*?)(  if \(filtered_items\.empty\(\)\) \{)'
+      replace: |-
+        \1  // Growser: closing a sidebar pin suspends its page.
+          if (!closing_all_) {
+            sidebar::SchedulePinnedTabDiscards(
+                delegate()->GetBrowserWindowInterface(), close_types, filtered_items);
+          }
+        \2
+
+  - description: Navigate explicitly closed sidebar pins home before selection observers reload them.
+    regex:
+      re_pattern: '(void TabStripModel::OnChange\([\s\S]*?)(  OnActiveTabChanged\(selection\);)'
+      replace: |-
+        \1  // Growser: select the sidebar pin's home before the discard reload.
+          if (selection.active_tab_changed()) {
+            sidebar::ReopenDiscardedSidebarPin(selection.new_tab);
+          }
+        \2

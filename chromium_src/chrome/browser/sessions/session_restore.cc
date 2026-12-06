@@ -3,8 +3,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+#include "brave/browser/sessions/brave_session_keys.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/sessions/session_restore_delegate.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
@@ -14,6 +20,7 @@
 #include "components/sessions/core/session_types.h"
 #include "content/public/browser/web_contents.h"
 #include "url/gurl.h"
+#include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/browser/containers/container_specifier_utils.h"
@@ -26,7 +33,58 @@
 // that the upstream sessions target does not depend on Brave ephemeral storage.
 bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 
+namespace sidebar {
+
+const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
+void FinishSidebarPinWindowRestore(BrowserWindowInterface* browser);
+bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
+
+}  // namespace sidebar
+
 namespace {
+
+bool IsSuspendedSidebarPin(content::WebContents* contents) {
+  return contents->WasDiscarded() && sidebar::GetPinnedTabHomeURL(contents);
+}
+
+bool IsSidebarPinInSavedWindow(const sessions::SessionTab& tab) {
+  const auto it = tab.extra_data.find(sidebar::kPinnedTabHomeURLKey);
+  if (!tab.pinned || it == tab.extra_data.end()) {
+    return false;
+  }
+  const GURL home(it->second);
+  return home.is_valid() && !home.SchemeIs(url::kJavaScriptScheme);
+}
+
+int GetSelectedTabIndexForSidebarPinRestore(
+    const sessions::SessionWindow& window,
+    BrowserWindowInterface* browser,
+    int selected_tab_index) {
+  if (!sidebar::ShouldHostSidebarPinnedTabs(browser) ||
+      !IsSidebarPinInSavedWindow(*window.tabs[selected_tab_index])) {
+    return selected_tab_index;
+  }
+
+  const auto next = std::ranges::find_if(window.tabs, [](const auto& tab) {
+    return !tab->navigations.empty() && !IsSidebarPinInSavedWindow(*tab);
+  });
+  return next == window.tabs.end()
+             ? TabStripModel::kNoTab
+             : static_cast<int>(std::distance(window.tabs.begin(), next));
+}
+
+void LoadRestoredTabsExceptSidebarPins(
+    const std::vector<SessionRestoreDelegate::RestoredTab>& restored_tabs,
+    base::TimeTicks restore_started) {
+  std::vector<SessionRestoreDelegate::RestoredTab> tabs_to_load;
+  tabs_to_load.reserve(restored_tabs.size());
+  for (const auto& tab : restored_tabs) {
+    if (!IsSuspendedSidebarPin(tab.contents())) {
+      tabs_to_load.push_back(tab);
+    }
+  }
+  SessionRestoreDelegate::RestoreTabs(tabs_to_load, restore_started);
+}
 
 void BraveNavigateStartupTab(const StartupTab& tab,
                              BrowserWindowInterface* browser,

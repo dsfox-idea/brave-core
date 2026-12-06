@@ -18,7 +18,7 @@ substitutions:
         (.+)(serialized_tabs.Append\(EncodeTab.*)
       replace: |-
         \1\2
-        \1BraveModifyEncodedPinnedTab(web_contents, serialized_tabs.back());
+        \1BraveModifyEncodedPinnedTab(web_contents, serialized_tabs.back(), kURL);
 
   - description: 'Add handler to modify decoded pinned tab'
     regex:

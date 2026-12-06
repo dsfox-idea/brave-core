@@ -1301,6 +1301,7 @@ source_set("ui") {
 
   if (toolkit_views) {
     deps += [
+      "//brave/app:sidebar_pin_editor_strings",
       "//brave/browser/ui/sidebar",
       "//brave/browser/ui/views/side_panel",
       "//brave/browser/ui/views/sidebar",
@@ -1310,6 +1311,9 @@ source_set("ui") {
       "//chrome/browser/ui:singleton_tabs",
       "//chrome/browser/ui/views",
       "//components/favicon_base",
+      "//components/vector_icons",
+      "//services/data_decoder/public/cpp",
+      "//ui/gfx/codec",
     ]
 
     sources += [
@@ -1320,6 +1324,8 @@ source_set("ui") {
       "views/sidebar/sidebar_control_view.cc",
       "views/sidebar/sidebar_edit_item_bubble_delegate_view.cc",
       "views/sidebar/sidebar_edit_item_bubble_delegate_view.h",
+      "views/sidebar/sidebar_edit_pin_bubble.cc",
+      "views/sidebar/sidebar_edit_pin_bubble.h",
       "views/sidebar/sidebar_item_add_button.cc",
       "views/sidebar/sidebar_item_add_button.h",
       "views/sidebar/sidebar_item_added_feedback_bubble.cc",

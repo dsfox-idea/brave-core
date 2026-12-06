@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/tabs/tab_strip_model.cc b/chrome/browser/ui/tabs/tab_strip_model.cc
-index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac034b05dd 100644
+index 071f2205482f268cff433e7ba4174c140cdecaa4..0ab529f179c93fd49c5969c007417e60a3247961 100644
 --- a/chrome/browser/ui/tabs/tab_strip_model.cc
 +++ b/chrome/browser/ui/tabs/tab_strip_model.cc
 @@ -197,6 +197,15 @@ void RecordToggleFocusGroupMetrics(bool is_unfocus,
@@ -42,7 +42,18 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac
        owned_tabs_and_collections.emplace_back(DetachTabWithReasonAt(
            index, TabRemovedReason::kInsertedIntoOtherTabStrip,
            tabs::TabInterface::DetachReason::kInsertIntoOtherWindow));
-@@ -1887,6 +1904,7 @@ void TabStripModel::AddTab(std::unique_ptr<tabs::TabModel> tab,
+@@ -796,6 +813,10 @@ tabs::TabModel* TabStripModel::GetActiveTabModel() const {
+ void TabStripModel::OnChange(const TabStripModelChange& change,
+                              const TabStripSelectionChange& selection) {
+   CompleteModelUpdateTransaction();
++  // Growser: select the sidebar pin's home before the discard reload.
++  if (selection.active_tab_changed()) {
++    sidebar::ReopenDiscardedSidebarPin(selection.new_tab);
++  }
+   OnActiveTabChanged(selection);
+ 
+   for (auto& observer : observers_) {
+@@ -1887,6 +1908,7 @@ void TabStripModel::AddTab(std::unique_ptr<tabs::TabModel> tab,
    if (ui::PageTransitionTypeIncludingQualifiersIs(transition,
                                                    ui::PAGE_TRANSITION_TYPED) &&
        index == count()) {
@@ -50,7 +61,7 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac
      // Also, any tab opened at the end of the TabStrip with a "TYPED"
      // transition inherit opener as well. This covers the cases where the user
      // creates a New Tab (e.g. Ctrl+T, or clicks the New Tab button), or types
-@@ -2885,6 +2903,15 @@ bool TabStripModel::IsContextMenuCommandEnabled(
+@@ -2885,6 +2907,15 @@ bool TabStripModel::IsContextMenuCommandEnabled(
    }
  
    switch (command_id) {
@@ -66,7 +77,7 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac
      case CommandNewTabToRight:
      case CommandCloseTab:
        return true;
-@@ -3068,6 +3095,15 @@ void TabStripModel::ExecuteContextMenuCommand(tabs::TabHandle context_tab,
+@@ -3068,6 +3099,15 @@ void TabStripModel::ExecuteContextMenuCommand(tabs::TabHandle context_tab,
      MaybeActivateBrowserWindow(delegate());
    }
    switch (command_id) {
@@ -82,7 +93,19 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac
      case CommandNewTabToRight: {
        base::UmaHistogramCounts1000(
            "Tab.ContextMenu.NewTabToRight.SelectedTabsCount",
-@@ -4815,7 +4851,7 @@ void TabStripModel::MoveTabRelative(TabRelativeDirection direction) {
+@@ -4382,6 +4422,11 @@ void TabStripModel::CloseTabs(base::span<content::WebContents* const> items,
+     }
+   }
+ 
++  // Growser: closing a sidebar pin suspends its page.
++  if (!closing_all_) {
++    sidebar::SchedulePinnedTabDiscards(
++        delegate()->GetBrowserWindowInterface(), close_types, filtered_items);
++  }
+   if (filtered_items.empty()) {
+     return;
+   }
+@@ -4815,7 +4860,7 @@ void TabStripModel::MoveTabRelative(TabRelativeDirection direction) {
  
  std::pair<std::optional<int>, std::optional<int>>
  TabStripModel::GetAdjacentTabsAfterSelectedMove(
@@ -91,7 +114,7 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..ccc2bc447060655089d2ab6d5a799aac
      int destination_index) {
    const int pinned_tab_count = IndexOfFirstNonPinnedTab();
    const std::vector<int> pinned_selected_indices = GetSelectedPinnedTabs();
-@@ -5318,8 +5354,10 @@ void TabStripModel::InsertTabAtIndexImpl(
+@@ -5318,8 +5363,10 @@ void TabStripModel::InsertTabAtIndexImpl(
    }
  
    tabs::TabInterface* old_active_tab = GetActiveTab();

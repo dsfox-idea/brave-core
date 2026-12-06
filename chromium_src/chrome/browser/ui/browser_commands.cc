@@ -27,6 +27,12 @@
 
 class ReadingListModel;
 
+namespace sidebar {
+
+void RestoreStartupSidebarPins(BrowserWindowInterface* browser);
+
+}  // namespace sidebar
+
 namespace {
 
 // Returns true if the reload was handled by Brave (a new Tor connection was

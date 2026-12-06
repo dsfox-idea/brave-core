@@ -57,3 +57,27 @@ substitutions:
       function_name: AppendURLsToBrowser
       code: |-
         MaybeAddFallbackTabIfEmpty(browser);
+  - description: Skip background loads for restored sidebar pins.
+    regex:
+      pattern: 'SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);'
+      replace: 'LoadRestoredTabsExceptSidebarPins(restored_tabs, restore_started_);'
+  - description: Select an ordinary tab if the saved active tab was a sidebar pin.
+    regex:
+      re_pattern: |-
+        const int selected_tab_index = std::clamp\(\s*window.selected_tab_index, 0, static_cast<int>\(window.tabs.size\(\) - 1\)\);
+      replace: |-
+        const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
+                window, browser,
+                std::clamp(window.selected_tab_index, 0,
+                           static_cast<int>(window.tabs.size() - 1)));
+  - description: Keep the fallback tab active if the selected restored tab stays discarded.
+    regex:
+      pattern: 'if (!is_selected_tab) {'
+      replace: 'if (!is_selected_tab || IsSuspendedSidebarPin(web_contents)) {'
+
+  - description: Drop the temporary foreground tab when session restore has ordinary tabs.
+    regex:
+      re_pattern: '(\}\(\);\s*)(if \(auto fallback_index = MaybeAddFallbackTabIfEmpty\(browser\);)'
+      replace: |-
+        \1sidebar::FinishSidebarPinWindowRestore(browser);
+          \2

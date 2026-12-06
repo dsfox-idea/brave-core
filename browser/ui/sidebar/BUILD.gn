@@ -8,6 +8,7 @@ import("//brave/components/brave_news/common/buildflags/buildflags.gni")
 import("//brave/components/brave_origin/buildflags/buildflags.gni")
 import("//brave/components/brave_talk/buildflags/buildflags.gni")
 import("//brave/components/brave_wallet/common/buildflags/buildflags.gni")
+import("//brave/components/containers/buildflags/buildflags.gni")
 import("//brave/components/playlist/core/common/buildflags/buildflags.gni")
 import("//brave/components/tor/buildflags/buildflags.gni")
 import("//build/config/ui.gni")
@@ -20,6 +21,8 @@ source_set("sidebar") {
     "sidebar.h",
     "sidebar_controller.h",
     "sidebar_model.h",
+    "sidebar_pinned_tab_data.h",
+
     # Growser-140
     "sidebar_pinned_tabs_layout.h",
     "sidebar_service_factory.h",
@@ -50,6 +53,7 @@ source_set("sidebar_impl") {
   sources = [
     "sidebar_controller.cc",
     "sidebar_model.cc",
+    "sidebar_pinned_tab_data.cc",
     "sidebar_pinned_tabs_layout.cc",
     "sidebar_service_factory.cc",
     "sidebar_tab_helper.cc",
@@ -63,9 +67,12 @@ source_set("sidebar_impl") {
     ":sidebar",
     "//base",
     "//brave/browser/misc_metrics",
+    "//brave/browser/sessions",
+    "//brave/browser/ui/tabs:tabs_public",
     "//brave/browser/ui/views/frame/split_view",
     "//brave/components/brave_origin/buildflags",
     "//brave/components/brave_talk/buildflags",
+    "//brave/components/containers/buildflags",
     "//brave/components/sidebar/common",
     "//chrome/browser:browser_process",
     "//chrome/browser/favicon",
@@ -75,6 +82,8 @@ source_set("sidebar_impl") {
     "//chrome/browser/profiles",
     "//chrome/browser/search",
     "//chrome/browser/search_engines",
+    "//chrome/browser/sessions",
+    "//chrome/browser/tab_list",
     "//chrome/browser/ui:browser_tabstrip",
     "//chrome/browser/ui:browser_window_header",
     "//chrome/browser/ui:singleton_tabs",
@@ -83,19 +92,29 @@ source_set("sidebar_impl") {
     "//chrome/browser/ui/navigator",
     "//chrome/browser/ui/side_panel",
     "//chrome/browser/ui/side_panel:side_panel_views_dependent",
+    "//chrome/browser/ui/tabs",
+    "//chrome/browser/ui/tabs:tab_enums",
     "//chrome/browser/ui/tabs:tab_strip",
     "//chrome/browser/ui/views/frame:browser_view_header",
     "//chrome/browser/ui/views/side_panel",
     "//components/image_fetcher/core",
     "//components/pref_registry",
     "//components/prefs",
+    "//components/sessions",
     "//components/tabs:public",
     "//components/user_prefs",
+    "//content/public/browser",
+    "//skia",
     "//ui/base",
+    "//ui/gfx",
+    "//ui/gfx/codec",
   ]
 
   if (enable_ai_chat) {
     deps += [ "//brave/components/ai_chat/core/browser" ]
+  }
+  if (enable_containers) {
+    deps += [ "//brave/components/containers/content/browser" ]
   }
 
   if (enable_brave_wallet) {

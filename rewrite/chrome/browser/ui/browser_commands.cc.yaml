@@ -126,3 +126,14 @@ substitutions:
       re_pattern: '(content::WebContents\*\s+DuplicateTabAt\(.*?)tab_strip_model->InsertWebContentsAt\('
       re_flags: [DOTALL]
       replace: '\1BraveInsertDuplicatedTab(tab_strip_model, index, '
+
+  - description: Restore discarded sidebar pins when reopening the profile's last window.
+    regex:
+      re_pattern: '(BrowserWindowInterface\* OpenEmptyWindow\([\s\S]*?)(  // Startup tabs could be created during browser creation\.)'
+      replace: |-
+        \1  // Growser: reopening a window also restores its dormant sidebar pins.
+          if (should_trigger_session_restore) {
+            sidebar::RestoreStartupSidebarPins(browser);
+          }
+
+        \2

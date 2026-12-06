@@ -5,9 +5,11 @@
 
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <utility>
+#include <vector>
 #include <variant>
 
 #include "base/functional/bind.h"
@@ -16,6 +18,16 @@
 #include "brave/components/tabs/public/tree_tab_node_tab_collection.h"
 #include "chrome/browser/ui/views/tabs/dragging/tab_drag_controller.h"
 #include "components/tabs/public/tab_strip_collection.h"
+
+namespace sidebar {
+
+void SchedulePinnedTabDiscards(
+    BrowserWindowInterface* browser,
+    uint32_t close_types,
+    std::vector<content::WebContents*>& closing_contents);
+void ReopenDiscardedSidebarPin(tabs::TabInterface* tab);
+
+}  // namespace sidebar
 
 #include <chrome/browser/ui/tabs/tab_strip_model.cc>  // IWYU pragma: export
 

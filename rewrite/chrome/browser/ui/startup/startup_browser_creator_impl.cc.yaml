@@ -18,3 +18,10 @@ substitutions:
             if (BraveIsScheduledForCleanup(tab.url, profile_)) {
               continue;
             }
+
+  - description: Keep saved Growser sidebar pins out of the active-tab overwrite path.
+    regex:
+      re_pattern: '(if \(first_tab && )(browser->GetTabStripModel\(\)->count\(\) &&)'
+      replace: |-
+        \1!tab.is_sidebar_pinned &&
+                \2

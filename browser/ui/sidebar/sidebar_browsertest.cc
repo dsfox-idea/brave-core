@@ -8,14 +8,17 @@
 #include <optional>
 #include <string_view>
 
+#include "base/base64.h"
 #include "base/check.h"
 #include "base/functional/bind.h"
+#include "base/functional/function_ref.h"
 #include "base/i18n/rtl.h"
 #include "base/i18n/test/scoped_rtl_for_testing.h"
 #include "base/memory/weak_ptr.h"
 #include "base/run_loop.h"
 #include "base/scoped_observation.h"
 #include "base/strings/strcat.h"
+#include "base/strings/utf_string_conversions.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/test/bind.h"
@@ -30,6 +33,7 @@
 #include "brave/browser/ui/sidebar/sidebar_browsertest_base.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_model.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_web_panel_controller.h"
@@ -48,6 +52,7 @@
 #include "brave/browser/ui/views/side_panel/side_panel_utils.h"
 #include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_control_view.h"
+#include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_items_contents_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_items_scroll_view.h"
@@ -63,6 +68,7 @@
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
+#include "brave/components/constants/pref_names.h"
 #include "brave/components/constants/brave_switches.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/constants.h"
@@ -87,6 +93,7 @@
 #include "chrome/browser/ui/side_panel/side_panel_registry.h"
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/features.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/favicon/content/content_favicon_driver.h"
 #include "chrome/browser/ui/tabs/tab_data.h"  // Growser-232
@@ -104,7 +111,10 @@
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
+#include "content/public/browser/navigation_controller.h"
+#include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
+#include "content/public/test/test_navigation_observer.h"
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "net/test/embedded_test_server/http_request.h"
@@ -112,6 +122,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "ui/base/mojom/menu_source_type.mojom-shared.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
@@ -131,16 +142,19 @@
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/resize_area.h"
+#include "ui/views/controls/button/button_controller.h"
 #include "ui/views/controls/button/label_button.h"
+#include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
 #include "ui/views/test/views_test_utils.h"
 #include "ui/views/view_utils.h"
-#include "ui/views/controls/menu/menu_controller.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/views/paint_info.h"
 #include "ui/compositor/canvas_painter.h"
+#include "ui/views/widget/any_widget_observer.h"
 #include "ui/views/widget/widget_utils.h"
+#include "ui/views/window/dialog_delegate.h"
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -2936,7 +2950,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   // a generated left button never reaches this widget at all - after
   // MoveMouseTo the entry does not even go to STATE_HOVERED - while a right
   // click through the same generator does arrive and opens a menu
-  // (RightClickOpensAMenu). Rather than test the harness, these drive the
+  // Rather than test the harness, these drive the
   // handlers directly and assert separately, with EventHandlerAt(), that a
   // real click at that point would be delivered to the entry.
   ui::MouseEvent MouseEventAt(ui::EventType type, const gfx::Point& p) {
@@ -2994,6 +3008,28 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return root->GetEventHandlerForPoint(local);
   }
 
+  views::Widget* ShowPinEditor(base::FunctionRef<void()> show) {
+    views::Widget* editor = nullptr;
+    views::AnyWidgetObserver observer(views::test::AnyWidgetTestPasskey{});
+    observer.set_shown_callback(
+        base::BindLambdaForTesting([&](views::Widget* widget) {
+          if (widget->GetName() == "SidebarEditPinBubble") {
+            editor = widget;
+          }
+        }));
+    show();
+    EXPECT_TRUE(base::test::RunUntil([&] { return editor != nullptr; }));
+    return editor;
+  }
+
+  views::Widget* OpenPinEditorForEntry(int index) {
+    return ShowPinEditor([&] {
+      views::View* entry = EntryAt(index);
+      entry->ShowContextMenu(entry->GetBoundsInScreen().CenterPoint(),
+                             ui::mojom::MenuSourceType::kMouse);
+    });
+  }
+
   std::vector<content::WebContents*> PinnedContents() {
     std::vector<content::WebContents*> contents;
     for (int i = 0; i < tab_model()->IndexOfFirstNonPinnedTab(); i++) {
@@ -3003,10 +3039,16 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   }
 };
 
-// Off by default, and turning it on moves the pinned tabs out of the strip.
+// Pins appear by default and can be returned to the tab strip.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, MovesPinnedTabsAndBack) {
-  EXPECT_FALSE(
+  EXPECT_TRUE(
       browser()->GetProfile()->GetPrefs()->GetBoolean(kSidebarShowPinnedTabs));
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+  ExpectNoTabLostOrDoubled();
+
+  SetShowPinnedTabs(false);
   EXPECT_EQ(0, HostedBySidebar());
   EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 
@@ -3014,11 +3056,6 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, MovesPinnedTabsAndBack) {
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
   ExpectNoTabLostOrDoubled();
-
-  // Turning it back off hands every one of them back.
-  SetShowPinnedTabs(false);
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 }
 
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.
@@ -3032,6 +3069,219 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, UnpinReturnsTheTab) {
   EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
   EXPECT_EQ(kPinnedTabCount - 1, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ClosingAppPinDiscardsAndReopensAtOriginalURL) {
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL original_url = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), original_url,
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+
+  auto* app_tab = tab_model()->GetActiveTab();
+  const auto app_handle = app_tab->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  const int app_index = tab_model()->GetIndexOfTab(app_tab);
+  ASSERT_EQ(kPinnedTabCount, app_index);
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  ASSERT_TRUE(tab_model()->ContainsIndex(app_index + 1));
+  const auto next_handle =
+      tab_model()->GetTabAtIndex(app_index + 1)->GetHandle();
+  const int tab_count = tab_model()->count();
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(
+      browser(), embedded_test_server()->GetURL("/title2.html")));
+  const GURL visited_url = embedded_test_server()->GetURL("/title3.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), visited_url));
+  ASSERT_EQ(app_tab, tab_model()->GetActiveTab());
+  ASSERT_EQ(visited_url, app_tab->GetContents()->GetLastCommittedURL());
+
+  chrome::CloseTab(browser());
+  ASSERT_TRUE(base::test::RunUntil([&]() {
+    auto* tab = app_handle.Get();
+    return tab && tab->GetContents()->WasDiscarded();
+  }));
+  EXPECT_EQ(next_handle, tab_model()->GetActiveTab()->GetHandle());
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_TRUE(app_handle.Get()->IsPinned());
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+
+  content::TestNavigationObserver reopen(app_handle.Get()->GetContents());
+  views::View* entry = EntryAt(app_index);
+  const gfx::Point center = entry->GetLocalBounds().CenterPoint();
+  entry->OnMousePressed(MouseEventAt(ui::EventType::kMousePressed, center));
+  entry->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
+  ASSERT_EQ(app_handle, tab_model()->GetActiveTab()->GetHandle());
+  reopen.Wait();
+  EXPECT_TRUE(reopen.last_navigation_succeeded());
+  EXPECT_EQ(original_url, reopen.last_navigation_url());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ClosingOnlyAppPinKeepsWindowOpen) {
+  SetShowPinnedTabs(false);
+  const auto handle = tab_model()->GetTabAtIndex(0)->GetHandle();
+  for (int index = tab_model()->count() - 1; index > 0; --index) {
+    tab_model()->CloseWebContentsAt(
+        index, TabCloseTypes::CLOSE_CREATE_HISTORICAL_TAB);
+  }
+  ASSERT_EQ(1, tab_model()->count());
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(1, HostedBySidebar());
+
+  chrome::CloseTab(browser());
+  ASSERT_TRUE(base::test::RunUntil([&]() {
+    auto* tab = handle.Get();
+    return tab && tab->GetContents()->WasDiscarded();
+  }));
+  EXPECT_TRUE(handle.Get()->IsPinned());
+  EXPECT_NE(handle, tab_model()->GetActiveTab()->GetHandle());
+  EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+  EXPECT_EQ(2, tab_model()->count());
+  EXPECT_EQ(1, HostedBySidebar());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PRE_RestartRestoresSidebarPinState) {
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
+  const GURL first_url("about:blank#first-pin");
+  const GURL second_url("about:blank#second-pin");
+
+  SkBitmap custom_icon;
+  custom_icon.allocN32Pixels(16, 16);
+  custom_icon.eraseColor(SK_ColorMAGENTA);
+  const auto encoded_icon = gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
+  ASSERT_TRUE(encoded_icon);
+
+  for (const GURL& url : {first_url, second_url}) {
+    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+        browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  }
+  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(0), u"First pin",
+                 first_url, {});
+  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(1), u"Second pin",
+                 second_url, base::Base64Encode(*encoded_icon));
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                         GURL("about:blank#visited-page")));
+  base::RunLoop().RunUntilIdle();
+  const auto before_move = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(2u, before_move.size());
+  ASSERT_EQ(first_url, before_move.front().url);
+
+  tab_model()->MoveWebContentsAt(1, 0, /*select_after_move=*/false);
+  base::RunLoop().RunUntilIdle();
+  const auto after_move = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(2u, after_move.size());
+  EXPECT_EQ(second_url, after_move[0].url);
+  EXPECT_EQ(first_url, after_move[1].url);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, RestartRestoresSidebarPinState) {
+  ASSERT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+
+  auto* second_pin = tab_model()->GetWebContentsAt(0);
+  auto* first_pin = tab_model()->GetWebContentsAt(1);
+  for (auto* pin : {first_pin, second_pin}) {
+    EXPECT_TRUE(pin->WasDiscarded());
+    EXPECT_FALSE(pin->IsLoading());
+    ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+    ASSERT_TRUE(GetPinnedTabLabel(pin));
+  }
+  EXPECT_EQ(GURL("about:blank#second-pin"), second_pin->GetVisibleURL());
+  EXPECT_EQ(GURL("about:blank#first-pin"), first_pin->GetVisibleURL());
+  EXPECT_EQ(u"Second pin", *GetPinnedTabLabel(second_pin));
+  EXPECT_EQ(u"First pin", *GetPinnedTabLabel(first_pin));
+  const auto icon = GetPinnedTabCustomIcon(second_pin);
+  ASSERT_FALSE(icon.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ReopeningClosedWindowRestoresDiscardedAppPin) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(kEnableWindowClosingConfirm,
+                                                  false);
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL original_url = embedded_test_server()->GetURL("/title1.html");
+  const GURL ordinary_url = embedded_test_server()->GetURL("/title2.html");
+  const GURL visited_url = embedded_test_server()->GetURL("/title3.html");
+  const GURL edited_url =
+      embedded_test_server()->GetURL("/title3.html?edited-pin=1");
+  const std::u16string edited_label = u"Restored app pin";
+  SkBitmap custom_icon;
+  custom_icon.allocN32Pixels(16, 16);
+  custom_icon.eraseColor(SK_ColorMAGENTA);
+  auto encoded_icon = gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
+  ASSERT_TRUE(encoded_icon);
+  const std::string custom_icon_base64 = base::Base64Encode(*encoded_icon);
+
+  auto* second_window = CreateBrowser(browser()->GetProfile());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(second_window, ordinary_url));
+  auto* second_model = second_window->GetTabStripModel();
+  const auto ordinary_contents =
+      second_model->GetActiveWebContents()->GetWeakPtr();
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      second_window, original_url,
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  second_model->SetTabPinned(second_model->active_index(), true);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(second_window, visited_url));
+  ASSERT_EQ(0, second_model->active_index());
+  ASSERT_TRUE(second_model->GetActiveTab()->IsPinned());
+  auto* edited_contents = second_model->GetActiveWebContents();
+  EditSidebarPin(second_window, edited_contents, edited_label, edited_url,
+                 custom_icon_base64);
+  ASSERT_EQ(custom_icon_base64, GetPinnedTabEncodedIcon(edited_contents));
+  const auto pinned_contents =
+      second_model->GetActiveWebContents()->GetWeakPtr();
+
+  CloseBrowserSynchronously(second_window);
+  EXPECT_FALSE(ordinary_contents);
+  EXPECT_FALSE(pinned_contents);
+
+  ui_test_utils::BrowserCreatedObserver reopened_window;
+  chrome::RestoreTab(browser());
+  auto* restored_model = reopened_window.Wait()->GetTabStripModel();
+  ASSERT_EQ(2, restored_model->count());
+  ASSERT_EQ(1, restored_model->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(ordinary_url,
+            restored_model->GetActiveWebContents()->GetVisibleURL());
+  auto* restored_pin = restored_model->GetWebContentsAt(0);
+  ASSERT_TRUE(restored_pin->WasDiscarded());
+  EXPECT_EQ(edited_url, restored_pin->GetVisibleURL());
+  ASSERT_TRUE(GetPinnedTabLabel(restored_pin));
+  EXPECT_EQ(edited_label, *GetPinnedTabLabel(restored_pin));
+  EXPECT_EQ(custom_icon_base64, GetPinnedTabEncodedIcon(restored_pin));
+  EXPECT_FALSE(GetPinnedTabCustomIcon(restored_pin).isNull());
+  EXPECT_FALSE(restored_pin->IsLoading());
+
+  content::TestNavigationObserver reopen(restored_pin);
+  restored_model->ActivateTabAt(0);
+  reopen.Wait();
+  EXPECT_TRUE(reopen.last_navigation_succeeded());
+  EXPECT_EQ(edited_url, reopen.last_navigation_url());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ClosingPinWithSidebarPinsDisabledRemovesTab) {
+  SetShowPinnedTabs(false);
+  auto* pinned_tab = tab_model()->GetTabAtIndex(0);
+  const auto handle = pinned_tab->GetHandle();
+  const int count = tab_model()->count();
+  tab_model()->ActivateTabAt(0);
+
+  chrome::CloseTab(browser());
+  ASSERT_TRUE(base::test::RunUntil([&]() { return !handle.Get(); }));
+  EXPECT_EQ(count - 1, tab_model()->count());
+  EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
 }
 
 // The split follows the window height, in both directions, with no user action.
@@ -3168,11 +3418,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, InertWithVerticalTabs) {
   EXPECT_EQ(0, HostedBySidebar());
 }
 
-// Control for the two tests below: pinned tabs exist and the sidebar is hidden,
-// but the feature was never turned on. Tells a fault in the hosting path apart
-// from one in the fixture itself.
+// Pinned tabs stay in the strip when the sidebar is hidden and hosting is off.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ControlHiddenSidebarWithFeatureOff) {
+  SetShowPinnedTabs(false);
   SidebarServiceFactory::GetForProfile(browser()->GetProfile())
       ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
   RunLayout();
@@ -3181,8 +3430,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 }
 
-// A sidebar that is not permanently visible hosts nothing: hiding it must not
-// take pinned tabs with it.
+// Hiding the sidebar returns its pins to the tab strip.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HiddenSidebarHostsNothing) {
   SetShowPinnedTabs(true);
@@ -3190,6 +3438,8 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 
   SidebarServiceFactory::GetForProfile(browser()->GetProfile())
       ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
   RunLayout();
 
   EXPECT_EQ(0, HostedBySidebar());
@@ -3197,13 +3447,32 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 
-// Growser-147
-// A sidebar entry's right click opens the menu of the tab it mirrors
-// (growser#147). What the menu contains is not asserted here on purpose: the
-// view hands the click to TabStrip::ShowContextMenuForTab, so it is the tab's
-// own menu by construction - model, Brave items and the delegate that knows
-// what Brave's commands mean. What can go wrong here, and so is tested, is
-// which tab it asks for.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ManuallyOpenedSidebarShowsPinnedTabs) {
+  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
+  RunLayout();
+  ASSERT_EQ(0, HostedBySidebar());
+  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+
+  controller()->ToggleSidebarPinning();
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+  ExpectNoTabLostOrDoubled();
+
+  controller()->ToggleSidebarPinning();
+  ASSERT_TRUE(base::test::RunUntil(
+      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
+  RunLayout();
+  EXPECT_EQ(0, HostedBySidebar());
+  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+}
+
+
+// Sidebar entries mirror the pinned tabs in tab strip order.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
@@ -3298,70 +3567,164 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntryDrawsTheTabsIcon) {
       << "the sidebar entry never settled on the tab's icon";
 }
 
-// A right click on an entry really opens a menu. The test above proves the
-// right tab is asked about; this one proves the click gets that far at all -
-// the button could as easily swallow it, which is not visible from the code.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, RightClickOpensAMenu) {
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       EditingSidebarPinUpdatesLabelAndStartingURL) {
   SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL original_url = embedded_test_server()->GetURL("/title1.html");
+  const GURL edited_url = embedded_test_server()->GetURL("/title2.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), original_url,
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
 
-  views::View* entry = GetSidebarPinnedTabsView()->children()[1];
-  ASSERT_TRUE(entry->GetVisible());
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int index = tab_model()->GetIndexOfTab(handle.Get());
+  ASSERT_LT(index, HostedBySidebar());
+  auto* contents = handle.Get()->GetContents();
+  const std::u16string original_title = contents->GetTitle();
 
-#if BUILDFLAG(IS_MAC)
-  // Growser-145: on macOS this stops at delivery, and that is not a shortcut -
-  // the menu cannot be opened from a browser test here. A CONTEXT_MENU on mac
-  // is a NATIVE one: MenuRunnerImplInterface::Create returns MenuRunnerImplMac
-  // (ui/views/controls/menu/menu_runner_impl_mac.mm), so NSMenu takes over
-  // with a modal tracking loop, views::MenuController::GetActiveInstance() is
-  // null throughout, and the loop does not service Chromium's task runner - a
-  // posted task that would cancel it never runs, which cost this test its
-  // whole 45 second budget before it was killed. Chromium's own mac test for
-  // this breaks the loop with dispatch_async plus cancelTrackingWithoutAnimation
-  // (render_view_context_menu_mac_cocoa_browsertest.mm), which needs a handle
-  // on the NSMenu that nothing hands out here, and Objective-C this .cc file
-  // cannot hold.
-  //
-  // So the mac half asserts the part it can: a right click at that point is
-  // delivered to the entry rather than swallowed by something above it, which
-  // is what the test says it is really about. What the entry does with it is
-  // one call, shared with Windows, and green there.
+  auto* entry = EntryAt(index);
   views::View* handler =
       EventHandlerAt(entry->GetBoundsInScreen().CenterPoint());
   ASSERT_TRUE(handler);
-  EXPECT_TRUE(handler == entry || entry->Contains(handler))
-      << "a right click on the entry would land somewhere else";
-#else
-  ui::test::EventGenerator generator(
-      views::GetRootWindow(browser_view()->GetWidget()));
-  generator.MoveMouseTo(entry->GetBoundsInScreen().CenterPoint());
-  generator.ClickRightButton();
+  ASSERT_TRUE(handler == entry || entry->Contains(handler));
 
-  views::MenuController* menu = views::MenuController::GetActiveInstance();
-  EXPECT_TRUE(menu) << "no menu came up for a right click on a pinned entry";
-  if (menu) {
-    menu->Cancel(views::MenuController::ExitType::kAll);
-  }
-#endif
+  auto* editor = OpenPinEditorForEntry(index);
+  ASSERT_TRUE(editor);
+  auto* label_field = views::AsViewClass<views::Textfield>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kLabelFieldId));
+  auto* url_field = views::AsViewClass<views::Textfield>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kURLFieldId));
+  ASSERT_TRUE(label_field);
+  ASSERT_TRUE(url_field);
+  EXPECT_EQ(original_title, label_field->GetText());
+  EXPECT_EQ(base::UTF8ToUTF16(original_url.spec()), url_field->GetText());
+
+  const std::u16string edited_label = u"My pinned app";
+  label_field->SelectAll(/*reversed=*/false);
+  label_field->InsertOrReplaceText(edited_label);
+  url_field->SelectAll(/*reversed=*/false);
+  url_field->InsertOrReplaceText(base::UTF8ToUTF16(edited_url.spec()));
+  auto* dialog = editor->widget_delegate()->AsDialogDelegate();
+  ASSERT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+  content::TestNavigationObserver reload(contents);
+  dialog->AcceptDialog();
+  reload.Wait();
+  EXPECT_TRUE(reload.last_navigation_succeeded());
+  EXPECT_EQ(edited_url, contents->GetLastCommittedURL());
+  EXPECT_EQ(contents, tab_model()->GetActiveWebContents());
+  ASSERT_TRUE(GetPinnedTabHomeURL(contents));
+  EXPECT_EQ(edited_url, *GetPinnedTabHomeURL(contents));
+  ASSERT_TRUE(GetPinnedTabLabel(contents));
+  EXPECT_EQ(edited_label, *GetPinnedTabLabel(contents));
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), original_url));
+  const std::u16string updated_label = u"Renamed pinned app";
+  EditSidebarPin(browser(), contents, updated_label, edited_url, {});
+  EXPECT_FALSE(contents->GetController().GetPendingEntry());
+  EXPECT_EQ(original_url, contents->GetLastCommittedURL());
+
+  chrome::CloseTab(browser());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    auto* tab = handle.Get();
+    return tab && tab->GetContents()->WasDiscarded();
+  }));
+  auto* discarded_contents = handle.Get()->GetContents();
+  ASSERT_TRUE(GetPinnedTabLabel(discarded_contents));
+  EXPECT_EQ(updated_label, *GetPinnedTabLabel(discarded_contents));
+  content::TestNavigationObserver reopen(discarded_contents);
+  tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(handle.Get()));
+  reopen.Wait();
+  EXPECT_TRUE(reopen.last_navigation_succeeded());
+  EXPECT_EQ(edited_url, reopen.last_navigation_url());
 }
 
-// Unpinning through the menu removes the entry the menu belongs to. Runs the
-// command the way a menu click does - through the tab strip's controller - so
-// the sidebar is exercised as a bystander, which is what it is.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, UnpinFromTheEntrysMenu) {
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       RemovingSidebarPinLeavesTheNormalTabOpen) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  const int old_count = tab_model()->count();
+  auto* initial_tab = tab_model()->GetTabAtIndex(0);
+  auto* initial_contents = initial_tab->GetContents();
+  const auto handle = initial_tab->GetHandle();
+  EditSidebarPin(browser(), initial_contents, u"Custom pin",
+                 GURL(url::kAboutBlankURL), {});
 
-  // The strip's controller forwards a menu click straight to the model, so this
-  // is the same call the "Unpin tab" item makes.
-  tab_model()->ExecuteContextMenuCommand(0, TabStripModel::CommandTogglePinned);
+  auto* editor = OpenPinEditorForEntry(0);
+  ASSERT_TRUE(editor);
+  auto* remove = views::AsViewClass<views::LabelButton>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kRemoveButtonId));
+  ASSERT_TRUE(remove);
+  remove->button_controller()->NotifyClick();
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return handle.Get() && !handle.Get()->IsPinned(); }));
   RunLayout();
 
+  EXPECT_EQ(initial_contents, handle.Get()->GetContents());
+  EXPECT_EQ(old_count, tab_model()->count());
+  EXPECT_FALSE(GetPinnedTabHomeURL(initial_contents));
+  EXPECT_FALSE(GetPinnedTabLabel(initial_contents));
   EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
   EXPECT_EQ(kPinnedTabCount - 1, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       AddPinButtonCreatesPinWhenSidebarHasNoPins) {
+  SetShowPinnedTabs(true);
+  for (int i = 0; i < kPinnedTabCount; ++i) {
+    tab_model()->SetTabPinned(0, false);
+  }
+  ASSERT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  RunLayout();
+  ASSERT_EQ(0, HostedBySidebar());
+  auto* add_button = GetSidebarPinnedTabsView()->GetAddPinButtonForTesting();
+  ASSERT_TRUE(add_button);
+  ASSERT_TRUE(add_button->GetVisible());
+
+  auto* editor =
+      ShowPinEditor([&] { add_button->button_controller()->NotifyClick(); });
+  ASSERT_TRUE(editor);
+  auto* label_field = views::AsViewClass<views::Textfield>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kLabelFieldId));
+  auto* url_field = views::AsViewClass<views::Textfield>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kURLFieldId));
+  ASSERT_TRUE(label_field);
+  ASSERT_TRUE(url_field);
+  EXPECT_TRUE(label_field->GetText().empty());
+  EXPECT_TRUE(url_field->GetText().empty());
+  auto* dialog = editor->widget_delegate()->AsDialogDelegate();
+  EXPECT_FALSE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  const std::u16string label = u"Added app pin";
+  label_field->InsertOrReplaceText(label);
+  url_field->InsertOrReplaceText(base::UTF8ToUTF16(home.spec()));
+  const int old_count = tab_model()->count();
+  ASSERT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+  dialog->AcceptDialog();
+
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 1; }));
+  RunLayout();
+  EXPECT_EQ(old_count + 1, tab_model()->count());
+  EXPECT_EQ(1, HostedBySidebar());
+  auto* created = tab_model()->GetWebContentsAt(0);
+  EXPECT_EQ(created, tab_model()->GetActiveWebContents());
+  ASSERT_TRUE(GetPinnedTabHomeURL(created));
+  EXPECT_EQ(home, *GetPinnedTabHomeURL(created));
+  ASSERT_TRUE(GetPinnedTabLabel(created));
+  EXPECT_EQ(label, *GetPinnedTabLabel(created));
+}
 
 // Growser-165
 // Dragging an entry inside the sidebar reorders the pinned tabs. What is
