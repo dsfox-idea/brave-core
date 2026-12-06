@@ -4,43 +4,43 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 #include "brave/components/constants/pref_names.h"
-#include "components/sync_preferences/testing_pref_service_syncable.h"
+#include "build/build_config.h"
+#include "chrome/test/base/testing_profile.h"
+#include "components/prefs/pref_service.h"
+#include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
-// growser: cookie encryption is opt-in. These tests pin the two prefs the NTP
-// promo and the network-context gate read: they are boolean, default false, and
-// round-trip. The default false is the core fix - with it off the cookie store
-// loads without OSCrypt and the first navigation never blocks on the macOS
-// keychain. Registering only these prefs (rather than the full
-// brave::RegisterProfilePrefs, which needs browser-process setup) mirrors the
-// ntp_background_prefs_unittest pattern.
+// growser: the prefs as a real profile registers them. Cookie encryption is
+// opt-in only on macOS, where the first navigation would wait on the login
+// keychain; everywhere else cookies are encrypted from the start
+// (growser#451).
 class GrowserCookieEncryptionPrefsTest : public testing::Test {
- public:
-  GrowserCookieEncryptionPrefsTest() {
-    service_.registry()->RegisterBooleanPref(kGrowserCookieEncryptionEnabled,
-                                             false);
-    service_.registry()->RegisterBooleanPref(
-        kGrowserCookieEncryptionPromoDismissed, false);
-  }
-
-  sync_preferences::TestingPrefServiceSyncable service_;
+ protected:
+  content::BrowserTaskEnvironment task_environment_;
+  TestingProfile profile_;
 };
 
-// The core fix: encryption is off by default.
-TEST_F(GrowserCookieEncryptionPrefsTest, EncryptionOffByDefault) {
-  EXPECT_FALSE(service_.GetBoolean(kGrowserCookieEncryptionEnabled));
+TEST_F(GrowserCookieEncryptionPrefsTest, EncryptionOptInOnlyOnMac) {
+  const PrefService* prefs = profile_.GetPrefs();
+#if BUILDFLAG(IS_MAC)
+  EXPECT_FALSE(prefs->GetBoolean(kGrowserCookieEncryptionEnabled));
+#else
+  EXPECT_TRUE(prefs->GetBoolean(kGrowserCookieEncryptionEnabled));
+#endif
+  EXPECT_TRUE(prefs->FindPreference(kGrowserCookieEncryptionEnabled)
+                  ->IsDefaultValue());
 }
 
-// The promo is not dismissed by default, so a fresh user sees the offer.
+// A choice the user stored wins over the default.
+TEST_F(GrowserCookieEncryptionPrefsTest, StoredChoiceWins) {
+  PrefService* prefs = profile_.GetPrefs();
+  prefs->SetBoolean(kGrowserCookieEncryptionEnabled, false);
+  EXPECT_FALSE(prefs->GetBoolean(kGrowserCookieEncryptionEnabled));
+  prefs->SetBoolean(kGrowserCookieEncryptionEnabled, true);
+  EXPECT_TRUE(prefs->GetBoolean(kGrowserCookieEncryptionEnabled));
+}
+
 TEST_F(GrowserCookieEncryptionPrefsTest, PromoNotDismissedByDefault) {
-  EXPECT_FALSE(service_.GetBoolean(kGrowserCookieEncryptionPromoDismissed));
-}
-
-// Opting in and dismissing both persist.
-TEST_F(GrowserCookieEncryptionPrefsTest, RoundTrip) {
-  service_.SetBoolean(kGrowserCookieEncryptionEnabled, true);
-  EXPECT_TRUE(service_.GetBoolean(kGrowserCookieEncryptionEnabled));
-
-  service_.SetBoolean(kGrowserCookieEncryptionPromoDismissed, true);
-  EXPECT_TRUE(service_.GetBoolean(kGrowserCookieEncryptionPromoDismissed));
+  EXPECT_FALSE(
+      profile_.GetPrefs()->GetBoolean(kGrowserCookieEncryptionPromoDismissed));
 }
