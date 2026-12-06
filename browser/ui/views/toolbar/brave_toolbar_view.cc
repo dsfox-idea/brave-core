@@ -379,11 +379,12 @@ void BraveToolbarView::Init() {
   bookmark_->UpdateImageAndText();
   SetBraveButtonFlexBehavior(bookmark_);
 
-  side_panel_ = AddChildViewAt(
-      std::make_unique<SidePanelButton>(
-          sidebar::SidebarController::From(browser()), profile->GetPrefs()),
-      *GetIndexOf(app_menu_button_) - 1);
-  SetBraveButtonFlexBehavior(side_panel_);
+  if (auto* controller = sidebar::SidebarController::From(browser())) {
+    side_panel_ = AddChildViewAt(
+        std::make_unique<SidePanelButton>(controller, profile->GetPrefs()),
+        *GetIndexOf(app_menu_button_) - 1);
+    SetBraveButtonFlexBehavior(side_panel_);
+  }
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
   wallet_ =

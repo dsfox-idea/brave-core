@@ -7,8 +7,16 @@
 #define BRAVE_BROWSER_UI_TABS_PUBLIC_SHARED_PINNED_TAB_UTILS_H_
 
 class BrowserWindowInterface;
+class Profile;
 
 namespace brave_tabs {
+
+// Incognito uses ordinary window-local pinned tabs.
+bool IsSharedPinnedTabEnabled(const Profile* profile);
+
+// Returns the live contents a shared pin represents, or contents itself for
+// an ordinary tab.
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
 
 // Called after a tab of `browser` closes. When only shared pinned tabs remain
 // and the profile has another window, closes `browser` without asking, as its
