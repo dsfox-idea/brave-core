@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/resource_coordinator/tab_lifecycle_unit.h b/chrome/browser/resource_coordinator/tab_lifecycle_unit.h
+index 7e1c12da99c89d7163e4ca2d901f8c111ba19412..30d905b59901615c4f2f816b84c4380d7316885e 100644
+--- a/chrome/browser/resource_coordinator/tab_lifecycle_unit.h
++++ b/chrome/browser/resource_coordinator/tab_lifecycle_unit.h
+@@ -109,6 +109,7 @@ class TabLifecycleUnitSource::TabLifecycleUnit
+   // TabLifecycleUnitSource needs to update the state when a external lifecycle
+   // state change is observed.
+   friend class TabLifecycleUnitSource;
++  friend bool DiscardUnloadedRestoredTab(content::WebContents* contents);
+ 
+  private:
+   void RecomputeLifecycleUnitState();
