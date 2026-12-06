@@ -11,21 +11,37 @@
 #include <string>
 #include <vector>
 
+#include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "base/task/cancelable_task_tracker.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_drag_context.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_member.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/gfx/geometry/point.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/views/context_menu_controller.h"
 #include "ui/views/view.h"
 
 class BrowserWindowInterface;
 class BraveTabStrip;
+class GURL;
 class SidebarButtonView;
 class Tab;
+
+namespace favicon_base {
+struct FaviconImageResult;
+}
+
+namespace gfx {
+class Image;
+}
+
+namespace image_fetcher {
+struct RequestMetadata;
+}
 
 // The pinned tabs the sidebar hosts, at the top of the sidebar.
 //
@@ -113,6 +129,13 @@ class SidebarPinnedTabsView : public views::View,
   void RebuildEntries();
   void UpdateEntry(size_t entry_index);
   gfx::ImageSkia GetPageIcon(int index) const;
+  gfx::ImageSkia GetFallbackFavicon(const GURL& home);
+  void OnLocalFavicon(std::string domain,
+                      const favicon_base::FaviconImageResult& result);
+  void OnFetchedFavicon(std::string domain,
+                        const gfx::Image& image,
+                        const image_fetcher::RequestMetadata& metadata);
+  void ApplyFallbackFavicon(const std::string& domain, const gfx::Image& image);
   void ShowNewPinBubble();
   std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
@@ -145,6 +168,11 @@ class SidebarPinnedTabsView : public views::View,
 
   BooleanPrefMember show_pinned_tabs_;
   BooleanPrefMember vertical_tabs_enabled_;
+
+  // An empty entry represents a pending lookup or an unavailable favicon.
+  base::flat_map<std::string, gfx::ImageSkia> fallback_favicons_;
+  base::CancelableTaskTracker favicon_tasks_;
+  base::WeakPtrFactory<SidebarPinnedTabsView> weak_factory_{this};
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_SIDEBAR_SIDEBAR_PINNED_TABS_VIEW_H_

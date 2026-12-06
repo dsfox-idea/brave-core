@@ -81,8 +81,10 @@
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
 #include "chrome/browser/prefs/session_startup_pref.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/profiles/profile_key.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
@@ -103,6 +105,9 @@
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/favicon/content/content_favicon_driver.h"
+#include "components/image_fetcher/core/image_fetcher_service.h"
+#include "components/image_fetcher/core/mock_image_fetcher.h"
+#include "components/image_fetcher/core/request_metadata.h"
 #include "chrome/browser/ui/tabs/tab_data.h"  // Growser-232
 #include "components/tabs/public/tab_interface.h"
 #include "components/sessions/content/session_tab_helper.h"
@@ -3311,12 +3316,80 @@ INSTANTIATE_TEST_SUITE_P(,
                          SidebarPinStartupBrowserTest,
                          testing::Bool());
 
+class PinTestImageFetcherService : public image_fetcher::ImageFetcherService {
+ public:
+  image_fetcher::ImageFetcher* GetImageFetcher(
+      image_fetcher::ImageFetcherConfig config) override {
+    return &fetcher;
+  }
+
+  testing::NiceMock<image_fetcher::MockImageFetcher> fetcher;
+};
+
 class SidebarDefaultPinsBrowserTest : public SidebarBrowserTest {
   void SetUpDefaultCommandLine(base::CommandLine* command_line) override {
     SidebarBrowserTest::SetUpDefaultCommandLine(command_line);
     command_line->RemoveSwitch(switches::kDisableDefaultApps);
   }
 };
+
+class SidebarColdPinFaviconBrowserTest : public SidebarDefaultPinsBrowserTest {
+  void SetUpBrowserContextKeyedServices(
+      content::BrowserContext* context) override {
+    SidebarDefaultPinsBrowserTest::SetUpBrowserContextKeyedServices(context);
+    auto* profile = Profile::FromBrowserContext(context);
+    ImageFetcherServiceFactory::GetInstance()->SetTestingFactory(
+        profile->GetProfileKey(),
+        base::BindRepeating(
+            [](SimpleFactoryKey*) -> std::unique_ptr<KeyedService> {
+              auto service = std::make_unique<PinTestImageFetcherService>();
+              SkBitmap bitmap;
+              bitmap.allocN32Pixels(32, 32);
+              bitmap.eraseColor(SK_ColorMAGENTA);
+              ON_CALL(service->fetcher,
+                      FetchImageAndData_(testing::_, testing::_, testing::_,
+                                         testing::_))
+                  .WillByDefault(
+                      [image = gfx::Image::CreateFrom1xBitmap(bitmap)](
+                          const GURL& url,
+                          image_fetcher::ImageDataFetcherCallback*,
+                          image_fetcher::ImageFetcherCallback* callback,
+                          image_fetcher::ImageFetcherParams) {
+                        const GURL gmail_favicon(
+                            "https://www.google.com/s2/favicons?"
+                            "domain=mail.google.com&sz=32");
+                        std::move(*callback).Run(
+                            url == gmail_favicon ? image : gfx::Image(), {});
+                      });
+              return service;
+            }));
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarColdPinFaviconBrowserTest,
+                       FetchesFaviconForAnUnopenedStartupPin) {
+  auto* pin = tab_model()->GetWebContentsAt(0);
+  ASSERT_EQ(GURL("https://mail.google.com/"), pin->GetVisibleURL());
+  ASSERT_TRUE(pin->WasDiscarded());
+  auto* driver = favicon::ContentFaviconDriver::FromWebContents(pin);
+  ASSERT_TRUE(driver);
+  EXPECT_FALSE(driver->FaviconIsValid());
+
+  views::test::RunScheduledLayout(browser_view());
+  browser_view()->DeprecatedLayoutImmediately();
+  auto* sidebar_pins = GetSidebarPinnedTabsView();
+  ASSERT_GT(sidebar_pins->hosted_count(), 0);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto icon = sidebar_pins->GetEntryForTesting(0)->GetImage(
+        views::Button::STATE_NORMAL);
+    return !icon.isNull() &&
+           icon.GetRepresentation(1.0f).GetBitmap().getColor(4, 4) ==
+               SK_ColorMAGENTA;
+  }));
+  EXPECT_TRUE(pin->WasDiscarded());
+  EXPECT_FALSE(pin->IsLoading());
+  EXPECT_NE(pin, tab_model()->GetActiveWebContents());
+}
 
 IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
                        SeedsAnEmptyPinListWithoutLoadingThePages) {
@@ -3778,6 +3851,78 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntryDrawsTheTabsIcon) {
   };
   EXPECT_TRUE(base::test::RunUntil(entry_draws_wanted))
       << "the sidebar entry never settled on the tab's icon";
+}
+
+class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
+  void SetUpBrowserContextKeyedServices(
+      content::BrowserContext* context) override {
+    SidebarPinnedTabsBrowserTest::SetUpBrowserContextKeyedServices(context);
+    auto* profile = Profile::FromBrowserContext(context);
+    ImageFetcherServiceFactory::GetInstance()->SetTestingFactory(
+        profile->GetProfileKey(),
+        base::BindRepeating(
+            [](SimpleFactoryKey*) -> std::unique_ptr<KeyedService> {
+              return std::make_unique<PinTestImageFetcherService>();
+            }));
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
+                       FetchesMissingFaviconOncePerPinnedHost) {
+  SetShowPinnedTabs(false);
+  const GURL first_home("https://example.com/mail?private=1");
+  SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0), first_home);
+  SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(1),
+                     GURL("https://example.com/calendar"));
+  SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(2),
+                     GURL("http://localhost/private"));
+
+  SkBitmap bitmap;
+  bitmap.allocN32Pixels(32, 32);
+  bitmap.eraseColor(SK_ColorMAGENTA);
+  auto* service = static_cast<PinTestImageFetcherService*>(
+      ImageFetcherServiceFactory::GetForKey(
+          browser()->GetProfile()->GetProfileKey()));
+  ASSERT_TRUE(service);
+  const GURL fallback_url(
+      "https://www.google.com/s2/favicons?domain=example.com&sz=32");
+  EXPECT_CALL(service->fetcher,
+              FetchImageAndData_(fallback_url, testing::_, testing::_,
+                                 testing::_))
+      .WillOnce([image = gfx::Image::CreateFrom1xBitmap(bitmap)](
+                    const GURL&, image_fetcher::ImageDataFetcherCallback*,
+                    image_fetcher::ImageFetcherCallback* callback,
+                    image_fetcher::ImageFetcherParams) {
+        std::move(*callback).Run(image, {});
+      });
+
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  const auto icon_at = [&](size_t index) {
+    return GetSidebarPinnedTabsView()->GetEntryForTesting(index)->GetImage(
+        views::Button::STATE_NORMAL);
+  };
+  const auto color_at = [&](size_t index) {
+    const auto icon = icon_at(index);
+    return icon.isNull()
+               ? SK_ColorTRANSPARENT
+               : icon.GetRepresentation(1.0f).GetBitmap().getColor(4, 4);
+  };
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return color_at(0) == SK_ColorMAGENTA && color_at(1) == SK_ColorMAGENTA;
+  }));
+  EXPECT_NE(SK_ColorMAGENTA, color_at(2));
+
+  SkBitmap custom_bitmap;
+  custom_bitmap.allocN32Pixels(32, 32);
+  custom_bitmap.eraseColor(SK_ColorGREEN);
+  const auto custom_icon =
+      gfx::PNGCodec::EncodeBGRASkBitmap(custom_bitmap, false);
+  ASSERT_TRUE(custom_icon);
+  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(0), u"Mail",
+                 first_home, base::Base64Encode(*custom_icon));
+  EXPECT_EQ(SK_ColorGREEN, color_at(0));
+  EXPECT_EQ(SK_ColorMAGENTA, color_at(1));
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,

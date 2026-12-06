@@ -26,7 +26,10 @@
 #include "brave/components/vector_icons/vector_icons.h"
 #include "brave/grit/sidebar_pin_editor_strings.h"
 #include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/favicon/favicon_service_factory.h"
+#include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/profiles/profile_key.h"
 #include "chrome/browser/ui/accelerator_table.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
@@ -40,15 +43,23 @@
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "components/favicon/content/content_favicon_driver.h"
+#include "components/favicon/core/favicon_service.h"
+#include "components/image_fetcher/core/image_fetcher.h"
+#include "components/image_fetcher/core/image_fetcher_service.h"
 #include "components/prefs/pref_service.h"
 #include "components/tabs/public/tab_interface.h"
+#include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
+#include "net/base/url_util.h"
+#include "net/traffic_annotation/network_traffic_annotation.h"
 #include "skia/ext/image_operations.h"
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/color/color_id.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/gfx/shadow_value.h"
 #include "ui/gfx/skia_paint_util.h"
@@ -61,6 +72,24 @@ namespace {
 
 constexpr gfx::Size kIconSize(SidebarButtonView::kExternalIconSize,
                               SidebarButtonView::kExternalIconSize);
+
+constexpr net::NetworkTrafficAnnotationTag kPinnedFaviconTrafficAnnotation =
+    net::DefineNetworkTrafficAnnotation("growser_sidebar_pinned_favicon", R"(
+      semantics {
+        sender: "Growser sidebar pinned tabs"
+        description:
+          "Requests the favicon for a pinned site from Google's favicon service."
+        trigger:
+          "A pin is visible in the sidebar and has no custom or locally "
+          "available favicon."
+        data: "The pinned site's hostname and the requested image size."
+        destination: GOOGLE_OWNED_SERVICE
+      }
+      policy {
+        cookies_allowed: NO
+        setting: "Turning off sidebar pins stops these requests."
+        policy_exception_justification: "Not implemented."
+      })");
 
 // Entries are sidebar buttons, so they carry the sidebar button's height and
 // margins. Margin collapsing makes the gap between two of them one margin.
@@ -355,10 +384,16 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
   if (icon.isNull()) {
     icon = GetPageIcon(index);
   }
+  if (icon.isNull() && index < hosted_count_ && IsDrawn()) {
+    if (const auto* home = sidebar::GetPinnedTabHomeURL(contents)) {
+      icon = GetFallbackFavicon(*home);
+    }
+  }
   entry->SetImageModel(
       views::Button::STATE_NORMAL,
       icon.isNull()
-          ? ui::ImageModel()
+          ? ui::ImageModel::FromVectorIcon(vector_icons::kGlobeIcon,
+                                           ui::kColorIcon, kIconSize.width())
           : ui::ImageModel::FromImageSkia(
                 gfx::ImageSkiaOperations::CreateResizedImage(
                     icon, skia::ImageOperations::RESIZE_BEST, kIconSize)));
@@ -377,19 +412,125 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
 gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
   auto* model = browser_->GetTabStripModel();
+  auto* contents = model->GetWebContentsAt(index);
+  if (!contents) {
+    return {};
+  }
+  auto* driver = favicon::ContentFaviconDriver::FromWebContents(contents);
+  const bool has_page_favicon = driver && driver->FaviconIsValid();
+  const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+  if (contents->WasDiscarded() && home && home->SchemeIsHTTPOrHTTPS() &&
+      !has_page_favicon) {
+    // A cold pin's tab UI can hold a placeholder from session restoration.
+    // Look up the saved site's favicon without waiting for a navigation.
+    return {};
+  }
+
   // Read the tab model instead of the tab strip view, whose favicon update can
   // arrive after the sidebar model notification.
   if (auto* tab = model->GetTabAtIndex(index)) {
     const auto favicon = tabs::TabData::FromTabInterface(tab).favicon;
-    if (!favicon.IsEmpty()) {
+    // The tab strip represents its generic globe with an image generator.
+    if (!favicon.IsEmpty() && !favicon.IsImageGenerator()) {
       return favicon.Rasterize(GetColorProvider());
     }
   }
-  if (auto* driver = favicon::ContentFaviconDriver::FromWebContents(
-          model->GetWebContentsAt(index))) {
+  if (has_page_favicon) {
     return driver->GetFavicon().AsImageSkia();
   }
   return {};
+}
+
+gfx::ImageSkia SidebarPinnedTabsView::GetFallbackFavicon(const GURL& home) {
+  auto* profile = browser_->GetProfile();
+  if (profile->IsOffTheRecord() || !home.SchemeIsHTTPOrHTTPS() ||
+      !home.has_host() || net::IsHostnameNonUnique(home.HostNoBracketsPiece())) {
+    return {};
+  }
+
+  const std::string domain = home.GetHost();
+  const auto [it, inserted] = fallback_favicons_.try_emplace(domain);
+  if (!inserted) {
+    return it->second;
+  }
+  if (auto* favicon_service = FaviconServiceFactory::GetForProfile(
+          profile, ServiceAccessType::EXPLICIT_ACCESS)) {
+    favicon_service->GetFaviconImageForPageURL(
+        home,
+        base::BindOnce(&SidebarPinnedTabsView::OnLocalFavicon,
+                       weak_factory_.GetWeakPtr(), domain),
+        &favicon_tasks_);
+  } else {
+    OnLocalFavicon(domain, {});
+  }
+  return {};
+}
+
+void SidebarPinnedTabsView::OnLocalFavicon(
+    std::string domain,
+    const favicon_base::FaviconImageResult& result) {
+  if (!result.image.IsEmpty()) {
+    ApplyFallbackFavicon(domain, result.image);
+    return;
+  }
+  // The sidebar may have been hidden or the pin may have changed while the
+  // local lookup was in progress.
+  bool needs_favicon = false;
+  if (IsDrawn() && !IsWindowClosing()) {
+    auto* model = browser_->GetTabStripModel();
+    for (int i = 0; i < hosted_count_ && i < model->IndexOfFirstNonPinnedTab();
+         ++i) {
+      auto* contents = model->GetWebContentsAt(i);
+      const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+      if (home && home->host() == domain &&
+          sidebar::GetPinnedTabCustomIcon(contents).isNull() &&
+          GetPageIcon(i).isNull()) {
+        needs_favicon = true;
+        break;
+      }
+    }
+  }
+  if (!needs_favicon) {
+    fallback_favicons_.erase(domain);
+    return;
+  }
+
+  auto* service = ImageFetcherServiceFactory::GetForKey(
+      browser_->GetProfile()->GetProfileKey());
+  if (!service) {
+    return;
+  }
+  const GURL url = net::AppendQueryParameter(
+      net::AppendQueryParameter(GURL("https://www.google.com/s2/favicons"),
+                                "domain", domain),
+      "sz", "32");
+  service->GetImageFetcher(image_fetcher::ImageFetcherConfig::kDiskCacheOnly)
+      ->FetchImage(
+          url,
+          base::BindOnce(&SidebarPinnedTabsView::OnFetchedFavicon,
+                         weak_factory_.GetWeakPtr(), std::move(domain)),
+          image_fetcher::ImageFetcherParams(kPinnedFaviconTrafficAnnotation,
+                                            "SidebarFavicon"));
+}
+
+void SidebarPinnedTabsView::OnFetchedFavicon(
+    std::string domain,
+    const gfx::Image& image,
+    const image_fetcher::RequestMetadata& metadata) {
+  ApplyFallbackFavicon(domain, image);
+}
+
+void SidebarPinnedTabsView::ApplyFallbackFavicon(const std::string& domain,
+                                                  const gfx::Image& image) {
+  if (image.IsEmpty()) {
+    return;
+  }
+  fallback_favicons_.at(domain) = image.AsImageSkia();
+  for (size_t i = 0; i < static_cast<size_t>(hosted_count_) &&
+                     i < entries_.size();
+       ++i) {
+    UpdateEntry(i);
+  }
 }
 
 std::u16string SidebarPinnedTabsView::GetShortcutText(
@@ -718,10 +859,13 @@ void SidebarPinnedTabsView::PublishHostedCount(int count) {
   if (hosted_count_ == count) {
     return;
   }
-  hosted_count_ = count;
+  const int old_count = std::exchange(hosted_count_, count);
 
   if (auto* controller = sidebar::SidebarController::From(browser_)) {
     controller->SetPinnedTabCountHostedBySidebar(count);
+  }
+  for (int index = old_count; index < count; ++index) {
+    UpdateEntry(static_cast<size_t>(index));
   }
 }
 
