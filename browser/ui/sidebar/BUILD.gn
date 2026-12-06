@@ -230,6 +230,7 @@ source_set("browser_tests") {
     "//ui/events",
     "//ui/events:test_support",
     "//ui/gfx",
+    "//ui/shell_dialogs:test_support",
   ]
 
   if (enable_ai_chat) {
