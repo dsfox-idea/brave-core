@@ -30,7 +30,8 @@ constexpr std::string_view kPermittedDnsNames[] = {
 }  // namespace
 
 base::ListValue GetTrustAnchorsPrefDefault(
-    const base::ListValue* extra_domains) {
+    const base::ListValue* extra_domains,
+    const base::ListValue* withdrawn_domains) {
   std::set<std::string, std::less<>> names;
   for (std::string_view name : kPermittedDnsNames) {
     names.emplace(name);
@@ -40,6 +41,14 @@ base::ListValue GetTrustAnchorsPrefDefault(
     for (const base::Value& value : *extra_domains) {
       if (value.is_string() && !value.GetString().empty()) {
         names.insert(value.GetString());
+      }
+    }
+  }
+  // growser#452: a withdrawal is named and signed, and applies to both halves.
+  if (withdrawn_domains) {
+    for (const base::Value& value : *withdrawn_domains) {
+      if (value.is_string()) {
+        names.erase(value.GetString());
       }
     }
   }
