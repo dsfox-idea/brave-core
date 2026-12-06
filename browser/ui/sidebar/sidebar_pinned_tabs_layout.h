@@ -12,19 +12,13 @@ namespace sidebar {
 
 // How many pinned tabs the sidebar can host in |available_height|.
 //
-// Entries are laid out like every other sidebar button: a fixed |entry_height|
-// each, with |spacing| above the first, between neighbours and below the last
-// (margin collapsing makes the gap between two entries one |spacing|, not two).
-// Pinned entries never shrink to let one more in - that is how the tab strip
-// treats pinned tabs, where minimum, crossover and preferred width all collapse
-// to the pinned width. Whatever does not fit stays on the tab strip.
-//
-// |leading_height| is what the block spends before its first entry (the
-// separator that divides it from the built-in sidebar items).
+// Entries have a fixed |entry_height| and |spacing| between neighbours.
+// |outer_margins| is the combined space above and below the entries.
+// Pins that do not fit stay on the tab strip.
 int CalculatePinnedTabsCapacity(int available_height,
                                 int entry_height,
                                 int spacing,
-                                int leading_height);
+                                int outer_margins);
 
 // Growser-183: whether the active entry's glow belongs on a sidebar of this
 // colour. The glow reads as light coming off the edge on a dark surface; on a
