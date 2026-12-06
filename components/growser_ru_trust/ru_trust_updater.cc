@@ -5,6 +5,7 @@
 
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
 
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -96,6 +97,44 @@ bool VerifySignature(std::string_view payload, std::string_view signature_b64) {
 // installation, not of who is browsing.
 const char kRuTrustDomainsPref[] = "growser.ru_trust.domains";
 const char kRuTrustVersionPref[] = "growser.ru_trust.version";
+const char kRuTrustWithdrawnPref[] = "growser.ru_trust.withdrawn";
+
+namespace {
+
+// Keeps a payload whose signature verified, if it is newer than ours.
+bool StoreVerified(PrefService* local_state, std::string_view body) {
+  std::optional<base::Value> parsed =
+      base::JSONReader::Read(body, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
+  if (!parsed || !parsed->is_dict()) {
+    LOG(ERROR) << "ru-trust: payload is not a JSON object; discarded";
+    return false;
+  }
+  const base::DictValue& document = parsed->GetDict();
+  std::optional<int> version = document.FindInt("version");
+  const base::ListValue* domains = document.FindList("domains");
+  if (!version || !domains || domains->empty()) {
+    LOG(ERROR) << "ru-trust: payload has no version or no domains; discarded";
+    return false;
+  }
+  if (*version <= local_state->GetInteger(kRuTrustVersionPref)) {
+    VLOG(1) << "ru-trust: served list is not newer; keeping ours";
+    return false;
+  }
+
+  // growser#452: absent means nothing is withdrawn, and a newer payload
+  // without the key restores what an older one took away.
+  const base::ListValue* withdrawn = document.FindList("removed");
+  local_state->SetList(kRuTrustDomainsPref, domains->Clone());
+  local_state->SetList(kRuTrustWithdrawnPref,
+                       withdrawn ? withdrawn->Clone() : base::ListValue());
+  local_state->SetInteger(kRuTrustVersionPref, *version);
+  VLOG(1) << "ru-trust: stored " << domains->size() << " domains, "
+          << (withdrawn ? withdrawn->size() : 0) << " withdrawn, version "
+          << *version << "; applies on the next start";
+  return true;
+}
+
+}  // namespace
 
 RuTrustUpdater::RuTrustUpdater(
     PrefService* local_state,
@@ -108,6 +147,7 @@ RuTrustUpdater::~RuTrustUpdater() = default;
 void RuTrustUpdater::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterListPref(kRuTrustDomainsPref);
   registry->RegisterIntegerPref(kRuTrustVersionPref, 0);
+  registry->RegisterListPref(kRuTrustWithdrawnPref);  // growser#452
 }
 
 // static
@@ -161,28 +201,13 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
     return;
   }
 
-  std::optional<base::Value> parsed =
-      base::JSONReader::Read(*body, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
-  if (!parsed || !parsed->is_dict()) {
-    LOG(ERROR) << "ru-trust: payload is not a JSON object; discarded";
-    return;
-  }
-  const base::DictValue& document = parsed->GetDict();
-  std::optional<int> version = document.FindInt("version");
-  const base::ListValue* domains = document.FindList("domains");
-  if (!version || !domains || domains->empty()) {
-    LOG(ERROR) << "ru-trust: payload has no version or no domains; discarded";
-    return;
-  }
-  if (*version <= local_state_->GetInteger(kRuTrustVersionPref)) {
-    VLOG(1) << "ru-trust: served list is not newer; keeping ours";
-    return;
-  }
+  StoreVerified(local_state_, *body);
+}
 
-  local_state_->SetList(kRuTrustDomainsPref, domains->Clone());
-  local_state_->SetInteger(kRuTrustVersionPref, *version);
-  VLOG(1) << "ru-trust: stored " << domains->size() << " domains, version "
-          << *version << "; applies on the next start";
+// static
+bool RuTrustUpdater::StoreVerifiedForTesting(PrefService* local_state,
+                                             const std::string& payload) {
+  return StoreVerified(local_state, payload);
 }
 
 }  // namespace growser_ru_trust

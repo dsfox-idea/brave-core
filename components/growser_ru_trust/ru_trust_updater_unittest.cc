@@ -12,7 +12,10 @@
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
 
 #include <string>
+#include <vector>
 
+#include "base/values.h"
+#include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace growser_ru_trust {
@@ -45,6 +48,58 @@ TEST(RuTrustUpdaterTest, RejectsAnAddedDomain) {
 TEST(RuTrustUpdaterTest, RejectsRubbishInsteadOfASignature) {
   EXPECT_FALSE(RuTrustUpdater::VerifyForTesting(kPayload, "not-base64"));
   EXPECT_FALSE(RuTrustUpdater::VerifyForTesting(kPayload, ""));
+}
+
+// growser#452: what a verified payload leaves in local state.
+class RuTrustStoreTest : public testing::Test {
+ protected:
+  RuTrustStoreTest() {
+    RuTrustUpdater::RegisterLocalStatePrefs(local_state_.registry());
+  }
+  std::vector<std::string> Withdrawn() const {
+    std::vector<std::string> names;
+    for (const base::Value& value :
+         local_state_.GetList(kRuTrustWithdrawnPref)) {
+      names.push_back(value.GetString());
+    }
+    return names;
+  }
+  TestingPrefServiceSimple local_state_;
+};
+
+TEST_F(RuTrustStoreTest, KeepsTheWithdrawnNames) {
+  ASSERT_TRUE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_,
+      R"({"domains":["vtb.ru"],"removed":["sberbank.ru"],"version":2})"));
+  EXPECT_EQ(std::vector<std::string>{"sberbank.ru"}, Withdrawn());
+  EXPECT_EQ(2, local_state_.GetInteger(kRuTrustVersionPref));
+}
+
+// A newer payload without "removed" gives back what an older one withdrew.
+TEST_F(RuTrustStoreTest, NewerPayloadWithoutRemovedClearsWithdrawals) {
+  ASSERT_TRUE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_,
+      R"({"domains":["vtb.ru"],"removed":["sberbank.ru"],"version":2})"));
+  ASSERT_TRUE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_, R"({"domains":["vtb.ru"],"version":3})"));
+  EXPECT_TRUE(Withdrawn().empty());
+}
+
+// An older or equal version changes nothing, withdrawals included.
+TEST_F(RuTrustStoreTest, StalePayloadWithdrawsNothing) {
+  ASSERT_TRUE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_, R"({"domains":["vtb.ru"],"version":5})"));
+  EXPECT_FALSE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_,
+      R"({"domains":["vtb.ru"],"removed":["sberbank.ru"],"version":5})"));
+  EXPECT_TRUE(Withdrawn().empty());
+}
+
+// "removed" alone, with no domains, is refused like any payload without them.
+TEST_F(RuTrustStoreTest, WithdrawalWithoutDomainsIsRefused) {
+  EXPECT_FALSE(RuTrustUpdater::StoreVerifiedForTesting(
+      &local_state_, R"({"domains":[],"removed":["sberbank.ru"],"version":9})"));
+  EXPECT_TRUE(Withdrawn().empty());
 }
 
 }  // namespace growser_ru_trust

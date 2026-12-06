@@ -103,6 +103,38 @@ TEST(GrowserRuTrustAnchorsTest, CoversKnownRussianBankDomains) {
   }
 }
 
+// growser#452: a withdrawn name leaves the constraints whether it came with
+// the build or with an update; everything else stays.
+TEST(GrowserRuTrustAnchorsTest, WithdrawnDomainsAreRemovedFromBothLists) {
+  base::ListValue fetched;
+  fetched.Append("fetched-only.example");
+  fetched.Append("kept-fetched.example");
+  base::ListValue withdrawn;
+  withdrawn.Append("sberbank.ru");
+  withdrawn.Append("fetched-only.example");
+  withdrawn.Append(42);
+
+  const std::vector<std::string> before =
+      GetPermittedDnsNames(GetTrustAnchorsPrefDefault(&fetched));
+  const std::vector<std::string> after =
+      GetPermittedDnsNames(GetTrustAnchorsPrefDefault(&fetched, &withdrawn));
+
+  ASSERT_TRUE(std::ranges::contains(before, "sberbank.ru"));
+  ASSERT_TRUE(std::ranges::contains(before, "fetched-only.example"));
+  EXPECT_FALSE(std::ranges::contains(after, "sberbank.ru"));
+  EXPECT_FALSE(std::ranges::contains(after, "fetched-only.example"));
+  EXPECT_TRUE(std::ranges::contains(after, "kept-fetched.example"));
+  EXPECT_TRUE(std::ranges::contains(after, "vtb.ru"));
+  EXPECT_EQ(before.size() - 2, after.size());
+}
+
+// An empty withdrawal list changes nothing.
+TEST(GrowserRuTrustAnchorsTest, EmptyWithdrawalChangesNothing) {
+  base::ListValue withdrawn;
+  EXPECT_EQ(GetPermittedDnsNames(GetTrustAnchorsPrefDefault()),
+            GetPermittedDnsNames(GetTrustAnchorsPrefDefault(nullptr, &withdrawn)));
+}
+
 // The invariant that matters: this root must never be able to vouch for the
 // global services. The test is here to catch a careless edit of the domain
 // list, which is the way that would happen.
