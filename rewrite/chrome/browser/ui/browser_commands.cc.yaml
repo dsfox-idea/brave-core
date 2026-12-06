@@ -105,12 +105,22 @@ substitutions:
       represent a whole tree tab, fallback to the active tab only closing.
 
     regex:
-      re_pattern: (void CloseTab\(.*?if \(only_active_split_tab_selected)\) \{
-      re_flags: [DOTALL]
+      pattern: 'if (only_active_split_tab_selected) {'
       replace: |-
-        \1 ||
+        const bool active_tab_only =
+              only_active_split_tab_selected ||
               static_cast<BraveTabStripModel*>(browser->GetTabStripModel())
-                  ->IsOnlyActiveTabAndTreeDescendantsSelected()) {
+                  ->IsOnlyActiveTabAndTreeDescendantsSelected();
+          if (sidebar::ShouldCloseWindowForSidebarPins(browser, active_tab_only)) {
+            const int close_count =
+                active_tab_only
+                    ? 1
+                    : browser->GetTabStripModel()->selection_model().size();
+            RecordTabCloseCount(close_count);
+            CloseWindow(browser);
+            return;
+          }
+          if (active_tab_only) {
 
   - description: |-
       Make the tab being duplicated the opener in DuplicateTabAt() in tree tab

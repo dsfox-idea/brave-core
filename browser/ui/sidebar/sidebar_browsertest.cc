@@ -3167,6 +3167,35 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(GURL(url::kAboutBlankURL), saved_pins[0].url);
 }
 
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       RepeatedCloseTabDoesNotReactivateDiscardedPins) {
+  SetShowPinnedTabs(false);
+  while (tab_model()->count() > 2) {
+    tab_model()->CloseWebContentsAt(tab_model()->count() - 1,
+                                   TabCloseTypes::CLOSE_CREATE_HISTORICAL_TAB);
+  }
+  ASSERT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
+  SetShowPinnedTabs(true);
+  const auto first_pin = tab_model()->GetTabAtIndex(0)->GetHandle();
+  const auto second_pin = tab_model()->GetTabAtIndex(1)->GetHandle();
+
+  tab_model()->ActivateTabAt(0);
+  chrome::ExecuteCommand(browser(), IDC_CLOSE_TAB);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return first_pin.Get()->GetContents()->WasDiscarded(); }));
+  ASSERT_EQ(second_pin, tab_model()->GetActiveTab()->GetHandle());
+
+  chrome::ExecuteCommand(browser(), IDC_CLOSE_TAB);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return second_pin.Get()->GetContents()->WasDiscarded(); }));
+  ASSERT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+  EXPECT_TRUE(first_pin.Get()->GetContents()->WasDiscarded());
+
+  const auto window = browser()->GetWeakPtr();
+  chrome::ExecuteCommand(browser(), IDC_CLOSE_TAB);
+  EXPECT_TRUE(base::test::RunUntil([&] { return !window; }));
+}
+
 class SidebarPinStartupBrowserTest
     : public SidebarBrowserTest,
       public testing::WithParamInterface<bool> {

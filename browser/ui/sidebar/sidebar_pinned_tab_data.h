@@ -30,6 +30,10 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
+// Returns true if closing the indicated tabs would leave only discarded pins.
+bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
+                                     bool active_tab_only);
+
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
 const std::u16string* GetPinnedTabLabel(content::WebContents* contents);

@@ -168,6 +168,7 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
       const int index = (active_index + offset) % count;
       auto* next = model->GetTabAtIndex(index);
       if (!discarding.contains(next->GetHandle()) &&
+          !(next->IsPinned() && next->GetContents()->WasDiscarded()) &&
           !IsWebPanelTab(browser.get(), next->GetContents())) {
         next_index = index;
         break;
@@ -224,6 +225,37 @@ bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
 
   auto* vertical_tabs = VerticalTabController::From(browser);
   return !vertical_tabs || !vertical_tabs->ShouldShowBraveVerticalTabs();
+}
+
+bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
+                                     bool active_tab_only) {
+  if (!ShouldHostSidebarPinnedTabs(browser)) {
+    return false;
+  }
+
+  auto* model = browser->GetTabStripModel();
+  auto* active_tab = model->GetActiveTab();
+  bool has_discarded_pin = false;
+  for (auto* tab : *model) {
+    auto* contents = tab->GetContents();
+    if (IsWebPanelTab(browser, contents)) {
+      continue;
+    }
+    if (tab->IsPinned()) {
+      if (tab == active_tab || !contents->WasDiscarded()) {
+        return false;
+      }
+      has_discarded_pin = true;
+      continue;
+    }
+    const bool will_close =
+        active_tab_only ? tab == active_tab
+                        : model->selection_model().IsSelected(tab);
+    if (!will_close || !model->IsTabClosable(tab)) {
+      return false;
+    }
+  }
+  return has_discarded_pin;
 }
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents) {
