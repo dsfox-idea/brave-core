@@ -89,6 +89,7 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
                                           std::u16string label,
                                           const GURL& home,
                                           const gfx::ImageSkia& page_icon,
+                                          const gfx::ImageSkia& current_icon,
                                           std::string custom_icon,
                                           SaveCallback save,
                                           base::OnceClosure remove) {
@@ -98,8 +99,8 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
   };
   auto owner = std::make_unique<BubbleOwner>();
   owner->delegate.reset(new SidebarEditPinBubble(
-      anchor, std::move(label), home, page_icon, std::move(custom_icon),
-      std::move(save), std::move(remove)));
+      anchor, std::move(label), home, page_icon, current_icon,
+      std::move(custom_icon), std::move(save), std::move(remove)));
   auto* owner_ptr = owner.get();
   owner_ptr->widget = views::BubbleDialogDelegate::CreateBubble(
       owner_ptr->delegate.get(),
@@ -120,7 +121,11 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
             delegate.icon_ = nullptr;
             delegate.reset_icon_ = nullptr;
             delegate.error_ = nullptr;
-            owned_bubble->widget.reset();
+            // Growser-gh26: Deactivation can close the bubble from inside its
+            // widget observer. Keep the widget and delegate alive until that
+            // notification returns.
+            base::SequencedTaskRunner::GetCurrentDefault()->DeleteSoon(
+                FROM_HERE, std::move(owned_bubble));
           },
           std::move(owner)));
   auto* widget = owner_ptr->widget.get();
@@ -131,14 +136,15 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
 // static
 views::Widget* SidebarEditPinBubble::ShowNew(views::View* anchor,
                                              SaveCallback add) {
-  return Show(anchor, {}, GURL(), gfx::ImageSkia(), {}, std::move(add),
-              base::OnceClosure());
+  return Show(anchor, {}, GURL(), gfx::ImageSkia(), gfx::ImageSkia(), {},
+              std::move(add), base::OnceClosure());
 }
 
 SidebarEditPinBubble::SidebarEditPinBubble(views::View* anchor,
                                            std::u16string label,
                                            const GURL& home,
                                            const gfx::ImageSkia& page_icon,
+                                           const gfx::ImageSkia& current_icon,
                                            std::string custom_icon,
                                            SaveCallback save,
                                            base::OnceClosure remove)
@@ -222,17 +228,7 @@ SidebarEditPinBubble::SidebarEditPinBubble(views::View* anchor,
     remove_button->SetStyle(ui::ButtonStyle::kTonal);
   }
 
-  RefreshIconPreview(page_icon_);
-  if (!custom_icon_.empty() && custom_icon_.size() <= kMaxSavedIconSize) {
-    if (auto bytes = base::Base64Decode(custom_icon_)) {
-      data_decoder::DecodeImageIsolated(
-          *bytes, data_decoder::mojom::ImageCodec::kDefault,
-          /*shrink_to_fit=*/true, kMaxDecodedIconSize,
-          gfx::Size(kSavedIconSize, kSavedIconSize),
-          base::BindOnce(&SidebarEditPinBubble::OnIconDecoded,
-                         icon_weak_factory_.GetWeakPtr(), /*imported=*/false));
-    }
-  }
+  RefreshIconPreview(current_icon.isNull() ? page_icon_ : current_icon);
   UpdateButtonStates();
 }
 
@@ -292,8 +288,13 @@ void SidebarEditPinBubble::ChooseIcon() {
   if (file_dialog_ || reading_icon_) {
     return;
   }
-  chooser_pin_ = PreventCloseOnDeactivate();
   file_dialog_ = ui::SelectFileDialog::Create(this, /*policy=*/nullptr);
+  if (!file_dialog_) {
+    return;
+  }
+  // Growser-gh26: Keep the editor open through selection and image decoding.
+  chooser_pin_ = PreventCloseOnDeactivate();
+  UpdateButtonStates();
   ui::SelectFileDialog::FileTypeInfo types;
   types.extensions = {{FILE_PATH_LITERAL("png"), FILE_PATH_LITERAL("jpg"),
                        FILE_PATH_LITERAL("jpeg"), FILE_PATH_LITERAL("webp"),
@@ -308,7 +309,7 @@ void SidebarEditPinBubble::ChooseIcon() {
 
 void SidebarEditPinBubble::FileSelected(const ui::SelectedFileInfo& file,
                                         int index) {
-  FileSelectionCanceled();
+  file_dialog_.reset();
   icon_weak_factory_.InvalidateWeakPtrs();
   reading_icon_ = true;
   error_->SetVisible(false);
@@ -323,13 +324,14 @@ void SidebarEditPinBubble::FileSelected(const ui::SelectedFileInfo& file,
 
 void SidebarEditPinBubble::FileSelectionCanceled() {
   file_dialog_.reset();
+  UpdateButtonStates();
   chooser_pin_.reset();
 }
 
 void SidebarEditPinBubble::OnIconFileRead(
     std::optional<std::vector<uint8_t>> bytes) {
   if (!bytes) {
-    OnIconDecoded(/*imported=*/true, SkBitmap());
+    OnIconDecoded(SkBitmap());
     return;
   }
   data_decoder::DecodeImageIsolated(
@@ -337,18 +339,10 @@ void SidebarEditPinBubble::OnIconFileRead(
       /*shrink_to_fit=*/true, kMaxDecodedIconSize,
       gfx::Size(kSavedIconSize, kSavedIconSize),
       base::BindOnce(&SidebarEditPinBubble::OnIconDecoded,
-                     icon_weak_factory_.GetWeakPtr(), /*imported=*/true));
+                     icon_weak_factory_.GetWeakPtr()));
 }
 
-void SidebarEditPinBubble::OnIconDecoded(bool imported,
-                                         const SkBitmap& bitmap) {
-  if (!imported) {
-    if (!bitmap.drawsNothing()) {
-      RefreshIconPreview(gfx::ImageSkia::CreateFrom1xBitmap(bitmap));
-    }
-    return;
-  }
-
+void SidebarEditPinBubble::OnIconDecoded(const SkBitmap& bitmap) {
   reading_icon_ = false;
   std::string encoded;
   SkBitmap resized;
@@ -370,6 +364,7 @@ void SidebarEditPinBubble::OnIconDecoded(bool imported,
   }
   UpdateButtonStates();
   SizeToContents();
+  chooser_pin_.reset();
 }
 
 void SidebarEditPinBubble::ResetIcon() {
@@ -405,6 +400,8 @@ void SidebarEditPinBubble::UpdateButtonStates() {
       show_invalid_url
           ? l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_INVALID_URL)
           : std::u16string());
-  SetButtonEnabled(ui::mojom::DialogButton::kOk, valid_url && !reading_icon_);
-  icon_->SetEnabled(!reading_icon_);
+  const bool importing_icon = file_dialog_ || reading_icon_;
+  SetButtonEnabled(ui::mojom::DialogButton::kOk, valid_url && !importing_icon);
+  icon_->SetEnabled(!importing_icon);
+  reset_icon_->SetEnabled(!importing_icon);
 }
