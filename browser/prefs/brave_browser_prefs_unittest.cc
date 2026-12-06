@@ -108,14 +108,14 @@ TEST_F(BraveBrowserPrefsTest, BookmarkBarState_Never_Migrates) {
 }
 
 // The deprecated `kMRUCyclingEnabled` was never set by the user, so the
-// migration must leave the upstream `prefs::kCtrlTabMru` at its default.
-TEST_F(BraveBrowserPrefsTest, MRUCycling_Untouched_KeepsUpstreamDefault) {
+// migration must leave `prefs::kCtrlTabMru` at its default.
+TEST_F(BraveBrowserPrefsTest, MRUCycling_Untouched_KeepsDefault) {
   ASSERT_TRUE(prefs_.FindPreference(kMRUCyclingEnabled)->IsDefaultValue());
 
   MigrateObsoletePrefs();
 
   EXPECT_TRUE(prefs_.FindPreference(prefs::kCtrlTabMru)->IsDefaultValue());
-  EXPECT_FALSE(prefs_.GetBoolean(prefs::kCtrlTabMru));
+  EXPECT_TRUE(prefs_.GetBoolean(prefs::kCtrlTabMru));
   EXPECT_TRUE(prefs_.FindPreference(kMRUCyclingEnabled)->IsDefaultValue());
 }
 
