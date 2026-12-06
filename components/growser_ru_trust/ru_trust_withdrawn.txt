@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# growser#452: domains withdrawn from the Russian Trusted Root CA allowlist,
+# one per line. scripts/gen-ru-trust-domains.sh never writes them into
+# ru_trusted_domains.inc again, and scripts/build-ru-trust.py signs them as
+# "removed", so a browser whose bundled list still has one drops it on the
+# next start after it fetches the update. See docs/ru-certificates.md.

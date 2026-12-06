@@ -22,8 +22,12 @@ namespace growser_ru_trust {
 // since the build. They are added to the bundled list, never substituted
 // for it - a truncated or hostile payload can only widen what already
 // works, never take away a domain the user relies on.
+// growser#452: `withdrawn_domains` come from the same signed payload, under
+// their own key, and are removed from both lists. Taking a domain away needs a
+// payload that names it; a short or empty one still removes nothing.
 base::ListValue GetTrustAnchorsPrefDefault(
-    const base::ListValue* extra_domains = nullptr);
+    const base::ListValue* extra_domains = nullptr,
+    const base::ListValue* withdrawn_domains = nullptr);
 
 }  // namespace growser_ru_trust
 

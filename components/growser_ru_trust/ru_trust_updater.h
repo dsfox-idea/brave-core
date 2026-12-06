@@ -29,6 +29,8 @@ namespace growser_ru_trust {
 // is a property of the installation, not of who is browsing.
 extern const char kRuTrustDomainsPref[];
 extern const char kRuTrustVersionPref[];
+// growser#452: domains the signed payload withdraws, bundled ones included.
+extern const char kRuTrustWithdrawnPref[];
 
 // growser (#95): keeps the Russian CA domain allowlist current between
 // releases.
@@ -42,9 +44,10 @@ extern const char kRuTrustVersionPref[];
 //   - trust an unsigned payload. The signature is checked against the key
 //     below, which is compiled in; a server we run is not a reason to skip it,
 //     because the payload decides what a state-controlled CA may vouch for.
-//   - shrink the list. What arrives is merged with what the build carries, so
-//     a truncated or hostile payload can only ever ADD domains, never remove
-//     the ones a user already relies on.
+//   - shrink the list by omission. What arrives is merged with what the build
+//     carries, so a truncated payload can only ever ADD domains, never remove
+//     the ones a user already relies on. A domain goes away only when the
+//     signed payload names it under "removed" (growser#452).
 //   - apply mid-session. The fetched list is read when profile prefs are
 //     registered, so it takes effect on the next start. Rewriting certificate
 //     trust under a running network context buys a day and costs a class of
@@ -66,6 +69,11 @@ class RuTrustUpdater {
   // only way to check the rejection paths without a server.
   static bool VerifyForTesting(const std::string& payload,
                                const std::string& signature_base64);
+
+  // Stores a payload whose signature has already been checked; false when it
+  // is refused. Exposed for tests of what reaches local state.
+  static bool StoreVerifiedForTesting(PrefService* local_state,
+                                      const std::string& payload);
 
  private:
   void Fetch();
