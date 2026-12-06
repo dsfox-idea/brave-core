@@ -25,6 +25,7 @@ if (!is_android) {
       "warm_new_tab_page_manager_factory.h",
     ]
     public_deps += [
+      "//chrome/browser/profiles:profile",
       "//components/keyed_service/core",
       "//services/data_decoder/public/cpp",
       "//services/network/public/cpp",
