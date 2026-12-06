@@ -1,0 +1,20 @@
+diff --git a/net/cert/cert_verify_proc_builtin.cc b/net/cert/cert_verify_proc_builtin.cc
+index e5d4693f36ef730e543a1bc814534913ade9231a..8f1566b182c9b457795f541957de8961730a559c 100644
+--- a/net/cert/cert_verify_proc_builtin.cc
++++ b/net/cert/cert_verify_proc_builtin.cc
+@@ -21,6 +21,7 @@
+ #include "base/strings/string_view_util.h"
+ #include "base/time/time.h"
+ #include "base/values.h"
++#include "brave/net/cert/growser_ru_trust_constraints.h"  // Growser
+ #include "components/network_time/time_tracker/time_tracker.h"
+ #include "crypto/hash.h"
+ #include "net/base/features.h"
+@@ -621,6 +622,7 @@ class PathBuilderDelegateImpl : public bssl::SimplePathBuilderDelegate {
+ 
+     // Check any extra constraints that might exist outside of the certificates.
+     CheckExtraConstraints(path->certs, &path->errors);
++    CheckGrowserRuTrustConstraints(hostname_, *path);  // Growser
+ #if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
+     CheckChromeRootConstraints(path);
+ #endif
