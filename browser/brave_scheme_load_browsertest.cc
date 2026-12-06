@@ -300,6 +300,16 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, MAYBE_CrashURLTest) {
   crash_observer.Wait();
 }
 
+IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, SettingsPageLoads) {
+  // Growser: A committed Settings URL is insufficient if its templates crash.
+  ASSERT_TRUE(
+      ui_test_utils::NavigateToURL(browser(), GURL("growser://settings/")));
+  EXPECT_EQ(true, content::EvalJs(active_contents(), R"(
+    Boolean(document.querySelector('settings-ui')?.shadowRoot
+        ?.querySelector('settings-main'))
+  )"));
+}
+
 // Some webuis are not allowed to load in private window.
 // Allowed url list are checked by IsURLAllowedInIncognito().
 // So, corresponding brave scheme url should be filtered as chrome scheme.
