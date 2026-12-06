@@ -22,7 +22,6 @@
 #include "chrome/common/pref_names.h"
 #include "chrome/test/base/testing_profile.h"
 #include "components/prefs/pref_service.h"
-#include "components/version_info/channel.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -235,10 +234,7 @@ TEST(SidebarUtilTest, SidebarShowOptionsDefaultTest) {
 #else
       SidebarService::ShowSidebarOption::kShowAlways;
 #endif
-  EXPECT_EQ(kNonStableDefault,
-            GetDefaultShowSidebarOption(version_info::Channel::BETA));
-  EXPECT_EQ(kNonStableDefault,
-            GetDefaultShowSidebarOption(version_info::Channel::CANARY));
+  EXPECT_EQ(kDefault, GetDefaultShowSidebarOption());
 }
 
 TEST(SidebarUtilTest, ConvertURLToBuiltInItemURLTest) {

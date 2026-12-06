@@ -16,11 +16,9 @@
 #include "chrome/browser/first_run/first_run.h"
 #include "chrome/browser/profiles/incognito_helpers.h"
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/common/channel_info.h"
 #include "components/keyed_service/content/browser_context_dependency_manager.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_service.h"
-#include "components/version_info/channel.h"
 
 namespace sidebar {
 
@@ -109,8 +107,7 @@ content::BrowserContext* SidebarServiceFactory::GetBrowserContextToUse(
 
 void SidebarServiceFactory::RegisterProfilePrefs(
     user_prefs::PrefRegistrySyncable* registry) {
-  SidebarService::RegisterProfilePrefs(
-      registry, GetDefaultShowSidebarOption(chrome::GetChannel()));
+  SidebarService::RegisterProfilePrefs(registry, GetDefaultShowSidebarOption());
 }
 
 }  // namespace sidebar

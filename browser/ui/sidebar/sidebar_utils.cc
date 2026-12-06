@@ -372,14 +372,12 @@ bool IsDisabledItemForGuest(SidebarItem::BuiltInItemType type) {
   return false;
 }
 
-SidebarService::ShowSidebarOption GetDefaultShowSidebarOption(
-    version_info::Channel channel) {
+SidebarService::ShowSidebarOption GetDefaultShowSidebarOption() {
 #if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
   return ShowSidebarOption::kShowNever;
 #else
   if (!base::CommandLine::ForCurrentProcess()->HasSwitch(
-          switches::kDontShowSidebarOnNonStable) &&
-      channel != version_info::Channel::STABLE) {
+          switches::kDontShowSidebarOnNonStable)) {
     return ShowSidebarOption::kShowAlways;
   }
 
