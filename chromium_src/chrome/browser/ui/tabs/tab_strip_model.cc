@@ -21,6 +21,8 @@
 
 namespace sidebar {
 
+void OnPinnedTabStateChanged(tabs::TabInterface* tab);
+void OnPinnedTabMoved(tabs::TabInterface* tab);
 void SchedulePinnedTabDiscards(
     BrowserWindowInterface* browser,
     uint32_t close_types,

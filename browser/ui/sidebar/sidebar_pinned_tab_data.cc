@@ -193,8 +193,6 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
   }
 }
 
-}  // namespace
-
 void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
   // Save after the model or startup transaction, when the window and all of
   // its newly pinned tabs are visible to the profile's pinned-tab codec.
@@ -212,6 +210,8 @@ void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
                      },
                      browser->GetWeakPtr()));
 }
+
+}  // namespace
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
   if (!browser || !CanUseSidebar(browser)) {
@@ -325,14 +325,27 @@ void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
   }
 }
 
-void ForgetPinnedTabHomeURL(BrowserWindowInterface* browser,
-                            content::WebContents* contents) {
-  if (!GetPinnedTabHomeURL(contents)) {
+void OnPinnedTabStateChanged(tabs::TabInterface* tab) {
+  auto* browser = tab->GetBrowserWindowInterface();
+  if (!browser || browser->GetProfile()->IsOffTheRecord() ||
+      browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
     return;
   }
-  SidebarPinnedTabData::Remove(contents);
-  SavePinSessionData(browser, contents);
-  SchedulePinnedTabPreferencesSave(browser);
+  auto* contents = tab->GetContents();
+  if (tab->IsPinned()) {
+    RememberPinnedTabHomeURL(browser, contents);
+  } else if (GetPinnedTabHomeURL(contents)) {
+    SidebarPinnedTabData::Remove(contents);
+    SavePinSessionData(browser, contents);
+    SchedulePinnedTabPreferencesSave(browser);
+  }
+}
+
+void OnPinnedTabMoved(tabs::TabInterface* tab) {
+  auto* browser = tab->GetBrowserWindowInterface();
+  if (browser && tab->IsPinned() && GetPinnedTabHomeURL(tab->GetContents())) {
+    SchedulePinnedTabPreferencesSave(browser);
+  }
 }
 
 void CopyPinnedTabHomeURL(content::WebContents* old_contents,

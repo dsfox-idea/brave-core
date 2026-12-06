@@ -4,6 +4,18 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
+  - description: Persist newly pinned and unpinned tabs from the tab strip.
+    count: 2
+    regex:
+      re_pattern: '( +)(for \(auto& observer : observers_\) \{\n +observer\.OnTabPinnedStateChanged\(tab, final_index\);)'
+      replace: |-
+        \1sidebar::OnPinnedTabStateChanged(tab);
+        \1\2
+  - description: Persist the order when a pinned tab moves.
+    add_after_line:
+      line: '  TabStripModelChange change(move);'
+      code: |2-
+          sidebar::OnPinnedTabMoved(tab);
   - description: |
       Append Brave-specific entries to switch statements in TabStripModel::IsContextMenuCommandEnabled().
 

@@ -29,7 +29,8 @@ class ReadingListModel;
 
 namespace sidebar {
 
-void RestoreStartupSidebarPins(BrowserWindowInterface* browser);
+void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
+                               bool restore_defaults);
 
 }  // namespace sidebar
 

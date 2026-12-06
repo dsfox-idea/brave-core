@@ -4,6 +4,7 @@
  * You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <optional>
 #include <string_view>
@@ -27,6 +28,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
 #include "brave/app/brave_command_ids.h"
+#include "brave/browser/sessions/brave_session_keys.h"
 #include "brave/browser/ui/browser_commands.h"
 #include "brave/browser/ui/focus_mode/focus_mode_controller.h"
 #include "brave/browser/ui/focus_mode/focus_mode_features.h"
@@ -79,8 +81,11 @@
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/prefs/session_startup_pref.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
+#include "chrome/browser/sessions/session_service.h"
+#include "chrome/browser/sessions/session_service_factory.h"
 #include "chrome/browser/themes/theme_service.h"
 #include "chrome/browser/themes/theme_service_factory.h"
 #include "chrome/browser/ui/accelerator_table.h"
@@ -100,7 +105,9 @@
 #include "components/favicon/content/content_favicon_driver.h"
 #include "chrome/browser/ui/tabs/tab_data.h"  // Growser-232
 #include "components/tabs/public/tab_interface.h"
+#include "components/sessions/content/session_tab_helper.h"
 #include "chrome/browser/ui/ui_features.h"
+#include "chrome/common/chrome_switches.h"
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
@@ -3126,7 +3133,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ClosingOnlyAppPinKeepsWindowOpen) {
+                       RepeatedCloseTabClosesWindowWithDiscardedPin) {
   SetShowPinnedTabs(false);
   const auto handle = tab_model()->GetTabAtIndex(0)->GetHandle();
   for (int index = tab_model()->count() - 1; index > 0; --index) {
@@ -3137,7 +3144,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   SetShowPinnedTabs(true);
   ASSERT_EQ(1, HostedBySidebar());
 
-  chrome::CloseTab(browser());
+  chrome::ExecuteCommand(browser(), IDC_CLOSE_TAB);
   ASSERT_TRUE(base::test::RunUntil([&]() {
     auto* tab = handle.Get();
     return tab && tab->GetContents()->WasDiscarded();
@@ -3147,11 +3154,45 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
   EXPECT_EQ(2, tab_model()->count());
   EXPECT_EQ(1, HostedBySidebar());
+
+  const auto* prefs = browser()->GetProfile()->GetPrefs();
+  EXPECT_TRUE(prefs->GetBoolean(kEnableWindowClosingConfirm));
+  auto* profile = browser()->GetProfile();
+  const auto window = browser()->GetWeakPtr();
+  chrome::ExecuteCommand(browser(), IDC_CLOSE_TAB);
+  ASSERT_TRUE(base::test::RunUntil([&] { return !window; }));
+  EXPECT_FALSE(handle.Get());
+  const auto saved_pins = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(1u, saved_pins.size());
+  EXPECT_EQ(GURL(url::kAboutBlankURL), saved_pins[0].url);
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PRE_RestartRestoresSidebarPinState) {
+class SidebarPinStartupBrowserTest
+    : public SidebarBrowserTest,
+      public testing::WithParamInterface<bool> {
+ public:
+  SidebarPinStartupBrowserTest() {
+    set_open_about_blank_on_browser_launch(false);
+  }
+
+ protected:
+  void SetUpDefaultCommandLine(base::CommandLine* command_line) override {
+    SidebarBrowserTest::SetUpDefaultCommandLine(command_line);
+    if (GetTestPreCount() == 0) {
+      command_line->RemoveSwitch(switches::kDisableDefaultApps);
+    }
+  }
+};
+
+IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
+                       PRE_RestartRestoresSidebarPinState) {
   auto* profile = browser()->GetProfile();
-  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
+  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, GetParam());
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(GetParam() ? SessionStartupPref::LAST
+                                            : SessionStartupPref::DEFAULT));
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                         GURL("about:blank#ordinary-tab")));
   const GURL first_url("about:blank#first-pin");
   const GURL second_url("about:blank#second-pin");
 
@@ -3165,8 +3206,15 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PRE_RestartRestoresSidebarPinState) {
     ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
         browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
         ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+    tab_model()->ExecuteContextMenuCommand(tab_model()->active_index(),
+                                           TabStripModel::CommandTogglePinned);
   }
+  base::RunLoop().RunUntilIdle();
+  const auto pinned_from_tab_strip = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(2u, pinned_from_tab_strip.size());
+  EXPECT_EQ(first_url, pinned_from_tab_strip[0].url);
+  EXPECT_EQ(second_url, pinned_from_tab_strip[1].url);
+
   EditSidebarPin(browser(), tab_model()->GetWebContentsAt(0), u"First pin",
                  first_url, {});
   EditSidebarPin(browser(), tab_model()->GetWebContentsAt(1), u"Second pin",
@@ -3184,11 +3232,33 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PRE_RestartRestoresSidebarPinState) {
   ASSERT_EQ(2u, after_move.size());
   EXPECT_EQ(second_url, after_move[0].url);
   EXPECT_EQ(first_url, after_move[1].url);
+
+  // Give the session a conflicting pin URL. Only Secure Preferences should
+  // determine which pin URL is used when the browser next starts.
+  auto* service = SessionServiceFactory::GetForProfile(profile);
+  ASSERT_TRUE(service);
+  service->AddTabExtraData(
+      browser()->GetSessionID(),
+      sessions::SessionTabHelper::IdForTab(tab_model()->GetWebContentsAt(0)),
+      kPinnedTabHomeURLKey, "about:blank#stale-session-pin");
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, RestartRestoresSidebarPinState) {
+IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
+                       RestartRestoresSidebarPinState) {
   ASSERT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
   EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+  std::vector<GURL> ordinary_urls;
+  for (const auto* tab : *tab_model()) {
+    if (!tab->IsPinned()) {
+      ordinary_urls.push_back(tab->GetContents()->GetVisibleURL());
+    }
+  }
+  const GURL ordinary_url("about:blank#ordinary-tab");
+  if (GetParam()) {
+    EXPECT_THAT(ordinary_urls, testing::Contains(ordinary_url));
+  } else {
+    EXPECT_THAT(ordinary_urls, testing::Not(testing::Contains(ordinary_url)));
+  }
 
   auto* second_pin = tab_model()->GetWebContentsAt(0);
   auto* first_pin = tab_model()->GetWebContentsAt(1);
@@ -3206,6 +3276,48 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, RestartRestoresSidebarPinState) {
   ASSERT_FALSE(icon.isNull());
   EXPECT_EQ(SK_ColorMAGENTA,
             icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+}
+
+INSTANTIATE_TEST_SUITE_P(,
+                         SidebarPinStartupBrowserTest,
+                         testing::Bool());
+
+class SidebarDefaultPinsBrowserTest : public SidebarBrowserTest {
+  void SetUpDefaultCommandLine(base::CommandLine* command_line) override {
+    SidebarBrowserTest::SetUpDefaultCommandLine(command_line);
+    command_line->RemoveSwitch(switches::kDisableDefaultApps);
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
+                       SeedsAnEmptyPinListWithoutLoadingThePages) {
+  constexpr auto kExpectedPins =
+      std::to_array<std::pair<const char16_t*, const char*>>({
+          {u"Gmail", "https://mail.google.com/"},
+          {u"Calendar", "https://calendar.google.com/calendar/u/0"},
+          {u"Notion", "https://app.notion.com"},
+          {u"ChatGPT", "https://chatgpt.com/"},
+          {u"Claude", "https://claude.ai/new"},
+          {u"Telegram", "https://web.telegram.org/k/"},
+          {u"WhatsApp", "https://web.whatsapp.com/"},
+      });
+  ASSERT_EQ(static_cast<int>(kExpectedPins.size()),
+            tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+
+  base::RunLoop().RunUntilIdle();
+  const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
+  ASSERT_EQ(kExpectedPins.size(), saved.size());
+  for (size_t i = 0; i < saved.size(); ++i) {
+    auto* contents = tab_model()->GetWebContentsAt(static_cast<int>(i));
+    const auto& [label, url] = kExpectedPins[i];
+    ASSERT_TRUE(GetPinnedTabLabel(contents));
+    EXPECT_EQ(label, *GetPinnedTabLabel(contents));
+    EXPECT_EQ(GURL(url), contents->GetVisibleURL());
+    EXPECT_EQ(GURL(url), saved[i].url);
+    EXPECT_TRUE(contents->WasDiscarded());
+    EXPECT_FALSE(contents->IsLoading());
+  }
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
@@ -3745,6 +3857,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
   EXPECT_EQ(kPinnedTabCount - 1, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(static_cast<size_t>(kPinnedTabCount - 1),
+            PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile()).size());
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,

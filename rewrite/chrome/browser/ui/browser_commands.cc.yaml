@@ -133,7 +133,7 @@ substitutions:
       replace: |-
         \1  // Growser: reopening a window also restores its dormant sidebar pins.
           if (should_trigger_session_restore) {
-            sidebar::RestoreStartupSidebarPins(browser);
+            sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/false);
           }
 
         \2

@@ -1,8 +1,18 @@
 diff --git a/chrome/browser/sessions/session_restore.cc b/chrome/browser/sessions/session_restore.cc
-index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb3315723d0c179 100644
+index 88f54cfd369176835ea10296e6dc25e1e02436d7..456e2c27b7b12452218a2d24b77195a0cfce0968 100644
 --- a/chrome/browser/sessions/session_restore.cc
 +++ b/chrome/browser/sessions/session_restore.cc
-@@ -608,7 +608,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -597,6 +597,9 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+         startup_tabs_.emplace_back(chrome::ChromeUINewTabURLAsGURL());
+       }
+       AppendURLsToBrowser(browser, startup_tabs_);
++      if (!is_foreign_session_restore_) {
++        sidebar::RestoreStartupSidebarPins(browser, synchronous_);
++      }
+       browser->GetWindow()->Show();
+     }
+ 
+@@ -608,7 +611,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
        // Sort the tabs in the order they should be restored, and start loading
        // them.
        std::stable_sort(restored_tabs.begin(), restored_tabs.end());
@@ -11,7 +21,17 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
      }
  
      if (!synchronous_) {
-@@ -1071,6 +1071,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1010,6 +1013,9 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+       last_normal_browser = browser_to_activate;
+     }
+ 
++    if (last_normal_browser) {
++      sidebar::RestoreStartupSidebarPins(last_normal_browser, synchronous_);
++    }
+     if (last_normal_browser && !startup_tabs_.empty()) {
+       browser_to_activate = OpenStartupUrls(last_normal_browser, startup_tabs_);
+     }
+@@ -1071,6 +1077,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
        base::flat_map<tab_groups::TabGroupId, tab_groups::TabGroupId>*
            new_group_ids,
        bool& did_show_browser) {
@@ -19,20 +39,34 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
      DVLOG(1) << "RestoreTabsToBrowser " << window.tabs.size();
      // TODO(crbug.com/40662817): Change to DCHECK once we understand
      // why some browsers don't have an active tab on startup.
-@@ -1081,8 +1082,10 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1081,8 +1088,14 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      // possible yet due the ordering of TabStripModelObserver notifications in
      // an edge case.
  
 -    const int selected_tab_index = std::clamp(
 -        window.selected_tab_index, 0, static_cast<int>(window.tabs.size() - 1));
++    const bool restore_pins_from_preferences =
++        !is_foreign_session_restore_ &&
++        browser->GetType() == BrowserWindowInterface::TYPE_NORMAL;
 +    const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
 +        window, browser,
 +        std::clamp(window.selected_tab_index, 0,
-+                   static_cast<int>(window.tabs.size() - 1)));
++                   static_cast<int>(window.tabs.size() - 1)),
++        restore_pins_from_preferences);
  
  #if defined(USE_AURA)
      // Each restored tab's WebContents window is parented to the browser's
-@@ -1142,7 +1145,14 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1106,6 +1119,9 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+     const base::TimeTicks now_ticks = base::TimeTicks::Now();
+     for (int i = 0; i < static_cast<int>(window.tabs.size()); ++i) {
+       const sessions::SessionTab& tab = *(window.tabs[i]);
++      if (restore_pins_from_preferences && tab.pinned) {
++        continue;
++      }
+ 
+       // Loads are scheduled for each restored tab unless the tab is going to
+       // be selected as ShowBrowser() will load the selected tab.
+@@ -1142,7 +1158,14 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
              split_id, tab_index_list, split_tabs::SplitTabVisualData());
        }
      }
@@ -47,7 +81,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
  
    // |tab_index| is ignored for pinned tabs which will always be pushed behind
    // the last existing pinned tab. If |is_selected_tab| is true the tab will be
-@@ -1171,6 +1181,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1171,6 +1194,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      SessionRestore::NotifySessionRestoreStartedLoadingTabs();
      int selected_index = GetNavigationIndexToSelect(tab);
  
@@ -59,7 +93,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
      RecordAppLaunchForTab(browser, tab, selected_index);
  
      // Associate sessionStorage (if any) to the restored tab.
-@@ -1238,7 +1253,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1238,7 +1266,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      }
  
      // If this isn't the selected tab, there's nothing else to do.
@@ -68,7 +102,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
        return;
      }
  
-@@ -1448,9 +1463,13 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1448,9 +1476,13 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
    // Appends the urls in |startup_tabs| to |browser|.
    void AppendURLsToBrowser(BrowserWindowInterface* browser,
                             const StartupTabs& startup_tabs) {
@@ -82,7 +116,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..d020b1828c3bff05bd8271c8deb33157
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
        if (url == whats_new::GetWebUIStartupURL()) {
          whats_new::StartWhatsNewFetch(browser);
-@@ -1467,9 +1486,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1467,9 +1499,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
                         : ui::mojom::WindowOpenDisposition::kNewBackgroundTab;
        params.tabstrip_add_types = add_types;
        is_first_tab = false;

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..f10e5251e913b0fe817b7e9da6394783b7a46306 100644
+index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..425208fc05247b6e29b07bc8dcd83fcfb8fafadf 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
 @@ -407,7 +407,7 @@ content::WebContents* DuplicateTabAt(BrowserWindowInterface* browser,
@@ -43,7 +43,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..f10e5251e913b0fe817b7e9da6394783
  
 +  // Growser: reopening a window also restores its dormant sidebar pins.
 +  if (should_trigger_session_restore) {
-+    sidebar::RestoreStartupSidebarPins(browser);
++    sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/false);
 +  }
 +
    // Startup tabs could be created during browser creation. Add an empty tab

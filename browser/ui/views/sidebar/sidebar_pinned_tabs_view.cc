@@ -242,12 +242,6 @@ void SidebarPinnedTabsView::OnTabStripModelChanged(
     return;
   }
 
-  if (change.type() == TabStripModelChange::kMoved &&
-      change.GetMove()->tab->IsPinned() &&
-      sidebar::GetPinnedTabHomeURL(change.GetMove()->contents)) {
-    sidebar::SchedulePinnedTabPreferencesSave(browser_);
-  }
-
   const size_t pinned_count = static_cast<size_t>(
       browser_->GetTabStripModel()->IndexOfFirstNonPinnedTab());
   if (pinned_count != entries_.size()) {
@@ -268,9 +262,6 @@ void SidebarPinnedTabsView::OnTabPinnedStateChanged(tabs::TabInterface* tab,
     return;
   }
 
-  if (!tab->IsPinned()) {
-    sidebar::ForgetPinnedTabHomeURL(browser_, tab->GetContents());
-  }
   RebuildEntries();
 }
 

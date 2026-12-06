@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/tabs/tab_strip_model.cc b/chrome/browser/ui/tabs/tab_strip_model.cc
-index 071f2205482f268cff433e7ba4174c140cdecaa4..0ab529f179c93fd49c5969c007417e60a3247961 100644
+index 071f2205482f268cff433e7ba4174c140cdecaa4..59986ffdb9e78d71fc25603131d6ec9e866944a7 100644
 --- a/chrome/browser/ui/tabs/tab_strip_model.cc
 +++ b/chrome/browser/ui/tabs/tab_strip_model.cc
 @@ -197,6 +197,15 @@ void RecordToggleFocusGroupMetrics(bool is_unfocus,
@@ -126,3 +126,27 @@ index 071f2205482f268cff433e7ba4174c140cdecaa4..0ab529f179c93fd49c5969c007417e60
    selection_model_.InvalidateListSelectionModel(base::PassKey<TabStripModel>());
  
    // Start computing selection change after updating the indices in
+@@ -5485,6 +5532,7 @@ void TabStripModel::MoveTabToIndexImpl(
+   }
+ 
+   if (initial_pinned_state != tab->IsPinned()) {
++    sidebar::OnPinnedTabStateChanged(tab);
+     for (auto& observer : observers_) {
+       observer.OnTabPinnedStateChanged(tab, final_index);
+     }
+@@ -5678,6 +5726,7 @@ void TabStripModel::SendMoveNotificationForTab(
+   move.from_index = index;
+   move.to_index = to_position;
+   TabStripModelChange change(move);
++  sidebar::OnPinnedTabMoved(tab);
+   OnChange(change, selection_change);
+ }
+ 
+@@ -5945,6 +5994,7 @@ void TabStripModel::MoveTabsWithNotifications(
+     }
+ 
+     if (notification.initial_pinned != tab->IsPinned()) {
++      sidebar::OnPinnedTabStateChanged(tab);
+       for (auto& observer : observers_) {
+         observer.OnTabPinnedStateChanged(tab, final_index);
+       }

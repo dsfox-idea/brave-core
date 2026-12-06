@@ -11,6 +11,9 @@
 #include <utility>
 #include <vector>
 
+#include "base/command_line.h"
+#include "base/json/json_writer.h"
+#include "base/values.h"
 #include "brave/browser/ui/startup/brave_startup_tab_provider_impl.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
@@ -24,12 +27,14 @@
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/common/chrome_switches.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/referrer.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/gurl.h"
+#include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/browser/containers/container_specifier_utils.h"
@@ -45,7 +50,6 @@ bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 
 namespace sidebar {
 
-bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
 void RestorePinnedTabAppearance(content::WebContents* contents,
                                 std::string_view appearance);
@@ -60,6 +64,30 @@ void RestoreStartupPinData(const StartupTab& tab,
                            content::WebContents* contents) {
   sidebar::SetPinnedTabHomeURL(contents, tab.url);
   sidebar::RestorePinnedTabAppearance(contents, tab.sidebar_pin_appearance);
+}
+
+StartupTabs GetDefaultSidebarPins() {
+  constexpr struct {
+    const char* label;
+    const char* url;
+  } kPins[] = {
+      {"Gmail", "https://mail.google.com/"},
+      {"Calendar", "https://calendar.google.com/calendar/u/0"},
+      {"Notion", "https://app.notion.com"},
+      {"ChatGPT", "https://chatgpt.com/"},
+      {"Claude", "https://claude.ai/new"},
+      {"Telegram", "https://web.telegram.org/k/"},
+      {"WhatsApp", "https://web.whatsapp.com/"},
+  };
+  StartupTabs tabs;
+  for (const auto& pin : kPins) {
+    auto& tab = tabs.emplace_back(GURL(pin.url), StartupTab::Type::kPinned);
+    tab.is_sidebar_pinned = true;
+    base::DictValue appearance;
+    appearance.Set("label", pin.label);
+    tab.sidebar_pin_appearance = base::WriteJson(appearance).value_or("");
+  }
+  return tabs;
 }
 
 void BraveNavigateStartupTab(const StartupTab& tab,
@@ -77,15 +105,7 @@ void BraveNavigateStartupTab(const StartupTab& tab,
     return;
   }
 
-  if (!sidebar::ShouldHostSidebarPinnedTabs(browser)) {
-    Navigate(&params);
-    if (tab.is_sidebar_pinned && params.navigated_or_inserted_contents) {
-      RestoreStartupPinData(tab, params.navigated_or_inserted_contents);
-    }
-    return;
-  }
-
-  if (!tab.url.is_valid()) {
+  if (!tab.url.is_valid() || tab.url.SchemeIs(url::kJavaScriptScheme)) {
     return;
   }
 
@@ -137,29 +157,39 @@ void BraveNavigateStartupTab(const StartupTab& tab,
 
 namespace sidebar {
 
-void RestoreStartupSidebarPins(BrowserWindowInterface* browser) {
+void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
+                               bool restore_defaults) {
   auto* profile = browser->GetProfile();
-  if (profile->IsOffTheRecord() || !browser->GetTabStripModel()->empty() ||
-      !ShouldHostSidebarPinnedTabs(browser)) {
+  if (profile->IsOffTheRecord() ||
+      browser->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
+      browser->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0) {
     return;
   }
 
-  // A new window alongside an existing one should not duplicate its app bar.
-  bool has_other_window = false;
+  // The profile has one saved pin list. Leave pins in their existing window.
+  bool has_open_pins = false;
   ForEachCurrentAndNewBrowserWindowInterfaceOrderedByActivation(
-      [browser, profile, &has_other_window](BrowserWindowInterface* other) {
-        has_other_window =
+      [browser, profile, &has_open_pins](BrowserWindowInterface* other) {
+        has_open_pins =
             other != browser && other->GetProfile() == profile &&
             other->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
             !other->IsDeleteScheduled() &&
-            !other->GetTabStripModel()->closing_all();
-        return !has_other_window;
+            !other->GetTabStripModel()->closing_all() &&
+            other->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0;
+        return !has_open_pins;
       });
-  if (has_other_window) {
+  if (has_open_pins) {
     return;
   }
 
-  for (const StartupTab& tab : PinnedTabCodec::ReadPinnedTabs(profile)) {
+  auto tabs = PinnedTabCodec::ReadPinnedTabs(profile);
+  if (tabs.empty() && restore_defaults &&
+      !base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kDisableDefaultApps)) {
+    tabs = GetDefaultSidebarPins();
+  }
+
+  for (const StartupTab& tab : tabs) {
     if (tab.type != StartupTab::Type::kPinned || !tab.url.is_valid() ||
         BraveIsScheduledForCleanup(tab.url, profile)) {
       continue;

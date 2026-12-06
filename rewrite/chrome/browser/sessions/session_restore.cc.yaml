@@ -61,15 +61,41 @@ substitutions:
     regex:
       pattern: 'SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);'
       replace: 'LoadRestoredTabsExceptSidebarPins(restored_tabs, restore_started_);'
-  - description: Select an ordinary tab if the saved active tab was a sidebar pin.
+  - description: Use saved preferences for local session pins and select an ordinary tab.
     regex:
       re_pattern: |-
         const int selected_tab_index = std::clamp\(\s*window.selected_tab_index, 0, static_cast<int>\(window.tabs.size\(\) - 1\)\);
       replace: |-
-        const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
+        const bool restore_pins_from_preferences =
+                !is_foreign_session_restore_ &&
+                browser->GetType() == BrowserWindowInterface::TYPE_NORMAL;
+            const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
                 window, browser,
                 std::clamp(window.selected_tab_index, 0,
-                           static_cast<int>(window.tabs.size() - 1)));
+                           static_cast<int>(window.tabs.size() - 1)),
+                restore_pins_from_preferences);
+  - description: Skip local session pins because preferences supply them.
+    add_after_line:
+      line: '      const sessions::SessionTab& tab = *(window.tabs[i]);'
+      code: |2-
+              if (restore_pins_from_preferences && tab.pinned) {
+                continue;
+              }
+  - description: Insert the profile's pins once in the chosen normal window.
+    add_before_line:
+      line: '    if (last_normal_browser && !startup_tabs_.empty()) {'
+      code: |2-
+            if (last_normal_browser) {
+              sidebar::RestoreStartupSidebarPins(last_normal_browser, synchronous_);
+            }
+
+  - description: Restore pins when the session restore creates a fallback window.
+    add_after_line:
+      line: '      AppendURLsToBrowser(browser, startup_tabs_);'
+      code: |2-
+              if (!is_foreign_session_restore_) {
+                sidebar::RestoreStartupSidebarPins(browser, synchronous_);
+              }
   - description: Keep the fallback tab active if the selected restored tab stays discarded.
     regex:
       pattern: 'if (!is_selected_tab) {'

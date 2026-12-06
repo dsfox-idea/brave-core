@@ -30,9 +30,6 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
-// Saves the profile's pins after the tab strip finishes its current update.
-void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser);
-
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
 const std::u16string* GetPinnedTabLabel(content::WebContents* contents);
@@ -49,8 +46,6 @@ void EditSidebarPin(BrowserWindowInterface* browser,
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents);
-void ForgetPinnedTabHomeURL(BrowserWindowInterface* browser,
-                            content::WebContents* contents);
 void CopyPinnedTabHomeURL(content::WebContents* old_contents,
                           content::WebContents* new_contents);
 

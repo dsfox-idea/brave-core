@@ -38,6 +38,8 @@ namespace sidebar {
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
 void FinishSidebarPinWindowRestore(BrowserWindowInterface* browser);
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
+void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
+                               bool restore_defaults);
 
 }  // namespace sidebar
 
@@ -59,14 +61,19 @@ bool IsSidebarPinInSavedWindow(const sessions::SessionTab& tab) {
 int GetSelectedTabIndexForSidebarPinRestore(
     const sessions::SessionWindow& window,
     BrowserWindowInterface* browser,
-    int selected_tab_index) {
-  if (!sidebar::ShouldHostSidebarPinnedTabs(browser) ||
-      !IsSidebarPinInSavedWindow(*window.tabs[selected_tab_index])) {
+    int selected_tab_index,
+    bool restore_pins_from_preferences) {
+  const bool hosts_sidebar_pins = sidebar::ShouldHostSidebarPinnedTabs(browser);
+  const auto needs_ordinary_tab = [&](const sessions::SessionTab& tab) {
+    return (restore_pins_from_preferences && tab.pinned) ||
+           (hosts_sidebar_pins && IsSidebarPinInSavedWindow(tab));
+  };
+  if (!needs_ordinary_tab(*window.tabs[selected_tab_index])) {
     return selected_tab_index;
   }
 
-  const auto next = std::ranges::find_if(window.tabs, [](const auto& tab) {
-    return !tab->navigations.empty() && !IsSidebarPinInSavedWindow(*tab);
+  const auto next = std::ranges::find_if(window.tabs, [&](const auto& tab) {
+    return !tab->navigations.empty() && !needs_ordinary_tab(*tab);
   });
   return next == window.tabs.end()
              ? TabStripModel::kNoTab
