@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+#include <array>
 #include <memory>
 #include <string>
 #include <utility>
@@ -152,7 +153,8 @@ TEST_F(GrowserCookiePlaintextEncryptionTest, PlaintextRowsEncryptedOnOpen) {
 
   const std::vector<Row> rows = Rows();
   ASSERT_EQ(2u, rows.size());
-  const std::string expected[] = {"session-secret", "another-secret"};
+  const std::array<std::string, 2> expected = {"session-secret",
+                                               "another-secret"};
   for (size_t index = 0; index < rows.size(); ++index) {
     EXPECT_TRUE(rows[index].value.empty()) << rows[index].domain;
     // The layout the store reads back: SHA-256 of the domain, then the value.
