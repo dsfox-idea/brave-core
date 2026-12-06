@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/sessions/session_restore.cc b/chrome/browser/sessions/session_restore.cc
-index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb050b97196b 100644
+index 88f54cfd369176835ea10296e6dc25e1e02436d7..2e4bcefec1a6b749680183d93df2a126fc76499e 100644
 --- a/chrome/browser/sessions/session_restore.cc
 +++ b/chrome/browser/sessions/session_restore.cc
 @@ -597,6 +597,10 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
@@ -13,16 +13,17 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
        browser->GetWindow()->Show();
      }
  
-@@ -608,7 +612,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -608,7 +611,8 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
        // Sort the tabs in the order they should be restored, and start loading
        // them.
        std::stable_sort(restored_tabs.begin(), restored_tabs.end());
 -      SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);
-+      LoadRestoredTabsExceptSidebarPins(restored_tabs, restore_started_);
++      LoadRestoredTabs(restored_tabs, restore_started_,
++                 synchronous_ && !is_foreign_session_restore_);
      }
  
      if (!synchronous_) {
-@@ -1010,6 +1014,10 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1010,6 +1014,9 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
        last_normal_browser = browser_to_activate;
      }
  
@@ -33,7 +34,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
      if (last_normal_browser && !startup_tabs_.empty()) {
        browser_to_activate = OpenStartupUrls(last_normal_browser, startup_tabs_);
      }
-@@ -1071,6 +1079,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1071,6 +1078,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
        base::flat_map<tab_groups::TabGroupId, tab_groups::TabGroupId>*
            new_group_ids,
        bool& did_show_browser) {
@@ -41,7 +42,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
      DVLOG(1) << "RestoreTabsToBrowser " << window.tabs.size();
      // TODO(crbug.com/40662817): Change to DCHECK once we understand
      // why some browsers don't have an active tab on startup.
-@@ -1081,8 +1090,17 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1081,8 +1089,14 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      // possible yet due the ordering of TabStripModelObserver notifications in
      // an edge case.
  
@@ -61,7 +62,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
  
  #if defined(USE_AURA)
      // Each restored tab's WebContents window is parented to the browser's
-@@ -1106,6 +1124,10 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1106,6 +1120,9 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      const base::TimeTicks now_ticks = base::TimeTicks::Now();
      for (int i = 0; i < static_cast<int>(window.tabs.size()); ++i) {
        const sessions::SessionTab& tab = *(window.tabs[i]);
@@ -72,7 +73,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
  
        // Loads are scheduled for each restored tab unless the tab is going to
        // be selected as ShowBrowser() will load the selected tab.
-@@ -1142,7 +1164,15 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1142,7 +1159,14 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
              split_id, tab_index_list, split_tabs::SplitTabVisualData());
        }
      }
@@ -88,7 +89,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
  
    // |tab_index| is ignored for pinned tabs which will always be pushed behind
    // the last existing pinned tab. If |is_selected_tab| is true the tab will be
-@@ -1171,6 +1201,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1171,6 +1195,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      SessionRestore::NotifySessionRestoreStartedLoadingTabs();
      int selected_index = GetNavigationIndexToSelect(tab);
  
@@ -100,7 +101,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
      RecordAppLaunchForTab(browser, tab, selected_index);
  
      // Associate sessionStorage (if any) to the restored tab.
-@@ -1238,7 +1273,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1238,7 +1267,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
      }
  
      // If this isn't the selected tab, there's nothing else to do.
@@ -109,7 +110,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
        return;
      }
  
-@@ -1448,9 +1483,13 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1448,9 +1477,13 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
    // Appends the urls in |startup_tabs| to |browser|.
    void AppendURLsToBrowser(BrowserWindowInterface* browser,
                             const StartupTabs& startup_tabs) {
@@ -123,7 +124,7 @@ index 88f54cfd369176835ea10296e6dc25e1e02436d7..9dfc3a15e7993f0968821fe3f9e6eb05
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
        if (url == whats_new::GetWebUIStartupURL()) {
          whats_new::StartWhatsNewFetch(browser);
-@@ -1467,9 +1506,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
+@@ -1467,9 +1500,11 @@ class SessionRestoreImpl : public BrowserCollectionObserver {
                         : ui::mojom::WindowOpenDisposition::kNewBackgroundTab;
        params.tabstrip_add_types = add_types;
        is_first_tab = false;
