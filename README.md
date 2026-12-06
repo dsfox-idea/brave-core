@@ -235,11 +235,11 @@ src/brave> pnpm run apply_patches
 
 ## Enabling third-party APIs
 
-1. **Google Safe Browsing**: Get an API key with SafeBrowsing API enabled from
-   https://console.developers.google.com/. Update the `GOOGLE_API_KEY`
-   environment variable with your key as per
-   https://www.chromium.org/developers/how-tos/api-keys to enable Google
-   SafeBrowsing.
+Desktop builds use Growser's Safe Browsing proxy by default. The proxy handles
+upstream authentication. Builds with authorized access to Brave's proxy can
+set `safebrowsing_api_endpoint = "safebrowsing.brave.com"` in GN and supply
+their credential as `brave_services_key` in the local `.env` file. This
+setting embeds the credential in the binary.
 
 ## Development
 
