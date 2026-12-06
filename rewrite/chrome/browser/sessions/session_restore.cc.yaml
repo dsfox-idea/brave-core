@@ -86,7 +86,8 @@ substitutions:
       line: '    if (last_normal_browser && !startup_tabs_.empty()) {'
       code: |2-
             if (last_normal_browser) {
-              sidebar::RestoreStartupSidebarPins(last_normal_browser, synchronous_);
+              sidebar::RestoreStartupSidebarPins(last_normal_browser,
+                                               /*restore_defaults=*/true);
             }
 
   - description: Restore pins when the session restore creates a fallback window.
@@ -94,7 +95,7 @@ substitutions:
       line: '      AppendURLsToBrowser(browser, startup_tabs_);'
       code: |2-
               if (!is_foreign_session_restore_) {
-                sidebar::RestoreStartupSidebarPins(browser, synchronous_);
+                sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/true);
               }
   - description: Keep the fallback tab active if the selected restored tab stays discarded.
     regex:
