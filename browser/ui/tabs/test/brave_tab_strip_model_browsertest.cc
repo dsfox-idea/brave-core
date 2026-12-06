@@ -50,6 +50,9 @@ class TabVisibilityWaiter : public content::WebContentsObserver {
 using BraveTabStripModelTest = InProcessBrowserTest;
 
 IN_PROC_BROWSER_TEST_F(BraveTabStripModelTest, MRUCyclingBasic) {
+  auto* prefs = browser()->GetProfile()->GetPrefs();
+  ASSERT_TRUE(prefs->GetBoolean(prefs::kCtrlTabMru));
+  prefs->SetBoolean(prefs::kCtrlTabMru, false);
   TabStripModel* tab_strip_model = browser()->tab_strip_model();
 
   // Open 3 tabs
@@ -63,13 +66,13 @@ IN_PROC_BROWSER_TEST_F(BraveTabStripModelTest, MRUCyclingBasic) {
   // which MRU relies to sort the tabs in MR order.
   TabVisibilityWaiter tab_visibility_waiter(
       tab_strip_model->GetWebContentsAt(0));
-  // Normal next tab expected by default, 2 -> 0
+  // With MRU disabled, select the next tab in strip order, 2 -> 0.
   chrome::ExecuteCommand(browser(), IDC_CYCLE_TO_NEXT_TAB);
   EXPECT_EQ(tab_strip_model->active_index(), 0);
   tab_visibility_waiter.WaitForTabToBecomeVisible();
 
   // Activate MRU cycling
-  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kCtrlTabMru, true);
+  prefs->SetBoolean(prefs::kCtrlTabMru, true);
 
   // MRU cycling, 0 -> 2
   chrome::ExecuteCommand(browser(), IDC_CYCLE_TO_NEXT_TAB);

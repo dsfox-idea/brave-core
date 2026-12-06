@@ -10,7 +10,6 @@
 
 #include "brave/components/sidebar/browser/sidebar_item.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
-#include "components/version_info/channel.h"
 #include "ui/views/bubble/bubble_border.h"
 
 class BrowserWindowInterface;
@@ -60,8 +59,7 @@ std::optional<SidebarItem> AddItemForSidePanelIdIfNeeded(Profile* profile,
 bool IsDisabledItemForPrivate(SidebarItem::BuiltInItemType type);
 bool IsDisabledItemForGuest(SidebarItem::BuiltInItemType type);
 
-SidebarService::ShowSidebarOption GetDefaultShowSidebarOption(
-    version_info::Channel channel);
+SidebarService::ShowSidebarOption GetDefaultShowSidebarOption();
 
 // Get bubble arrow direction based on sidebar position.
 // Returns RIGHT_TOP if sidebar is on right.
