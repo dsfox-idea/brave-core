@@ -38,8 +38,9 @@ apps:
     # with "No usable sandbox!". Snap confinement is the boundary here, as it
     # is for every Electron snap in the store. The .deb and .rpm keep the
     # renderer sandbox; this is a snap-only decision. Chromium warns about
-    # the flag with an infobar on every start; growser#256 takes that out
-    # for the snap in the next Linux release.
+    # the flag with an infobar on every start, and the snap keeps that
+    # warning (growser#453, dsfox-idea/brave-core#1): the user is running
+    # without the renderer sandbox and should know it.
     command: opt/growser/growser --no-sandbox
     desktop: usr/share/applications/growser.desktop
     extensions:
