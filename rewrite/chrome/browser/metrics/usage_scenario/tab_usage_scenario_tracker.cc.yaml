@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Dmitry Pushkarev. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Track video already playing in a tab moved from another window.
+    regex:
+      re_pattern: '(  if \(new_contents->IsCurrentlyAudible\(\)\)\n    usage_scenario_data_store_->OnAudioStarts\(\);)'
+      replace: |-
+        \1
+          if (new_contents->GetCurrentlyPlayingVideoCount() > 0) {
+            OnVideoStartedPlaying(new_contents);
+          }

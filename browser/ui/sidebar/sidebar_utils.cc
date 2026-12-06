@@ -33,6 +33,7 @@
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/side_panel/side_panel_entry_id.h"
+#include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/ui_features.h"
 #include "chrome/common/pref_names.h"
@@ -379,7 +380,8 @@ SidebarService::ShowSidebarOption GetDefaultShowSidebarOption(
 #else
   if (!base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kDontShowSidebarOnNonStable) &&
-      channel != version_info::Channel::STABLE) {
+      (channel != version_info::Channel::STABLE ||
+       base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs))) {
     return ShowSidebarOption::kShowAlways;
   }
 

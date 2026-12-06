@@ -8,7 +8,9 @@
 #include <string>
 #include <utility>
 
+#include "base/containers/flat_set.h"
 #include "base/values.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)

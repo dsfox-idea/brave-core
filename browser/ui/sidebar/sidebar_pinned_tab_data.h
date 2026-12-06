@@ -50,6 +50,8 @@ void EditSidebarPin(BrowserWindowInterface* browser,
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents);
+void OnPinnedTabStateChanged(tabs::TabInterface* tab);
+void OnPinnedTabMoved(tabs::TabInterface* tab);
 void CopyPinnedTabHomeURL(content::WebContents* old_contents,
                           content::WebContents* new_contents);
 
