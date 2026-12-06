@@ -4,6 +4,7 @@
 # You can obtain one at http://mozilla.org/MPL/2.0/.
 
 brave_net_sources = [
+  "//brave/net/cert/growser_ru_trust_constraints.h",  # Growser
   "//brave/net/decentralized_dns/constants.cc",
   "//brave/net/decentralized_dns/constants.h",
   "//brave/net/http/partitioned_host_state_map.cc",

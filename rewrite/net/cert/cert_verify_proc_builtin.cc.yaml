@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include Growser's MinTsifry trust constraint.
+    add_after_line:
+      line: '#include "base/values.h"'
+      code: '#include "brave/net/cert/growser_ru_trust_constraints.h"  // Growser'
+  - description: |
+      Restrict MinTsifry trust to eligible requested hostnames.
+
+      Reject individual paths so verification can still find another root.
+    add_after_line:
+      line: 'CheckExtraConstraints(path->certs, &path->errors);'
+      code: |2-
+            CheckGrowserRuTrustConstraints(hostname_, *path);  // Growser
