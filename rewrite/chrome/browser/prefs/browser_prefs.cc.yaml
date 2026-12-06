@@ -22,6 +22,16 @@ substitutions:
       code: |-
         brave::RegisterProfilePrefs(registry);
 
+  - description: Enable desktop Memory Saver with its existing Balanced default.
+    add_after_line:
+      line: '  performance_manager::user_tuning::prefs::RegisterLocalStatePrefs(registry);'
+      code: |2-
+          // Growser: Enable Memory Saver for users without a saved preference.
+          using performance_manager::user_tuning::prefs::MemorySaverModeState;
+          registry->SetDefaultPrefValue(
+              performance_manager::user_tuning::prefs::kMemorySaverModeState,
+              base::Value(static_cast<int>(MemorySaverModeState::kEnabled)));
+
   - description: |
       Don't delete the Login Data files on Android.
 
