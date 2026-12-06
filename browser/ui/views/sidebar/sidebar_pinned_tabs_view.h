@@ -114,6 +114,7 @@ class SidebarPinnedTabsView : public views::View,
   void UpdateEntry(size_t entry_index);
   gfx::ImageSkia GetPageIcon(int index) const;
   void ShowNewPinBubble();
+  std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
   void OnSettingChanged();
 

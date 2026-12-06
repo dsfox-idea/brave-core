@@ -25,7 +25,9 @@
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/vector_icons/vector_icons.h"
 #include "brave/grit/sidebar_pin_editor_strings.h"
+#include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/accelerator_table.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -42,6 +44,7 @@
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/web_contents.h"
 #include "skia/ext/image_operations.h"
+#include "ui/base/accelerators/accelerator.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/color/color_provider.h"
@@ -317,8 +320,11 @@ void SidebarPinnedTabsView::RebuildEntries() {
       hosting_enabled ? browser_->GetTabStripModel()->IndexOfFirstNonPinnedTab()
                       : 0;
   for (int i = 0; i < pinned_count; ++i) {
-    auto* entry = AddChildViewAt(std::make_unique<SidebarPinnedTabView>(u""),
-                                 static_cast<size_t>(i));
+    auto* entry = AddChildViewAt(
+        std::make_unique<SidebarPinnedTabView>(
+            base::BindRepeating(&SidebarPinnedTabsView::GetShortcutText,
+                                base::Unretained(this), static_cast<size_t>(i))),
+        static_cast<size_t>(i));
     entry->set_context_menu_controller(this);
     entry->set_drag_delegate(this);  // Growser-165
     entry->SetCallback(
@@ -350,7 +356,6 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
     title = base::UTF8ToUTF16(contents->GetVisibleURL().spec());
   }
   entry->SetAccessibleName(title);
-  entry->SetTooltipText(title);
 
   auto* tab_strip = GetBraveTabStrip();
   Tab* tab = GetTabForEntry(entry_index);
@@ -394,6 +399,39 @@ gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
     return driver->GetFavicon().AsImageSkia();
   }
   return {};
+}
+
+std::u16string SidebarPinnedTabsView::GetShortcutText(
+    size_t entry_index) const {
+  const int index = static_cast<int>(entry_index);
+  auto* model = browser_->GetTabStripModel();
+  const int pinned_count = model->IndexOfFirstNonPinnedTab();
+  if (index >= pinned_count) {
+    return {};
+  }
+
+  int command = IDC_SELECT_TAB_0 + index;
+  if (command > IDC_SELECT_TAB_7) {
+    // The ninth shortcut selects the last tab outside of collapsed groups
+    // and within the current focus scope. Pinned tabs are always in scope.
+    if (index != pinned_count - 1) {
+      return {};
+    }
+    const auto focused_group = model->GetFocusedGroup();
+    for (int i = index + 1; i < model->count(); ++i) {
+      const auto group = model->GetTabGroupForTab(i);
+      if ((!focused_group || group == focused_group) &&
+          (!group || !model->IsGroupCollapsed(*group))) {
+        return {};
+      }
+    }
+    command = IDC_SELECT_LAST_TAB;
+  }
+
+  ui::Accelerator accelerator;
+  return GetAcceleratorForCommandId(command, &accelerator)
+             ? accelerator.GetShortcutText()
+             : std::u16string();
 }
 
 void SidebarPinnedTabsView::OnEntryPressed(size_t entry_index) {

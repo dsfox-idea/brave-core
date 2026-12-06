@@ -6,14 +6,22 @@
 #ifndef BRAVE_BROWSER_UI_VIEWS_SIDEBAR_SIDEBAR_PINNED_TAB_VIEW_H_
 #define BRAVE_BROWSER_UI_VIEWS_SIDEBAR_SIDEBAR_PINNED_TAB_VIEW_H_
 
+#include <memory>
 #include <optional>
 #include <string>
 
+#include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
+#include "base/timer/timer.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_view.h"
 #include "brave/browser/ui/views/tabs/accent_color/brave_tab_accent_types.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/base/models/image_model.h"
+
+namespace views {
+class BubbleDialogDelegate;
+class Widget;
+}
 
 // A sidebar entry for a pinned tab. It is a sidebar button like any other,
 // plus the container accent the same tab wears in the tab strip: the outline,
@@ -45,7 +53,8 @@ class SidebarPinnedTabView : public SidebarItemView {
     virtual ~DragDelegate() = default;
   };
 
-  explicit SidebarPinnedTabView(const std::u16string& accessible_name);
+  explicit SidebarPinnedTabView(
+      base::RepeatingCallback<std::u16string()> get_shortcut_text);
   ~SidebarPinnedTabView() override;
 
   void set_drag_delegate(DragDelegate* delegate) { drag_delegate_ = delegate; }
@@ -78,6 +87,9 @@ class SidebarPinnedTabView : public SidebarItemView {
   // The accent overlay, for tests that want to look at what it draws: it is on
   // a layer, so it is absent from any capture of this view's canvas.
   views::View* GetAccentOverlayForTesting();  // IN-TEST
+  const views::Widget* GetHoverPopupForTesting() const {
+    return hover_popup_.get();
+  }
 
   // views::View:
   void Layout(PassKey key) override;
@@ -90,9 +102,13 @@ class SidebarPinnedTabView : public SidebarItemView {
   // Growser-165: a gesture that turned into a drag is not a click, so
   // releasing over the entry must not also activate its tab.
   bool IsTriggerableEvent(const ui::Event& e) override;
+  void StateChanged(ButtonState old_state) override;
 
  private:
   class AccentOverlayView;
+
+  void ShowHoverPopup();
+  void HideHoverPopup();
 
   raw_ptr<AccentOverlayView> accent_overlay_ = nullptr;
   std::optional<TabAccentColors> accent_colors_;
@@ -101,6 +117,11 @@ class SidebarPinnedTabView : public SidebarItemView {
 
   raw_ptr<DragDelegate> drag_delegate_ = nullptr;
   bool dragging_ = false;
+
+  base::RepeatingCallback<std::u16string()> get_shortcut_text_;
+  base::OneShotTimer hover_timer_;
+  std::unique_ptr<views::BubbleDialogDelegate> hover_popup_delegate_;
+  std::unique_ptr<views::Widget> hover_popup_;
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_SIDEBAR_SIDEBAR_PINNED_TAB_VIEW_H_
