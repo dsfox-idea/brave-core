@@ -35,8 +35,12 @@ issue.
 4. Changes to Chromium code go in as patches (`patches/`, `chromium_src/`),
    the way brave-core does it; never as edits in the Chromium tree itself.
 5. Mark every line you change in Chromium or upstream Brave code with a
-   `// Growser` comment, so the change is easy to find on the next upstream
-   merge. The maintainer adds the tracker number when merging.
+   `// Growser-gh<n>` comment, where `<n>` is the number of the issue in
+   this repository that the change belongs to (for example
+   `// Growser-gh22`), so the change is easy to find on the next upstream
+   merge. Without an issue, write `// Growser` and the maintainer adds the
+   number when merging. Markers of the form `Growser-<n>` refer to an older
+   tracker; leave them as they are.
 6. A new file starts with your own copyright line and the MPL-2.0 notice,
    in the comment style of the file type:
 

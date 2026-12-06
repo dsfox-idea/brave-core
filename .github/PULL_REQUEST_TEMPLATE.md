@@ -14,4 +14,4 @@
 
 - [ ] The pull request targets `main`.
 - [ ] One subject; tests cover the changed behaviour.
-- [ ] Every changed line in Chromium or upstream Brave code carries a `// Growser` comment.
+- [ ] Every changed line in Chromium or upstream Brave code carries a `// Growser-gh<n>` comment (`<n>`: the issue here).
