@@ -28,6 +28,8 @@
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/common/chrome_switches.h"
+#include "chrome/common/pref_names.h"
+#include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
@@ -184,6 +186,7 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
 
   auto tabs = PinnedTabCodec::ReadPinnedTabs(profile);
   if (tabs.empty() && restore_defaults &&
+      !profile->GetPrefs()->HasPrefPath(prefs::kPinnedTabs) &&
       !base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kDisableDefaultApps)) {
     tabs = GetDefaultSidebarPins();

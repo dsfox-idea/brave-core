@@ -227,17 +227,17 @@ TEST_F(SidebarModelTest, TopItemTest) {
 }
 
 TEST(SidebarUtilTest, SidebarShowOptionsDefaultTest) {
-  EXPECT_EQ(SidebarService::ShowSidebarOption::kShowNever,
-            GetDefaultShowSidebarOption(version_info::Channel::STABLE));
-  constexpr auto kNonStableDefault =
+  constexpr auto kDefault =
 #if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
       SidebarService::ShowSidebarOption::kShowNever;
 #else
       SidebarService::ShowSidebarOption::kShowAlways;
 #endif
-  EXPECT_EQ(kNonStableDefault,
+  EXPECT_EQ(kDefault,
+            GetDefaultShowSidebarOption(version_info::Channel::STABLE));
+  EXPECT_EQ(kDefault,
             GetDefaultShowSidebarOption(version_info::Channel::BETA));
-  EXPECT_EQ(kNonStableDefault,
+  EXPECT_EQ(kDefault,
             GetDefaultShowSidebarOption(version_info::Channel::CANARY));
 }
 

@@ -4,13 +4,37 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
-  - description: 'Skip the sidebar web panel when encoding pinned tabs'
+  - description: 'Track which live pins have already been encoded'
+    regex:
+      re_pattern: 'void EncodePinnedTabs\(BrowserWindowInterface\* browser,\s+base::ListValue& serialized_tabs\)'
+      replace: |-
+        void EncodePinnedTabs(BrowserWindowInterface* browser,
+                              base::ListValue& serialized_tabs,
+                              base::flat_set<const content::WebContents*>& encoded)
+
+  - description: 'Encode the live contents once, in sidebar order'
     add_after_line:
       line: 'content::WebContents* web_contents = tab->GetContents();'
       code: |2-
             if (BraveShouldSkipPinnedTab(browser, web_contents)) {
               continue;
             }
+            web_contents = brave_tabs::ResolveSharedPinnedTab(web_contents);
+            if (!encoded.insert(web_contents).second) {
+              continue;
+            }
+
+  - description: 'Share the encoded pin set across profile windows'
+    regex:
+      re_pattern: '(  base::ListValue values;\n)(  ForEachCurrentBrowserWindowInterfaceOrderedByActivation\(\n      \[profile, &values)'
+      replace: |-
+        \1  base::flat_set<const content::WebContents*> encoded;
+        \2, &encoded
+
+  - description: 'Pass the encoded pin set into the codec'
+    regex:
+      re_pattern: 'EncodePinnedTabs\(browser, values\);'
+      replace: 'EncodePinnedTabs(browser, values, encoded);'
 
   - description: 'Add handler to modify encoded pinned tab'
     regex:
