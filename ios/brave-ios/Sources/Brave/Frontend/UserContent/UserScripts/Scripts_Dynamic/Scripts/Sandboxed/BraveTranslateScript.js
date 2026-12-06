@@ -109,9 +109,7 @@ var gtTimeInfo = {
     'fetchEnd': Date.now() + 1
 };
 var serverParams = '';
-// Growser-296: our backend proxies the script's static files; phrases are
-// translated on the device and never reach it.
-var securityOrigin = 'https://backend.growser.org/';
+var securityOrigin = '$<brave_translate_origin>';
 
 
 try {
@@ -130,9 +128,7 @@ try {
 try {
   const useGoogleTranslateEndpoint = false;
   const braveTranslateStaticPath = '/static/v1/';
-  // securityOrigin is predefined by translate_script.cc.
-  // Growser-347: read at each call, the loaded script may have moved it.
-  const securityOriginHost = () => new URL(securityOrigin).host;
+  const securityOriginHost = new URL(securityOrigin).host;
 
   // A method to rewrite URL in the scripts:
   // 1. change the domain to translate.brave.com;
@@ -155,7 +151,7 @@ try {
               // braveTranslateStaticPath is predefined by translate_script.cc.
               newURL.pathname = newURL.pathname.replace('/translate_static/', braveTranslateStaticPath);
           }
-          newURL.host = securityOriginHost();  // Growser-347
+          newURL.host = securityOriginHost;
           return newURL.toString();
       } catch {
           return url;

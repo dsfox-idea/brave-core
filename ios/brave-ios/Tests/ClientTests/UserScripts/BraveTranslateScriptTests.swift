@@ -9,31 +9,15 @@ import XCTest
 
 @testable import Brave
 
-// growser#347: the translate element script asks for main.js and its CSS; they
-// must come from the host that served the element script.
-final class BraveTranslateMirrorTests: XCTestCase {
+final class BraveTranslateScriptTests: XCTestCase {
   override class func setUp() {
     BraveCoreMain.initializeResourceBundleForTesting()
   }
 
-  @MainActor func testScriptFromTheMirrorLoadsItsFilesFromTheMirror() async throws {
-    let host = try await hostOfMainJS(elementScriptFrom: "ru.growser.org")
-    XCTAssertEqual(host, "ru.growser.org")
-  }
-
-  @MainActor func testScriptFromTheBackendLoadsItsFilesFromTheBackend() async throws {
-    let host = try await hostOfMainJS(elementScriptFrom: "backend.growser.org")
-    XCTAssertEqual(host, "backend.growser.org")
-  }
-
-  // Runs the shipped translate user script with an element script that, like
-  // the real one, asks for main.js, and returns the host that request went to.
-  @MainActor private func hostOfMainJS(elementScriptFrom host: String) async throws -> String? {
-    let elementScript = BraveTranslateScriptHandler.elementScript(
+  @MainActor func testElementScriptLoadsMainJSFromBrave() async throws {
+    let elementScript =
       "cr.googleTranslate.onLoadJavascript("
-        + "'https://translate.googleapis.com/translate_static/js/element/main.js');",
-      from: host
-    )
+      + "'https://translate.googleapis.com/translate_static/js/element/main.js');"
     let viewController = MockScriptsViewController()
     let stream = viewController.attachScriptHandler(
       contentWorld: BraveTranslateScriptHandler.scriptSandbox,
@@ -74,8 +58,12 @@ final class BraveTranslateMirrorTests: XCTestCase {
     for try await message in stream {
       guard let body = message.body as? [String: Any], body["command"] as? String == "request"
       else { continue }
-      return URL(string: body["url"] as? String ?? "")?.host
+      XCTAssertEqual(
+        body["url"] as? String,
+        "https://translate.brave.com/static/v1/js/element/main.js"
+      )
+      return
     }
-    return nil
+    XCTFail("The element script did not request main.js")
   }
 }

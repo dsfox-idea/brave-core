@@ -31,6 +31,7 @@ class BraveTranslateScriptHandler: NSObject, TabContentScript {
   static let scriptId = UUID().uuidString
   static let messageHandlerName = "TranslateMessage"
   static let scriptSandbox = WKContentWorld.defaultClient
+  private static let translateOrigin = "https://translate.brave.com/"
   static let userScript: WKUserScript? = {
     guard var script = loadUserScript(named: scriptName) else {
       return nil
@@ -44,6 +45,7 @@ class BraveTranslateScriptHandler: NSObject, TabContentScript {
           of: "$<brave_translate_api_key>",
           with: kBraveServicesKey
         )
+        .replacingOccurrences(of: "$<brave_translate_origin>", with: translateOrigin)
         .replacingOccurrences(of: "$<message_handler>", with: messageHandlerName)
         .replacingOccurrences(
           of: "$<brave_core_translate_translate_js>",
@@ -202,19 +204,8 @@ class BraveTranslateScriptHandler: NSObject, TabContentScript {
   // MARK: - Private
 
   private func downloadElementScript() async throws -> String {
-    // Growser-296: the same script, through our backend.
-    // Growser-347: and from its auxiliary server on the same domain when the
-    // backend does not answer on this network.
-    do {
-      return try await downloadElementScript(host: "backend.growser.org")
-    } catch {
-      return try await downloadElementScript(host: "ru.growser.org")
-    }
-  }
-
-  private func downloadElementScript(host: String) async throws -> String {
     var urlRequest = URLRequest(
-      url: URL(string: "https://\(host)/static/v1/element.js")!
+      url: URL(string: Self.translateOrigin + "static/v1/element.js")!
     )
     urlRequest.httpMethod = "GET"
     urlRequest.timeoutInterval = 15
@@ -231,13 +222,7 @@ class BraveTranslateScriptHandler: NSObject, TabContentScript {
       throw BraveTranslateError.invalidTranslationResponse
     }
 
-    return Self.elementScript(script, from: host)  // Growser-347
-  }
-
-  // Growser-347: the script loads main.js and its CSS from securityOrigin, so
-  // a script the mirror served points securityOrigin at the mirror.
-  static func elementScript(_ script: String, from host: String) -> String {
-    "securityOrigin = 'https://\(host)/';\n" + script
+    return script
   }
 }
 

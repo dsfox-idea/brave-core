@@ -235,9 +235,11 @@ src/brave> pnpm run apply_patches
 
 ## Enabling third-party APIs
 
-To use Brave Translate in a local build, set `use_brave_translate_backend=true`
-and `brave_services_key` in the local `.env` file. This embeds the key in the
-binary and sends text from pages you translate to Brave's translation service.
+Brave is the default cloud page translation service in all build configurations.
+Set `brave_services_key` in `src/brave/.env` to authenticate translation requests.
+CI can supply it through its GN secret configuration. The build embeds the key
+when supplied and can proceed without it. Cloud translation sends page text to
+Brave's translation service.
 
 1. **Google Safe Browsing**: Get an API key with SafeBrowsing API enabled from
    https://console.developers.google.com/. Update the `GOOGLE_API_KEY`
