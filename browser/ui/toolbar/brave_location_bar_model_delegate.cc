@@ -23,7 +23,7 @@
 #include "content/public/common/url_constants.h"
 
 #if !BUILDFLAG(IS_ANDROID)
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service_factory.h"
 #endif
@@ -55,11 +55,9 @@ BraveLocationBarModelDelegate::FormattedStringWithEquivalentMeaning(
 bool BraveLocationBarModelDelegate::GetURL(GURL* url) const {
 #if !BUILDFLAG(IS_ANDROID)
   auto* active_web_contents = GetActiveWebContents();
-  if (base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
-      active_web_contents &&
-      Profile::FromBrowserContext(active_web_contents->GetBrowserContext())
-          ->GetPrefs()
-          ->GetBoolean(brave_tabs::kSharedPinnedTab)) {
+  if (active_web_contents &&
+      brave_tabs::IsSharedPinnedTabEnabled(Profile::FromBrowserContext(
+          active_web_contents->GetBrowserContext()))) {
     content::NavigationEntry* entry = GetNavigationEntry();
     if (entry && entry->IsInitialEntry()) {
       auto* shared_pinned_tab_service =

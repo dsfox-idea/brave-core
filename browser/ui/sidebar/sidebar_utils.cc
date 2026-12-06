@@ -104,7 +104,9 @@ bool HiddenDefaultSidebarItemsContains(SidebarService* service,
 
 bool CanUseSidebar(BrowserWindowInterface* browser) {
   DCHECK(browser);
-  return browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL;
+  const auto* profile = browser->GetProfile();
+  return browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&
+         (!profile->IsIncognitoProfile() || profile->IsTor());
 }
 
 // If url is relavant with bulitin items, use builtin item's url.

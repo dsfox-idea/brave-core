@@ -136,6 +136,31 @@ void SharedPinnedTabServiceBrowserTest::TearDownInProcessBrowserTestFixture() {
   PlatformBrowserTest::TearDownInProcessBrowserTestFixture();
 }
 
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       IncognitoPinsStayInTheirWindow) {
+  auto* first = CreateIncognitoBrowser(browser()->GetProfile());
+  auto* second = CreateIncognitoBrowser(browser()->GetProfile());
+  ASSERT_TRUE(first);
+  ASSERT_TRUE(second);
+  ASSERT_EQ(first->GetProfile(), second->GetProfile());
+  ASSERT_EQ(0, first->tab_strip_model()->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(0, second->tab_strip_model()->IndexOfFirstNonPinnedTab());
+
+  chrome::NewTab(first, NewTabTypes::kNewTabCommand);
+  auto* first_model = first->tab_strip_model();
+  auto* contents = first_model->GetActiveWebContents();
+  ASSERT_TRUE(contents);
+  first_model->SetTabPinned(first_model->active_index(), true);
+  EXPECT_EQ(1, first_model->IndexOfFirstNonPinnedTab());
+  EXPECT_FALSE(GetForBrowser(first)->IsSharedContents(contents));
+  EXPECT_EQ(0, second->tab_strip_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(0, browser()->tab_strip_model()->IndexOfFirstNonPinnedTab());
+
+  BrowserWindow::FromBrowser(second)->Activate();
+  EXPECT_EQ(contents, first_model->GetWebContentsAt(0));
+  EXPECT_EQ(0, second->tab_strip_model()->IndexOfFirstNonPinnedTab());
+}
+
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, PinAndUnpinTabs) {
   // Precondition
   auto* browser_1 = browser();

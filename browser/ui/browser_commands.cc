@@ -33,6 +33,7 @@
 #include "brave/browser/ui/focus_mode/focus_mode_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/closing_last_tab_controller.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
@@ -873,9 +874,7 @@ void BringAllTabs(BrowserWindowInterface* browser) {
   std::stack<std::unique_ptr<tabs::TabModel>> detached_unpinned_tabs;
 
   const bool shared_pinned_tab_enabled =
-      base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
-      browser->GetProfile()->GetPrefs()->GetBoolean(
-          brave_tabs::kSharedPinnedTab);
+      brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile());
 
   base::flat_set<BrowserWindowInterface*> browsers_to_close;
   std::ranges::for_each(browsers, [&detached_pinned_tabs,

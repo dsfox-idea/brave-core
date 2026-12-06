@@ -14,7 +14,7 @@
 #include "brave/browser/themes/brave_theme_service.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/page_info/features.h"
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_controller.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_view.h"
@@ -343,9 +343,7 @@ int BraveLocationBarView::GetBorderRadius() const {
 
 void BraveLocationBarView::FocusLocation(bool is_user_initiated,
                                          bool clear_focus_if_failed) {
-  if (base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
-      browser_->GetProfile()->GetPrefs()->GetBoolean(
-          brave_tabs::kSharedPinnedTab)) {
+  if (brave_tabs::IsSharedPinnedTabEnabled(browser_->GetProfile())) {
     // When updating dummy contents, this could be called even when the widget
     // is inactive. We shouldn't focus the omnibox in that case.
     if (auto* widget = GetWidget(); !widget || !widget->IsActive()) {
