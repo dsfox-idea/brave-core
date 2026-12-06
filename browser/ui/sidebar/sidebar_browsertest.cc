@@ -3486,6 +3486,7 @@ IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
   auto* profile_manager = g_browser_process->profile_manager();
   Profile& profile = profiles::testing::CreateProfileSync(
       profile_manager, profile_manager->GenerateNextProfileDirectoryPath());
+  EXPECT_TRUE(profile.GetPrefs()->GetBoolean(prefs::kCtrlTabMru));
   base::test::TestFuture<BrowserWindowInterface*> opened;
   // Match the profile picker's signed-out flow in an already running process.
   profiles::OpenBrowserWindowForProfile(
