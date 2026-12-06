@@ -24,6 +24,7 @@ const FORWARD_ENV_CONFIG_VARS_TO_GN_ARGS = [
   'service_key_aichat',
   'service_key_search',
   'service_key_stt',
+  'use_brave_translate_backend',
   'sparkle_dsa_private_key_file',
   'sparkle_eddsa_private_key',
   'sparkle_eddsa_public_key',

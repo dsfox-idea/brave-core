@@ -12,13 +12,19 @@
 #include "brave/components/constants/brave_services_key.h"
 #include "brave/components/translate/core/common/brave_translate_constants.h"
 #include "brave/components/translate/core/common/brave_translate_features.h"
+#include "brave/components/translate/core/common/buildflags.h"
 #include "components/grit/brave_components_resources.h"
+#include "components/translate/core/common/translate_util.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
 #include "ui/base/resource/resource_bundle.h"
 
 namespace translate::google_apis {
 std::string GetAPIKey() {
-  return BUILDFLAG(BRAVE_SERVICES_KEY);
+  if (BUILDFLAG(USE_BRAVE_TRANSLATE_BACKEND) &&
+      GetTranslateSecurityOrigin() == GURL(kBraveTranslateOrigin)) {
+    return BUILDFLAG(BRAVE_SERVICES_KEY);
+  }
+  return {};
 }
 }  // namespace translate::google_apis
 
@@ -28,7 +34,7 @@ std::string GetAPIKey() {
 
 namespace translate {
 
-// Redirect the translate script request to the Brave endpoints.
+// Redirect the translate script request to the configured endpoint.
 GURL ChromiumTranslateScript::AddHostLocaleToUrl(const GURL& url) {
   GURL result = ::translate::AddHostLocaleToUrl(url);
   const GURL google_translate_script(kScriptURL);
