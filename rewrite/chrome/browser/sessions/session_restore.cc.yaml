@@ -57,10 +57,12 @@ substitutions:
       function_name: AppendURLsToBrowser
       code: |-
         MaybeAddFallbackTabIfEmpty(browser);
-  - description: Skip background loads for restored sidebar pins.
+  - description: Keep sidebar pins and startup background tabs unloaded until activation.
     regex:
       pattern: 'SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);'
-      replace: 'LoadRestoredTabsExceptSidebarPins(restored_tabs, restore_started_);'
+      replace: |-
+        LoadRestoredTabs(restored_tabs, restore_started_,
+                         synchronous_ && !is_foreign_session_restore_);
   - description: Use saved preferences for local session pins and select an ordinary tab.
     regex:
       re_pattern: |-

@@ -3868,12 +3868,12 @@ class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
 };
 
 IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
-                       FetchesMissingFaviconOncePerPinnedHost) {
+                       RetriesMissingFaviconAtParentDomainOncePerPinnedHost) {
   SetShowPinnedTabs(false);
-  const GURL first_home("https://example.com/mail?private=1");
+  const GURL first_home("https://web.example.com/mail?private=1");
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0), first_home);
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(1),
-                     GURL("https://example.com/calendar"));
+                     GURL("https://web.example.com/calendar"));
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(2),
                      GURL("http://localhost/private"));
 
@@ -3884,8 +3884,19 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
       ImageFetcherServiceFactory::GetForKey(
           browser()->GetProfile()->GetProfileKey()));
   ASSERT_TRUE(service);
+  const GURL primary_url(
+      "https://www.google.com/s2/favicons?domain=web.example.com&sz=32");
   const GURL fallback_url(
       "https://www.google.com/s2/favicons?domain=example.com&sz=32");
+  testing::InSequence sequence;
+  EXPECT_CALL(service->fetcher,
+              FetchImageAndData_(primary_url, testing::_, testing::_,
+                                 testing::_))
+      .WillOnce([](const GURL&, image_fetcher::ImageDataFetcherCallback*,
+                   image_fetcher::ImageFetcherCallback* callback,
+                   image_fetcher::ImageFetcherParams) {
+        std::move(*callback).Run({}, {});
+      });
   EXPECT_CALL(service->fetcher,
               FetchImageAndData_(fallback_url, testing::_, testing::_,
                                  testing::_))
