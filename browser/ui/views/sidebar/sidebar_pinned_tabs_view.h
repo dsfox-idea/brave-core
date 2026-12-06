@@ -8,6 +8,7 @@
 
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "base/memory/raw_ptr.h"
@@ -110,6 +111,7 @@ class SidebarPinnedTabsView : public views::View,
   // only runs when the pinned set itself changes.
   void RebuildEntries();
   void UpdateEntry(size_t entry_index);
+  std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
   void OnSettingChanged();
 
