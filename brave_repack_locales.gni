@@ -3,6 +3,8 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this file,
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import("//build/config/ui.gni")
+
 brave_locale_source_patterns = [
   "${root_gen_dir}/components/brave_components_strings_",
   "${root_gen_dir}/brave/brave_generated_resources_",
@@ -12,3 +14,9 @@ brave_locale_deps = [
   "//brave/app:brave_generated_resources_grit",
   "//brave/components/resources:strings",
 ]
+
+if (toolkit_views) {
+  brave_locale_source_patterns +=
+      [ "${root_gen_dir}/brave/sidebar_pin_editor_strings_" ]
+  brave_locale_deps += [ "//brave/app:sidebar_pin_editor_strings" ]
+}

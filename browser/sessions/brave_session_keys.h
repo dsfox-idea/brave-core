@@ -6,7 +6,7 @@
 #ifndef BRAVE_BROWSER_SESSIONS_BRAVE_SESSION_KEYS_H_
 #define BRAVE_BROWSER_SESSIONS_BRAVE_SESSION_KEYS_H_
 
-// Keys used in SessionTab::extra_data to persist tree-tab node structure.
+// Keys used in SessionTab::extra_data.
 // All values are stored as plain strings.
 
 // The TreeTabNodeId of the tree node that owns this tab, serialized as a
@@ -22,5 +22,10 @@ inline constexpr char kBraveTreeParentNodeIdKey[] = "brave_tree_parent_node_id";
 // their TreeTabNodeTabCollection.
 inline constexpr char kBraveTreeNodeCollapsedKey[] =
     "brave_tree_node_collapsed";
+
+namespace sidebar {
+inline constexpr char kPinnedTabHomeURLKey[] = "growser_sidebar_pin_home_url";
+inline constexpr char kPinnedTabAppearanceKey[] = "growser_sidebar_pin_appearance";
+}  // namespace sidebar
 
 #endif  // BRAVE_BROWSER_SESSIONS_BRAVE_SESSION_KEYS_H_

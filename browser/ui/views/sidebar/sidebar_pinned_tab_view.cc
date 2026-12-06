@@ -8,13 +8,26 @@
 #include <memory>
 #include <utility>
 
+#include "base/functional/bind.h"
+#include "base/task/sequenced_task_runner.h"
+#include "base/time/time.h"
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "cc/paint/paint_flags.h"
+#include "ui/accessibility/ax_enums.mojom.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/views/accessibility/view_accessibility.h"
+#include "ui/views/bubble/bubble_border.h"
+#include "ui/views/bubble/bubble_dialog_delegate_view.h"
+#include "ui/views/controls/label.h"
+#include "ui/views/layout/box_layout.h"
+#include "ui/views/layout/layout_provider.h"
+#include "ui/views/style/typography.h"
 #include "ui/views/view.h"
+#include "ui/views/widget/widget.h"
 
 namespace {
 
@@ -111,8 +124,8 @@ BEGIN_METADATA(SidebarPinnedTabView, AccentOverlayView)
 END_METADATA
 
 SidebarPinnedTabView::SidebarPinnedTabView(
-    const std::u16string& accessible_name)
-    : SidebarItemView(accessible_name) {
+    base::RepeatingCallback<std::u16string()> get_shortcut_text)
+    : SidebarItemView(u""), get_shortcut_text_(std::move(get_shortcut_text)) {
   accent_overlay_ = AddChildView(std::make_unique<AccentOverlayView>());
 }
 
@@ -155,6 +168,7 @@ void SidebarPinnedTabView::Layout(PassKey key) {
 // gesture is; this class just makes sure the button half of the entry stops
 // pretending a completed drag was a click.
 bool SidebarPinnedTabView::OnMousePressed(const ui::MouseEvent& event) {
+  HideHoverPopup();
   if (drag_delegate_) {
     drag_delegate_->OnEntryMousePressed(this, event);
   }
@@ -190,6 +204,71 @@ void SidebarPinnedTabView::OnMouseCaptureLost() {
 
 bool SidebarPinnedTabView::IsTriggerableEvent(const ui::Event& e) {
   return !dragging_ && SidebarItemView::IsTriggerableEvent(e);
+}
+
+void SidebarPinnedTabView::StateChanged(ButtonState old_state) {
+  SidebarItemView::StateChanged(old_state);
+  if (GetState() == STATE_HOVERED) {
+    hover_timer_.Start(FROM_HERE, base::Milliseconds(500), this,
+                       &SidebarPinnedTabView::ShowHoverPopup);
+  } else {
+    HideHoverPopup();
+  }
+}
+
+void SidebarPinnedTabView::ShowHoverPopup() {
+  if (hover_popup_ || !IsDrawn() || !GetWidget()->IsActive()) {
+    return;
+  }
+
+  auto contents = std::make_unique<views::View>();
+  contents->SetLayoutManager(std::make_unique<views::BoxLayout>(
+      views::BoxLayout::Orientation::kVertical));
+  auto* title = contents->AddChildView(
+      std::make_unique<views::Label>(GetViewAccessibility().GetCachedName()));
+  title->SetMaximumWidthSingleLine(280);
+  title->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+
+  const std::u16string shortcut = get_shortcut_text_.Run();
+  if (!shortcut.empty()) {
+    auto* label = contents->AddChildView(std::make_unique<views::Label>(
+        shortcut, views::style::CONTEXT_LABEL, views::style::STYLE_SECONDARY));
+    label->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+  }
+
+  hover_popup_delegate_ = std::make_unique<views::BubbleDialogDelegate>(
+      this, views::BubbleBorder::BOTTOM_LEFT);
+  hover_popup_delegate_->SetContentsView(std::move(contents));
+  hover_popup_delegate_->SetButtons(
+      static_cast<int>(ui::mojom::DialogButton::kNone));
+  hover_popup_delegate_->SetAccessibleWindowRole(ax::mojom::Role::kTooltip);
+  hover_popup_delegate_->SetCanActivate(false);
+  hover_popup_delegate_->set_accept_events(false);
+  hover_popup_delegate_->set_focus_traversable_from_anchor_view(false);
+  hover_popup_delegate_->set_highlight_button_when_shown(false);
+  hover_popup_delegate_->set_margins(
+      views::LayoutProvider::Get()->GetInsetsMetric(
+          views::INSETS_TOOLTIP_BUBBLE));
+  hover_popup_ = views::BubbleDialogDelegate::CreateBubble(
+      hover_popup_delegate_.get(),
+      base::BindOnce(
+          [](SidebarPinnedTabView* entry, views::Widget::ClosedReason) {
+            // A close can originate in the delegate. Keep both objects alive
+            // until that call returns and destroy the widget first.
+            auto runner = base::SequencedTaskRunner::GetCurrentDefault();
+            runner->DeleteSoon(FROM_HERE, std::move(entry->hover_popup_));
+            runner->DeleteSoon(FROM_HERE,
+                               std::move(entry->hover_popup_delegate_));
+          },
+          base::Unretained(this)));
+  hover_popup_->SetVisibilityChangedAnimationsEnabled(false);
+  hover_popup_->ShowInactive();
+}
+
+void SidebarPinnedTabView::HideHoverPopup() {
+  hover_timer_.Stop();
+  hover_popup_.reset();
+  hover_popup_delegate_.reset();
 }
 
 BEGIN_METADATA(SidebarPinnedTabView)

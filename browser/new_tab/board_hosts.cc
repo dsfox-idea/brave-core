@@ -79,6 +79,7 @@ base::flat_set<std::string> HostsFromMostVisited(
 BoardHosts::BoardHosts(Profile* profile)
     : profile_(profile),
       top_sites_(TopSitesFactory::GetForProfile(profile)) {
+  profile_observation_.Observe(profile);
   if (top_sites_) {
     top_sites_->AddObserver(this);
   }
@@ -101,6 +102,18 @@ BoardHosts::~BoardHosts() {
   if (top_sites_) {
     top_sites_->RemoveObserver(this);
   }
+}
+
+void BoardHosts::OnProfileWillBeDestroyed(Profile* profile) {
+  // Profile user data outlives the history services that TopSites depends on.
+  profile_observation_.Reset();
+  weak_factory_.InvalidateWeakPtrs();
+  pref_registrar_.RemoveAll();
+  if (top_sites_) {
+    top_sites_->RemoveObserver(this);
+    top_sites_.reset();
+  }
+  profile_ = nullptr;
 }
 
 // static

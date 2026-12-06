@@ -5,6 +5,10 @@
 
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 
+#include <string>
+#include <utility>
+
+#include "base/values.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -27,9 +31,15 @@ namespace sidebar {
 bool IsWebPanelTab(BrowserWindowInterface* browser,
                    const content::WebContents* contents);
 
+const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
+std::string SerializePinnedTabAppearance(content::WebContents* contents);
+
 }  // namespace sidebar
 
 namespace {
+
+constexpr char kSidebarPin[] = "sidebar_pin";
+constexpr char kSidebarPinAppearance[] = "sidebar_pin_appearance";
 
 bool BraveShouldSkipPinnedTab(BrowserWindowInterface* browser,
                               content::WebContents* web_contents) {
@@ -37,13 +47,30 @@ bool BraveShouldSkipPinnedTab(BrowserWindowInterface* browser,
 }
 
 void BraveModifyEncodedPinnedTab(content::WebContents* web_contents,
-                                 base::Value& value) {
+                                 base::Value& value,
+                                 const char* url_key) {
+  if (const GURL* home_url = sidebar::GetPinnedTabHomeURL(web_contents)) {
+    value.GetDict().Set(url_key, home_url->spec());
+    value.GetDict().Set(kSidebarPin, true);
+    if (std::string appearance =
+            sidebar::SerializePinnedTabAppearance(web_contents);
+        !appearance.empty()) {
+      value.GetDict().Set(kSidebarPinAppearance, std::move(appearance));
+    }
+  }
 #if BUILDFLAG(ENABLE_CONTAINERS)
   containers::SerializeContainerSpecifier(web_contents, value);
 #endif
 }
 
 void BraveModifyDecodedPinnedTab(const base::Value& value, StartupTab& tab) {
+  tab.is_sidebar_pinned = value.GetDict().FindBool(kSidebarPin).value_or(false);
+  if (tab.is_sidebar_pinned) {
+    if (const auto* appearance =
+            value.GetDict().FindString(kSidebarPinAppearance)) {
+      tab.sidebar_pin_appearance = *appearance;
+    }
+  }
 #if BUILDFLAG(ENABLE_CONTAINERS)
   containers::DeserializeContainerSpecifier(value, tab.container);
 #endif

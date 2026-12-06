@@ -3,6 +3,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/tabs/public/brave_tab_features.h"
 
 #include <memory>
@@ -171,6 +172,7 @@ void BraveTabFeatures::OnWillDiscardContents(
     content::WebContents* old_contents,
     content::WebContents* new_contents) {
   brave::AttachTabHelpers(new_contents);
+  sidebar::CopyPinnedTabHomeURL(old_contents, new_contents);
 }
 
 void BraveTabFeatures::Init(TabInterface& tab, Profile* profile) {
