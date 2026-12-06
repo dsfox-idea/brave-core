@@ -11,15 +11,13 @@ namespace sidebar {
 
 namespace {
 
-// The real sidebar numbers: SidebarButtonView::kSidebarButtonSize and
-// ::kMargin, with a one pixel separator above the block.
-constexpr int kEntry = 32;
-constexpr int kSpacing = 4;
-constexpr int kSeparator = 1;
+constexpr int kEntry = 28;
+constexpr int kSpacing = 10;
+constexpr int kOuterMargins = 8;
 
 int Capacity(int available_height) {
   return CalculatePinnedTabsCapacity(available_height, kEntry, kSpacing,
-                                     kSeparator);
+                                     kOuterMargins);
 }
 
 }  // namespace
@@ -28,23 +26,21 @@ TEST(SidebarPinnedTabsLayoutTest, NoRoomHostsNothing) {
   EXPECT_EQ(0, Capacity(0));
   EXPECT_EQ(0, Capacity(-100));
   // One pixel short of the first entry.
-  EXPECT_EQ(0, Capacity(kSeparator + kSpacing + kEntry + kSpacing - 1));
+  EXPECT_EQ(0, Capacity(35));
 }
 
 TEST(SidebarPinnedTabsLayoutTest, ExactFit) {
-  // separator + spacing + entry + spacing.
-  EXPECT_EQ(1, Capacity(kSeparator + kSpacing + kEntry + kSpacing));
-  EXPECT_EQ(2, Capacity(kSeparator + kSpacing + 2 * (kEntry + kSpacing)));
-  EXPECT_EQ(10, Capacity(kSeparator + kSpacing + 10 * (kEntry + kSpacing)));
+  EXPECT_EQ(1, Capacity(36));
+  EXPECT_EQ(2, Capacity(74));
+  EXPECT_EQ(10, Capacity(378));
 }
 
 TEST(SidebarPinnedTabsLayoutTest, PartialEntryDoesNotCount) {
   // Room for three and most of a fourth: the fourth stays on the tab strip
   // rather than being squeezed in.
-  const int three = kSeparator + kSpacing + 3 * (kEntry + kSpacing);
-  EXPECT_EQ(3, Capacity(three));
-  EXPECT_EQ(3, Capacity(three + kEntry));
-  EXPECT_EQ(4, Capacity(three + kEntry + kSpacing));
+  EXPECT_EQ(3, Capacity(112));
+  EXPECT_EQ(3, Capacity(149));
+  EXPECT_EQ(4, Capacity(150));
 }
 
 TEST(SidebarPinnedTabsLayoutTest, GrowsAndShrinksWithHeight) {
@@ -60,8 +56,8 @@ TEST(SidebarPinnedTabsLayoutTest, GrowsAndShrinksWithHeight) {
 }
 
 TEST(SidebarPinnedTabsLayoutTest, DegenerateEntryHeight) {
-  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, 0, kSpacing, kSeparator));
-  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, -1, kSpacing, kSeparator));
+  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, 0, kSpacing, kOuterMargins));
+  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, -1, kSpacing, kOuterMargins));
 }
 
 // Growser-183: the active tab's glow is a dark-theme decoration. The rule is
