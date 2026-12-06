@@ -5,25 +5,27 @@
 
 #include "chrome/browser/ui/browser_tabrestore.h"
 
-#include <map>
-#include <memory>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <vector>
+#include <map>          // Growser-gh61
+#include <memory>       // Growser-gh61
+#include <string>       // Growser-gh61
+#include <string_view>  // Growser-gh61
+#include <utility>      // Growser-gh61
+#include <vector>       // Growser-gh61
 
-#include "base/containers/span.h"
-#include "brave/browser/sessions/brave_session_keys.h"
+#include "base/containers/span.h"                       // Growser-gh61
+#include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/tabs/tree_tab_session_manager.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"  // Growser-gh61
+// Growser-gh61
 #include "components/sessions/content/content_serialized_navigation_builder.h"
+// Growser-gh61
 #include "components/sessions/core/serialized_navigation_entry.h"
-#include "content/public/browser/navigation_entry.h"
-#include "content/public/browser/web_contents.h"
-#include "url/gurl.h"
-#include "url/url_constants.h"
+#include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/web_contents.h"      // Growser-gh61
+#include "url/gurl.h"                                 // Growser-gh61
+#include "url/url_constants.h"                        // Growser-gh61
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/components/containers/content/browser/tab_restore_utils.h"
@@ -32,6 +34,7 @@
 #include "chrome/browser/ui/webui/chrome_web_ui_controller_factory.h"
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
+// Growser-gh61
 namespace sidebar {
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
@@ -47,6 +50,7 @@ content::WebContents* DiscardSidebarPin(BrowserWindowInterface* browser,
 
 namespace {
 
+// Growser-gh61
 void RestoreSidebarPinnedTab(
     BrowserWindowInterface* browser,
     content::WebContents* contents,

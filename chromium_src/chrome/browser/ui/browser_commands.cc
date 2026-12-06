@@ -27,6 +27,7 @@
 
 class ReadingListModel;
 
+// Growser-gh61
 namespace sidebar {
 
 void RestoreStartupSidebarPins(BrowserWindowInterface* browser,

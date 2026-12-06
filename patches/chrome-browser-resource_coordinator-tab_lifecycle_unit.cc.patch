@@ -1,12 +1,12 @@
 diff --git a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
-index 34162965240381385a1dd90225c9765e28fdadc9..7838c4dccbcedc5438c2f4de8cd3e31a9173cab2 100644
+index 34162965240381385a1dd90225c9765e28fdadc9..ccf35e948cbee3da51e454bf1f21a74e5da4046d 100644
 --- a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 +++ b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 @@ -272,6 +272,8 @@ void TabLifecycleUnitSource::TabLifecycleUnit::FinishDiscard(
      uint64_t tab_memory_footprint_estimate) {
    content::WebContents* const old_contents = web_contents();
    content::WebContents::CreateParams create_params(tab_strip_model_->profile());
-+  // Growser: the home URL must still open in the pin's container.
++  // Growser-gh61: the home URL must still open in the pin's container.
 +  sidebar::PreserveSidebarPinStoragePartition(old_contents, create_params);
    // TODO(fdoray): Consider setting |initially_hidden| to true when the tab is
    // OCCLUDED. Will require checking that the tab reload correctly when it

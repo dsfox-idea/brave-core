@@ -4,22 +4,22 @@
  * You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include <algorithm>
-#include <array>
+#include <array>  // Growser-gh61
 #include <atomic>
 #include <optional>
 #include <string_view>
 
-#include "base/base64.h"
+#include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
 #include "base/functional/bind.h"
-#include "base/functional/function_ref.h"
+#include "base/functional/function_ref.h"  // Growser-gh61
 #include "base/i18n/rtl.h"
 #include "base/i18n/test/scoped_rtl_for_testing.h"
 #include "base/memory/weak_ptr.h"
 #include "base/run_loop.h"
 #include "base/scoped_observation.h"
 #include "base/strings/strcat.h"
-#include "base/strings/utf_string_conversions.h"
+#include "base/strings/utf_string_conversions.h"  // Growser-gh61
 #include "base/strings/string_number_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/test/bind.h"
@@ -28,14 +28,14 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
 #include "brave/app/brave_command_ids.h"
-#include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
 #include "brave/browser/ui/focus_mode/focus_mode_controller.h"
 #include "brave/browser/ui/focus_mode/focus_mode_features.h"
 #include "brave/browser/ui/sidebar/sidebar_browsertest_base.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_model.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh61
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_web_panel_controller.h"
@@ -54,6 +54,7 @@
 #include "brave/browser/ui/views/side_panel/side_panel_utils.h"
 #include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_control_view.h"
+// Growser-gh61
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_items_contents_view.h"
@@ -70,7 +71,7 @@
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
-#include "brave/components/constants/pref_names.h"
+#include "brave/components/constants/pref_names.h"  // Growser-gh61
 #include "brave/components/constants/brave_switches.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/constants.h"
@@ -78,19 +79,22 @@
 #include "brave/components/sidebar/browser/sidebar_item.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/sidebar/common/features.h"
+// Growser-gh61
+#include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "build/build_config.h"
-#include "chrome/app/chrome_command_ids.h"
+#include "chrome/app/chrome_command_ids.h"  // Growser-gh61
+// Growser-gh61
 #include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
-#include "chrome/browser/prefs/session_startup_pref.h"
+#include "chrome/browser/prefs/session_startup_pref.h"  // Growser-gh61
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/profiles/profile_key.h"
+#include "chrome/browser/profiles/profile_key.h"  // Growser-gh61
 #include "chrome/browser/search_engines/template_url_service_factory.h"
-#include "chrome/browser/sessions/session_service.h"
-#include "chrome/browser/sessions/session_service_factory.h"
+#include "chrome/browser/sessions/session_service.h"          // Growser-gh61
+#include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
 #include "chrome/browser/themes/theme_service.h"
 #include "chrome/browser/themes/theme_service_factory.h"
-#include "chrome/browser/ui/accelerator_table.h"
+#include "chrome/browser/ui/accelerator_table.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -102,17 +106,17 @@
 #include "chrome/browser/ui/side_panel/side_panel_registry.h"
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/features.h"
-#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"  // Growser-gh61
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/favicon/content/content_favicon_driver.h"
-#include "components/image_fetcher/core/image_fetcher_service.h"
-#include "components/image_fetcher/core/mock_image_fetcher.h"
-#include "components/image_fetcher/core/request_metadata.h"
+#include "components/image_fetcher/core/image_fetcher_service.h"  // Growser-gh61
+#include "components/image_fetcher/core/mock_image_fetcher.h"     // Growser-gh61
+#include "components/image_fetcher/core/request_metadata.h"       // Growser-gh61
 #include "chrome/browser/ui/tabs/tab_data.h"  // Growser-232
 #include "components/tabs/public/tab_interface.h"
-#include "components/sessions/content/session_tab_helper.h"
+#include "components/sessions/content/session_tab_helper.h"  // Growser-gh61
 #include "chrome/browser/ui/ui_features.h"
-#include "chrome/common/chrome_switches.h"
+#include "chrome/common/chrome_switches.h"  // Growser-gh61
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
@@ -125,10 +129,12 @@
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
-#include "content/public/browser/navigation_controller.h"
-#include "content/public/browser/web_contents.h"
+#include "content/public/browser/navigation_controller.h"  // Growser-gh61
+#include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/test/browser_test.h"
-#include "content/public/test/test_navigation_observer.h"
+#include "content/public/test/browser_test_utils.h"  // Growser-gh61
+#include "content/public/test/test_navigation_observer.h"  // Growser-gh61
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "net/test/embedded_test_server/http_request.h"
@@ -136,8 +142,8 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
-#include "ui/base/accelerators/accelerator.h"
-#include "ui/base/mojom/menu_source_type.mojom-shared.h"
+#include "ui/base/accelerators/accelerator.h"             // Growser-gh61
+#include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
@@ -157,10 +163,10 @@
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/resize_area.h"
-#include "ui/views/controls/button/button_controller.h"
+#include "ui/views/controls/button/button_controller.h"  // Growser-gh61
 #include "ui/views/controls/button/label_button.h"
-#include "ui/views/controls/label.h"
-#include "ui/views/controls/textfield/textfield.h"
+#include "ui/views/controls/label.h"  // Growser-gh61
+#include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
 #include "ui/views/test/views_test_utils.h"
@@ -168,9 +174,9 @@
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/views/paint_info.h"
 #include "ui/compositor/canvas_painter.h"
-#include "ui/views/widget/any_widget_observer.h"
+#include "ui/views/widget/any_widget_observer.h"  // Growser-gh61
 #include "ui/views/widget/widget_utils.h"
-#include "ui/views/window/dialog_delegate.h"
+#include "ui/views/window/dialog_delegate.h"  // Growser-gh61
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -2965,8 +2971,8 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   // ui::test::EventGenerator, and that is deliberate. Measured in this suite:
   // a generated left button never reaches this widget at all - after
   // MoveMouseTo the entry does not even go to STATE_HOVERED - while a right
-  // click through the same generator does arrive and opens a menu
-  // Rather than test the harness, these drive the
+  // click through the same generator does arrive and opens a menu.
+  // Growser-gh61: rather than test the harness, these drive the
   // handlers directly and assert separately, with EventHandlerAt(), that a
   // real click at that point would be delivered to the entry.
   ui::MouseEvent MouseEventAt(ui::EventType type, const gfx::Point& p) {
@@ -3024,6 +3030,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return root->GetEventHandlerForPoint(local);
   }
 
+  // Growser-gh61
   views::Widget* ShowPinEditor(base::FunctionRef<void()> show) {
     views::Widget* editor = nullptr;
     views::AnyWidgetObserver observer(views::test::AnyWidgetTestPasskey{});
@@ -3038,6 +3045,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return editor;
   }
 
+  // Growser-gh61
   views::Widget* OpenPinEditorForEntry(int index) {
     return ShowPinEditor([&] {
       views::View* entry = EntryAt(index);
@@ -3055,7 +3063,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   }
 };
 
-// Pins appear by default and can be returned to the tab strip.
+// Growser-gh61: pins appear by default and can be returned to the tab strip.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, MovesPinnedTabsAndBack) {
   EXPECT_TRUE(
       browser()->GetProfile()->GetPrefs()->GetBoolean(kSidebarShowPinnedTabs));
@@ -3087,6 +3095,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, UnpinReturnsTheTab) {
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ClosingAppPinDiscardsAndReopensAtOriginalURL) {
   SetShowPinnedTabs(true);
@@ -3137,6 +3146,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(original_url, reopen.last_navigation_url());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        RepeatedCloseTabClosesWindowWithDiscardedPin) {
   SetShowPinnedTabs(false);
@@ -3172,6 +3182,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(GURL(url::kAboutBlankURL), saved_pins[0].url);
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        RepeatedCloseTabDoesNotReactivateDiscardedPins) {
   SetShowPinnedTabs(false);
@@ -3201,6 +3212,76 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_TRUE(base::test::RunUntil([&] { return !window; }));
 }
 
+// Growser-gh61: only a pin the sidebar shows is kept on close. While the
+// sidebar is away (mouse-over mode, or the pin does not fit) the pin is on the
+// tab strip, and closing it there closes it, as any other tab.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ClosingAPinOnTheTabStripClosesIt) {
+  SetShowPinnedTabs(true);
+  GetSidebarPinnedTabsView()->SetVisible(false);
+  ASSERT_EQ(0, HostedBySidebar());
+
+  tab_model()->CloseWebContentsAt(0, TabCloseTypes::CLOSE_USER_GESTURE);
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
+}
+
+// Growser-gh61: pinning remembers where the pin starts, not what the page is
+// called - a label is only what the user typed, and the title keeps changing.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, PinningStoresNoLabel) {
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), GURL("data:text/html,<title>Inbox (1)</title>"),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  auto* contents = tab_model()->GetActiveWebContents();
+  ASSERT_EQ(u"Inbox (1)", contents->GetTitle());
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+
+  ASSERT_TRUE(GetPinnedTabHomeURL(contents));
+  EXPECT_FALSE(GetPinnedTabLabel(contents));
+}
+
+// Growser-gh61: the profile-wide pin list replaces a window's own pinned tabs
+// only while the sidebar hosts pins. With vertical tabs it does not, and a
+// restored pinned tab keeps its window and its history.
+class SidebarPinSessionRestoreBrowserTest : public SidebarBrowserTest {
+ public:
+  SidebarPinSessionRestoreBrowserTest() {
+    set_open_about_blank_on_browser_launch(false);
+  }
+};
+
+// Growser-gh61
+IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
+                       PRE_PinnedTabKeepsHistoryWithVerticalTabs) {
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(brave_tabs::kVerticalTabsEnabled, true);
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(SessionStartupPref::LAST));
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), GURL("about:blank#first"),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  ASSERT_TRUE(
+      ui_test_utils::NavigateToURL(browser(), GURL("about:blank#second")));
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  ASSERT_TRUE(tab_model()->GetWebContentsAt(0)->GetController().CanGoBack());
+  base::RunLoop().RunUntilIdle();
+}
+
+// Growser-gh61
+IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
+                       PinnedTabKeepsHistoryWithVerticalTabs) {
+  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  auto& controller = tab_model()->GetWebContentsAt(0)->GetController();
+  EXPECT_EQ(GURL("about:blank#second"),
+            controller.GetLastCommittedEntry()
+                ? controller.GetLastCommittedEntry()->GetURL()
+                : tab_model()->GetWebContentsAt(0)->GetVisibleURL());
+  EXPECT_TRUE(controller.CanGoBack());
+}
+
+// Growser-gh61
 class SidebarPinStartupBrowserTest
     : public SidebarBrowserTest,
       public testing::WithParamInterface<bool> {
@@ -3218,6 +3299,7 @@ class SidebarPinStartupBrowserTest
   }
 };
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
                        PRE_RestartRestoresSidebarPinState) {
   auto* profile = browser()->GetProfile();
@@ -3277,6 +3359,7 @@ IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
       kPinnedTabHomeURLKey, "about:blank#stale-session-pin");
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
                        RestartRestoresSidebarPinState) {
   ASSERT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
@@ -3312,10 +3395,12 @@ IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
             icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
 }
 
+// Growser-gh61
 INSTANTIATE_TEST_SUITE_P(,
                          SidebarPinStartupBrowserTest,
                          testing::Bool());
 
+// Growser-gh61
 class PinTestImageFetcherService : public image_fetcher::ImageFetcherService {
  public:
   image_fetcher::ImageFetcher* GetImageFetcher(
@@ -3326,6 +3411,7 @@ class PinTestImageFetcherService : public image_fetcher::ImageFetcherService {
   testing::NiceMock<image_fetcher::MockImageFetcher> fetcher;
 };
 
+// Growser-gh61
 class SidebarDefaultPinsBrowserTest : public SidebarBrowserTest {
   void SetUpDefaultCommandLine(base::CommandLine* command_line) override {
     SidebarBrowserTest::SetUpDefaultCommandLine(command_line);
@@ -3333,6 +3419,7 @@ class SidebarDefaultPinsBrowserTest : public SidebarBrowserTest {
   }
 };
 
+// Growser-gh61
 class SidebarColdPinFaviconBrowserTest : public SidebarDefaultPinsBrowserTest {
   void SetUpBrowserContextKeyedServices(
       content::BrowserContext* context) override {
@@ -3355,9 +3442,9 @@ class SidebarColdPinFaviconBrowserTest : public SidebarDefaultPinsBrowserTest {
                           image_fetcher::ImageDataFetcherCallback*,
                           image_fetcher::ImageFetcherCallback* callback,
                           image_fetcher::ImageFetcherParams) {
-                        const GURL gmail_favicon(
-                            "https://www.google.com/s2/favicons?"
-                            "domain=mail.google.com&sz=32");
+                        // Growser-gh61: asked of our faviconV2 proxy.
+                        const GURL gmail_favicon = brave::GetProxiedFaviconURL(
+                            GURL("https://mail.google.com/"));
                         std::move(*callback).Run(
                             url == gmail_favicon ? image : gfx::Image(), {});
                       });
@@ -3366,6 +3453,7 @@ class SidebarColdPinFaviconBrowserTest : public SidebarDefaultPinsBrowserTest {
   }
 };
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarColdPinFaviconBrowserTest,
                        FetchesFaviconForAnUnopenedStartupPin) {
   auto* pin = tab_model()->GetWebContentsAt(0);
@@ -3391,6 +3479,7 @@ IN_PROC_BROWSER_TEST_F(SidebarColdPinFaviconBrowserTest,
   EXPECT_NE(pin, tab_model()->GetActiveWebContents());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
                        SeedsAnEmptyPinListWithoutLoadingThePages) {
   constexpr auto kExpectedPins =
@@ -3422,6 +3511,47 @@ IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
   }
 }
 
+// Growser-gh61: a default pin is made without loading it. Unpinned, it is an
+// ordinary discarded tab, and selecting it loads that entry as it stands - the
+// renderer must accept it (the browser kills a renderer that commits an entry
+// with no document sequence number).
+IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
+                       AnUnpinnedUnopenedPinLoadsWhenSelected) {
+  ASSERT_GT(tab_model()->IndexOfFirstNonPinnedTab(), 0);
+  auto* contents = tab_model()->GetWebContentsAt(0);
+  ASSERT_TRUE(contents->WasDiscarded());
+  const tabs::TabHandle handle = tab_model()->GetTabAtIndex(0)->GetHandle();
+  tab_model()->SetTabPinned(0, false);
+
+  tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(handle.Get()));
+  contents = handle.Get()->GetContents();
+  // No network here: the page itself is an error page. What is asserted is
+  // the renderer surviving the commit (NoRendererCrashesAssertion fails the
+  // test otherwise).
+  std::ignore = content::WaitForLoadStop(contents);
+  EXPECT_FALSE(contents->IsCrashed());
+}
+
+// Growser-gh61: the default pins are a new profile's starting set. Unpinning
+// them all is a choice the next launch keeps.
+IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
+                       PRE_UnpinnedDefaultsStayGone) {
+  ASSERT_GT(tab_model()->IndexOfFirstNonPinnedTab(), 0);
+  while (tab_model()->IndexOfFirstNonPinnedTab() > 0) {
+    tab_model()->SetTabPinned(0, false);
+  }
+  base::RunLoop().RunUntilIdle();
+  ASSERT_TRUE(PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile()).empty());
+}
+
+// Growser-gh61
+IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
+                       UnpinnedDefaultsStayGone) {
+  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile()).empty());
+}
+
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ReopeningClosedWindowRestoresDiscardedAppPin) {
   browser()->GetProfile()->GetPrefs()->SetBoolean(kEnableWindowClosingConfirm,
@@ -3488,6 +3618,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(edited_url, reopen.last_navigation_url());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ClosingPinWithSidebarPinsDisabledRemovesTab) {
   SetShowPinnedTabs(false);
@@ -3636,10 +3767,11 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, InertWithVerticalTabs) {
   EXPECT_EQ(0, HostedBySidebar());
 }
 
-// Pinned tabs stay in the strip when the sidebar is hidden and hosting is off.
+// Growser-gh61: pinned tabs stay in the strip when the sidebar is hidden and
+// hosting is off.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ControlHiddenSidebarWithFeatureOff) {
-  SetShowPinnedTabs(false);
+  SetShowPinnedTabs(false);  // Growser-gh61
   SidebarServiceFactory::GetForProfile(browser()->GetProfile())
       ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
   RunLayout();
@@ -3648,7 +3780,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 }
 
-// Hiding the sidebar returns its pins to the tab strip.
+// Growser-gh61: hiding the sidebar returns its pins to the tab strip.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HiddenSidebarHostsNothing) {
   SetShowPinnedTabs(true);
@@ -3665,6 +3797,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ManuallyOpenedSidebarShowsPinnedTabs) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
@@ -3690,7 +3823,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 
-// Sidebar entries mirror the pinned tabs in tab strip order.
+// Growser-gh61: sidebar entries mirror the pinned tabs in tab strip order.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
@@ -3709,6 +3842,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
   EXPECT_FALSE(view->GetTabForEntryForTesting(kPinnedTabCount));
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HoverPopupShowsTheTabSelectionShortcut) {
   SetShowPinnedTabs(true);
@@ -3740,6 +3874,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_FALSE(entry->GetHoverPopupForTesting());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HoverPopupShowsLastTabShortcutOnlyForItsTarget) {
   for (int i = kPinnedTabCount; i < 9; ++i) {
@@ -3853,6 +3988,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntryDrawsTheTabsIcon) {
       << "the sidebar entry never settled on the tab's icon";
 }
 
+// Growser-gh61
 class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
   void SetUpBrowserContextKeyedServices(
       content::BrowserContext* context) override {
@@ -3867,6 +4003,7 @@ class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
   }
 };
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
                        FetchesMissingFaviconOncePerPinnedHost) {
   SetShowPinnedTabs(false);
@@ -3884,8 +4021,11 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
       ImageFetcherServiceFactory::GetForKey(
           browser()->GetProfile()->GetProfileKey()));
   ASSERT_TRUE(service);
-  const GURL fallback_url(
-      "https://www.google.com/s2/favicons?domain=example.com&sz=32");
+  // Growser-gh61: the pinned host goes to our faviconV2 proxy, not to Google.
+  const GURL fallback_url =
+      brave::GetProxiedFaviconURL(GURL("https://example.com/"));
+  ASSERT_TRUE(fallback_url.is_valid());
+  EXPECT_FALSE(fallback_url.DomainIs("google.com"));
   EXPECT_CALL(service->fetcher,
               FetchImageAndData_(fallback_url, testing::_, testing::_,
                                  testing::_))
@@ -3925,6 +4065,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
   EXPECT_EQ(SK_ColorMAGENTA, color_at(1));
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        EditingSidebarPinUpdatesLabelAndStartingURL) {
   SetShowPinnedTabs(true);
@@ -4002,6 +4143,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(edited_url, reopen.last_navigation_url());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        RemovingSidebarPinLeavesTheNormalTabOpen) {
   SetShowPinnedTabs(true);
@@ -4036,6 +4178,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
             PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile()).size());
 }
 
+// Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        AddPinButtonCreatesPinWhenSidebarHasNoPins) {
   SetShowPinnedTabs(true);

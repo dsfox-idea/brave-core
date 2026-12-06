@@ -8,5 +8,5 @@ substitutions:
       re_pattern: '(void TabLifecycleUnitSource::TabLifecycleUnit::FinishDiscard\([\s\S]*?WebContents::CreateParams create_params\(tab_strip_model_->profile\(\)\);)'
       replace: |-
         \1
-          // Growser: the home URL must still open in the pin's container.
+          // Growser-gh61: the home URL must still open in the pin's container.
           sidebar::PreserveSidebarPinStoragePartition(old_contents, create_params);

@@ -25,6 +25,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/values.h"
 #include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/components/containers/buildflags/buildflags.h"
@@ -194,6 +195,16 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
   }
 }
 
+// Growser-gh61: whether the sidebar shows |tab| right now. Pins that do not
+// fit, and every pin while a mouse-over sidebar is hidden, are on the tab
+// strip: a close there must close them, as it does any other tab.
+bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) {
+  auto* controller = SidebarController::From(browser);
+  return controller && tab->IsPinned() &&
+         browser->GetTabStripModel()->GetIndexOfTab(tab) <
+             controller->pinned_tab_count_hosted_by_sidebar();
+}
+
 void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
   // Save after the model or startup transaction, when the window and all of
   // its newly pinned tabs are visible to the profile's pinned-tab codec.
@@ -242,7 +253,9 @@ bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
       continue;
     }
     if (tab->IsPinned()) {
-      if (tab == active_tab || !contents->WasDiscarded()) {
+      // Growser-gh61: a pin on the tab strip is a tab the window still shows.
+      if (tab == active_tab || !contents->WasDiscarded() ||
+          !IsShownInSidebar(browser, tab)) {
         return false;
       }
       has_discarded_pin = true;
@@ -350,8 +363,9 @@ void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
   SetPinnedTabHomeURL(contents, committed_url.is_valid()
                                     ? committed_url
                                     : contents->GetVisibleURL());
-  if (auto* data = SidebarPinnedTabData::FromWebContents(contents)) {
-    data->SetAppearance(contents->GetTitle(), {});
+  // Growser-gh61: no label here. A label is only what the user typed; the
+  // page's own title, which changes, shows whenever there is none.
+  if (SidebarPinnedTabData::FromWebContents(contents)) {
     SavePinSessionData(browser, contents);
     SchedulePinnedTabPreferencesSave(browser);
   }
@@ -488,7 +502,10 @@ void SchedulePinnedTabDiscards(
   std::vector<tabs::TabHandle> pins;
   std::erase_if(closing_contents, [&](content::WebContents* contents) {
     auto* tab = model->GetTabForWebContents(contents);
-    if (!tab || !tab->IsPinned() || IsWebPanelTab(browser, contents)) {
+    // Growser-gh61: only a pin the sidebar shows is kept; a pin on the tab
+    // strip closes.
+    if (!tab || !IsShownInSidebar(browser, tab) ||
+        IsWebPanelTab(browser, contents)) {
       return false;
     }
     pins.push_back(tab->GetHandle());

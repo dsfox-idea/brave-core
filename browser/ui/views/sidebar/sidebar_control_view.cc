@@ -279,6 +279,7 @@ bool SidebarControlView::IsBubbleWidgetVisible() const {
     return true;
   }
 
+  // Growser-gh61
   if (sidebar_pinned_tabs_view_->IsEditPinBubbleVisible() ||
       sidebar_items_view_->IsBubbleVisible()) {
     return true;

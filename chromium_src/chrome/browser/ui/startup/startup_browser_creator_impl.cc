@@ -5,40 +5,44 @@
 
 #include "chrome/browser/ui/startup/startup_browser_creator_impl.h"
 
-#include <memory>
-#include <optional>
-#include <string_view>
-#include <utility>
-#include <vector>
+#include <memory>       // Growser-gh61
+#include <optional>     // Growser-gh61
+#include <string_view>  // Growser-gh61
+#include <utility>      // Growser-gh61
+#include <vector>       // Growser-gh61
 
-#include "base/command_line.h"
-#include "base/json/json_writer.h"
-#include "base/values.h"
+#include "base/command_line.h"      // Growser-gh61
+#include "base/json/json_writer.h"  // Growser-gh61
+#include "base/values.h"            // Growser-gh61
 #include "brave/browser/ui/startup/brave_startup_tab_provider_impl.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/ui/browser_tabstrip.h"
+#include "chrome/browser/ui/browser_tabstrip.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+// Growser-gh61
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/startup/startup_browser_creator.h"
 #include "chrome/browser/ui/startup/startup_tab_provider.h"
-#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
-#include "chrome/browser/ui/tabs/tab_enums.h"
-#include "chrome/browser/ui/tabs/tab_strip_model.h"
-#include "chrome/common/chrome_switches.h"
-#include "content/public/browser/navigation_controller.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"       // Growser-gh61
+#include "chrome/browser/ui/tabs/tab_enums.h"              // Growser-gh61
+#include "chrome/browser/ui/tabs/tab_strip_model.h"        // Growser-gh61
+#include "chrome/common/chrome_switches.h"                 // Growser-gh61
+#include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"
-#include "content/public/browser/web_contents.h"
-#include "content/public/common/referrer.h"
+#include "content/public/browser/navigation_entry_restore_context.h"  // Growser-gh61       // Growser-gh61
+#include "content/public/browser/web_contents.h"           // Growser-gh61
+#include "content/public/common/referrer.h"                // Growser-gh61
+// Growser-gh61
+#include "third_party/blink/public/common/page_state/page_state.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/gurl.h"
-#include "url/url_constants.h"
+#include "url/url_constants.h"  // Growser-gh61
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/browser/containers/container_specifier_utils.h"
-#include "content/public/browser/site_instance.h"
+#include "content/public/browser/site_instance.h"  // Growser-gh61
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
 // Returns true if ephemeral storage for |url|'s domain is scheduled for
@@ -48,6 +52,7 @@
 // startup target does not depend on Brave ephemeral storage.
 bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 
+// Growser-gh61
 namespace sidebar {
 
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
@@ -60,12 +65,14 @@ content::WebContents* DiscardSidebarPin(BrowserWindowInterface* browser,
 
 namespace {
 
+// Growser-gh61
 void RestoreStartupPinData(const StartupTab& tab,
                            content::WebContents* contents) {
   sidebar::SetPinnedTabHomeURL(contents, tab.url);
   sidebar::RestorePinnedTabAppearance(contents, tab.sidebar_pin_appearance);
 }
 
+// Growser-gh61
 StartupTabs GetDefaultSidebarPins() {
   constexpr struct {
     const char* label;
@@ -100,6 +107,7 @@ void BraveNavigateStartupTab(const StartupTab& tab,
             browser->GetProfile(), tab.container);
   }
 #endif
+  // Growser-gh61
   if (!(params.tabstrip_add_types & ADD_PINNED)) {
     Navigate(&params);
     return;
@@ -136,6 +144,14 @@ void BraveNavigateStartupTab(const StartupTab& tab,
       /*initiator_base_url=*/std::nullopt, params.transition,
       /*is_renderer_initiated=*/false, params.extra_headers, profile,
       /*blob_url_loader_factory=*/nullptr));
+  // Growser-gh61: a page state, as session restore gives an entry that has
+  // none. Without it the entry's document sequence number stays unset, the
+  // next session saves it so, and the renderer that later commits it is
+  // killed (RFH_INVALID_DOCUMENT_SEQUENCE_NUMBER).
+  auto restore_context = content::NavigationEntryRestoreContext::Create();
+  entries.back()->SetPageState(
+      blink::PageState::CreateFromURL(entries.back()->GetURL()),
+      restore_context.get());
   contents->GetController().Restore(0, content::RestoreType::kRestored,
                                     &entries);
   RestoreStartupPinData(tab, contents.get());
@@ -146,6 +162,7 @@ void BraveNavigateStartupTab(const StartupTab& tab,
   params.tabstrip_add_types &= ~AddTabTypes::ADD_ACTIVE;
   params.contents_to_insert = std::move(contents);
   Navigate(&params);
+  // Growser-gh61
   if (auto* inserted = params.navigated_or_inserted_contents.get()) {
     params.navigated_or_inserted_contents = nullptr;
     params.navigated_or_inserted_contents =
@@ -155,6 +172,7 @@ void BraveNavigateStartupTab(const StartupTab& tab,
 
 }  // namespace
 
+// Growser-gh61
 namespace sidebar {
 
 void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
@@ -183,7 +201,10 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
   }
 
   auto tabs = PinnedTabCodec::ReadPinnedTabs(profile);
-  if (tabs.empty() && restore_defaults &&
+  // Growser-gh61: the defaults are a new profile's starting set, offered once.
+  // An empty list later is the user's choice, and an existing profile that
+  // updates keeps the list it had.
+  if (tabs.empty() && restore_defaults && profile->IsNewProfile() &&
       !base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kDisableDefaultApps)) {
     tabs = GetDefaultSidebarPins();

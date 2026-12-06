@@ -23,12 +23,13 @@ substitutions:
     regex:
       re_pattern: '(if \(first_tab && )(browser->GetTabStripModel\(\)->count\(\) &&)'
       replace: |-
-        \1!tab.is_sidebar_pinned &&
+        \1!tab.is_sidebar_pinned &&  // Growser-gh61
                 \2
   - description: Read pinned tabs separately from the startup URL list.
     add_after_line:
       line: '  StartupTabs tabs = std::move(result.tabs);'
       code: |2-
+          // Growser-gh61
           std::erase_if(tabs, [](const StartupTab& tab) {
             return tab.type == StartupTab::Type::kPinned;
           });
@@ -37,6 +38,7 @@ substitutions:
       line: '           : (TabOverWrite::kNo)));'
       code: |2-
 
+          // Growser-gh61
           if (browser && !headless::ShouldProcessHeadlessCommands()) {
             sidebar::RestoreStartupSidebarPins(
                 browser, process_startup == chrome::startup::IsProcessStartup::kYes);

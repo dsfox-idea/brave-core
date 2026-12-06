@@ -6,7 +6,7 @@
 #ifndef BRAVE_BROWSER_SESSIONS_BRAVE_SESSION_KEYS_H_
 #define BRAVE_BROWSER_SESSIONS_BRAVE_SESSION_KEYS_H_
 
-// Keys used in SessionTab::extra_data.
+// Keys used in SessionTab::extra_data.  Growser-gh61
 // All values are stored as plain strings.
 
 // The TreeTabNodeId of the tree node that owns this tab, serialized as a
@@ -23,6 +23,7 @@ inline constexpr char kBraveTreeParentNodeIdKey[] = "brave_tree_parent_node_id";
 inline constexpr char kBraveTreeNodeCollapsedKey[] =
     "brave_tree_node_collapsed";
 
+// Growser-gh61
 namespace sidebar {
 inline constexpr char kPinnedTabHomeURLKey[] = "growser_sidebar_pin_home_url";
 inline constexpr char kPinnedTabAppearanceKey[] = "growser_sidebar_pin_appearance";

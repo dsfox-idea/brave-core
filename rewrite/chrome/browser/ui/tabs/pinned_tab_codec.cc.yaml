@@ -18,6 +18,7 @@ substitutions:
         (.+)(serialized_tabs.Append\(EncodeTab.*)
       replace: |-
         \1\2
+        \1// Growser-gh61
         \1BraveModifyEncodedPinnedTab(web_contents, serialized_tabs.back(), kURL);
 
   - description: 'Add handler to modify decoded pinned tab'

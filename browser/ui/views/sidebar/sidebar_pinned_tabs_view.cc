@@ -11,6 +11,7 @@
 
 #include "base/check_op.h"
 #include "base/functional/bind.h"
+#include "base/strings/strcat.h"
 #include "base/strings/utf_string_conversions.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
@@ -23,8 +24,9 @@
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
+#include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/vector_icons/vector_icons.h"
-#include "brave/grit/sidebar_pin_editor_strings.h"
+#include "brave/grit/brave_generated_resources.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/favicon/favicon_service_factory.h"
 #include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
@@ -65,6 +67,7 @@
 #include "ui/gfx/skia_paint_util.h"
 #include "ui/views/layout/box_layout.h"
 #include "ui/views/view_class_properties.h"
+#include "url/url_constants.h"
 #include "ui/views/view_utils.h"
 #include "ui/views/widget/widget.h"
 
@@ -78,12 +81,15 @@ constexpr net::NetworkTrafficAnnotationTag kPinnedFaviconTrafficAnnotation =
       semantics {
         sender: "Growser sidebar pinned tabs"
         description:
-          "Requests the favicon for a pinned site from Google's favicon service."
+          "Requests the favicon for a pinned site from Growser's own favicon "
+          "proxy, which fetches it without passing anything about the user "
+          "on."
         trigger:
           "A pin is visible in the sidebar and has no custom or locally "
           "available favicon."
-        data: "The pinned site's hostname and the requested image size."
-        destination: GOOGLE_OWNED_SERVICE
+        data: "The pinned site's origin and the requested image size."
+        destination: OTHER
+        destination_other: "Growser's backend (the redirector endpoint)."
       }
       policy {
         cookies_allowed: NO
@@ -495,15 +501,16 @@ void SidebarPinnedTabsView::OnLocalFavicon(
     return;
   }
 
+  // Growser-gh61: our backend's faviconV2 proxy, never Google directly - the
+  // request names the pinned site. No proxy built in means no request.
+  const GURL url = brave::GetProxiedFaviconURL(
+      GURL(base::StrCat({url::kHttpsScheme, url::kStandardSchemeSeparator,
+                         domain, "/"})));
   auto* service = ImageFetcherServiceFactory::GetForKey(
       browser_->GetProfile()->GetProfileKey());
-  if (!service) {
+  if (!service || !url.is_valid()) {
     return;
   }
-  const GURL url = net::AppendQueryParameter(
-      net::AppendQueryParameter(GURL("https://www.google.com/s2/favicons"),
-                                "domain", domain),
-      "sz", "32");
   service->GetImageFetcher(image_fetcher::ImageFetcherConfig::kDiskCacheOnly)
       ->FetchImage(
           url,

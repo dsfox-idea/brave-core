@@ -17,13 +17,14 @@ substitutions:
     regex:
       pattern: 'glic::PopulateGlicExtraData(tab, &extra_data);'
       replace: |-
-        PopulateSidebarPinExtraData(*tab, extra_data);
+        PopulateSidebarPinExtraData(*tab, extra_data);  // Growser-gh61
           glic::PopulateGlicExtraData(tab, &extra_data);
   - description: Keep restored sidebar pins out of the closed-window load queue.
     regex:
       pattern: 'if (performance_manager::policies::CanScheduleLoadForRestoredTabs()) {'
       replace: |-
-        if (IsSuspendedSidebarPin(web_contents)) {
+        // Growser-gh61
+          if (IsSuspendedSidebarPin(web_contents)) {
             return sessions::ContentLiveTab::GetOrCreateForWebContents(web_contents);
           }
           if (performance_manager::policies::CanScheduleLoadForRestoredTabs()) {
@@ -33,5 +34,5 @@ substitutions:
       re_pattern: '(void BrowserLiveTabContext::ShowBrowserWindow\(\) \{)'
       replace: |-
         \1
-          // Growser: the fallback was only needed to keep restored pins inactive.
+          // Growser-gh61: the fallback was only needed to keep restored pins inactive.
           sidebar::FinishSidebarPinWindowRestore(&*browser_);

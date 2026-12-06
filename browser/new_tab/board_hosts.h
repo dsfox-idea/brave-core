@@ -12,10 +12,10 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
-#include "base/scoped_observation.h"
+#include "base/scoped_observation.h"  // Growser-gh61
 #include "base/supports_user_data.h"
 #include "base/values.h"
-#include "chrome/browser/profiles/profile_observer.h"
+#include "chrome/browser/profiles/profile_observer.h"  // Growser-gh61
 #include "components/history/core/browser/top_sites.h"
 #include "components/history/core/browser/top_sites_observer.h"
 #include "components/prefs/pref_change_registrar.h"
@@ -51,7 +51,7 @@ base::flat_set<std::string> HostsFromMostVisited(
 // the thing itself.
 class BoardHosts : public base::SupportsUserData::Data,
                    public history::TopSitesObserver,
-                   public ProfileObserver {
+                   public ProfileObserver {  // Growser-gh61
  public:
   ~BoardHosts() override;
 
@@ -82,10 +82,11 @@ class BoardHosts : public base::SupportsUserData::Data,
   void TopSitesChanged(history::TopSites* top_sites,
                        ChangeReason change_reason) override;
 
-  // ProfileObserver:
+  // ProfileObserver: Growser-gh61
   void OnProfileWillBeDestroyed(Profile* profile) override;
 
   raw_ptr<Profile> profile_ = nullptr;
+  // Growser-gh61
   base::ScopedObservation<Profile, ProfileObserver> profile_observation_{this};
   scoped_refptr<history::TopSites> top_sites_;
   PrefChangeRegistrar pref_registrar_;

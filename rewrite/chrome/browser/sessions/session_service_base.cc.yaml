@@ -18,5 +18,6 @@ substitutions:
     add_after_line:
       line: 'sessions::CreatePinnedStateCommand(session_id, true));'
       code: |2-
+            // Growser-gh61
             BuildCommandForSidebarPinnedTab(tab, session_id,
                                             command_storage_manager());

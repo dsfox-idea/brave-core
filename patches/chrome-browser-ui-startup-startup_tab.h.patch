@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/startup/startup_tab.h b/chrome/browser/ui/startup/startup_tab.h
-index 78978614b142f42f01f5c7e421ca5f73f31fe31c..63b5920a6da4748860a99519f01c32da07ec1f3c 100644
+index 78978614b142f42f01f5c7e421ca5f73f31fe31c..b2ac87e8419332e5d34fbaa2f14eb05049215b1d 100644
 --- a/chrome/browser/ui/startup/startup_tab.h
 +++ b/chrome/browser/ui/startup/startup_tab.h
 @@ -31,6 +31,19 @@ struct StartupTab {
@@ -11,7 +11,7 @@ index 78978614b142f42f01f5c7e421ca5f73f31fe31c..63b5920a6da4748860a99519f01c32da
 +  containers::ContainerSpecifier container;
 +#endif
 +
-+  // Growser: this pin has a saved sidebar home URL.
++  // Growser-gh61: this pin has a saved sidebar home URL.
 +  bool is_sidebar_pinned = false;
 +  std::string sidebar_pin_appearance;
 +

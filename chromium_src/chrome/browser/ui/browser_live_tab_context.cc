@@ -5,17 +5,18 @@
 
 #include <map>
 #include <string>
-#include <utility>
+#include <utility>  // Growser-gh61
 
 #include "base/feature_list.h"
-#include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/tabs/tree_tab_session_manager.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/tabs/features.h"
-#include "components/tabs/public/tab_interface.h"
-#include "content/public/browser/web_contents.h"
-#include "url/gurl.h"
+#include "components/tabs/public/tab_interface.h"  // Growser-gh61
+#include "content/public/browser/web_contents.h"   // Growser-gh61
+#include "url/gurl.h"                              // Growser-gh61
 
+// Growser-gh61
 namespace sidebar {
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
@@ -26,7 +27,8 @@ void FinishSidebarPinWindowRestore(BrowserWindowInterface* browser);
 
 namespace {
 
-// Window restore uses this snapshot, independently of the session service.
+// Growser-gh61: window restore uses this snapshot, independently of the session
+// service.
 void PopulateSidebarPinExtraData(
     const tabs::TabInterface& tab,
     std::map<std::string, std::string>& extra_data) {
@@ -44,6 +46,7 @@ void PopulateSidebarPinExtraData(
   }
 }
 
+// Growser-gh61
 bool IsSuspendedSidebarPin(content::WebContents* contents) {
   return contents->WasDiscarded() && sidebar::GetPinnedTabHomeURL(contents);
 }

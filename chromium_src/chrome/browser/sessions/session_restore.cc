@@ -3,13 +3,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-#include <algorithm>
-#include <iterator>
-#include <vector>
+#include <algorithm>  // Growser-gh61
+#include <iterator>   // Growser-gh61
+#include <vector>     // Growser-gh61
 
-#include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
+// Growser-gh61
 #include "chrome/browser/sessions/session_restore_delegate.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -20,7 +21,7 @@
 #include "components/sessions/core/session_types.h"
 #include "content/public/browser/web_contents.h"
 #include "url/gurl.h"
-#include "url/url_constants.h"
+#include "url/url_constants.h"  // Growser-gh61
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/browser/containers/container_specifier_utils.h"
@@ -33,6 +34,7 @@
 // that the upstream sessions target does not depend on Brave ephemeral storage.
 bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 
+// Growser-gh61
 namespace sidebar {
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
@@ -45,10 +47,12 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
 
 namespace {
 
+// Growser-gh61
 bool IsSuspendedSidebarPin(content::WebContents* contents) {
   return contents->WasDiscarded() && sidebar::GetPinnedTabHomeURL(contents);
 }
 
+// Growser-gh61
 bool IsSidebarPinInSavedWindow(const sessions::SessionTab& tab) {
   const auto it = tab.extra_data.find(sidebar::kPinnedTabHomeURLKey);
   if (!tab.pinned || it == tab.extra_data.end()) {
@@ -58,6 +62,7 @@ bool IsSidebarPinInSavedWindow(const sessions::SessionTab& tab) {
   return home.is_valid() && !home.SchemeIs(url::kJavaScriptScheme);
 }
 
+// Growser-gh61
 int GetSelectedTabIndexForSidebarPinRestore(
     const sessions::SessionWindow& window,
     BrowserWindowInterface* browser,
@@ -80,6 +85,7 @@ int GetSelectedTabIndexForSidebarPinRestore(
              : static_cast<int>(std::distance(window.tabs.begin(), next));
 }
 
+// Growser-gh61
 void LoadRestoredTabsExceptSidebarPins(
     const std::vector<SessionRestoreDelegate::RestoredTab>& restored_tabs,
     base::TimeTicks restore_started) {

@@ -1,18 +1,19 @@
 diff --git a/chrome/browser/ui/browser_tabrestore.cc b/chrome/browser/ui/browser_tabrestore.cc
-index f2a9542aea8d31977a7918886c41d5d9a49617af..f15acfb7e093d8b8b06b1b9dc5e69883cc1c61dc 100644
+index f2a9542aea8d31977a7918886c41d5d9a49617af..16e1841241d90542a8f6f3dd864e6b1d1a00e99a 100644
 --- a/chrome/browser/ui/browser_tabrestore.cc
 +++ b/chrome/browser/ui/browser_tabrestore.cc
-@@ -62,7 +62,8 @@ std::unique_ptr<WebContents> CreateRestoredTab(
+@@ -62,7 +62,9 @@ std::unique_ptr<WebContents> CreateRestoredTab(
      const sessions::SerializedUserAgentOverride& user_agent_override,
      const std::map<std::string, std::string>& extra_data,
      bool initially_hidden,
 -    bool from_session_restore) {
 +    bool from_session_restore,
++    // Growser-gh61
 +    bool pin = false) {
    // TODO(ajwong): Remove the temporary session_storage_namespace_map when
    // we teach session restore to understand that one tab can have multiple
    // SessionStorageNamespaceHandle objects. Also remove the
-@@ -72,6 +73,10 @@ std::unique_ptr<WebContents> CreateRestoredTab(
+@@ -72,6 +74,10 @@ std::unique_ptr<WebContents> CreateRestoredTab(
        content::CreateMapWithDefaultSessionStorageNamespace(
            browser->GetProfile(), session_storage_namespace);
    WebContents::CreateParams create_params(browser->GetProfile());
@@ -23,10 +24,11 @@ index f2a9542aea8d31977a7918886c41d5d9a49617af..f15acfb7e093d8b8b06b1b9dc5e69883
    create_params.initially_hidden = initially_hidden;
    create_params.desired_renderer_state =
        WebContents::CreateParams::kNoRendererProcess;
-@@ -92,6 +97,10 @@ std::unique_ptr<WebContents> CreateRestoredTab(
+@@ -92,6 +98,11 @@ std::unique_ptr<WebContents> CreateRestoredTab(
    std::vector<std::unique_ptr<NavigationEntry>> entries =
        ContentSerializedNavigationBuilder::ToNavigationEntries(
            navigations, browser->GetProfile());
++  // Growser-gh61
 +  if (pin) {
 +    RestoreSidebarPinnedTab(browser, web_contents.get(), extra_data,
 +                            selected_navigation, entries);
@@ -34,16 +36,16 @@ index f2a9542aea8d31977a7918886c41d5d9a49617af..f15acfb7e093d8b8b06b1b9dc5e69883
  
    blink::UserAgentOverride ua_override;
    ua_override.ua_string_override = user_agent_override.ua_string_override;
-@@ -288,11 +297,25 @@ WebContents* AddRestoredTab(
+@@ -288,11 +299,25 @@ WebContents* AddRestoredTab(
    std::unique_ptr<WebContents> web_contents = CreateRestoredTab(
        browser, navigations, selected_navigation, extension_app_id,
        last_active_time_ticks, last_active_time, session_storage_namespace,
 -      user_agent_override, extra_data, initially_hidden, from_session_restore);
 +      user_agent_override, extra_data, initially_hidden, from_session_restore,
-+      pin);
++      pin);  // Growser-gh61
  
 -  return AddRestoredTabImpl(std::move(web_contents), browser, tab_index, group,
-+  // Growser: a restored app pin stays unloaded until it is selected.
++  // Growser-gh61: a restored app pin stays unloaded until it is selected.
 +  const bool discard_sidebar_pin =
 +      pin && sidebar::GetPinnedTabHomeURL(web_contents.get()) &&
 +      sidebar::ShouldHostSidebarPinnedTabs(browser);
@@ -62,7 +64,7 @@ index f2a9542aea8d31977a7918886c41d5d9a49617af..f15acfb7e093d8b8b06b1b9dc5e69883
  }
  
  WebContents* ReplaceRestoredTab(
-@@ -331,6 +354,7 @@ WebContents* ReplaceRestoredTab(
+@@ -331,6 +356,7 @@ WebContents* ReplaceRestoredTab(
  
    LoadRestoredTabIfVisible(browser, raw_web_contents);
  

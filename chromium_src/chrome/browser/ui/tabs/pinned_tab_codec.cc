@@ -5,10 +5,10 @@
 
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 
-#include <string>
-#include <utility>
+#include <string>   // Growser-gh61
+#include <utility>  // Growser-gh61
 
-#include "base/values.h"
+#include "base/values.h"  // Growser-gh61
 #include "brave/components/containers/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -31,6 +31,7 @@ namespace sidebar {
 bool IsWebPanelTab(BrowserWindowInterface* browser,
                    const content::WebContents* contents);
 
+// Growser-gh61
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
 std::string SerializePinnedTabAppearance(content::WebContents* contents);
 
@@ -38,6 +39,7 @@ std::string SerializePinnedTabAppearance(content::WebContents* contents);
 
 namespace {
 
+// Growser-gh61
 constexpr char kSidebarPin[] = "sidebar_pin";
 constexpr char kSidebarPinAppearance[] = "sidebar_pin_appearance";
 
@@ -48,7 +50,8 @@ bool BraveShouldSkipPinnedTab(BrowserWindowInterface* browser,
 
 void BraveModifyEncodedPinnedTab(content::WebContents* web_contents,
                                  base::Value& value,
-                                 const char* url_key) {
+                                 const char* url_key) {  // Growser-gh61
+  // Growser-gh61
   if (const GURL* home_url = sidebar::GetPinnedTabHomeURL(web_contents)) {
     value.GetDict().Set(url_key, home_url->spec());
     value.GetDict().Set(kSidebarPin, true);
@@ -64,6 +67,7 @@ void BraveModifyEncodedPinnedTab(content::WebContents* web_contents,
 }
 
 void BraveModifyDecodedPinnedTab(const base::Value& value, StartupTab& tab) {
+  // Growser-gh61
   tab.is_sidebar_pinned = value.GetDict().FindBool(kSidebarPin).value_or(false);
   if (tab.is_sidebar_pinned) {
     if (const auto* appearance =

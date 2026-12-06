@@ -79,7 +79,7 @@ base::flat_set<std::string> HostsFromMostVisited(
 BoardHosts::BoardHosts(Profile* profile)
     : profile_(profile),
       top_sites_(TopSitesFactory::GetForProfile(profile)) {
-  profile_observation_.Observe(profile);
+  profile_observation_.Observe(profile);  // Growser-gh61
   if (top_sites_) {
     top_sites_->AddObserver(this);
   }
@@ -104,6 +104,7 @@ BoardHosts::~BoardHosts() {
   }
 }
 
+// Growser-gh61
 void BoardHosts::OnProfileWillBeDestroyed(Profile* profile) {
   // Profile user data outlives the history services that TopSites depends on.
   profile_observation_.Reset();

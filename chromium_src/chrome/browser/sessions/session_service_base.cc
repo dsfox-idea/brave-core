@@ -3,7 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-#include <string>
+#include <string>  // Growser-gh61
 
 #include "brave/browser/sessions/brave_session_keys.h"
 #include "brave/components/tabs/public/tree_tab_node.h"
@@ -13,8 +13,9 @@
 #include "components/sessions/core/command_storage_manager.h"
 #include "components/sessions/core/session_id.h"
 #include "components/sessions/core/session_service_commands.h"
-#include "url/gurl.h"
+#include "url/gurl.h"  // Growser-gh61
 
+// Growser-gh61
 namespace sidebar {
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
@@ -24,6 +25,7 @@ std::string SerializePinnedTabAppearance(content::WebContents* contents);
 
 namespace {
 
+// Growser-gh61
 void BuildCommandForSidebarPinnedTab(
     content::WebContents* contents,
     SessionID session_id,

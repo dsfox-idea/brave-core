@@ -107,7 +107,8 @@ substitutions:
     regex:
       pattern: 'if (only_active_split_tab_selected) {'
       replace: |-
-        const bool active_tab_only =
+        // Growser-gh61
+          const bool active_tab_only =
               only_active_split_tab_selected ||
               static_cast<BraveTabStripModel*>(browser->GetTabStripModel())
                   ->IsOnlyActiveTabAndTreeDescendantsSelected();
@@ -141,7 +142,7 @@ substitutions:
     regex:
       re_pattern: '(BrowserWindowInterface\* OpenEmptyWindow\([\s\S]*?)(  // Startup tabs could be created during browser creation\.)'
       replace: |-
-        \1  // Growser: reopening a window also restores its dormant sidebar pins.
+        \1  // Growser-gh61: reopening a window also restores its dormant sidebar pins.
           if (should_trigger_session_restore) {
             sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/false);
           }

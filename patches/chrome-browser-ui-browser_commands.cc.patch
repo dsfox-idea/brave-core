@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..8c2fb0e4f2657083b0e3373695b51f2e6243f25a 100644
+index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..ee0516de9511281e82e984b168319944e58f3243 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
 @@ -407,7 +407,7 @@ content::WebContents* DuplicateTabAt(BrowserWindowInterface* browser,
@@ -41,7 +41,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..8c2fb0e4f2657083b0e3373695b51f2e
        waap::CreateBrowserWindowAndRecordCreationSource(
            std::move(params), waap::NewWindowCreationSource::kNewEmptyWindow);
  
-+  // Growser: reopening a window also restores its dormant sidebar pins.
++  // Growser-gh61: reopening a window also restores its dormant sidebar pins.
 +  if (should_trigger_session_restore) {
 +    sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/false);
 +  }
@@ -66,11 +66,12 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..8c2fb0e4f2657083b0e3373695b51f2e
                               NewTabTypes context) {
    if (context != NewTabTypes::kNoUserAction) {
      base::RecordAction(base::UserMetricsAction("NewTab"));
-@@ -1472,7 +1488,20 @@ void CloseTab(BrowserWindowInterface* browser) {
+@@ -1472,7 +1488,21 @@ void CloseTab(BrowserWindowInterface* browser) {
        active_tab->IsSplit() &&
        browser->GetTabStripModel()->selection_model().size() == 2;
  
 -  if (only_active_split_tab_selected) {
++  // Growser-gh61
 +  const bool active_tab_only =
 +      only_active_split_tab_selected ||
 +      static_cast<BraveTabStripModel*>(browser->GetTabStripModel())
@@ -88,7 +89,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..8c2fb0e4f2657083b0e3373695b51f2e
      RecordTabCloseCount(1);
      active_tab->GetContents()->Close();
      return;
-@@ -1492,6 +1521,7 @@ void CloseTab(BrowserWindowInterface* browser) {
+@@ -1492,6 +1522,7 @@ void CloseTab(BrowserWindowInterface* browser) {
  #endif
  
    ToastController* toast_controller = ToastController::From(browser);
@@ -96,7 +97,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..8c2fb0e4f2657083b0e3373695b51f2e
    if (!toast_controller) {
      CloseSelectedTabAndRecordTabCountMetric(browser);
      return;
-@@ -1809,8 +1839,14 @@ void NewSplitTab(BrowserWindowInterface* browser,
+@@ -1809,8 +1840,14 @@ void NewSplitTab(BrowserWindowInterface* browser,
    const GURL new_tab_url =
        !browser->GetProfile()->IsPrimaryOTRProfileWithRegularParent() &&
                tab_strip_model->count() > 1

@@ -5,11 +5,11 @@
 
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 
-#include <cstdint>
+#include <cstdint>  // Growser-gh61
 #include <memory>
 #include <optional>
 #include <utility>
-#include <vector>
+#include <vector>  // Growser-gh61
 #include <variant>
 
 #include "base/functional/bind.h"
@@ -19,6 +19,7 @@
 #include "chrome/browser/ui/views/tabs/dragging/tab_drag_controller.h"
 #include "components/tabs/public/tab_strip_collection.h"
 
+// Growser-gh61
 namespace sidebar {
 
 void OnPinnedTabStateChanged(tabs::TabInterface* tab);

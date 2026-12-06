@@ -66,9 +66,12 @@ substitutions:
       re_pattern: |-
         const int selected_tab_index = std::clamp\(\s*window.selected_tab_index, 0, static_cast<int>\(window.tabs.size\(\) - 1\)\);
       replace: |-
-        const bool restore_pins_from_preferences =
+        // Growser-gh61: only while the sidebar hosts pins; otherwise each
+            // window restores its own, history included.
+            const bool restore_pins_from_preferences =
                 !is_foreign_session_restore_ &&
-                browser->GetType() == BrowserWindowInterface::TYPE_NORMAL;
+                browser->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
+                sidebar::ShouldHostSidebarPinnedTabs(browser);
             const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
                 window, browser,
                 std::clamp(window.selected_tab_index, 0,
@@ -78,6 +81,7 @@ substitutions:
     add_after_line:
       line: '      const sessions::SessionTab& tab = *(window.tabs[i]);'
       code: |2-
+              // Growser-gh61
               if (restore_pins_from_preferences && tab.pinned) {
                 continue;
               }
@@ -85,6 +89,7 @@ substitutions:
     add_before_line:
       line: '    if (last_normal_browser && !startup_tabs_.empty()) {'
       code: |2-
+            // Growser-gh61
             if (last_normal_browser) {
               sidebar::RestoreStartupSidebarPins(last_normal_browser, synchronous_);
             }
@@ -93,6 +98,7 @@ substitutions:
     add_after_line:
       line: '      AppendURLsToBrowser(browser, startup_tabs_);'
       code: |2-
+              // Growser-gh61
               if (!is_foreign_session_restore_) {
                 sidebar::RestoreStartupSidebarPins(browser, synchronous_);
               }
@@ -105,5 +111,6 @@ substitutions:
     regex:
       re_pattern: '(\}\(\);\s*)(if \(auto fallback_index = MaybeAddFallbackTabIfEmpty\(browser\);)'
       replace: |-
-        \1sidebar::FinishSidebarPinWindowRestore(browser);
+        \1// Growser-gh61
+          sidebar::FinishSidebarPinWindowRestore(browser);
           \2

@@ -1,12 +1,12 @@
 diff --git a/chrome/browser/ui/browser_live_tab_context.cc b/chrome/browser/ui/browser_live_tab_context.cc
-index cfca5cf1286a82bb4411006bb921009473833fd8..f5000d8b286b2bd2499a240c0026205239c8f643 100644
+index cfca5cf1286a82bb4411006bb921009473833fd8..6032a212b2b985b91dd31983eb1a887f5ae7cfb7 100644
 --- a/chrome/browser/ui/browser_live_tab_context.cc
 +++ b/chrome/browser/ui/browser_live_tab_context.cc
 @@ -157,6 +157,8 @@ BrowserLiveTabContext::~BrowserLiveTabContext() {
  }
  
  void BrowserLiveTabContext::ShowBrowserWindow() {
-+  // Growser: the fallback was only needed to keep restored pins inactive.
++  // Growser-gh61: the fallback was only needed to keep restored pins inactive.
 +  sidebar::FinishSidebarPinWindowRestore(&*browser_);
    base_window_->Show();
  }
@@ -18,14 +18,15 @@ index cfca5cf1286a82bb4411006bb921009473833fd8..f5000d8b286b2bd2499a240c00262052
 +  MaybePopulateTreeTabExtraData(*browser_, index, extra_data);
    tabs::TabInterface* const tab = tab_strip_model_->GetTabAtIndex(index);
  
-+  PopulateSidebarPinExtraData(*tab, extra_data);
++  PopulateSidebarPinExtraData(*tab, extra_data);  // Growser-gh61
    glic::PopulateGlicExtraData(tab, &extra_data);
    if (auto* contextual_tasks_controller =
            contextual_tasks::ContextualTasksPanelController::From(
-@@ -461,6 +465,9 @@ sessions::LiveTab* BrowserLiveTabContext::AddRestoredTab(
+@@ -461,6 +465,10 @@ sessions::LiveTab* BrowserLiveTabContext::AddRestoredTab(
  
    CHECK(web_contents);
  
++  // Growser-gh61
 +  if (IsSuspendedSidebarPin(web_contents)) {
 +    return sessions::ContentLiveTab::GetOrCreateForWebContents(web_contents);
 +  }

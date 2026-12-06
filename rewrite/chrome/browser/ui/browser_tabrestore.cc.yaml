@@ -22,12 +22,14 @@ substitutions:
         (std::unique_ptr<WebContents> CreateRestoredTab\([\s\S]*?bool from_session_restore)\)
       replace: |-
         \1,
+            // Growser-gh61
             bool pin = false)
 
   - description: 'Restore the saved home URL before a sidebar pin can load'
     add_after_line:
       line: 'navigations, browser->GetProfile());'
       code: |2-
+          // Growser-gh61
           if (pin) {
             RestoreSidebarPinnedTab(browser, web_contents.get(), extra_data,
                                     selected_navigation, entries);
@@ -38,7 +40,7 @@ substitutions:
       pattern: 'user_agent_override, extra_data, initially_hidden, from_session_restore);'
       replace: |-
         user_agent_override, extra_data, initially_hidden, from_session_restore,
-              pin);
+              pin);  // Growser-gh61
 
   - description: |-
       Restore sidebar pins behind a regular tab and discard them before they
@@ -47,7 +49,7 @@ substitutions:
       re_pattern: 'return (AddRestoredTabImpl\(.*?\);)'
       re_flags: [DOTALL]
       replace: |-
-        // Growser: a restored app pin stays unloaded until it is selected.
+        // Growser-gh61: a restored app pin stays unloaded until it is selected.
           const bool discard_sidebar_pin =
               pin && sidebar::GetPinnedTabHomeURL(web_contents.get()) &&
               sidebar::ShouldHostSidebarPinnedTabs(browser);

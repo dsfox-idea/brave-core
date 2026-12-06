@@ -115,7 +115,7 @@ void SidebarService::RegisterProfilePrefs(
       kLastUsedBuiltInItemType,
       static_cast<int>(SidebarItem::BuiltInItemType::kNone));
   // Growser-140
-  registry->RegisterBooleanPref(kSidebarShowPinnedTabs, true);
+  registry->RegisterBooleanPref(kSidebarShowPinnedTabs, true);  // Growser-gh61
   registry->RegisterBooleanPref(kSidebarSettingChangeInitialP3AReport, false);
 }
 

@@ -9,12 +9,13 @@ substitutions:
     regex:
       re_pattern: '( +)(for \(auto& observer : observers_\) \{\n +observer\.OnTabPinnedStateChanged\(tab, final_index\);)'
       replace: |-
-        \1sidebar::OnPinnedTabStateChanged(tab);
+        \1sidebar::OnPinnedTabStateChanged(tab);  // Growser-gh61
         \1\2
   - description: Persist the order when a pinned tab moves.
     add_after_line:
       line: '  TabStripModelChange change(move);'
       code: |2-
+          // Growser-gh61
           sidebar::OnPinnedTabMoved(tab);
   - description: |
       Append Brave-specific entries to switch statements in TabStripModel::IsContextMenuCommandEnabled().
@@ -146,7 +147,7 @@ substitutions:
     regex:
       re_pattern: '(void TabStripModel::CloseTabs\([\s\S]*?)(  if \(filtered_items\.empty\(\)\) \{)'
       replace: |-
-        \1  // Growser: closing a sidebar pin suspends its page.
+        \1  // Growser-gh61: closing a sidebar pin suspends its page.
           if (!closing_all_) {
             sidebar::SchedulePinnedTabDiscards(
                 delegate()->GetBrowserWindowInterface(), close_types, filtered_items);
@@ -157,7 +158,7 @@ substitutions:
     regex:
       re_pattern: '(void TabStripModel::OnChange\([\s\S]*?)(  OnActiveTabChanged\(selection\);)'
       replace: |-
-        \1  // Growser: select the sidebar pin's home before the discard reload.
+        \1  // Growser-gh61: select the sidebar pin's home before the discard reload.
           if (selection.active_tab_changed()) {
             sidebar::ReopenDiscardedSidebarPin(selection.new_tab);
           }

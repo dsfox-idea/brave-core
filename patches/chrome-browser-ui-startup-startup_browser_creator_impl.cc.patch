@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/startup/startup_browser_creator_impl.cc b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
-index 76fae29e58107f66ffc0539387735647c212f336..cb37c461e07327c4c8a6d9e166175613e91c0c3d 100644
+index 76fae29e58107f66ffc0539387735647c212f336..e7e97d7cb1fa09cceca51b4544b39f5db6687779 100644
 --- a/chrome/browser/ui/startup/startup_browser_creator_impl.cc
 +++ b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
 @@ -374,6 +374,9 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::OpenTabsInBrowser(
@@ -17,7 +17,7 @@ index 76fae29e58107f66ffc0539387735647c212f336..cb37c461e07327c4c8a6d9e166175613
      // Active tab overwrites apply only to one tab per launch, and can only
      // happen if there is already a tab open to replace
 -    if (first_tab && browser->GetTabStripModel()->count() &&
-+    if (first_tab && !tab.is_sidebar_pinned &&
++    if (first_tab && !tab.is_sidebar_pinned &&  // Growser-gh61
 +        browser->GetTabStripModel()->count() &&
          (is_active_tab_overwrite == TabOverWrite::kYes)) {
        NavigateParams params(browser, tab.url,
@@ -39,20 +39,22 @@ index 76fae29e58107f66ffc0539387735647c212f336..cb37c461e07327c4c8a6d9e166175613
      first_tab = false;
    }
    if (!browser->GetTabStripModel()->GetActiveWebContents() &&
-@@ -548,6 +552,9 @@ void StartupBrowserCreatorImpl::DetermineURLsAndLaunch(
+@@ -548,6 +552,10 @@ void StartupBrowserCreatorImpl::DetermineURLsAndLaunch(
        StartupTabProviderImpl(), process_startup, is_incognito_or_guest,
        is_post_crash_launch, promotions_enabled, whats_new_enabled);
    StartupTabs tabs = std::move(result.tabs);
++  // Growser-gh61
 +  std::erase_if(tabs, [](const StartupTab& tab) {
 +    return tab.type == StartupTab::Type::kPinned;
 +  });
  
    // Return immediately if we start an async restore, since the remainder of
    // that process is self-contained.
-@@ -797,6 +804,11 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::RestoreOrCreateBrowser(
+@@ -797,6 +805,12 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::RestoreOrCreateBrowser(
             ? (TabOverWrite::kYes)
             : (TabOverWrite::kNo)));
  
++  // Growser-gh61
 +  if (browser && !headless::ShouldProcessHeadlessCommands()) {
 +    sidebar::RestoreStartupSidebarPins(
 +        browser, process_startup == chrome::startup::IsProcessStartup::kYes);

@@ -6,7 +6,7 @@
 #ifndef BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_STARTUP_STARTUP_TAB_H_
 #define BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_STARTUP_STARTUP_TAB_H_
 
-#include <string>
+#include <string>  // Growser-gh61
 
 #include "brave/components/containers/buildflags/buildflags.h"
 
