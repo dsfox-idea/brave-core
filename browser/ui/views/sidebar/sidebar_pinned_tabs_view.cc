@@ -217,12 +217,9 @@ void SidebarPinnedTabsView::OnPaintBackground(gfx::Canvas* canvas) {
       continue;
     }
 
-    // The container's colour when there is one, so the light and the container
-    // accent read as one thing rather than two decorations.
-    const SkColor color =
-        entry->accent_colors().has_value()
-            ? entry->accent_colors()->border_color
-            : color_provider->GetColor(kColorSidebarButtonPressed);
+    // Use the Container outline color for the active indicator as well.
+    const SkColor color = entry->container_border_color().value_or(
+        color_provider->GetColor(kColorSidebarButtonPressed));
 
     // As tall as the icon square the entry draws, not as the favicon inside it.
     gfx::Rect icon = entry->GetContentsBounds();
@@ -420,14 +417,14 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
   entry->SetActiveTab(model->active_index() == index);
 
-  // Whatever the tab strip would draw for this tab, drawn here too. Asked of
-  // the strip rather than worked out again, so the two cannot disagree.
+  // Use the same Container outline color as the native tab strip.
+  std::optional<SkColor> border_color;
   if (tab_strip && tab && tab_strip->ShouldPaintTabAccent(tab)) {
-    entry->SetContainerAccent(tab_strip->GetTabAccentColors(tab),
-                              tab_strip->GetTabAccentIcon(tab));
-  } else {
-    entry->SetContainerAccent(std::nullopt, ui::ImageModel());
+    if (const auto colors = tab_strip->GetTabAccentColors(tab)) {
+      border_color = colors->border_color;
+    }
   }
+  entry->SetContainerBorderColor(border_color);
 }
 
 gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {

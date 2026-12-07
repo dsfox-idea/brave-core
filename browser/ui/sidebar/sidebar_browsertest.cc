@@ -29,6 +29,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_future.h"  // Growser-gh15
 #include "base/test/test_timeouts.h"
+#include "base/threading/thread_restrictions.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -4377,6 +4378,15 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     if (!selector) {
       return false;
     }
+    const auto tooltip = selector->GetTooltipTextAndAccessibleName();
+    EXPECT_FALSE(tooltip.empty());
+    gfx::Point hover_point = selector->GetLocalBounds().CenterPoint();
+    if (auto* handler = selector->GetTooltipHandlerForPoint(hover_point)) {
+      views::View::ConvertPointToTarget(selector, handler, &hover_point);
+      EXPECT_EQ(tooltip, handler->GetRenderedTooltipText(hover_point));
+    } else {
+      ADD_FAILURE() << "Container selector has no hover tooltip";
+    }
     const auto *model = selector->GetModel();
     size_t index_of_container = 1;
     while (index_of_container < model->GetItemCount() &&
@@ -4518,10 +4528,8 @@ IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
   EXPECT_EQ("session=account", content::EvalJs(pin, "document.cookie"));
 }
 
-// A pinned tab in a container wears the container's accent in the sidebar, and
-// wears the tab strip's answer rather than one worked out again here: the test
-// compares against what BraveTabStrip gives for the same tab, so the two
-// surfaces cannot drift apart without this failing.
+// A sidebar pin uses the native Container border color and paints only a thin
+// outline on the accent layer.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
                        EntryWearsContainerAccent) {
   containers::SetContainersEnabled(true, browser()->GetProfile()->GetPrefs());
@@ -4544,33 +4552,6 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   const int index = tab_model()->GetIndexOfWebContents(contents);
   ASSERT_LT(index, tab_model()->IndexOfFirstNonPinnedTab());
 
-  // Capture what the strip draws for this tab BEFORE the sidebar takes it
-  // over: a hosted tab is hidden, and a hidden view paints nothing, so a
-  // capture taken afterwards would be blank and prove nothing.
-  {
-    auto* strip_before = views::AsViewClass<BraveTabStrip>(
-        browser_view()->horizontal_tab_strip_for_testing());
-    Tab* tab_before = strip_before->tab_at(index);
-    if (const char* dir = getenv("GROWSER_TEST_PNG_DIR")) {
-      SkBitmap tab_bitmap;
-      const gfx::Size tab_size(tab_before->bounds().right(), tab_before->bounds().bottom());
-      {
-        ui::CanvasPainter tab_painter(&tab_bitmap, tab_size, 1.f,
-                                      SK_ColorTRANSPARENT, false);
-        tab_before->Paint(views::PaintInfo::CreateRootPaintInfo(tab_painter.context(),
-                                                         tab_size));
-      }
-      std::optional<std::vector<uint8_t>> tab_png =
-          gfx::PNGCodec::EncodeBGRASkBitmap(tab_bitmap, false);
-      if (tab_png) {
-        base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
-                            "tabstrip-pinned-tab.png"),
-                        *tab_png);
-      }
-    }
-
-  }
-
   SetShowPinnedTabs(true);
   ASSERT_GT(HostedBySidebar(), index);
 
@@ -4582,16 +4563,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
   auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
   ASSERT_TRUE(entry);
-  ASSERT_TRUE(entry->accent_colors().has_value());
-
   const auto expected = tab_strip->GetTabAccentColors(tab);
   ASSERT_TRUE(expected.has_value());
-  EXPECT_EQ(expected->border_color, entry->accent_colors()->border_color);
-  EXPECT_EQ(expected->background_color,
-            entry->accent_colors()->background_color);
-  EXPECT_EQ(expected->icon_border_color,
-            entry->accent_colors()->icon_border_color);
-  EXPECT_TRUE(entry->has_accent_icon());
+  EXPECT_EQ(expected->border_color, entry->container_border_color());
 
   // Painted, not just stored - but the accent lives on its own layer (it has
   // to, to sit above the ink drop), and a layer is absent from any capture of
@@ -4605,7 +4579,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
         << "the accent overlay does not cover the button";
 
     SkBitmap bitmap;
-    const gfx::Size size(overlay->bounds().right(), overlay->bounds().bottom());
+    const gfx::Size size = overlay->size();
     {
       // CanvasPainter rasterises into the bitmap in its destructor: reading it
       // while the painter is alive reports "nothing painted" for a view that
@@ -4619,8 +4593,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     for (int x = 0; x < size.width(); x++) {
       for (int y = 0; y < size.height(); y++) {
         const SkColor color = bitmap.getColor(x, y);
-        if (color == expected->background_color ||
-            color == expected->border_color) {
+        if (color == expected->border_color) {
           accent_pixels++;
         }
       }
@@ -4631,6 +4604,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
           gfx::PNGCodec::EncodeBGRASkBitmap(bitmap, false);
       LOG(ERROR) << "overlay " << size.ToString() << " accent=" << accent_pixels;
       if (png) {
+        base::ScopedAllowBlockingForTesting allow_blocking;
         base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
                             "sidebar-entry-accent.png"),
                         *png);
@@ -4639,37 +4613,23 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
     EXPECT_GT(accent_pixels, 0) << "the accent never reached the pixels";
 
-    // Growser-150: the light for the active tab is painted on the entry's own
-    // canvas (it has to be, to sit under the favicon), so unlike the accent it
-    // does show up in a canvas capture - of the whole block, so that "only the
-    // active entry has it" is visible in one picture.
-    if (const char* dir = getenv("GROWSER_TEST_PNG_DIR")) {
-      views::View* block = GetSidebarPinnedTabsView();
-      SkBitmap block_bitmap;
-      const gfx::Size block_size(block->bounds().right(),
-                                 block->bounds().bottom());
-      {
-        ui::CanvasPainter block_painter(&block_bitmap, block_size, 1.f,
-                                        SK_ColorTRANSPARENT, false);
-        block->Paint(views::PaintInfo::CreateRootPaintInfo(
-            block_painter.context(), block_size));
-      }
-      std::optional<std::vector<uint8_t>> block_png =
-          gfx::PNGCodec::EncodeBGRASkBitmap(block_bitmap, false);
-      if (block_png) {
-        base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
-                            "sidebar-block-live.png"),
-                        *block_png);
+    // At 1x scale a straight column intersects one pixel at each edge.
+    int center_column_pixels = 0;
+    for (int y = 0; y < size.height(); ++y) {
+      if (SkColorGetA(bitmap.getColor(size.width() / 2, y)) != 0) {
+        ++center_column_pixels;
       }
     }
+    EXPECT_EQ(2, center_column_pixels);
+    // The old Container badge was centered eight DIPs from the lower left.
+    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(8, size.height() - 8));
   }
-
 
   // A tab in no container is drawn plain - the entries the fixture pinned.
   auto* plain = GetSidebarPinnedTabsView()->GetEntryForTesting(0);
   ASSERT_TRUE(plain);
-  EXPECT_FALSE(plain->accent_colors().has_value());
-  EXPECT_FALSE(plain->has_accent_icon());
+  EXPECT_FALSE(plain->container_border_color().has_value());
+  EXPECT_FALSE(plain->GetAccentOverlayForTesting()->GetVisible());
 }
 
 

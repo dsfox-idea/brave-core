@@ -960,6 +960,9 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
           <message name="IDS_SIDEBAR_EDIT_PIN_CONTAINER" desc="Label for the Container selector in the sidebar pin editor">
             Container
           </message>
+          <message name="IDS_SIDEBAR_EDIT_PIN_CONTAINER_TOOLTIP" desc="Tooltip explaining why to assign a sidebar pin to a Container">
+            Containers run tabs in isolated storage partitions. Use them to keep work environments separate or sign in to multiple accounts at once.
+          </message>
         </if>
         <message name="IDS_SIDEBAR_EDIT_PIN_REMOVE" desc="Button that unpins a tab from the sidebar and keeps it open">
           Remove Pin

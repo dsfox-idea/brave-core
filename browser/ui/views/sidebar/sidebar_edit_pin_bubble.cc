@@ -68,17 +68,20 @@ views::BubbleBorder::Arrow ArrowForAnchor(views::View* anchor) {
              : views::BubbleBorder::RIGHT_TOP;
 }
 
-void AddFieldLabel(views::View* parent, int message_id) {
+views::Label* AddFieldLabel(views::View* parent, int message_id) {
   auto* label = parent->AddChildView(
       std::make_unique<views::Label>(l10n_util::GetStringUTF16(message_id)));
   label->SetHorizontalAlignment(gfx::ALIGN_LEFT);
+  return label;
 }
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 // Growser-gh15
 void AddContainerSelector(views::View* form,
                           SidebarEditPinBubble::ContainerControl control) {
-  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_CONTAINER);
+  const auto tooltip =
+      l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER_TOOLTIP);
+  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_CONTAINER)->SetTooltipText(tooltip);
   std::vector<std::string> ids(1);
   std::vector<ui::SimpleComboboxModel::Item> items;
   items.emplace_back(l10n_util::GetStringUTF16(IDS_CXMENU_NO_CONTAINER));
@@ -99,6 +102,7 @@ void AddContainerSelector(views::View* form,
   selector->SetID(SidebarEditPinBubble::kContainerSelectorId);
   selector->GetViewAccessibility().SetName(
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER));
+  selector->SetTooltipTextAndAccessibleName(tooltip);
   selector->SetSelectedIndex(selected);
   selector->SetSizeToLargestLabel(false);
   selector->SetCallback(base::BindRepeating(
