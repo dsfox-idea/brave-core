@@ -7,20 +7,16 @@
 
 #include <algorithm>
 
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
-#include "components/prefs/pref_service.h"
 
 namespace chrome {
 
 bool BraveTabStripModelDelegate::CanMoveTabsToWindow(
     const std::vector<int>& indices) {
-  if (!base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) ||
-      !browser_->GetProfile()->GetPrefs()->GetBoolean(
-          brave_tabs::kSharedPinnedTab)) {
+  if (!brave_tabs::IsSharedPinnedTabEnabled(browser_->GetProfile())) {
     return BrowserTabStripModelDelegate::CanMoveTabsToWindow(indices);
   }
 

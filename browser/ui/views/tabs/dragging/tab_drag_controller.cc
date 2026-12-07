@@ -12,20 +12,16 @@
 
 #include "base/check.h"
 #include "base/check_op.h"
-#include "base/feature_list.h"
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_region_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip_layout_helper.h"
-#include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
-#include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/tabs/dragging/tab_drag_context.h"
 #include "chrome/browser/ui/views/tabs/dragging/window_finder.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
-#include "components/prefs/pref_service.h"
 #include "components/tabs/public/tab_group.h"
 #include "ui/views/view_utils.h"
 
@@ -55,9 +51,7 @@ BraveTabDragController::Liveness BraveTabDragController::Init(
       BrowserView::GetBrowserViewForNativeWindow(widget->GetNativeWindow())
           ->browser();
 
-  if (base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
-      browser->GetProfile()->GetPrefs()->GetBoolean(
-          brave_tabs::kSharedPinnedTab)) {
+  if (brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile())) {
     if (std::ranges::any_of(dragging_views, [](views::View* view) {
           // We don't allow sharable pinned tabs to be detached.
           const Tab* tab = views::AsViewClass<Tab>(view);
