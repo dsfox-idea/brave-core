@@ -42,6 +42,7 @@
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/contents_web_view.h"
+#include "chrome/browser/ui/views/frame/multi_contents_view_delegate.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/test/base/ui_test_utils.h"
@@ -1061,6 +1062,25 @@ IN_PROC_BROWSER_TEST_F(WebPanelPinnedTabPrefBrowserTest,
       << "only the user's own pinned tab should have been restored as pinned";
   EXPECT_FALSE(HasTabWithURL(GURL(kTestWebPanelURL)))
       << "the web panel was relaunched as a pinned tab";
+}
+
+// Incognito windows have no SidebarController; a focus change there must not
+// dereference one.
+IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, IncognitoFocusChangeDoesNotCrash) {
+  auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
+  ASSERT_TRUE(private_browser);
+  ASSERT_FALSE(SidebarController::From(private_browser));
+
+  auto* private_view = BraveBrowserView::From(
+      BrowserView::GetBrowserViewForBrowser(private_browser));
+  ASSERT_TRUE(private_view);
+  content::WebContents* contents =
+      private_browser->tab_strip_model()->GetActiveWebContents();
+  ASSERT_TRUE(contents);
+
+  private_view->GetBraveMultiContentsView()
+      ->delegate_for_testing()
+      ->WebContentsFocused(contents);
 }
 
 }  // namespace sidebar
