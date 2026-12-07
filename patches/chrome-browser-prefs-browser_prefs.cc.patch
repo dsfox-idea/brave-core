@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/prefs/browser_prefs.cc b/chrome/browser/prefs/browser_prefs.cc
-index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c15654139a0f 100644
+index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..f85786e4f364cde8abe07ed8faf68658719c3dbe 100644
 --- a/chrome/browser/prefs/browser_prefs.cc
 +++ b/chrome/browser/prefs/browser_prefs.cc
 @@ -1228,6 +1228,7 @@ inline constexpr char kSuggestedContentEnabled[] =
@@ -10,19 +10,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
    // Deprecated 11/2025.
    registry->RegisterStringPref(kFpfRulesetContent, std::string());
    registry->RegisterIntegerPref(kFpfRulesetFormat, 0);
-@@ -1895,6 +1896,11 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
-   headless::RegisterPrefs(registry);
-   media_router::RegisterLocalStatePrefs(registry);
-   performance_manager::user_tuning::prefs::RegisterLocalStatePrefs(registry);
-+  // Growser: Enable Memory Saver for users without a saved preference.
-+  using performance_manager::user_tuning::prefs::MemorySaverModeState;
-+  registry->SetDefaultPrefValue(
-+      performance_manager::user_tuning::prefs::kMemorySaverModeState,
-+      base::Value(static_cast<int>(MemorySaverModeState::kEnabled)));
-   PerformanceInterventionMetricsReporter::RegisterLocalStatePrefs(registry);
-   RegisterBrowserPrefs(registry);
-   speech::SodaInstaller::RegisterLocalStatePrefs(registry);
-@@ -2110,6 +2116,7 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
+@@ -2110,6 +2111,7 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
  // Register prefs applicable to all profiles.
  void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
                            const std::string& locale) {
@@ -30,7 +18,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
    TRACE_EVENT0("browser", "chrome::RegisterProfilePrefs");
    // User prefs. Please keep this list alphabetized.
    AccessibilityLabelsService::RegisterProfilePrefs(registry);
-@@ -2650,6 +2657,8 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
+@@ -2650,6 +2652,8 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
  #endif  // BUILDFLAG(IS_ANDROID)
  
    registry->RegisterBooleanPref(prefs::kStaticStorageQuotaEnabled, false);
@@ -39,7 +27,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
  }
  
  void RegisterUserProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
-@@ -2689,6 +2698,7 @@ void RegisterSigninProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
+@@ -2689,6 +2693,7 @@ void RegisterSigninProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
  // This method should be periodically pruned of year+ old migrations.
  // See chrome/browser/prefs/README.md for details.
  void MigrateObsoleteLocalStatePrefs(PrefService* local_state) {
@@ -47,7 +35,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
    // IMPORTANT NOTE: This code is *not* run on iOS Chrome. If a pref is migrated
    // or cleared here, and that pref is also used in iOS Chrome, it may also need
    // to be migrated or cleared specifically for iOS as well. This could be by
-@@ -2824,12 +2834,16 @@ void MigrateObsoleteLocalStatePrefs(PrefService* local_state) {
+@@ -2824,12 +2829,16 @@ void MigrateObsoleteLocalStatePrefs(PrefService* local_state) {
    // doing the migration in feature code that's called by all platforms instead
    // of here, or by calling migration code in the appropriate place for iOS
    // specifically, e.g. ios/chrome/browser/shared/model/prefs/browser_prefs.mm.
@@ -64,7 +52,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
    // IMPORTANT NOTE: This code is *not* run on iOS Chrome. If a pref is migrated
    // or cleared here, and that pref is also used in iOS Chrome, it may also need
    // to be migrated or cleared specifically for iOS as well. This could be by
-@@ -2865,6 +2879,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
+@@ -2865,6 +2874,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
    profile_prefs->ClearPref(kObsoletePasswordsUseUPMLocalAndSeparateStores);
    profile_prefs->ClearPref(kObsoleteEmptyProfileStoreLoginDatabase);
    profile_prefs->ClearPref(kObsoleteUpmAutoExportCsvNeedsDeletion);
@@ -72,7 +60,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
    // Blocking is disallowed on the UI thread after browser startup, and a
    // profile can be loaded after that (e.g. a second profile), so delete the
    // obsolete files in the background.
-@@ -2884,6 +2899,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
+@@ -2884,6 +2894,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
                  FILE_PATH_LITERAL("Login Data For Account-journal")));
            },
            profile_path));
@@ -80,7 +68,7 @@ index 4d70dcc51931db85172aa7c2d0f196eec5c1cec1..4559e4e3d82486ccaeb08ec952b4c156
  #endif  // BUILDFLAG(IS_ANDROID)
  
    // Added 09/2025.
-@@ -3271,4 +3287,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
+@@ -3271,4 +3282,7 @@ void MigrateObsoleteProfilePrefs(PrefService* profile_prefs,
    // doing the migration in feature code that's called by all platforms instead
    // of here, or by calling migration code in the appropriate place for iOS
    // specifically, e.g. ios/chrome/browser/shared/model/prefs/browser_prefs.mm.
