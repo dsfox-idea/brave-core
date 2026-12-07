@@ -93,6 +93,7 @@ class SharedPinnedTabService : public KeyedService,
                   const TabStripModelChange::Insert* insert);
   void OnTabMoved(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Move* move);
+  void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabRemoved(TabStripModel* tab_strip_model,
                     const TabStripModelChange::Remove* remove);
   void OnActiveTabChanged(TabStripModel* tab_strip_model);
@@ -106,7 +107,8 @@ class SharedPinnedTabService : public KeyedService,
   void SynchronizeMovedPinnedTab(int from, int to);
   void SynchronizeNewBrowser(BrowserWindowInterface* browser);
 
-  void MoveSharedWebContentsToActiveBrowser(int index);
+  void MoveSelectedSharedTab(base::WeakPtr<BrowserWindowInterface> browser,
+                             base::WeakPtr<content::WebContents> selected);
   void MoveSharedWebContentsToBrowser(BrowserWindowInterface* browser,
                                       int index,
                                       bool is_last_closing_browser = false);

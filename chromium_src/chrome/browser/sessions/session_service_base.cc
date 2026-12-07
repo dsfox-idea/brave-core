@@ -6,6 +6,7 @@
 #include <string>  // Growser-gh61
 
 #include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/components/tabs/public/tree_tab_node.h"
 #include "brave/components/tabs/public/tree_tab_node_tab_collection.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -30,6 +31,9 @@ void BuildCommandForSidebarPinnedTab(
     content::WebContents* contents,
     SessionID session_id,
     sessions::CommandStorageManager* command_storage_manager) {
+  if (brave_tabs::ResolveSharedPinnedTab(contents) != contents) {
+    return;
+  }
   if (const GURL* home_url = sidebar::GetPinnedTabHomeURL(contents)) {
     command_storage_manager->AppendRebuildCommand(
         sessions::CreateAddTabExtraDataCommand(
