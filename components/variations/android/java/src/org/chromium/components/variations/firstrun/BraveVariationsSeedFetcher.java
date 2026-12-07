@@ -11,6 +11,10 @@ import org.chromium.base.CommandLine;
 import org.chromium.base.Log;
 import org.chromium.components.variations.VariationsSwitches;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+
 public class BraveVariationsSeedFetcher extends VariationsSeedFetcher {
     // To delete in bytecode. Variables from the parent class will be used instead.
     private static Object sLock;
@@ -61,5 +65,14 @@ public class BraveVariationsSeedFetcher extends VariationsSeedFetcher {
 
         Log.i(TAG, "Fetching variations from: %s", urlString);
         return urlString;
+    }
+
+    @Override
+    protected HttpURLConnection getServerConnection(SeedFetchParameters params)
+            throws MalformedURLException, IOException {
+        HttpURLConnection connection = super.getServerConnection(params);
+        // Growser-gh37: the default Dalvik User-Agent names the device model.
+        connection.setRequestProperty("User-Agent", "Growser");
+        return connection;
     }
 }

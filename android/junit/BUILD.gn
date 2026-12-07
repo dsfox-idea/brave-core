@@ -335,6 +335,19 @@ if (is_android) {
     ]
   }
 
+  # Growser-gh37: the variations seed request's User-Agent.
+  robolectric_library(
+      "brave_junit_tests_org.chromium.components.variations.firstrun") {
+    sources = [ "src/org/chromium/components/variations/firstrun/BraveVariationsSeedFetcherTest.java" ]
+
+    deps = [
+      "//brave/components/variations/android:java",
+      "//chrome/android/junit:chrome_junit_tests_helper",
+      "//components/variations:variations_java",
+      "//components/variations/android:variations_java",
+    ]
+  }
+
   robolectric_library(
       "brave_junit_tests_org.chromium.chrome.browser.omnibox.geo") {
     sources = [ "src/org/chromium/chrome/browser/omnibox/geo/BraveGeolocationHeaderUnitTest.java" ]
