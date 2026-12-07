@@ -360,6 +360,42 @@ describe('EnvConfig', () => {
     })
   })
 
+  // Growser-gh73
+  describe('growser.env', () => {
+    it('is read under .env, which overrides it', () => {
+      mockFiles[packageJsonPath] = { version: '1.0.0', config: {} }
+      mockFiles[path.join(configDir, 'growser.env')] = [
+        '# the product',
+        'gn_args_enable_brave_wallet=false',
+        'gn_args_growser_enable_self_update=true',
+      ]
+      mockFiles[envPath] = [
+        '# growser-env: platform Windows updates through the Store',
+        'gn_args_growser_enable_self_update=false',
+        'notary_user=someone',
+      ]
+
+      const envConfig = new EnvConfig(configDir)
+
+      expect(envConfig.getString(['gn_args_enable_brave_wallet'])).toBe('false')
+      expect(
+        envConfig.getString(['gn_args_growser_enable_self_update']),
+      ).toBe('false')
+      expect(envConfig.getString(['notary_user'])).toBe('someone')
+    })
+
+    it('alone configures a checkout whose .env is empty', () => {
+      mockFiles[packageJsonPath] = { version: '1.0.0', config: {} }
+      mockFiles[path.join(configDir, 'growser.env')] =
+        'gn_args_enable_request_otr=false'
+      mockFiles[envPath] = ''
+
+      const envConfig = new EnvConfig(configDir)
+
+      expect(envConfig.getString(['gn_args_enable_request_otr'])).toBe('false')
+    })
+  })
+
   describe('include_env directive', () => {
     it('should handle include_env directive in .env files', () => {
       const includedEnvPath = path.resolve(configDir, 'included.env')
