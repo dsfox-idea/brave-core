@@ -4416,18 +4416,20 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     });
   }));
 
-  content::WebContentsAddedObserver child_observer;
-  ASSERT_TRUE(content::ExecJs(
-      isolated,
-      content::JsReplace("const link = document.createElement('a');"
-                         "link.href = $1; link.target = '_blank';"
-                         "link.rel = 'noopener'; document.body.append(link);"
-                         "link.click();",
-                         embedded_test_server()->GetURL("/title2.html"))));
-  auto *child = child_observer.GetWebContents();
-  ASSERT_TRUE(child);
-  ASSERT_TRUE(content::WaitForLoadStop(child));
-  EXPECT_EQ("session=account", content::EvalJs(child, "document.cookie"));
+  {
+    content::WebContentsAddedObserver child_observer;
+    ASSERT_TRUE(content::ExecJs(
+        isolated,
+        content::JsReplace("const link = document.createElement('a');"
+                           "link.href = $1; link.target = '_blank';"
+                           "link.rel = 'noopener'; document.body.append(link);"
+                           "link.click();",
+                           embedded_test_server()->GetURL("/title2.html"))));
+    auto *child = child_observer.GetWebContents();
+    ASSERT_TRUE(child);
+    ASSERT_TRUE(content::WaitForLoadStop(child));
+    EXPECT_EQ("session=account", content::EvalJs(child, "document.cookie"));
+  }
 
   ASSERT_TRUE(select(false));
   auto *ordinary = handle.Get()->GetContents();
