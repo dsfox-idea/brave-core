@@ -5,18 +5,15 @@
 
 #include "brave/browser/ui/views/frame/brave_browser_native_widget_mac.h"
 
-#include "base/feature_list.h"
 #include "brave/app/brave_command_ids.h"
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/layout_constants.h"
-#include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/browser/ui/views/web_apps/frame_toolbar/web_app_frame_toolbar_utils.h"
-#include "components/prefs/pref_service.h"
 #include "components/remote_cocoa/common/native_widget_ns_window_host.mojom.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 
@@ -87,19 +84,13 @@ bool BraveBrowserNativeWidgetMac::ExecuteCommand(
     int32_t command,
     ui::mojom::WindowOpenDisposition window_open_disposition,
     bool is_before_first_responder) {
-  if (base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs)) {
-    // is_before_first_responder tells whether or not the app/window was in
-    // focus while the keyboard command was fired. In current method, it helps
-    // in distinguishing the 'file -> close tab' (false, as toolbar was in
-    // focus) command from 'ctrl + w' (true, as tab was in focus) command.
+  if (command == IDC_CLOSE_TAB && is_before_first_responder) {
+    // Keep Command-W from closing shared pins. The File menu can close them.
     if (BrowserView* browser_view = browser_view_.get()) {
       BrowserWindowInterface* browser = browser_view->browser();
-      if (browser->GetProfile()->GetPrefs()->GetBoolean(
-              brave_tabs::kSharedPinnedTab) &&
-          command == IDC_CLOSE_TAB && is_before_first_responder &&
+      if (brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile()) &&
           browser->tab_strip_model()->IsTabPinned(
               browser->tab_strip_model()->active_index())) {
-        // Ignoring the ctrl+w command when the active tab is shared pinned
         return true;
       }
     }
