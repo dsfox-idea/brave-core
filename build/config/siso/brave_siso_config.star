@@ -212,6 +212,15 @@ def __adjust_handlers(ctx, step_config, handlers):
             },
         ])
 
+    # With a local compiler wrapper, match the compile action because the
+    # command no longer starts with Clang.
+    if "args.gn" in ctx.metadata and gn.args(ctx).get("cc_wrapper", '""') != '""':
+        step_config["rules"].append({
+            "name": "clang_wrapped_redirect_cc",
+            "action": "(cc|cxx|objc|objcxx|cxx_module)",
+            "handler": "redirect_cc",
+        })
+
 
 # Removes labels from platform configurations, because they are not supported by
 # EngFlow.
