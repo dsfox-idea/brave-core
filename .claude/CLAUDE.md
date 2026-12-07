@@ -43,6 +43,32 @@ the design reference and quality bar:
   when it looks like the only fix. Always ask first, explain what the deletion
   costs, and wait for approval.
 
+## Rule → enforcer
+
+A rule without a check is a wish. When agents repeat a mistake, add a check
+(type, lint, test, or a `PreToolUse` guard in `.claude/hooks/guard_commands.py`
+with a test) and a row here rather than stronger wording; `/correct` walks
+through it.
+
+| Rule | Enforced by |
+|---|---|
+| Destructive Operations | hook: `.claude/hooks/guard_commands.py` asks before `rm`/`find -delete` outside the working tree and temp dirs, `gn clean`, `ninja -t clean`; test: `.claude/hooks/test_guard_commands.py` |
+| Language, Conventions, Design System | prose |
+
+Hook tests: `python3 -m unittest discover -s .claude/hooks -p 'test_*.py'`.
+
+## Engineering skills
+
+Started by hand, from `agents/skills/` (MIT, `agents/skills/LICENSE-pstack`):
+
+- `/blast-radius`: what a change breaks beyond its diff, and proof of the one
+  fact it is safe because of.
+- `/benchmark-checklist`: vet a measured number (memory, startup, speed)
+  before reporting it.
+- `/correct`: turn a repeated agent mistake into a check.
+- `/create-verification-skill`: generate a `verify-<app>` skill that drives
+  the built browser and keeps evidence.
+
 <!--
   For any further personal preferences, create your own CLAUDE.md in a parent
   directory, e.g. ~/Development/Brave/CLAUDE.md, or ~/.claude/CLAUDE.md (for
