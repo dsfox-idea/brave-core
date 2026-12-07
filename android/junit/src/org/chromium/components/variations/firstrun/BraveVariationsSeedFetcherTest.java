@@ -22,7 +22,7 @@ import java.net.HttpURLConnection;
         VariationsSwitches.VARIATIONS_SERVER_URL + "=https://backend.growser.org/seed")
 public class BraveVariationsSeedFetcherTest {
     @Test
-    public void testTheSeedRequestNamesNeitherTheOsNorTheDevice() throws Exception {
+    public void testTheSeedRequestDoesNotNameTheDevice() throws Exception {
         HttpURLConnection connection =
                 new BraveVariationsSeedFetcher()
                         .getServerConnection(
