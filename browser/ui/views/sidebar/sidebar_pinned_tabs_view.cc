@@ -11,18 +11,29 @@
 
 #include "base/check_op.h"
 #include "base/functional/bind.h"
+#include "base/strings/strcat.h"
 #include "base/strings/utf_string_conversions.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tabs_layout.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
-#include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
+#include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
+#include "brave/components/static_redirect_helper/static_redirect_helper.h"
+#include "brave/components/vector_icons/vector_icons.h"
+#include "brave/grit/brave_generated_resources.h"
+#include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/favicon/favicon_service_factory.h"
+#include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/profiles/profile_key.h"
+#include "chrome/browser/ui/accelerator_table.h"
+#include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
@@ -34,24 +45,57 @@
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "components/favicon/content/content_favicon_driver.h"
+#include "components/favicon/core/favicon_service.h"
+#include "components/image_fetcher/core/image_fetcher.h"
+#include "components/image_fetcher/core/image_fetcher_service.h"
 #include "components/prefs/pref_service.h"
+#include "components/tabs/public/tab_interface.h"
+#include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
+#include "net/base/url_util.h"
+#include "net/traffic_annotation/network_traffic_annotation.h"
 #include "skia/ext/image_operations.h"
+#include "ui/base/accelerators/accelerator.h"
+#include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/color/color_id.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/gfx/shadow_value.h"
 #include "ui/gfx/skia_paint_util.h"
 #include "ui/views/layout/box_layout.h"
-#include "ui/views/widget/widget.h"
 #include "ui/views/view_class_properties.h"
+#include "url/url_constants.h"
 #include "ui/views/view_utils.h"
+#include "ui/views/widget/widget.h"
 
 namespace {
 
 constexpr gfx::Size kIconSize(SidebarButtonView::kExternalIconSize,
                               SidebarButtonView::kExternalIconSize);
+
+constexpr net::NetworkTrafficAnnotationTag kPinnedFaviconTrafficAnnotation =
+    net::DefineNetworkTrafficAnnotation("growser_sidebar_pinned_favicon", R"(
+      semantics {
+        sender: "Growser sidebar pinned tabs"
+        description:
+          "Requests the favicon for a pinned site from Growser's own favicon "
+          "proxy, which fetches it without passing anything about the user "
+          "on."
+        trigger:
+          "A pin is visible in the sidebar and has no custom or locally "
+          "available favicon."
+        data: "The pinned site's origin and the requested image size."
+        destination: OTHER
+        destination_other: "Growser's backend (the redirector endpoint)."
+      }
+      policy {
+        cookies_allowed: NO
+        setting: "Turning off sidebar pins stops these requests."
+        policy_exception_justification: "Not implemented."
+      })");
 
 // Entries are sidebar buttons, so they carry the sidebar button's height and
 // margins. Margin collapsing makes the gap between two of them one margin.
@@ -92,8 +136,17 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
                          on_setting_changed);
   vertical_tabs_enabled_.Init(brave_tabs::kVerticalTabsEnabled, prefs,
                               on_setting_changed);
-  sidebar_show_option_.Init(sidebar::kSidebarShowOption, prefs,
-                            on_setting_changed);
+
+  const auto add_label = l10n_util::GetStringUTF16(IDS_SIDEBAR_NEW_PIN_TITLE);
+  add_pin_button_ =
+      AddChildView(std::make_unique<SidebarButtonView>(add_label));
+  add_pin_button_->SetImageModel(
+      views::Button::STATE_NORMAL,
+      ui::ImageModel::FromVectorIcon(kLeoPlusAddIcon, kColorSidebarButtonBase,
+                                     SidebarButtonView::GetDefaultIconSize()));
+  add_pin_button_->SetTooltipText(add_label);
+  add_pin_button_->SetCallback(base::BindRepeating(
+      &SidebarPinnedTabsView::ShowNewPinBubble, base::Unretained(this)));
 
   browser_->GetTabStripModel()->AddObserver(this);
   RebuildEntries();
@@ -119,11 +172,13 @@ void SidebarPinnedTabsView::Layout(PassKey) {
 // Layout and from VisibilityChanged, because those are the two moments the
 // answer can change without the other noticing.
 int SidebarPinnedTabsView::HostedCapacity() const {
-  if (!IsHostingEnabled()) {
+  if (!IsDrawn() || !IsHostingEnabled()) {
     return 0;
   }
+  // Keep the add button visible when some pins need to overflow to the strip.
   const int capacity = sidebar::CalculatePinnedTabsCapacity(
-      height(), kEntryHeight, kSpacing, kLeadingHeight);
+      height() - kEntryHeight - kSpacing, kEntryHeight, kSpacing,
+      kLeadingHeight);
   return std::min(capacity, static_cast<int>(entries_.size()));
 }
 
@@ -171,10 +226,9 @@ void SidebarPinnedTabsView::OnPaintBackground(gfx::Canvas* canvas) {
       glow_flags.setAntiAlias(true);
       glow_flags.setStyle(cc::PaintFlags::kFill_Style);
       glow_flags.setColor(SK_ColorTRANSPARENT);
-      glow_flags.setLooper(gfx::CreateShadowDrawLooper(
-          {gfx::ShadowValue(gfx::Vector2d(-kActiveGlowOffset, 0),
-                            kActiveGlowBlur,
-                            SkColorSetA(color, kActiveGlowAlpha))}));
+      glow_flags.setLooper(gfx::CreateShadowDrawLooper({gfx::ShadowValue(
+          gfx::Vector2d(-kActiveGlowOffset, 0), kActiveGlowBlur,
+          SkColorSetA(color, kActiveGlowAlpha))}));
       canvas->DrawRoundRect(
           gfx::RectF(width() - kActiveGlowSourceWidth, icon.y(),
                      kActiveGlowSourceWidth, icon.height()),
@@ -185,17 +239,16 @@ void SidebarPinnedTabsView::OnPaintBackground(gfx::Canvas* canvas) {
     bar_flags.setAntiAlias(true);
     bar_flags.setStyle(cc::PaintFlags::kFill_Style);
     bar_flags.setColor(color);
-    canvas->DrawRoundRect(
-        gfx::RectF(width() - kActiveBarWidth, icon.y(), kActiveBarWidth,
-                   icon.height()),
-        kActiveBarWidth / 2.0f, bar_flags);
+    canvas->DrawRoundRect(gfx::RectF(width() - kActiveBarWidth, icon.y(),
+                                     kActiveBarWidth, icon.height()),
+                          kActiveBarWidth / 2.0f, bar_flags);
     return;
   }
 }
 
 gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
-  if (!IsHostingEnabled() || entries_.empty()) {
+  if (!IsHostingEnabled()) {
     return {0, 0};
   }
 
@@ -204,7 +257,7 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
   const int width = kEntryHeight + kSpacing * 2;
   const int height =
       kLeadingHeight + kSpacing +
-      static_cast<int>(entries_.size()) * (kEntryHeight + kSpacing);
+      (static_cast<int>(entries_.size()) + 1) * (kEntryHeight + kSpacing);
   return {width, height};
 }
 
@@ -262,23 +315,7 @@ void SidebarPinnedTabsView::OnTabChangedAt(tabs::TabInterface* tab,
 }
 
 bool SidebarPinnedTabsView::IsHostingEnabled() const {
-  if (!show_pinned_tabs_.GetValue()) {
-    return false;
-  }
-
-  // Vertical tabs already show pinned tabs in a column of their own.
-  auto* vertical_tab_controller = VerticalTabController::From(browser_);
-  if (vertical_tab_controller &&
-      vertical_tab_controller->ShouldShowBraveVerticalTabs()) {
-    return false;
-  }
-
-  // Anything but "always" means the sidebar comes and goes. Hosting a pinned
-  // tab there would either hide it with the sidebar or make it jump between
-  // the two surfaces as the sidebar slides in and out.
-  return sidebar_show_option_.GetValue() ==
-         static_cast<int>(
-             sidebar::SidebarService::ShowSidebarOption::kShowAlways);
+  return sidebar::ShouldHostSidebarPinnedTabs(browser_);
 }
 
 // Every tab is on its way out, so there is nothing to mirror. Rebuilding here
@@ -295,19 +332,25 @@ void SidebarPinnedTabsView::RebuildEntries() {
   // following - dropping the gesture is.
   ResetDrag();
 
-  for (SidebarPinnedTabView* entry : entries_) {
+  while (!entries_.empty()) {
+    auto* entry = entries_.back().get();
+    entries_.pop_back();
     RemoveChildViewT(entry);
   }
-  entries_.clear();
 
   // A block that is not hosting keeps no entries at all: fewer views to build,
   // and nothing to destroy when the sidebar or the window goes away.
+  const bool hosting_enabled = IsHostingEnabled();
+  add_pin_button_->SetVisible(hosting_enabled);
   const int pinned_count =
-      IsHostingEnabled()
-          ? browser_->GetTabStripModel()->IndexOfFirstNonPinnedTab()
-          : 0;
+      hosting_enabled ? browser_->GetTabStripModel()->IndexOfFirstNonPinnedTab()
+                      : 0;
   for (int i = 0; i < pinned_count; ++i) {
-    auto* entry = AddChildView(std::make_unique<SidebarPinnedTabView>(u""));
+    auto* entry = AddChildViewAt(
+        std::make_unique<SidebarPinnedTabView>(
+            base::BindRepeating(&SidebarPinnedTabsView::GetShortcutText,
+                                base::Unretained(this), static_cast<size_t>(i))),
+        static_cast<size_t>(i));
     entry->set_context_menu_controller(this);
     entry->set_drag_delegate(this);  // Growser-165
     entry->SetCallback(
@@ -330,63 +373,36 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
     return;
   }
 
+  sidebar::RememberPinnedTabHomeURL(browser_, contents);
   SidebarPinnedTabView* entry = entries_[entry_index];
 
-  std::u16string title = contents->GetTitle();
+  const auto* label = sidebar::GetPinnedTabLabel(contents);
+  std::u16string title = label ? *label : contents->GetTitle();
   if (title.empty()) {
     title = base::UTF8ToUTF16(contents->GetVisibleURL().spec());
   }
   entry->SetAccessibleName(title);
-  entry->SetTooltipText(title);
 
   auto* tab_strip = GetBraveTabStrip();
   Tab* tab = GetTabForEntry(entry_index);
 
-  // Growser-186: the icon the STRIP would draw, not the one the page declares.
-  // brave replaces the new tab page's favicon with the product logo in
-  // ApplyBraveTabDataOverrides (chromium_src/chrome/browser/ui/tabs/
-  // tab_data.cc), so reading the favicon driver here gave a pinned new tab
-  // page the page's own Leo mark while the same tab in the strip showed our G.
-  //
-  // The rule was already written below for the accent - asked of the strip
-  // rather than worked out again - and the icon had escaped it. The driver
-  // stays as the fallback: a tab the strip has no view for still needs
-  // something to draw.
-  // Growser-231: ask the MODEL for that data, not the strip's copy of it.
-  // The strip's Tab view keeps its own `data_`, refreshed from a per-tab
-  // tabs::TabDataObserver (tab.cc:436); this view hears about changes through
-  // the TabStripModel's OnTabChangedAt instead. Two independent notifications
-  // with no order between them, so reading `tab->data()` here read whatever
-  // the strip happened to hold at that instant - the previous icon, when we
-  // were told first, with nothing coming back to correct it. That is the
-  // flake in EntryDrawsTheTabsIcon, and on the same roll of the dice it is a
-  // stale icon for a person.
-  //
-  // TabData::FromTabInterface is where the strip's copy comes from as well,
-  // and our new-tab-page override lives inside it (ApplyBraveTabDataOverrides,
-  // chromium_src/chrome/browser/ui/tabs/tab_data.cc), so this keeps what
-  // Growser-186 fixed while dropping the dependency on someone else's timing.
-  gfx::ImageSkia icon;
-  ui::ImageModel from_model;
-  if (auto* tab_interface = model->GetTabAtIndex(index)) {
-    from_model = tabs::TabData::FromTabInterface(tab_interface).favicon;
+  gfx::ImageSkia icon = sidebar::GetPinnedTabCustomIcon(contents);
+  if (icon.isNull()) {
+    icon = GetPageIcon(index);
   }
-  if (!from_model.IsEmpty()) {
-    icon = from_model.Rasterize(GetColorProvider());
-  } else if (auto* favicon_driver =
-                 favicon::ContentFaviconDriver::FromWebContents(contents)) {
-    const gfx::Image favicon = favicon_driver->GetFavicon();
-    if (!favicon.IsEmpty()) {
-      icon = favicon.AsImageSkia();
+  if (icon.isNull() && index < hosted_count_ && IsDrawn()) {
+    if (const auto* home = sidebar::GetPinnedTabHomeURL(contents)) {
+      icon = GetFallbackFavicon(*home);
     }
   }
-  if (!icon.isNull()) {
-    entry->SetImageModel(views::Button::STATE_NORMAL,
-                         ui::ImageModel::FromImageSkia(
-                             gfx::ImageSkiaOperations::CreateResizedImage(
-                                 icon, skia::ImageOperations::RESIZE_BEST,
-                                 kIconSize)));
-  }
+  entry->SetImageModel(
+      views::Button::STATE_NORMAL,
+      icon.isNull()
+          ? ui::ImageModel::FromVectorIcon(vector_icons::kGlobeIcon,
+                                           ui::kColorIcon, kIconSize.width())
+          : ui::ImageModel::FromImageSkia(
+                gfx::ImageSkiaOperations::CreateResizedImage(
+                    icon, skia::ImageOperations::RESIZE_BEST, kIconSize)));
 
   entry->SetActiveTab(model->active_index() == index);
 
@@ -398,6 +414,163 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
   } else {
     entry->SetContainerAccent(std::nullopt, ui::ImageModel());
   }
+}
+
+gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
+  auto* model = browser_->GetTabStripModel();
+  auto* contents = model->GetWebContentsAt(index);
+  if (!contents) {
+    return {};
+  }
+  auto* driver = favicon::ContentFaviconDriver::FromWebContents(contents);
+  const bool has_page_favicon = driver && driver->FaviconIsValid();
+  const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+  if (contents->WasDiscarded() && home && home->SchemeIsHTTPOrHTTPS() &&
+      !has_page_favicon) {
+    // A cold pin's tab UI can hold a placeholder from session restoration.
+    // Look up the saved site's favicon without waiting for a navigation.
+    return {};
+  }
+
+  // Read the tab model instead of the tab strip view, whose favicon update can
+  // arrive after the sidebar model notification.
+  if (auto* tab = model->GetTabAtIndex(index)) {
+    const auto favicon = tabs::TabData::FromTabInterface(tab).favicon;
+    // The tab strip represents its generic globe with an image generator.
+    if (!favicon.IsEmpty() && !favicon.IsImageGenerator()) {
+      return favicon.Rasterize(GetColorProvider());
+    }
+  }
+  if (has_page_favicon) {
+    return driver->GetFavicon().AsImageSkia();
+  }
+  return {};
+}
+
+gfx::ImageSkia SidebarPinnedTabsView::GetFallbackFavicon(const GURL& home) {
+  auto* profile = browser_->GetProfile();
+  if (profile->IsOffTheRecord() || !home.SchemeIsHTTPOrHTTPS() ||
+      !home.has_host() || net::IsHostnameNonUnique(home.HostNoBracketsPiece())) {
+    return {};
+  }
+
+  const std::string domain = home.GetHost();
+  const auto [it, inserted] = fallback_favicons_.try_emplace(domain);
+  if (!inserted) {
+    return it->second;
+  }
+  if (auto* favicon_service = FaviconServiceFactory::GetForProfile(
+          profile, ServiceAccessType::EXPLICIT_ACCESS)) {
+    favicon_service->GetFaviconImageForPageURL(
+        home,
+        base::BindOnce(&SidebarPinnedTabsView::OnLocalFavicon,
+                       weak_factory_.GetWeakPtr(), domain),
+        &favicon_tasks_);
+  } else {
+    OnLocalFavicon(domain, {});
+  }
+  return {};
+}
+
+void SidebarPinnedTabsView::OnLocalFavicon(
+    std::string domain,
+    const favicon_base::FaviconImageResult& result) {
+  if (!result.image.IsEmpty()) {
+    ApplyFallbackFavicon(domain, result.image);
+    return;
+  }
+  // The sidebar may have been hidden or the pin may have changed while the
+  // local lookup was in progress.
+  bool needs_favicon = false;
+  if (IsDrawn() && !IsWindowClosing()) {
+    auto* model = browser_->GetTabStripModel();
+    for (int i = 0; i < hosted_count_ && i < model->IndexOfFirstNonPinnedTab();
+         ++i) {
+      auto* contents = model->GetWebContentsAt(i);
+      const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+      if (home && home->host() == domain &&
+          sidebar::GetPinnedTabCustomIcon(contents).isNull() &&
+          GetPageIcon(i).isNull()) {
+        needs_favicon = true;
+        break;
+      }
+    }
+  }
+  if (!needs_favicon) {
+    fallback_favicons_.erase(domain);
+    return;
+  }
+
+  // Growser-gh61: our backend's faviconV2 proxy, never Google directly - the
+  // request names the pinned site. No proxy built in means no request.
+  const GURL url = brave::GetProxiedFaviconURL(
+      GURL(base::StrCat({url::kHttpsScheme, url::kStandardSchemeSeparator,
+                         domain, "/"})));
+  auto* service = ImageFetcherServiceFactory::GetForKey(
+      browser_->GetProfile()->GetProfileKey());
+  if (!service || !url.is_valid()) {
+    return;
+  }
+  service->GetImageFetcher(image_fetcher::ImageFetcherConfig::kDiskCacheOnly)
+      ->FetchImage(
+          url,
+          base::BindOnce(&SidebarPinnedTabsView::OnFetchedFavicon,
+                         weak_factory_.GetWeakPtr(), std::move(domain)),
+          image_fetcher::ImageFetcherParams(kPinnedFaviconTrafficAnnotation,
+                                            "SidebarFavicon"));
+}
+
+void SidebarPinnedTabsView::OnFetchedFavicon(
+    std::string domain,
+    const gfx::Image& image,
+    const image_fetcher::RequestMetadata& metadata) {
+  ApplyFallbackFavicon(domain, image);
+}
+
+void SidebarPinnedTabsView::ApplyFallbackFavicon(const std::string& domain,
+                                                  const gfx::Image& image) {
+  if (image.IsEmpty()) {
+    return;
+  }
+  fallback_favicons_.at(domain) = image.AsImageSkia();
+  for (size_t i = 0; i < static_cast<size_t>(hosted_count_) &&
+                     i < entries_.size();
+       ++i) {
+    UpdateEntry(i);
+  }
+}
+
+std::u16string SidebarPinnedTabsView::GetShortcutText(
+    size_t entry_index) const {
+  const int index = static_cast<int>(entry_index);
+  auto* model = browser_->GetTabStripModel();
+  const int pinned_count = model->IndexOfFirstNonPinnedTab();
+  if (index >= pinned_count) {
+    return {};
+  }
+
+  int command = IDC_SELECT_TAB_0 + index;
+  if (command > IDC_SELECT_TAB_7) {
+    // The ninth shortcut selects the last tab outside of collapsed groups
+    // and within the current focus scope. Pinned tabs are always in scope.
+    if (index != pinned_count - 1) {
+      return {};
+    }
+    const auto focused_group = model->GetFocusedGroup();
+    for (int i = index + 1; i < model->count(); ++i) {
+      const auto group = model->GetTabGroupForTab(i);
+      if ((!focused_group || group == focused_group) &&
+          (!group || !model->IsGroupCollapsed(*group))) {
+        return {};
+      }
+    }
+    command = IDC_SELECT_LAST_TAB;
+  }
+
+  ui::Accelerator accelerator;
+  return GetAcceleratorForCommandId(command, &accelerator)
+             ? accelerator.GetShortcutText()
+             : std::u16string();
 }
 
 void SidebarPinnedTabsView::OnEntryPressed(size_t entry_index) {
@@ -458,17 +631,81 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
     return;
   }
 
-  Tab* tab = GetTabForEntry(
-      static_cast<size_t>(std::distance(entries_.begin(), entry)));
-  if (!tab) {
+  const int index = static_cast<int>(std::distance(entries_.begin(), entry));
+  auto* tab = browser_->GetTabStripModel()->GetTabAtIndex(index);
+  if (!tab || !tab->IsPinned()) {
     return;
   }
+  auto* contents = tab->GetContents();
+  const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+  if (!home) {
+    return;
+  }
+  if (IsEditPinBubbleVisible()) {
+    pin_bubble_->Close();
+  }
 
-  // Hand it to the tab strip rather than building a menu here: "the same menu
-  // the tab has in the strip" is the requirement, and this is that menu - the
-  // model, the Brave items and the delegate that knows what Brave's own
-  // commands mean (BraveBrowserTabStripController) all come with it.
-  GetBraveTabStrip()->ShowContextMenuForTab(tab, point, source_type);
+  const auto* label = sidebar::GetPinnedTabLabel(contents);
+  pin_bubble_ =
+      SidebarEditPinBubble::Show(
+          source, label ? *label : contents->GetTitle(), *home,
+          GetPageIcon(index), sidebar::GetPinnedTabEncodedIcon(contents),
+          base::BindRepeating(
+              [](base::WeakPtr<BrowserWindowInterface> browser,
+                 tabs::TabHandle handle, const std::u16string& label,
+                 const GURL& url, const std::string& icon) {
+                auto* pin = handle.Get();
+                if (browser && pin && pin->IsPinned() &&
+                    pin->GetBrowserWindowInterface() == browser.get()) {
+                  sidebar::EditSidebarPin(browser.get(), pin->GetContents(),
+                                          label, url, icon);
+                }
+              },
+              browser_->GetWeakPtr(), tab->GetHandle()),
+          base::BindOnce(
+              [](base::WeakPtr<BrowserWindowInterface> browser,
+                 tabs::TabHandle handle) {
+                auto* pin = handle.Get();
+                if (browser && pin && pin->IsPinned() &&
+                    pin->GetBrowserWindowInterface() == browser.get()) {
+                  auto* model = browser->GetTabStripModel();
+                  model->SetTabPinned(model->GetIndexOfTab(pin), false);
+                }
+              },
+              browser_->GetWeakPtr(), tab->GetHandle()))
+          ->GetWeakPtr();
+}
+
+void SidebarPinnedTabsView::ShowNewPinBubble() {
+  if (IsEditPinBubbleVisible()) {
+    pin_bubble_->Close();
+  }
+  pin_bubble_ = SidebarEditPinBubble::ShowNew(
+                    add_pin_button_,
+                    base::BindRepeating(
+                        [](base::WeakPtr<BrowserWindowInterface> browser,
+                           const std::u16string& label, const GURL& url,
+                           const std::string& icon) {
+                          if (browser) {
+                            auto* contents = chrome::AddAndReturnTabAt(
+                                browser.get(), url, -1, /*foreground=*/true,
+                                /*group=*/std::nullopt, /*pinned=*/true);
+                            if (contents) {
+                              sidebar::EditSidebarPin(browser.get(), contents,
+                                                      label, url, icon);
+                            }
+                          }
+                        },
+                        browser_->GetWeakPtr()))
+                    ->GetWeakPtr();
+}
+
+bool SidebarPinnedTabsView::IsEditPinBubbleVisible() const {
+  return pin_bubble_ && pin_bubble_->IsVisible();
+}
+
+views::Button* SidebarPinnedTabsView::GetAddPinButtonForTesting() {
+  return add_pin_button_;
 }
 
 void SidebarPinnedTabsView::OnSettingChanged() {
@@ -557,8 +794,9 @@ void SidebarPinnedTabsView::OnEntryMouseReleased(SidebarPinnedTabView* entry,
   if (drag_context_.ShouldMoveItem()) {
     const int from = static_cast<int>(*drag_context_.source_index());
     const int to = static_cast<int>(drag_context_.GetTargetIndex());
-    browser_->GetTabStripModel()->MoveWebContentsAt(from, to,
-                                                  /*select_after_move=*/false);
+    browser_->GetTabStripModel()->MoveWebContentsAt(
+        from, to,
+        /*select_after_move=*/false);
   }
 
   ResetDrag();
@@ -628,10 +866,13 @@ void SidebarPinnedTabsView::PublishHostedCount(int count) {
   if (hosted_count_ == count) {
     return;
   }
-  hosted_count_ = count;
+  const int old_count = std::exchange(hosted_count_, count);
 
   if (auto* controller = sidebar::SidebarController::From(browser_)) {
     controller->SetPinnedTabCountHostedBySidebar(count);
+  }
+  for (int index = old_count; index < count; ++index) {
+    UpdateEntry(static_cast<size_t>(index));
   }
 }
 

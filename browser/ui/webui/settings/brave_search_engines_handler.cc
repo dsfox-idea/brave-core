@@ -13,15 +13,13 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/functional/bind.h"
-#include "base/strings/escape.h"
-#include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/values.h"
 #include "brave/browser/search_engines/search_engine_provider_util.h"
-#include "brave/components/safebrowsing/buildflags.h"
 #include "brave/components/search_engines/brave_prepopulated_engines.h"
+#include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/ui_thread_search_terms_data.h"
@@ -97,29 +95,8 @@ GURL GetProxiedFaviconURL(const TemplateURL& template_url) {
   if (!page_url.SchemeIsHTTPOrHTTPS()) {
     page_url = template_url.favicon_url();
   }
-  if (!page_url.SchemeIsHTTPOrHTTPS()) {
-    return GURL();
-  }
-  // Growser-424: through our own backend, as static_redirect_helper sends
-  // faviconV2 (#45), not Brave's favicons.proxy.brave.com. Empty means no
-  // proxy, and then no icon rather than a request to Google. Not constexpr:
-  // a compile-time empty() makes one branch unreachable-code under -Werror.
-  std::string_view favicons_proxy = BUILDFLAG(BRAVE_REDIRECTOR_ENDPOINT);
-  if (favicons_proxy.empty()) {
-    return GURL();
-  }
-  page_url = page_url.DeprecatedGetOriginAsURL();
-  // Google's favicon server has no icon for www.google.com, only google.com.
-  if (page_url.host() == "www.google.com") {
-    GURL::Replacements replacements;
-    replacements.SetHostStr("google.com");
-    page_url = page_url.ReplaceComponents(replacements);
-  }
-  return GURL(base::StrCat(
-      {url::kHttpsScheme, url::kStandardSchemeSeparator, favicons_proxy,
-       "/faviconV2?client=chrome&nfrp=2&check_seen=true&size=32&min_size=16"
-       "&max_size=256&fallback_opts=TYPE,SIZE,URL&url=",
-       base::EscapeQueryParamValue(page_url.spec(), /*use_plus=*/false)}));
+  // Growser-424, Growser-gh61: through our own backend's faviconV2 proxy.
+  return brave::GetProxiedFaviconURL(page_url);
 }
 
 }  // namespace

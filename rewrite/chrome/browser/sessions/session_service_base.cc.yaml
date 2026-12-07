@@ -13,3 +13,11 @@ substitutions:
       replace: |-
         \1
           BuildCommandsForTreeTab(browser->tab_strip_model(), command_storage_manager());
+
+  - description: 'Preserve the sidebar pin URL when rebuilding session commands'
+    add_after_line:
+      line: 'sessions::CreatePinnedStateCommand(session_id, true));'
+      code: |2-
+            // Growser-gh61
+            BuildCommandForSidebarPinnedTab(tab, session_id,
+                                            command_storage_manager());

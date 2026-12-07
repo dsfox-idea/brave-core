@@ -1,8 +1,18 @@
 diff --git a/chrome/browser/sessions/session_service_base.cc b/chrome/browser/sessions/session_service_base.cc
-index 59f610ada3ad5ee08f0766cf05af435f2ca3b214..65005bb5f69de8d194f8ebdc832425f01f57e222 100644
+index 59f610ada3ad5ee08f0766cf05af435f2ca3b214..ef505e09fcacdfde3869136cc387f72efaaed0e1 100644
 --- a/chrome/browser/sessions/session_service_base.cc
 +++ b/chrome/browser/sessions/session_service_base.cc
-@@ -687,6 +687,7 @@ void SessionServiceBase::BuildCommandsForBrowser(
+@@ -674,6 +674,9 @@ void SessionServiceBase::BuildCommandsForTab(
+   if (is_pinned) {
+     command_storage_manager()->AppendRebuildCommand(
+         sessions::CreatePinnedStateCommand(session_id, true));
++    // Growser-gh61
++    BuildCommandForSidebarPinnedTab(tab, session_id,
++                                    command_storage_manager());
+   }
+ 
+   // Record the association between the sessionStorage namespace and the tab.
+@@ -687,6 +690,7 @@ void SessionServiceBase::BuildCommandsForBrowser(
      BrowserWindowInterface* browser,
      IdToRange* tab_to_available_range,
      std::set<SessionID>* windows_to_track) {

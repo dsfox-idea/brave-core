@@ -105,12 +105,23 @@ substitutions:
       represent a whole tree tab, fallback to the active tab only closing.
 
     regex:
-      re_pattern: (void CloseTab\(.*?if \(only_active_split_tab_selected)\) \{
-      re_flags: [DOTALL]
+      pattern: 'if (only_active_split_tab_selected) {'
       replace: |-
-        \1 ||
+        // Growser-gh61
+          const bool active_tab_only =
+              only_active_split_tab_selected ||
               static_cast<BraveTabStripModel*>(browser->GetTabStripModel())
-                  ->IsOnlyActiveTabAndTreeDescendantsSelected()) {
+                  ->IsOnlyActiveTabAndTreeDescendantsSelected();
+          if (sidebar::ShouldCloseWindowForSidebarPins(browser, active_tab_only)) {
+            const int close_count =
+                active_tab_only
+                    ? 1
+                    : browser->GetTabStripModel()->selection_model().size();
+            RecordTabCloseCount(close_count);
+            CloseWindow(browser);
+            return;
+          }
+          if (active_tab_only) {
 
   - description: |-
       Make the tab being duplicated the opener in DuplicateTabAt() in tree tab
@@ -126,3 +137,14 @@ substitutions:
       re_pattern: '(content::WebContents\*\s+DuplicateTabAt\(.*?)tab_strip_model->InsertWebContentsAt\('
       re_flags: [DOTALL]
       replace: '\1BraveInsertDuplicatedTab(tab_strip_model, index, '
+
+  - description: Restore discarded sidebar pins when reopening the profile's last window.
+    regex:
+      re_pattern: '(BrowserWindowInterface\* OpenEmptyWindow\([\s\S]*?)(  // Startup tabs could be created during browser creation\.)'
+      replace: |-
+        \1  // Growser-gh61: reopening a window also restores its dormant sidebar pins.
+          if (should_trigger_session_restore) {
+            sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/false);
+          }
+
+        \2

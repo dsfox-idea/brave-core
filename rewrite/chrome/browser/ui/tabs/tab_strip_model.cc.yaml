@@ -4,6 +4,19 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
+  - description: Persist newly pinned and unpinned tabs from the tab strip.
+    count: 2
+    regex:
+      re_pattern: '( +)(for \(auto& observer : observers_\) \{\n +observer\.OnTabPinnedStateChanged\(tab, final_index\);)'
+      replace: |-
+        \1sidebar::OnPinnedTabStateChanged(tab);  // Growser-gh61
+        \1\2
+  - description: Persist the order when a pinned tab moves.
+    add_after_line:
+      line: '  TabStripModelChange change(move);'
+      code: |2-
+          // Growser-gh61
+          sidebar::OnPinnedTabMoved(tab);
   - description: |
       Append Brave-specific entries to switch statements in TabStripModel::IsContextMenuCommandEnabled().
 
@@ -129,3 +142,24 @@ substitutions:
                 continue;
               }
               \1
+
+  - description: Keep user-closed sidebar pins in the strip for discard.
+    regex:
+      re_pattern: '(void TabStripModel::CloseTabs\([\s\S]*?)(  if \(filtered_items\.empty\(\)\) \{)'
+      replace: |-
+        \1  // Growser-gh61: closing a sidebar pin suspends its page.
+          if (!closing_all_) {
+            sidebar::SchedulePinnedTabDiscards(
+                delegate()->GetBrowserWindowInterface(), close_types, filtered_items);
+          }
+        \2
+
+  - description: Navigate explicitly closed sidebar pins home before selection observers reload them.
+    regex:
+      re_pattern: '(void TabStripModel::OnChange\([\s\S]*?)(  OnActiveTabChanged\(selection\);)'
+      replace: |-
+        \1  // Growser-gh61: select the sidebar pin's home before the discard reload.
+          if (selection.active_tab_changed()) {
+            sidebar::ReopenDiscardedSidebarPin(selection.new_tab);
+          }
+        \2

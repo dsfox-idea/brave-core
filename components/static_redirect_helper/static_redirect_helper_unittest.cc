@@ -4,6 +4,7 @@
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
 #include <string>
+#include <string_view>
 
 #include "brave/components/safebrowsing/buildflags.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
@@ -40,6 +41,29 @@ TEST_F(StaticRedirectHelperUnitTest, FaviconServiceMatch) {
           + "/faviconV2?client=chrome&nfrp=2&check_seen=true&size=32&min_size"
             "=16&max_size=256&fallback_opts=TYPE,SIZE,URL"
             "&url=https://search.brave.com/");
+}
+
+// Growser-gh61: the icon of a site is asked of our proxy by origin only, and a
+// page that is not http(s) gets no request at all.
+TEST_F(StaticRedirectHelperUnitTest, ProxiedFaviconURL) {
+  const GURL url =
+      brave::GetProxiedFaviconURL(GURL("https://mail.google.com/u/0?x=1"));
+  std::string_view redirector = BUILDFLAG(BRAVE_REDIRECTOR_ENDPOINT);
+  if (redirector.empty()) {
+    EXPECT_FALSE(url.is_valid());
+    return;
+  }
+  EXPECT_EQ(url.host(), redirector);
+  EXPECT_EQ(url.path(), "/faviconV2");
+  EXPECT_NE(url.query().find("url=https%3A%2F%2Fmail.google.com%2F"),
+            std::string::npos);
+  EXPECT_EQ(url.query().find("u%2F0"), std::string::npos);
+
+  EXPECT_NE(brave::GetProxiedFaviconURL(GURL("https://www.google.com/"))
+                .query()
+                .find("url=https%3A%2F%2Fgoogle.com%2F"),
+            std::string::npos);
+  EXPECT_FALSE(brave::GetProxiedFaviconURL(GURL("chrome://settings")).is_valid());
 }
 
 TEST_F(StaticRedirectHelperUnitTest, FaviconServiceMatchNoParams) {

@@ -9,8 +9,5 @@ source_set("growser_snap") {
     "snap.h",
   ]
 
-  deps = [
-    "//base",
-    "//sandbox/policy",
-  ]
+  deps = [ "//base" ]
 }

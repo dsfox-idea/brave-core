@@ -9,6 +9,7 @@
 #include "base/check_is_test.h"
 #include "base/functional/bind.h"
 #include "base/types/to_address.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh61
 #include "brave/browser/ui/window_closing_confirm/window_closing_confirm_dialog_view.h"
 #include "brave/components/constants/pref_names.h"
 #include "chrome/browser/lifetime/browser_close_manager.h"
@@ -66,8 +67,11 @@ bool WindowClosingConfirmController::ShouldAskBeforeClosing() const {
     return false;
   }
 
-  // Only launch confirm dialog while closing when browser has multiple tabs.
-  return browser_->GetTabStripModel()->count() > 1;
+  // Growser-gh61: discarded sidebar pins do not count as open tabs when closing
+  // the window.
+  return browser_->GetTabStripModel()->count() > 1 &&
+         !sidebar::ShouldCloseWindowForSidebarPins(base::to_address(browser_),
+                                                  /*active_tab_only=*/true);
 }
 
 bool WindowClosingConfirmController::MaybeAskBeforeClosing() {

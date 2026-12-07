@@ -8,10 +8,13 @@
 #include <string_view>
 
 #include "base/no_destructor.h"
+#include "base/strings/escape.h"
+#include "base/strings/strcat.h"
 #include "brave/components/constants/network_constants.h"
 #include "brave/components/geolocation/brave_geolocation_buildflags.h"
 #include "brave/components/safebrowsing/buildflags.h"
 #include "extensions/common/url_pattern.h"
+#include "url/url_constants.h"
 
 namespace brave {
 
@@ -136,6 +139,29 @@ void StaticRedirectHelper(const GURL& request_url, GURL* new_url) {
 
 
 
+}
+
+// Growser-gh61: one place for the proxied favicon URL - the Settings search
+// engines page (#424) and the sidebar pins ask it, and both used to build it.
+GURL GetProxiedFaviconURL(const GURL& page_url) {
+  // Not constexpr: a compile-time empty() makes one branch unreachable-code
+  // under -Werror.
+  std::string_view favicons_proxy = BUILDFLAG(BRAVE_REDIRECTOR_ENDPOINT);
+  if (favicons_proxy.empty() || !page_url.SchemeIsHTTPOrHTTPS()) {
+    return GURL();
+  }
+  GURL origin = page_url.DeprecatedGetOriginAsURL();
+  // Google's favicon server has no icon for www.google.com, only google.com.
+  if (origin.host() == "www.google.com") {
+    GURL::Replacements replacements;
+    replacements.SetHostStr("google.com");
+    origin = origin.ReplaceComponents(replacements);
+  }
+  return GURL(base::StrCat(
+      {url::kHttpsScheme, url::kStandardSchemeSeparator, favicons_proxy,
+       "/faviconV2?client=chrome&nfrp=2&check_seen=true&size=32&min_size=16"
+       "&max_size=256&fallback_opts=TYPE,SIZE,URL&url=",
+       base::EscapeQueryParamValue(origin.spec(), /*use_plus=*/false)}));
 }
 
 }  // namespace brave

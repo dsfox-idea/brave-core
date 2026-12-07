@@ -13,3 +13,26 @@ substitutions:
       re_flags: [DOTALL]
       replace: |-
         \1\n  MaybePopulateTreeTabExtraData(*browser_, index, extra_data);
+  - description: Save the sidebar pin's home URL in closed-window tab history.
+    regex:
+      pattern: 'glic::PopulateGlicExtraData(tab, &extra_data);'
+      replace: |-
+        PopulateSidebarPinExtraData(*tab, extra_data);  // Growser-gh61
+          glic::PopulateGlicExtraData(tab, &extra_data);
+  - description: Keep restored sidebar pins out of the closed-window load queue.
+    regex:
+      pattern: 'if (performance_manager::policies::CanScheduleLoadForRestoredTabs()) {'
+      replace: |-
+        // Growser-gh61
+          if (IsSuspendedSidebarPin(web_contents)) {
+            return sessions::ContentLiveTab::GetOrCreateForWebContents(web_contents);
+          }
+          if (performance_manager::policies::CanScheduleLoadForRestoredTabs()) {
+
+  - description: Prefer a restored ordinary tab over the temporary sidebar-pin fallback.
+    regex:
+      re_pattern: '(void BrowserLiveTabContext::ShowBrowserWindow\(\) \{)'
+      replace: |-
+        \1
+          // Growser-gh61: the fallback was only needed to keep restored pins inactive.
+          sidebar::FinishSidebarPinWindowRestore(&*browser_);
