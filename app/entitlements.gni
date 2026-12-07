@@ -6,6 +6,11 @@
 import("//brave/build/brave_channel.gni")
 import("//brave/build/mac/config.gni")
 
+declare_args() {
+  # Override for a Developer ID signer with a different provisioning profile.
+  growser_mac_provisionprofile = "//brave/build/mac/growser.provisionprofile"
+}
+
 # growser (#166/#172): none of upstream's templates. Brave's and Google's are
 # bound to THEIR signing certificates and carry capabilities we do not use
 # (VPN, associated domains); signed with our Developer ID they got the app
