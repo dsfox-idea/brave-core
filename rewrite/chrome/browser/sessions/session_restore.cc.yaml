@@ -57,3 +57,60 @@ substitutions:
       function_name: AppendURLsToBrowser
       code: |-
         MaybeAddFallbackTabIfEmpty(browser);
+  - description: Skip background loads for restored sidebar pins.
+    regex:
+      pattern: 'SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);'
+      replace: 'LoadRestoredTabsExceptSidebarPins(restored_tabs, restore_started_);'
+  - description: Use saved preferences for local session pins and select an ordinary tab.
+    regex:
+      re_pattern: |-
+        const int selected_tab_index = std::clamp\(\s*window.selected_tab_index, 0, static_cast<int>\(window.tabs.size\(\) - 1\)\);
+      replace: |-
+        // Growser-gh61: only while the sidebar hosts pins; otherwise each
+            // window restores its own, history included.
+            const bool restore_pins_from_preferences =
+                !is_foreign_session_restore_ &&
+                browser->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
+                sidebar::ShouldHostSidebarPinnedTabs(browser);
+            const int selected_tab_index = GetSelectedTabIndexForSidebarPinRestore(
+                window, browser,
+                std::clamp(window.selected_tab_index, 0,
+                           static_cast<int>(window.tabs.size() - 1)),
+                restore_pins_from_preferences);
+  - description: Skip local session pins because preferences supply them.
+    add_after_line:
+      line: '      const sessions::SessionTab& tab = *(window.tabs[i]);'
+      code: |2-
+              // Growser-gh61
+              if (restore_pins_from_preferences && tab.pinned) {
+                continue;
+              }
+  - description: Insert the profile's pins once in the chosen normal window.
+    add_before_line:
+      line: '    if (last_normal_browser && !startup_tabs_.empty()) {'
+      code: |2-
+            // Growser-gh61
+            if (last_normal_browser) {
+              sidebar::RestoreStartupSidebarPins(last_normal_browser, synchronous_);
+            }
+
+  - description: Restore pins when the session restore creates a fallback window.
+    add_after_line:
+      line: '      AppendURLsToBrowser(browser, startup_tabs_);'
+      code: |2-
+              // Growser-gh61
+              if (!is_foreign_session_restore_) {
+                sidebar::RestoreStartupSidebarPins(browser, synchronous_);
+              }
+  - description: Keep the fallback tab active if the selected restored tab stays discarded.
+    regex:
+      pattern: 'if (!is_selected_tab) {'
+      replace: 'if (!is_selected_tab || IsSuspendedSidebarPin(web_contents)) {'
+
+  - description: Drop the temporary foreground tab when session restore has ordinary tabs.
+    regex:
+      re_pattern: '(\}\(\);\s*)(if \(auto fallback_index = MaybeAddFallbackTabIfEmpty\(browser\);)'
+      replace: |-
+        \1// Growser-gh61
+          sidebar::FinishSidebarPinWindowRestore(browser);
+          \2

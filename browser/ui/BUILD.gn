@@ -542,7 +542,7 @@ source_set("ui") {
       "//brave/components/constants",
       "//brave/components/email_aliases/buildflags",
       "//brave/components/misc_metrics",
-      "//brave/components/safebrowsing:buildflags",  # Growser-424
+      "//brave/components/static_redirect_helper",  # Growser-424, Growser-gh61
       "//brave/components/sidebar/browser",
       "//brave/components/sidebar/common",
       "//brave/components/speedreader/common/buildflags",
@@ -1306,10 +1306,16 @@ source_set("ui") {
       "//brave/browser/ui/views/sidebar",
       "//brave/components/sidebar/browser",
       "//chrome/app:generated_resources",
+      "//chrome/browser/favicon",  # Growser-gh61
+      "//chrome/browser/image_fetcher",  # Growser-gh61
       "//chrome/browser/ui:browser_window_header",
       "//chrome/browser/ui:singleton_tabs",
       "//chrome/browser/ui/views",
       "//components/favicon_base",
+      "//components/vector_icons",  # Growser-gh61
+      "//net",  # Growser-gh61
+      "//services/data_decoder/public/cpp",  # Growser-gh61
+      "//ui/gfx/codec",  # Growser-gh61
     ]
 
     sources += [
@@ -1320,6 +1326,8 @@ source_set("ui") {
       "views/sidebar/sidebar_control_view.cc",
       "views/sidebar/sidebar_edit_item_bubble_delegate_view.cc",
       "views/sidebar/sidebar_edit_item_bubble_delegate_view.h",
+      "views/sidebar/sidebar_edit_pin_bubble.cc",  # Growser-gh61
+      "views/sidebar/sidebar_edit_pin_bubble.h",  # Growser-gh61
       "views/sidebar/sidebar_item_add_button.cc",
       "views/sidebar/sidebar_item_add_button.h",
       "views/sidebar/sidebar_item_added_feedback_bubble.cc",

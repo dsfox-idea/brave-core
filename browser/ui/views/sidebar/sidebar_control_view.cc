@@ -279,9 +279,9 @@ bool SidebarControlView::IsBubbleWidgetVisible() const {
     return true;
   }
 
-  // Growser-149: no add button, so no add bubble to be visible.
-
-  if (sidebar_items_view_->IsBubbleVisible()) {
+  // Growser-gh61
+  if (sidebar_pinned_tabs_view_->IsEditPinBubbleVisible() ||
+      sidebar_items_view_->IsBubbleVisible()) {
     return true;
   }
 

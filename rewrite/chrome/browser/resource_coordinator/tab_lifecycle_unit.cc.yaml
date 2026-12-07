@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Keep a sidebar pin in its container when discard replaces its contents.
+    regex:
+      re_pattern: '(void TabLifecycleUnitSource::TabLifecycleUnit::FinishDiscard\([\s\S]*?WebContents::CreateParams create_params\(tab_strip_model_->profile\(\)\);)'
+      replace: |-
+        \1
+          // Growser-gh61: the home URL must still open in the pin's container.
+          sidebar::PreserveSidebarPinStoragePartition(old_contents, create_params);

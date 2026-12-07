@@ -933,6 +933,37 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         <message name="IDS_SIDEBAR_ADD_ITEM_BUBBLE_TITLE" desc="Title of sidebar add item bubble">
           Add to Sidebar
         </message>
+        <!-- Growser-gh61: the sidebar pin editor -->
+        <message name="IDS_SIDEBAR_NEW_PIN_TITLE" desc="Title of the dialog to create a sidebar pin">
+          New Pin
+        </message>
+        <message name="IDS_SIDEBAR_NEW_PIN_ADD" desc="Button to create a sidebar pin">
+          Add
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_TITLE" desc="Title of the dialog to edit a sidebar pin">
+          Edit Pin
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_LABEL" desc="Label for the sidebar pin name field">
+          Name
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_URL" desc="Label for the sidebar pin starting URL field">
+          URL
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON" desc="Button to choose a custom icon to represent the sidebar pin">
+          Choose icon
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_RESET_ICON" desc="Button to reset the sidebar pin icon to the site favicon">
+          Use page icon
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_REMOVE" desc="Button that unpins a tab from the sidebar and keeps it open">
+          Remove Pin
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_INVALID_ICON" desc="Error shown if the icon could not be read">
+          Choose a supported image
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_INVALID_URL" desc="Error shown when editing a sidebar pin URL">
+          Enter a valid website URL
+        </message>
         <message name="IDS_APP_MENU_SIDEBAR_TITLE" desc="Tile of a group of buttons to set visibility of sidebar">
           Sidebar
         </message>

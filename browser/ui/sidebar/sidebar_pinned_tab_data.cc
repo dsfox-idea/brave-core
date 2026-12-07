@@ -1,0 +1,537 @@
+// Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this file,
+// You can obtain one at https://mozilla.org/MPL/2.0/.
+
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+
+#include <algorithm>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "base/base64.h"
+#include "base/containers/flat_set.h"
+#include "base/containers/span.h"
+#include "base/functional/bind.h"
+#include "base/json/json_reader.h"
+#include "base/json/json_writer.h"
+#include "base/location.h"
+#include "base/memory/weak_ptr.h"
+#include "base/numerics/byte_conversions.h"
+#include "base/strings/utf_string_conversions.h"
+#include "base/supports_user_data.h"
+#include "base/task/sequenced_task_runner.h"
+#include "base/values.h"
+#include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/sidebar/sidebar_utils.h"
+#include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
+#include "brave/components/containers/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/pref_names.h"
+#include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/sessions/session_service.h"
+#include "chrome/browser/sessions/session_service_factory.h"
+#include "chrome/browser/tab_list/tab_list_interface.h"
+#include "chrome/browser/ui/browser_tabstrip.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/tab_enums.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
+#include "components/prefs/pref_service.h"
+#include "components/sessions/content/session_tab_helper.h"
+#include "components/tabs/public/tab_interface.h"
+#include "content/public/browser/navigation_controller.h"
+#include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/web_contents.h"
+#include "content/public/browser/web_contents_user_data.h"
+#include "content/public/common/referrer.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "ui/base/page_transition_types.h"
+#include "ui/gfx/codec/png_codec.h"
+#include "ui/gfx/image/image_skia.h"
+#include "url/gurl.h"
+#include "url/url_constants.h"
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+#include "brave/components/containers/content/browser/storage_partition_utils.h"
+#include "content/public/browser/security_principal.h"
+#include "content/public/browser/site_instance.h"
+#endif
+
+namespace sidebar {
+
+namespace {
+
+const char kRestoreFallbackTabKey = 0;
+constexpr size_t kMaxPinLabelLength = 256;
+constexpr size_t kMaxEncodedIconSize = 16 * 1024;
+constexpr uint32_t kMaxIconDimension = 64;
+
+gfx::ImageSkia DecodePinIcon(const std::string& encoded) {
+  std::string png;
+  if (encoded.empty() || encoded.size() > kMaxEncodedIconSize ||
+      !base::Base64Decode(encoded, &png) || png.size() < 24) {
+    return {};
+  }
+
+  // PNG starts with the signature and IHDR. Bound dimensions before the
+  // decoder allocates a bitmap, even when reading old profile data.
+  if (!png.starts_with("\x89PNG\r\n\x1a\n") ||
+      png.compare(12, 4, "IHDR") != 0) {
+    return {};
+  }
+  const auto bytes = base::as_byte_span(png);
+  if (base::U32FromBigEndian(bytes.subspan<16, 4>()) > kMaxIconDimension ||
+      base::U32FromBigEndian(bytes.subspan<20, 4>()) > kMaxIconDimension) {
+    return {};
+  }
+  const SkBitmap bitmap = gfx::PNGCodec::Decode(bytes);
+  return bitmap.drawsNothing() ? gfx::ImageSkia()
+                               : gfx::ImageSkia::CreateFrom1xBitmap(bitmap);
+}
+
+class SidebarPinnedTabData
+    : public content::WebContentsUserData<SidebarPinnedTabData> {
+ public:
+  static void Remove(content::WebContents* contents) {
+    contents->RemoveUserData(UserDataKey());
+  }
+
+  void SetAppearance(const std::u16string& new_label,
+                     const std::string& new_icon) {
+    label = new_label.substr(0, kMaxPinLabelLength);
+    if (new_icon == encoded_icon) {
+      return;
+    }
+    icon = DecodePinIcon(new_icon);
+    encoded_icon = icon.isNull() ? std::string() : new_icon;
+  }
+
+  GURL url;
+  std::u16string label;
+  std::string encoded_icon;
+  gfx::ImageSkia icon;
+  bool reopen_at_home = false;
+
+ private:
+  friend class content::WebContentsUserData<SidebarPinnedTabData>;
+  WEB_CONTENTS_USER_DATA_KEY_DECL();
+
+  SidebarPinnedTabData(content::WebContents* contents, const GURL& home)
+      : WebContentsUserData(*contents), url(home) {}
+};
+
+WEB_CONTENTS_USER_DATA_KEY_IMPL(SidebarPinnedTabData);
+
+void SavePinSessionData(BrowserWindowInterface* browser,
+                        content::WebContents* contents) {
+  auto* service =
+      SessionServiceFactory::GetForProfileIfExisting(browser->GetProfile());
+  const auto tab_id = sessions::SessionTabHelper::IdForTab(contents);
+  if (service && tab_id.is_valid()) {
+    const auto* home = GetPinnedTabHomeURL(contents);
+    service->AddTabExtraData(browser->GetSessionID(), tab_id,
+                             kPinnedTabHomeURLKey, home ? home->spec() : "");
+    service->AddTabExtraData(browser->GetSessionID(), tab_id,
+                             kPinnedTabAppearanceKey,
+                             SerializePinnedTabAppearance(contents));
+  }
+}
+
+void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
+                 std::vector<tabs::TabHandle> pins) {
+  if (!browser) {
+    return;
+  }
+  auto* model = browser->GetTabStripModel();
+  if (model->closing_all()) {
+    return;
+  }
+
+  base::flat_set<tabs::TabHandle> discarding;
+  for (auto handle : pins) {
+    auto* tab = handle.Get();
+    if (tab && tab->GetBrowserWindowInterface() == browser.get() &&
+        tab->IsPinned() && !IsWebPanelTab(browser.get(), tab->GetContents())) {
+      discarding.insert(handle);
+    }
+  }
+
+  if (auto* active = model->GetActiveTab();
+      active && discarding.contains(active->GetHandle())) {
+    const int active_index = model->active_index();
+    const int count = model->count();
+    int next_index = -1;
+    for (int offset = 1; offset < count; ++offset) {
+      const int index = (active_index + offset) % count;
+      auto* next = model->GetTabAtIndex(index);
+      if (!discarding.contains(next->GetHandle()) &&
+          !(next->IsPinned() && next->GetContents()->WasDiscarded()) &&
+          !IsWebPanelTab(browser.get(), next->GetContents())) {
+        next_index = index;
+        break;
+      }
+    }
+    if (next_index >= 0) {
+      model->ActivateTabAt(next_index);
+    } else {
+      model->delegate()->AddTabAt(GURL(), -1, /*foreground=*/true);
+    }
+  }
+
+  for (auto handle : pins) {
+    auto* tab = handle.Get();
+    if (!discarding.contains(handle) || !tab || tab->IsActivated() ||
+        tab->GetBrowserWindowInterface() != browser.get()) {
+      continue;
+    }
+
+    auto* contents = tab->GetContents();
+    RememberPinnedTabHomeURL(browser.get(), contents);
+    DiscardSidebarPin(browser.get(), contents);
+  }
+}
+
+// Growser-gh61: whether the sidebar shows |tab| right now. Pins that do not
+// fit, and every pin while a mouse-over sidebar is hidden, are on the tab
+// strip: a close there must close them, as it does any other tab.
+bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) {
+  auto* controller = SidebarController::From(browser);
+  return controller && tab->IsPinned() &&
+         browser->GetTabStripModel()->GetIndexOfTab(tab) <
+             controller->pinned_tab_count_hosted_by_sidebar();
+}
+
+void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
+  // Save after the model or startup transaction, when the window and all of
+  // its newly pinned tabs are visible to the profile's pinned-tab codec.
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE, base::BindOnce(
+                     [](base::WeakPtr<BrowserWindowInterface> window) {
+                       if (!window ||
+                           window->GetTabStripModel()->closing_all() ||
+                           window->GetProfile()->IsOffTheRecord()) {
+                         return;
+                       }
+                       auto* profile = window->GetProfile();
+                       PinnedTabCodec::WritePinnedTabs(profile);
+                       profile->GetPrefs()->CommitPendingWrite();
+                     },
+                     browser->GetWeakPtr()));
+}
+
+}  // namespace
+
+bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
+  if (!browser || !CanUseSidebar(browser)) {
+    return false;
+  }
+  const auto* prefs = browser->GetProfile()->GetPrefs();
+  if (!prefs->GetBoolean(kSidebarShowPinnedTabs)) {
+    return false;
+  }
+
+  auto* vertical_tabs = VerticalTabController::From(browser);
+  return !vertical_tabs || !vertical_tabs->ShouldShowBraveVerticalTabs();
+}
+
+bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
+                                     bool active_tab_only) {
+  if (!ShouldHostSidebarPinnedTabs(browser)) {
+    return false;
+  }
+
+  auto* model = browser->GetTabStripModel();
+  auto* active_tab = model->GetActiveTab();
+  bool has_discarded_pin = false;
+  for (auto* tab : *model) {
+    auto* contents = tab->GetContents();
+    if (IsWebPanelTab(browser, contents)) {
+      continue;
+    }
+    if (tab->IsPinned()) {
+      // Growser-gh61: a pin on the tab strip is a tab the window still shows.
+      if (tab == active_tab || !contents->WasDiscarded() ||
+          !IsShownInSidebar(browser, tab)) {
+        return false;
+      }
+      has_discarded_pin = true;
+      continue;
+    }
+    const bool will_close =
+        active_tab_only ? tab == active_tab
+                        : model->selection_model().IsSelected(tab);
+    if (!will_close || !model->IsTabClosable(tab)) {
+      return false;
+    }
+  }
+  return has_discarded_pin;
+}
+
+const GURL* GetPinnedTabHomeURL(content::WebContents* contents) {
+  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  return data ? &data->url : nullptr;
+}
+
+void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url) {
+  if (!url.is_valid() || url.SchemeIs(url::kJavaScriptScheme)) {
+    return;
+  }
+  SidebarPinnedTabData::GetOrCreateForWebContents(contents, url)->url = url;
+}
+
+const std::u16string* GetPinnedTabLabel(content::WebContents* contents) {
+  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  return data && !data->label.empty() ? &data->label : nullptr;
+}
+
+gfx::ImageSkia GetPinnedTabCustomIcon(content::WebContents* contents) {
+  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  return data ? data->icon : gfx::ImageSkia();
+}
+
+std::string GetPinnedTabEncodedIcon(content::WebContents* contents) {
+  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  return data ? data->encoded_icon : std::string();
+}
+
+std::string SerializePinnedTabAppearance(content::WebContents* contents) {
+  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  if (!data || (data->label.empty() && data->encoded_icon.empty())) {
+    return {};
+  }
+  base::DictValue appearance;
+  appearance.Set("label", data->label);
+  appearance.Set("icon", data->encoded_icon);
+  return base::WriteJson(appearance).value_or(std::string());
+}
+
+void RestorePinnedTabAppearance(content::WebContents* contents,
+                                std::string_view appearance) {
+  auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  if (!data || appearance.size() > 2 * kMaxEncodedIconSize) {
+    return;
+  }
+  const auto saved =
+      base::JSONReader::ReadDict(appearance, base::JSON_PARSE_RFC);
+  const auto* label = saved ? saved->FindString("label") : nullptr;
+  const auto* icon = saved ? saved->FindString("icon") : nullptr;
+  data->SetAppearance(label ? base::UTF8ToUTF16(*label) : std::u16string(),
+                      icon ? *icon : std::string());
+}
+
+void EditSidebarPin(BrowserWindowInterface* browser,
+                    content::WebContents* contents,
+                    const std::u16string& label,
+                    const GURL& home,
+                    const std::string& custom_icon) {
+  if (!home.is_valid() || home.SchemeIs(url::kJavaScriptScheme)) {
+    return;
+  }
+  const GURL* previous_home = GetPinnedTabHomeURL(contents);
+  const bool home_changed = !previous_home || *previous_home != home;
+  SetPinnedTabHomeURL(contents, home);
+  auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  data->SetAppearance(label, custom_icon);
+  data->reopen_at_home =
+      !home_changed && (data->reopen_at_home || contents->WasDiscarded());
+  SavePinSessionData(browser, contents);
+  SchedulePinnedTabPreferencesSave(browser);
+  browser->GetTabStripModel()->UpdateWebContentsState(contents,
+                                                      TabChangeType::kAll);
+
+  if (home_changed) {
+    auto& controller = contents->GetController();
+    const auto* pending_entry = controller.GetPendingEntry();
+    // Creating a pin can already have started navigation to its home.
+    if (!pending_entry || pending_entry->GetVirtualURL() != data->url) {
+      controller.LoadURL(data->url, content::Referrer(),
+                         ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
+    }
+  }
+}
+
+void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
+                              content::WebContents* contents) {
+  if (GetPinnedTabHomeURL(contents) || IsWebPanelTab(browser, contents)) {
+    return;
+  }
+  const GURL& committed_url = contents->GetLastCommittedURL();
+  SetPinnedTabHomeURL(contents, committed_url.is_valid()
+                                    ? committed_url
+                                    : contents->GetVisibleURL());
+  // Growser-gh61: no label here. A label is only what the user typed; the
+  // page's own title, which changes, shows whenever there is none.
+  if (SidebarPinnedTabData::FromWebContents(contents)) {
+    SavePinSessionData(browser, contents);
+    SchedulePinnedTabPreferencesSave(browser);
+  }
+}
+
+void OnPinnedTabStateChanged(tabs::TabInterface* tab) {
+  auto* browser = tab->GetBrowserWindowInterface();
+  if (!browser || browser->GetProfile()->IsOffTheRecord() ||
+      browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
+    return;
+  }
+  auto* contents = tab->GetContents();
+  if (tab->IsPinned()) {
+    RememberPinnedTabHomeURL(browser, contents);
+  } else if (GetPinnedTabHomeURL(contents)) {
+    SidebarPinnedTabData::Remove(contents);
+    SavePinSessionData(browser, contents);
+    SchedulePinnedTabPreferencesSave(browser);
+  }
+}
+
+void OnPinnedTabMoved(tabs::TabInterface* tab) {
+  auto* browser = tab->GetBrowserWindowInterface();
+  if (browser && tab->IsPinned() && GetPinnedTabHomeURL(tab->GetContents())) {
+    SchedulePinnedTabPreferencesSave(browser);
+  }
+}
+
+void CopyPinnedTabHomeURL(content::WebContents* old_contents,
+                          content::WebContents* new_contents) {
+  if (const auto* old = SidebarPinnedTabData::FromWebContents(old_contents)) {
+    SetPinnedTabHomeURL(new_contents, old->url);
+    auto* data = SidebarPinnedTabData::FromWebContents(new_contents);
+    data->label = old->label;
+    data->encoded_icon = old->encoded_icon;
+    data->icon = old->icon;
+    data->reopen_at_home = old->reopen_at_home;
+  }
+}
+
+void EnsureSidebarPinRestoreFallback(BrowserWindowInterface* browser) {
+  if (!browser->GetTabStripModel()->empty()) {
+    return;
+  }
+  if (auto* fallback =
+          chrome::AddAndReturnTabAt(browser, GURL(), -1, /*foreground=*/true)) {
+    fallback->SetUserData(&kRestoreFallbackTabKey,
+                          std::make_unique<base::SupportsUserData::Data>());
+  }
+}
+
+void FinishSidebarPinWindowRestore(BrowserWindowInterface* browser) {
+  auto* model = browser->GetTabStripModel();
+  int fallback_index = TabStripModel::kNoTab;
+  int ordinary_index = TabStripModel::kNoTab;
+  for (int index = model->IndexOfFirstNonPinnedTab(); index < model->count();
+       ++index) {
+    auto* contents = model->GetWebContentsAt(index);
+    if (contents->GetUserData(&kRestoreFallbackTabKey)) {
+      fallback_index = index;
+      contents->RemoveUserData(&kRestoreFallbackTabKey);
+    } else if (ordinary_index == TabStripModel::kNoTab) {
+      ordinary_index = index;
+    }
+  }
+  if (fallback_index == TabStripModel::kNoTab ||
+      ordinary_index == TabStripModel::kNoTab) {
+    return;
+  }
+  if (model->active_index() == fallback_index) {
+    model->ActivateTabAt(ordinary_index);
+  }
+  model->CloseWebContentsAt(fallback_index, TabCloseTypes::CLOSE_NONE);
+}
+
+content::WebContents* DiscardSidebarPin(BrowserWindowInterface* browser,
+                                        content::WebContents* contents) {
+  auto* tab = browser->GetTabStripModel()->GetTabForWebContents(contents);
+  if (!tab || tab->IsActivated()) {
+    return contents;
+  }
+  if (auto* data = SidebarPinnedTabData::FromWebContents(contents)) {
+    data->reopen_at_home = true;
+  }
+  if (contents->WasDiscarded()) {
+    return contents;
+  }
+
+  auto* tab_list = TabListInterface::From(browser);
+  if (!tab_list) {
+    return contents;
+  }
+  contents->Stop();
+  auto* discarded_contents = tab_list->DiscardTab(tab->GetHandle());
+  if (!discarded_contents) {
+    return contents;
+  }
+  if (GetPinnedTabHomeURL(discarded_contents)) {
+    SavePinSessionData(browser, discarded_contents);
+    SchedulePinnedTabPreferencesSave(browser);
+  }
+  return discarded_contents;
+}
+
+void PreserveSidebarPinStoragePartition(
+    content::WebContents* contents,
+    content::WebContents::CreateParams& params) {
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  const auto* home = GetPinnedTabHomeURL(contents);
+  if (!home) {
+    return;
+  }
+  const auto& config = contents->GetSiteInstance()
+                           ->GetSecurityPrincipal()
+                           .GetStoragePartitionConfig();
+  if (containers::IsContainersStoragePartition(config)) {
+    params.site_instance =
+        content::SiteInstance::CreateForFixedStoragePartition(
+            contents->GetBrowserContext(), *home, config);
+  }
+#endif
+}
+
+void SchedulePinnedTabDiscards(
+    BrowserWindowInterface* browser,
+    uint32_t close_types,
+    std::vector<content::WebContents*>& closing_contents) {
+  if (!(close_types & TabCloseTypes::CLOSE_USER_GESTURE) ||
+      !ShouldHostSidebarPinnedTabs(browser)) {
+    return;
+  }
+
+  auto* model = browser->GetTabStripModel();
+  std::vector<tabs::TabHandle> pins;
+  std::erase_if(closing_contents, [&](content::WebContents* contents) {
+    auto* tab = model->GetTabForWebContents(contents);
+    // Growser-gh61: only a pin the sidebar shows is kept; a pin on the tab
+    // strip closes.
+    if (!tab || !IsShownInSidebar(browser, tab) ||
+        IsWebPanelTab(browser, contents)) {
+      return false;
+    }
+    pins.push_back(tab->GetHandle());
+    return true;
+  });
+  if (!pins.empty()) {
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE,
+        base::BindOnce(&DiscardPins, browser->GetWeakPtr(), std::move(pins)));
+  }
+}
+
+void ReopenDiscardedSidebarPin(tabs::TabInterface* tab) {
+  if (!tab || !tab->IsPinned()) {
+    return;
+  }
+  auto* contents = tab->GetContents();
+  auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  if (!data || !std::exchange(data->reopen_at_home, false)) {
+    return;
+  }
+
+  // Explicit navigation clears Chromium's pending discard reload of the URL
+  // the user was on when they closed the tab.
+  contents->GetController().LoadURL(data->url, content::Referrer(),
+                                    ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
+}
+
+}  // namespace sidebar

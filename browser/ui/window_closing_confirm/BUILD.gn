@@ -28,6 +28,7 @@ source_set("window_closing_confirm") {
 
   deps = [
     "//brave/app:brave_generated_resources_grit",
+    "//brave/browser/ui/sidebar",  # Growser-gh61
     "//brave/components/constants",
     "//chrome/app:branded_strings",
     "//chrome/browser/lifetime",

@@ -5,20 +5,95 @@
 
 #include "chrome/browser/ui/browser_tabrestore.h"
 
+#include <map>          // Growser-gh61
+#include <memory>       // Growser-gh61
+#include <string>       // Growser-gh61
+#include <string_view>  // Growser-gh61
+#include <utility>      // Growser-gh61
+#include <vector>       // Growser-gh61
+
+#include "base/containers/span.h"                       // Growser-gh61
+#include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/tabs/tree_tab_session_manager.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"  // Growser-gh61
+// Growser-gh61
+#include "components/sessions/content/content_serialized_navigation_builder.h"
+// Growser-gh61
+#include "components/sessions/core/serialized_navigation_entry.h"
+#include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/web_contents.h"      // Growser-gh61
+#include "url/gurl.h"                                 // Growser-gh61
+#include "url/url_constants.h"                        // Growser-gh61
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 #include "brave/components/containers/content/browser/tab_restore_utils.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/tab_contents/tab_util.h"
 #include "chrome/browser/ui/webui/chrome_web_ui_controller_factory.h"
-#include "components/sessions/core/serialized_navigation_entry.h"
-#include "content/public/browser/web_contents.h"
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
+// Growser-gh61
+namespace sidebar {
+
+const GURL* GetPinnedTabHomeURL(content::WebContents* contents);
+void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
+void RestorePinnedTabAppearance(content::WebContents* contents,
+                                std::string_view appearance);
+bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
+void EnsureSidebarPinRestoreFallback(BrowserWindowInterface* browser);
+content::WebContents* DiscardSidebarPin(BrowserWindowInterface* browser,
+                                        content::WebContents* contents);
+
+}  // namespace sidebar
+
 namespace {
+
+// Growser-gh61
+void RestoreSidebarPinnedTab(
+    BrowserWindowInterface* browser,
+    content::WebContents* contents,
+    const std::map<std::string, std::string>& extra_data,
+    int selected_navigation,
+    std::vector<std::unique_ptr<content::NavigationEntry>>& entries) {
+  if (selected_navigation < 0 ||
+      static_cast<size_t>(selected_navigation) >= entries.size()) {
+    return;
+  }
+  auto& selected_entry = entries[selected_navigation];
+  const auto it = extra_data.find(sidebar::kPinnedTabHomeURLKey);
+  if (it == extra_data.end()) {
+    // Older sessions did not persist a separate home URL.
+    if (sidebar::ShouldHostSidebarPinnedTabs(browser)) {
+      sidebar::SetPinnedTabHomeURL(contents, selected_entry->GetVirtualURL());
+    }
+    return;
+  }
+
+  const GURL home_url(it->second);
+  if (!home_url.is_valid() || home_url.SchemeIs(url::kJavaScriptScheme)) {
+    return;
+  }
+  sidebar::SetPinnedTabHomeURL(contents, home_url);
+  if (const auto appearance = extra_data.find(sidebar::kPinnedTabAppearanceKey);
+      appearance != extra_data.end()) {
+    sidebar::RestorePinnedTabAppearance(contents, appearance->second);
+  }
+  if (selected_entry->GetVirtualURL() == home_url) {
+    return;
+  }
+
+  // The selected entry's PageState, referrer and POST data belong to the
+  // previously visited page. Use a clean navigation for the sidebar pin.
+  sessions::SerializedNavigationEntry navigation;
+  navigation.set_index(selected_navigation);
+  navigation.set_virtual_url(home_url);
+  auto home_entries =
+      sessions::ContentSerializedNavigationBuilder::ToNavigationEntries(
+          base::span_from_ref(navigation), contents->GetBrowserContext());
+  selected_entry = std::move(home_entries.front());
+}
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 void MaybeSetContainerSiteInstance(

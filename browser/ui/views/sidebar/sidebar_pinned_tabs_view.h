@@ -8,21 +8,40 @@
 
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
+#include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
+#include "base/memory/weak_ptr.h"
+#include "base/task/cancelable_task_tracker.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_drag_context.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_member.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/gfx/geometry/point.h"
+#include "ui/gfx/image/image_skia.h"
 #include "ui/views/context_menu_controller.h"
 #include "ui/views/view.h"
 
 class BrowserWindowInterface;
 class BraveTabStrip;
+class GURL;
+class SidebarButtonView;
 class Tab;
+
+namespace favicon_base {
+struct FaviconImageResult;
+}
+
+namespace gfx {
+class Image;
+}
+
+namespace image_fetcher {
+struct RequestMetadata;
+}
 
 // The pinned tabs the sidebar hosts, at the top of the sidebar.
 //
@@ -31,8 +50,7 @@ class Tab;
 // not fit stays on the tab strip, and the count is republished on every layout,
 // so resizing the window moves entries between the two surfaces on its own.
 //
-// It only ever hosts anything when the sidebar is permanently visible and the
-// tab strip is horizontal - see IsHostingEnabled().
+// It hosts tabs while the sidebar is visible and the tab strip is horizontal.
 class SidebarPinnedTabsView : public views::View,
                               public TabStripModelObserver,
                               public views::ContextMenuController,
@@ -49,10 +67,12 @@ class SidebarPinnedTabsView : public views::View,
   // How many pinned tabs this view is showing right now. The tab strip skips
   // exactly this many leading pinned tabs.
   int hosted_count() const { return hosted_count_; }
+  bool IsEditPinBubbleVisible() const;
+  views::Button* GetAddPinButtonForTesting();  // IN-TEST
 
   // The tab whose context menu an entry's right click opens; null when the
   // entry does not correspond to a pinned tab any more.
-  Tab* GetTabForEntryForTesting(size_t entry_index);  // IN-TEST
+  Tab* GetTabForEntryForTesting(size_t entry_index);             // IN-TEST
   SidebarPinnedTabView* GetEntryForTesting(size_t entry_index);  // IN-TEST
 
   // Growser-165: whether the gesture in progress has become a drag. A test
@@ -98,9 +118,7 @@ class SidebarPinnedTabsView : public views::View,
   Tab* GetTabForEntry(size_t entry_index) const;
   BraveTabStrip* GetBraveTabStrip() const;
 
-  // False when the feature is off, the tab strip is vertical, or the sidebar is
-  // not permanently visible. In the last case hosting would hide pinned tabs
-  // along with the sidebar, or make them jump surfaces on every hover.
+  // Pin hosting is available with horizontal tabs and the sidebar pin setting.
   bool IsHostingEnabled() const;
 
   // True once the window is closing every tab it has.
@@ -110,6 +128,16 @@ class SidebarPinnedTabsView : public views::View,
   // only runs when the pinned set itself changes.
   void RebuildEntries();
   void UpdateEntry(size_t entry_index);
+  gfx::ImageSkia GetPageIcon(int index) const;
+  gfx::ImageSkia GetFallbackFavicon(const GURL& home);
+  void OnLocalFavicon(std::string domain,
+                      const favicon_base::FaviconImageResult& result);
+  void OnFetchedFavicon(std::string domain,
+                        const gfx::Image& image,
+                        const image_fetcher::RequestMetadata& metadata);
+  void ApplyFallbackFavicon(const std::string& domain, const gfx::Image& image);
+  void ShowNewPinBubble();
+  std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
   void OnSettingChanged();
 
@@ -130,6 +158,8 @@ class SidebarPinnedTabsView : public views::View,
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   std::vector<raw_ptr<SidebarPinnedTabView>> entries_;
   int hosted_count_ = 0;
+  raw_ptr<SidebarButtonView> add_pin_button_ = nullptr;
+  base::WeakPtr<views::Widget> pin_bubble_;
 
   SidebarItemDragContext drag_context_;
   // Where the button was pressed, in this view's coordinates.
@@ -138,7 +168,11 @@ class SidebarPinnedTabsView : public views::View,
 
   BooleanPrefMember show_pinned_tabs_;
   BooleanPrefMember vertical_tabs_enabled_;
-  IntegerPrefMember sidebar_show_option_;
+
+  // An empty entry represents a pending lookup or an unavailable favicon.
+  base::flat_map<std::string, gfx::ImageSkia> fallback_favicons_;
+  base::CancelableTaskTracker favicon_tasks_;
+  base::WeakPtrFactory<SidebarPinnedTabsView> weak_factory_{this};
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_SIDEBAR_SIDEBAR_PINNED_TABS_VIEW_H_

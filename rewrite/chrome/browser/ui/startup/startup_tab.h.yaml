@@ -15,6 +15,10 @@ substitutions:
           containers::ContainerSpecifier container;
         #endif
 
+          // Growser-gh61: this pin has a saved sidebar home URL.
+          bool is_sidebar_pinned = false;
+          std::string sidebar_pin_appearance;
+
           StartupTab(const StartupTab&);
           StartupTab& operator=(const StartupTab&);
           StartupTab(StartupTab&&) noexcept;
