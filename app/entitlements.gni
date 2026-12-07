@@ -18,6 +18,14 @@ import("//brave/build/mac/config.gni")
 # then) of the release channel, the App ID org.growser.Browser the profile
 # names.
 growser_mac_provisioned = mac_signing_identifier != "" && brave_channel == ""
+
+declare_args() {
+  # Growser-gh71: the Developer ID profile a provisioned build embeds. It must
+  # list the signing certificate, so a second signer points this at a profile
+  # issued for their own certificate, from their local .env:
+  # gn_args_growser_mac_provisionprofile=<absolute path>.
+  growser_mac_provisionprofile = "//brave/build/mac/growser.provisionprofile"
+}
 brave_entitlements_templates = []
 if (growser_mac_provisioned) {
   brave_entitlements_templates +=

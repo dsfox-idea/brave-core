@@ -13,8 +13,22 @@
 #include "base/base64.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
+#include "base/test/task_environment.h"
+#include "net/base/ip_address.h"
+#include "net/base/net_errors.h"
+#include "net/cert/cert_net_fetcher.h"
+#include "net/cert/cert_verify_proc.h"
+#include "net/cert/cert_verify_proc_builtin.h"
+#include "net/cert/cert_verify_result.h"
+#include "net/cert/crl_set.h"
+#include "net/cert/ct_policy_enforcer.h"
+#include "net/cert/do_nothing_ct_verifier.h"
+#include "net/cert/internal/system_trust_store.h"
+#include "net/cert/internal/trust_store_chrome.h"
 #include "net/cert/x509_certificate.h"
 #include "net/cert/x509_util.h"
+#include "net/log/net_log_with_source.h"
+#include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace growser_ru_trust {
@@ -148,6 +162,96 @@ TEST(GrowserRuTrustAnchorsTest, DoesNotCoverGlobalServices) {
         "brave.com", "com", "ru", "org", "net"}) {
     EXPECT_FALSE(std::ranges::contains(names, forbidden)) << forbidden;
   }
+}
+
+// brave-core#70: the constraints of the pref default, put on a test root and
+// handed to the certificate verifier the way ProfileNetworkContextService
+// does, decide which leaves that root may vouch for.
+class GrowserRuTrustConstraintsVerifyTest : public testing::Test {
+ protected:
+  // Verifies a leaf with the given SANs for `hostname`, chained to a test
+  // root that carries the constraints of GetTrustAnchorsPrefDefault().
+  int Verify(const std::vector<std::string>& dns_names,
+             const std::vector<net::IPAddress>& ip_addresses,
+             const std::string& hostname) {
+    auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+    leaf->SetSubjectAltNames(dns_names, ip_addresses);
+
+    net::CertVerifyProc::CertificateWithConstraints anchor;
+    anchor.certificate = net::x509_util::CreateParsedCertificate(
+        bssl::UpRef(root->GetX509Certificate()->cert_buffer()), nullptr);
+    if (!anchor.certificate) {
+      ADD_FAILURE() << "test root does not parse";
+      return net::ERR_UNEXPECTED;
+    }
+    const base::ListValue anchors = GetTrustAnchorsPrefDefault();
+    const base::DictValue* constraints =
+        GetOnlyAnchor(anchors).FindDict("constraints");
+    for (const base::Value& name :
+         *constraints->FindList("permitted_dns_names")) {
+      anchor.permitted_dns_names.push_back(name.GetString());
+    }
+    if (const base::ListValue* cidrs =
+            constraints->FindList("permitted_cidrs")) {
+      for (const base::Value& cidr : *cidrs) {
+        net::CertVerifyProc::CIDR parsed;
+        size_t prefix_length = 0;
+        // ProfileNetworkContextService drops the whole anchor, silently, on
+        // a CIDR that does not parse; here it is a failure.
+        if (!net::ParseCIDRBlock(cidr.GetString(), &parsed.ip,
+                                 &prefix_length) ||
+            !(parsed.ip.IsIPv4()
+                  ? net::IPAddress::CreateIPv4Mask(&parsed.mask, prefix_length)
+                  : net::IPAddress::CreateIPv6Mask(&parsed.mask,
+                                                   prefix_length))) {
+          ADD_FAILURE() << "CIDR does not parse: " << cidr.GetString();
+          return net::ERR_UNEXPECTED;
+        }
+        anchor.permitted_cidrs.push_back(parsed);
+      }
+    }
+
+    net::CertVerifyProc::InstanceParams params;
+    params.additional_trust_anchors_with_constraints.push_back(
+        std::move(anchor));
+    scoped_refptr<net::CertVerifyProc> verify_proc =
+        net::CreateCertVerifyProcBuiltin(
+            /*net_fetcher=*/nullptr, net::CRLSet::EmptyCRLSetForTesting(),
+            std::make_unique<net::DoNothingCTVerifier>(),
+            base::MakeRefCounted<net::DefaultCTPolicyEnforcer>(),
+            net::CreateChromeOnlySystemTrustStore(
+                std::make_unique<net::TrustStoreChrome>()),
+            params, std::nullopt);
+
+    net::CertVerifyResult result;
+    return verify_proc->Verify(leaf->GetX509CertificateChain().get(),
+                               hostname, /*ocsp_response=*/std::string(),
+                               /*sct_list=*/std::string(), /*flags=*/0,
+                               &result, net::NetLogWithSource());
+  }
+
+ private:
+  base::test::TaskEnvironment task_environment_;
+};
+
+TEST_F(GrowserRuTrustConstraintsVerifyTest, AcceptsListedDomain) {
+  EXPECT_EQ(net::OK, Verify({"online.sberbank.ru"}, {}, "online.sberbank.ru"));
+}
+
+TEST_F(GrowserRuTrustConstraintsVerifyTest, RejectsUnlistedDomain) {
+  EXPECT_EQ(net::ERR_CERT_INVALID,
+            Verify({"www.example.com"}, {}, "www.example.com"));
+}
+
+// A leaf for a bare IP address carries only an IP SAN, which DNS name
+// constraints alone do not reach.
+TEST_F(GrowserRuTrustConstraintsVerifyTest, RejectsIpAddressLeaf) {
+  const net::IPAddress ipv4(192, 0, 2, 1);
+  EXPECT_EQ(net::ERR_CERT_INVALID, Verify({}, {ipv4}, ipv4.ToString()));
+
+  net::IPAddress ipv6;
+  ASSERT_TRUE(ipv6.AssignFromIPLiteral("2001:db8::1"));
+  EXPECT_EQ(net::ERR_CERT_INVALID, Verify({}, {ipv6}, ipv6.ToString()));
 }
 
 }  // namespace growser_ru_trust
