@@ -99,6 +99,7 @@
 #include "chrome/browser/themes/theme_service_factory.h"
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "brave/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window.h"
@@ -123,6 +124,7 @@
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
+#include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "chrome/common/chrome_switches.h"
@@ -173,11 +175,15 @@
 #include "ui/views/view.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
 #include "ui/views/controls/image_view.h"
+#include "ui/views/controls/label.h"
 #include "ui/views/test/views_test_utils.h"
+#include "ui/views/background.h"
+#include "ui/views/bubble/bubble_anchor.h"
 #include "ui/views/view_utils.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/views/paint_info.h"
 #include "ui/compositor/canvas_painter.h"
+#include "ui/gfx/canvas.h"
 #include "ui/views/widget/any_widget_observer.h"  // Growser-gh61
 #include "ui/views/widget/widget_utils.h"
 #include "ui/views/window/dialog_delegate.h"  // Growser-gh61
@@ -4312,21 +4318,24 @@ class SidebarPinnedTabsContainerBrowserTest
 namespace {
 
 // Growser-gh15: create the named Container through Brave's settings handler.
-std::string AddPinTestContainer(Profile *profile) {
-  constexpr std::string_view kName = "Pin test account";
+std::string AddPinTestContainer(Profile *profile,
+                                std::string_view name = "Pin test account",
+                                SkColor color = SK_ColorBLUE) {
   containers::ContainersSettingsHandler settings(profile->GetPrefs());
   base::test::TestFuture<
       std::optional<containers::mojom::ContainerOperationError>>
       result;
-  settings.AddContainer(containers::MakeContainer("", std::string(kName)),
-                        result.GetCallback());
+  settings.AddContainer(
+      containers::MakeContainer("", std::string(name),
+                                containers::mojom::Icon::kDefault, color),
+      result.GetCallback());
   EXPECT_EQ(std::nullopt, result.Get());
 
   base::test::TestFuture<std::vector<containers::mojom::ContainerPtr>> list;
   settings.GetContainers(list.GetCallback());
   const auto &containers = list.Get();
   const auto entry =
-      std::ranges::find(containers, kName, &containers::mojom::Container::name);
+      std::ranges::find(containers, name, &containers::mojom::Container::name);
   return entry == containers.end() ? std::string() : (*entry)->id;
 }
 
@@ -4380,12 +4389,23 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     }
     const auto tooltip = selector->GetTooltipTextAndAccessibleName();
     EXPECT_FALSE(tooltip.empty());
-    gfx::Point hover_point = selector->GetLocalBounds().CenterPoint();
-    if (auto* handler = selector->GetTooltipHandlerForPoint(hover_point)) {
-      views::View::ConvertPointToTarget(selector, handler, &hover_point);
-      EXPECT_EQ(tooltip, handler->GetRenderedTooltipText(hover_point));
-    } else {
-      ADD_FAILURE() << "Container selector has no hover tooltip";
+    const auto expect_tooltip = [&](views::View* view) {
+      gfx::Point point = view->GetLocalBounds().CenterPoint();
+      auto* handler = view->GetTooltipHandlerForPoint(point);
+      ASSERT_TRUE(handler);
+      views::View::ConvertPointToTarget(view, handler, &point);
+      EXPECT_EQ(tooltip, handler->GetRenderedTooltipText(point));
+    };
+    expect_tooltip(selector);
+    const auto& fields = selector->parent()->children();
+    const auto partition_label = std::ranges::find_if(
+        fields, [](views::View* child) {
+          auto* label = views::AsViewClass<views::Label>(child);
+          return label && label->GetText() == u"Partition";
+        });
+    EXPECT_NE(partition_label, fields.end());
+    if (partition_label != fields.end()) {
+      expect_tooltip(*partition_label);
     }
     const auto *model = selector->GetModel();
     size_t index_of_container = 1;
@@ -4455,6 +4475,52 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   ASSERT_TRUE(select(true));
   EXPECT_EQ("session=account",
             content::EvalJs(handle.Get()->GetContents(), "document.cookie"));
+}
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       PartitionChipColorUpdatesWhenReassigningPin) {
+  auto* profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string blue = AddPinTestContainer(profile, "Blue account",
+                                               SK_ColorBLUE);
+  const std::string red = AddPinTestContainer(profile, "Red account",
+                                              SK_ColorRED);
+  ASSERT_FALSE(blue.empty());
+  ASSERT_FALSE(red.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+
+  const auto painted_chip_color = [&]() -> std::optional<SkColor> {
+    auto* chip = browser_view()->toolbar_button_provider()
+                     ->GetPageActionBubbleAnchor(kActionShowPartitionedStorage)
+                     .GetIfView();
+    if (!chip || !chip->GetBackground()) {
+      return std::nullopt;
+    }
+    return chip->GetBackground()->color().ResolveToSkColor(
+        chip->GetColorProvider());
+  };
+
+  auto* initial = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), initial, blue));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return PinHasLoaded(handle, initial, home) &&
+           painted_chip_color() == SK_ColorBLUE;
+  }));
+
+  auto* previous = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), previous, red));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return PinHasLoaded(handle, previous, home); }));
+  EXPECT_EQ(SK_ColorRED, painted_chip_color());
 }
 
 // Growser-gh15
@@ -4559,11 +4625,25 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   ASSERT_TRUE(entry->container_border_color());
   EXPECT_NE(SK_AlphaTRANSPARENT, SkColorGetA(*entry->container_border_color()));
 
-  // The border identifies the Container even while looking at a different tab.
-  const int ordinary_index = tab_model()->IndexOfFirstNonPinnedTab();
-  ASSERT_LT(ordinary_index, tab_model()->count());
-  tab_model()->ActivateTabAt(ordinary_index);
+  auto* sidebar = GetSidebarPinnedTabsView();
+  const auto active_bar_color = [sidebar](const SidebarPinnedTabView& pin) {
+    gfx::Canvas canvas(sidebar->size(), 1.f, /*is_opaque=*/false);
+    sidebar->OnPaintBackground(&canvas);
+    const int center_y = pin.y() + pin.GetContentsBounds().CenterPoint().y();
+    return canvas.GetBitmap().getColor(sidebar->width() - 1, center_y);
+  };
+  const SkColor container_pin_active_bar = active_bar_color(*entry);
+  EXPECT_NE(SK_ColorTRANSPARENT, container_pin_active_bar);
+
+  // Compare the active marker with an unassigned pin, then check that the
+  // inactive Container pin still shows its own outline.
+  ASSERT_NE(index, 0);
+  tab_model()->ActivateTabAt(0);
   RunLayout();
+  auto* unassigned = sidebar->GetEntryForTesting(0);
+  ASSERT_TRUE(unassigned);
+  ASSERT_TRUE(unassigned->is_active_tab());
+  EXPECT_EQ(container_pin_active_bar, active_bar_color(*unassigned));
   entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
   ASSERT_TRUE(entry);
   EXPECT_FALSE(entry->is_active_tab());

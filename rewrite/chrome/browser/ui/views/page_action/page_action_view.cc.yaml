@@ -108,7 +108,8 @@ substitutions:
 
   - description: |
       Propagate the model's triggerable event flags and border after every
-      model change.
+      model change. Refresh the painted background if it no longer matches
+      the model's chip color.
     after_function_impl:
       function_name: PageActionView::OnPageActionModelChanged
       code: |-
@@ -120,3 +121,10 @@ substitutions:
               ui::EF_LEFT_MOUSE_BUTTON));
         }
         UpdateBorder();
+        // Growser-gh15: switching a sidebar pin can recolor a chip that is already
+        // visible. The view caches its painted background between chip transitions.
+        const views::Background* background = GetBackground();
+        if (GetVisible() && PaintedOnSolidBackground() &&
+            (!background || background->color() != GetBackgroundColor())) {
+          UpdateBackground();
+        }

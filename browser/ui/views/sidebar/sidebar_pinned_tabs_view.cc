@@ -226,9 +226,9 @@ void SidebarPinnedTabsView::OnPaintBackground(gfx::Canvas* canvas) {
       continue;
     }
 
-    // Use the Container outline color for the active indicator as well.
-    const SkColor color = entry->container_border_color().value_or(
-        color_provider->GetColor(kColorSidebarButtonPressed));
+    // Growser-gh15: the active indicator follows the sidebar theme. The
+    // outline around the favicon carries the assigned partition's color.
+    const SkColor color = color_provider->GetColor(kColorSidebarButtonPressed);
 
     // As tall as the icon square the entry draws, not as the favicon inside it.
     gfx::Rect icon = entry->GetContentsBounds();

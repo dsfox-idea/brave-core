@@ -81,10 +81,12 @@ void AddContainerSelector(views::View* form,
                           SidebarEditPinBubble::ContainerControl control) {
   const auto tooltip =
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER_TOOLTIP);
-  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_CONTAINER)->SetTooltipText(tooltip);
+  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_CONTAINER)
+      ->SetCustomTooltipText(tooltip);
   std::vector<std::string> ids(1);
   std::vector<ui::SimpleComboboxModel::Item> items;
-  items.emplace_back(l10n_util::GetStringUTF16(IDS_CXMENU_NO_CONTAINER));
+  items.emplace_back(
+      l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_NO_PARTITION));
   std::optional<size_t> selected;
   if (control.selected_id.empty()) {
     selected = 0;
