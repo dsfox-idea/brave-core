@@ -8,6 +8,7 @@
 #include <string>   // Growser-gh61
 #include <utility>  // Growser-gh61
 
+#include "base/containers/flat_set.h"  // Growser-gh15
 #include "base/values.h"  // Growser-gh61
 #include "brave/components/containers/buildflags/buildflags.h"
 
@@ -20,6 +21,12 @@ class BrowserWindowInterface;
 namespace content {
 class WebContents;
 }  // namespace content
+
+namespace brave_tabs {
+
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
+
+}  // namespace brave_tabs
 
 namespace sidebar {
 

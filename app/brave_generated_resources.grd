@@ -955,6 +955,12 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         <message name="IDS_SIDEBAR_EDIT_PIN_RESET_ICON" desc="Button to reset the sidebar pin icon to the site favicon">
           Use page icon
         </message>
+        <!-- Growser-gh15 -->
+        <if expr="enable_containers">
+          <message name="IDS_SIDEBAR_EDIT_PIN_CONTAINER" desc="Label for the Container selector in the sidebar pin editor">
+            Container
+          </message>
+        </if>
         <message name="IDS_SIDEBAR_EDIT_PIN_REMOVE" desc="Button that unpins a tab from the sidebar and keeps it open">
           Remove Pin
         </message>

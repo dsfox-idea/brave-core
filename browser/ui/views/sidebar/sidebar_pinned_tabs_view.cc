@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <optional>  // Growser-gh15
 #include <utility>
 
 #include "base/check_op.h"
@@ -18,6 +19,7 @@
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tabs_layout.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh15
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
@@ -120,6 +122,18 @@ constexpr int kActiveGlowSourceWidth = 10;
 constexpr int kActiveGlowBlur = 22;
 constexpr int kActiveGlowOffset = 0;
 constexpr SkAlpha kActiveGlowAlpha = 0xB3;
+
+// Growser-gh15: a shared pin can live in another window while being edited.
+tabs::TabInterface* GetSidebarPinForEdit(BrowserWindowInterface* browser,
+                                        tabs::TabHandle handle) {
+  auto* pin = handle.Get();
+  if (!browser || !pin || !pin->IsPinned() ||
+      pin->GetBrowserWindowInterface() != browser) {
+    return nullptr;
+  }
+  return tabs::TabInterface::MaybeGetFromContents(
+      brave_tabs::ResolveSharedPinnedTab(pin->GetContents()));
+}
 
 }  // namespace
 
@@ -636,7 +650,8 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
   if (!tab || !tab->IsPinned()) {
     return;
   }
-  auto* contents = tab->GetContents();
+  // Growser-gh15
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
   const auto* home = sidebar::GetPinnedTabHomeURL(contents);
   if (!home) {
     return;
@@ -646,6 +661,23 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
   }
 
   const auto* label = sidebar::GetPinnedTabLabel(contents);
+  // Growser-gh15
+  std::optional<SidebarEditPinBubble::ContainerControl> container_control;
+  if (auto selection =
+          sidebar::GetPinnedTabContainerSelection(browser_, tab->GetContents())) {
+    container_control.emplace(SidebarEditPinBubble::ContainerControl{
+        std::move(selection->containers), std::move(selection->selected_id),
+        base::BindRepeating(
+            [](base::WeakPtr<BrowserWindowInterface> browser,
+               tabs::TabHandle handle, const std::string& id) {
+              auto* pin = handle.Get();
+              return browser && pin && pin->IsPinned() &&
+                     pin->GetBrowserWindowInterface() == browser.get() &&
+                     sidebar::SetPinnedTabContainer(browser.get(),
+                                                    pin->GetContents(), id);
+            },
+            browser_->GetWeakPtr(), tab->GetHandle())});
+  }
   pin_bubble_ =
       SidebarEditPinBubble::Show(
           source, label ? *label : contents->GetTitle(), *home,
@@ -654,25 +686,26 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle, const std::u16string& label,
                  const GURL& url, const std::string& icon) {
-                auto* pin = handle.Get();
-                if (browser && pin && pin->IsPinned() &&
-                    pin->GetBrowserWindowInterface() == browser.get()) {
-                  sidebar::EditSidebarPin(browser.get(), pin->GetContents(),
-                                          label, url, icon);
+                if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
+                  if (auto* owner = pin->GetBrowserWindowInterface()) {
+                    sidebar::EditSidebarPin(owner, pin->GetContents(), label,
+                                            url, icon);
+                  }
                 }
               },
               browser_->GetWeakPtr(), tab->GetHandle()),
           base::BindOnce(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle) {
-                auto* pin = handle.Get();
-                if (browser && pin && pin->IsPinned() &&
-                    pin->GetBrowserWindowInterface() == browser.get()) {
-                  auto* model = browser->GetTabStripModel();
-                  model->SetTabPinned(model->GetIndexOfTab(pin), false);
+                if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
+                  if (auto* owner = pin->GetBrowserWindowInterface()) {
+                    auto* model = owner->GetTabStripModel();
+                    model->SetTabPinned(model->GetIndexOfTab(pin), false);
+                  }
                 }
               },
-              browser_->GetWeakPtr(), tab->GetHandle()))
+              browser_->GetWeakPtr(), tab->GetHandle()),
+          std::move(container_control))
           ->GetWeakPtr();
 }
 

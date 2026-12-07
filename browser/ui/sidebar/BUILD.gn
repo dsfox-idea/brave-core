@@ -116,7 +116,14 @@ source_set("sidebar_impl") {
 
   # Growser-gh61
   if (enable_containers) {
-    deps += [ "//brave/components/containers/content/browser" ]
+    deps += [
+      "//brave/browser/containers",  # Growser-gh15
+      "//brave/components/containers/content/browser",
+      "//brave/components/containers/core/browser",  # Growser-gh15
+      "//brave/components/containers/core/common:features",  # Growser-gh15
+      "//brave/components/containers/core/mojom",  # Growser-gh15
+      "//third_party/blink/public/common",  # Growser-gh15
+    ]
   }
 
   if (enable_brave_wallet) {

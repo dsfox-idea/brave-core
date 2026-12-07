@@ -25,6 +25,8 @@
 #include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/features.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -32,6 +34,9 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/site_instance.h"
+#include "content/public/browser/storage_partition_config.h"
+#include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "net/dns/mock_host_resolver.h"
@@ -297,6 +302,57 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, NewBrowser) {
       tab_strip_model_2->GetWebContentsAt(0)));
   EXPECT_FALSE(shared_pinned_tab_service->IsSharedContents(
       tab_strip_model_2->GetWebContentsAt(0)));
+}
+
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       SameUrlPinsInDifferentPartitionsRemainDistinct) {
+  auto* model_a = browser()->tab_strip_model();
+  const GURL url = https_server()->GetURL("a.com", "/");
+  auto* contents_a = model_a->GetActiveWebContents();
+  ASSERT_TRUE(content::NavigateToURL(contents_a, url));
+  model_a->SetTabPinned(0, true);
+
+  auto* other_browser = CreateNewBrowser();
+  auto* model_b = other_browser->GetTabStripModel();
+  ASSERT_TRUE(base::test::RunUntil([&] { return model_b->IsTabPinned(0); }));
+
+  auto* profile = other_browser->GetProfile();
+  auto config = content::StoragePartitionConfig::Create(
+      profile, "shared-pinned-tab-test", "partition-b", /*in_memory=*/true);
+  auto site = content::SiteInstance::CreateForFixedStoragePartition(
+      profile, url, config);
+  auto contents = content::WebContents::Create({profile, site});
+  auto* contents_b = contents.get();
+  model_b->InsertWebContentsAt(model_b->count(), std::move(contents),
+                               ADD_ACTIVE);
+  ASSERT_TRUE(content::NavigateToURL(contents_b, url));
+  contents = model_b->DetachWebContentsAtForInsertion(
+      model_b->GetIndexOfWebContents(contents_b));
+  model_b->InsertWebContentsAt(0, std::move(contents),
+                               ADD_PINNED | ADD_FORCE_INDEX);
+
+  auto* service = GetForBrowser(browser());
+  ASSERT_TRUE(service);
+  EXPECT_TRUE(service->IsSharedContents(contents_b));
+  EXPECT_FALSE(service->IsDummyContents(contents_b));
+  EXPECT_EQ(2, model_a->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(2, model_b->IndexOfFirstNonPinnedTab());
+
+  PinnedTabCodec::WritePinnedTabs(profile);
+  const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(2u, saved.size());
+  EXPECT_EQ(url, saved.front().url);
+  EXPECT_EQ(url, saved.back().url);
+
+  auto replacement = content::WebContents::Create({profile, site});
+  auto* fresh = replacement.get();
+  model_b->DiscardWebContents(contents_b, std::move(replacement)).reset();
+
+  EXPECT_TRUE(service->IsSharedContents(fresh));
+  auto* placeholder =
+      model_a->GetWebContentsAt(model_b->GetIndexOfWebContents(fresh));
+  EXPECT_TRUE(service->IsDummyContents(placeholder));
+  EXPECT_EQ(fresh, brave_tabs::ResolveSharedPinnedTab(placeholder));
 }
 
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, SynchronizeURL) {

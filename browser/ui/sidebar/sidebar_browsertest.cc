@@ -8,6 +8,7 @@
 #include <atomic>
 #include <optional>
 #include <string_view>
+#include <variant>  // Growser-gh15
 
 #include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
@@ -26,6 +27,7 @@
 #include "base/test/run_until.h"
 #include "base/files/file_util.h"
 #include "base/test/scoped_feature_list.h"
+#include "base/test/test_future.h"  // Growser-gh15
 #include "base/test/test_timeouts.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
@@ -62,6 +64,7 @@
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
+#include "brave/components/containers/core/browser/containers_settings_handler.h"  // Growser-gh15
 #include "brave/components/containers/core/browser/containers_test_utils.h"
 #include "brave/components/containers/core/common/features.h"
 #include "brave/components/containers/core/mojom/containers.mojom.h"
@@ -130,6 +133,7 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
@@ -141,6 +145,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/ui_base_features.h"
@@ -166,6 +171,7 @@
 #include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
+#include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
 #include "ui/views/test/views_test_utils.h"
 #include "ui/views/view_utils.h"
 #include "ui/gfx/codec/png_codec.h"
@@ -4301,6 +4307,214 @@ class SidebarPinnedTabsContainerBrowserTest
  private:
   base::test::ScopedFeatureList feature_list_;
 };
+
+namespace {
+
+// Growser-gh15: create the named Container through Brave's settings handler.
+std::string AddPinTestContainer(Profile *profile) {
+  constexpr std::string_view kName = "Pin test account";
+  containers::ContainersSettingsHandler settings(profile->GetPrefs());
+  base::test::TestFuture<
+      std::optional<containers::mojom::ContainerOperationError>>
+      result;
+  settings.AddContainer(containers::MakeContainer("", std::string(kName)),
+                        result.GetCallback());
+  EXPECT_EQ(std::nullopt, result.Get());
+
+  base::test::TestFuture<std::vector<containers::mojom::ContainerPtr>> list;
+  settings.GetContainers(list.GetCallback());
+  const auto &containers = list.Get();
+  const auto entry =
+      std::ranges::find(containers, kName, &containers::mojom::Container::name);
+  return entry == containers.end() ? std::string() : (*entry)->id;
+}
+
+bool PinHasLoaded(tabs::TabHandle handle, const content::WebContents *previous,
+                  const GURL &url) {
+  const auto *tab = handle.Get();
+  if (!tab) {
+    return false;
+  }
+  auto *contents = tab->GetContents();
+  return contents != previous && !contents->IsLoading() &&
+         contents->GetPrimaryMainFrame()->GetLastCommittedURL() == url;
+}
+
+} // namespace
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       SelectsExistingContainerAndReloadsSidebarPin) {
+  auto *profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int index = tab_model()->GetIndexOfTab(handle.Get());
+  const int count = tab_model()->count();
+  ASSERT_LT(index, HostedBySidebar());
+  auto *initial = handle.Get()->GetContents();
+  ASSERT_TRUE(content::ExecJs(initial, "document.cookie = 'session=default'"));
+
+  auto select = [&](bool use_container) {
+    auto *previous = handle.Get()->GetContents();
+    auto *editor = OpenPinEditorForEntry(index);
+    if (!editor) {
+      return false;
+    }
+    auto *selector = views::AsViewClass<views::Combobox>(
+        editor->GetContentsView()->GetViewByID(
+            SidebarEditPinBubble::kContainerSelectorId));
+    if (!selector) {
+      return false;
+    }
+    const auto *model = selector->GetModel();
+    size_t index_of_container = 1;
+    while (index_of_container < model->GetItemCount() &&
+           model->GetItemAt(index_of_container) != u"Pin test account") {
+      ++index_of_container;
+    }
+    if (index_of_container == model->GetItemCount()) {
+      return false;
+    }
+    EXPECT_EQ(use_container ? 0u : index_of_container,
+              selector->GetSelectedIndex());
+    const auto editor_ref = editor->GetWeakPtr();
+    selector->MenuSelectionAt(use_container ? index_of_container : 0);
+    if (editor_ref) {
+      editor_ref->CloseNow();
+    }
+    return base::test::RunUntil(
+        [&] { return PinHasLoaded(handle, previous, home); });
+  };
+
+  ASSERT_TRUE(select(true));
+  auto *isolated = handle.Get()->GetContents();
+  EXPECT_EQ(index, tab_model()->GetIndexOfTab(handle.Get()));
+  EXPECT_EQ(count, tab_model()->count());
+  ASSERT_TRUE(handle.Get()->IsPinned());
+  EXPECT_EQ("", content::EvalJs(isolated, "document.cookie"));
+  ASSERT_TRUE(content::ExecJs(isolated, "document.cookie = 'session=account'"));
+  const auto selection = GetPinnedTabContainerSelection(browser(), isolated);
+  ASSERT_TRUE(selection);
+  EXPECT_EQ(container_id, selection->selected_id);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    return std::ranges::any_of(saved, [&](const auto &pin) {
+      const auto *id = std::get_if<containers::ContainerId>(&pin.container);
+      return pin.url == home && pin.is_sidebar_pinned && id &&
+             id->value() == container_id;
+    });
+  }));
+
+  content::WebContentsAddedObserver child_observer;
+  ASSERT_TRUE(content::ExecJs(
+      isolated,
+      content::JsReplace("const link = document.createElement('a');"
+                         "link.href = $1; link.target = '_blank';"
+                         "link.rel = 'noopener'; document.body.append(link);"
+                         "link.click();",
+                         embedded_test_server()->GetURL("/title2.html"))));
+  auto *child = child_observer.GetWebContents();
+  ASSERT_TRUE(child);
+  ASSERT_TRUE(content::WaitForLoadStop(child));
+  EXPECT_EQ("session=account", content::EvalJs(child, "document.cookie"));
+
+  ASSERT_TRUE(select(false));
+  auto *ordinary = handle.Get()->GetContents();
+  EXPECT_EQ("session=default", content::EvalJs(ordinary, "document.cookie"));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    return std::ranges::any_of(saved, [&](const auto &pin) {
+      return pin.url == home && pin.is_sidebar_pinned &&
+             std::holds_alternative<std::monostate>(pin.container);
+    });
+  }));
+
+  ASSERT_TRUE(select(true));
+  EXPECT_EQ("session=account",
+            content::EvalJs(handle.Get()->GetContents(), "document.cookie"));
+}
+
+// Growser-gh15
+class SidebarPinContainerStartupBrowserTest : public SidebarBrowserTest {
+public:
+  SidebarPinContainerStartupBrowserTest() {
+    set_open_about_blank_on_browser_launch(false);
+  }
+
+private:
+  base::test::ScopedFeatureList feature_list_{
+      containers::features::kContainers};
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
+                       PRE_RestoresSelectedContainer) {
+  auto *profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(SessionStartupPref::DEFAULT));
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), home));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto *original = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), original, container_id));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return PinHasLoaded(handle, original, home); }));
+  ASSERT_TRUE(content::ExecJs(
+      handle.Get()->GetContents(),
+      "document.cookie = 'session=account; Max-Age=3600; Path=/'"));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    if (saved.size() != 1 || saved.front().url != home) {
+      return false;
+    }
+    const auto *id =
+        std::get_if<containers::ContainerId>(&saved.front().container);
+    return id && id->value() == container_id;
+  }));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
+                       RestoresSelectedContainer) {
+  const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
+  ASSERT_EQ(1u, saved.size());
+  const auto *id =
+      std::get_if<containers::ContainerId>(&saved.front().container);
+  ASSERT_TRUE(id);
+  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  auto *pin = tab_model()->GetWebContentsAt(0);
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(saved.front().url, *GetPinnedTabHomeURL(pin));
+  const auto selection = GetPinnedTabContainerSelection(browser(), pin);
+  ASSERT_TRUE(selection);
+  EXPECT_EQ(id->value(), selection->selected_id);
+
+  // Cookies are scoped to the host. The server in this run may use a new port.
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  content::TestNavigationObserver reopen(pin);
+  EditSidebarPin(browser(), pin, u"", home, {});
+  tab_model()->ActivateTabAt(0);
+  reopen.Wait();
+  ASSERT_TRUE(reopen.last_navigation_succeeded());
+  EXPECT_EQ(home, reopen.last_navigation_url());
+  EXPECT_EQ("session=account", content::EvalJs(pin, "document.cookie"));
+}
 
 // A pinned tab in a container wears the container's accent in the sidebar, and
 // wears the tab strip's answer rather than one worked out again here: the test
