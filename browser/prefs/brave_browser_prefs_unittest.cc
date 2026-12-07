@@ -13,7 +13,9 @@
 #include "chrome/common/pref_names.h"
 #include "components/bookmarks/common/bookmark_bar_visibility_state.h"
 #include "components/bookmarks/common/bookmark_pref_names.h"
+#include "components/performance_manager/public/user_tuning/prefs.h"  // Growser-gh17
 #include "components/prefs/pref_service.h"
+#include "components/prefs/testing_pref_service.h"  // Growser-gh17
 #include "components/sync_preferences/testing_pref_service_syncable.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -140,6 +142,25 @@ TEST_F(BraveBrowserPrefsTest, MRUCycling_Disabled_Migrates) {
 
   EXPECT_FALSE(prefs_.GetBoolean(prefs::kCtrlTabMru));
   EXPECT_TRUE(prefs_.FindPreference(kMRUCyclingEnabled)->IsDefaultValue());
+}
+
+// Growser-gh17: Memory Saver is on in Balanced mode until the user chooses,
+// and a choice the user saved is kept.
+TEST_F(BraveBrowserPrefsTest, MemorySaver_EnabledAndBalancedByDefault) {
+  namespace user_tuning = performance_manager::user_tuning::prefs;
+  TestingPrefServiceSimple local_state;
+  RegisterLocalState(local_state.registry());
+
+  EXPECT_EQ(user_tuning::MemorySaverModeState::kEnabled,
+            user_tuning::GetCurrentMemorySaverModeState(&local_state));
+  EXPECT_EQ(user_tuning::MemorySaverModeAggressiveness::kMedium,
+            user_tuning::GetCurrentMemorySaverMode(&local_state));
+
+  local_state.SetInteger(
+      user_tuning::kMemorySaverModeState,
+      static_cast<int>(user_tuning::MemorySaverModeState::kDisabled));
+  EXPECT_EQ(user_tuning::MemorySaverModeState::kDisabled,
+            user_tuning::GetCurrentMemorySaverModeState(&local_state));
 }
 
 }  // namespace

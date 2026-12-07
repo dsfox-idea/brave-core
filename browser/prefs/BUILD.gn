@@ -22,7 +22,9 @@ source_set("unit_tests") {
     "//chrome/browser/ui/toolbar",
     "//chrome/common",
     "//chrome/test:test_support",
+    "//components/performance_manager",  # Growser-gh17
     "//components/prefs",
+    "//components/prefs:test_support",  # Growser-gh17
     "//components/sync_preferences:test_support",
     "//content/test:test_support",
     "//testing/gtest",

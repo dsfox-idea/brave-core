@@ -327,6 +327,7 @@ brave_chrome_browser_deps = [
   "//components/ntp_tiles:pref_names",
   "//components/omnibox/browser",
   "//components/password_manager/core/common",
+  "//components/performance_manager",  # Growser-gh17
   "//components/permissions",
   "//components/policy/core/common:common_constants",
   "//components/pref_registry",
