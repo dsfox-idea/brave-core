@@ -72,9 +72,8 @@
   <template is="dom-if" if="[[!isPrefManaged_(
       webDiscoveryEnabledPref_)]]" restamp>
 <!-- <if expr="enable_web_discovery"> -->
-<!-- Guarded at preprocess time like requestOTR on the privacy page: the
-     provider registers these $i18n keys only with the flag on, and a
-     missing key is a renderer CHECK when the resource is served. -->
+<!-- Growser-gh67: the string provider registers these labels only when
+     Web Discovery is enabled at build time. -->
     <settings-toggle-button id="webDiscoveryEnabledExtension"
         class="cr-row"
         pref-key="brave.web_discovery_enabled"

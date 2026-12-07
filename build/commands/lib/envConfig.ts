@@ -326,6 +326,17 @@ export default class EnvConfig {
    * Creates a placeholder .env file if none exists.
    */
   static #loadDotenvConfig(configDir: string): NodeJS.Dict<string> {
+    // Growser-gh73: growser.env, tracked, holds the product's public build
+    // settings. The local .env is read on top of it, so a fresh checkout
+    // builds Growser and a machine's .env only adds its secrets and overrides.
+    const productEnvPath = path.join(configDir, 'growser.env')
+    const productConfig = fs.existsSync(productEnvPath)
+      ? EnvConfig.#parseEnvFileWithIncludes(productEnvPath)
+      : {}
+    return { ...productConfig, ...EnvConfig.#loadLocalDotenvConfig(configDir) }
+  }
+
+  static #loadLocalDotenvConfig(configDir: string): NodeJS.Dict<string> {
     let dotenvConfig: NodeJS.Dict<string> = {}
     // Parse {configDir}/.env with all included env files.
     const dotenvConfigPath = path.join(configDir, '.env')
