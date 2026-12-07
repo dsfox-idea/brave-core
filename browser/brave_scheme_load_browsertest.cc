@@ -301,7 +301,9 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, MAYBE_CrashURLTest) {
 }
 
 IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, SettingsPageLoads) {
-  // Growser: A committed Settings URL is insufficient if its templates crash.
+  // Growser-gh67: a committed Settings URL is not enough if its templates
+  // crash. With enable_request_otr or enable_web_discovery on, a template
+  // token inside an HTML comment was expanded and the renderer CHECKed.
   ASSERT_TRUE(
       ui_test_utils::NavigateToURL(browser(), GURL("growser://settings/")));
   EXPECT_EQ(true, content::EvalJs(active_contents(), R"(
