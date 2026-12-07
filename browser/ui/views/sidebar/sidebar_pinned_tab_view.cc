@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 
+#include <algorithm>
 #include <memory>
 #include <utility>
 
@@ -31,9 +32,10 @@
 
 namespace {
 
-// Match the rounded outline of the native tab strip accent.
+// Leave room between the favicon and its one-DIP Container outline.
+constexpr int kOutlineIconPadding = 2;
 constexpr float kOutlineStrokeWidth = 1.0f;
-constexpr float kOutlineCornerRadius = 8.0f;
+constexpr float kOutlineCornerRadius = 5.0f;
 
 }  // namespace
 
@@ -123,8 +125,19 @@ views::View* SidebarPinnedTabView::GetAccentOverlayForTesting() {
 void SidebarPinnedTabView::Layout(PassKey key) {
   LayoutSuperclass<SidebarItemView>(this);
 
-  // Over the favicon, inside the button's own margins.
-  accent_overlay_->SetBoundsRect(GetContentsBounds());
+  // Growser-gh15: follow the favicon's position, independent of the tile size.
+  const gfx::Rect& icon = image_container_view()->bounds();
+  if (icon.IsEmpty()) {
+    accent_overlay_->SetBoundsRect({});
+    return;
+  }
+  const int side = std::min({std::max(icon.width(), icon.height()) +
+                                 2 * kOutlineIconPadding,
+                             width(), height()});
+  const gfx::Point center = icon.CenterPoint();
+  gfx::Rect outline(center.x() - side / 2, center.y() - side / 2, side, side);
+  outline.AdjustToFit(GetLocalBounds());
+  accent_overlay_->SetBoundsRect(outline);
 }
 
 // Growser-165: everything below only forwards. The block decides what the

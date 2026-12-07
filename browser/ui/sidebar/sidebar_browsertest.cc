@@ -173,6 +173,7 @@
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
+#include "ui/views/controls/image_view.h"
 #include "ui/views/test/views_test_utils.h"
 #include "ui/views/view_utils.h"
 #include "ui/gfx/codec/png_codec.h"
@@ -4575,8 +4576,17 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     views::View* overlay = entry->GetAccentOverlayForTesting();
     ASSERT_TRUE(overlay);
     EXPECT_TRUE(entry->IsAccentOnItsOwnLayer());
-    EXPECT_EQ(entry->GetContentsBounds().size(), overlay->size())
-        << "the accent overlay does not cover the button";
+    const auto favicon = std::ranges::find_if(
+        entry->children(), [](const views::View* child) {
+          return views::IsViewClass<views::ImageView>(child);
+        });
+    ASSERT_NE(entry->children().end(), favicon);
+    const gfx::Rect favicon_bounds = (*favicon)->bounds();
+    EXPECT_EQ(favicon_bounds.CenterPoint(), overlay->bounds().CenterPoint());
+    EXPECT_EQ(overlay->width(), overlay->height());
+    auto padded_favicon = favicon_bounds;
+    padded_favicon.Outset(2);
+    EXPECT_EQ(padded_favicon, overlay->bounds());
 
     SkBitmap bitmap;
     const gfx::Size size = overlay->size();
@@ -4613,16 +4623,22 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
     EXPECT_GT(accent_pixels, 0) << "the accent never reached the pixels";
 
-    // At 1x scale a straight column intersects one pixel at each edge.
+    // At 1x scale each center line intersects one pixel at each edge.
     int center_column_pixels = 0;
-    for (int y = 0; y < size.height(); ++y) {
-      if (SkColorGetA(bitmap.getColor(size.width() / 2, y)) != 0) {
+    int center_row_pixels = 0;
+    const int center = size.width() / 2;
+    for (int i = 0; i < size.width(); ++i) {
+      if (SkColorGetA(bitmap.getColor(center, i)) != 0) {
         ++center_column_pixels;
+      }
+      if (SkColorGetA(bitmap.getColor(i, center)) != 0) {
+        ++center_row_pixels;
       }
     }
     EXPECT_EQ(2, center_column_pixels);
-    // The old Container badge was centered eight DIPs from the lower left.
-    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(8, size.height() - 8));
+    EXPECT_EQ(2, center_row_pixels);
+    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(0, 0));
+    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(center, center));
   }
 
   // A tab in no container is drawn plain - the entries the fixture pinned.
