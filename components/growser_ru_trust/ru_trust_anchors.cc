@@ -61,6 +61,11 @@ base::ListValue GetTrustAnchorsPrefDefault(
 
   base::DictValue constraints;
   constraints.Set("permitted_dns_names", std::move(permitted_dns_names));
+  // brave-core#70: with no IP subtree present, name constraints permit every
+  // IP address SAN. These two host ranges hold no routable address, so the
+  // IP type is constrained and no IP address is permitted.
+  constraints.Set("permitted_cidrs",
+                  base::ListValue().Append("0.0.0.0/32").Append("::/128"));
 
   base::DictValue anchor;
   anchor.Set("certificate", kRussianTrustedRootCaBase64);
