@@ -408,6 +408,11 @@ bool SetPinnedTabContainer(BrowserWindowInterface* browser,
   if (containers::GetContainerIdForWebContents(contents) == container_id) {
     return true;
   }
+  // Growser-gh15: replacing WebContents bypasses the standard close flow.
+  // Leave pages that request a beforeunload dialog intact.
+  if (contents->NeedToFireBeforeUnload()) {
+    return false;
+  }
   auto* owner = tab->GetBrowserWindowInterface();
   auto* profile = owner->GetProfile();
   std::optional<content::StoragePartitionConfig> partition;
@@ -419,10 +424,10 @@ bool SetPinnedTabContainer(BrowserWindowInterface* browser,
     }
   }
 
-  const auto& visible = contents->GetVisibleURL();
+  const auto& committed = contents->GetLastCommittedURL();
   auto* data = SidebarPinnedTabData::FromWebContents(contents);
-  const GURL url = !contents->WasDiscarded() && visible.SchemeIsHTTPOrHTTPS()
-                       ? visible
+  const GURL url = !contents->WasDiscarded() && committed.SchemeIsHTTPOrHTTPS()
+                       ? committed
                        : data->url;
   content::WebContents::CreateParams params(profile);
   params.initially_hidden =
@@ -541,6 +546,11 @@ void OnPinnedTabMoved(tabs::TabInterface* tab) {
 
 void CopyPinnedTabHomeURL(content::WebContents* old_contents,
                           content::WebContents* new_contents) {
+  // Growser-gh15: moving a shared pin can replace a placeholder with the live
+  // contents. Keep the live pin's saved metadata in that case.
+  if (SidebarPinnedTabData::FromWebContents(new_contents)) {
+    return;
+  }
   if (const auto* old = SidebarPinnedTabData::FromWebContents(old_contents)) {
     SetPinnedTabHomeURL(new_contents, old->url);
     auto* data = SidebarPinnedTabData::FromWebContents(new_contents);

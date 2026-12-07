@@ -172,6 +172,12 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
       &SidebarPinnedTabsView::ShowNewPinBubble, base::Unretained(this)));
 
   browser_->GetTabStripModel()->AddObserver(this);
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  if (auto* service =
+          ContainersServiceFactory::GetForProfile(browser_->GetProfile())) {
+    containers_observation_.Observe(service);
+  }
+#endif
   RebuildEntries();
 }
 
@@ -289,6 +295,17 @@ void SidebarPinnedTabsView::OnThemeChanged() {
   }
 }
 
+#if BUILDFLAG(ENABLE_CONTAINERS)
+void SidebarPinnedTabsView::OnContainersListChanged() {
+  if (IsWindowClosing()) {
+    return;
+  }
+  for (size_t i = 0; i < entries_.size(); ++i) {
+    UpdateEntry(i);
+  }
+}
+#endif
+
 void SidebarPinnedTabsView::OnTabStripModelChanged(
     TabStripModel* tab_strip_model,
     const TabStripModelChange& change,
@@ -388,12 +405,16 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
   auto* model = browser_->GetTabStripModel();
   const int index = static_cast<int>(entry_index);
-  content::WebContents* contents = model->GetWebContentsAt(index);
+  auto* window_contents = model->GetWebContentsAt(index);
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(window_contents);
   if (!contents) {
     return;
   }
 
-  sidebar::RememberPinnedTabHomeURL(browser_, contents);
+  // Only the owning window writes the pin's metadata to its session.
+  if (contents == window_contents) {
+    sidebar::RememberPinnedTabHomeURL(browser_, contents);
+  }
   SidebarPinnedTabView* entry = entries_[entry_index];
 
   const auto* label = sidebar::GetPinnedTabLabel(contents);
@@ -429,8 +450,7 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
   // state. Shared pins use the live tab's Container in all windows.
   if (auto* service =
           ContainersServiceFactory::GetForProfile(browser_->GetProfile())) {
-    const std::string id = containers::GetContainerIdForWebContents(
-        brave_tabs::ResolveSharedPinnedTab(contents));
+    const std::string id = containers::GetContainerIdForWebContents(contents);
     if (!id.empty()) {
       const auto container = service->GetRuntimeContainerById(id);
       border_color = container ? container->background_color
@@ -442,8 +462,8 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 }
 
 gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
-  auto* model = browser_->GetTabStripModel();
-  auto* contents = model->GetWebContentsAt(index);
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(
+      browser_->GetTabStripModel()->GetWebContentsAt(index));
   if (!contents) {
     return {};
   }
@@ -459,7 +479,7 @@ gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
 
   // Read the tab model instead of the tab strip view, whose favicon update can
   // arrive after the sidebar model notification.
-  if (auto* tab = model->GetTabAtIndex(index)) {
+  if (auto* tab = tabs::TabInterface::MaybeGetFromContents(contents)) {
     const auto favicon = tabs::TabData::FromTabInterface(tab).favicon;
     // The tab strip represents its generic globe with an image generator.
     if (!favicon.IsEmpty() && !favicon.IsImageGenerator()) {
@@ -511,7 +531,8 @@ void SidebarPinnedTabsView::OnLocalFavicon(
     auto* model = browser_->GetTabStripModel();
     for (int i = 0; i < hosted_count_ && i < model->IndexOfFirstNonPinnedTab();
          ++i) {
-      auto* contents = model->GetWebContentsAt(i);
+      auto* contents =
+          brave_tabs::ResolveSharedPinnedTab(model->GetWebContentsAt(i));
       const auto* home = sidebar::GetPinnedTabHomeURL(contents);
       if (home && home->host() == domain &&
           sidebar::GetPinnedTabCustomIcon(contents).isNull() &&

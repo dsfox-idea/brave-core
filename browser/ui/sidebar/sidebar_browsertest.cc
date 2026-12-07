@@ -4479,6 +4479,39 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
 // Growser-gh15
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       KeepsPinWhenPageRequestsBeforeUnload) {
+  auto* profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto* original = handle.Get()->GetContents();
+  ASSERT_TRUE(content::ExecJs(original, R"(
+    window.onbeforeunload = (event) => {
+      event.preventDefault();
+      event.returnValue = 'unsaved';
+    };
+  )"));
+  EXPECT_TRUE(base::test::RunUntil(
+      [&] { return original->NeedToFireBeforeUnload(); }));
+  EXPECT_FALSE(SetPinnedTabContainer(browser(), original, container_id));
+  auto* current = handle.Get()->GetContents();
+  EXPECT_EQ(original, current);
+  EXPECT_TRUE(content::ExecJs(current, "window.onbeforeunload = null;"));
+  const auto selection = GetPinnedTabContainerSelection(browser(), current);
+  ASSERT_TRUE(selection);
+  EXPECT_TRUE(selection->selected_id.empty());
+}
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
                        PartitionChipColorUpdatesWhenReassigningPin) {
   auto* profile = browser()->GetProfile();
   containers::SetContainersEnabled(true, profile->GetPrefs());
@@ -4727,6 +4760,18 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   ASSERT_TRUE(plain);
   EXPECT_FALSE(plain->container_border_color().has_value());
   EXPECT_FALSE(plain->GetAccentOverlayForTesting()->GetVisible());
+
+  // Editing a Container in Settings updates its pinned tab without switching
+  // tabs or reloading the page.
+  containers::ContainersSettingsHandler settings(
+      browser()->GetProfile()->GetPrefs());
+  base::test::TestFuture<
+      std::optional<containers::mojom::ContainerOperationError>> update_result;
+  container->background_color = SK_ColorRED;
+  settings.UpdateContainer(std::move(container), update_result.GetCallback());
+  ASSERT_EQ(std::nullopt, update_result.Get());
+  EXPECT_EQ(SK_ColorRED, entry->container_border_color());
+  EXPECT_EQ(contents, tab_model()->GetWebContentsAt(index));
 }
 
 
