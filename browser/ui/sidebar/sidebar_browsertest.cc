@@ -64,7 +64,6 @@
 #include "brave/browser/ui/views/sidebar/sidebar_items_scroll_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
-#include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/containers/core/browser/containers_settings_handler.h"  // Growser-gh15
 #include "brave/components/containers/core/browser/containers_test_utils.h"
 #include "brave/components/containers/core/common/features.h"
@@ -4535,11 +4534,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
                        EntryWearsContainerAccent) {
   containers::SetContainersEnabled(true, browser()->GetProfile()->GetPrefs());
 
-  auto container = containers::mojom::Container::New();
-  container->id = "growser-148-test";
-  container->name = "Test";
-  container->icon = containers::mojom::Icon::kWork;
-  container->background_color = SK_ColorBLUE;
+  const std::string container_id = AddPinTestContainer(browser()->GetProfile());
+  ASSERT_FALSE(container_id.empty());
+  auto container = containers::MakeContainer(container_id, "Pin test account");
+  const SkColor expected_color = container->background_color;
   // A real URL, not about:blank: the container is carried by the storage
   // partition the tab is created with, and about:blank does not get one.
   ASSERT_TRUE(embedded_test_server()->Start());
@@ -4556,17 +4554,20 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   SetShowPinnedTabs(true);
   ASSERT_GT(HostedBySidebar(), index);
 
-  auto* tab_strip = views::AsViewClass<BraveTabStrip>(
-      browser_view()->horizontal_tab_strip_for_testing());
-  Tab* tab = tab_strip->tab_at(index);
-  ASSERT_TRUE(tab_strip->ShouldPaintTabAccent(tab))
-      << "the tab strip does not think this tab is in a container";
-
   auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
   ASSERT_TRUE(entry);
-  const auto expected = tab_strip->GetTabAccentColors(tab);
-  ASSERT_TRUE(expected.has_value());
-  EXPECT_EQ(expected->border_color, entry->container_border_color());
+  ASSERT_TRUE(entry->container_border_color());
+  EXPECT_NE(SK_AlphaTRANSPARENT, SkColorGetA(*entry->container_border_color()));
+
+  // The border identifies the Container even while looking at a different tab.
+  const int ordinary_index = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_LT(ordinary_index, tab_model()->count());
+  tab_model()->ActivateTabAt(ordinary_index);
+  RunLayout();
+  entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
+  ASSERT_TRUE(entry);
+  EXPECT_FALSE(entry->is_active_tab());
+  EXPECT_EQ(expected_color, entry->container_border_color());
 
   // Painted, not just stored - but the accent lives on its own layer (it has
   // to, to sit above the ink drop), and a layer is absent from any capture of
@@ -4603,7 +4604,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     for (int x = 0; x < size.width(); x++) {
       for (int y = 0; y < size.height(); y++) {
         const SkColor color = bitmap.getColor(x, y);
-        if (color == expected->border_color) {
+        if (color == expected_color) {
           accent_pixels++;
         }
       }

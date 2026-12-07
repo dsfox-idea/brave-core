@@ -24,6 +24,7 @@
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
+#include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
@@ -72,6 +73,14 @@
 #include "url/url_constants.h"
 #include "ui/views/view_utils.h"
 #include "ui/views/widget/widget.h"
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+#include "brave/browser/containers/containers_service_factory.h"
+#include "brave/components/containers/content/browser/storage_partition_utils.h"
+#include "brave/components/containers/core/browser/containers_service.h"
+#include "brave/components/containers/core/browser/unknown_container.h"
+#include "brave/components/containers/core/mojom/containers.mojom.h"
+#endif
 
 namespace {
 
@@ -394,9 +403,6 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
   }
   entry->SetAccessibleName(title);
 
-  auto* tab_strip = GetBraveTabStrip();
-  Tab* tab = GetTabForEntry(entry_index);
-
   gfx::ImageSkia icon = sidebar::GetPinnedTabCustomIcon(contents);
   if (icon.isNull()) {
     icon = GetPageIcon(index);
@@ -417,13 +423,21 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
   entry->SetActiveTab(model->active_index() == index);
 
-  // Use the same Container outline color as the native tab strip.
   std::optional<SkColor> border_color;
-  if (tab_strip && tab && tab_strip->ShouldPaintTabAccent(tab)) {
-    if (const auto colors = tab_strip->GetTabAccentColors(tab)) {
-      border_color = colors->border_color;
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  // Growser-gh15: the sidebar outline identifies the Container in every tab
+  // state. Shared pins use the live tab's Container in all windows.
+  if (auto* service =
+          ContainersServiceFactory::GetForProfile(browser_->GetProfile())) {
+    const std::string id = containers::GetContainerIdForWebContents(
+        brave_tabs::ResolveSharedPinnedTab(contents));
+    if (!id.empty()) {
+      const auto container = service->GetRuntimeContainerById(id);
+      border_color = container ? container->background_color
+                               : containers::kUnknownContainerBackgroundColor;
     }
   }
+#endif
   entry->SetContainerBorderColor(border_color);
 }
 
