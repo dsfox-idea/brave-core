@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
-index 34162965240381385a1dd90225c9765e28fdadc9..2c74b22f19b811610d6998d1e573bedc8093301b 100644
+index 34162965240381385a1dd90225c9765e28fdadc9..83f1d7832342bcb267514a0a8c59fc19579ca8fd 100644
 --- a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 +++ b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 @@ -272,6 +272,8 @@ void TabLifecycleUnitSource::TabLifecycleUnit::FinishDiscard(
