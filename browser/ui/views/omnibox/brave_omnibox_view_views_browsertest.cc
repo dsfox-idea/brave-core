@@ -6,6 +6,7 @@
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
 #include <memory>
+#include <string_view>
 
 #include "base/strings/utf_string_conversions.h"
 #include "base/test/run_until.h"
@@ -70,6 +71,8 @@ class BraveOmniboxViewViewsTest : public InProcessBrowserTest {
  public:
   void SetUpOnMainThread() override {
     InProcessBrowserTest::SetUpOnMainThread();
+    host_resolver()->AddRule("www.example.com", "127.0.0.1");
+    host_resolver()->AddRule("www.com", "127.0.0.1");
     // Use an isolated test clipboard instead of the real OS clipboard so
     // these tests aren't flaky due to contention on the system pasteboard
     // shared across CI processes.
@@ -161,14 +164,15 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   view->GetFocusManager()->ClearFocus();
 
   content::TitleWatcher watcher(contents, u"Updated page title");
-  ASSERT_TRUE(content::ExecJs(contents,
-                              "document.title = 'Updated page title'"));
+  ASSERT_TRUE(
+      content::ExecJs(contents, "document.title = 'Updated page title'"));
   EXPECT_EQ(u"Updated page title", watcher.WaitAndGetTitle());
 
   const auto resting = view->GetRestingAddress(/*hovered=*/false);
   ASSERT_TRUE(resting);
-  EXPECT_EQ(base::UTF8ToUTF16(url.host()) + u":" + base::UTF8ToUTF16(url.port()),
-            resting->host);
+  EXPECT_EQ(
+      base::UTF8ToUTF16(url.host()) + u":" + base::UTF8ToUTF16(url.port()),
+      resting->host);
   EXPECT_EQ(u"Updated page title", resting->title);
   const auto native_text = view->GetText();
   EXPECT_FALSE(native_text.contains(resting->title));
@@ -177,7 +181,7 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   EXPECT_EQ(native_text, view->GetText());
 
   view->RequestFocus();
-  ASSERT_TRUE(view->HasFocus());
+  ASSERT_TRUE(base::test::RunUntil([&] { return view->HasFocus(); }));
   EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
 
   view->GetFocusManager()->ClearFocus();
@@ -193,10 +197,34 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   EXPECT_EQ(resting->host, single_word_address->host);
   EXPECT_TRUE(single_word_address->title.empty());
 
+  constexpr std::u16string_view kAddressLikeTitles[] = {
+      u"Sign in to accounts.example.com",
+      u"Open https://example for details",
+      u"/ Account sign-in",
+      u"Open accounts\u3002example\u3002com",
+      u"Check account \u202Edetails",
+  };
+  for (const auto title : kAddressLikeTitles) {
+    SCOPED_TRACE(base::UTF16ToUTF8(title));
+    content::TitleWatcher address_like_title(contents, std::u16string(title));
+    ASSERT_TRUE(content::ExecJs(
+        contents, content::JsReplace("document.title = $1", title)));
+    EXPECT_EQ(title, address_like_title.WaitAndGetTitle());
+    const auto address = view->GetRestingAddress(/*hovered=*/false);
+    ASSERT_TRUE(address);
+    EXPECT_EQ(resting->host, address->host);
+    EXPECT_TRUE(address->title.empty());
+  }
+
+  view->ExecuteCommand(IDC_SHOW_FULL_URLS, /*event_flags=*/0);
+  EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
+  view->ExecuteCommand(IDC_SHOW_FULL_URLS, /*event_flags=*/0);
+  ASSERT_TRUE(view->GetRestingAddress(/*hovered=*/false));
+
   content::TitleWatcher homepage_title(contents, u"Example site home");
-  ASSERT_TRUE(content::ExecJs(
-      contents, "history.replaceState(null, '', '/');"
-                "document.title = 'Example site home';"));
+  ASSERT_TRUE(content::ExecJs(contents,
+                              "history.replaceState(null, '', '/');"
+                              "document.title = 'Example site home';"));
   EXPECT_EQ(u"Example site home", homepage_title.WaitAndGetTitle());
   ASSERT_TRUE(base::test::RunUntil([&] {
     return contents->GetLastCommittedURL() == https_server.GetURL("/");
@@ -209,6 +237,7 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   // A blur must not replace text the user entered but hasn't submitted.
   const std::u16string draft = u"unfinished omnibox input";
   view->RequestFocus();
+  ASSERT_TRUE(base::test::RunUntil([&] { return view->HasFocus(); }));
   view->SetUserText(draft, /*update_popup=*/false);
   view->GetFocusManager()->ClearFocus();
   EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
@@ -220,7 +249,8 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
                        RestingAddressHidesTitleWhileLoading) {
   net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
   net::test_server::ControllableHttpResponse page(&https_server, "/slow-page");
-  net::test_server::ControllableHttpResponse frame(&https_server, "/slow-frame");
+  net::test_server::ControllableHttpResponse frame(&https_server,
+                                                   "/slow-frame");
   ASSERT_TRUE(https_server.Start());
 
   auto* view = static_cast<BraveOmniboxViewViews*>(omnibox_view());
@@ -232,8 +262,9 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   contents->GetController().LoadURLWithParams(
       content::NavigationController::LoadURLParams(url));
   page.WaitForRequest();
-  page.Send(net::HTTP_OK, "text/html",
-            "<title>Slow page title</title><iframe src='/slow-frame'></iframe>");
+  page.Send(
+      net::HTTP_OK, "text/html",
+      "<title>Slow page title</title><iframe src='/slow-frame'></iframe>");
   page.Done();
   frame.WaitForRequest();
   EXPECT_EQ(u"Slow page title", title.WaitAndGetTitle());
@@ -261,8 +292,6 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   cert.dns_names = {"www.example.com", "www.com"};
   https_server.SetSSLConfig(cert);
   https_server.ServeFilesFromSourceDirectory("chrome/test/data");
-  host_resolver()->AddRule("www.example.com", "127.0.0.1");
-  host_resolver()->AddRule("www.com", "127.0.0.1");
   ASSERT_TRUE(https_server.Start());
 
   constexpr struct {

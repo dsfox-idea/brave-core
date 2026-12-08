@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
+#include <algorithm>
 #include <optional>
 #include <string_view>
 #include <utility>
@@ -35,11 +36,13 @@
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
+#include "third_party/icu/source/common/unicode/uchar.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
 #include "ui/gfx/text_elider.h"
@@ -60,6 +63,27 @@ bool HasMultipleWords(std::u16string_view text) {
     }
   }
   return false;
+}
+
+bool CanShowPageTitle(std::u16string_view title) {
+  // Keep URL-like text and explicit direction controls out of the address
+  // field. A period between words or at the end of a sentence is fine.
+  if (title.empty() || u_ispunct(title.front()) || title.contains(u"://") ||
+      std::ranges::any_of(title, [](char16_t ch) {
+        return u_hasBinaryProperty(ch, UCHAR_BIDI_CONTROL);
+      })) {
+    return false;
+  }
+  constexpr std::u16string_view kDomainSeparators = u".\u3002\uFF0E\uFF61";
+  for (size_t dot = title.find_first_of(kDomainSeparators);
+       dot != std::u16string_view::npos;
+       dot = title.find_first_of(kDomainSeparators, dot + 1)) {
+    if (dot > 0 && dot + 1 < title.size() && title[dot - 1] != u' ' &&
+        title[dot + 1] != u' ') {
+      return false;
+    }
+  }
+  return HasMultipleWords(title);
 }
 
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
@@ -123,8 +147,8 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
   if (host.starts_with(kWwwPrefix)) {
     const auto display_url = model->GetURLForDisplay();
     std::u16string_view displayed_host(display_url);
-    for (const auto scheme : {std::u16string_view(u"https://"),
-                              std::u16string_view(u"http://")}) {
+    for (const auto scheme :
+         {std::u16string_view(u"https://"), std::u16string_view(u"http://")}) {
       if (displayed_host.starts_with(scheme)) {
         displayed_host.remove_prefix(scheme.size());
         break;
@@ -139,7 +163,8 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 
   // Show just the domain while loading or on a bare site address. Read the
   // document title directly so a fallback URL never appears as a title.
-  const bool bare_site = url.path() == "/" && !url.has_query() && !url.has_ref();
+  const bool bare_site =
+      url.path() == "/" && !url.has_query() && !url.has_ref();
   const auto* entry = contents->GetController().GetLastCommittedEntry();
   if (contents->IsLoading() || bare_site || !entry) {
     return RestingAddress{std::move(host), {}};
@@ -147,7 +172,7 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 
   auto title = base::CollapseWhitespace(
       entry->GetTitle(), /*trim_sequences_with_line_breaks=*/false);
-  if (!HasMultipleWords(title)) {
+  if (!CanShowPageTitle(title)) {
     return RestingAddress{std::move(host), {}};
   }
   base::i18n::SanitizeUserSuppliedString(&title);
@@ -161,29 +186,61 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
     return;
   }
 
-  auto bounds = GetRenderText()->display_rect();
+  const auto* native_text = GetRenderText();
+  auto bounds = native_text->display_rect();
   const auto& font = GetFontList();
-  const int host_width = gfx::GetStringWidth(address->host, font);
+  const auto alignment = native_text->horizontal_alignment();
+  auto host_text = gfx::RenderText::CreateRenderText();
+  host_text->SetFontList(font);
+  host_text->SetCursorEnabled(false);
+  host_text->SetDirectionalityMode(gfx::DIRECTIONALITY_AS_URL);
+  host_text->SetText(address->host);
+  const int host_width = host_text->GetStringSize().width();
   if (host_width > bounds.width()) {
     // Let the native URL field handle narrow widths and URL elision.
     OmniboxViewViews::OnPaint(canvas);
     return;
   }
 
+  // Replace only the resting paint. Editing, cursor and selection painting
+  // still run through OmniboxViewViews::OnPaint.
   views::View::OnPaint(canvas);
   const auto color = GetTextColor();
-  canvas->DrawStringRectWithFlags(address->host, font, color, bounds,
-                                  gfx::Canvas::TEXT_ALIGN_LEFT);
+  host_text->SetColor(color);
+  host_text->SetHorizontalAlignment(alignment);
+  host_text->SetDisplayRect(bounds);
+  host_text->Draw(canvas);
 
-  // Paint page-supplied text as secondary information in its own run so it
-  // cannot reorder or obscure the trusted host.
+  // Keep the title visually distinct from both the trusted host and the
+  // native URL path, with its own bounds and an italic font.
   const auto* colors = GetColorProvider();
-  if (colors && !address->title.empty() && host_width < bounds.width()) {
-    bounds.Inset(gfx::Insets::TLBR(0, host_width, 0, 0));
-    canvas->DrawStringRectWithFlags(
-        u" / " + address->title, font, colors->GetColor(kColorOmniboxTextDimmed),
-        bounds, gfx::Canvas::TEXT_ALIGN_LEFT);
+  if (!colors || address->title.empty()) {
+    return;
   }
+  constexpr std::u16string_view kTitleSeparator = u" / ";
+  const auto title_color = colors->GetColor(kColorOmniboxTextDimmed);
+  const int separator_width = gfx::GetStringWidth(kTitleSeparator, font);
+  if (color == title_color || bounds.width() - host_width - separator_width <
+                                  gfx::GetStringWidth(u"\u2026", font)) {
+    return;
+  }
+
+  const bool right_aligned = alignment == gfx::ALIGN_RIGHT;
+  auto separator_bounds = bounds;
+  separator_bounds.set_width(separator_width);
+  separator_bounds.set_x(right_aligned
+                             ? bounds.right() - host_width - separator_width
+                             : bounds.x() + host_width);
+  canvas->DrawStringRectWithFlags(
+      kTitleSeparator, font, title_color, separator_bounds,
+      gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_ELLIPSIS);
+  const int fixed_width = host_width + separator_width;
+  bounds.Inset(right_aligned ? gfx::Insets::TLBR(0, 0, 0, fixed_width)
+                             : gfx::Insets::TLBR(0, fixed_width, 0, 0));
+  canvas->DrawStringRectWithFlags(
+      address->title, font.DeriveWithStyle(gfx::Font::ITALIC), title_color,
+      bounds, right_aligned ? gfx::Canvas::TEXT_ALIGN_RIGHT
+                            : gfx::Canvas::TEXT_ALIGN_LEFT);
 }
 
 void BraveOmniboxViewViews::OnMouseEntered(const ui::MouseEvent& event) {
