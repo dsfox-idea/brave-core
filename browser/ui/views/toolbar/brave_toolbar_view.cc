@@ -370,29 +370,6 @@ void BraveToolbarView::Init() {
     CreateWorkspaceButtonIfNeeded();
   }
 
-  // Growser-gh80: Keep this control in the leading navigation group so it
-  // remains reachable after hiding the address bar.
-  omnibox_toggle_ = AddChildViewAt(
-      std::make_unique<ToolbarButton>(base::BindRepeating(
-          [](BraveToolbarView* toolbar) {
-            toolbar->SetOmniboxVisible(
-                !toolbar->location_bar_view_->GetVisible());
-          },
-          base::Unretained(this))),
-      GetIndexOf(back_).value_or(0));
-  omnibox_toggle_->SetVectorIcon(kLeoSearchIcon);
-  omnibox_toggle_->SetFocusBehavior(views::View::FocusBehavior::ALWAYS);
-
-  // The omnibox normally fills the space between the two button groups.
-  hidden_omnibox_spacer_ =
-      AddChildViewAt(std::make_unique<views::View>(),
-                     *GetIndexOf(location_bar_view_));
-  hidden_omnibox_spacer_->SetProperty(
-      views::kFlexBehaviorKey,
-      views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToZero,
-                               views::MaximumFlexSizeRule::kUnbounded));
-  SetOmniboxVisible(true);
-
   bookmark_ =
       AddChildViewAt(std::make_unique<BraveBookmarkButton>(base::BindRepeating(
                          callback, browser_, IDC_BOOKMARK_THIS_TAB)),
@@ -624,33 +601,8 @@ void BraveToolbarView::VisibilityChanged(views::View* starting_from,
   }
 }
 
-// Growser-gh80
-void BraveToolbarView::RevealOmnibox() {
-  if (omnibox_toggle_ && omnibox_toggle_->IsDrawn() &&
-      !location_bar_view_->GetVisible()) {
-    SetOmniboxVisible(true);
-  }
-}
-
-void BraveToolbarView::SetOmniboxVisible(bool visible) {
-  location_bar_view_->SetVisible(visible);
-  hidden_omnibox_spacer_->SetVisible(!visible);
-  const auto label = l10n_util::GetStringUTF16(
-      visible ? IDS_GROWSER_HIDE_ADDRESS_BAR : IDS_GROWSER_SHOW_ADDRESS_BAR);
-  omnibox_toggle_->SetTooltipText(label);
-  omnibox_toggle_->SetAccessibleName(label);
-}
-
-views::View* BraveToolbarView::GetDefaultFocusableChild() {
-  if (omnibox_toggle_ && !location_bar_view_->GetVisible()) {
-    return omnibox_toggle_;
-  }
-  return ToolbarView::GetDefaultFocusableChild();
-}
-
 void BraveToolbarView::Layout(PassKey) {
-  if (!brave_initialized_ || display_mode_ != DisplayMode::kNormal ||
-      !location_bar_view_->GetVisible()) {
+  if (!brave_initialized_ || display_mode_ != DisplayMode::kNormal) {
     LayoutSuperclass<ToolbarView>(this);
     return;
   }

@@ -63,8 +63,6 @@ class BraveToolbarView : public ToolbarView,
   void OnVPNButtonVisibilityChanged();
 #endif
 
-  // Growser-gh80: location and search shortcuts reveal the hidden address bar.
-  void RevealOmnibox();
   void UpdateHorizontalPadding();
 
   void Init() override;
@@ -78,12 +76,9 @@ class BraveToolbarView : public ToolbarView,
   void VisibilityChanged(views::View* starting_from, bool visible) override;
 
  private:
-  FRIEND_TEST_ALL_PREFIXES(BraveToolbarViewTest, OmniboxVisibilityToggle);
   FRIEND_TEST_ALL_PREFIXES(BraveToolbarViewTest, ToolbarCornerRadiusTest);
   FRIEND_TEST_ALL_PREFIXES(BraveToolbarViewTest, ToolbarDividerNotShownTest);
 
-  views::View* GetDefaultFocusableChild() override;  // Growser-gh80
-  void SetOmniboxVisible(bool visible);  // Growser-gh80
   void ResetLocationBarBounds();
   void ResetBookmarkButtonBounds();
   void UpdateBookmarkVisibility();
@@ -161,9 +156,6 @@ class BraveToolbarView : public ToolbarView,
   base::ScopedObservation<ProfileAttributesStorage,
                           ProfileAttributesStorage::Observer>
       profile_observer_{this};
-
-  raw_ptr<ToolbarButton> omnibox_toggle_ = nullptr;  // Growser-gh80
-  raw_ptr<views::View> hidden_omnibox_spacer_ = nullptr;  // Growser-gh80
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_TOOLBAR_BRAVE_TOOLBAR_VIEW_H_

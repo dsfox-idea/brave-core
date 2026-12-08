@@ -31,7 +31,6 @@
 #include "brave/components/skus/common/features.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/grit/brave_generated_resources.h"
-#include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/profiles/profile_attributes_storage.h"
@@ -74,8 +73,6 @@
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/pointer/touch_ui_controller.h"
-#include "ui/views/accessibility/view_accessibility.h"
-#include "ui/views/controls/button/button_controller.h"
 #include "ui/views/view.h"
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
@@ -472,40 +469,6 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest_AIChatDisabled,
 // must collapse to zero width before the location bar is forced below its
 // minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
 // GetMinimumSize() in BraveLocationBarView.
-// Growser-gh80
-IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, OmniboxVisibilityToggle) {
-  auto* toggle = toolbar_view_->omnibox_toggle_.get();
-  auto* location = toolbar_view_->location_bar_view();
-  ASSERT_TRUE(toggle);
-  ASSERT_TRUE(location);
-  const auto back =
-      toolbar_view_->GetIndexOf(toolbar_button_provider_->GetBackButton());
-  ASSERT_TRUE(back);
-  ASSERT_GT(*back, 0u);
-  EXPECT_EQ(*back - 1, toolbar_view_->GetIndexOf(toggle));
-  EXPECT_EQ(views::View::FocusBehavior::ALWAYS, toggle->GetFocusBehavior());
-
-  const auto verify = [&](bool visible, int label_id) {
-    EXPECT_TRUE(toggle->GetVisible());
-    EXPECT_EQ(visible, location->GetVisible());
-    EXPECT_EQ(l10n_util::GetStringUTF16(label_id), toggle->GetTooltipText());
-    EXPECT_EQ(toggle->GetTooltipText(),
-              toggle->GetViewAccessibility().GetCachedName());
-  };
-
-  verify(true, IDS_GROWSER_HIDE_ADDRESS_BAR);
-  toggle->button_controller()->NotifyClick();
-  verify(false, IDS_GROWSER_SHOW_ADDRESS_BAR);
-  toggle->button_controller()->NotifyClick();
-  verify(true, IDS_GROWSER_HIDE_ADDRESS_BAR);
-  for (int command : {IDC_FOCUS_LOCATION, IDC_FOCUS_SEARCH}) {
-    toggle->button_controller()->NotifyClick();
-    ASSERT_FALSE(location->GetVisible());
-    chrome::ExecuteCommand(browser(), command);
-    verify(true, IDS_GROWSER_HIDE_ADDRESS_BAR);
-  }
-}
-
 // Growser-gh81
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   ui::TouchUiController::TouchUiScoperForTesting desktop(false);
