@@ -132,7 +132,11 @@ class SidebarPinnedTabsView : public views::View,
   gfx::ImageSkia GetFallbackFavicon(const GURL& home);
   void OnLocalFavicon(std::string domain,
                       const favicon_base::FaviconImageResult& result);
+  void FetchProxiedFavicon(std::string pin_host,
+                           const std::string& lookup_host,
+                           bool allow_parent_domain);
   void OnFetchedFavicon(std::string domain,
+                        bool allow_parent_domain,
                         const gfx::Image& image,
                         const image_fetcher::RequestMetadata& metadata);
   void ApplyFallbackFavicon(const std::string& domain, const gfx::Image& image);

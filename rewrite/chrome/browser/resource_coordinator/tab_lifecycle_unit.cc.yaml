@@ -10,3 +10,11 @@ substitutions:
         \1
           // Growser-gh61: the home URL must still open in the pin's container.
           sidebar::PreserveSidebarPinStoragePartition(old_contents, create_params);
+  - description: Restore a cached favicon when the tab enters the discarded state.
+    regex:
+      re_pattern: '(if \(is_discarded_\) \{\n)(    SetState\(mojom::LifecycleUnitState::DISCARDED\);)'
+      replace: |-
+        \1    if (GetState() != mojom::LifecycleUnitState::DISCARDED) {
+              RestoreDiscardedTabFavicon(web_contents());
+            }
+        \2

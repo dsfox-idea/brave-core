@@ -4073,12 +4073,12 @@ class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
 
 // Growser-gh61
 IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
-                       FetchesMissingFaviconOncePerPinnedHost) {
+                       RetriesMissingFaviconAtParentDomainOncePerPinnedHost) {
   SetShowPinnedTabs(false);
-  const GURL first_home("https://example.com/mail?private=1");
+  const GURL first_home("https://web.example.com/mail?private=1");
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0), first_home);
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(1),
-                     GURL("https://example.com/calendar"));
+                     GURL("https://web.example.com/calendar"));
   SetPinnedTabHomeURL(tab_model()->GetWebContentsAt(2),
                      GURL("http://localhost/private"));
 
@@ -4090,10 +4090,24 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
           browser()->GetProfile()->GetProfileKey()));
   ASSERT_TRUE(service);
   // Growser-gh61: the pinned host goes to our faviconV2 proxy, not to Google.
+  // Growser-gh29: a miss for the host is retried once at its parent domain.
+  const GURL primary_url =
+      brave::GetProxiedFaviconURL(GURL("https://web.example.com/"));
   const GURL fallback_url =
       brave::GetProxiedFaviconURL(GURL("https://example.com/"));
+  ASSERT_TRUE(primary_url.is_valid());
   ASSERT_TRUE(fallback_url.is_valid());
+  EXPECT_FALSE(primary_url.DomainIs("google.com"));
   EXPECT_FALSE(fallback_url.DomainIs("google.com"));
+  testing::InSequence sequence;
+  EXPECT_CALL(service->fetcher,
+              FetchImageAndData_(primary_url, testing::_, testing::_,
+                                 testing::_))
+      .WillOnce([](const GURL&, image_fetcher::ImageDataFetcherCallback*,
+                   image_fetcher::ImageFetcherCallback* callback,
+                   image_fetcher::ImageFetcherParams) {
+        std::move(*callback).Run({}, {});
+      });
   EXPECT_CALL(service->fetcher,
               FetchImageAndData_(fallback_url, testing::_, testing::_,
                                  testing::_))

@@ -10,6 +10,7 @@
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/sessions/session_restore.h"  // Growser-gh29
 // Growser-gh61
 #include "chrome/browser/sessions/session_restore_delegate.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -19,6 +20,8 @@
 #include "chrome/browser/ui/startup/startup_tab.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/sessions/core/session_types.h"
+#include "components/tabs/public/tab_interface.h"
+#include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/web_contents.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"  // Growser-gh61
@@ -44,6 +47,12 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
                                bool restore_defaults);
 
 }  // namespace sidebar
+
+namespace resource_coordinator {
+
+bool DiscardUnloadedRestoredTab(content::WebContents* contents);
+
+}  // namespace resource_coordinator
 
 namespace {
 
@@ -85,16 +94,36 @@ int GetSelectedTabIndexForSidebarPinRestore(
              : static_cast<int>(std::distance(window.tabs.begin(), next));
 }
 
+// Growser-gh29: startup restore leaves background tabs unloaded (discarded)
+// until they are activated.
+bool ShouldDiscardRestoredTab(content::WebContents* contents) {
+  const auto* tab = tabs::TabInterface::MaybeGetFromContents(contents);
+  const auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  return browser && browser->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
+         !tab->IsActivated() &&
+         contents->GetVisibility() == content::Visibility::HIDDEN &&
+         contents->GetController().NeedsReload();
+}
+
 // Growser-gh61
-void LoadRestoredTabsExceptSidebarPins(
+void LoadRestoredTabs(
     const std::vector<SessionRestoreDelegate::RestoredTab>& restored_tabs,
-    base::TimeTicks restore_started) {
+    base::TimeTicks restore_started,
+    bool defer_background_tabs) {
   std::vector<SessionRestoreDelegate::RestoredTab> tabs_to_load;
   tabs_to_load.reserve(restored_tabs.size());
   for (const auto& tab : restored_tabs) {
-    if (!IsSuspendedSidebarPin(tab.contents())) {
-      tabs_to_load.push_back(tab);
+    auto* contents = tab.contents();
+    if (IsSuspendedSidebarPin(contents) ||
+        (defer_background_tabs && ShouldDiscardRestoredTab(contents) &&
+         resource_coordinator::DiscardUnloadedRestoredTab(contents))) {
+      continue;
     }
+    tabs_to_load.push_back(tab);
+  }
+  if (defer_background_tabs && tabs_to_load.empty() && !restored_tabs.empty()) {
+    SessionRestore::OnTabLoaderFinishedLoadingTabs();
+    return;
   }
   SessionRestoreDelegate::RestoreTabs(tabs_to_load, restore_started);
 }
