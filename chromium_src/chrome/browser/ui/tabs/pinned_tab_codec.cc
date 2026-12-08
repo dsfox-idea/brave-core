@@ -10,6 +10,7 @@
 
 #include "base/containers/flat_set.h"  // Growser-gh15
 #include "base/values.h"  // Growser-gh61
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)

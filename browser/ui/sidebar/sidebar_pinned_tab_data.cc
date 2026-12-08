@@ -28,6 +28,7 @@
 #include "brave/browser/sessions/brave_session_keys.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
@@ -37,6 +38,7 @@
 #include "chrome/browser/tab_list/tab_list_interface.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -312,7 +314,8 @@ bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
 }
 
 const GURL* GetPinnedTabHomeURL(content::WebContents* contents) {
-  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  const auto* data = SidebarPinnedTabData::FromWebContents(
+      brave_tabs::ResolveSharedPinnedTab(contents));
   return data ? &data->url : nullptr;
 }
 
@@ -324,17 +327,20 @@ void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url) {
 }
 
 const std::u16string* GetPinnedTabLabel(content::WebContents* contents) {
-  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  const auto* data = SidebarPinnedTabData::FromWebContents(
+      brave_tabs::ResolveSharedPinnedTab(contents));
   return data && !data->label.empty() ? &data->label : nullptr;
 }
 
 gfx::ImageSkia GetPinnedTabCustomIcon(content::WebContents* contents) {
-  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  const auto* data = SidebarPinnedTabData::FromWebContents(
+      brave_tabs::ResolveSharedPinnedTab(contents));
   return data ? data->icon : gfx::ImageSkia();
 }
 
 std::string GetPinnedTabEncodedIcon(content::WebContents* contents) {
-  const auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  const auto* data = SidebarPinnedTabData::FromWebContents(
+      brave_tabs::ResolveSharedPinnedTab(contents));
   return data ? data->encoded_icon : std::string();
 }
 
@@ -481,6 +487,7 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   if (!home.is_valid() || home.SchemeIs(url::kJavaScriptScheme)) {
     return;
   }
+  contents = brave_tabs::ResolveSharedPinnedTab(contents);
   const GURL* previous_home = GetPinnedTabHomeURL(contents);
   const bool home_changed = !previous_home || *previous_home != home;
   SetPinnedTabHomeURL(contents, home);
@@ -488,10 +495,28 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   data->SetAppearance(label, custom_icon);
   data->reopen_at_home =
       !home_changed && (data->reopen_at_home || contents->WasDiscarded());
-  SavePinSessionData(browser, contents);
-  SchedulePinnedTabPreferencesSave(browser);
-  browser->GetTabStripModel()->UpdateWebContentsState(contents,
+  auto* live_tab = tabs::TabInterface::MaybeGetFromContents(contents);
+  auto* owner = live_tab ? live_tab->GetBrowserWindowInterface() : nullptr;
+  if (owner) {
+    SavePinSessionData(owner, contents);
+    owner->GetTabStripModel()->UpdateWebContentsState(contents,
                                                       TabChangeType::kAll);
+  } else {
+    // The last owner may have closed while other windows still show this pin.
+    ProfileBrowserCollection::GetForProfile(browser->GetProfile())
+        ->ForEach([contents](BrowserWindowInterface* window) {
+          auto* model = window->GetTabStripModel();
+          for (int i = 0; i < model->IndexOfFirstNonPinnedTab(); ++i) {
+            auto* pin = model->GetWebContentsAt(i);
+            if (brave_tabs::ResolveSharedPinnedTab(pin) == contents) {
+              model->UpdateWebContentsState(pin, TabChangeType::kAll);
+              break;
+            }
+          }
+          return true;
+        });
+  }
+  SchedulePinnedTabPreferencesSave(browser);
 
   if (home_changed) {
     auto& controller = contents->GetController();
@@ -506,7 +531,8 @@ void EditSidebarPin(BrowserWindowInterface* browser,
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents) {
-  if (GetPinnedTabHomeURL(contents) || IsWebPanelTab(browser, contents)) {
+  if (brave_tabs::ResolveSharedPinnedTab(contents) != contents ||
+      GetPinnedTabHomeURL(contents) || IsWebPanelTab(browser, contents)) {
     return;
   }
   const GURL& committed_url = contents->GetLastCommittedURL();
@@ -528,6 +554,9 @@ void OnPinnedTabStateChanged(tabs::TabInterface* tab) {
     return;
   }
   auto* contents = tab->GetContents();
+  if (brave_tabs::ResolveSharedPinnedTab(contents) != contents) {
+    return;
+  }
   if (tab->IsPinned()) {
     RememberPinnedTabHomeURL(browser, contents);
   } else if (GetPinnedTabHomeURL(contents)) {
@@ -539,7 +568,11 @@ void OnPinnedTabStateChanged(tabs::TabInterface* tab) {
 
 void OnPinnedTabMoved(tabs::TabInterface* tab) {
   auto* browser = tab->GetBrowserWindowInterface();
-  if (browser && tab->IsPinned() && GetPinnedTabHomeURL(tab->GetContents())) {
+  auto* contents = tab->GetContents();
+  if (browser && tab->IsPinned() &&
+      brave_tabs::ResolveSharedPinnedTab(contents) == contents &&
+      GetPinnedTabHomeURL(contents)) {
+    SavePinSessionData(browser, contents);
     SchedulePinnedTabPreferencesSave(browser);
   }
 }
@@ -662,6 +695,9 @@ void SchedulePinnedTabDiscards(
     if (!tab || !IsShownInSidebar(browser, tab) ||
         IsWebPanelTab(browser, contents)) {
       return false;
+    }
+    if (brave_tabs::ResolveSharedPinnedTab(contents) != contents) {
+      return true;
     }
     pins.push_back(tab->GetHandle());
     return true;

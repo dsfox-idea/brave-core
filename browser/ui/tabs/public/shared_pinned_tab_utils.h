@@ -9,9 +9,13 @@
 class BrowserWindowInterface;
 class Profile;
 
+namespace content {
+class WebContents;
+}
+
 namespace brave_tabs {
 
-// Incognito uses ordinary window-local pinned tabs.
+// Growser-gh12: standard Incognito uses window-local pinned tabs.
 bool IsSharedPinnedTabEnabled(const Profile* profile);
 
 // Returns the live contents a shared pin represents, or contents itself for

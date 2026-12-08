@@ -17,7 +17,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/notreached.h"
 #include "brave/browser/ui/brave_browser_window.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_dummy_view.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -230,6 +232,7 @@ content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents) {
 
 }  // namespace brave_tabs
 
+
 SharedPinnedTabService::SharedPinnedTabService(Profile* profile)
     : profile_(profile) {
   DCHECK(base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs));
@@ -426,6 +429,38 @@ void SharedPinnedTabService::OnTabStripModelChanged(
   }
 }
 
+void SharedPinnedTabService::OnTabReplaced(
+    const TabStripModelChange::Replace& replace) {
+  auto pin = std::ranges::find(pinned_tab_data_, replace.old_contents.get(),
+                               &PinnedTabData::shared_contents);
+  if (pin == pinned_tab_data_.end()) {
+    return;
+  }
+
+  // A discard can replace the live contents without changing the tab slot.
+  // Point every placeholder to the replacement before the old page dies.
+  SharedContentsData::CreateForWebContents(replace.new_contents);
+  pin->shared_contents = replace.new_contents;
+  const int index = std::distance(pinned_tab_data_.begin(), pin);
+  for (BrowserWindowInterface* browser : browsers_) {
+    auto* model = browser->GetTabStripModel();
+    if (model == pin->contents_owner_model || !model->ContainsIndex(index)) {
+      continue;
+    }
+    auto* contents = model->GetWebContentsAt(index);
+    if (brave_tabs::ResolveSharedPinnedTab(contents) != replace.old_contents) {
+      continue;
+    }
+    DummyContentsData::RemoveFromWebContents(contents);
+    DummyContentsData::CreateForWebContents(contents, replace.new_contents);
+    if (model->active_index() == index) {
+      DummyContentsData::FromWebContents(contents)->ShowDummyView();
+    }
+  }
+  SharedContentsData::RemoveFromWebContents(replace.old_contents);
+  OnTabChangedAt(replace.tab, TabChangeType::kAll);
+}
+
 void SharedPinnedTabService::OnTabPinnedStateChanged(tabs::TabInterface* tab,
                                                      int index) {
   if (change_source_model_) {
@@ -489,8 +524,12 @@ void SharedPinnedTabService::OnTabChangedAt(tabs::TabInterface* tab,
       continue;
     }
 
-    tab_strip_model->UpdateWebContentsState(
-        tab_strip_model->GetWebContentsAt(index), change_type);
+    if (tab_strip_model->ContainsIndex(index)) {
+      auto* contents = tab_strip_model->GetWebContentsAt(index);
+      if (brave_tabs::ResolveSharedPinnedTab(contents) == iter->shared_contents) {
+        tab_strip_model->UpdateWebContentsState(contents, change_type);
+      }
+    }
   }
 }
 
@@ -670,26 +709,27 @@ void SharedPinnedTabService::OnActiveTabChanged(
     return;
   }
 
-  if (pinned_tab_data_.at(active_index).contents_owner_model ==
-      tab_strip_model) {
+  if (active_index >= static_cast<int>(pinned_tab_data_.size()) ||
+      pinned_tab_data_[active_index].contents_owner_model == tab_strip_model) {
     // this pinned tab already has the shared contents.
-    DCHECK_EQ(pinned_tab_data_.at(active_index).shared_contents,
-              tab_strip_model->GetWebContentsAt(active_index));
     return;
   }
 
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(
-          &SharedPinnedTabService::MoveSharedWebContentsToActiveBrowser,
-          weak_ptr_factory_.GetWeakPtr(), active_index));
+          &SharedPinnedTabService::MoveSelectedSharedTab,
+          weak_ptr_factory_.GetWeakPtr(), last_active_browser_->GetWeakPtr(),
+          tab_strip_model->GetActiveWebContents()->GetWeakPtr()));
 }
 
 void SharedPinnedTabService::OnTabUnpinned(
     TabStripModel* tab_strip_model,
     base::WeakPtr<content::WebContents> contents,
     int index) {
-  DCHECK(contents);
+  if (!contents || !tab_strip_model->GetTabForWebContents(contents.get())) {
+    return;
+  }
 
   LOCK_REENTRANCE(tab_strip_model);
 
@@ -703,7 +743,9 @@ void SharedPinnedTabService::OnTabUnpinned(
   // different from |index|.
   auto iter = std::ranges::find(pinned_tab_data_, shared_contents,
                                 &PinnedTabData::shared_contents);
-  DCHECK(iter != pinned_tab_data_.end());
+  if (iter == pinned_tab_data_.end()) {
+    return;
+  }
   const auto previous_index = std::distance(pinned_tab_data_.begin(), iter);
 
   if (auto* dummy_contents_data =
@@ -714,13 +756,24 @@ void SharedPinnedTabService::OnTabUnpinned(
 
     DCHECK_NE(iter->contents_owner_model, tab_strip_model);
 
-    auto unique_shared_contents =
-        iter->contents_owner_model->DiscardWebContents(
-            shared_contents, CreateDummyWebContents(shared_contents));
+    std::unique_ptr<content::WebContents> unique_shared_contents;
+    if (iter->contents_owner_model) {
+      unique_shared_contents = iter->contents_owner_model->DiscardWebContents(
+          shared_contents, CreateDummyWebContents(shared_contents));
+    } else {
+      auto cached = std::ranges::find(
+          cached_shared_contentses_from_closing_browser_, shared_contents,
+          &std::unique_ptr<content::WebContents>::get);
+      CHECK(cached != cached_shared_contentses_from_closing_browser_.end());
+      unique_shared_contents = std::move(*cached);
+      cached_shared_contentses_from_closing_browser_.erase(cached);
+    }
     SharedContentsData::RemoveFromWebContents(unique_shared_contents.get());
 
     tab_strip_model->DiscardWebContents(contents.get(),
                                         std::move(unique_shared_contents));
+    sidebar::OnPinnedTabStateChanged(
+        tab_strip_model->GetTabForWebContents(shared_contents));
   } else {
     SharedContentsData::RemoveFromWebContents(contents.get());
   }
@@ -863,14 +916,18 @@ void SharedPinnedTabService::SynchronizeNewBrowser(
   }
 }
 
-void SharedPinnedTabService::MoveSharedWebContentsToActiveBrowser(int index) {
-  if (!last_active_browser_) {
-    DVLOG(2)
-        << "Failed to attach contents to active browser: No active browser";
+void SharedPinnedTabService::MoveSelectedSharedTab(
+    base::WeakPtr<BrowserWindowInterface> browser,
+    base::WeakPtr<content::WebContents> selected) {
+  if (!browser || browser.get() != last_active_browser_ || !selected) {
     return;
   }
-
-  MoveSharedWebContentsToBrowser(last_active_browser_, index);
+  auto* model = browser->GetTabStripModel();
+  const int index = model->active_index();
+  if (model->GetActiveWebContents() == selected.get() &&
+      model->IsTabPinned(index) && IsDummyContents(selected.get())) {
+    MoveSharedWebContentsToBrowser(browser.get(), index);
+  }
 }
 
 void SharedPinnedTabService::MoveSharedWebContentsToBrowser(
@@ -948,6 +1005,7 @@ void SharedPinnedTabService::MoveSharedWebContentsToBrowser(
     // contents after we restore the tab.
     tab_strip_model->CloseWebContentsAt(index + 1, /* close_type */ 0);
   }
+  sidebar::OnPinnedTabMoved(tab_strip_model->GetTabAtIndex(index));
 }
 
 void SharedPinnedTabService::OnSharedPinnedTabPrefChanged() {

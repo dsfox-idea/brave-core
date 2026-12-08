@@ -25,11 +25,13 @@
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/startup/startup_browser_creator.h"
 #include "chrome/browser/ui/startup/startup_tab_provider.h"
-#include "chrome/browser/ui/tabs/pinned_tab_codec.h"       // Growser-gh61
-#include "chrome/browser/ui/tabs/tab_enums.h"              // Growser-gh61
-#include "chrome/browser/ui/tabs/tab_strip_model.h"        // Growser-gh61
-#include "chrome/common/chrome_switches.h"                 // Growser-gh61
-#include "content/public/browser/navigation_controller.h"  // Growser-gh61
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/tab_enums.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/common/chrome_switches.h"
+#include "chrome/common/pref_names.h"
+#include "components/prefs/pref_service.h"
+#include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/navigation_entry_restore_context.h"  // Growser-gh61       // Growser-gh61
 #include "content/public/browser/web_contents.h"           // Growser-gh61
@@ -201,10 +203,8 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
   }
 
   auto tabs = PinnedTabCodec::ReadPinnedTabs(profile);
-  // Growser-gh61: the defaults are a new profile's starting set, offered once.
-  // An empty list later is the user's choice, and an existing profile that
-  // updates keeps the list it had.
-  if (tabs.empty() && restore_defaults && profile->IsNewProfile() &&
+  if (tabs.empty() && restore_defaults &&
+      !profile->GetPrefs()->HasPrefPath(prefs::kPinnedTabs) &&
       !base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kDisableDefaultApps)) {
     tabs = GetDefaultSidebarPins();

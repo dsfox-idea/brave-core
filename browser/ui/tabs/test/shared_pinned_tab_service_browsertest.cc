@@ -150,6 +150,8 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   ASSERT_TRUE(first);
   ASSERT_TRUE(second);
   ASSERT_EQ(first->GetProfile(), second->GetProfile());
+  ASSERT_TRUE(first->GetProfile()->GetPrefs()->GetBoolean(
+      brave_tabs::kSharedPinnedTab));
   ASSERT_EQ(0, first->tab_strip_model()->IndexOfFirstNonPinnedTab());
   ASSERT_EQ(0, second->tab_strip_model()->IndexOfFirstNonPinnedTab());
 
@@ -342,6 +344,45 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   const auto* label = sidebar::GetPinnedTabLabel(contents);
   ASSERT_TRUE(label);
   EXPECT_EQ(u"Renamed pin", *label);
+}
+
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       MovesPlayingVideoBackToOriginalWindow) {
+  embedded_test_server()->ServeFilesFromSourceDirectory(
+      base::FilePath(FILE_PATH_LITERAL("content/test/data")));
+  ASSERT_TRUE(embedded_test_server()->Start());
+
+  auto* first = browser();
+  auto* first_model = first->GetTabStripModel();
+  auto* contents = first_model->GetActiveWebContents();
+  ASSERT_TRUE(content::NavigateToURL(
+      contents,
+      embedded_test_server()->GetURL("/media/session/media-session.html")));
+  first_model->SetTabPinned(first_model->active_index(), true);
+  ASSERT_TRUE(content::ExecJs(
+      contents, "document.getElementById('long-video-loop').play();"));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return contents->GetCurrentlyPlayingVideoCount() > 0; }));
+
+  auto* second = CreateNewBrowser();
+  auto* second_model = second->GetTabStripModel();
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return second_model->IndexOfFirstNonPinnedTab() == 1; }));
+  BrowserWindow::FromBrowser(second)->Activate();
+  second_model->ActivateTabAt(0);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return second_model->GetActiveWebContents() == contents; }));
+  ASSERT_GT(contents->GetCurrentlyPlayingVideoCount(), 0);
+
+  BrowserWindow::FromBrowser(first)->Activate();
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return first_model->GetActiveWebContents() == contents; }));
+  ASSERT_GT(contents->GetCurrentlyPlayingVideoCount(), 0);
+
+  ASSERT_TRUE(content::ExecJs(
+      contents, "document.getElementById('long-video-loop').pause();"));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return contents->GetCurrentlyPlayingVideoCount() == 0; }));
 }
 
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, NewBrowser) {

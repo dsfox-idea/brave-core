@@ -3,7 +3,7 @@ index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..ffb7668c4c7eb071b9d0173aae5557ca
 --- a/chrome/browser/ui/tabs/pinned_tab_codec.cc
 +++ b/chrome/browser/ui/tabs/pinned_tab_codec.cc
 @@ -37,7 +37,8 @@ base::DictValue EncodeTab(const GURL& url) {
- 
+
  // Encodes all the pinned tabs from `browser` into `serialized_tabs`.
  void EncodePinnedTabs(BrowserWindowInterface* browser,
 -                      base::ListValue& serialized_tabs) {
@@ -14,7 +14,7 @@ index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..ffb7668c4c7eb071b9d0173aae5557ca
      if (!tab->IsPinned()) {
 @@ -45,10 +46,20 @@ void EncodePinnedTabs(BrowserWindowInterface* browser,
      }
- 
+
      content::WebContents* web_contents = tab->GetContents();
 +    if (BraveShouldSkipPinnedTab(browser, web_contents)) {
 +      continue;
@@ -35,7 +35,7 @@ index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..ffb7668c4c7eb071b9d0173aae5557ca
  }
 @@ -78,11 +89,12 @@ void PinnedTabCodec::WritePinnedTabs(Profile* profile) {
    }
- 
+
    base::ListValue values;
 +  base::flat_set<const content::WebContents*> encoded;
    ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
