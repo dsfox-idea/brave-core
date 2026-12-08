@@ -65,7 +65,6 @@ class SidebarContainerView : public sidebar::Sidebar,
   void SetSidebarOnLeft(bool sidebar_on_left);
 
   bool IsSidebarVisible() const;
-  bool IsSidebarRetractingOrAutoHidden() const;  // Growser-gh74
 
   // Show sidebar if the hot corner contains |point_in_screen|.
   void ShowSidebarOnMouseOver(const gfx::PointF& point_in_screen);

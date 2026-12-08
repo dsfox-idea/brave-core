@@ -21,7 +21,6 @@
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh15
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
-#include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
@@ -158,10 +157,6 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
                          on_setting_changed);
   vertical_tabs_enabled_.Init(brave_tabs::kVerticalTabsEnabled, prefs,
                               on_setting_changed);
-  sidebar_show_option_.Init(
-      sidebar::kSidebarShowOption, prefs,
-      base::BindRepeating(&SidebarPinnedTabsView::OnSidebarShowOptionChanged,
-                          base::Unretained(this)));
 
   const auto add_label = l10n_util::GetStringUTF16(IDS_SIDEBAR_NEW_PIN_TITLE);
   add_pin_button_ =
@@ -190,11 +185,6 @@ SidebarPinnedTabsView::~SidebarPinnedTabsView() = default;
 
 void SidebarPinnedTabsView::Layout(PassKey) {
   const int hosted = HostedCapacity();
-  if (IsDrawn() && IsHostingEnabled() && !IsSidebarRetractingOrAutoHidden()) {
-    overflow_capacity_ = hosted < static_cast<int>(entries_.size())
-                             ? std::optional(hosted)
-                             : std::nullopt;
-  }
 
   for (size_t i = 0; i < entries_.size(); ++i) {
     entries_[i]->SetVisible(static_cast<int>(i) < hosted);
@@ -205,14 +195,11 @@ void SidebarPinnedTabsView::Layout(PassKey) {
   PublishHostedCount(hosted);
 }
 
+// Growser-195: how many entries this block can hold right now. Asked from
+// Layout and from VisibilityChanged, because those are the two moments the
+// answer can change without the other noticing.
 int SidebarPinnedTabsView::HostedCapacity() const {
-  if (!IsHostingEnabled()) {
-    return 0;
-  }
-  if (IsSidebarRetractingOrAutoHidden()) {
-    return AutoHiddenCapacity();
-  }
-  if (!IsDrawn()) {
+  if (!IsDrawn() || !IsHostingEnabled()) {
     return 0;
   }
   // Keep the add button visible when some pins need to overflow to the strip.
@@ -220,24 +207,6 @@ int SidebarPinnedTabsView::HostedCapacity() const {
       height() - kEntryHeight - kSpacing, kEntryHeight, kSpacing,
       kOuterMargins);
   return std::min(capacity, static_cast<int>(entries_.size()));
-}
-
-int SidebarPinnedTabsView::AutoHiddenCapacity() const {
-  // Keep the overflow boundary from the last visible layout. If all pins fit,
-  // reserve space for newly restored pins until the view can lay them out.
-  const int count = static_cast<int>(entries_.size());
-  return std::min(overflow_capacity_.value_or(count), count);
-}
-
-bool SidebarPinnedTabsView::IsSidebarRetractingOrAutoHidden() const {
-  for (const views::View* ancestor = parent(); ancestor;
-       ancestor = ancestor->parent()) {
-    if (const auto* sidebar =
-            views::AsViewClass<SidebarContainerView>(ancestor)) {
-      return sidebar->IsSidebarRetractingOrAutoHidden();
-    }
-  }
-  return false;
 }
 
 // Growser-150: the light for the tab the user is looking at - a 2px bar at the
@@ -427,11 +396,6 @@ void SidebarPinnedTabsView::RebuildEntries() {
     UpdateEntry(static_cast<size_t>(i));
   }
 
-  // Closing a pin can change the reserved count while the view is auto-hidden
-  // and a layout is not scheduled for it.
-  if (!IsDrawn()) {
-    PublishHostedCount(HostedCapacity());
-  }
   PreferredSizeChanged();
 }
 
@@ -853,30 +817,25 @@ void SidebarPinnedTabsView::OnSettingChanged() {
 
 void SidebarPinnedTabsView::VisibilityChanged(views::View* starting_from,
                                               bool is_visible) {
-  // Widget visibility notifications can arrive before IsDrawn() changes.
-  if (!is_visible && !starting_from && !IsSidebarRetractingOrAutoHidden()) {
+  // The sidebar hides in fullscreen, and a hidden sidebar hosts nothing: every
+  // pinned tab belongs to the tab strip again.
+  if (!is_visible) {
     PublishHostedCount(0);
     return;
   }
-  // Views can regain visibility without being laid out, e.g. on window
-  // restore. Update the strip immediately so pins are only drawn once.
-  PublishHostedCount(HostedCapacity());
-}
 
-void SidebarPinnedTabsView::OnSidebarShowOptionChanged() {
-  if (IsDrawn()) {
-    return;
-  }
-  using ShowSidebarOption = sidebar::SidebarService::ShowSidebarOption;
-  const auto option =
-      static_cast<ShowSidebarOption>(sidebar_show_option_.GetValue());
-  // Switching between Never and hover mode can leave the view hidden.
-  if (option == ShowSidebarOption::kShowNever) {
-    PublishHostedCount(0);
-  } else if (option == ShowSidebarOption::kShowOnMouseOver &&
-             IsHostingEnabled()) {
-    PublishHostedCount(AutoHiddenCapacity());
-  }
+  // Growser-195: and it takes them back when it returns. Handing them over on
+  // the way out was only half a rule. The count is otherwise recomputed in
+  // Layout alone, and a window that is merely restored lays nothing out - its
+  // bounds never changed - so the count stayed at zero while these entries
+  // were visible again, and every pinned tab was drawn twice, once here and
+  // once in the strip. Minimize is only the way it was noticed: leaving
+  // fullscreen, the mouse-over sidebar and toggling the sidebar all come back
+  // through here.
+  //
+  // Published rather than left to InvalidateLayout for the reason written
+  // above OnSettingChanged: a layout that may not come is not a fix.
+  PublishHostedCount(HostedCapacity());
 }
 
 // Growser-165: the drag inside the sidebar.
