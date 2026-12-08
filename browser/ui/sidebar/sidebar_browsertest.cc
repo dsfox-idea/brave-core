@@ -4095,10 +4095,12 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
       ImageFetcherServiceFactory::GetForKey(
           browser()->GetProfile()->GetProfileKey()));
   ASSERT_TRUE(service);
-  const GURL primary_url(
-      "https://www.google.com/s2/favicons?domain=web.example.com&sz=32");
-  const GURL fallback_url(
-      "https://www.google.com/s2/favicons?domain=example.com&sz=32");
+  const GURL primary_url =
+      brave::GetProxiedFaviconURL(GURL("https://web.example.com/"));
+  const GURL fallback_url =
+      brave::GetProxiedFaviconURL(GURL("https://example.com/"));
+  ASSERT_TRUE(primary_url.is_valid());
+  ASSERT_TRUE(fallback_url.is_valid());
   testing::InSequence sequence;
   EXPECT_CALL(service->fetcher,
               FetchImageAndData_(primary_url, testing::_, testing::_,

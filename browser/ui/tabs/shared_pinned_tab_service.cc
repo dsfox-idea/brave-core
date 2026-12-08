@@ -429,38 +429,6 @@ void SharedPinnedTabService::OnTabStripModelChanged(
   }
 }
 
-void SharedPinnedTabService::OnTabReplaced(
-    const TabStripModelChange::Replace& replace) {
-  auto pin = std::ranges::find(pinned_tab_data_, replace.old_contents.get(),
-                               &PinnedTabData::shared_contents);
-  if (pin == pinned_tab_data_.end()) {
-    return;
-  }
-
-  // A discard can replace the live contents without changing the tab slot.
-  // Point every placeholder to the replacement before the old page dies.
-  SharedContentsData::CreateForWebContents(replace.new_contents);
-  pin->shared_contents = replace.new_contents;
-  const int index = std::distance(pinned_tab_data_.begin(), pin);
-  for (BrowserWindowInterface* browser : browsers_) {
-    auto* model = browser->GetTabStripModel();
-    if (model == pin->contents_owner_model || !model->ContainsIndex(index)) {
-      continue;
-    }
-    auto* contents = model->GetWebContentsAt(index);
-    if (brave_tabs::ResolveSharedPinnedTab(contents) != replace.old_contents) {
-      continue;
-    }
-    DummyContentsData::RemoveFromWebContents(contents);
-    DummyContentsData::CreateForWebContents(contents, replace.new_contents);
-    if (model->active_index() == index) {
-      DummyContentsData::FromWebContents(contents)->ShowDummyView();
-    }
-  }
-  SharedContentsData::RemoveFromWebContents(replace.old_contents);
-  OnTabChangedAt(replace.tab, TabChangeType::kAll);
-}
-
 void SharedPinnedTabService::OnTabPinnedStateChanged(tabs::TabInterface* tab,
                                                      int index) {
   if (change_source_model_) {

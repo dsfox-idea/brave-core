@@ -57,7 +57,6 @@
 #include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
-#include "net/base/url_util.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "skia/ext/image_operations.h"
 #include "ui/base/accelerators/accelerator.h"
@@ -88,6 +87,22 @@ namespace {
 
 constexpr gfx::Size kIconSize(SidebarButtonView::kExternalIconSize,
                               SidebarButtonView::kExternalIconSize);
+
+constexpr net::NetworkTrafficAnnotationTag kPinnedFaviconTrafficAnnotation =
+    net::DefineNetworkTrafficAnnotation("growser_sidebar_pinned_favicon", R"(
+      semantics {
+        sender: "Growser sidebar pinned tabs"
+        description: "Requests an icon from Growser's favicon proxy."
+        trigger: "A visible pin has no custom or locally available favicon."
+        data: "The pinned site's origin and the requested image size."
+        destination: OTHER
+        destination_other: "Growser's configured favicon redirector."
+      }
+      policy {
+        cookies_allowed: NO
+        setting: "Turning off sidebar pins stops these requests."
+        policy_exception_justification: "Not implemented."
+      })");
 
 constexpr int kEntryHeight = SidebarButtonView::kSidebarButtonSize;
 // Growser: pin centers are 38 DIP apart. Keep the regular button margins
@@ -559,21 +574,20 @@ void SidebarPinnedTabsView::OnLocalFavicon(
     return;
   }
 
-  FetchGoogleFavicon(domain, domain, /*allow_parent_domain=*/true);
+  FetchProxiedFavicon(domain, domain, /*allow_parent_domain=*/true);
 }
 
-void SidebarPinnedTabsView::FetchGoogleFavicon(std::string pin_host,
-                                              const std::string& lookup_host,
-                                              bool allow_parent_domain) {
+void SidebarPinnedTabsView::FetchProxiedFavicon(std::string pin_host,
+                                               const std::string& lookup_host,
+                                               bool allow_parent_domain) {
+  const GURL url = brave::GetProxiedFaviconURL(
+      GURL(base::StrCat({url::kHttpsScheme, url::kStandardSchemeSeparator,
+                         lookup_host, "/"})));
   auto* service = ImageFetcherServiceFactory::GetForKey(
       browser_->GetProfile()->GetProfileKey());
   if (!service || !url.is_valid()) {
     return;
   }
-  const GURL url = net::AppendQueryParameter(
-      net::AppendQueryParameter(GURL("https://www.google.com/s2/favicons"),
-                                "domain", lookup_host),
-      "sz", "32");
   service->GetImageFetcher(image_fetcher::ImageFetcherConfig::kDiskCacheOnly)
       ->FetchImage(
           url,
@@ -595,8 +609,8 @@ void SidebarPinnedTabsView::OnFetchedFavicon(
         net::registry_controlled_domains::GetDomainAndRegistry(
             domain, net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
     if (!parent_domain.empty() && parent_domain != domain) {
-      FetchGoogleFavicon(std::move(domain), parent_domain,
-                         /*allow_parent_domain=*/false);
+      FetchProxiedFavicon(std::move(domain), parent_domain,
+                          /*allow_parent_domain=*/false);
       return;
     }
   }
