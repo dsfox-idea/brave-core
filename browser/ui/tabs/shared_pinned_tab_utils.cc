@@ -11,6 +11,7 @@
 #include "base/memory/weak_ptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/components/sidebar/common/features.h"  // Growser-gh77
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -24,6 +25,12 @@ namespace brave_tabs {
 
 // Growser-gh12
 bool IsSharedPinnedTabEnabled(const Profile* profile) {
+  // Growser-gh77: a web panel is a pinned tab at index 0 that only its window
+  // knows about; mirroring it across windows breaks both. Web panels are off
+  // by default, so shared pins step aside for the experiment.
+  if (base::FeatureList::IsEnabled(sidebar::features::kSidebarWebPanel)) {
+    return false;
+  }
   return base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
          (!profile->IsIncognitoProfile() || profile->IsTor()) &&
          profile->GetPrefs()->GetBoolean(kSharedPinnedTab);

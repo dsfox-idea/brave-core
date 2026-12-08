@@ -103,6 +103,7 @@ if (!is_android) {
       "//brave/components/local_ai/buildflags",
       "//brave/components/misc_metrics",
       "//brave/components/request_otr/common/buildflags",
+      "//brave/components/sidebar/common",  # Growser-gh77
       "//brave/components/web_discovery/buildflags",
       "//chrome/browser/content_settings:content_settings_factory",
       "//chrome/browser/profiles",
