@@ -1,0 +1,160 @@
+diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge.mm b/chrome/browser/ui/cocoa/tab_menu_bridge.mm
+index 1674a2e..a5c9be3 100644
+--- a/chrome/browser/ui/cocoa/tab_menu_bridge.mm
++++ b/chrome/browser/ui/cocoa/tab_menu_bridge.mm
+@@ -70,6 +70,11 @@
+   }
+ }
+ 
++// Growser-gh83
++bool ShouldShowTabInMenu(tabs::TabInterface* tab) {
++  return !tab->IsPinned() || !tab->GetContents()->WasDiscarded();
++}
++
+ void RemoveMenuItems(NSArray* menu_items) {
+   NSMenu* tab_menu = [[menu_items firstObject] menu];
+ 
+@@ -86,13 +91,13 @@
+ 
+ - (instancetype)initWithCallback:(MenuItemCallback)callback
+                  rebuildCallback:
+-                     (base::RepeatingCallback<void()>)rebuildCallback;
++                     (base::RepeatingCallback<void(bool)>)rebuildCallback;
+ - (void)activateTab:(id)sender;
+ @end
+ 
+ @implementation TabMenuListener {
+   MenuItemCallback _callback;
+-  base::RepeatingCallback<void()> _rebuildCallback;
++  base::RepeatingCallback<void(bool)> _rebuildCallback;
+ }
+ 
+ @synthesize menuOpen = _menuOpen;
+@@ -100,7 +105,7 @@
+ 
+ - (instancetype)initWithCallback:(MenuItemCallback)callback
+                  rebuildCallback:
+-                     (base::RepeatingCallback<void()>)rebuildCallback {
++                     (base::RepeatingCallback<void(bool)>)rebuildCallback {
+   if ((self = [super init])) {
+     _callback = callback;
+     _rebuildCallback = rebuildCallback;
+@@ -109,10 +114,8 @@
+ }
+ 
+ - (void)menuNeedsUpdate:(NSMenu*)menu {
+-  if (_rebuildMenu) {
+-    _rebuildCallback.Run();
+-    _rebuildMenu = NO;
+-  }
++  _rebuildCallback.Run(_rebuildMenu);
++  _rebuildMenu = NO;
+ }
+ 
+ - (IBAction)activateTab:(id)sender {
+@@ -138,7 +141,7 @@
+                            // will be destructed before this class.
+                            base::Unretained(this))
+        rebuildCallback:base::BindRepeating(
+-                           &TabMenuBridge::AddDynamicItemsFromModel,
++                           &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,
+                            // Unretained is safe here: this class owns
+                            // MenuListener, which holds the callback
+                            // being constructed here, so the callback
+@@ -194,6 +197,23 @@
+   return array;
+ }
+ 
++void TabMenuBridge::RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu) {
++  if (!model_) {
++    return;
++  }
++  if (!rebuild_menu) {
++    for (tabs::TabInterface* tab : *model_) {
++      if (ShouldShowTabInMenu(tab) != tab_to_menu_item_.contains(tab)) {
++        rebuild_menu = true;
++        break;
++      }
++    }
++  }
++  if (rebuild_menu) {
++    AddDynamicItemsFromModel();
++  }
++}
++
+ void TabMenuBridge::AddDynamicItemsFromModel() {
+   if (!model_) {
+     return;
+@@ -204,8 +224,11 @@
+ 
+   menu_item_to_tab_.clear();
+   tab_to_menu_item_.clear();
+-  dynamic_items_start_ = tabMenu.numberOfItems - recyclable_items.count;
+   for (int i = 0; i < model_->count(); ++i) {
++    tabs::TabInterface* tab = model_->GetTabAtIndex(i);
++    if (!ShouldShowTabInMenu(tab)) {
++      continue;
++    }
+     NSMenuItem* item;
+ 
+     if (recyclable_items.count) {
+@@ -223,7 +246,6 @@
+       [item setState:NSControlStateValueOn];
+     }
+ 
+-    tabs::TabInterface* tab = model_->GetTabAtIndex(i);
+     UpdateItemForWebContents(item, tab->GetContents(), model_);
+     menu_item_to_tab_[item] = tab;
+     tab_to_menu_item_[tab] = item;
+@@ -282,13 +304,8 @@
+     return;
+   }
+ 
+-  // If a single WebContents is being replaced, just regenerate that one menu
+-  // item.
+   if (change.type() == TabStripModelChange::kReplaced) {
+-    const TabStripModelChange::Replace* replace = change.GetReplace();
+-    int menu_index = replace->index + dynamic_items_start_;
+-    UpdateItemForWebContents([menu_item_.submenu itemAtIndex:menu_index],
+-                             replace -> new_contents, model_);
++    OnTabChangedAt(change.GetReplace()->tab, TabChangeType::kAll);
+     return;
+   }
+ 
+@@ -299,9 +316,11 @@
+                                    TabChangeType change_type) {
+   CHECK(model_, base::NotFatalUntil::M162);
+ 
+-  // Ignore loading state changes - they happen very often during page load and
+-  // are used to drive the load spinner, which is not interesting to this menu.
+-  if (change_type == TabChangeType::kLoadingOnly) {
++  auto it = tab_to_menu_item_.find(tab);
++  const bool membership_changed =
++      ShouldShowTabInMenu(tab) != (it != tab_to_menu_item_.end());
++  // Loading changes matter here only if a pin enters or leaves the menu.
++  if (change_type == TabChangeType::kLoadingOnly && !membership_changed) {
+     return;
+   }
+ 
+@@ -310,16 +329,11 @@
+     return;
+   }
+ 
+-  auto it = tab_to_menu_item_.find(tab);
+-  if (it == tab_to_menu_item_.end()) {
+-    // If OnTabChangedAt fires before this observer has observed a newly added
+-    // tab, it will not be in the map yet. Early-out safely here; the item will
+-    // be created when we process the addition notification.
+-    return;
+-  }
+-
+-  NSMenuItem* item = it->second;
+-  UpdateItemForWebContents(item, tab->GetContents(), model_);
++  if (membership_changed) {
++    AddDynamicItemsFromModel();
++  } else if (it != tab_to_menu_item_.end()) {
++    UpdateItemForWebContents(it->second, tab->GetContents(), model_);
++  }
+ }
+ 
+ // If a tab group is changed, update group indicator for each tab.
