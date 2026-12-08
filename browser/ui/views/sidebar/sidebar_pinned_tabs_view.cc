@@ -277,6 +277,13 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
   return {width, height};
 }
 
+// Growser-gh77: one pin; the sidebar never squeezes the block below that.
+gfx::Size SidebarPinnedTabsView::GetMinimumSize() const {
+  const gfx::Size preferred = GetPreferredSize();
+  return {preferred.width(),
+          std::min(preferred.height(), kOuterMargins + kEntryHeight)};
+}
+
 void SidebarPinnedTabsView::OnThemeChanged() {
   views::View::OnThemeChanged();
 

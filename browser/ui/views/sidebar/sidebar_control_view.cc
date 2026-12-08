@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/views/sidebar/sidebar_control_view.h"
 
+#include <algorithm>  // Growser-gh77
 #include <limits>  // Growser-gh77
 #include <memory>  // Growser-gh77
 
@@ -62,6 +63,19 @@ class ControlViewMenuModel : public ui::SimpleMenuModel {
     return SimpleMenuModel::GetLabelFontListAt(index);
   }
 };
+
+// Growser-gh77: the pins' scroll view takes what is left, but never less than
+// its contents' minimum (one pin). FlexLayout hides a child it sizes to zero,
+// and a hidden block hosts no pins, so a short window sent them to the strip.
+gfx::Size PinnedTabsFlexRule(const views::View* view,
+                             const views::SizeBounds& bounds) {
+  const auto* scroll = static_cast<const views::ScrollView*>(view);
+  const gfx::Size preferred = scroll->GetPreferredSize();
+  const int floor = std::min(preferred.height(),
+                             scroll->contents()->GetMinimumSize().height());
+  return {preferred.width(),
+          std::max(floor, bounds.height().min_of(preferred.height()))};
+}
 
 bool IsSidebarOnLeft(BrowserWindowInterface* browser) {
   return !browser->GetProfile()->GetPrefs()->GetBoolean(
@@ -189,8 +203,8 @@ void SidebarControlView::AddChildViews() {
   pinned_tabs_scroll->SetContents(std::move(pinned_tabs));
   pinned_tabs_scroll->SetProperty(
       views::kFlexBehaviorKey,
-      views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToZero,
-                               views::MaximumFlexSizeRule::kPreferred)
+      views::FlexSpecification(
+          base::BindRepeating(&PinnedTabsFlexRule))
           .WithOrder(2));
   AddChildView(std::move(add_pin_button));
 

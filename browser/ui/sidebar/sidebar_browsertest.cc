@@ -3765,6 +3765,28 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-gh77: a sidebar with no room left still shows one pin and hosts them
+// all. FlexLayout hides a child it sizes to zero, and a hidden pinned block
+// handed every pin back to the strip - on Windows at a 220px window, which
+// macOS cannot reach (405px minimum), hence squeezing the sidebar directly.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       HostsEveryPinWhenTheSidebarHasNoRoom) {
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  auto* control = GetSidebarControlView();
+  control->SetSize({control->width(), 1});
+  control->DeprecatedLayoutImmediately();
+
+  EXPECT_TRUE(PinnedTabsScrollView()->GetVisible());
+  EXPECT_EQ(GetSidebarPinnedTabsView()->GetMinimumSize().height(),
+            PinnedTabsScrollView()->height());
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+}
+
 // Growser-182: and the block below them does not move while that happens. It
 // used to be the flexible one - FlexLayout serves by increasing order, the
 // pinned block had order 2 and the legacy scroll view order 3, so the scroll
