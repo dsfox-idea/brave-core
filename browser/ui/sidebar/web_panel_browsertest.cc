@@ -42,6 +42,7 @@
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/contents_web_view.h"
+// Growser-gh65
 #include "chrome/browser/ui/views/frame/multi_contents_view_delegate.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
 #include "chrome/common/pref_names.h"
@@ -1064,6 +1065,7 @@ IN_PROC_BROWSER_TEST_F(WebPanelPinnedTabPrefBrowserTest,
       << "the web panel was relaunched as a pinned tab";
 }
 
+// Growser-gh65
 // Incognito windows have no SidebarController; a focus change there must not
 // dereference one.
 IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, IncognitoFocusChangeDoesNotCrash) {

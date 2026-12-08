@@ -9,6 +9,7 @@ substitutions:
       re_pattern: '(  if \(new_contents->IsCurrentlyAudible\(\)\)\n    usage_scenario_data_store_->OnAudioStarts\(\);)'
       replace: |-
         \1
+          // Growser-gh12
           if (new_contents->GetCurrentlyPlayingVideoCount() > 0) {
             OnVideoStartedPlaying(new_contents);
           }

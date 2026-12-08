@@ -226,13 +226,13 @@ TEST_F(SidebarModelTest, TopItemTest) {
 }
 
 TEST(SidebarUtilTest, SidebarShowOptionsDefaultTest) {
-  constexpr auto kDefault =
+  constexpr auto kDefault =  // Growser-gh12
 #if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
       SidebarService::ShowSidebarOption::kShowNever;
 #else
       SidebarService::ShowSidebarOption::kShowAlways;
 #endif
-  EXPECT_EQ(kDefault, GetDefaultShowSidebarOption());
+  EXPECT_EQ(kDefault, GetDefaultShowSidebarOption());  // Growser-gh58
 }
 
 TEST(SidebarUtilTest, ConvertURLToBuiltInItemURLTest) {

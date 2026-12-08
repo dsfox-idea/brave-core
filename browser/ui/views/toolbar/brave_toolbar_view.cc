@@ -379,6 +379,7 @@ void BraveToolbarView::Init() {
   bookmark_->UpdateImageAndText();
   SetBraveButtonFlexBehavior(bookmark_);
 
+  // Growser-gh65
   if (auto* controller = sidebar::SidebarController::From(browser())) {
     side_panel_ = AddChildViewAt(
         std::make_unique<SidePanelButton>(controller, profile->GetPrefs()),

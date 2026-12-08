@@ -1,11 +1,12 @@
 diff --git a/chrome/browser/metrics/usage_scenario/tab_usage_scenario_tracker.cc b/chrome/browser/metrics/usage_scenario/tab_usage_scenario_tracker.cc
-index 2840ff13a64bd7fe0b8faa8e5169a0b0f2c2f8c0..8ab99d541bab353e48dbf173b1a99e7818d1d664 100644
+index 2840ff13a64bd7fe0b8faa8e5169a0b0f2c2f8c0..fe3cc6b81b24c6530524d1c8fc6970d3830f6ca4 100644
 --- a/chrome/browser/metrics/usage_scenario/tab_usage_scenario_tracker.cc
 +++ b/chrome/browser/metrics/usage_scenario/tab_usage_scenario_tracker.cc
-@@ -125,6 +125,9 @@ void TabUsageScenarioTracker::OnTabReplaced(
+@@ -125,6 +125,10 @@ void TabUsageScenarioTracker::OnTabReplaced(
      OnTabVisibilityChanged(new_contents);
    if (new_contents->IsCurrentlyAudible())
      usage_scenario_data_store_->OnAudioStarts();
++  // Growser-gh12
 +  if (new_contents->GetCurrentlyPlayingVideoCount() > 0) {
 +    OnVideoStartedPlaying(new_contents);
 +  }

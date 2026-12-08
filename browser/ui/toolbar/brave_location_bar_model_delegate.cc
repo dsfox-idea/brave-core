@@ -20,6 +20,7 @@
 #include "content/public/common/url_constants.h"
 
 #if !BUILDFLAG(IS_ANDROID)
+// Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service_factory.h"
@@ -52,6 +53,7 @@ BraveLocationBarModelDelegate::FormattedStringWithEquivalentMeaning(
 bool BraveLocationBarModelDelegate::GetURL(GURL* url) const {
 #if !BUILDFLAG(IS_ANDROID)
   auto* active_web_contents = GetActiveWebContents();
+  // Growser-gh12
   if (active_web_contents &&
       brave_tabs::IsSharedPinnedTabEnabled(Profile::FromBrowserContext(
           active_web_contents->GetBrowserContext()))) {

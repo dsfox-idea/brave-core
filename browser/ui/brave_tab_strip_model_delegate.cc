@@ -7,6 +7,7 @@
 
 #include <algorithm>
 
+// Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -16,6 +17,7 @@ namespace chrome {
 
 bool BraveTabStripModelDelegate::CanMoveTabsToWindow(
     const std::vector<int>& indices) {
+  // Growser-gh12
   if (!brave_tabs::IsSharedPinnedTabEnabled(browser_->GetProfile())) {
     return BrowserTabStripModelDelegate::CanMoveTabsToWindow(indices);
   }

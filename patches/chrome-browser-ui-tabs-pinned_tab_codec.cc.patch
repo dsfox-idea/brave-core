@@ -1,10 +1,12 @@
 diff --git a/chrome/browser/ui/tabs/pinned_tab_codec.cc b/chrome/browser/ui/tabs/pinned_tab_codec.cc
-index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..7d5e9d2cd655bccf79cd53ab76176b1cfe247f75 100644
+index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..27c1e369a2eaff4e75240993835b569f5d1247af 100644
 --- a/chrome/browser/ui/tabs/pinned_tab_codec.cc
 +++ b/chrome/browser/ui/tabs/pinned_tab_codec.cc
-@@ -37,7 +37,8 @@ base::DictValue EncodeTab(const GURL& url) {
+@@ -36,8 +36,10 @@ base::DictValue EncodeTab(const GURL& url) {
+ }
  
  // Encodes all the pinned tabs from `browser` into `serialized_tabs`.
++// Growser-gh12
  void EncodePinnedTabs(BrowserWindowInterface* browser,
 -                      base::ListValue& serialized_tabs) {
 +                      base::ListValue& serialized_tabs,
@@ -12,13 +14,14 @@ index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..7d5e9d2cd655bccf79cd53ab76176b1c
    const TabStripModel* const tab_model = browser->GetTabStripModel();
    for (const tabs::TabInterface* tab : *tab_model) {
      if (!tab->IsPinned()) {
-@@ -45,10 +46,18 @@ void EncodePinnedTabs(BrowserWindowInterface* browser,
+@@ -45,10 +47,20 @@ void EncodePinnedTabs(BrowserWindowInterface* browser,
      }
  
      content::WebContents* web_contents = tab->GetContents();
 +    if (BraveShouldSkipPinnedTab(browser, web_contents)) {
 +      continue;
 +    }
++    // Growser-gh12
 +    web_contents = brave_tabs::ResolveSharedPinnedTab(web_contents);
 +    if (!encoded.insert(web_contents).second) {
 +      continue;
@@ -27,26 +30,29 @@ index cc444160cbba45a26dd68a86e2617b8ebd9da0a1..7d5e9d2cd655bccf79cd53ab76176b1c
          web_contents->GetController().GetLastCommittedEntry();
      if (entry) {
        serialized_tabs.Append(EncodeTab(entry->GetURL()));
++      // Growser-gh61
 +      BraveModifyEncodedPinnedTab(web_contents, serialized_tabs.back(), kURL);
      }
    }
  }
-@@ -78,11 +87,12 @@ void PinnedTabCodec::WritePinnedTabs(Profile* profile) {
+@@ -78,11 +90,14 @@ void PinnedTabCodec::WritePinnedTabs(Profile* profile) {
    }
  
    base::ListValue values;
++  // Growser-gh12
 +  base::flat_set<const content::WebContents*> encoded;
    ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
 -      [profile, &values](BrowserWindowInterface* browser) {
++      // Growser-gh12
 +      [profile, &values, &encoded](BrowserWindowInterface* browser) {
          if (browser->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
              browser->GetProfile() == profile) {
 -          EncodePinnedTabs(browser, values);
-+          EncodePinnedTabs(browser, values, encoded);
++          EncodePinnedTabs(browser, values, encoded);  // Growser-gh12
          }
          return true;
        });
-@@ -120,6 +130,7 @@ StartupTabs PinnedTabCodec::ReadPinnedTabs(Profile* profile) {
+@@ -120,6 +135,7 @@ StartupTabs PinnedTabCodec::ReadPinnedTabs(Profile* profile) {
      }
      std::optional<StartupTab> tab = DecodeTab(serialized_tab.GetDict());
      if (tab.has_value()) {

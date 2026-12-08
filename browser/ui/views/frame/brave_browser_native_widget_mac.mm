@@ -6,6 +6,7 @@
 #include "brave/browser/ui/views/frame/brave_browser_native_widget_mac.h"
 
 #include "brave/app/brave_command_ids.h"
+// Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "chrome/browser/profiles/profile.h"
@@ -84,6 +85,7 @@ bool BraveBrowserNativeWidgetMac::ExecuteCommand(
     int32_t command,
     ui::mojom::WindowOpenDisposition window_open_disposition,
     bool is_before_first_responder) {
+  // Growser-gh12
   if (command == IDC_CLOSE_TAB && is_before_first_responder) {
     // Keep Command-W from closing shared pins. The File menu can close them.
     if (BrowserView* browser_view = browser_view_.get()) {

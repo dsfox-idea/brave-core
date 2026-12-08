@@ -35,6 +35,7 @@
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/closing_last_tab_controller.h"
+// Growser-gh65
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_region_view.h"
@@ -873,6 +874,7 @@ void BringAllTabs(BrowserWindowInterface* browser) {
   std::stack<std::unique_ptr<tabs::TabModel>> detached_pinned_tabs;
   std::stack<std::unique_ptr<tabs::TabModel>> detached_unpinned_tabs;
 
+  // Growser-gh65
   const bool shared_pinned_tab_enabled =
       brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile());
 

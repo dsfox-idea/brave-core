@@ -22,6 +22,7 @@
 
 namespace brave_tabs {
 
+// Growser-gh12
 bool IsSharedPinnedTabEnabled(const Profile* profile) {
   return base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
          (!profile->IsIncognitoProfile() || profile->IsTor()) &&
@@ -35,7 +36,7 @@ bool AreAllTabsSharedPinnedTabs(BrowserWindowInterface* browser) {
     return false;
   }
 
-  if (!IsSharedPinnedTabEnabled(browser->GetProfile())) {
+  if (!IsSharedPinnedTabEnabled(browser->GetProfile())) {  // Growser-gh12
     return false;
   }
 

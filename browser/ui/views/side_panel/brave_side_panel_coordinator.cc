@@ -115,6 +115,7 @@ void BraveSidePanelCoordinator::Show(
     const UniqueKey& entry,
     std::optional<SidePanelOpenTrigger> open_trigger,
     bool suppress_animations) {
+  // Growser-gh65
   auto* controller =
       sidebar::SidebarController::From(base::to_address(browser_));
   if (!controller) {
@@ -170,6 +171,7 @@ void BraveSidePanelCoordinator::Toggle(SidePanelEntryKey key,
 
 std::optional<SidePanelEntry::Key>
 BraveSidePanelCoordinator::GetLastActiveEntryKey() const {
+  // Growser-gh65
   if (!sidebar::SidebarController::From(base::to_address(browser_))) {
     return std::nullopt;
   }
@@ -197,6 +199,7 @@ void BraveSidePanelCoordinator::PopulateSidePanel(
     std::optional<std::unique_ptr<views::View>> content_view) {
   CHECK(entry);
 
+  // Growser-gh65
   if (!sidebar::SidebarController::From(base::to_address(browser_))) {
     SidePanelCoordinator::PopulateSidePanel(
         supress_animations, unique_key, open_trigger, entry,

@@ -93,6 +93,7 @@ class SharedPinnedTabService : public KeyedService,
                   const TabStripModelChange::Insert* insert);
   void OnTabMoved(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Move* move);
+  // Growser-gh12
   void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabRemoved(TabStripModel* tab_strip_model,
                     const TabStripModelChange::Remove* remove);
@@ -107,6 +108,7 @@ class SharedPinnedTabService : public KeyedService,
   void SynchronizeMovedPinnedTab(int from, int to);
   void SynchronizeNewBrowser(BrowserWindowInterface* browser);
 
+  // Growser-gh12
   void MoveSelectedSharedTab(base::WeakPtr<BrowserWindowInterface> browser,
                              base::WeakPtr<content::WebContents> selected);
   void MoveSharedWebContentsToBrowser(BrowserWindowInterface* browser,

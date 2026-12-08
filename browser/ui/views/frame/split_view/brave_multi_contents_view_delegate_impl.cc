@@ -37,6 +37,7 @@ void BraveMultiContentsViewDelegateImpl::WebContentsFocused(
   // its contents area is clicked/focused. Likewise, it never reactivates
   // the normal tab that gets clicked back into after the panel became
   // active. Activate directly in both cases.
+  // Growser-gh65
   // Incognito windows have no SidebarController, and so no web panel.
   auto* sidebar_controller =
       sidebar::SidebarController::From(base::to_address(bwi_));

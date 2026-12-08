@@ -45,7 +45,7 @@ void RegisterBraveProfilePrefs(PrefRegistrySimple* registry) {
   registry->RegisterBooleanPref(kVerticalTabsShowScrollbar, false);
   registry->RegisterBooleanPref(kShowHorizontalTabScrollButtons, false);
 
-  registry->RegisterBooleanPref(kSharedPinnedTab, true);
+  registry->RegisterBooleanPref(kSharedPinnedTab, true);  // Growser-gh12
 
   if (base::FeatureList::IsEnabled(tabs::kBraveTreeTab)) {
     registry->RegisterBooleanPref(kTreeTabsEnabled, false);

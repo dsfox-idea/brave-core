@@ -107,6 +107,7 @@ content::BrowserContext* SidebarServiceFactory::GetBrowserContextToUse(
 
 void SidebarServiceFactory::RegisterProfilePrefs(
     user_prefs::PrefRegistrySyncable* registry) {
+  // Growser-gh58
   SidebarService::RegisterProfilePrefs(registry, GetDefaultShowSidebarOption());
 }
 

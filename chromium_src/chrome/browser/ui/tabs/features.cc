@@ -18,6 +18,7 @@ BASE_FEATURE(kBraveChangeActiveTabOnScrollEvent,
              base::FEATURE_ENABLED_BY_DEFAULT);
 #endif  // BUILDFLAG(IS_LINUX)
 
+// Growser-gh12
 BASE_FEATURE(kBraveSharedPinnedTabs, base::FEATURE_ENABLED_BY_DEFAULT);
 
 BASE_FEATURE(kBraveHorizontalTabsUpdate, base::FEATURE_ENABLED_BY_DEFAULT);

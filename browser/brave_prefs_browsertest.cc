@@ -117,6 +117,7 @@ IN_PROC_BROWSER_TEST_F(BraveProfilePrefsBrowserTest, MiscBravePrefs) {
   EXPECT_FALSE(chrome_test_utils::GetProfile(this)->GetPrefs()->GetBoolean(
       brave_wallet::kShowWalletIconOnToolbar));
 #endif
+  // Growser-gh58
   EXPECT_TRUE(chrome_test_utils::GetProfile(this)->GetPrefs()->GetBoolean(
       prefs::kCtrlTabMru));
 #if !BUILDFLAG(USE_GCM_FROM_PLATFORM)

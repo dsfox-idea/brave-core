@@ -59,6 +59,7 @@ std::optional<SidebarItem> AddItemForSidePanelIdIfNeeded(Profile* profile,
 bool IsDisabledItemForPrivate(SidebarItem::BuiltInItemType type);
 bool IsDisabledItemForGuest(SidebarItem::BuiltInItemType type);
 
+// Growser-gh58
 SidebarService::ShowSidebarOption GetDefaultShowSidebarOption();
 
 // Get bubble arrow direction based on sidebar position.

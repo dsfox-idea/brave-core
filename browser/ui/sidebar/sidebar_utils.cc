@@ -103,6 +103,7 @@ bool HiddenDefaultSidebarItemsContains(SidebarService* service,
 
 bool CanUseSidebar(BrowserWindowInterface* browser) {
   DCHECK(browser);
+  // Growser-gh65
   const auto* profile = browser->GetProfile();
   return browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&
          (!profile->IsIncognitoProfile() || profile->IsTor());
@@ -374,12 +375,13 @@ bool IsDisabledItemForGuest(SidebarItem::BuiltInItemType type) {
   return false;
 }
 
+// Growser-gh58
 SidebarService::ShowSidebarOption GetDefaultShowSidebarOption() {
 #if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
   return ShowSidebarOption::kShowNever;
 #else
   if (!base::CommandLine::ForCurrentProcess()->HasSwitch(
-          switches::kDontShowSidebarOnNonStable)) {
+          switches::kDontShowSidebarOnNonStable)) {  // Growser-gh58
     return ShowSidebarOption::kShowAlways;
   }
 

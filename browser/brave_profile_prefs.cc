@@ -224,6 +224,7 @@ void OverrideDefaultPrefValues(user_prefs::PrefRegistrySyncable* registry) {
       prefs::kRestoreOnStartup,
       base::Value(SessionStartupPref::kPrefValueLast));
 
+  // Growser-gh58
   registry->SetDefaultPrefValue(prefs::kCtrlTabMru, base::Value(true));
 
   // Show download prompt by default

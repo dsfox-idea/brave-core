@@ -27,7 +27,7 @@
 #include "base/files/file_util.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
-#include "base/test/test_future.h"
+#include "base/test/test_future.h"  // Growser-gh58
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -1247,6 +1247,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DisabledItemsTest) {
 
 }
 
+// Growser-gh65
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, IncognitoHasNoSidebar) {
   ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());

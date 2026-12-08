@@ -17,8 +17,9 @@
 #include "base/memory/raw_ptr.h"
 #include "base/notreached.h"
 #include "brave/browser/ui/brave_browser_window.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh12
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+// Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_dummy_view.h"
 #include "chrome/browser/profiles/profile.h"
@@ -198,6 +199,7 @@ WEB_CONTENTS_USER_DATA_KEY_IMPL(DummyContentsData);
 
 }  // namespace
 
+// Growser-gh12
 content::WebContents* brave_tabs::ResolveSharedPinnedTab(
     content::WebContents* contents) {
   if (auto* dummy = DummyContentsData::FromWebContents(contents)) {
@@ -216,7 +218,7 @@ SharedPinnedTabService::SharedPinnedTabService(Profile* profile)
       base::BindRepeating(&SharedPinnedTabService::OnSharedPinnedTabPrefChanged,
                           weak_ptr_factory_.GetWeakPtr()));
 
-  if (brave_tabs::IsSharedPinnedTabEnabled(profile_)) {
+  if (brave_tabs::IsSharedPinnedTabEnabled(profile_)) {  // Growser-gh12
     browser_collection_observation_.Observe(
         GlobalBrowserCollection::GetInstance());
   }
@@ -393,6 +395,7 @@ void SharedPinnedTabService::OnTabStripModelChanged(
     OnTabRemoved(tab_strip_model, change.GetRemove());
   } else if (change.type() == TabStripModelChange::Type::kMoved) {
     OnTabMoved(tab_strip_model, change.GetMove());
+    // Growser-gh12
   } else if (change.type() == TabStripModelChange::Type::kReplaced) {
     OnTabReplaced(*change.GetReplace());
   }
@@ -402,6 +405,7 @@ void SharedPinnedTabService::OnTabStripModelChanged(
   }
 }
 
+// Growser-gh12
 void SharedPinnedTabService::OnTabReplaced(
     const TabStripModelChange::Replace& replace) {
   auto pin = std::ranges::find(pinned_tab_data_, replace.old_contents.get(),
@@ -497,6 +501,7 @@ void SharedPinnedTabService::OnTabChangedAt(tabs::TabInterface* tab,
       continue;
     }
 
+    // Growser-gh12
     if (tab_strip_model->ContainsIndex(index)) {
       auto* contents = tab_strip_model->GetWebContentsAt(index);
       if (brave_tabs::ResolveSharedPinnedTab(contents) == iter->shared_contents) {
@@ -659,12 +664,14 @@ void SharedPinnedTabService::OnActiveTabChanged(
     return;
   }
 
+  // Growser-gh12
   if (active_index >= static_cast<int>(pinned_tab_data_.size()) ||
       pinned_tab_data_[active_index].contents_owner_model == tab_strip_model) {
     // this pinned tab already has the shared contents.
     return;
   }
 
+  // Growser-gh12
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
       FROM_HERE,
       base::BindOnce(
@@ -677,6 +684,7 @@ void SharedPinnedTabService::OnTabUnpinned(
     TabStripModel* tab_strip_model,
     base::WeakPtr<content::WebContents> contents,
     int index) {
+  // Growser-gh12
   if (!contents || !tab_strip_model->GetTabForWebContents(contents.get())) {
     return;
   }
@@ -693,6 +701,7 @@ void SharedPinnedTabService::OnTabUnpinned(
   // different from |index|.
   auto iter = std::ranges::find(pinned_tab_data_, shared_contents,
                                 &PinnedTabData::shared_contents);
+  // Growser-gh12
   if (iter == pinned_tab_data_.end()) {
     return;
   }
@@ -706,6 +715,7 @@ void SharedPinnedTabService::OnTabUnpinned(
 
     DCHECK_NE(iter->contents_owner_model, tab_strip_model);
 
+    // Growser-gh12
     std::unique_ptr<content::WebContents> unique_shared_contents;
     if (iter->contents_owner_model) {
       unique_shared_contents = iter->contents_owner_model->DiscardWebContents(
@@ -722,6 +732,7 @@ void SharedPinnedTabService::OnTabUnpinned(
 
     tab_strip_model->DiscardWebContents(contents.get(),
                                         std::move(unique_shared_contents));
+    // Growser-gh12
     sidebar::OnPinnedTabStateChanged(
         tab_strip_model->GetTabForWebContents(shared_contents));
   } else {
@@ -863,6 +874,7 @@ void SharedPinnedTabService::SynchronizeNewBrowser(
   }
 }
 
+// Growser-gh12
 void SharedPinnedTabService::MoveSelectedSharedTab(
     base::WeakPtr<BrowserWindowInterface> browser,
     base::WeakPtr<content::WebContents> selected) {
@@ -952,10 +964,12 @@ void SharedPinnedTabService::MoveSharedWebContentsToBrowser(
     // contents after we restore the tab.
     tab_strip_model->CloseWebContentsAt(index + 1, /* close_type */ 0);
   }
+  // Growser-gh12
   sidebar::OnPinnedTabMoved(tab_strip_model->GetTabAtIndex(index));
 }
 
 void SharedPinnedTabService::OnSharedPinnedTabPrefChanged() {
+  // Growser-gh12
   const bool enabled = brave_tabs::IsSharedPinnedTabEnabled(profile_);
   if (enabled == browser_collection_observation_.IsObserving()) {
     return;

@@ -7,8 +7,9 @@
 #define BRAVE_BROWSER_UI_TABS_PUBLIC_SHARED_PINNED_TAB_UTILS_H_
 
 class BrowserWindowInterface;
-class Profile;
+class Profile;  // Growser-gh12
 
+// Growser-gh12
 namespace content {
 class WebContents;
 }
@@ -18,6 +19,7 @@ namespace brave_tabs {
 // Growser-gh12: standard Incognito uses window-local pinned tabs.
 bool IsSharedPinnedTabEnabled(const Profile* profile);
 
+// Growser-gh12
 // Returns the live contents a shared pin represents, or contents itself for
 // an ordinary tab.
 content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);

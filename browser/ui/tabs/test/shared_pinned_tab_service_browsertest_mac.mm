@@ -9,16 +9,17 @@
 #include <Carbon/Carbon.h>
 
 #include "base/test/run_until.h"
-#include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh12
 #include "chrome/app/chrome_command_ids.h"
-#include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/profiles/profile.h"  // Growser-gh12
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #import "chrome/browser/ui/views/frame/browser_native_widget_mac.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/test/base/interactive_test_utils.h"
-#include "components/prefs/pref_service.h"
+#include "components/prefs/pref_service.h"  // Growser-gh12
 
+// Growser-gh12
 namespace {
 
 bool PressCloseTabShortcut(BrowserWindowInterface* browser) {
@@ -58,6 +59,7 @@ bool PressCloseTabShortcut(BrowserWindowInterface* browser) {
 
 }  // namespace
 
+// Growser-gh12
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CloseTabShortCutShouldBeDisabled) {
   auto* browser = CreateNewBrowser();
@@ -87,6 +89,7 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   EXPECT_EQ(browser->tab_strip_model()->count(), 1);
 }
 
+// Growser-gh12
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CommandWClosesAnIncognitoPinnedTab) {
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());

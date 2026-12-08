@@ -136,6 +136,7 @@ void SharedPinnedTabServiceBrowserTest::TearDownInProcessBrowserTestFixture() {
   PlatformBrowserTest::TearDownInProcessBrowserTestFixture();
 }
 
+// Growser-gh12
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        IncognitoPinsStayInTheirWindow) {
   auto* first = CreateIncognitoBrowser(browser()->GetProfile());
@@ -302,6 +303,7 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, ActivatePinnedTab) {
       tab_strip_model_1->GetWebContentsAt(0)));
 }
 
+// Growser-gh12
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        MovesPlayingVideoBackToOriginalWindow) {
   embedded_test_server()->ServeFilesFromSourceDirectory(

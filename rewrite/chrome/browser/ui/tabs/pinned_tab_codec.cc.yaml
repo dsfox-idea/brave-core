@@ -8,6 +8,7 @@ substitutions:
     regex:
       re_pattern: 'void EncodePinnedTabs\(BrowserWindowInterface\* browser,\s+base::ListValue& serialized_tabs\)'
       replace: |-
+        // Growser-gh12
         void EncodePinnedTabs(BrowserWindowInterface* browser,
                               base::ListValue& serialized_tabs,
                               base::flat_set<const content::WebContents*>& encoded)
@@ -19,6 +20,7 @@ substitutions:
             if (BraveShouldSkipPinnedTab(browser, web_contents)) {
               continue;
             }
+            // Growser-gh12
             web_contents = brave_tabs::ResolveSharedPinnedTab(web_contents);
             if (!encoded.insert(web_contents).second) {
               continue;
@@ -26,15 +28,17 @@ substitutions:
 
   - description: 'Share the encoded pin set across profile windows'
     regex:
-      re_pattern: '(  base::ListValue values;\n)(  ForEachCurrentBrowserWindowInterfaceOrderedByActivation\(\n      \[profile, &values)'
+      re_pattern: '(  base::ListValue values;\n)(  ForEachCurrentBrowserWindowInterfaceOrderedByActivation\(\n)(      \[profile, &values)'
       replace: |-
-        \1  base::flat_set<const content::WebContents*> encoded;
-        \2, &encoded
+        \1  // Growser-gh12
+          base::flat_set<const content::WebContents*> encoded;
+        \2      // Growser-gh12
+        \3, &encoded
 
   - description: 'Pass the encoded pin set into the codec'
     regex:
       re_pattern: 'EncodePinnedTabs\(browser, values\);'
-      replace: 'EncodePinnedTabs(browser, values, encoded);'
+      replace: 'EncodePinnedTabs(browser, values, encoded);  // Growser-gh12'
 
   - description: 'Add handler to modify encoded pinned tab'
     regex:
