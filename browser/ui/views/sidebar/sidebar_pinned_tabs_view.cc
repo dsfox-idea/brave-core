@@ -729,6 +729,15 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
   }
 
   const auto* label = sidebar::GetPinnedTabLabel(contents);
+  // Growser-gh26: Reset to the cached favicon if the page has not loaded one.
+  gfx::ImageSkia page_icon = GetPageIcon(index);
+  if (page_icon.isNull()) {
+    const auto cached_icon = fallback_favicons_.find(home->host());
+    if (cached_icon != fallback_favicons_.end()) {
+      page_icon = cached_icon->second;
+    }
+  }
+
   // Growser-gh15
   std::optional<SidebarEditPinBubble::ContainerControl> container_control;
   if (auto selection =
@@ -748,8 +757,9 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
   }
   pin_bubble_ =
       SidebarEditPinBubble::Show(
-          source, label ? *label : contents->GetTitle(), *home,
-          GetPageIcon(index), sidebar::GetPinnedTabEncodedIcon(contents),
+          source, label ? *label : contents->GetTitle(), *home, page_icon,
+          sidebar::GetPinnedTabCustomIcon(contents),
+          sidebar::GetPinnedTabEncodedIcon(contents),
           base::BindRepeating(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle, const std::u16string& label,
