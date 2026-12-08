@@ -368,6 +368,9 @@ bool SharedPinnedTabService::BrowserClosing(TabStripModel* tab_strip_model) {
     return false;
   } else {
     CHECK(!profile_will_be_destroyed_);
+    // Growser-gh12: an empty strip has nothing to detach, so no second
+    // OnWindowClosing() follows; returning true would stall the close.
+    const bool had_tabs = !tab_strip_model->empty();
 
     // Try caching shared contents from the closing browser.
     for (int i = tab_strip_model->IndexOfFirstNonPinnedTab() - 1; i >= 0; --i) {
@@ -385,7 +388,7 @@ bool SharedPinnedTabService::BrowserClosing(TabStripModel* tab_strip_model) {
         pinned_tab_data.contents_owner_model = nullptr;
       }
     }
-    return tab_strip_model->empty();
+    return had_tabs && tab_strip_model->empty();  // Growser-gh12
   }
 }
 
