@@ -2100,8 +2100,6 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
 
   const int r = views::LayoutProvider::Get()->GetCornerRadiusMetric(
       kRoundedCornersBorderRadius);
-  const int rw = views::LayoutProvider::Get()->GetCornerRadiusMetric(
-      kRoundedCornersBorderRadiusAtWindowCorner);
 
   // Open a panel with a Brave header, so the top corners are flat and only the
   // inner bottom corner varies with sidebar visibility.
@@ -2122,19 +2120,13 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
 
   // Sidebar visible: the inner bottom corner uses the regular radius regardless
   // of alignment.
+  // Growser-gh77: the window-corner radius is never used - the sidebar is
+  // always shown - so each alignment only has the regular one.
   const gfx::RoundedCornersF visible(0, 0, r, r);
-  struct Case {
-    bool right_aligned;
-    gfx::RoundedCornersF hidden;  // inner bottom corner is the window corner.
-  };
-  const Case cases[] = {
-      {true, gfx::RoundedCornersF(0, 0, rw, r)},   // right → lower-right.
-      {false, gfx::RoundedCornersF(0, 0, r, rw)},  // left  → lower-left.
-  };
 
-  for (const auto& c : cases) {
-    SCOPED_TRACE(c.right_aligned ? "right-aligned" : "left-aligned");
-    prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, c.right_aligned);
+  for (const bool right_aligned : {true, false}) {
+    SCOPED_TRACE(right_aligned ? "right-aligned" : "left-aligned");
+    prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, right_aligned);
 
     // Sidebar visible (kShowAlways): regular radius.
     service->SetSidebarShowOption(
@@ -2150,7 +2142,6 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
     RunScheduledLayouts();
     ASSERT_TRUE(browser_view()->IsSidebarVisible());
     expect_corners(visible);
-    EXPECT_NE(c.hidden, brave::GetPanelContentsRoundedCorners(browser_view()));
   }
 }
 
