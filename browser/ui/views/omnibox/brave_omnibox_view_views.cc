@@ -29,6 +29,8 @@
 #include "components/search_engines/template_url_service.h"
 #include "components/security_state/core/security_state.h"
 #include "components/url_formatter/elide_url.h"
+#include "content/public/browser/navigation_controller.h"
+#include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
@@ -94,10 +96,20 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
     return std::nullopt;
   }
 
-  auto title = base::CollapseWhitespace(contents->GetTitle(), true);
-  if (!title.empty()) {
-    base::i18n::SanitizeUserSuppliedString(&title);
+  // Show just the domain while loading or on a bare site address. Read the
+  // document title directly so a fallback URL never appears as a title.
+  const bool bare_site = url.path() == "/" && !url.has_query() && !url.has_ref();
+  const auto* entry = contents->GetController().GetLastCommittedEntry();
+  if (contents->IsLoading() || bare_site || !entry) {
+    return RestingAddress{std::move(host), {}};
   }
+
+  auto title = base::CollapseWhitespace(
+      entry->GetTitle(), /*trim_sequences_with_line_breaks=*/false);
+  if (title.find(u' ') == std::u16string::npos) {
+    return RestingAddress{std::move(host), {}};
+  }
+  base::i18n::SanitizeUserSuppliedString(&title);
   return RestingAddress{std::move(host), std::move(title)};
 }
 
@@ -141,7 +153,6 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
   }
   SchedulePaint();
 }
-
 
 std::optional<GURL> BraveOmniboxViewViews::GetURLToCopy() {
   GURL url;

@@ -61,6 +61,8 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest, PasteAndSearchTest);
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,
                            RestingAddressShowsHostAndTitle);
+  FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,
+                           RestingAddressHidesTitleWhileLoading);
 
   struct RestingAddress {
     std::u16string host;

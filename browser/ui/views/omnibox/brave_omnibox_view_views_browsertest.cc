@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "base/strings/utf_string_conversions.h"
+#include "base/test/run_until.h"
 #include "base/test/test_future.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/url_sanitizer/url_sanitizer_service_factory.h"
@@ -28,9 +29,12 @@
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
+#include "content/public/browser/navigation_controller.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "content/public/test/test_navigation_observer.h"
+#include "net/http/http_status_code.h"
+#include "net/test/embedded_test_server/controllable_http_response.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
@@ -177,7 +181,67 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
 
   view->GetFocusManager()->ClearFocus();
   ASSERT_TRUE(view->GetRestingAddress(/*hovered=*/false));
-  EXPECT_EQ(u"Updated page title", view->GetRestingAddress(/*hovered=*/false)->title);
+  EXPECT_EQ(u"Updated page title",
+            view->GetRestingAddress(/*hovered=*/false)->title);
+
+  content::TitleWatcher single_word(contents, u"Inbox");
+  ASSERT_TRUE(content::ExecJs(contents, "document.title = 'Inbox'"));
+  EXPECT_EQ(u"Inbox", single_word.WaitAndGetTitle());
+  const auto single_word_address = view->GetRestingAddress(/*hovered=*/false);
+  ASSERT_TRUE(single_word_address);
+  EXPECT_EQ(resting->host, single_word_address->host);
+  EXPECT_TRUE(single_word_address->title.empty());
+
+  content::TitleWatcher homepage_title(contents, u"Example site home");
+  ASSERT_TRUE(content::ExecJs(
+      contents, "history.replaceState(null, '', '/');"
+                "document.title = 'Example site home';"));
+  EXPECT_EQ(u"Example site home", homepage_title.WaitAndGetTitle());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return contents->GetLastCommittedURL() == https_server.GetURL("/");
+  }));
+  const auto homepage_address = view->GetRestingAddress(/*hovered=*/false);
+  ASSERT_TRUE(homepage_address);
+  EXPECT_EQ(resting->host, homepage_address->host);
+  EXPECT_TRUE(homepage_address->title.empty());
+}
+
+// Growser-gh78
+IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
+                       RestingAddressHidesTitleWhileLoading) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  net::test_server::ControllableHttpResponse page(&https_server, "/slow-page");
+  net::test_server::ControllableHttpResponse frame(&https_server, "/slow-frame");
+  ASSERT_TRUE(https_server.Start());
+
+  auto* view = static_cast<BraveOmniboxViewViews*>(omnibox_view());
+  auto* contents = browser()->GetTabStripModel()->GetActiveWebContents();
+  view->GetFocusManager()->ClearFocus();
+  content::TitleWatcher title(contents, u"Slow page title");
+
+  const GURL url = https_server.GetURL("/slow-page");
+  contents->GetController().LoadURLWithParams(
+      content::NavigationController::LoadURLParams(url));
+  page.WaitForRequest();
+  page.Send(net::HTTP_OK, "text/html",
+            "<title>Slow page title</title><iframe src='/slow-frame'></iframe>");
+  page.Done();
+  frame.WaitForRequest();
+  EXPECT_EQ(u"Slow page title", title.WaitAndGetTitle());
+  ASSERT_TRUE(contents->IsLoading());
+
+  const auto during_load = view->GetRestingAddress(/*hovered=*/false);
+  ASSERT_TRUE(during_load);
+  EXPECT_TRUE(during_load->title.empty());
+  EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/true));
+
+  frame.Send(net::HTTP_OK, "text/html", "<p>Frame loaded</p>");
+  frame.Done();
+  ASSERT_TRUE(content::WaitForLoadStop(contents));
+  const auto loaded = view->GetRestingAddress(/*hovered=*/false);
+  ASSERT_TRUE(loaded);
+  EXPECT_EQ(during_load->host, loaded->host);
+  EXPECT_EQ(u"Slow page title", loaded->title);
 }
 
 IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest, PasteAndSearchTest) {
