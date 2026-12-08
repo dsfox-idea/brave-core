@@ -3669,6 +3669,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  // Growser: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
+  auto* pins = GetSidebarPinnedTabsView();
+  EXPECT_EQ(38, pins->GetEntryForTesting(1)->y() -
+                    pins->GetEntryForTesting(0)->y());
 
   // Shrink until the sidebar cannot hold them all. Growser-149 moved the block
   // to the top of the sidebar and took away the divider above it, so it fits

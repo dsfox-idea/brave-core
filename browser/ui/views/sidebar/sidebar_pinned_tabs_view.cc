@@ -88,35 +88,11 @@ namespace {
 constexpr gfx::Size kIconSize(SidebarButtonView::kExternalIconSize,
                               SidebarButtonView::kExternalIconSize);
 
-constexpr net::NetworkTrafficAnnotationTag kPinnedFaviconTrafficAnnotation =
-    net::DefineNetworkTrafficAnnotation("growser_sidebar_pinned_favicon", R"(
-      semantics {
-        sender: "Growser sidebar pinned tabs"
-        description:
-          "Requests the favicon for a pinned site from Growser's own favicon "
-          "proxy, which fetches it without passing anything about the user "
-          "on."
-        trigger:
-          "A pin is visible in the sidebar and has no custom or locally "
-          "available favicon."
-        data: "The pinned site's origin and the requested image size."
-        destination: OTHER
-        destination_other: "Growser's backend (the redirector endpoint)."
-      }
-      policy {
-        cookies_allowed: NO
-        setting: "Turning off sidebar pins stops these requests."
-        policy_exception_justification: "Not implemented."
-      })");
-
-// Entries are sidebar buttons, so they carry the sidebar button's height and
-// margins. Margin collapsing makes the gap between two of them one margin.
 constexpr int kEntryHeight = SidebarButtonView::kSidebarButtonSize;
-constexpr int kSpacing = SidebarButtonView::kMargin;
-// Growser-149: the block sits at the very top of the sidebar now, so it has
-// nothing above its first entry - the divider moved down to the block that
-// carries bookmarks, reading list and the gear.
-constexpr int kLeadingHeight = 0;
+// Growser: pin centers are 38 DIP apart. Keep the regular button margins
+// at the top and bottom of the block.
+constexpr int kSpacing = 10;
+constexpr int kOuterMargins = SidebarButtonView::kMargin * 2;
 
 // Growser-150: the active tab's light. A thin bar, and a glow that is a real
 // blur rather than a gradient rectangle - a rectangle has hard top and bottom
@@ -150,8 +126,8 @@ tabs::TabInterface* GetSidebarPinForEdit(BrowserWindowInterface* browser,
 SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
     : browser_(browser) {
   SetLayoutManager(std::make_unique<views::BoxLayout>(
-                       views::BoxLayout::Orientation::kVertical))
-      ->SetCollapseMarginsSpacing(true);
+      views::BoxLayout::Orientation::kVertical, gfx::Insets(), kSpacing,
+      /*collapse_margins_spacing=*/true));
 
   auto* prefs = browser_->GetProfile()->GetPrefs();
   auto on_setting_changed = base::BindRepeating(
@@ -219,8 +195,7 @@ int SidebarPinnedTabsView::HostedCapacity() const {
   }
   // Keep the add button visible when some pins need to overflow to the strip.
   const int capacity = sidebar::CalculatePinnedTabsCapacity(
-      height() - kEntryHeight - kSpacing, kEntryHeight, kSpacing,
-      kLeadingHeight);
+      height(), kEntryHeight, kSpacing, kOuterMargins);
   return std::min(capacity, static_cast<int>(entries_.size()));
 }
 
@@ -311,10 +286,10 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
 
   // Ask for everything: the layout hands over what it can spare, and Layout()
   // turns that height into the number of entries that fit.
-  const int width = kEntryHeight + kSpacing * 2;
-  const int height =
-      kLeadingHeight + kSpacing +
-      (static_cast<int>(entries_.size()) + 1) * (kEntryHeight + kSpacing);
+  const int width = kEntryHeight + SidebarButtonView::kMargin * 2;
+  const int count = static_cast<int>(entries_.size());
+  const int height = kOuterMargins + count * kEntryHeight +
+                     (count - 1) * kSpacing;
   return {width, height};
 }
 
