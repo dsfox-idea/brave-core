@@ -32,12 +32,14 @@
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/sidebar/browser/sidebar_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
 #include "chrome/browser/tab_list/tab_list_interface.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
@@ -78,6 +80,10 @@ content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
 #endif
 
 namespace sidebar {
+
+std::optional<base::Value> EncodeSuspendedSidebarPin(
+    content::WebContents* contents);
+void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser);
 
 namespace {
 
@@ -278,6 +284,118 @@ bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
 
   auto* vertical_tabs = VerticalTabController::From(browser);
   return !vertical_tabs || !vertical_tabs->ShouldShowBraveVerticalTabs();
+}
+
+void UpdateSidebarPinsForShowPreference(
+    base::WeakPtr<BrowserWindowInterface> browser) {
+  if (!browser || !CanUseSidebar(browser.get()) ||
+      browser->IsDeleteScheduled() ||
+      browser->GetTabStripModel()->closing_all()) {
+    return;
+  }
+  auto* profile = browser->GetProfile();
+  if (profile->IsOffTheRecord() || profile->ShutdownStarted()) {
+    return;
+  }
+
+  auto* prefs = profile->GetPrefs();
+  if (prefs->GetInteger(kSidebarShowOption) !=
+      static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
+    prefs->ClearPref(kSidebarPinsSuspendedForNever);
+    RestoreSuspendedSidebarPins(browser.get());
+    return;
+  }
+
+  // Growser: handle the transition once, even when several windows observe it.
+  // A later window can contain ordinary pins added while Never is selected.
+  if (prefs->GetBoolean(kSidebarPinsSuspendedForNever)) {
+    return;
+  }
+
+  std::vector<tabs::TabHandle> pins;
+  base::flat_set<content::WebContents*> seen;
+  std::vector<base::WeakPtr<BrowserWindowInterface>> pin_only_windows;
+  ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
+      [&](BrowserWindowInterface* window) {
+        if (window->GetProfile() != profile ||
+            !ShouldHostSidebarPinnedTabs(window) ||
+            window->IsDeleteScheduled()) {
+          return true;
+        }
+        auto* model = window->GetTabStripModel();
+        if (model->closing_all()) {
+          return true;
+        }
+
+        int closable_pins = 0;
+        for (auto* tab : *model) {
+          if (!tab->IsPinned()) {
+            break;
+          }
+          if (IsWebPanelTab(window, tab->GetContents()) ||
+              !model->IsTabClosable(tab)) {
+            continue;
+          }
+          auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
+          if (!contents || contents->NeedToFireBeforeUnload()) {
+            continue;
+          }
+          ++closable_pins;
+          if (seen.insert(contents).second) {
+            pins.push_back(tab->GetHandle());
+          }
+        }
+        if (closable_pins > 0 && closable_pins == model->count()) {
+          pin_only_windows.push_back(window->GetWeakPtr());
+        }
+        return true;
+      });
+
+  if (pins.empty()) {
+    prefs->SetBoolean(kSidebarPinsSuspendedForNever, true);
+    prefs->CommitPendingWrite();
+    return;
+  }
+
+  // Closing a shared pin also removes the matching rows in other windows.
+  for (const auto& window : pin_only_windows) {
+    if (window) {
+      chrome::AddTabAt(window.get(), GURL(), -1, /*foreground=*/true);
+    }
+  }
+
+  auto saved = prefs->GetList(kSidebarSuspendedPins).Clone();
+  for (const auto& handle : pins) {
+    auto* tab = handle.Get();
+    if (!tab || !tab->IsPinned()) {
+      continue;
+    }
+    auto* window = tab->GetBrowserWindowInterface();
+    if (!window || window->IsDeleteScheduled()) {
+      continue;
+    }
+    auto* model = window->GetTabStripModel();
+    auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
+    if (!contents || contents->NeedToFireBeforeUnload() ||
+        !model->IsTabClosable(tab)) {
+      continue;
+    }
+    auto entry = EncodeSuspendedSidebarPin(contents);
+    if (!entry || model->count() <= 1) {
+      continue;
+    }
+
+    model->CloseWebContentsAt(model->GetIndexOfTab(tab),
+                              TabCloseTypes::CLOSE_NONE);
+    if (!handle.Get()) {
+      saved.Append(std::move(*entry));
+    }
+  }
+
+  prefs->SetList(kSidebarSuspendedPins, std::move(saved));
+  prefs->SetBoolean(kSidebarPinsSuspendedForNever, true);
+  PinnedTabCodec::WritePinnedTabs(profile);
+  prefs->CommitPendingWrite();
 }
 
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,

@@ -12,11 +12,13 @@
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
-#include "chrome/browser/ui/side_panel/side_panel_ui.h"
+#include "chrome/browser/ui/layout_constants.h"
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/pointer/touch_ui_controller.h"
+#include "ui/gfx/geometry/insets.h"
 #include "ui/menus/simple_menu_model.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/context_menu_controller.h"
@@ -76,7 +78,7 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
   UpdateToolbarButtonIcon();
   UpdateButtonVisibility();
-  UpdateButtonState();
+  UpdateButtonLabel();
   SetFocusBehavior(FocusBehavior::ALWAYS);
   set_context_menu_controller(this);
   button_controller()->set_notify_action(
@@ -86,16 +88,23 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
 SidePanelButton::~SidePanelButton() = default;
 
-void SidePanelButton::OnThemeChanged() {
-  ToolbarButton::OnThemeChanged();
+// Growser: use the same desktop glyph size as the address bar while keeping
+// the toolbar button's original hit target.
+void SidePanelButton::UpdateIcon() {
+  SetLayoutInsetDelta(
+      gfx::Insets((ToolbarButton::GetIconSize() - GetIconSize()) / 2));
+  ToolbarButton::UpdateIcon();
+}
 
-  // Theme change clears button's highlight state.
-  UpdateButtonState();
+int SidePanelButton::GetIconSize() const {
+  return ui::TouchUiController::Get()->touch_ui()
+             ? ToolbarButton::GetIconSize()
+             : GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize);
 }
 
 void SidePanelButton::OnShowSidebarOptionChanged(
     sidebar::SidebarService::ShowSidebarOption option) {
-  UpdateButtonState();
+  UpdateButtonLabel();
 }
 
 void SidePanelButton::ButtonPressed() {
@@ -126,7 +135,7 @@ void SidePanelButton::UpdateButtonVisibility() {
   SetVisible(show_side_panel_button_.GetValue());
 }
 
-void SidePanelButton::UpdateButtonState() {
+void SidePanelButton::UpdateButtonLabel() {
   const bool always_visible =
       sidebar_controller_->GetSidebarService()->GetSidebarShowOption() ==
       sidebar::SidebarService::ShowSidebarOption::kShowAlways;
@@ -134,7 +143,6 @@ void SidePanelButton::UpdateButtonState() {
       always_visible ? IDS_TOOLTIP_SIDEBAR_HIDE : IDS_TOOLTIP_SIDEBAR_SHOW);
   SetTooltipText(label);
   GetViewAccessibility().SetName(label);
-  SetHighlighted(always_visible);
 }
 
 BEGIN_METADATA(SidePanelButton)

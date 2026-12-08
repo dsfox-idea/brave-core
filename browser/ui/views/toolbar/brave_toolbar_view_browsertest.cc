@@ -75,6 +75,7 @@
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/pointer/touch_ui_controller.h"
+#include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/button/button_controller.h"
 #include "ui/views/view.h"
 
@@ -468,10 +469,6 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest_AIChatDisabled,
 }
 #endif
 
-// When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)
-// must collapse to zero width before the location bar is forced below its
-// minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
-// GetMinimumSize() in BraveLocationBarView.
 // Growser-gh80
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
   auto* sidebar = toolbar_view_->side_panel_button();
@@ -488,10 +485,27 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
       browser()->GetProfile());
   service->SetSidebarShowOption(ShowOption::kShowAlways);
   ASSERT_TRUE(sidebar->GetVisible());
+  EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
+
+  auto* model = browser()->GetTabStripModel();
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(
+      browser(), GURL("about:blank#sidebar-toggle-pin")));
+  model->SetTabPinned(model->active_index(), true);
+  const auto pin = model->GetActiveTab()->GetHandle();
+  const int pinned_count = model->IndexOfFirstNonPinnedTab();
+  ASSERT_GT(pinned_count, 0);
+
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return model->IndexOfFirstNonPinnedTab() == 0; }));
+  EXPECT_FALSE(pin.Get());
+
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return model->IndexOfFirstNonPinnedTab() == pinned_count; }));
+  EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
   service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowOnMouseOver, service->GetSidebarShowOption());
@@ -523,6 +537,9 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   verify(back);
   verify(forward);
   verify(reload);
+  auto* sidebar = toolbar_view_->side_panel_button();
+  ASSERT_TRUE(sidebar);
+  verify(sidebar);
   auto* bookmark = toolbar_view_->bookmark_button();
   ASSERT_TRUE(bookmark);
   verify(bookmark);
@@ -532,6 +549,10 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   verify(reload);
 }
 
+// When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)
+// must collapse to zero width before the location bar is forced below its
+// minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
+// GetMinimumSize() in BraveLocationBarView.
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
                        BraveButtonsCollapseBeforeLocationBarShrinks) {
   auto* location_bar =

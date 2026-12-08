@@ -101,8 +101,6 @@
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/sessions/session_service.h"          // Growser-gh61
 #include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
-#include "chrome/browser/themes/theme_service.h"
-#include "chrome/browser/themes/theme_service_factory.h"
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/actions/chrome_action_id.h"
@@ -2465,41 +2463,28 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
   EXPECT_FALSE(button->GetVisible());
 }
 
-// Growser: an enabled sidebar remains indicated after theme changes.
+// Growser: the sidebar setting never applies a persistent button highlight.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
-                       ButtonHighlightPersistedAfterThemeChange) {
+                       ToolbarButtonHasNoPersistentHighlight) {
+  using ShowOption = SidebarService::ShowSidebarOption;
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  auto* theme_service =
-      ThemeServiceFactory::GetForProfile(browser()->GetProfile());
   auto* button = GetSidePanelToolbarButton();
   ASSERT_TRUE(button);
-
-  // Set initial theme.
-  theme_service->SetBrowserColorScheme(
-      ThemeService::BrowserColorScheme::kLight);
-
-  auto button_highlighted = [&]() {
-    return views::InkDrop::Get(button)->GetHighlighted();
-  };
-
-  // Turn the sidebar off, then turn it on using the toolbar button.
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
   ASSERT_TRUE(button->GetVisible());
-  button->button_controller()->NotifyClick();
-  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
-            service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil([&]() { return button_highlighted(); }));
+  auto* browser_view = BrowserView::GetBrowserViewForBrowser(browser());
+  ui::test::EventGenerator event_generator(
+      views::GetRootWindow(browser_view->GetWidget()),
+      browser_view->GetNativeWindow());
+  event_generator.MoveMouseTo(
+      browser_view->toolbar()->GetBoundsInScreen().CenterPoint());
+  ASSERT_FALSE(button->IsMouseHovered());
 
-  // Switch to dark theme — this previously cleared the ink-drop highlight.
-  theme_service->SetBrowserColorScheme(ThemeService::BrowserColorScheme::kDark);
-  EXPECT_TRUE(button_highlighted())
-      << "Button highlight should be preserved after switching to dark theme";
-
-  // Switch back to light theme — highlight must survive this change too.
-  theme_service->SetBrowserColorScheme(
-      ThemeService::BrowserColorScheme::kLight);
-  EXPECT_TRUE(button_highlighted())
-      << "Button highlight should be preserved after switching to light theme";
+  for (auto next : {ShowOption::kShowNever, ShowOption::kShowAlways}) {
+    button->button_controller()->NotifyClick();
+    ASSERT_EQ(next, service->GetSidebarShowOption());
+    base::RunLoop().RunUntilIdle();
+    EXPECT_FALSE(views::InkDrop::Get(button)->GetHighlighted());
+  }
 }
 
 // Exercises the side panel's own rounded outline (SidePanel::UpdateBorder(),
@@ -3181,9 +3166,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_TRUE(base::test::RunUntil([&] { return !window; }));
 }
 
-// Growser-gh61: only a pin the sidebar shows is kept on close. While the
-// sidebar is away (mouse-over mode, or the pin does not fit) the pin is on the
-// tab strip, and closing it there closes it, as any other tab.
+// Growser-gh61: a pin returned to the tab strip closes like any other tab.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ClosingAPinOnTheTabStripClosesIt) {
   SetShowPinnedTabs(true);
@@ -3250,6 +3233,177 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
   EXPECT_TRUE(controller.CanGoBack());
 }
 
+// Growser: a disabled sidebar keeps its pins out of session restore until the
+// user enables the sidebar again.
+class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
+ public:
+  SidebarPinSuspensionBrowserTest() {
+    set_open_about_blank_on_browser_launch(false);
+  }
+
+ protected:
+  bool ShouldForceShowAlwaysOption() const override { return false; }
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       PRE_ReenablingSidebarAfterRestartRestoresPins) {
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(SessionStartupPref::LAST));
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                         GURL("about:blank#ordinary-tab")));
+
+  const GURL first_url("about:blank#first-suspended-pin");
+  const GURL second_url("about:blank#second-suspended-pin");
+  for (const GURL& url : {first_url, second_url}) {
+    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+        browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  }
+
+  SkBitmap custom_icon;
+  custom_icon.allocN32Pixels(16, 16);
+  custom_icon.eraseColor(SK_ColorMAGENTA);
+  const auto encoded_icon =
+      gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
+  ASSERT_TRUE(encoded_icon);
+  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(0), u"First pin",
+                 first_url, {});
+  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(1), u"Second pin",
+                 second_url, base::Base64Encode(*encoded_icon));
+  base::RunLoop().RunUntilIdle();
+  ASSERT_EQ(2u, profile->GetPrefs()->GetList(prefs::kPinnedTabs).size());
+
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 0 &&
+           profile->GetPrefs()->GetList(kSidebarSuspendedPins).size() == 2;
+  }));
+  ASSERT_EQ(1, tab_model()->count());
+  EXPECT_EQ(GURL("about:blank#ordinary-tab"),
+            tab_model()->GetActiveWebContents()->GetVisibleURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       ReenablingSidebarAfterRestartRestoresPins) {
+  auto* profile = browser()->GetProfile();
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowNever,
+            service->GetSidebarShowOption());
+  ASSERT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(2u, profile->GetPrefs()->GetList(kSidebarSuspendedPins).size());
+
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 2 &&
+           profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty();
+  }));
+  auto* first = tab_model()->GetWebContentsAt(0);
+  auto* second = tab_model()->GetWebContentsAt(1);
+  ASSERT_TRUE(GetPinnedTabHomeURL(first));
+  ASSERT_TRUE(GetPinnedTabHomeURL(second));
+  ASSERT_TRUE(GetPinnedTabLabel(first));
+  ASSERT_TRUE(GetPinnedTabLabel(second));
+  EXPECT_EQ(GURL("about:blank#first-suspended-pin"),
+            *GetPinnedTabHomeURL(first));
+  EXPECT_EQ(GURL("about:blank#second-suspended-pin"),
+            *GetPinnedTabHomeURL(second));
+  EXPECT_EQ(u"First pin", *GetPinnedTabLabel(first));
+  EXPECT_EQ(u"Second pin", *GetPinnedTabLabel(second));
+  const auto icon = GetPinnedTabCustomIcon(second);
+  ASSERT_FALSE(icon.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+}
+
+// Growser: an enabled startup can find pins that were saved before a stopped
+// re-enable operation finished. Use the real codec to build that saved state.
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       PRE_EnabledStartupRestoresSuspendedPins) {
+  auto* profile = browser()->GetProfile();
+  auto* profile_prefs = profile->GetPrefs();
+  profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                         GURL("about:blank#pending-restore")));
+  const int index = tab_model()->active_index();
+  tab_model()->SetTabPinned(index, true);
+  base::RunLoop().RunUntilIdle();
+  PinnedTabCodec::WritePinnedTabs(profile);
+  auto saved = profile_prefs->GetList(prefs::kPinnedTabs).Clone();
+  ASSERT_EQ(1u, saved.size());
+
+  tab_model()->SetTabPinned(tab_model()->active_index(), false);
+  base::RunLoop().RunUntilIdle();
+  PinnedTabCodec::WritePinnedTabs(profile);
+  ASSERT_TRUE(profile_prefs->GetList(prefs::kPinnedTabs).empty());
+  profile_prefs->SetList(kSidebarSuspendedPins, std::move(saved));
+  profile_prefs->CommitPendingWrite();
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       EnabledStartupRestoresSuspendedPins) {
+  auto* profile = browser()->GetProfile();
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
+            service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
+           profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty();
+  }));
+  auto* restored = GetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0));
+  ASSERT_TRUE(restored);
+  EXPECT_EQ(GURL("about:blank#pending-restore"), *restored);
+}
+
+// Growser: older profiles could keep live pins while Never was selected.
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       PRE_StartupMigratesNeverWithLivePins) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* profile_prefs = profile->GetPrefs();
+  profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(SessionStartupPref::LAST));
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  service->SetSidebarShowOption(ShowOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return profile_prefs->GetBoolean(kSidebarPinsSuspendedForNever);
+  }));
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                         GURL("about:blank#legacy-never-pin")));
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  base::RunLoop().RunUntilIdle();
+  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(1u, profile_prefs->GetList(prefs::kPinnedTabs).size());
+  ASSERT_TRUE(profile_prefs->GetList(kSidebarSuspendedPins).empty());
+
+  profile_prefs->ClearPref(kSidebarPinsSuspendedForNever);
+  profile_prefs->CommitPendingWrite();
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       StartupMigratesNeverWithLivePins) {
+  auto* profile = browser()->GetProfile();
+  auto* profile_prefs = profile->GetPrefs();
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowNever,
+            service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 0 &&
+           profile_prefs->GetList(kSidebarSuspendedPins).size() == 1;
+  }));
+  EXPECT_TRUE(profile_prefs->GetList(prefs::kPinnedTabs).empty());
+  EXPECT_FALSE(tab_model()->empty());
+}
+
 // Growser-gh61
 class SidebarPinStartupBrowserTest
     : public SidebarBrowserTest,
@@ -3284,7 +3438,8 @@ IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
   SkBitmap custom_icon;
   custom_icon.allocN32Pixels(16, 16);
   custom_icon.eraseColor(SK_ColorMAGENTA);
-  const auto encoded_icon = gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
+  const auto encoded_icon =
+      gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
   ASSERT_TRUE(encoded_icon);
 
   for (const GURL& url : {first_url, second_url}) {
@@ -3812,96 +3967,170 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Growser: a change from Never to hover can leave the viewport hidden.
+// Growser: enabling hover restores the pins while the viewport stays hidden.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       SwitchingFromNeverToHoverReservesPins) {
+                       SwitchingFromNeverToHoverRestoresPinsOffTabStrip) {
+  using ShowOption = SidebarService::ShowSidebarOption;
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  service->SetSidebarShowOption(ShowOption::kShowNever);
   HideSidebar();
-  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
+  EXPECT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
   EXPECT_EQ(0, HostedBySidebar());
-  RunLayout();
-  ASSERT_EQ(kPinnedTabCount, DrawnByTabStrip());
+  EXPECT_EQ(0, DrawnByTabStrip());
 
-  service->SetSidebarShowOption(
-      SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
+  }));
   ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   RunLayout();
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Vertical tabs already show pinned tabs in a column of their own, so the
-// sidebar hosts nothing while they are on - the setting is inert, not a way to
-// make pinned tabs disappear from both places.
+// Growser: vertical tabs own their pins even when the sidebar is disabled.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, InertWithVerticalTabs) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
 
-  browser()->GetProfile()->GetPrefs()->SetBoolean(
-      brave_tabs::kVerticalTabsEnabled, true);
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(brave_tabs::kVerticalTabsEnabled, true);
   RunLayout();
 
   EXPECT_EQ(0, HostedBySidebar());
+  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowNever);
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(kPinnedTabCount, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty());
 }
 
 // Growser-gh61: pinned tabs stay in the strip when the sidebar is hidden and
 // hosting is off.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ControlHiddenSidebarWithFeatureOff) {
-  SetShowPinnedTabs(false);  // Growser-gh61
-  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
-      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  SetShowPinnedTabs(false);
+  auto* profile = browser()->GetProfile();
+  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowNever);
+  base::RunLoop().RunUntilIdle();
   RunLayout();
 
   EXPECT_EQ(0, HostedBySidebar());
   EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+  EXPECT_TRUE(profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty());
 }
 
-// Growser-gh61: hiding the sidebar returns its pins to the tab strip.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       HiddenSidebarHostsNothing) {
+class SharedSidebarPinnedTabsBrowserTest : public SidebarPinnedTabsBrowserTest {
+ private:
+  base::test::ScopedFeatureList shared_pins_{tabs::kBraveSharedPinnedTabs};
+};
+
+// Growser: close the shared pins in every window and save each pin once.
+IN_PROC_BROWSER_TEST_F(SharedSidebarPinnedTabsBrowserTest,
+                       DisablingSidebarSuspendsSharedPinsInBothWindows) {
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab, true);
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  auto* second = chrome::OpenEmptyWindow(
+      profile, /*should_trigger_session_restore=*/false);
+  ASSERT_TRUE(second);
+  auto* second_model = second->GetTabStripModel();
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return second_model->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
+  }));
 
-  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
-      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
+  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 0 &&
+           second_model->IndexOfFirstNonPinnedTab() == 0;
+  }));
+  EXPECT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
   RunLayout();
 
   EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+  EXPECT_EQ(0, DrawnByTabStrip());
+  EXPECT_EQ(static_cast<size_t>(kPinnedTabCount),
+            profile->GetPrefs()->GetList(kSidebarSuspendedPins).size());
 }
 
-
-// Growser-gh61
+// Growser: temporarily showing the viewport keeps the saved pins suspended.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ManuallyOpenedSidebarShowsPinnedTabs) {
+                       ManuallyOpenedSidebarKeepsPinsSuspended) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  service->SetSidebarShowOption(ShowOption::kShowNever);
   ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
-  RunLayout();
-  ASSERT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
 
   controller()->ToggleSidebarPinning();
+  RunLayout();
+  EXPECT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  EXPECT_EQ(0, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
+  }));
   RunLayout();
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
-  ExpectNoTabLostOrDoubled();
-
-  controller()->ToggleSidebarPinning();
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
-  RunLayout();
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 }
 
+// Growser: a newly pinned copy of a suspended page represents another tab.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       RestoringSuspendedPinsKeepsNewIdenticalPin) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab, false);
+  SetShowPinnedTabs(true);
+  const GURL url("about:blank#identical-pin");
+  auto add_identical_pin = [&] {
+    if (!ui_test_utils::NavigateToURLWithDisposition(
+            browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+            ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP)) {
+      return false;
+    }
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+    return true;
+  };
+
+  ASSERT_TRUE(add_identical_pin());
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
+
+  ASSERT_TRUE(add_identical_pin());
+  const auto new_pin = tab_model()->GetActiveTab()->GetHandle();
+  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount + 2;
+  }));
+
+  ASSERT_TRUE(new_pin.Get());
+  EXPECT_TRUE(new_pin.Get()->IsPinned());
+  int matches = 0;
+  for (int i = 0; i < tab_model()->IndexOfFirstNonPinnedTab(); ++i) {
+    auto* home = GetPinnedTabHomeURL(tab_model()->GetWebContentsAt(i));
+    if (home && *home == url) {
+      ++matches;
+    }
+  }
+  EXPECT_EQ(2, matches);
+}
 
 // Growser-gh61: sidebar entries mirror the pinned tabs in tab strip order.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
