@@ -46,7 +46,7 @@ deps = {
   },
   "vendor/bat-native-tweetnacl": "https://github.com/brave-intl/bat-native-tweetnacl.git@8b424ccf29957fe01c88c36076fd32006a357887",
   "vendor/gn-project-generators": "https://github.com/brave/gn-project-generators.git@b76e14b162aa0ce40f11920ec94bfc12da29e5d0",
-  "vendor/web-discovery-project": "https://github.com/brave/web-discovery-project@bfd3d89fa1ac3d5d65a52ee6940806ea8191ea0b",
+  "vendor/web-discovery-project": "https://github.com/brave/web-discovery-project@a550ae78be8d535ce297d0764732d8e6956343b3",
   # Growser-212: the webharvester extension, bundled with the browser and
   # disabled by default. A pin rather than a copy, so the version we ship is
   # recorded and the extension can be developed in its own repository.

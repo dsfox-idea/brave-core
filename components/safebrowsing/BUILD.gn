@@ -8,6 +8,11 @@ import("//build/config/features.gni")
 
 declare_args() {
   safebrowsing_api_endpoint = "safebrowsing.brave.com"
+  if (!is_android && !is_ios) {
+    # Growser-gh57: Brave's proxy requires a service credential. Growser's
+    # proxy handles upstream authentication for desktop clients.
+    safebrowsing_api_endpoint = "backend.growser.org"
+  }
 
   # Where component/CRLSet payload downloads are routed. static_redirect_helper
   # sends Google's CDN hosts (gvt1.com, dl.google.com) to Brave's redirector,
