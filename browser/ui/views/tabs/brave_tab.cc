@@ -169,6 +169,11 @@ bool BraveTab::OnMousePressed(const ui::MouseEvent& event) {
   if (!IsSplitViewClick(event)) {
     return Tab::OnMousePressed(event);
   }
+  auto* tab = tab_handle().Get();
+  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  if (!browser || browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
+    return Tab::OnMousePressed(event);
+  }
 
   // The regular press handler would activate the target before the release.
   split_click_origin_ = event.root_location();

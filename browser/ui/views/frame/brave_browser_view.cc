@@ -945,6 +945,8 @@ bool BraveBrowserView::MaybeUpdateSplitView(
          !exclusive_access->fullscreen_controller()->IsTabFullscreen())) {
       return false;
     }
+    // A mixed pair is a temporary window layout. Entering tab fullscreen
+    // separates the panes while keeping both tabs in their original places.
     HideSplitView();
   }
   // Don't need to update split view state if |web_contents| is web panel.
@@ -1017,7 +1019,7 @@ void BraveBrowserView::HideSplitView() {
   }
   BrowserView::HideSplitView();
   if (inactive && inactive.get() != GetActiveWebContents()) {
-    inactive->WasHidden();
+    inactive->UpdateWebContentsVisibility(content::Visibility::HIDDEN);
   }
   if (was_pin_split) {
     UpdatePinSplitToolbarButton();
@@ -1039,30 +1041,61 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
     return true;
   }
   if (active->IsPinned() == target.IsPinned()) {
-    return pin_split_tabs_.has_value();
+    // The native split will replace the mixed view once it is created.
+    return false;
   }
 
-  auto* active_contents = active->GetContents();
-  auto* target_contents = target.GetContents();
+  auto can_host = [this](tabs::TabInterface* tab) {
+    if (!tab || tab->IsSplit() ||
+        tab->GetBrowserWindowInterface() != browser()) {
+      return false;
+    }
+    auto* contents = tab->GetContents();
+    return brave_tabs::ResolveSharedPinnedTab(contents) == contents &&
+           !sidebar::IsWebPanelTab(browser(), contents);
+  };
   if (browser()->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
-      (IsInSplitView() && !pin_split_tabs_) || active->IsSplit() ||
-      target.IsSplit() || target.GetBrowserWindowInterface() != browser() ||
-      brave_tabs::ResolveSharedPinnedTab(active_contents) != active_contents ||
-      brave_tabs::ResolveSharedPinnedTab(target_contents) != target_contents ||
-      sidebar::IsWebPanelTab(browser(), active_contents) ||
-      sidebar::IsWebPanelTab(browser(), target_contents) ||
-      multi_contents_view_->GetActiveContentsView()->web_contents() !=
-          active_contents) {
+      (IsInSplitView() && !pin_split_tabs_) || !can_host(active) ||
+      !can_host(&target)) {
     return true;
   }
 
+  const auto active_handle = active->GetHandle();
+  const auto target_handle = target.GetHandle();
+  const auto weak_view = weak_ptr_.GetWeakPtr();
   if (pin_split_tabs_) {
     HideSplitView();
   }
-  sidebar::ReopenDiscardedSidebarPin(&target);
-  target.LoadIfNeeded();
+  if (!weak_view) {
+    return true;
+  }
+  if (auto* tab = target_handle.Get(); can_host(tab)) {
+    sidebar::ReopenDiscardedSidebarPin(tab);
+  }
+  if (!weak_view) {
+    return true;
+  }
+  if (auto* tab = target_handle.Get(); can_host(tab)) {
+    tab->LoadIfNeeded();
+  }
+  if (!weak_view) {
+    return true;
+  }
+
+  active = active_handle.Get();
+  auto* clicked = target_handle.Get();
+  if (IsInSplitView() || active != model->GetActiveTab() || !can_host(active) ||
+      !can_host(clicked) || active->IsPinned() == clicked->IsPinned()) {
+    return true;
+  }
+  auto* active_contents = active->GetContents();
+  auto* target_contents = clicked->GetContents();
+  if (multi_contents_view_->GetActiveContentsView()->web_contents() !=
+      active_contents) {
+    return true;
+  }
   const bool target_is_left =
-      model->GetIndexOfTab(&target) < model->GetIndexOfTab(active);
+      model->GetIndexOfTab(clicked) < model->GetIndexOfTab(active);
   const bool restore_focus =
       multi_contents_view_->GetActiveContentsView()->HasFocus();
   // MultiContentsView::CloseSplitView leaves the active page in pane 0.
@@ -1079,10 +1112,10 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
   multi_contents_view_->UpdateSplitVisualData(
       split_tabs::SplitTabVisualData(split_tabs::SplitTabLayout::kSideBySide));
 
-  pin_split_tabs_ = std::array{active->GetHandle(), target.GetHandle()};
+  pin_split_tabs_ = std::array{active_handle, target_handle};
   auto close = base::BindRepeating(&BraveBrowserView::HideSplitView,
                                    base::Unretained(this));
-  for (auto* tab : {active, &target}) {
+  for (auto* tab : {active, clicked}) {
     pin_split_subscriptions_.push_back(tab->RegisterWillDetach(
         base::IgnoreArgs<tabs::TabInterface*, tabs::TabInterface::DetachReason>(
             close)));
