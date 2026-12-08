@@ -89,6 +89,7 @@
 // Growser-gh61
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "brave/grit/brave_generated_resources.h"  // Growser-gh77
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"     // Growser-gh61
 #include "chrome/browser/browser_process.h"  // Growser-gh58
@@ -156,6 +157,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "ui/base/l10n/l10n_util.h"  // Growser-gh77
 #include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
@@ -4573,10 +4575,13 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     };
     expect_tooltip(selector);
     const auto& fields = selector->parent()->children();
+    // Growser-gh77: by resource, so a localized test machine finds it too.
+    const auto partition_text =
+        l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER);
     const auto partition_label = std::ranges::find_if(
-        fields, [](views::View* child) {
+        fields, [&](views::View* child) {
           auto* label = views::AsViewClass<views::Label>(child);
-          return label && label->GetText() == u"Partition";
+          return label && label->GetText() == partition_text;
         });
     EXPECT_NE(partition_label, fields.end());
     if (partition_label != fields.end()) {
