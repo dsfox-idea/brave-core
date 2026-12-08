@@ -57,6 +57,7 @@ source_set("browser_tests") {
       "//chrome/test:test_support",
       "//chrome/test:test_support_ui",
       "//components/tab_groups",
+      "//content/public/browser",
       "//net:test_support",
       "//ui/base",
       "//url",

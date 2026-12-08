@@ -26,6 +26,7 @@
 #include "brave/browser/ui/focus_mode/focus_mode_utils.h"
 #include "brave/browser/ui/page_info/features.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
@@ -1248,10 +1249,10 @@ bool BraveBrowserView::AcceleratorPressed(const ui::Accelerator& accelerator) {
   if (brave_tabs::IsSharedPinnedTabEnabled(browser()->GetProfile())) {
     if (int command_id; FindCommandIdForAccelerator(accelerator, &command_id) &&
                         command_id == IDC_CLOSE_TAB) {
-      auto* tab_strip_model = browser()->tab_strip_model();
-      if (tab_strip_model->IsTabPinned(tab_strip_model->active_index())) {
-        // Ignore CLOSE TAB command via accelerator if the tab is shared/dummy
-        // pinned tab.
+      auto* active_tab = browser()->GetTabStripModel()->GetActiveTab();
+      if (active_tab && active_tab->IsPinned() &&
+          !sidebar::CanCloseSidebarPinWithShortcut(browser(), active_tab)) {
+        // Protect shared pins that would be removed by Close Tab.
         return true;
       }
     }

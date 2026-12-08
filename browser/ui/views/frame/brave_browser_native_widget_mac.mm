@@ -6,6 +6,7 @@
 #include "brave/browser/ui/views/frame/brave_browser_native_widget_mac.h"
 
 #include "brave/app/brave_command_ids.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "chrome/browser/profiles/profile.h"
@@ -15,6 +16,7 @@
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/browser/ui/views/web_apps/frame_toolbar/web_app_frame_toolbar_utils.h"
 #include "components/remote_cocoa/common/native_widget_ns_window_host.mojom.h"
+#include "components/tabs/public/tab_interface.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 
 BraveBrowserNativeWidgetMac::BraveBrowserNativeWidgetMac(
@@ -88,9 +90,10 @@ bool BraveBrowserNativeWidgetMac::ExecuteCommand(
     // Keep Command-W from closing shared pins. The File menu can close them.
     if (BrowserView* browser_view = browser_view_.get()) {
       BrowserWindowInterface* browser = browser_view->browser();
+      auto* active_tab = browser->GetTabStripModel()->GetActiveTab();
       if (brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile()) &&
-          browser->tab_strip_model()->IsTabPinned(
-              browser->tab_strip_model()->active_index())) {
+          active_tab && active_tab->IsPinned() &&
+          !sidebar::CanCloseSidebarPinWithShortcut(browser, active_tab)) {
         return true;
       }
     }
