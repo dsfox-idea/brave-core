@@ -212,7 +212,8 @@ int SidebarPinnedTabsView::HostedCapacity() const {
   }
   // Keep the add button visible when some pins need to overflow to the strip.
   const int capacity = sidebar::CalculatePinnedTabsCapacity(
-      height(), kEntryHeight, kSpacing, kOuterMargins);
+      height() - kEntryHeight - kSpacing, kEntryHeight, kSpacing,
+      kOuterMargins);
   return std::min(capacity, static_cast<int>(entries_.size()));
 }
 
@@ -304,7 +305,7 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
   // Ask for everything: the layout hands over what it can spare, and Layout()
   // turns that height into the number of entries that fit.
   const int width = kEntryHeight + SidebarButtonView::kMargin * 2;
-  const int count = static_cast<int>(entries_.size());
+  const int count = static_cast<int>(entries_.size()) + 1;
   const int height = kOuterMargins + count * kEntryHeight +
                      (count - 1) * kSpacing;
   return {width, height};
