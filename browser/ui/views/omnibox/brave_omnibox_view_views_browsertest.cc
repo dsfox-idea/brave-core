@@ -33,8 +33,8 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "content/public/test/test_navigation_observer.h"
-#include "net/http/http_status_code.h"
 #include "net/dns/mock_host_resolver.h"
+#include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/controllable_http_response.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "ui/base/clipboard/clipboard.h"
@@ -205,6 +205,14 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   ASSERT_TRUE(homepage_address);
   EXPECT_EQ(resting->host, homepage_address->host);
   EXPECT_TRUE(homepage_address->title.empty());
+
+  // A blur must not replace text the user entered but hasn't submitted.
+  const std::u16string draft = u"unfinished omnibox input";
+  view->RequestFocus();
+  view->SetUserText(draft, /*update_popup=*/false);
+  view->GetFocusManager()->ClearFocus();
+  EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
+  EXPECT_EQ(draft, view->GetText());
 }
 
 // Growser-gh78

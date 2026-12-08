@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "base/functional/callback.h"
+#include "base/i18n/break_iterator.h"
 #include "base/i18n/rtl.h"
 #include "base/strings/string_util.h"
 #include "brave/app/brave_command_ids.h"
@@ -17,6 +18,7 @@
 #include "brave/browser/ui/browser_commands.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/omnibox/clipboard_utils.h"
@@ -36,13 +38,30 @@
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/render_text.h"
 #include "ui/gfx/text_elider.h"
 #include "ui/gfx/text_utils.h"
 #include "url/origin.h"
 
 namespace {
+
+bool HasMultipleWords(std::u16string_view text) {
+  base::i18n::BreakIterator words(text, base::i18n::BreakIterator::BREAK_WORD);
+  if (!words.Init()) {
+    return false;
+  }
+  int count = 0;
+  while (words.Advance()) {
+    if (words.IsWord() && ++count == 2) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
   if (!url.SchemeIsHTTPOrHTTPS())
     return;
@@ -71,6 +90,7 @@ std::optional<BraveOmniboxViewViews::RestingAddress>
 BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
   if (!location_bar_ || GetReadOnly() || HasFocus() || hovered ||
       IsFullWebUIOmnibox() || controller()->edit_model()->has_focus() ||
+      controller()->edit_model()->user_input_in_progress() ||
       controller()->IsPopupOpen()) {
     return std::nullopt;
   }
@@ -127,7 +147,7 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 
   auto title = base::CollapseWhitespace(
       entry->GetTitle(), /*trim_sequences_with_line_breaks=*/false);
-  if (title.find(u' ') == std::u16string::npos) {
+  if (!HasMultipleWords(title)) {
     return RestingAddress{std::move(host), {}};
   }
   base::i18n::SanitizeUserSuppliedString(&title);
@@ -141,7 +161,7 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
     return;
   }
 
-  auto bounds = GetContentsBounds();
+  auto bounds = GetRenderText()->display_rect();
   const auto& font = GetFontList();
   const int host_width = gfx::GetStringWidth(address->host, font);
   if (host_width > bounds.width()) {
@@ -155,23 +175,24 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
   canvas->DrawStringRectWithFlags(address->host, font, color, bounds,
                                   gfx::Canvas::TEXT_ALIGN_LEFT);
 
-  // The untrusted title must never reorder or obscure the trusted host.
-  if (!address->title.empty() && host_width < bounds.width()) {
+  // Paint page-supplied text as secondary information in its own run so it
+  // cannot reorder or obscure the trusted host.
+  const auto* colors = GetColorProvider();
+  if (colors && !address->title.empty() && host_width < bounds.width()) {
     bounds.Inset(gfx::Insets::TLBR(0, host_width, 0, 0));
-    canvas->DrawStringRectWithFlags(u" / " + address->title, font, color,
-                                    bounds, gfx::Canvas::TEXT_ALIGN_LEFT);
+    canvas->DrawStringRectWithFlags(
+        u" / " + address->title, font, colors->GetColor(kColorOmniboxTextDimmed),
+        bounds, gfx::Canvas::TEXT_ALIGN_LEFT);
   }
 }
 
 void BraveOmniboxViewViews::OnMouseEntered(const ui::MouseEvent& event) {
-  views::Textfield::OnMouseEntered(event);
+  OmniboxViewViews::OnMouseEntered(event);
   SchedulePaint();
 }
 
 void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
-  if (location_bar_) {
-    location_bar_->OnOmniboxHovered(false);
-  }
+  OmniboxViewViews::OnMouseExited(event);
   SchedulePaint();
 }
 
