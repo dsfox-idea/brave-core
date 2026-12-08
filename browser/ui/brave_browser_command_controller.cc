@@ -263,6 +263,15 @@ bool BraveBrowserCommandController::ExecuteCommandWithDispositionAndContext(
     ui::mojom::WindowOpenDisposition disposition,
     std::optional<actions::ActionInvocationContext> context,
     base::TimeTicks time_stamp) {
+  // Growser-gh80: reveal the address bar before Chromium checks visibility.
+  if ((id == IDC_FOCUS_LOCATION || id == IDC_FOCUS_SEARCH) &&
+      IsCommandEnabled(id)) {
+    if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(&*browser_)) {
+      if (auto* toolbar = views::AsViewClass<BraveToolbarView>(view->toolbar())) {
+        toolbar->RevealOmnibox();
+      }
+    }
+  }
   return IsBraveCommands(id) || IsBraveOverrideCommands(
                                     id, *browser_->GetProfile()->GetPrefs())
              ? ExecuteBraveCommandWithDisposition(id, disposition, time_stamp)

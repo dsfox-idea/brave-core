@@ -1725,6 +1725,13 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
       <message name="IDS_BRAVE_HISTORY_EMBEDDINGS_DISCLAIMER" desc="Disclaimer shown on chrome://history and in the history search IPH promo, indicating that history semantic search runs entirely on-device.">
         Your searches and page contents are processed on this device. Nothing is sent to Growser or seen by human reviewers.
       </message>
+      <!-- Growser-gh80 -->
+      <message name="IDS_GROWSER_HIDE_ADDRESS_BAR" desc="Tooltip and accessible name for the toolbar button that hides the address bar">
+        Hide address bar
+      </message>
+      <message name="IDS_GROWSER_SHOW_ADDRESS_BAR" desc="Tooltip and accessible name for the toolbar button that shows the address bar">
+        Show address bar
+      </message>
       <!--Add new items to the appropriate sections above -->
     </messages>
   </release>
