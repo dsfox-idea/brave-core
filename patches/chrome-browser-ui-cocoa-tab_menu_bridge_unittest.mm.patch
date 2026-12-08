@@ -1,0 +1,67 @@
+diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm b/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
+index e3989ed79bf63d09a83fff7b0ea20207d22ac5df..42fa3634756b3be045ade2023363a4f07776a375 100644
+--- a/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
++++ b/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
+@@ -28,6 +28,7 @@
+ #include "content/public/test/web_contents_tester.h"
+ #include "testing/gtest/include/gtest/gtest.h"
+ #include "testing/gtest_mac.h"
++#include "url/gurl.h"
+ 
+ namespace {
+ constexpr int kStaticItemCount = 4;
+@@ -405,3 +406,54 @@ TEST_F(TabMenuBridgeTest, ClickingMenuItemAfterReorderActivatesCorrectTab) {
+   bridge.OnDynamicItemChosen(tab1_item);
+   EXPECT_EQ(ActiveTabName(), "Tab 1");
+ }
++
++TEST_F(TabMenuBridgeTest, TracksDiscardedPinnedTabs) {
++  AddModelTabNamed("Loaded pin", model());
++  AddModelTabNamed("Discarded pin", model());
++  AddModelTabNamed("Unpinned discarded tab", model());
++  AddModelTabNamed("Active tab", model());
++  model()->SetTabPinned(0, true);
++  model()->SetTabPinned(1, true);
++  auto* discarded_pin = GetModelWebContentsAt(1);
++  discarded_pin->SetWasDiscarded(true);
++  GetModelWebContentsAt(2)->SetWasDiscarded(true);
++
++  TabMenuBridge bridge(menu_root());
++  bridge.SetForceRebuildMenuForTesting(true);
++  bridge.SetTabStripModel(model());
++  ExpectDynamicTabsInMenuAre(
++      {"Loaded pin", "Unpinned discarded tab", "Active tab"});
++
++  auto* tester = content::WebContentsTester::For(discarded_pin);
++  tester->NavigateAndCommit(GURL("https://example.test/"));
++  ASSERT_FALSE(discarded_pin->WasDiscarded());
++  model()->UpdateWebContentsState(discarded_pin, TabChangeType::kLoadingOnly);
++  EXPECT_EQ(kStaticItemCount + 4, menu().numberOfItems);
++
++  tester->SetTitle(u"Restored pin");
++  model()->UpdateWebContentsState(discarded_pin, TabChangeType::kAll);
++  ExpectDynamicTabsInMenuAre(
++      {"Loaded pin", "Restored pin", "Unpinned discarded tab", "Active tab"});
++
++  bridge.SetForceRebuildMenuForTesting(false);
++  discarded_pin->SetWasDiscarded(true);
++  [menu().delegate menuNeedsUpdate:menu()];
++  ExpectDynamicTabsInMenuAre(
++      {"Loaded pin", "Unpinned discarded tab", "Active tab"});
++}
++
++TEST_F(TabMenuBridgeTest, UpdatesReplacementAfterHiddenPin) {
++  AddModelTabNamed("Discarded pin", model());
++  AddModelTabNamed("Background tab", model());
++  AddModelTabNamed("Active tab", model());
++  model()->SetTabPinned(0, true);
++  GetModelWebContentsAt(0)->SetWasDiscarded(true);
++
++  TabMenuBridge bridge(menu_root());
++  bridge.SetForceRebuildMenuForTesting(true);
++  bridge.SetTabStripModel(model());
++  ExpectDynamicTabsInMenuAre({"Background tab", "Active tab"});
++
++  ReplaceModelTabNamed("Background tab", "Replacement tab");
++  ExpectDynamicTabsInMenuAre({"Replacement tab", "Active tab"});
++}

@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge.h b/chrome/browser/ui/cocoa/tab_menu_bridge.h
+index a8078b8..7343043 100644
+--- a/chrome/browser/ui/cocoa/tab_menu_bridge.h
++++ b/chrome/browser/ui/cocoa/tab_menu_bridge.h
+@@ -58,6 +58,7 @@
+ 
+   // These methods are used manage the dynamic menu items.
+   NSMutableArray* DynamicMenuItems();
++  void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);
+   void AddDynamicItemsFromModel();
+ 
+   // This method exists to be called back into from the Cocoa part of this
+@@ -83,11 +84,6 @@
+   NSMenuItem* __weak menu_item_;
+   TabMenuListener* __strong menu_listener_;
+ 
+-  // When created, this class remembers how many items were present in the
+-  // non-dynamic section of the menu. This offset is used to map menu items to
+-  // their underlying tabs.
+-  int dynamic_items_start_;
+-
+   // Maps each dynamic NSMenuItem to the TabInterface it was created for.
+   // This allows activating the correct tab even if the menu becomes stale
+   // (e.g., a tab is closed or reordered while the menu is open).
