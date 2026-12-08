@@ -61,7 +61,7 @@ async def _customize_and_sign_chrome(
     # the packaging dir; give it the name the signer derives.
     source_basename = base_config.invoker.args.provisioning_profile_basename
     profile_basename = dist_config.provisioning_profile_basename
-    if source_basename and profile_basename != source_basename:
+    if source_basename and profile_basename and profile_basename != source_basename:
         packaging_dir = paths.packaging_dir(dist_config)
         shutil.copyfile(
             os.path.join(packaging_dir, source_basename + '.provisionprofile'),
