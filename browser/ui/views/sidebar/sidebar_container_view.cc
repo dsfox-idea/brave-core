@@ -143,7 +143,7 @@ bool SidebarContainerView::IsSidebarVisible() const {
   return sidebar_control_view_ && sidebar_control_view_->GetVisible();
 }
 
-// Growser: pin ownership persists during hover retraction.
+// Growser-gh74: pin ownership persists during hover retraction.
 bool SidebarContainerView::IsSidebarRetractingOrAutoHidden() const {
   return ShouldShowOnHover() &&
          (!IsSidebarVisible() ||

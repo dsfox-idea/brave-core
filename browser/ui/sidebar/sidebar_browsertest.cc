@@ -11,13 +11,13 @@
 
 #include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
-#include "base/files/scoped_temp_dir.h"
+#include "base/files/scoped_temp_dir.h"  // Growser-gh60
 #include "base/functional/bind.h"
-#include "base/functional/callback_helpers.h"
+#include "base/functional/callback_helpers.h"  // Growser-gh60
 #include "base/functional/function_ref.h"  // Growser-gh61
 #include "base/i18n/rtl.h"
 #include "base/i18n/test/scoped_rtl_for_testing.h"
-#include "base/memory/scoped_refptr.h"
+#include "base/memory/scoped_refptr.h"  // Growser-gh60
 #include "base/memory/weak_ptr.h"
 #include "base/run_loop.h"
 #include "base/scoped_observation.h"
@@ -31,7 +31,7 @@
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
 #include "base/test/test_future.h"  // Growser-gh58
-#include "base/threading/thread_restrictions.h"
+#include "base/threading/thread_restrictions.h"  // Growser-gh60
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -168,11 +168,11 @@
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/image/image_unittest_util.h"
-#include "ui/shell_dialogs/fake_select_file_dialog.h"
+#include "ui/shell_dialogs/fake_select_file_dialog.h"  // Growser-gh60
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/resize_area.h"
 #include "ui/views/controls/button/button_controller.h"  // Growser-gh61
-#include "ui/views/controls/button/image_button.h"
+#include "ui/views/controls/button/image_button.h"  // Growser-gh60
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
@@ -3694,7 +3694,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-  // Growser: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
+  // Growser-gh42: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
   auto* pins = GetSidebarPinnedTabsView();
   EXPECT_EQ(38, pins->GetEntryForTesting(1)->y() -
                     pins->GetEntryForTesting(0)->y());
@@ -3811,6 +3811,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-gh74
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HoverHideKeepsPinnedTabsOffTabStrip) {
   SidebarServiceFactory::GetForProfile(browser()->GetProfile())
@@ -3848,6 +3849,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-gh74
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HoverHiddenSidebarReservesNewPins) {
   SetShowPinnedTabs(true);
@@ -3868,7 +3870,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Growser: a change from Never to hover can leave the viewport hidden.
+// Growser-gh74: a change from Never to hover can leave the viewport hidden.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        SwitchingFromNeverToHoverReservesPins) {
   SetShowPinnedTabs(true);
@@ -4119,6 +4121,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
   }));
   EXPECT_NE(SK_ColorMAGENTA, color_at(2));
 
+  // Growser-gh60
   auto* editor = OpenPinEditorForEntry(0);
   ASSERT_TRUE(editor);
   auto* preview = views::AsViewClass<views::ImageButton>(
@@ -4221,6 +4224,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(edited_url, reopen.last_navigation_url());
 }
 
+// Growser-gh60
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ImportedIconSurvivesDeletingTheSourceImage) {
   SetShowPinnedTabs(true);
