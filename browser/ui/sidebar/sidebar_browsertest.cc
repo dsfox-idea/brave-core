@@ -3305,6 +3305,47 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
   EXPECT_TRUE(controller.CanGoBack());
 }
 
+// Growser-gh29: a startup restore loads only the selected tab. The others stay
+// discarded, keeping their history, until the user selects them.
+IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
+                       PRE_StartupRestoreLeavesBackgroundTabsUnloaded) {
+  SessionStartupPref::SetStartupPref(
+      browser()->GetProfile(), SessionStartupPref(SessionStartupPref::LAST));
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank#a")));
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), GURL("about:blank#b1"),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank#b2")));
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), GURL("about:blank#c"),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  ASSERT_EQ(3, tab_model()->count());
+  base::RunLoop().RunUntilIdle();
+}
+
+// Growser-gh29
+IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
+                       StartupRestoreLeavesBackgroundTabsUnloaded) {
+  ASSERT_EQ(3, tab_model()->count());
+  ASSERT_EQ(2, tab_model()->active_index());
+  EXPECT_FALSE(tab_model()->GetWebContentsAt(2)->WasDiscarded());
+  for (int i : {0, 1}) {
+    auto* contents = tab_model()->GetWebContentsAt(i);
+    EXPECT_TRUE(contents->WasDiscarded()) << "tab " << i << " was loaded";
+    EXPECT_TRUE(contents->GetController().NeedsReload()) << "tab " << i;
+  }
+
+  auto* second = tab_model()->GetWebContentsAt(1);
+  EXPECT_TRUE(second->GetController().CanGoBack());
+  tab_model()->ActivateTabAt(1);
+  EXPECT_TRUE(content::WaitForLoadStop(second));
+  EXPECT_FALSE(second->WasDiscarded());
+  EXPECT_EQ(GURL("about:blank#b2"), second->GetLastCommittedURL());
+  EXPECT_TRUE(second->GetController().CanGoBack());
+}
+
 // Growser-gh61
 class SidebarPinStartupBrowserTest
     : public SidebarBrowserTest,
