@@ -115,6 +115,13 @@ void BraveSidePanelCoordinator::Show(
     const UniqueKey& entry,
     std::optional<SidePanelOpenTrigger> open_trigger,
     bool suppress_animations) {
+  auto* controller =
+      sidebar::SidebarController::From(base::to_address(browser_));
+  if (!controller) {
+    SidePanelCoordinator::Show(entry, open_trigger, suppress_animations);
+    return;
+  }
+
   sidebar::SetLastUsedSidePanel(browser_->GetProfile()->GetPrefs(),
                                 entry.key.id());
 
@@ -124,10 +131,6 @@ void BraveSidePanelCoordinator::Show(
 
   // SidebarContainerView does not monitor panel show/hide events, so the
   // coordinator must update the active item state directly here.
-  auto* controller =
-      sidebar::SidebarController::From(base::to_address(browser_));
-  CHECK(controller);
-
   // The sidebar owns the surfaces this panel is mutually exclusive with, so it
   // decides whether the transition into this panel should animate.
   const bool suppress =
@@ -167,6 +170,10 @@ void BraveSidePanelCoordinator::Toggle(SidePanelEntryKey key,
 
 std::optional<SidePanelEntry::Key>
 BraveSidePanelCoordinator::GetLastActiveEntryKey() const {
+  if (!sidebar::SidebarController::From(base::to_address(browser_))) {
+    return std::nullopt;
+  }
+
   // Don't give last active if user removed all panel items.
   const auto default_entry_id = GetDefaultEntryId(browser_->GetProfile());
   if (!default_entry_id) {
@@ -189,6 +196,13 @@ void BraveSidePanelCoordinator::PopulateSidePanel(
     SidePanelEntry* entry,
     std::optional<std::unique_ptr<views::View>> content_view) {
   CHECK(entry);
+
+  if (!sidebar::SidebarController::From(base::to_address(browser_))) {
+    SidePanelCoordinator::PopulateSidePanel(
+        supress_animations, unique_key, open_trigger, entry,
+        std::move(content_view));
+    return;
+  }
 
   // Brave has its own side panel header, so hide the built-in entry headers.
   entry->set_should_show_header(false);

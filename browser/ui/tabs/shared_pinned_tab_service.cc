@@ -240,7 +240,7 @@ SharedPinnedTabService::SharedPinnedTabService(Profile* profile)
       base::BindRepeating(&SharedPinnedTabService::OnSharedPinnedTabPrefChanged,
                           weak_ptr_factory_.GetWeakPtr()));
 
-  if (*shared_pinned_tab_enabled_) {
+  if (brave_tabs::IsSharedPinnedTabEnabled(profile_)) {
     browser_collection_observation_.Observe(
         GlobalBrowserCollection::GetInstance());
   }
@@ -951,7 +951,11 @@ void SharedPinnedTabService::MoveSharedWebContentsToBrowser(
 }
 
 void SharedPinnedTabService::OnSharedPinnedTabPrefChanged() {
-  if (*shared_pinned_tab_enabled_) {
+  const bool enabled = brave_tabs::IsSharedPinnedTabEnabled(profile_);
+  if (enabled == browser_collection_observation_.IsObserving()) {
+    return;
+  }
+  if (enabled) {
     OnSharedPinnedTabEnabled();
   } else {
     OnSharedPinnedTabDisabled();

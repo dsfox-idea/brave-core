@@ -22,18 +22,20 @@
 
 namespace brave_tabs {
 
+bool IsSharedPinnedTabEnabled(const Profile* profile) {
+  return base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
+         (!profile->IsIncognitoProfile() || profile->IsTor()) &&
+         profile->GetPrefs()->GetBoolean(kSharedPinnedTab);
+}
+
 namespace {
 
 bool AreAllTabsSharedPinnedTabs(BrowserWindowInterface* browser) {
-  if (!base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs)) {
-    return false;
-  }
-
   if (browser->GetType() != BrowserWindowInterface::Type::TYPE_NORMAL) {
     return false;
   }
 
-  if (!browser->GetProfile()->GetPrefs()->GetBoolean(kSharedPinnedTab)) {
+  if (!IsSharedPinnedTabEnabled(browser->GetProfile())) {
     return false;
   }
 

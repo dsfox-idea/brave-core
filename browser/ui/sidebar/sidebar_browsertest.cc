@@ -1253,16 +1253,31 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DisabledItemsTest) {
     }
   }
 
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, IncognitoHasNoSidebar) {
+  ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
-  controller = sidebar::SidebarController::From(private_browser);
-  model = controller->model();
-  for (const auto& item : model->GetAllSidebarItems()) {
-    // Check disabled builtin items are not included in private browser's items
-    // list.
-    if (item.is_built_in_type()) {
-      EXPECT_FALSE(IsDisabledItemForPrivate(item.built_in_item_type));
-    }
-  }
+  ASSERT_TRUE(private_browser);
+
+  auto* private_view = static_cast<BraveBrowserView*>(
+      BrowserView::GetBrowserViewForBrowser(private_browser));
+  ASSERT_TRUE(private_view);
+  EXPECT_FALSE(private_view->sidebar_container_view());
+  EXPECT_FALSE(SidebarController::From(private_browser));
+  auto* toolbar = static_cast<BraveToolbarView*>(private_view->toolbar());
+  ASSERT_TRUE(toolbar);
+  EXPECT_FALSE(toolbar->side_panel_button());
+  EXPECT_FALSE(chrome::IsCommandEnabled(private_browser, IDC_TOGGLE_SIDEBAR));
+
+  // The native Bookmarks panel is still available when opened explicitly.
+  auto* panel = SidePanelUI::From(private_browser);
+  ASSERT_TRUE(panel);
+  panel->Show(SidePanelEntryId::kBookmarks);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return panel->GetCurrentEntryId() == SidePanelEntryId::kBookmarks;
+  }));
+  EXPECT_TRUE(panel->IsSidePanelShowing());
 }
 
 class MockSidebarModelObserver : public SidebarModel::Observer {
