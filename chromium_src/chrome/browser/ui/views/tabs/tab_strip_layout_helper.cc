@@ -44,18 +44,14 @@ bool TabStripLayoutHelper::FillGroupInfo(
   return true;
 }
 
-// Growser-140
-// A pinned tab the sidebar is showing must not be drawn in the strip as well.
+// Growser-140, Growser-gh77
+// A pinned tab the sidebar is showing must not be drawn in the strip as well,
+// horizontal or vertical: pins live only in the sidebar.
 // Marking it closed is how a tab takes no room here - collapsed tree tabs do
 // the same below - and it leaves the pinned tabs that stay behind at their
 // fixed width rather than squeezing them.
 void TabStripLayoutHelper::HidePinnedTabsHostedBySidebar(
     std::vector<TabWidthConstraints>& tab_widths) {
-  // A vertical strip shows pinned tabs in a column of its own already.
-  if (use_vertical_tabs_) {
-    return;
-  }
-
   auto* brave_tab_strip = GetBraveTabStrip();
   if (!brave_tab_strip) {
     return;

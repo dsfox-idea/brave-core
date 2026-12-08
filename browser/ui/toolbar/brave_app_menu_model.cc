@@ -195,44 +195,7 @@ void BraveAppMenuModel::BuildBraveProductsSection() {
   // The commands and accelerators are left alone, so command-controller
   // keeps working. Removing the features themselves is #4/#6/#23.
 
-#if defined(TOOLKIT_VIEWS)
-  if (sidebar::CanUseSidebar(browser())) {
-    auto index = GetNextIndexOfBraveProductsSection();
-    // Remove above separator as sidebar will add its top & bottom
-    // separator.
-    // If |need_separator| is false, there is no item after window section
-    // entry and separator. In this case, need to remove that separator because
-    // we will add different type of separators around sidebar menu entry.
-    if (!need_separator) {
-      RemoveItemAt(index - 1);
-      index--;
-    }
-
-    // Don't need finish this section with more separator as
-    // we'll add another separators around sidebar menu entry below.
-    need_separator = false;
-
-    sidebar_show_option_model_ = std::make_unique<ui::ButtonMenuItemModel>(
-        IDS_APP_MENU_SIDEBAR_TITLE, this);
-
-    sidebar_show_option_model_->AddGroupItemWithStringId(
-        IDC_SIDEBAR_SHOW_OPTION_ALWAYS, IDS_APP_MENU_SIDEBAR_ON);
-    sidebar_show_option_model_->AddGroupItemWithStringId(
-        IDC_SIDEBAR_SHOW_OPTION_MOUSEOVER, IDS_APP_MENU_SIDEBAR_HOVER);
-    sidebar_show_option_model_->AddGroupItemWithStringId(
-        IDC_SIDEBAR_SHOW_OPTION_NEVER, IDS_APP_MENU_SIDEBAR_OFF);
-
-    // Add additional spacing because LOWER|UPPER separator has more narrow
-    // spacing then normal separator.
-    InsertSeparatorAt(index++, ui::SPACING_SEPARATOR);
-    InsertSeparatorAt(index++, ui::LOWER_SEPARATOR);
-    AddButtonItemAt(IDC_SIDEBAR_SHOW_OPTION_MENU,
-                    sidebar_show_option_model_.get(),
-                    static_cast<size_t>(index++));
-    InsertSeparatorAt(index++, ui::UPPER_SEPARATOR);
-    InsertSeparatorAt(index, ui::SPACING_SEPARATOR);
-  }
-#endif
+  // Growser-gh77: no sidebar show option row - the sidebar is always shown.
   if (need_separator) {
     InsertSeparatorAt(GetNextIndexOfBraveProductsSection(),
                       ui::NORMAL_SEPARATOR);

@@ -77,7 +77,9 @@ void CalculateVerticalLayout(const std::vector<TabWidthConstraints>& tabs,
     // we should layout unpinned tabs after separator.
     consider_separator_bounds =
         std::ranges::any_of(tabs, [](const TabWidthConstraints& tab) {
-          return tab.state().pinned() == TabPinned::kPinned;
+          return tab.state().pinned() == TabPinned::kPinned &&
+                 // Growser-gh77: pins the sidebar hosts are closed here.
+                 tab.state().open() == TabOpen::kOpen;
         });
   } else {
     // This means pinned tabs are already laid out in grid. So start from the

@@ -6,104 +6,26 @@
 import '../settings_shared.css.js'
 import '../settings_vars.css.js'
 
-import {PrefServiceObserverMixin, PrefServiceObserverMixinInterface} from '/shared/settings/prefs2/pref_service_observer_mixin.js';
-import {I18nMixin, I18nMixinInterface} from 'chrome://resources/cr_elements/i18n_mixin.js'
 import {PolymerElement} from 'chrome://resources/polymer/v3_0/polymer/polymer_bundled.min.js'
-import {loadTimeData} from '../i18n_setup.js'
 
 import {getTemplate} from './sidebar.html.js'
-
-const SettingsBraveAppearanceSidebarElementBase =
-    PrefServiceObserverMixin(I18nMixin(PolymerElement)) as {
-  new (): PolymerElement & I18nMixinInterface & PrefServiceObserverMixinInterface
-}
-
-const kSidebarShowOptionPrefName = 'brave.sidebar.sidebar_show_option'
-// Growser-140
-const kVerticalTabsEnabledPrefName = 'brave.tabs.vertical_tabs_enabled'
 
 /**
  * 'settings-brave-appearance-sidebar' is the settings page area containing
  * brave's sidebar settings in appearance settings.
  * This is separated from 'settings-brave-appearance-toolbar' because sidebar
  * option is located below the home button option.
+ *
+ * Growser-gh77: the sidebar is always shown and pins live only in it, so the
+ * show option and the pinned tabs toggle are gone; only the side remains.
  */
-export class SettingsBraveAppearanceSidebarElement extends SettingsBraveAppearanceSidebarElementBase {
+export class SettingsBraveAppearanceSidebarElement extends PolymerElement {
   static get is() {
     return 'settings-brave-appearance-sidebar'
   }
 
   static get template() {
     return getTemplate()
-  }
-
-
-  static get properties() {
-    return {
-      sidebarShowEnabledLabel_: {
-        readOnly: false,
-        type: String,
-      },
-      sidebarShowOptions_: {
-        readyOnly: true,
-        type: Array,
-        value() {
-          return [
-            {
-              value: 0,
-              name: loadTimeData.getString(
-                'appearanceSettingsShowOptionAlways')
-            },
-            {
-              value: 1,
-              name: loadTimeData.getString(
-                'appearanceSettingsShowOptionMouseOver')
-            },
-            {
-              value: 3,
-              name: loadTimeData.getString(
-                'appearanceSettingsShowOptionNever')
-            },
-          ]
-        }
-      },
-      sidebarShowOptionPref_: Object,
-      verticalTabsEnabledPref_: Object,
-    }
-  }
-
-  static get observers() {
-    return [
-      'onShowOptionChanged_(sidebarShowOptionPref_.value)',
-    ]
-  }
-
-  private declare sidebarShowOptions_:
-    Array<{value: number, name: string}>
-  private declare sidebarShowEnabledLabel_: string
-  private declare sidebarShowOptionPref_:
-      chrome.settingsPrivate.PrefObject<number>|undefined
-  private declare verticalTabsEnabledPref_:
-      chrome.settingsPrivate.PrefObject<boolean>|undefined
-
-  override connectedCallback() {
-    super.connectedCallback()
-    this.mirrorPref(kSidebarShowOptionPrefName, 'sidebarShowOptionPref_')
-    this.mirrorPref(kVerticalTabsEnabledPrefName, 'verticalTabsEnabledPref_')
-  }
-
-  // Empty when the row is usable: a title attribute only shows a tooltip when
-  // it has text, so this doubles as "explain why the row is disabled".
-  private computeShowPinnedTabsTooltip_(verticalTabsEnabled?: boolean): string {
-    return verticalTabsEnabled
-        ? this.i18n('appearanceSettingsSidebarShowPinnedTabsVerticalTabsTooltip')
-        : ''
-  }
-
-  private onShowOptionChanged_() {
-    this.sidebarShowEnabledLabel_ = (this.sidebarShowOptionPref_?.value === 3)
-        ? this.i18n('appearanceSettingsSidebarDisabledDesc')
-        : this.i18n('appearanceSettingsSidebarEnabledDesc')
   }
 }
 

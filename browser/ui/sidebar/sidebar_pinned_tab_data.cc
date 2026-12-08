@@ -29,9 +29,7 @@
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
-#include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/components/containers/buildflags/buildflags.h"
-#include "brave/components/sidebar/browser/pref_names.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
@@ -268,16 +266,9 @@ void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
 }  // namespace
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
-  if (!browser || !CanUseSidebar(browser)) {
-    return false;
-  }
-  const auto* prefs = browser->GetProfile()->GetPrefs();
-  if (!prefs->GetBoolean(kSidebarShowPinnedTabs)) {
-    return false;
-  }
-
-  auto* vertical_tabs = VerticalTabController::From(browser);
-  return !vertical_tabs || !vertical_tabs->ShouldShowBraveVerticalTabs();
+  // Growser-gh77: pins live only in the sidebar - with vertical tabs too, and
+  // with no setting to send them back to the strip.
+  return browser && CanUseSidebar(browser);
 }
 
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,

@@ -8,23 +8,9 @@
   id="sidebar"
   page-title="$i18n{sideBar}">
 
-  <div class="cr-row first two-line">
-    <div class="flex" id="labelWrapper">
-      <div class="label">$i18n{appearanceSettingsShowOptionTitle}</div>
-      <div class="secondary label" id="sub-label">
-	<span id="sub-label-text">
-          [[sidebarShowEnabledLabel_]]
-	</span>
-      </div>
-    </div>
-    <settings-dropdown-menu
-      pref-key="brave.sidebar.sidebar_show_option"
-      on-settings-control-change="onShowOptionChanged_"
-      menu-options="[[sidebarShowOptions_]]">
-    </settings-dropdown-menu>
-  </div>
+  <!-- Growser-gh77: the sidebar is always shown; only its side is a choice. -->
   <settings-radio-group
-    class="cr-row continuation list-frame"
+    class="cr-row first list-frame"
     pref-key="side_panel.is_right_aligned"
     group-aria-label="$i18n{sideBar}">
     <controlled-radio-button
@@ -42,19 +28,5 @@
       no-extension-indicator>
     </controlled-radio-button>
   </settings-radio-group>
-
-  <!-- Growser-140 -->
-  <!-- The tooltip hangs off the row, not off the toggle: a disabled control is
-       not a reliable hover target, the row around it is. -->
-  <div id="showPinnedTabsRow"
-    title="[[computeShowPinnedTabsTooltip_(verticalTabsEnabledPref_.value)]]">
-    <settings-toggle-button
-      class="cr-row"
-      pref-key="brave.sidebar.show_pinned_tabs"
-      label="$i18n{appearanceSettingsSidebarShowPinnedTabs}"
-      sub-label="$i18n{appearanceSettingsSidebarShowPinnedTabsSubLabel}"
-      disabled="[[verticalTabsEnabledPref_.value]]">
-    </settings-toggle-button>
-  </div>
 
 </settings-section>

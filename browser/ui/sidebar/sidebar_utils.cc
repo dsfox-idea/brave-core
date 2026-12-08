@@ -103,10 +103,7 @@ bool HiddenDefaultSidebarItemsContains(SidebarService* service,
 
 bool CanUseSidebar(BrowserWindowInterface* browser) {
   DCHECK(browser);
-  // Growser-gh65
-  const auto* profile = browser->GetProfile();
-  return browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&
-         (!profile->IsIncognitoProfile() || profile->IsTor());
+  return browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL;
 }
 
 // If url is relavant with bulitin items, use builtin item's url.
