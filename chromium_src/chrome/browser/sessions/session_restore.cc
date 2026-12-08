@@ -10,6 +10,7 @@
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/resource_coordinator/tab_lifecycle_unit_external.h"  // Growser-gh77
 #include "chrome/browser/sessions/session_restore.h"  // Growser-gh29
 // Growser-gh61
 #include "chrome/browser/sessions/session_restore_delegate.h"
@@ -102,8 +103,22 @@ bool ShouldDiscardRestoredTab(content::WebContents* contents) {
   const auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
   return browser && browser->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
          !tab->IsActivated() &&
-         contents->GetVisibility() == content::Visibility::HIDDEN &&
-         contents->GetController().NeedsReload();
+         contents->GetVisibility() == content::Visibility::HIDDEN;
+}
+
+// Growser-gh77: a window's first restored tab is active for a moment - the
+// strip activates the first tab it gets - and starts loading before the
+// selected tab takes over, so it is no longer an unloaded tab to discard in
+// place. Discard it like any other loaded background tab.
+bool DeferRestoredTab(content::WebContents* contents) {
+  if (contents->GetController().NeedsReload()) {
+    return resource_coordinator::DiscardUnloadedRestoredTab(contents);
+  }
+  auto* unit =
+      resource_coordinator::TabLifecycleUnitExternal::FromWebContents(contents);
+  return unit && unit->DiscardTab(
+                     resource_coordinator::mojom::LifecycleUnitDiscardReason::
+                         EXTERNAL);
 }
 
 // Growser-gh61, Growser-gh29
@@ -117,7 +132,7 @@ void LoadRestoredTabs(
     auto* contents = tab.contents();
     if (IsSuspendedSidebarPin(contents) ||
         (defer_background_tabs && ShouldDiscardRestoredTab(contents) &&
-         resource_coordinator::DiscardUnloadedRestoredTab(contents))) {
+         DeferRestoredTab(contents))) {  // Growser-gh77
       continue;
     }
     tabs_to_load.push_back(tab);
