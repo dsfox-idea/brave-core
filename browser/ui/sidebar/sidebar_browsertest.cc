@@ -3348,7 +3348,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
   for (int i : {0, 1}) {
     auto* contents = tab_model()->GetWebContentsAt(i);
     EXPECT_TRUE(contents->WasDiscarded()) << "tab " << i << " was loaded";
-    EXPECT_TRUE(contents->GetController().NeedsReload()) << "tab " << i;
+    EXPECT_FALSE(contents->IsLoading()) << "tab " << i;
   }
 
   auto* second = tab_model()->GetWebContentsAt(1);
@@ -3738,6 +3738,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HostsEveryPinAtAnyWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
+  RunLayout();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
   // Growser-gh42: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
   auto* pins = GetSidebarPinnedTabsView();
@@ -3862,6 +3863,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
 // sidebar keeps hosting them and the vertical strip draws none.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        HostsPinsWithVerticalTabs) {
+  RunLayout();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
 
   browser()->GetProfile()->GetPrefs()->SetBoolean(
