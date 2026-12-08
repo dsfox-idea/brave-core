@@ -24,6 +24,9 @@ class Sidebar {
   // Called when the controller's pinned state toggles (V2 only).
   virtual void UpdateSidebarVisibility() = 0;
 
+  // Growser: reveal the sidebar using its normal hover dismissal behavior.
+  virtual void ShowSidebarTemporarily() = 0;
+
  protected:
   virtual ~Sidebar() {}
 };

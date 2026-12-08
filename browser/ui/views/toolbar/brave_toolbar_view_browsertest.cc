@@ -14,6 +14,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
+#include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/tabs/brave_split_tab_menu_model.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
@@ -30,6 +31,7 @@
 #include "brave/components/constants/webui_url_constants.h"
 #include "brave/components/skus/common/features.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
@@ -73,6 +75,7 @@
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/pointer/touch_ui_controller.h"
+#include "ui/views/controls/button/button_controller.h"
 #include "ui/views/view.h"
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
@@ -469,6 +472,32 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest_AIChatDisabled,
 // must collapse to zero width before the location bar is forced below its
 // minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
 // GetMinimumSize() in BraveLocationBarView.
+// Growser-gh80
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
+  auto* sidebar = toolbar_view_->side_panel_button();
+  auto* back = toolbar_button_provider_->GetBackButton();
+  ASSERT_TRUE(sidebar);
+  ASSERT_TRUE(back);
+  auto sidebar_index = toolbar_view_->GetIndexOf(sidebar);
+  ASSERT_TRUE(sidebar_index.has_value());
+  EXPECT_EQ(*sidebar_index + 1, toolbar_view_->GetIndexOf(back));
+  EXPECT_TRUE(toolbar_view_->location_bar_view()->GetVisible());
+
+  using ShowOption = sidebar::SidebarService::ShowSidebarOption;
+  auto* service = sidebar::SidebarServiceFactory::GetForProfile(
+      browser()->GetProfile());
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(sidebar->GetVisible());
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowOnMouseOver, service->GetSidebarShowOption());
+  EXPECT_TRUE(toolbar_view_->location_bar_view()->GetVisible());
+}
+
 // Growser-gh81
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   ui::TouchUiController::TouchUiScoperForTesting desktop(false);

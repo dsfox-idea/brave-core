@@ -212,6 +212,10 @@ void SidebarController::ToggleSidebarPinning() {
   sidebar_->UpdateSidebarVisibility();
 }
 
+void SidebarController::ShowSidebarTemporarily() {
+  sidebar_->ShowSidebarTemporarily();
+}
+
 bool SidebarController::ActiveTabFromOtherBrowsersForHost(const GURL& url) {
   bool found = false;
   ProfileBrowserCollection::GetForProfile(profile_)->ForEach(

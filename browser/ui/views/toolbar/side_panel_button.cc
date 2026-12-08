@@ -76,7 +76,8 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
   UpdateToolbarButtonIcon();
   UpdateButtonVisibility();
-  SetTooltipText(l10n_util::GetStringUTF16(IDS_TOOLTIP_SIDEBAR_SHOW));
+  UpdateButtonState();
+  SetFocusBehavior(FocusBehavior::ALWAYS);
   set_context_menu_controller(this);
   button_controller()->set_notify_action(
       views::ButtonController::NotifyAction::kOnPress);
@@ -89,18 +90,31 @@ void SidePanelButton::OnThemeChanged() {
   ToolbarButton::OnThemeChanged();
 
   // Theme change clears button's highlight state.
-  UpdateButtonHighlight();
+  UpdateButtonState();
 }
 
 void SidePanelButton::OnShowSidebarOptionChanged(
     sidebar::SidebarService::ShowSidebarOption option) {
-  UpdateButtonVisibility();
-  UpdateButtonHighlight();
+  UpdateButtonState();
 }
 
 void SidePanelButton::ButtonPressed() {
-  sidebar_controller_->ToggleSidebarPinning();
-  UpdateButtonHighlight();
+  using ShowSidebarOption = sidebar::SidebarService::ShowSidebarOption;
+  auto* service = sidebar_controller_->GetSidebarService();
+  // Growser: toggling Always and Never changes the setting, while a mouseover
+  // reveal only affects this window.
+  switch (service->GetSidebarShowOption()) {
+    case ShowSidebarOption::kShowAlways:
+      service->SetSidebarShowOption(ShowSidebarOption::kShowNever);
+      break;
+    case ShowSidebarOption::kShowOnClick:
+    case ShowSidebarOption::kShowNever:
+      service->SetSidebarShowOption(ShowSidebarOption::kShowAlways);
+      break;
+    case ShowSidebarOption::kShowOnMouseOver:
+      sidebar_controller_->ShowSidebarTemporarily();
+      break;
+  }
 }
 
 void SidePanelButton::UpdateToolbarButtonIcon() {
@@ -109,17 +123,18 @@ void SidePanelButton::UpdateToolbarButtonIcon() {
 }
 
 void SidePanelButton::UpdateButtonVisibility() {
-  // We hide button when show always as pinning doesn't make sense
-  // when always visible.
-  const sidebar::SidebarService::ShowSidebarOption show_sidebar_option =
-      sidebar_controller_->GetSidebarService()->GetSidebarShowOption();
-  SetVisible(show_side_panel_button_.GetValue() &&
-             show_sidebar_option !=
-                 sidebar::SidebarService::ShowSidebarOption::kShowAlways);
+  SetVisible(show_side_panel_button_.GetValue());
 }
 
-void SidePanelButton::UpdateButtonHighlight() {
-  SetHighlighted(sidebar_controller_->sidebar_pinned());
+void SidePanelButton::UpdateButtonState() {
+  const bool always_visible =
+      sidebar_controller_->GetSidebarService()->GetSidebarShowOption() ==
+      sidebar::SidebarService::ShowSidebarOption::kShowAlways;
+  const auto label = l10n_util::GetStringUTF16(
+      always_visible ? IDS_TOOLTIP_SIDEBAR_HIDE : IDS_TOOLTIP_SIDEBAR_SHOW);
+  SetTooltipText(label);
+  GetViewAccessibility().SetName(label);
+  SetHighlighted(always_visible);
 }
 
 BEGIN_METADATA(SidePanelButton)

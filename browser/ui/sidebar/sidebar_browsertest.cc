@@ -2411,123 +2411,61 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelItemTogglesSidePanel) {
   controller()->OnItemPressed(*reading_list_index);
 }
 
-// The toolbar SidePanelButton acts as a "temporal pin" for the sidebar
-// control view: clicking it toggles a session-only pinned state that forces
-// the sidebar visible regardless of show option. The pinned state must reset
-// when the show option changes. The button is hidden under kShowAlways
-// because the sidebar is already always visible.
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonPinning) {
-  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+// Growser: Always/Never is a profile choice; a hover reveal belongs to the
+// current window.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
+  using ShowSidebarOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
   auto* sidebar_container = GetSidebarContainerView();
   auto* button = GetSidePanelToolbarButton();
   ASSERT_TRUE(button);
-  auto button_highlighted = [&]() {
-    return views::InkDrop::Get(button)->GetHighlighted();
-  };
+  ASSERT_TRUE(button->GetVisible());
+  ASSERT_TRUE(sidebar_container->IsSidebarVisible());
+  ASSERT_EQ(ShowSidebarOption::kShowAlways, service->GetSidebarShowOption());
 
-  // Park the mouse at the top of the toolbar — well outside the sidebar
-  // bounds — so that kShowOnMouseOver doesn't keep the sidebar visible due
-  // to an incidental hover. Without this the test is sensitive to wherever
-  // the OS leaves the cursor between runs.
+  button->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowSidebarOption::kShowNever, service->GetSidebarShowOption());
+  EXPECT_FALSE(sidebar_container->IsSidebarVisible());
+  ASSERT_TRUE(button->GetVisible());
+  EXPECT_FALSE(controller()->sidebar_pinned());
+
+  button->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowSidebarOption::kShowAlways, service->GetSidebarShowOption());
+  EXPECT_TRUE(sidebar_container->IsSidebarVisible());
+  EXPECT_TRUE(button->GetVisible());
+  EXPECT_FALSE(controller()->sidebar_pinned());
+
+  // A toolbar reveal should dismiss on the usual hover timer when the
+  // cursor stays outside the sidebar.
   auto* browser_view = BrowserView::GetBrowserViewForBrowser(browser());
   ui::test::EventGenerator event_generator(
       views::GetRootWindow(browser_view->GetWidget()),
       browser_view->GetNativeWindow());
   event_generator.MoveMouseTo(
       browser_view->toolbar()->GetBoundsInScreen().CenterPoint());
-  ASSERT_FALSE(sidebar_container->IsMouseHovered())
-      << "Mouse should not be over the sidebar at test start";
+  ASSERT_FALSE(sidebar_container->IsMouseHovered());
+  service->SetSidebarShowOption(ShowSidebarOption::kShowOnMouseOver);
+  ASSERT_FALSE(sidebar_container->IsSidebarVisible());
+  ASSERT_TRUE(button->GetVisible());
 
-  // Pin → assert visible/highlighted; unpin → assert hidden/unhighlighted.
-  // Precondition: pinned=false, sidebar hidden. Used once per non-kShowAlways
-  // show option. SCOPED_TRACE makes failures point back to the caller.
-  auto verify_pin_cycle = [&]() {
-    ASSERT_FALSE(controller()->sidebar_pinned())
-        << "Precondition: pinned=false before pin";
-    ASSERT_FALSE(sidebar_container->IsSidebarVisible())
-        << "Precondition: sidebar hidden before pin";
-
-    // Pin: sidebar snaps visible, button highlights (fade-in).
-    button->button_controller()->NotifyClick();
-    EXPECT_TRUE(controller()->sidebar_pinned()) << "Pin should set pinned=true";
-    EXPECT_TRUE(sidebar_container->IsSidebarVisible())
-        << "Pin should force sidebar visible regardless of show option";
-    ASSERT_TRUE(base::test::RunUntil([&]() { return button_highlighted(); }))
-        << "Pin should highlight the toolbar button";
-
-    // Unpin: pinned flips immediately; button highlight + sidebar visibility
-    // unwind asynchronously (animations).
-    button->button_controller()->NotifyClick();
-    EXPECT_FALSE(controller()->sidebar_pinned())
-        << "Unpin should set pinned=false";
-    ASSERT_TRUE(base::test::RunUntil([&]() { return !button_highlighted(); }))
-        << "Unpin should clear the button highlight";
-    ASSERT_TRUE(base::test::RunUntil([&]() {
-      return !sidebar_container->IsSidebarVisible();
-    })) << "Unpin should hide the sidebar (current show option doesn't keep "
-           "it visible without pin)";
-  };
-
-  // kShowAlways (the fixture default) → button is hidden because the sidebar
-  // is always visible.
-  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
-            service->GetSidebarShowOption());
-  EXPECT_FALSE(button->GetVisible())
-      << "Toolbar button must be hidden under kShowAlways";
-
-  // Switch to kShowNever so the button becomes visible and the sidebar hides.
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  EXPECT_TRUE(button->GetVisible())
-      << "Toolbar button must be visible under kShowNever";
-  ASSERT_TRUE(base::test::RunUntil([&]() {
-    return !sidebar_container->IsSidebarVisible();
-  })) << "Sidebar should hide after switching to kShowNever";
-
-  {
-    SCOPED_TRACE("kShowNever");
-    verify_pin_cycle();
-  }
-
-  // Pin again, then change the show option → pinned must reset to false and
-  // the sidebar must follow the new option (kShowOnMouseOver, mouse parked
-  // outside sidebar → hidden).
   button->button_controller()->NotifyClick();
-  ASSERT_TRUE(controller()->sidebar_pinned())
-      << "Pinning again should set pinned=true (precondition for reset test)";
-  ASSERT_TRUE(sidebar_container->IsSidebarVisible())
-      << "Sidebar should be visible while pinned (precondition)";
-  ASSERT_TRUE(base::test::RunUntil([&]() { return button_highlighted(); }))
-      << "Button should be highlighted while pinned (precondition)";
+  EXPECT_TRUE(sidebar_container->IsSidebarVisible());
+  EXPECT_FALSE(controller()->sidebar_pinned());
+  EXPECT_EQ(ShowSidebarOption::kShowOnMouseOver,
+            service->GetSidebarShowOption());
+  EXPECT_TRUE(base::test::RunUntil(
+      [&]() { return !sidebar_container->IsSidebarVisible(); }));
+  EXPECT_EQ(ShowSidebarOption::kShowOnMouseOver,
+            service->GetSidebarShowOption());
 
-  service->SetSidebarShowOption(
-      SidebarService::ShowSidebarOption::kShowOnMouseOver);
-  EXPECT_FALSE(controller()->sidebar_pinned())
-      << "Changing show option must reset pinned state to false";
-  EXPECT_TRUE(button->GetVisible())
-      << "Toolbar button must be visible under kShowOnMouseOver";
-  ASSERT_TRUE(base::test::RunUntil([&]() { return !button_highlighted(); }))
-      << "Button highlight should fade off after pinned reset";
-  ASSERT_TRUE(base::test::RunUntil([&]() {
-    return !sidebar_container->IsSidebarVisible();
-  })) << "Sidebar should hide once pinned is reset under kShowOnMouseOver "
-         "(mouse is not over sidebar in tests)";
-
-  {
-    SCOPED_TRACE("kShowOnMouseOver");
-    verify_pin_cycle();
-  }
-
-  // Switching back to kShowAlways re-hides the toolbar button.
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
-  EXPECT_FALSE(button->GetVisible())
-      << "Toolbar button must be hidden again under kShowAlways";
-  EXPECT_FALSE(controller()->sidebar_pinned())
-      << "Pinned state must remain false after returning to kShowAlways";
+  profile->GetPrefs()->SetBoolean(kShowSidePanelButton, false);
+  EXPECT_FALSE(button->GetVisible());
+  service->SetSidebarShowOption(ShowSidebarOption::kShowAlways);
+  EXPECT_FALSE(button->GetVisible());
 }
 
-// Verifies that pinning the sidebar highlights the toolbar button and that the
-// highlight survives theme changes (regression test for when OnThemeChanged()
-// was clearing the ink-drop highlight state).
+// Growser: an enabled sidebar remains indicated after theme changes.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
                        ButtonHighlightPersistedAfterThemeChange) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
@@ -2544,15 +2482,13 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
     return views::InkDrop::Get(button)->GetHighlighted();
   };
 
-  // Switch to kShowNever so the toolbar button is visible.
+  // Turn the sidebar off, then turn it on using the toolbar button.
   service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
   ASSERT_TRUE(button->GetVisible());
-
-  // Pin the sidebar — button should become highlighted.
   button->button_controller()->NotifyClick();
-  ASSERT_TRUE(controller()->sidebar_pinned());
-  ASSERT_TRUE(base::test::RunUntil([&]() { return button_highlighted(); }))
-      << "Button should be highlighted after pinning";
+  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
+            service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&]() { return button_highlighted(); }));
 
   // Switch to dark theme — this previously cleared the ink-drop highlight.
   theme_service->SetBrowserColorScheme(ThemeService::BrowserColorScheme::kDark);

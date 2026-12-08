@@ -45,7 +45,7 @@ class SidePanelButton : public ToolbarButton,
   // left side of the browser the flipped vector icon is used.
   void UpdateToolbarButtonIcon();
   void UpdateButtonVisibility();
-  void UpdateButtonHighlight();
+  void UpdateButtonState();
 
   const raw_ref<sidebar::SidebarController> sidebar_controller_;
 

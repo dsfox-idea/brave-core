@@ -75,6 +75,7 @@ class SidebarContainerView : public sidebar::Sidebar,
       sidebar::SidebarService::ShowSidebarOption show_option) override;
   void UpdateSidebarItemsState() override;
   void UpdateSidebarVisibility() override;
+  void ShowSidebarTemporarily() override;
 
   // SidebarControlView::Delegate overrides:
   void MenuClosed() override;
@@ -108,6 +109,7 @@ class SidebarContainerView : public sidebar::Sidebar,
   bool ShouldShowOnHover() const;
 
   void ShowSidebar(AnimationStyle animation = AnimationStyle::kAnimated);
+  void ScheduleSidebarHide();
   void HideSidebar();
 
   bool ShouldForceShowSidebar() const;
