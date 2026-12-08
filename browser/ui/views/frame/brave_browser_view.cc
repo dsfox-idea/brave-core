@@ -28,8 +28,6 @@
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
-// Growser-gh12
-#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
 #include "brave/browser/ui/views/brave_help_bubble/brave_help_bubble_host_view.h"
@@ -1225,18 +1223,8 @@ bool BraveBrowserView::UpdateToolbarSecurityState() {
 }
 
 bool BraveBrowserView::AcceleratorPressed(const ui::Accelerator& accelerator) {
-  // Growser-gh12
-  if (brave_tabs::IsSharedPinnedTabEnabled(browser()->GetProfile())) {
-    if (int command_id; FindCommandIdForAccelerator(accelerator, &command_id) &&
-                        command_id == IDC_CLOSE_TAB) {
-      auto* tab_strip_model = browser()->tab_strip_model();
-      if (tab_strip_model->IsTabPinned(tab_strip_model->active_index())) {
-        // Ignore CLOSE TAB command via accelerator if the tab is shared/dummy
-        // pinned tab.
-        return true;
-      }
-    }
-  }
+  // Growser-gh77: Close Tab on a pin is not swallowed here any more - pins
+  // live in the sidebar, and closing one there unloads it and keeps the pin.
   return BrowserView::AcceleratorPressed(accelerator);
 }
 
