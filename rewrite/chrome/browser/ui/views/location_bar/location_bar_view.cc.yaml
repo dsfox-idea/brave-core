@@ -14,6 +14,11 @@ substitutions:
       pattern: 'std::make_unique<ChromeOmniboxClient>'
       replace: 'std::make_unique<BraveOmniboxClientImpl>'
 
+  - description: 'Preserve the click target of smaller content-setting icons.'
+    regex:
+      pattern: 'std::make_unique<ContentSettingImageView>'
+      replace: 'std::make_unique<BraveContentSettingImageView>'
+
   - description: 'Create the Brave omnibox view.'
     regex:
       pattern: 'std::make_unique<OmniboxViewViews>'
