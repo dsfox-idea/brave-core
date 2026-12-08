@@ -985,16 +985,20 @@ TEST_F(SidebarServiceTest, BuiltInItemDoesntHaveHistoryItem) {
   }
 }
 
+// Growser-gh77: the sidebar is always shown, whatever an old profile stored.
 TEST_F(SidebarServiceTest, SidebarShowOptionsDeprecationTest) {
-  // Show on click is deprecated.
-  // Treat it as a show on mouse over.
-  prefs_.SetInteger(
-      kSidebarShowOption,
-      static_cast<int>(SidebarService::ShowSidebarOption::kShowOnClick));
-
+  using ShowSidebarOption = SidebarService::ShowSidebarOption;
+  prefs_.SetInteger(kSidebarShowOption,
+                    static_cast<int>(ShowSidebarOption::kShowOnClick));
   InitService();
-  EXPECT_EQ(SidebarService::ShowSidebarOption::kShowOnMouseOver,
-            service_->GetSidebarShowOption());
+  EXPECT_EQ(ShowSidebarOption::kShowAlways, service_->GetSidebarShowOption());
+
+  for (auto stored :
+       {ShowSidebarOption::kShowOnMouseOver, ShowSidebarOption::kShowNever}) {
+    prefs_.SetInteger(kSidebarShowOption, static_cast<int>(stored));
+    EXPECT_EQ(ShowSidebarOption::kShowAlways, service_->GetSidebarShowOption())
+        << static_cast<int>(stored);
+  }
 }
 
 TEST_F(SidebarServiceTest, SidebarShowOptionsDefaultTestNonStable) {
