@@ -151,14 +151,7 @@
   </settings-dropdown-menu>
 </div>
 
-<!-- Shared Pinned Tabs -->
-<template is="dom-if" if="[[isSharedPinnedTabsEnabled_()]]">
-  <settings-toggle-button
-    pref-key="brave.tabs.shared_pinned_tab"
-    class="cr-row"
-    label="$i18n{appearanceSettingsSharedPinnedTab}">
-  </settings-toggle-button>
-</template>
+<!-- Growser-gh77: pins are always shared across windows; no toggle. -->
 
 <!-- Tab memory usage -->
 <settings-toggle-button id="hoverCardMemoryUsageToggle"

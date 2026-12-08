@@ -560,7 +560,9 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
       []() { return GlobalBrowserCollection::GetInstance()->GetSize() == 1; }));
 }
 
-IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, PreferenceChanged) {
+// Growser-gh77: pins are always shared; the setting is gone.
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       DISABLED_PreferenceChanged) {
   // Given that there're multiple windows with shared pinned tabs
   auto* browser_1 = browser();
   auto* tab_strip_model_1 = browser_1->tab_strip_model();

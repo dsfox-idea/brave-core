@@ -46,6 +46,7 @@
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_web_panel_controller.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"  // Growser-gh77
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/brave_layout_provider.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
@@ -3661,23 +3662,20 @@ IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
   EXPECT_TRUE(PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile()).empty());
 }
 
-// Growser-gh61
+// Growser-gh61, Growser-gh77: an app pin edited in a window outlives that
+// window. Pins are shared, so the profile's other window keeps it, edits
+// included, and a reopened window shows the same pin again.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ReopeningClosedWindowRestoresDiscardedAppPin) {
+                       ClosingAWindowKeepsItsEditedAppPin) {
   browser()->GetProfile()->GetPrefs()->SetBoolean(kEnableWindowClosingConfirm,
                                                   false);
-  // Growser-gh77: shared pins (the default) never leave with a window; with
-  // the setting off a pin belongs to its window and is restored with it.
-  browser()->GetProfile()->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab,
-                                                  false);
-  SetShowPinnedTabs(true);
   ASSERT_TRUE(embedded_test_server()->Start());
   const GURL original_url = embedded_test_server()->GetURL("/title1.html");
   const GURL ordinary_url = embedded_test_server()->GetURL("/title2.html");
   const GURL visited_url = embedded_test_server()->GetURL("/title3.html");
   const GURL edited_url =
       embedded_test_server()->GetURL("/title3.html?edited-pin=1");
-  const std::u16string edited_label = u"Restored app pin";
+  const std::u16string edited_label = u"Kept app pin";
   SkBitmap custom_icon;
   custom_icon.allocN32Pixels(16, 16);
   custom_icon.eraseColor(SK_ColorMAGENTA);
@@ -3688,48 +3686,39 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   auto* second_window = CreateBrowser(browser()->GetProfile());
   ASSERT_TRUE(ui_test_utils::NavigateToURL(second_window, ordinary_url));
   auto* second_model = second_window->GetTabStripModel();
-  const auto ordinary_contents =
-      second_model->GetActiveWebContents()->GetWeakPtr();
   ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
       second_window, original_url,
       ui::mojom::WindowOpenDisposition::kNewForegroundTab,
       ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const int pin_index = second_model->IndexOfFirstNonPinnedTab();
   second_model->SetTabPinned(second_model->active_index(), true);
+  ASSERT_EQ(pin_index, second_model->active_index());
   ASSERT_TRUE(ui_test_utils::NavigateToURL(second_window, visited_url));
-  ASSERT_EQ(0, second_model->active_index());
-  ASSERT_TRUE(second_model->GetActiveTab()->IsPinned());
-  auto* edited_contents = second_model->GetActiveWebContents();
-  EditSidebarPin(second_window, edited_contents, edited_label, edited_url,
-                 custom_icon_base64);
-  ASSERT_EQ(custom_icon_base64, GetPinnedTabEncodedIcon(edited_contents));
-  const auto pinned_contents =
-      second_model->GetActiveWebContents()->GetWeakPtr();
+  EditSidebarPin(second_window, second_model->GetActiveWebContents(),
+                 edited_label, edited_url, custom_icon_base64);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == pin_index + 1;
+  })) << "the first window never got the shared pin";
 
   CloseBrowserSynchronously(second_window);
-  EXPECT_FALSE(ordinary_contents);
-  EXPECT_FALSE(pinned_contents);
+
+  auto* kept = brave_tabs::ResolveSharedPinnedTab(
+      tab_model()->GetWebContentsAt(pin_index));
+  ASSERT_TRUE(kept);
+  ASSERT_TRUE(GetPinnedTabHomeURL(kept));
+  EXPECT_EQ(edited_url, *GetPinnedTabHomeURL(kept));
+  ASSERT_TRUE(GetPinnedTabLabel(kept));
+  EXPECT_EQ(edited_label, *GetPinnedTabLabel(kept));
+  EXPECT_EQ(custom_icon_base64, GetPinnedTabEncodedIcon(kept));
 
   ui_test_utils::BrowserCreatedObserver reopened_window;
   chrome::RestoreTab(browser());
   auto* restored_model = reopened_window.Wait()->GetTabStripModel();
-  ASSERT_EQ(2, restored_model->count());
-  ASSERT_EQ(1, restored_model->IndexOfFirstNonPinnedTab());
-  ASSERT_EQ(ordinary_url,
-            restored_model->GetActiveWebContents()->GetVisibleURL());
-  auto* restored_pin = restored_model->GetWebContentsAt(0);
-  ASSERT_TRUE(restored_pin->WasDiscarded());
-  EXPECT_EQ(edited_url, restored_pin->GetVisibleURL());
-  ASSERT_TRUE(GetPinnedTabLabel(restored_pin));
-  EXPECT_EQ(edited_label, *GetPinnedTabLabel(restored_pin));
-  EXPECT_EQ(custom_icon_base64, GetPinnedTabEncodedIcon(restored_pin));
-  EXPECT_FALSE(GetPinnedTabCustomIcon(restored_pin).isNull());
-  EXPECT_FALSE(restored_pin->IsLoading());
-
-  content::TestNavigationObserver reopen(restored_pin);
-  restored_model->ActivateTabAt(0);
-  reopen.Wait();
-  EXPECT_TRUE(reopen.last_navigation_succeeded());
-  EXPECT_EQ(edited_url, reopen.last_navigation_url());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return restored_model->IndexOfFirstNonPinnedTab() == pin_index + 1;
+  })) << "the reopened window should show each shared pin once";
+  EXPECT_EQ(kept, brave_tabs::ResolveSharedPinnedTab(
+                      restored_model->GetWebContentsAt(pin_index)));
 }
 
 // Growser-gh77: the sidebar hosts every pin at any window height; when they

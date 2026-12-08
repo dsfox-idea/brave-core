@@ -10,7 +10,6 @@
 #include "base/location.h"
 #include "base/memory/weak_ptr.h"
 #include "base/task/sequenced_task_runner.h"
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/components/sidebar/common/features.h"  // Growser-gh77
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
@@ -19,7 +18,6 @@
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/unload_controller.h"
-#include "components/prefs/pref_service.h"
 
 namespace brave_tabs {
 
@@ -31,9 +29,10 @@ bool IsSharedPinnedTabEnabled(const Profile* profile) {
   if (base::FeatureList::IsEnabled(sidebar::features::kSidebarWebPanel)) {
     return false;
   }
+  // Growser-gh77: no user setting - pins are always shared across regular
+  // windows; Incognito pins stay window-local.
   return base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs) &&
-         (!profile->IsIncognitoProfile() || profile->IsTor()) &&
-         profile->GetPrefs()->GetBoolean(kSharedPinnedTab);
+         (!profile->IsIncognitoProfile() || profile->IsTor());
 }
 
 namespace {

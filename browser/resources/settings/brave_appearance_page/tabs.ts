@@ -163,10 +163,6 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
     })
   }
 
-  private isSharedPinnedTabsEnabled_() {
-    return loadTimeData.getBoolean('isSharedPinnedTabsEnabled')
-  }
-
   private onDiscardRingTreatmentLearnMoreLinkClick_() {
     OpenWindowProxyImpl.getInstance().openUrl(
       loadTimeData.getString('discardRingTreatmentLearnMoreUrl'));
