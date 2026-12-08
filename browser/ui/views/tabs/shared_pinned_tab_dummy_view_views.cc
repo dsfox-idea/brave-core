@@ -34,6 +34,7 @@
 // static
 void SharedPinnedTabDummyView::CreateAndInstall(
     content::WebContents* dummy_contents) {
+  // Growser-gh15
   auto dummy_view =
       base::WrapUnique(new SharedPinnedTabDummyViewViews(dummy_contents));
   auto* dummy_view_ptr = dummy_view.get();
@@ -59,7 +60,7 @@ void SharedPinnedTabDummyView::CreateAndInstall(
 
 SharedPinnedTabDummyViewViews::SharedPinnedTabDummyViewViews(
     content::WebContents* dummy_contents)
-    : SharedPinnedTabDummyView(dummy_contents),
+    : SharedPinnedTabDummyView(dummy_contents),  // Growser-gh15
       thumbnail_(ThumbnailTabHelper::From(
                      tabs::TabInterface::GetFromContents(dummy_contents))
                      ->thumbnail()),

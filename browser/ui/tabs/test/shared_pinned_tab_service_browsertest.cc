@@ -14,10 +14,10 @@
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
 #include "brave/browser/ui/browser_commands.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh15
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/test/shared_pinned_tab_service_browsertest.h"
-#include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh15
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -27,8 +27,8 @@
 #include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/features.h"
-#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
-#include "chrome/browser/ui/tabs/tab_enums.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"  // Growser-gh15
+#include "chrome/browser/ui/tabs/tab_enums.h"  // Growser-gh15
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -36,9 +36,9 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
-#include "content/public/browser/site_instance.h"
-#include "content/public/browser/storage_partition_config.h"
-#include "content/public/browser/web_contents.h"
+#include "content/public/browser/site_instance.h"  // Growser-gh15
+#include "content/public/browser/storage_partition_config.h"  // Growser-gh15
+#include "content/public/browser/web_contents.h"  // Growser-gh15
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "net/dns/mock_host_resolver.h"
@@ -411,6 +411,7 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, NewBrowser) {
       tab_strip_model_2->GetWebContentsAt(0)));
 }
 
+// Growser-gh15
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        SameUrlPinsInDifferentPartitionsRemainDistinct) {
   auto* model_a = browser()->tab_strip_model();

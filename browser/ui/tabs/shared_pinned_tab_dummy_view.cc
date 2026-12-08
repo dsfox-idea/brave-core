@@ -7,6 +7,6 @@
 
 SharedPinnedTabDummyView::SharedPinnedTabDummyView(
     content::WebContents* dummy_contents)
-    : dummy_contents_(dummy_contents) {}
+    : dummy_contents_(dummy_contents) {}  // Growser-gh15
 
 SharedPinnedTabDummyView::~SharedPinnedTabDummyView() = default;

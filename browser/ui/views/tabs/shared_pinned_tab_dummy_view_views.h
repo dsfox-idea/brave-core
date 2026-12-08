@@ -32,6 +32,7 @@ class SharedPinnedTabDummyViewViews : public SharedPinnedTabDummyView,
   friend class SharedPinnedTabDummyView;
 
   // Use SharedPinnedTabDummyView::CreateAndInstall() instead.
+  // Growser-gh15
   explicit SharedPinnedTabDummyViewViews(content::WebContents* dummy_contents);
 
   scoped_refptr<ThumbnailImage> thumbnail_;

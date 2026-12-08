@@ -25,6 +25,7 @@ class Profile;
 class BrowserWindowInterface;
 class BrowserCollection;
 
+// Growser-gh15
 namespace content {
 class WebContents;
 }  // namespace content
@@ -102,6 +103,7 @@ class SharedPinnedTabService : public KeyedService,
  private:
   void OnTabAdded(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Insert* insert);
+  // Growser-gh15
   void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabMoved(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Move* move);

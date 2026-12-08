@@ -266,6 +266,7 @@ TEST_F(PageActionViewTest, OverrideBackgroundColorReturnsModelValue) {
   EXPECT_EQ(page_action_view()->GetBackgroundColor(), SK_ColorRED);
 }
 
+// Growser-gh15
 TEST_F(PageActionViewTest, RepaintsVisibleChipWhenBackgroundOverrideChanges) {
   ON_CALL(*model(), GetOverrideBackgroundColor())
       .WillByDefault(Return(std::optional<SkColor>(SK_ColorRED)));

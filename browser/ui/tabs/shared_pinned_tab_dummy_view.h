@@ -23,11 +23,13 @@ class SharedPinnedTabDummyView {
   // Install the view on given web contents by transferring ownership of dummy
   // view to the web view. The dummy view will be uninstalled automatically when
   // the web view's web contents changes.
+  // Growser-gh15
   static void CreateAndInstall(content::WebContents* dummy_contents);
 
   virtual ~SharedPinnedTabDummyView();
 
  protected:
+  // Growser-gh15
   explicit SharedPinnedTabDummyView(content::WebContents* dummy_contents);
 
   raw_ptr<content::WebContents> dummy_contents_;

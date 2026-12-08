@@ -35,6 +35,7 @@
 #include "chrome/browser/ui/webui/webui_embedding_context.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/navigation_handle.h"
+// Growser-gh15
 #include "content/public/browser/security_principal.h"
 #include "content/public/browser/site_instance.h"
 #include "content/public/browser/storage_partition_config.h"
@@ -62,7 +63,7 @@ class DummyContentsData
   static void RemoveFromWebContents(content::WebContents* contents);
 
   void SynchronizeURL();
-  void RebindSharedContents(content::WebContents* contents);
+  void RebindSharedContents(content::WebContents* contents);  // Growser-gh15
 
   content::WebContents* dummy_contents() { return shared_contents_; }
   content::WebContents* shared_contents() { return shared_contents_; }
@@ -118,6 +119,7 @@ class SharedContentsData
     dummy_contentses_.erase(contents);
   }
 
+  // Growser-gh15
   void TransferDummyContentsTo(SharedContentsData& replacement) {
     dummy_contentses_.swap(replacement.dummy_contentses_);
     for (content::WebContents* dummy : replacement.dummy_contentses_) {
@@ -203,17 +205,19 @@ void DummyContentsData::SynchronizeURL() {
       visible_url);
 }
 
+// Growser-gh15
 void DummyContentsData::RebindSharedContents(content::WebContents* contents) {
   shared_contents_ = contents;
   SynchronizeURL();
 }
 
 void DummyContentsData::ShowDummyView() {
-  SharedPinnedTabDummyView::CreateAndInstall(dummy_contents_);
+  SharedPinnedTabDummyView::CreateAndInstall(dummy_contents_);  // Growser-gh15
 }
 
 WEB_CONTENTS_USER_DATA_KEY_IMPL(DummyContentsData);
 
+// Growser-gh15
 const content::StoragePartitionConfig& GetPinStoragePartitionConfig(
     content::WebContents* contents) {
   return brave_tabs::ResolveSharedPinnedTab(contents)->GetSiteInstance()
@@ -226,6 +230,7 @@ const content::StoragePartitionConfig& GetPinStoragePartitionConfig(
 // Growser-gh12
 content::WebContents* brave_tabs::ResolveSharedPinnedTab(
     content::WebContents* contents) {
+  // Growser-gh15
   auto* placeholder =
       contents ? DummyContentsData::FromWebContents(contents) : nullptr;
   return placeholder ? placeholder->shared_contents() : contents;
@@ -530,6 +535,7 @@ void SharedPinnedTabService::OnTabAdded(
 
     auto tab_renderer_data = tabs::TabData::FromTabInterface(
         tab_strip_model->GetTabAtIndex(current_index));
+    // Growser-gh15
     if (static_cast<int>(pinned_tab_data_.size()) > current_index &&
         pinned_tab_data_.at(current_index).renderer_data.last_committed_url ==
             tab_renderer_data.last_committed_url &&
@@ -556,6 +562,7 @@ void SharedPinnedTabService::OnTabAdded(
   }
 }
 
+// Growser-gh15
 void SharedPinnedTabService::OnTabReplaced(
     const TabStripModelChange::Replace& replace) {
   auto* old_data = SharedContentsData::FromWebContents(replace.old_contents);
@@ -842,6 +849,7 @@ void SharedPinnedTabService::SynchronizeNewBrowser(
                                .contents_owner_model = model});
   }
 
+  // Growser-gh15
   if (std::ranges::equal(
           new_pinned_tabs, pinned_tab_data_,
           [](const auto& new_pin_tab, const auto& old_pin_tab) {

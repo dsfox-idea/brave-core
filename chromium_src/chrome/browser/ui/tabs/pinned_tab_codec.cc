@@ -24,6 +24,7 @@ namespace content {
 class WebContents;
 }  // namespace content
 
+// Growser-gh15
 namespace brave_tabs {
 
 content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);

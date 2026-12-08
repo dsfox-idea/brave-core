@@ -106,7 +106,7 @@
 #include "chrome/browser/themes/theme_service_factory.h"
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
-#include "chrome/browser/ui/actions/chrome_action_id.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"  // Growser-gh15
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "brave/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window.h"
@@ -131,6 +131,7 @@
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
+// Growser-gh15
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
@@ -183,16 +184,16 @@
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
-#include "ui/views/controls/image_view.h"
-#include "ui/views/controls/label.h"
+#include "ui/views/controls/image_view.h"  // Growser-gh15
+#include "ui/views/controls/label.h"  // Growser-gh15
 #include "ui/views/test/views_test_utils.h"
-#include "ui/views/background.h"
-#include "ui/views/bubble/bubble_anchor.h"
+#include "ui/views/background.h"  // Growser-gh15
+#include "ui/views/bubble/bubble_anchor.h"  // Growser-gh15
 #include "ui/views/view_utils.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/views/paint_info.h"
 #include "ui/compositor/canvas_painter.h"
-#include "ui/gfx/canvas.h"
+#include "ui/gfx/canvas.h"  // Growser-gh15
 #include "ui/views/widget/any_widget_observer.h"  // Growser-gh61
 #include "ui/views/widget/widget_utils.h"
 #include "ui/views/window/dialog_delegate.h"  // Growser-gh61
@@ -4645,6 +4646,7 @@ std::string AddPinTestContainer(Profile *profile,
   return entry == containers.end() ? std::string() : (*entry)->id;
 }
 
+// Growser-gh15
 bool PinHasLoaded(tabs::TabHandle handle, const content::WebContents *previous,
                   const GURL &url) {
   const auto *tab = handle.Get();
@@ -4874,6 +4876,7 @@ private:
       containers::features::kContainers};
 };
 
+// Growser-gh15
 IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
                        PRE_RestoresSelectedContainer) {
   auto *profile = browser()->GetProfile();
@@ -4906,6 +4909,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
   }));
 }
 
+// Growser-gh15
 IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
                        RestoresSelectedContainer) {
   const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
@@ -4933,6 +4937,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
   EXPECT_EQ("session=account", content::EvalJs(pin, "document.cookie"));
 }
 
+// Growser-gh15
 // A sidebar pin uses the native Container border color and paints only a thin
 // outline on the accent layer.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,

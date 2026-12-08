@@ -117,9 +117,9 @@ source_set("sidebar_impl") {
 
   # Growser-gh61
   if (enable_containers) {
-    deps += [
+    deps += [  # Growser-gh15
       "//brave/browser/containers",  # Growser-gh15
-      "//brave/components/containers/content/browser",
+      "//brave/components/containers/content/browser",  # Growser-gh15
       "//brave/components/containers/core/browser",  # Growser-gh15
       "//brave/components/containers/core/common:features",  # Growser-gh15
       "//brave/components/containers/core/mojom",  # Growser-gh15
@@ -224,12 +224,12 @@ source_set("browser_tests") {
     "//chrome/browser/ui:browser_window_header",
     "//chrome/browser/ui:layout_constants",
     "//chrome/browser/ui:ui_features",
-    "//chrome/browser/ui/actions:actions_headers",
+    "//chrome/browser/ui/actions:actions_headers",  # Growser-gh15
     "//chrome/browser/ui/browser_window",
     "//chrome/browser/ui/side_panel:side_panel_views_dependent",
     "//chrome/browser/ui/views:layout_provider",
     "//chrome/browser/ui/views/frame:contents_web_view",
-    "//chrome/browser/ui/views/frame:toolbar_button_provider",
+    "//chrome/browser/ui/views/frame:toolbar_button_provider",  # Growser-gh15
     "//chrome/common:constants",
     "//chrome/test:test_support",
     "//chrome/test:test_support_ui",
