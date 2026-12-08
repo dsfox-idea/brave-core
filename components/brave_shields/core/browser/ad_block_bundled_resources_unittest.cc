@@ -14,6 +14,7 @@
 // of it. Refreshed by scripts/update-vendored-data.py.
 
 #include <string>
+#include <vector>
 
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
@@ -52,6 +53,38 @@ TEST(AdBlockBundledResourcesTest, VendoredFileLoadsIntoTheEngine) {
   const std::string brave_fix = "brave-fix.js";
   EXPECT_TRUE(adblock::has_resource_for_testing(*storage, de_amp));
   EXPECT_TRUE(adblock::has_resource_for_testing(*storage, brave_fix));
+}
+
+// brave-core#59: the component Brave ships also carries uBlock Origin's
+// scriptlets and redirect resources, and the default cookie-notice list
+// relies on them - it hides Google's consent form and dismisses it with
+// trusted-click-element. A rule naming a scriptlet the storage lacks injects
+// nothing, so the hidden form stays hidden.
+TEST(AdBlockBundledResourcesTest, UboScriptletRuleInjectsFromVendoredFile) {
+  std::string resources_json;
+  ASSERT_TRUE(
+      base::ReadFileToString(VendoredResourcesPath(), &resources_json));
+  auto storage = adblock::new_resource_storage(resources_json);
+
+  for (const std::string name :
+       {"trusted-click-element.js", "set-constant.js", "noop.js"}) {
+    EXPECT_TRUE(adblock::has_resource_for_testing(*storage, name)) << name;
+  }
+
+  adblock::set_domain_resolver();
+  const std::string rules =
+      "example.com##+js(trusted-click-element, form button)";
+  auto filter_set = adblock::new_filter_set(false);
+  // The catalogue gives the cookie-notice list permission 1.
+  filter_set->add_filter_list_with_permissions(
+      std::vector<uint8_t>(rules.cbegin(), rules.cend()), 1);
+  auto engine = adblock::engine_from_filter_set(std::move(filter_set)).value;
+  engine->use_resource_storage(*storage);
+
+  const std::string resources(
+      engine->url_cosmetic_resources("https://example.com/"));
+  EXPECT_NE(std::string::npos, resources.find("trustedClickElement"))
+      << resources;
 }
 
 TEST(AdBlockBundledResourcesTest, EmptyStorageDoesNotHaveThem) {
