@@ -13,6 +13,11 @@
 #include <utility>
 #include <vector>
 
+namespace base {
+template <typename T>
+class WeakPtr;
+}
+
 class BrowserWindowInterface;
 class GURL;
 
@@ -45,6 +50,9 @@ tabs::TabInterface* GetPinSplitPartner(BrowserWindowInterface* browser,
 
 void SeparatePinSplitForTab(BrowserWindowInterface* browser,
                             tabs::TabInterface* tab);
+// Applies the display preference after window and tab model initialization.
+void UpdateSidebarPinsForShowPreference(
+    base::WeakPtr<BrowserWindowInterface> browser);
 
 // Returns true if closing the indicated tabs would leave only discarded pins.
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,

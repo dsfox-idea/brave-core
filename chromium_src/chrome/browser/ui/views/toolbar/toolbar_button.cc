@@ -12,11 +12,24 @@
 // Growser-gh96
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/browser/ui/view_ids.h"
+#include "ui/gfx/geometry/insets.h"
 #include "ui/views/controls/highlight_path_generator.h"
 
 #define ToolbarButton ToolbarButton_ChromiumImpl
 #include <chrome/browser/ui/views/toolbar/toolbar_button.cc>
 #undef ToolbarButton
+
+namespace {
+
+// Growser-gh81: Use compact glyphs in the desktop navigation area.
+constexpr int kCompactToolbarIconSize = 16;
+
+bool UsesCompactToolbarIcon(int id) {
+  return id == VIEW_ID_BACK_BUTTON || id == VIEW_ID_FORWARD_BUTTON ||
+         id == VIEW_ID_RELOAD_BUTTON || id == VIEW_ID_STAR_BUTTON;
+}
+
+}  // namespace
 
 void ToolbarButton_ChromiumImpl::SetMenuModel(
     std::unique_ptr<ui::MenuModel> model) {
@@ -86,6 +99,12 @@ SkColor ToolbarButton::GetForegroundColor(ButtonState state) const {
 }
 
 void ToolbarButton::UpdateIcon() {
+  if (UsesCompactToolbarIcon(GetID())) {
+    // Growser-gh81: Keep the hit target and center the smaller glyph.
+    SetLayoutInsetDelta(gfx::Insets(
+        (ToolbarButton_ChromiumImpl::GetIconSize() - GetIconSize()) / 2));
+  }
+
   if (HasVectorIcons() && icon_enabled_colors_override_) {
     UpdateIconsWithColors(
         ui::TouchUiController::Get()->touch_ui() ? GetVectorTouchIcon()
@@ -97,6 +116,14 @@ void ToolbarButton::UpdateIcon() {
   }
 
   ToolbarButton_ChromiumImpl::UpdateIcon();
+}
+
+int ToolbarButton::GetIconSize() const {
+  if (UsesCompactToolbarIcon(GetID()) &&
+      !ui::TouchUiController::Get()->touch_ui()) {
+    return kCompactToolbarIconSize;
+  }
+  return ToolbarButton_ChromiumImpl::GetIconSize();
 }
 
 void ToolbarButton::OnInkDropStateChanged(views::InkDropState state) {

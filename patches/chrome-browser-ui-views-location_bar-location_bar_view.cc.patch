@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index a6921243f52866a61e1a2a66009f26ecb7bb8a95..582c3b1f3d8bdcb8cda6aa89445c09ac61e33af6 100644
+index a6921243f52866a61e1a2a66009f26ecb7bb8a95..53c2cd7513140a38c69ca8f272b00612166950ce 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
 @@ -342,7 +342,7 @@ void LocationBarView::Init() {
@@ -32,6 +32,15 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..582c3b1f3d8bdcb8cda6aa89445c09ac
          /*omnibox_view=*/omnibox_view_, omnibox_controller_.get(),
          /*location_bar_view=*/this);
    }
+@@ -507,7 +507,7 @@ void LocationBarView::Init() {
+   std::vector<std::unique_ptr<ContentSettingImageModel>> models =
+       ContentSettingImageModel::GenerateContentSettingImageModels();
+   for (auto& model : models) {
+-    auto image_view = std::make_unique<ContentSettingImageView>(
++    auto image_view = std::make_unique<BraveContentSettingImageView>(
+         std::move(model), this, this, browser_, page_action_font_list);
+     image_view->SetIconColor(kColorOmniboxActionIcon);
+     image_view->SetVisible(false);
 @@ -541,10 +541,11 @@ void LocationBarView::Init() {
      }
    }

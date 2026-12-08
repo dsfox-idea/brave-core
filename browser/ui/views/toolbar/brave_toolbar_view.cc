@@ -379,11 +379,11 @@ void BraveToolbarView::Init() {
   bookmark_->UpdateImageAndText();
   SetBraveButtonFlexBehavior(bookmark_);
 
-  // Growser-gh65
+  // Growser-gh80: Put the sidebar control directly before Back.
   if (auto* controller = sidebar::SidebarController::From(browser())) {
     side_panel_ = AddChildViewAt(
         std::make_unique<SidePanelButton>(controller, profile->GetPrefs()),
-        *GetIndexOf(app_menu_button_) - 1);
+        GetIndexOf(back_).value_or(0));
     SetBraveButtonFlexBehavior(side_panel_);
   }
 
