@@ -116,9 +116,8 @@ bool DeferRestoredTab(content::WebContents* contents) {
   }
   auto* unit =
       resource_coordinator::TabLifecycleUnitExternal::FromWebContents(contents);
-  return unit && unit->DiscardTab(
-                     resource_coordinator::mojom::LifecycleUnitDiscardReason::
-                         EXTERNAL);
+  return unit &&
+         unit->DiscardTab(::mojom::LifecycleUnitDiscardReason::EXTERNAL);
 }
 
 // Growser-gh61, Growser-gh29
