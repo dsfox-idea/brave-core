@@ -528,14 +528,8 @@ IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, WebPanelItemActiveStateTest) {
   EXPECT_EQ(views::InkDropState::HIDDEN,
             ink_drop_state_at(*side_panel_item_index));
 
-  // The highlight survives hiding and re-showing the sidebar.
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(
-      base::test::RunUntil([&]() { return !sidebar->IsSidebarVisible(); }));
-  EXPECT_EQ(views::InkDropState::HIDDEN, ink_drop_state_at(index_b));
-  controller()->ToggleSidebarPinning();
-  ASSERT_TRUE(sidebar->IsSidebarVisible());
-  EXPECT_EQ(views::InkDropState::ACTIVATED, ink_drop_state_at(index_b));
+  // Growser-gh77: the sidebar is always shown, so there is no hide and
+  // re-show for the highlight to survive.
 }
 
 // The side panel must not animate when it swaps with the web panel, as the two
@@ -1065,13 +1059,12 @@ IN_PROC_BROWSER_TEST_F(WebPanelPinnedTabPrefBrowserTest,
       << "the web panel was relaunched as a pinned tab";
 }
 
-// Growser-gh65
-// Incognito windows have no SidebarController; a focus change there must not
-// dereference one.
+// Growser-gh65, Growser-gh77: Incognito windows have a SidebarController
+// again; a focus change there must still be safe.
 IN_PROC_BROWSER_TEST_F(WebPanelBrowserTest, IncognitoFocusChangeDoesNotCrash) {
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
   ASSERT_TRUE(private_browser);
-  ASSERT_FALSE(SidebarController::From(private_browser));
+  ASSERT_TRUE(SidebarController::From(private_browser));
 
   auto* private_view = BraveBrowserView::From(
       BrowserView::GetBrowserViewForBrowser(private_browser));

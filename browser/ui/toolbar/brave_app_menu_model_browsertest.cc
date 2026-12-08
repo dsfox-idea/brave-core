@@ -187,9 +187,7 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
       IDC_NEW_OFFTHERECORD_WINDOW_TOR,
 #endif
       // growser: Leo/Wallet/VPN are out of the menu (#27) - see the disabled list below.
-#if defined(TOOLKIT_VIEWS)
-      IDC_SIDEBAR_SHOW_OPTION_MENU,
-#endif
+      // Growser-gh77: the sidebar show-option row is gone (always shown).
       BraveAppMenuModel::kRecentTabsMenuPlaceholder,
       BraveAppMenuModel::kBookmarksMenuPlaceholder,
       IDC_SHOW_DOWNLOADS,
@@ -206,6 +204,7 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
 
   std::vector<int> commands_disabled_for_normal_profile = {
       IDC_NEW_TOR_CONNECTION_FOR_SITE,
+      IDC_SIDEBAR_SHOW_OPTION_MENU,  // Growser-gh77
       BraveAppMenuModel::kSavedTabGroupsMenuPlaceholder,
       // growser: Leo/Wallet/VPN are out of the main menu (#27).
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -256,9 +255,7 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
       IDC_NEW_OFFTHERECORD_WINDOW_TOR,
 #endif
       // growser: Wallet is out of the menu (#27).
-#if defined(TOOLKIT_VIEWS)
-      IDC_SIDEBAR_SHOW_OPTION_MENU,
-#endif
+      // Growser-gh77: the sidebar show-option row is gone (always shown).
       BraveAppMenuModel::kBookmarksMenuPlaceholder,
       IDC_SHOW_DOWNLOADS,
       BraveAppMenuModel::kExtensionsSubmenuPlaceholder,
@@ -273,6 +270,7 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
 
   std::vector<int> commands_disabled_for_private_profile = {
       IDC_NEW_TOR_CONNECTION_FOR_SITE,
+      IDC_SIDEBAR_SHOW_OPTION_MENU,  // Growser-gh77
       BraveAppMenuModel::kRecentTabsMenuPlaceholder,
       // growser: Wallet and VPN are out of the menu (#27).
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)

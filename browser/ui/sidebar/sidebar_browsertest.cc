@@ -177,6 +177,7 @@
 #include "ui/shell_dialogs/fake_select_file_dialog.h"  // Growser-gh60
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/resize_area.h"
+#include "ui/views/controls/scroll_view.h"  // Growser-gh77
 #include "ui/views/controls/button/button_controller.h"  // Growser-gh61
 #include "ui/views/controls/button/image_button.h"  // Growser-gh60
 #include "ui/views/controls/button/label_button.h"
@@ -585,8 +586,9 @@ class SidebarBrowserWithSplitViewTest
                                    /*register_screen=*/true};
 };
 
+// Growser-gh77: the sidebar is always shown; there is no mouse-over reveal.
 IN_PROC_BROWSER_TEST_P(SidebarBrowserWithSplitViewTest,
-                       ShowSidebarOnMouseOverTest) {
+                       DISABLED_ShowSidebarOnMouseOverTest) {
   auto scoped_mode = gfx::AnimationTestApi::SetRichAnimationRenderMode(
       gfx::Animation::RichAnimationRenderMode::FORCE_DISABLED);
 
@@ -799,8 +801,10 @@ class SidebarBrowserTestWithVerticalTabs : public SidebarBrowserTest {
                                     /*register_screen=*/true};
 };
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithVerticalTabs,
-                       HotCornerExcludesVerticalTabStripOnSameSideTest) {
+// Growser-gh77: the sidebar is always shown; there is no hot corner.
+IN_PROC_BROWSER_TEST_F(
+    SidebarBrowserTestWithVerticalTabs,
+    DISABLED_HotCornerExcludesVerticalTabStripOnSameSideTest) {
   // Rounded contents move the strip's inner edge past the width the layout
   // insets the contents by, so the hot corner has to follow the rendered edge.
   for (const bool rounded_corners : {false, true}) {
@@ -825,8 +829,9 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithVerticalTabs,
   }
 }
 
+// Growser-gh77: the sidebar is always shown; there is no hot corner.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithVerticalTabs,
-                       HotCornerKeepsWindowEdgeOnOppositeSideTest) {
+                       DISABLED_HotCornerKeepsWindowEdgeOnOppositeSideTest) {
   SetVerticalTabOnRight(false);
   SetSidebarOnRight(true);
 
@@ -1103,7 +1108,8 @@ INSTANTIATE_TEST_SUITE_P(
     SidebarBrowserWithWebPanelTest,
     ::testing::Bool());
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, HideSidebarUITest) {
+// Growser-gh77: the sidebar is always shown; nothing hides it any more.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_HideSidebarUITest) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* sidebar_container = GetSidebarContainerView();
 
@@ -1265,21 +1271,43 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DisabledItemsTest) {
 
 }
 
-// Growser-gh65
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, IncognitoHasNoSidebar) {
+// Growser-gh65, Growser-gh77: Incognito windows have the sidebar too, always
+// shown, and their pins are their own - neither shared with the regular
+// windows nor with another Incognito window.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, IncognitoHasASidebar) {
   ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
   ASSERT_TRUE(private_browser);
+  auto* other_private_browser =
+      CreateIncognitoBrowser(browser()->GetProfile());
+  ASSERT_TRUE(other_private_browser);
 
   auto* private_view = static_cast<BraveBrowserView*>(
       BrowserView::GetBrowserViewForBrowser(private_browser));
   ASSERT_TRUE(private_view);
-  EXPECT_FALSE(private_view->sidebar_container_view());
-  EXPECT_FALSE(SidebarController::From(private_browser));
+  ASSERT_TRUE(private_view->sidebar_container_view());
+  EXPECT_TRUE(private_view->sidebar_container_view()->IsSidebarVisible());
+  auto* private_controller = SidebarController::From(private_browser);
+  ASSERT_TRUE(private_controller);
   auto* toolbar = static_cast<BraveToolbarView*>(private_view->toolbar());
   ASSERT_TRUE(toolbar);
-  EXPECT_FALSE(toolbar->side_panel_button());
-  EXPECT_FALSE(chrome::IsCommandEnabled(private_browser, IDC_TOGGLE_SIDEBAR));
+  ASSERT_TRUE(toolbar->side_panel_button());
+  EXPECT_FALSE(toolbar->side_panel_button()->GetVisible())
+      << "the sidebar is always shown, so its toolbar button stays hidden";
+  EXPECT_TRUE(chrome::IsCommandEnabled(private_browser, IDC_TOGGLE_SIDEBAR));
+
+  const int regular_pins = tab_model()->IndexOfFirstNonPinnedTab();
+  auto* private_model = private_browser->tab_strip_model();
+  ASSERT_EQ(0, private_model->IndexOfFirstNonPinnedTab());
+  chrome::AddTabAt(private_browser, GURL(url::kAboutBlankURL), -1, true);
+  private_model->SetTabPinned(private_model->active_index(), true);
+  ASSERT_EQ(1, private_model->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(base::test::RunUntil([&] {
+    return private_controller->pinned_tab_count_hosted_by_sidebar() == 1;
+  }));
+  EXPECT_EQ(regular_pins, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(
+      0, other_private_browser->tab_strip_model()->IndexOfFirstNonPinnedTab());
 
   // The native Bookmarks panel is still available when opened explicitly.
   auto* panel = SidePanelUI::From(private_browser);
@@ -2114,20 +2142,14 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
         [&]() { return browser_view()->IsSidebarVisible(); }));
     expect_corners(visible);
 
-    // Hide the sidebar UI: the callback must drive UpdateBorder() so the inner
-    // bottom corner becomes the window-corner radius.
+    // Growser-gh77: "never" no longer hides the sidebar, so the inner bottom
+    // corner keeps the regular radius rather than the window-corner one.
     service->SetSidebarShowOption(
         SidebarService::ShowSidebarOption::kShowNever);
-    ASSERT_TRUE(base::test::RunUntil(
-        [&]() { return !browser_view()->IsSidebarVisible(); }));
-    expect_corners(c.hidden);
-
-    // Show the sidebar UI again: back to the regular radius.
-    service->SetSidebarShowOption(
-        SidebarService::ShowSidebarOption::kShowAlways);
-    ASSERT_TRUE(base::test::RunUntil(
-        [&]() { return browser_view()->IsSidebarVisible(); }));
+    RunScheduledLayouts();
+    ASSERT_TRUE(browser_view()->IsSidebarVisible());
     expect_corners(visible);
+    EXPECT_NE(c.hidden, brave::GetPanelContentsRoundedCorners(browser_view()));
   }
 }
 
@@ -2419,7 +2441,9 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelItemTogglesSidePanel) {
 // the sidebar visible regardless of show option. The pinned state must reset
 // when the show option changes. The button is hidden under kShowAlways
 // because the sidebar is already always visible.
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonPinning) {
+// Growser-gh77: the sidebar is always shown, so the toolbar button that
+// toggles it is always hidden.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_ToolbarButtonPinning) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* sidebar_container = GetSidebarContainerView();
   auto* button = GetSidePanelToolbarButton();
@@ -2531,8 +2555,9 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonPinning) {
 // Verifies that pinning the sidebar highlights the toolbar button and that the
 // highlight survives theme changes (regression test for when OnThemeChanged()
 // was clearing the ink-drop highlight state).
+// Growser-gh77: the toolbar sidebar button is always hidden; no highlight.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
-                       ButtonHighlightPersistedAfterThemeChange) {
+                       DISABLED_ButtonHighlightPersistedAfterThemeChange) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* theme_service =
       ThemeServiceFactory::GetForProfile(browser()->GetProfile());
@@ -2625,17 +2650,14 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelRoundedOutline) {
            "sidebar supplies the margin";
   }
 
-  // Hide the sidebar: the panel's outer edge now faces the window chrome
-  // directly, so it reserves the full margin to align with the main content.
+  // Growser-gh77: "never" no longer hides the sidebar, so it still supplies
+  // the outer margin and the panel keeps just the outline there.
   service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
   RunScheduledLayouts();
-  EXPECT_EQ(kRoundedCornersContentsViewMargin +
-                kRoundedCornersContentsOutlineThickness,
+  ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(kRoundedCornersContentsOutlineThickness,
             side_panel->GetInsets().right())
-      << "sidebar hidden: outer-side gap matches main content (margin + "
-         "outline thickness)";
+      << "sidebar still visible: outer-side gap is just the outline";
 
   // Disabling rounded corners drops the extra top/inner gap again.
   prefs->SetBoolean(kWebViewRoundedCorners, false);
@@ -2644,7 +2666,8 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelRoundedOutline) {
       << "no rounded corners: no top gap reserved for an outline";
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, SidebarItemHighlightState) {
+// Growser-gh77: the sidebar is always shown; it is never re-shown.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_SidebarItemHighlightState) {
   auto* panel_ui = SidePanelUI::From(browser());
   auto* side_panel = browser_view()->side_panel();
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
@@ -2898,8 +2921,9 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
 }
 
 // Focus Mode must not reveal a sidebar the user has chosen to never show.
+// Growser-gh77: there is no "never show" option; the sidebar is always shown.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
-                       NeverShownSidebarStaysHiddenInFocusMode) {
+                       DISABLED_NeverShownSidebarStaysHiddenInFocusMode) {
   SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
 
   auto* sidebar_container = GetSidebarContainerView();
@@ -2915,7 +2939,8 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
 // Growser-140
 // Pinned tabs in the sidebar (growser#140). The rule these tests hold the
 // feature to is that a pinned tab is drawn exactly once: what the sidebar
-// hosts leaves the tab strip, and what the sidebar cannot fit stays there.
+// hosts leaves the tab strip. Growser-gh77: the sidebar hosts every pin, and
+// scrolls them when they do not fit.
 class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
  public:
   SidebarPinnedTabsBrowserTest() = default;
@@ -2966,35 +2991,46 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
 
   // The invariant the whole feature rests on: every pinned tab is on exactly
   // one of the two surfaces. Counted from the model rather than from
-  // kPinnedTabCount, because a test that needs an overflow pins more (see
-  // PinTabsUntilOverflow).
+  // kPinnedTabCount, because a test that needs scrolling pins more (see
+  // PinTabsUntilTheyScroll).
   void ExpectNoTabLostOrDoubled() {
     EXPECT_EQ(tab_model()->IndexOfFirstNonPinnedTab(),
               HostedBySidebar() + DrawnByTabStrip());
   }
 
-  // Growser-145: pin tabs until the sidebar cannot host them all, and answer
-  // how many are pinned in the end.
+  // Growser-gh77: the scroll view the pinned block lives in.
+  views::ScrollView* PinnedTabsScrollView() {
+    return views::ScrollView::GetScrollViewForContents(
+        GetSidebarPinnedTabsView());
+  }
+
+  // Growser-gh77: whether the pinned block is taller than what shows of it.
+  bool PinnedTabsScroll() {
+    return GetSidebarPinnedTabsView()->height() >
+           PinnedTabsScrollView()->height();
+  }
+
+  // Growser-145, Growser-gh77: pin tabs until the pinned block has to scroll,
+  // and answer how many are pinned in the end. Every step must still host
+  // them all.
   //
-  // Shrinking the window is not enough to produce an overflow everywhere. The
+  // Shrinking the window is not enough to run out of room everywhere. The
   // minimum window height is the platform's, not ours: macOS refuses to go
   // below 405px, and at that height the sidebar is still 324px tall and holds
-  // all three of the fixture's pinned tabs comfortably (measured). A test that
-  // only shrinks therefore passes on Windows and can never fail on macOS -
-  // which is worse than a red test, because it reports on nothing. Adding
+  // all three of the fixture's pinned tabs comfortably (measured). Adding
   // entries works on any window that exists.
-  int PinTabsUntilOverflow() {
+  int PinTabsUntilTheyScroll() {
     for (int i = 0; i < 40; i++) {
-      const int pinned = tab_model()->IndexOfFirstNonPinnedTab();
-      if (HostedBySidebar() < pinned) {
-        return pinned;
+      if (PinnedTabsScroll()) {
+        return tab_model()->IndexOfFirstNonPinnedTab();
       }
       chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
       tab_model()->SetTabPinned(tab_model()->count() - 1, true);
       RunLayout();
+      EXPECT_EQ(tab_model()->IndexOfFirstNonPinnedTab(), HostedBySidebar());
       ExpectNoTabLostOrDoubled();
     }
-    ADD_FAILURE() << "40 pinned tabs and the sidebar still hosts them all";
+    ADD_FAILURE() << "40 pinned tabs and the pinned block still fits";
     return tab_model()->IndexOfFirstNonPinnedTab();
   }
 
@@ -3099,20 +3135,17 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   }
 };
 
-// Growser-gh61: pins appear by default and can be returned to the tab strip.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, MovesPinnedTabsAndBack) {
-  EXPECT_TRUE(
-      browser()->GetProfile()->GetPrefs()->GetBoolean(kSidebarShowPinnedTabs));
+// Growser-gh61, Growser-gh77: pins appear in the sidebar by default and stay
+// there - the old "show pinned tabs" setting no longer sends them back to the
+// tab strip.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       PinsStayInTheSidebarWhateverTheSetting) {
   RunLayout();
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
   ExpectNoTabLostOrDoubled();
 
   SetShowPinnedTabs(false);
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
-
-  SetShowPinnedTabs(true);
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
   ExpectNoTabLostOrDoubled();
@@ -3277,45 +3310,14 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, PinningStoresNoLabel) {
   EXPECT_FALSE(GetPinnedTabLabel(contents));
 }
 
-// Growser-gh61: the profile-wide pin list replaces a window's own pinned tabs
-// only while the sidebar hosts pins. With vertical tabs it does not, and a
-// restored pinned tab keeps its window and its history.
+// Growser-gh61: a session restore that starts without the launch's
+// about:blank tab.
 class SidebarPinSessionRestoreBrowserTest : public SidebarBrowserTest {
  public:
   SidebarPinSessionRestoreBrowserTest() {
     set_open_about_blank_on_browser_launch(false);
   }
 };
-
-// Growser-gh61
-IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
-                       PRE_PinnedTabKeepsHistoryWithVerticalTabs) {
-  auto* profile = browser()->GetProfile();
-  profile->GetPrefs()->SetBoolean(brave_tabs::kVerticalTabsEnabled, true);
-  SessionStartupPref::SetStartupPref(
-      profile, SessionStartupPref(SessionStartupPref::LAST));
-  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), GURL("about:blank#first"),
-      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-  ASSERT_TRUE(
-      ui_test_utils::NavigateToURL(browser(), GURL("about:blank#second")));
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
-  ASSERT_TRUE(tab_model()->GetWebContentsAt(0)->GetController().CanGoBack());
-  base::RunLoop().RunUntilIdle();
-}
-
-// Growser-gh61
-IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
-                       PinnedTabKeepsHistoryWithVerticalTabs) {
-  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
-  auto& controller = tab_model()->GetWebContentsAt(0)->GetController();
-  EXPECT_EQ(GURL("about:blank#second"),
-            controller.GetLastCommittedEntry()
-                ? controller.GetLastCommittedEntry()->GetURL()
-                : tab_model()->GetWebContentsAt(0)->GetVisibleURL());
-  EXPECT_TRUE(controller.CanGoBack());
-}
 
 // Growser-gh29: a startup restore loads only the selected tab. The others stay
 // discarded, keeping their history, until the user selects them.
@@ -3664,6 +3666,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ReopeningClosedWindowRestoresDiscardedAppPin) {
   browser()->GetProfile()->GetPrefs()->SetBoolean(kEnableWindowClosingConfirm,
                                                   false);
+  // Growser-gh77: shared pins (the default) never leave with a window; with
+  // the setting off a pin belongs to its window and is restored with it.
+  browser()->GetProfile()->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab,
+                                                  false);
   SetShowPinnedTabs(true);
   ASSERT_TRUE(embedded_test_server()->Start());
   const GURL original_url = embedded_test_server()->GetURL("/title1.html");
@@ -3726,24 +3732,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(edited_url, reopen.last_navigation_url());
 }
 
-// Growser-gh61
+// Growser-gh77: the sidebar hosts every pin at any window height; when they
+// do not fit, the pinned block scrolls and the tab strip still draws none.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ClosingPinWithSidebarPinsDisabledRemovesTab) {
-  SetShowPinnedTabs(false);
-  auto* pinned_tab = tab_model()->GetTabAtIndex(0);
-  const auto handle = pinned_tab->GetHandle();
-  const int count = tab_model()->count();
-  tab_model()->ActivateTabAt(0);
-
-  chrome::CloseTab(browser());
-  ASSERT_TRUE(base::test::RunUntil([&]() { return !handle.Get(); }));
-  EXPECT_EQ(count - 1, tab_model()->count());
-  EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
-}
-
-// The split follows the window height, in both directions, with no user action.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
-  SetShowPinnedTabs(true);
+                       HostsEveryPinAtAnyWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
@@ -3751,34 +3743,33 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   auto* pins = GetSidebarPinnedTabsView();
   EXPECT_EQ(38, pins->GetEntryForTesting(1)->y() -
                     pins->GetEntryForTesting(0)->y());
+  ASSERT_TRUE(PinnedTabsScrollView());
 
-  // Shrink until the sidebar cannot hold them all. Growser-149 moved the block
-  // to the top of the sidebar and took away the divider above it, so it fits
-  // more than it used to - a single hard-coded height stopped being short
-  // enough, and would quietly stop testing anything again after the next
-  // layout change. The invariant is checked at every step, which is the part
-  // that matters: whatever the split, no tab is ever on neither surface.
   gfx::Rect short_bounds = original_bounds;
   for (int height = original_bounds.height(); height >= 200; height -= 50) {
     short_bounds.set_height(height);
     browser_view()->GetWidget()->SetBounds(short_bounds);
     RunLayout();
+    EXPECT_EQ(kPinnedTabCount, HostedBySidebar()) << "height " << height;
+    EXPECT_EQ(0, DrawnByTabStrip()) << "height " << height;
     ExpectNoTabLostOrDoubled();
   }
 
   // Growser-145: and if the window cannot go short enough, pin more. The
   // minimum height belongs to the platform - macOS stops at 405px, where the
   // sidebar is still 324px and holds all three - so on that platform the loop
-  // above shrinks nothing away and the assertion below would test nothing.
-  const int pinned = PinTabsUntilOverflow();
-  EXPECT_LT(HostedBySidebar(), pinned)
-      << "a sidebar this short must hand pinned tabs back to the strip";
+  // above never runs out of room and the assertions below would test nothing.
+  const int pinned = PinTabsUntilTheyScroll();
+  EXPECT_TRUE(PinnedTabsScroll());
+  EXPECT_EQ(pinned, HostedBySidebar())
+      << "a sidebar this short must scroll its pins, not hand them back";
+  EXPECT_EQ(0, DrawnByTabStrip());
 
-  // And growing it takes them back.
   browser_view()->GetWidget()->SetBounds(original_bounds);
   RunLayout();
 
   EXPECT_EQ(pinned, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
   ExpectNoTabLostOrDoubled();
 }
 
@@ -3811,9 +3802,11 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 
   // Growser-145: the window stops shrinking where the platform says it does
   // (405px on macOS), so make the space run out from the other side.
-  const int pinned = PinTabsUntilOverflow();
-  EXPECT_LT(HostedBySidebar(), pinned)
+  // Growser-gh77: the pinned tabs give way by scrolling; all stay hosted.
+  const int pinned = PinTabsUntilTheyScroll();
+  EXPECT_TRUE(PinnedTabsScroll())
       << "the pinned tabs are what gives way when space runs short, and did not";
+  EXPECT_EQ(pinned, HostedBySidebar());
   EXPECT_EQ(wanted, legacy->height())
       << "the legacy block gave way instead, which is the whole defect";
   ExpectNoTabLostOrDoubled();
@@ -3865,75 +3858,19 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   ExpectNoTabLostOrDoubled();
 }
 
-// Vertical tabs already show pinned tabs in a column of their own, so the
-// sidebar hosts nothing while they are on - the setting is inert, not a way to
-// make pinned tabs disappear from both places.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, InertWithVerticalTabs) {
-  SetShowPinnedTabs(true);
+// Growser-gh77: pins live only in the sidebar, with vertical tabs too - the
+// sidebar keeps hosting them and the vertical strip draws none.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       HostsPinsWithVerticalTabs) {
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
 
   browser()->GetProfile()->GetPrefs()->SetBoolean(
       brave_tabs::kVerticalTabsEnabled, true);
   RunLayout();
 
-  EXPECT_EQ(0, HostedBySidebar());
-}
-
-// Growser-gh61: pinned tabs stay in the strip when the sidebar is hidden and
-// hosting is off.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ControlHiddenSidebarWithFeatureOff) {
-  SetShowPinnedTabs(false);  // Growser-gh61
-  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
-      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  RunLayout();
-
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
-}
-
-// Growser-gh61: hiding the sidebar returns its pins to the tab strip.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       HiddenSidebarHostsNothing) {
-  SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-
-  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
-      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
-  RunLayout();
-
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
-}
-
-
-// Growser-gh61
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ManuallyOpenedSidebarShowsPinnedTabs) {
-  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
-  RunLayout();
-  ASSERT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
-
-  controller()->ToggleSidebarPinning();
-  RunLayout();
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
-  ExpectNoTabLostOrDoubled();
-
-  controller()->ToggleSidebarPinning();
-  ASSERT_TRUE(base::test::RunUntil(
-      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
-  RunLayout();
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
 }
-
 
 // Growser-gh61: sidebar entries mirror the pinned tabs in tab strip order.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, EntriesPointAtTheirTabs) {
@@ -5016,9 +4953,14 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PinnedTabsOnTopLegacyAtTheBottom) {
   auto* control = GetSidebarControlView();
   ASSERT_TRUE(control);
 
+  // Growser-gh77: the pinned tabs scroll inside a scroll view, and their add
+  // button follows that scroll view as its sibling, so it stays put.
   const auto& children = control->children();
-  ASSERT_GE(children.size(), 4u);
-  EXPECT_EQ(GetSidebarPinnedTabsView(), children.front())
+  ASSERT_GE(children.size(), 5u);
+  auto* pins_scroll =
+      views::ScrollView::GetScrollViewForContents(GetSidebarPinnedTabsView());
+  ASSERT_TRUE(pins_scroll);
+  EXPECT_EQ(pins_scroll, children.front())
       << "pinned tabs must be the first thing in the sidebar";
   EXPECT_EQ(GetSidebarSettingsButton(), children.back())
       << "the settings gear must be the last";
@@ -5026,6 +4968,13 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PinnedTabsOnTopLegacyAtTheBottom) {
   const auto index_of = [&children](const views::View* view) {
     return std::ranges::find(children, view) - children.begin();
   };
+  auto* add_pin = GetSidebarPinnedTabsView()->GetAddPinButtonForTesting();
+  ASSERT_TRUE(add_pin);
+  EXPECT_EQ(control, add_pin->parent())
+      << "the add button must not scroll with the pins";
+  EXPECT_EQ(1, index_of(add_pin))
+      << "the add button must follow the pinned tabs";
+  EXPECT_LT(index_of(add_pin), index_of(GetSidebarBottomSeparator()));
   EXPECT_LT(index_of(GetSidebarBottomSeparator()),
             index_of(GetSidebarItemsScrollViewAsView()))
       << "the separator divides the pinned tabs from the bottom block";

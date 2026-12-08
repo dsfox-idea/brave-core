@@ -9,15 +9,14 @@
 #include <Carbon/Carbon.h>
 
 #include "base/test/run_until.h"
-#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh12
+#include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh77
 #include "chrome/app/chrome_command_ids.h"
-#include "chrome/browser/profiles/profile.h"  // Growser-gh12
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #import "chrome/browser/ui/views/frame/browser_native_widget_mac.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/test/base/interactive_test_utils.h"
-#include "components/prefs/pref_service.h"  // Growser-gh12
+#include "content/public/browser/web_contents.h"  // Growser-gh77
 
 // Growser-gh12
 namespace {
@@ -52,55 +51,55 @@ bool PressCloseTabShortcut(BrowserWindowInterface* browser) {
                                      keyCode:kVK_ANSI_W];
   // Dispatch to the window directly instead of via -[NSApplication sendEvent:].
   // The latter falls through to the main menu when the window isn't key at that
-  // instant, which runs Close Tab without `is_before_first_responder` and so
-  // bypasses the guard under test.
+  // instant, which runs Close Tab on whichever window is key then.
   return [ns_window performKeyEquivalent:event];
 }
 
 }  // namespace
 
-// Growser-gh12
+// Growser-gh77: Command-W on a shared pin unloads it and keeps the pin.
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
-                       CloseTabShortCutShouldBeDisabled) {
+                       CommandWUnloadsASharedPin) {
   auto* browser = CreateNewBrowser();
-  // Test shared pin behavior separately from sidebar pins, which are discarded
-  // and kept in the tab strip by the Close Tab command.
-  browser->GetProfile()->GetPrefs()->SetBoolean(
-      sidebar::kSidebarShowPinnedTabs, false);
   chrome::NewTab(browser, NewTabTypes::kNewTabCommand);
+  auto* model = browser->tab_strip_model();
 
-  EXPECT_EQ(browser->tab_strip_model()->count(), 2);
-  EXPECT_EQ(browser->tab_strip_model()->active_index(), 1);
+  EXPECT_EQ(model->count(), 2);
+  EXPECT_EQ(model->active_index(), 1);
 
-  EXPECT_EQ(browser->tab_strip_model()->SetTabPinned(1, true), 0);
-  EXPECT_EQ(browser->tab_strip_model()->active_index(), 0);
+  EXPECT_EQ(model->SetTabPinned(1, true), 0);
+  EXPECT_EQ(model->active_index(), 0);
 
-  const int original_browser_tab_count = browser->tab_strip_model()->count();
   ASSERT_TRUE(PressCloseTabShortcut(browser));
 
-  // Then the tab should not be closed.
-  EXPECT_EQ(browser->tab_strip_model()->count(), 2);
-  EXPECT_EQ(browser->tab_strip_model()->count(), original_browser_tab_count);
-
-  // When other ways to close the tab are tried
-  chrome::ExecuteCommand(browser, IDC_CLOSE_TAB);
-
-  // Then tab should be closed
-  EXPECT_EQ(browser->tab_strip_model()->count(), 1);
+  // The pin is unloaded in place: still pinned, still there, and the live
+  // page behind it is discarded.
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return brave_tabs::ResolveSharedPinnedTab(model->GetWebContentsAt(0))
+        ->WasDiscarded();
+  }));
+  EXPECT_EQ(model->count(), 2);
+  EXPECT_TRUE(model->IsTabPinned(0));
+  EXPECT_EQ(model->active_index(), 1);
 }
 
-// Growser-gh12
+// Growser-gh77: Incognito pins are window-local, and Command-W unloads them
+// like any other pin.
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
-                       CommandWClosesAnIncognitoPinnedTab) {
+                       CommandWUnloadsAnIncognitoPinnedTab) {
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
   ASSERT_TRUE(private_browser);
   chrome::NewTab(private_browser, NewTabTypes::kNewTabCommand);
   auto* model = private_browser->tab_strip_model();
   ASSERT_EQ(2, model->count());
   model->SetTabPinned(model->active_index(), true);
-  ASSERT_TRUE(model->IsTabPinned(model->active_index()));
+  ASSERT_TRUE(model->IsTabPinned(0));
+  ASSERT_EQ(0, model->active_index());
 
   ASSERT_TRUE(PressCloseTabShortcut(private_browser));
-  ASSERT_TRUE(base::test::RunUntil([&] { return model->count() == 1; }));
-  EXPECT_EQ(0, model->IndexOfFirstNonPinnedTab());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return model->GetWebContentsAt(0)->WasDiscarded(); }));
+  EXPECT_EQ(2, model->count());
+  EXPECT_EQ(1, model->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(1, model->active_index());
 }

@@ -552,8 +552,10 @@ IN_PROC_BROWSER_TEST_F(VerticalTabStripBrowserTest, LayoutSanity) {
               resize_area_index == region_view->children().size() - 1);
 }
 
+// Growser-gh77: pins live only in the sidebar; the vertical strip has no
+// pinned area to lay out.
 IN_PROC_BROWSER_TEST_F(VerticalTabStripBrowserTest,
-                       LayoutAfterFirstTabCreation) {
+                       DISABLED_LayoutAfterFirstTabCreation) {
   ToggleVerticalTabStrip();
 
   auto* container_view = browser_view()->vertical_tab_strip_container_view();
@@ -973,6 +975,7 @@ IN_PROC_BROWSER_TEST_F(VerticalTabStripBrowserTest,
                        PinnedTabVisibilityAfterRestore) {
   // Regression test: newly inserted pinned tabs must be visible after
   // SetTabVisibility() runs following tab restoration in vertical tab mode.
+  // Growser-gh77: "visible" is now "hidden, hosted by the sidebar".
   ToggleVerticalTabStrip();
 
   auto* model = browser()->tab_strip_model();
@@ -997,11 +1000,12 @@ IN_PROC_BROWSER_TEST_F(VerticalTabStripBrowserTest,
   InvalidateAndRunLayoutForVerticalTabStrip();
 
   // Step 1: verify pinned state and visibility of all three tabs.
+  // Growser-gh77: the sidebar hosts the pins, so the strip does not draw them.
   EXPECT_TRUE(tab_strip->tab_at(0)->data().pinned);
   EXPECT_TRUE(tab_strip->tab_at(1)->data().pinned);
   EXPECT_FALSE(tab_strip->tab_at(2)->data().pinned);
-  EXPECT_TRUE(tab_strip->tab_at(0)->GetVisible());
-  EXPECT_TRUE(tab_strip->tab_at(1)->GetVisible());
+  EXPECT_FALSE(tab_strip->tab_at(0)->GetVisible());  // Growser-gh77
+  EXPECT_FALSE(tab_strip->tab_at(1)->GetVisible());  // Growser-gh77
   EXPECT_TRUE(tab_strip->tab_at(2)->GetVisible());
 
   // Step 2: close the first pinned tab.
@@ -1019,11 +1023,12 @@ IN_PROC_BROWSER_TEST_F(VerticalTabStripBrowserTest,
   InvalidateAndRunLayoutForVerticalTabStrip();
   ASSERT_EQ(3, model->count());
 
-  // All three tabs must be visible after restoration.
-  EXPECT_TRUE(tab_strip->tab_at(0)->GetVisible())
-      << "Restored pinned tab should be visible";
-  EXPECT_TRUE(tab_strip->tab_at(1)->GetVisible())
-      << "Second pinned tab should be visible";
+  // Growser-gh77: after restoration the sidebar hosts both pins again, so the
+  // strip draws only the unpinned tab.
+  EXPECT_FALSE(tab_strip->tab_at(0)->GetVisible())  // Growser-gh77
+      << "Restored pinned tab should be in the sidebar";  // Growser-gh77
+  EXPECT_FALSE(tab_strip->tab_at(1)->GetVisible())  // Growser-gh77
+      << "Second pinned tab should be in the sidebar";  // Growser-gh77
   EXPECT_TRUE(tab_strip->tab_at(2)->GetVisible())
       << "Unpinned tab should be visible";
 
