@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/browser_live_tab_context.cc b/chrome/browser/ui/browser_live_tab_context.cc
-index cfca5cf1286a82bb4411006bb921009473833fd8..6032a212b2b985b91dd31983eb1a887f5ae7cfb7 100644
+index cfca5cf1286a82bb4411006bb921009473833fd8..ce9c94134ed38249c24887e5e2579b48b5c26fcf 100644
 --- a/chrome/browser/ui/browser_live_tab_context.cc
 +++ b/chrome/browser/ui/browser_live_tab_context.cc
 @@ -157,6 +157,8 @@ BrowserLiveTabContext::~BrowserLiveTabContext() {
@@ -22,7 +22,18 @@ index cfca5cf1286a82bb4411006bb921009473833fd8..6032a212b2b985b91dd31983eb1a887f
    glic::PopulateGlicExtraData(tab, &extra_data);
    if (auto* contextual_tasks_controller =
            contextual_tasks::ContextualTasksPanelController::From(
-@@ -461,6 +465,10 @@ sessions::LiveTab* BrowserLiveTabContext::AddRestoredTab(
+@@ -359,6 +363,10 @@ sessions::LiveTab* BrowserLiveTabContext::AddRestoredTab(
+     bool select,
+     bool is_restoring_group_or_window,
+     sessions::tab_restore::Type original_session_type) {
++  // Growser-gh77
++  if (IsSharedPinHeldElsewhere(&*browser_, tab)) {
++    return nullptr;
++  }
+   tab_groups::TabGroupSyncService* tab_group_service =
+       tab_groups::TabGroupSyncServiceFactory::GetForProfile(&profile_.get());
+   CHECK(tab_group_service);
+@@ -461,6 +469,10 @@ sessions::LiveTab* BrowserLiveTabContext::AddRestoredTab(
  
    CHECK(web_contents);
  

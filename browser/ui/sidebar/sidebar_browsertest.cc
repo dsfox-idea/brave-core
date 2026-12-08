@@ -3716,7 +3716,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   auto* restored_model = reopened_window.Wait()->GetTabStripModel();
   ASSERT_TRUE(base::test::RunUntil([&] {
     return restored_model->IndexOfFirstNonPinnedTab() == pin_index + 1;
-  })) << "the reopened window should show each shared pin once";
+  })) << "the reopened window should show each shared pin once: pinned "
+      << restored_model->IndexOfFirstNonPinnedTab() << " of "
+      << restored_model->count() << ", expected " << pin_index + 1;
   EXPECT_EQ(kept, brave_tabs::ResolveSharedPinnedTab(
                       restored_model->GetWebContentsAt(pin_index)));
 }

@@ -36,3 +36,12 @@ substitutions:
         \1
           // Growser-gh61: the fallback was only needed to keep restored pins inactive.
           sidebar::FinishSidebarPinWindowRestore(&*browser_);
+
+  - description: Leave a reopened window's shared pins to the shared-pin service.
+    regex:
+      re_pattern: '(sessions::LiveTab\* BrowserLiveTabContext::AddRestoredTab\([^)]*\) \{\n)'
+      replace: |
+        \1  // Growser-gh77
+          if (IsSharedPinHeldElsewhere(&*browser_, tab)) {
+            return nullptr;
+          }

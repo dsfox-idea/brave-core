@@ -9,8 +9,13 @@
 
 #include "base/feature_list.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"  // Growser-gh77
 #include "brave/browser/ui/tabs/tree_tab_session_manager.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"  // Growser-gh77
+#include "chrome/browser/profiles/profile.h"  // Growser-gh77
+#include "chrome/browser/ui/tabs/tab_strip_model.h"  // Growser-gh77
+#include "components/sessions/core/tab_restore_types.h"  // Growser-gh77
 #include "chrome/browser/ui/tabs/features.h"
 #include "components/tabs/public/tab_interface.h"  // Growser-gh61
 #include "content/public/browser/web_contents.h"   // Growser-gh61
@@ -44,6 +49,26 @@ void PopulateSidebarPinExtraData(
       extra_data[sidebar::kPinnedTabAppearanceKey] = std::move(appearance);
     }
   }
+}
+
+// Growser-gh77: shared pins live in every regular window of the profile. A
+// reopened window's own pins are already held by the others and reach it from
+// the shared-pin service, so restoring them as well doubled every pin.
+bool IsSharedPinHeldElsewhere(BrowserWindowInterface* browser,
+                              const sessions::tab_restore::Tab& tab) {
+  if (!tab.pinned ||
+      !brave_tabs::IsSharedPinnedTabEnabled(browser->GetProfile())) {
+    return false;
+  }
+  bool held = false;
+  ProfileBrowserCollection::GetForProfile(browser->GetProfile())
+      ->ForEach([browser, &held](BrowserWindowInterface* other) {
+        held = other != browser &&
+               other->GetType() == BrowserWindowInterface::TYPE_NORMAL &&
+               other->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0;
+        return !held;
+      });
+  return held;
 }
 
 // Growser-gh61
