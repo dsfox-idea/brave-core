@@ -50,7 +50,7 @@ struct RequestMetadata;
 // not fit stays on the tab strip, and the count is republished on every layout,
 // so resizing the window moves entries between the two surfaces on its own.
 //
-// It hosts tabs while the sidebar is visible and the tab strip is horizontal.
+// Growser: with horizontal tabs, it still hosts pins while auto-hidden.
 class SidebarPinnedTabsView : public views::View,
                               public TabStripModelObserver,
                               public views::ContextMenuController,
@@ -140,11 +140,12 @@ class SidebarPinnedTabsView : public views::View,
   std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
   void OnSettingChanged();
+  void OnSidebarShowOptionChanged();
 
-  // Tells the tab strip how many leading pinned tabs it must not draw.
-  // Growser-195: how many entries fit right now, in one place - Layout and
-  // VisibilityChanged must not answer this differently.
+  // How many leading pinned tabs are assigned to the sidebar.
   int HostedCapacity() const;
+  int AutoHiddenCapacity() const;
+  bool IsSidebarRetractingOrAutoHidden() const;
   void PublishHostedCount(int count);
 
   // Growser-165: the drag, while the pointer is still in the sidebar.
@@ -158,6 +159,7 @@ class SidebarPinnedTabsView : public views::View,
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   std::vector<raw_ptr<SidebarPinnedTabView>> entries_;
   int hosted_count_ = 0;
+  std::optional<int> overflow_capacity_;
   raw_ptr<SidebarButtonView> add_pin_button_ = nullptr;
   base::WeakPtr<views::Widget> pin_bubble_;
 
@@ -168,6 +170,7 @@ class SidebarPinnedTabsView : public views::View,
 
   BooleanPrefMember show_pinned_tabs_;
   BooleanPrefMember vertical_tabs_enabled_;
+  IntegerPrefMember sidebar_show_option_;
 
   // An empty entry represents a pending lookup or an unavailable favicon.
   base::flat_map<std::string, gfx::ImageSkia> fallback_favicons_;

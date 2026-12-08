@@ -3770,8 +3770,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 //
 // Driven at the view rather than through a real minimize: that would test the
 // platform's window server, and on macOS could not be reproduced in a test at
-// all. Every way in - minimize, leaving fullscreen, the mouse-over sidebar,
-// toggling the sidebar - arrives here, at VisibilityChanged.
+// all. This checks an ordinary visibility change, independent of hover.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
@@ -3800,6 +3799,84 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   RunLayout();
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   ExpectNoTabLostOrDoubled();
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       HoverHideKeepsPinnedTabsOffTabStrip) {
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(
+          SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  ShowSidebar();
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+
+  const int pinned = PinTabsUntilOverflow();
+  const int hosted = HostedBySidebar();
+  ASSERT_GT(hosted, 0);
+  ASSERT_LT(hosted, pinned);
+
+  std::vector<tabs::TabHandle> pins;
+  for (int i = 0; i < pinned; ++i) {
+    pins.push_back(tab_model()->GetTabAtIndex(i)->GetHandle());
+  }
+
+  HideSidebar();
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(hosted, HostedBySidebar());
+  RunLayout();
+  EXPECT_EQ(hosted, HostedBySidebar());
+  EXPECT_EQ(pinned - hosted, DrawnByTabStrip());
+  ASSERT_EQ(pinned, tab_model()->IndexOfFirstNonPinnedTab());
+  for (int i = 0; i < pinned; ++i) {
+    EXPECT_EQ(pins[i], tab_model()->GetTabAtIndex(i)->GetHandle());
+  }
+
+  ShowSidebar();
+  ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
+  RunLayout();
+  EXPECT_EQ(hosted, HostedBySidebar());
+  ExpectNoTabLostOrDoubled();
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       HoverHiddenSidebarReservesNewPins) {
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(
+          SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  HideSidebar();
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  tab_model()->SetTabPinned(tab_model()->count() - 1, true);
+  RunLayout();
+
+  EXPECT_EQ(kPinnedTabCount + 1, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+}
+
+// Growser: a change from Never to hover can leave the viewport hidden.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       SwitchingFromNeverToHoverReservesPins) {
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  HideSidebar();
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(0, HostedBySidebar());
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount, DrawnByTabStrip());
+
+  service->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  RunLayout();
+  EXPECT_EQ(0, DrawnByTabStrip());
 }
 
 // Vertical tabs already show pinned tabs in a column of their own, so the
