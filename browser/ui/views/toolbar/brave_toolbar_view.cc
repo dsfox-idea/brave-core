@@ -379,11 +379,13 @@ void BraveToolbarView::Init() {
   bookmark_->UpdateImageAndText();
   SetBraveButtonFlexBehavior(bookmark_);
 
-  side_panel_ = AddChildViewAt(
-      std::make_unique<SidePanelButton>(
-          sidebar::SidebarController::From(browser()), profile->GetPrefs()),
-      *GetIndexOf(app_menu_button_) - 1);
-  SetBraveButtonFlexBehavior(side_panel_);
+  // Growser-gh80: Put the sidebar control directly before Back.
+  if (auto* controller = sidebar::SidebarController::From(browser())) {
+    side_panel_ = AddChildViewAt(
+        std::make_unique<SidePanelButton>(controller, profile->GetPrefs()),
+        GetIndexOf(back_).value_or(0));
+    SetBraveButtonFlexBehavior(side_panel_);
+  }
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
   wallet_ =

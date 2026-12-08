@@ -222,6 +222,11 @@ void SidebarContainerView::UpdateSidebarVisibility() {
   }
 }
 
+void SidebarContainerView::ShowSidebarTemporarily() {
+  ShowSidebar(AnimationStyle::kImmediate);
+  ScheduleSidebarHide();
+}
+
 void SidebarContainerView::MenuClosed() {
   DVLOG(1) << __func__;
 
@@ -297,13 +302,12 @@ void SidebarContainerView::OnMouseEntered(const ui::MouseEvent& event) {
 }
 
 void SidebarContainerView::OnMouseExited(const ui::MouseEvent& event) {
-  if (!ShouldShowOnHover()) {
-    return;
-  }
+  ScheduleSidebarHide();
+}
 
-  // When context menu is shown, this view can get this exited callback.
-  // In that case, ignore this callback because mouse is still in this view.
-  if (IsMouseHovered()) {
+void SidebarContainerView::ScheduleSidebarHide() {
+  // A context menu can dispatch an exit while the mouse is still inside.
+  if (!ShouldShowOnHover() || IsMouseHovered()) {
     return;
   }
 
@@ -344,8 +348,11 @@ void SidebarContainerView::ApplyShowOption() {
     return;
   }
 
+  sidebar_hide_timer_.Stop();
+  StopBrowserWindowEventMonitoring();
   if (show_sidebar_option_ == ShowSidebarOption::kShowAlways) {
-    if (!IsSidebarVisible()) {
+    if (!IsSidebarVisible() ||
+        (width_animation_.is_animating() && width_animation_.IsClosing())) {
       ShowSidebar(AnimationStyle::kImmediate);
     }
     return;

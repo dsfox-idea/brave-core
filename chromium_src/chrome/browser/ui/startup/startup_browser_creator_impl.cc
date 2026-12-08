@@ -12,10 +12,15 @@
 #include <vector>       // Growser-gh61
 
 #include "base/command_line.h"      // Growser-gh61
+#include "base/functional/bind.h"
+#include "base/location.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/json/json_writer.h"  // Growser-gh61
 #include "base/values.h"            // Growser-gh61
 #include "brave/browser/ui/startup/brave_startup_tab_provider_impl.h"
 #include "brave/components/containers/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/sidebar/browser/sidebar_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_tabstrip.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -29,6 +34,7 @@
 #include "chrome/browser/ui/tabs/tab_enums.h"              // Growser-gh61
 #include "chrome/browser/ui/tabs/tab_strip_model.h"        // Growser-gh61
 #include "chrome/common/chrome_switches.h"                 // Growser-gh61
+#include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/navigation_entry_restore_context.h"  // Growser-gh61       // Growser-gh61
@@ -55,6 +61,9 @@ bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 // Growser-gh61
 namespace sidebar {
 
+std::optional<StartupTab> DecodeSuspendedSidebarPin(const base::Value& value);
+void UpdateSidebarPinsForShowPreference(
+    base::WeakPtr<BrowserWindowInterface> browser);
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
 void RestorePinnedTabAppearance(content::WebContents* contents,
                                 std::string_view appearance);
@@ -175,12 +184,58 @@ void BraveNavigateStartupTab(const StartupTab& tab,
 // Growser-gh61
 namespace sidebar {
 
+// Growser: these rows represent pins that actually closed, so a currently
+// open pin with identical URL and metadata is still a distinct pin.
+void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser) {
+  auto* profile = browser->GetProfile();
+  auto* prefs = profile->GetPrefs();
+  const auto& saved = prefs->GetList(kSidebarSuspendedPins);
+  if (saved.empty()) {
+    return;
+  }
+
+  base::ListValue remaining;
+  for (const auto& value : saved) {
+    const auto tab = DecodeSuspendedSidebarPin(value);
+    if (!tab || !tab->url.is_valid() ||
+        tab->url.SchemeIs(url::kJavaScriptScheme)) {
+      continue;
+    }
+    if (BraveIsScheduledForCleanup(tab->url, profile)) {
+      remaining.Append(value.Clone());
+      continue;
+    }
+    NavigateParams params(browser, tab->url, ui::PAGE_TRANSITION_AUTO_TOPLEVEL);
+    params.tabstrip_add_types = AddTabTypes::ADD_PINNED;
+    BraveNavigateStartupTab(*tab, browser, params);
+    if (!params.navigated_or_inserted_contents) {
+      remaining.Append(value.Clone());
+    }
+  }
+
+  PinnedTabCodec::WritePinnedTabs(profile);
+  prefs->SetList(kSidebarSuspendedPins, std::move(remaining));
+  prefs->CommitPendingWrite();
+}
+
 void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
                                bool restore_defaults) {
   auto* profile = browser->GetProfile();
   if (profile->IsOffTheRecord() ||
-      browser->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
-      browser->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0) {
+      browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
+    return;
+  }
+
+  // Restore suspended pins after window initialization when the sidebar is
+  // enabled. Live pins in an existing Never profile stay in the tab strip
+  // until the user explicitly changes the setting.
+  if (profile->GetPrefs()->GetInteger(kSidebarShowOption) !=
+      static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(&UpdateSidebarPinsForShowPreference,
+                                  browser->GetWeakPtr()));
+  }
+  if (browser->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0) {
     return;
   }
 

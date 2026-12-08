@@ -18,6 +18,7 @@
 #include "base/notreached.h"
 #include "brave/browser/ui/brave_browser_window.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_dummy_view.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -195,6 +196,16 @@ void DummyContentsData::ShowDummyView() {
 WEB_CONTENTS_USER_DATA_KEY_IMPL(DummyContentsData);
 
 }  // namespace
+
+namespace brave_tabs {
+
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents) {
+  auto* placeholder =
+      contents ? DummyContentsData::FromWebContents(contents) : nullptr;
+  return placeholder ? placeholder->shared_contents() : contents;
+}
+
+}  // namespace brave_tabs
 
 SharedPinnedTabService::SharedPinnedTabService(Profile* profile)
     : profile_(profile) {

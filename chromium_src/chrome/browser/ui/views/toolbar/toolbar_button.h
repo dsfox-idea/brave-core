@@ -43,6 +43,8 @@ class ToolbarButton : public ToolbarButton_ChromiumImpl,
   virtual void OnInkDropStateChanged(views::InkDropState state);
 
  protected:
+  int GetIconSize() const override;
+
   // True while the ink drop is ACTIVATED (e.g. an anchored menu or bubble is
   // open). Buttons that build their own images use this to apply
   // kColorToolbarButtonActivated from UpdateIcon().

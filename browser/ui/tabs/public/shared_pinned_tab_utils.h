@@ -8,7 +8,15 @@
 
 class BrowserWindowInterface;
 
+namespace content {
+class WebContents;
+}
+
 namespace brave_tabs {
+
+// Returns the live contents represented by a shared pin, or the input for an
+// ordinary tab.
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
 
 // Called after a tab of `browser` closes. When only shared pinned tabs remain
 // and the profile has another window, closes `browser` without asking, as its
