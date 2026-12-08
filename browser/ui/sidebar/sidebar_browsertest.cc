@@ -5111,6 +5111,59 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickUnrelatedTabActivatesItFromNativeSplit) {
+  const int first = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_TRUE(tab_model()->ContainsIndex(first));
+  for (int i = 0; i < 2; ++i) {
+    chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  }
+  const int last = tab_model()->count() - 1;
+  ASSERT_GT(last, first + 1);
+  auto* original = tab_model()->GetTabAtIndex(first);
+  auto* partner = tab_model()->GetTabAtIndex(first + 1);
+  auto* unrelated = tab_model()->GetTabAtIndex(last);
+  tab_model()->ActivateTabAt(first);
+  RunLayout();
+  auto* strip = browser_view()->horizontal_tab_strip_for_testing();
+
+  OptionClick(strip->tab_at(first + 1));
+  const auto original_split = original->GetSplit();
+  ASSERT_TRUE(original_split.has_value());
+  ASSERT_EQ(original_split, partner->GetSplit());
+  ExpectSplitOrder(original->GetContents(), partner->GetContents());
+
+  OptionClick(strip->tab_at(tab_model()->GetIndexOfTab(unrelated)));
+  EXPECT_EQ(unrelated, tab_model()->GetActiveTab());
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+  EXPECT_EQ(original_split, original->GetSplit());
+  EXPECT_EQ(original_split, partner->GetSplit());
+  EXPECT_FALSE(unrelated->GetSplit().has_value());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickReleasedWithoutModifierActivatesTab) {
+  const int first = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_TRUE(tab_model()->ContainsIndex(first));
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  const int last = tab_model()->count() - 1;
+  auto* target = tab_model()->GetTabAtIndex(last);
+  tab_model()->ActivateTabAt(first);
+  RunLayout();
+  auto* tab = browser_view()->horizontal_tab_strip_for_testing()->tab_at(last);
+  const auto center = tab->GetLocalBounds().CenterPoint();
+
+  ASSERT_TRUE(tab->OnMousePressed(
+      MouseEventAt(ui::EventType::kMousePressed, center, ui::EF_ALT_DOWN)));
+  EXPECT_EQ(first, tab_model()->active_index());
+  tab->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
+  base::RunLoop().RunUntilIdle();
+
+  EXPECT_EQ(target, tab_model()->GetActiveTab());
+  EXPECT_FALSE(target->GetSplit().has_value());
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        OptionClickDiscardedPinReopensItsHomeInMixedSplit) {
   SetShowPinnedTabs(true);
   ASSERT_GT(HostedBySidebar(), 0);

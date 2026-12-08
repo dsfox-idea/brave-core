@@ -15,8 +15,10 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "brave/browser/ui/containers/container_model.h"
+#include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
@@ -63,6 +65,26 @@
 namespace {
 
 constexpr int kSmallAccentSize = 16;
+
+bool CanSplitWithActiveTab(tabs::TabInterface& target) {
+  auto* browser = target.GetBrowserWindowInterface();
+  if (!browser || browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
+    return false;
+  }
+  const auto* active = browser->GetActiveTabInterface();
+  if (!active || active == &target || active->IsSplit() || target.IsSplit()) {
+    return false;
+  }
+  for (const auto* tab :
+       {active, static_cast<const tabs::TabInterface*>(&target)}) {
+    auto* contents = tab->GetContents();
+    if (brave_tabs::ResolveSharedPinnedTab(contents) != contents ||
+        sidebar::IsWebPanelTab(browser, contents)) {
+      return false;
+    }
+  }
+  return true;
+}
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
 std::optional<containers::ContainerModel> GetContainerModelForTab(
@@ -132,12 +154,12 @@ bool BraveTab::IsSplitViewClick(const ui::Event& event) {
 }
 
 // static
-void BraveTab::SplitWithActiveTabOnClick(tabs::TabInterface& target) {
-  auto* browser = target.GetBrowserWindowInterface();
-  auto* active = browser ? browser->GetActiveTabInterface() : nullptr;
-  if (!active || active == &target) {
-    return;
+bool BraveTab::SplitWithActiveTabOnClick(tabs::TabInterface& target) {
+  if (!CanSplitWithActiveTab(target)) {
+    return false;
   }
+  auto* browser = target.GetBrowserWindowInterface();
+  auto* active = browser->GetActiveTabInterface();
 
   // Creating a split can move or repin a tab and rebuild the view that
   // dispatched the click. Let the mouse event finish before changing the model.
@@ -163,6 +185,7 @@ void BraveTab::SplitWithActiveTabOnClick(tabs::TabInterface& target) {
             model->SplitWithActiveTab(model->GetIndexOfTab(target));
           },
           browser->GetWeakPtr(), active->GetHandle(), target.GetHandle()));
+  return true;
 }
 
 bool BraveTab::OnMousePressed(const ui::MouseEvent& event) {
@@ -170,44 +193,62 @@ bool BraveTab::OnMousePressed(const ui::MouseEvent& event) {
     return Tab::OnMousePressed(event);
   }
   auto* tab = tab_handle().Get();
-  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
-  if (!browser || browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
+  if (!tab || !CanSplitWithActiveTab(*tab)) {
     return Tab::OnMousePressed(event);
   }
 
   // The regular press handler would activate the target before the release.
-  split_click_origin_ = event.root_location();
-  split_click_dragged_ = false;
+  split_click_press_ = std::make_unique<ui::MouseEvent>(event);
   controller()->UpdateHoverCard(nullptr, HoverCardUpdateType::kEvent);
   return true;
 }
 
 bool BraveTab::OnMouseDragged(const ui::MouseEvent& event) {
-  if (!split_click_origin_) {
+  if (!split_click_press_) {
     return Tab::OnMouseDragged(event);
   }
-  split_click_dragged_ |=
-      ExceededDragThreshold(event.root_location() - *split_click_origin_);
-  return true;
+  if (!ExceededDragThreshold(event.root_location() -
+                             split_click_press_->root_location())) {
+    return true;
+  }
+
+  // An Option press can still become a normal drag. Replay the press before
+  // giving the current drag event to Chromium's tab drag controller.
+  views::View* const source = this;
+  ui::MouseEvent event_in_parent(event, source, parent());
+  auto press = std::move(split_click_press_);
+  auto self = GetWeakPtr();
+  if (!Tab::OnMousePressed(*press) || !self) {
+    return false;
+  }
+  return Tab::OnMouseDragged(ui::MouseEvent(event_in_parent, parent(), source));
 }
 
 void BraveTab::OnMouseReleased(const ui::MouseEvent& event) {
-  if (!std::exchange(split_click_origin_, std::nullopt)) {
+  auto press = std::move(split_click_press_);
+  if (!press) {
     Tab::OnMouseReleased(event);
     return;
   }
 
-  if (split_click_dragged_ || closing() || !IsSplitViewClick(event) ||
-      !HitTestPoint(event.location())) {
+  if (closing() || !HitTestPoint(event.location())) {
     return;
   }
-  if (auto* tab = tab_handle().Get()) {
-    SplitWithActiveTabOnClick(*tab);
+  if (auto* tab = tab_handle().Get();
+      IsSplitViewClick(event) && tab && SplitWithActiveTabOnClick(*tab)) {
+    return;
+  }
+
+  views::View* const source = this;
+  ui::MouseEvent event_in_parent(event, source, parent());
+  auto self = GetWeakPtr();
+  if (Tab::OnMousePressed(*press) && self) {
+    Tab::OnMouseReleased(ui::MouseEvent(event_in_parent, parent(), source));
   }
 }
 
 void BraveTab::OnMouseCaptureLost() {
-  if (!std::exchange(split_click_origin_, std::nullopt)) {
+  if (!std::exchange(split_click_press_, nullptr)) {
     Tab::OnMouseCaptureLost();
   }
 }

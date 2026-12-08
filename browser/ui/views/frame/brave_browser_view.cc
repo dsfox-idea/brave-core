@@ -1056,7 +1056,9 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
   };
   if (browser()->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
       (IsInSplitView() && !pin_split_tabs_) || !can_host(active) ||
-      !can_host(&target)) {
+      !can_host(&target) ||
+      multi_contents_view_->GetActiveContentsView()->web_contents() !=
+          active->GetContents()) {
     return true;
   }
 

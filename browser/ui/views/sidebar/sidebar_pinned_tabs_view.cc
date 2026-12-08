@@ -674,8 +674,8 @@ void SidebarPinnedTabsView::OnEntryPressed(size_t entry_index,
     return;
   }
 
-  if (BraveTab::IsSplitViewClick(event)) {
-    BraveTab::SplitWithActiveTabOnClick(*model->GetTabAtIndex(index));
+  if (BraveTab::IsSplitViewClick(event) &&
+      BraveTab::SplitWithActiveTabOnClick(*model->GetTabAtIndex(index))) {
     return;
   }
 

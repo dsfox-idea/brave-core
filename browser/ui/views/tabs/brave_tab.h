@@ -6,6 +6,7 @@
 #ifndef BRAVE_BROWSER_UI_VIEWS_TABS_BRAVE_TAB_H_
 #define BRAVE_BROWSER_UI_VIEWS_TABS_BRAVE_TAB_H_
 
+#include <memory>
 #include <optional>
 #include <string>
 
@@ -56,7 +57,7 @@ class BraveTab : public Tab
                                    int standard_width);
 
   static bool IsSplitViewClick(const ui::Event& event);
-  static void SplitWithActiveTabOnClick(tabs::TabInterface& target);
+  static bool SplitWithActiveTabOnClick(tabs::TabInterface& target);
 
   explicit BraveTab(tabs::TabHandle handle, TabSlotController* controller);
   BraveTab(const BraveTab&) = delete;
@@ -233,8 +234,7 @@ class BraveTab : public Tab
 
   raw_ptr<SmallAccentIconView> small_accent_icon_view_ = nullptr;  // not owned
 
-  std::optional<gfx::Point> split_click_origin_;
-  bool split_click_dragged_ = false;
+  std::unique_ptr<ui::MouseEvent> split_click_press_;
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
   base::ScopedObservation<containers::ContainersService,
