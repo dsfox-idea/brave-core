@@ -29,6 +29,13 @@
 #include "brave/browser/brave_ads/analytics/p3a/brave_stats_helper.h"
 #endif
 
+// Growser-gh6
+#include "extensions/buildflags/buildflags.h"
+#if BUILDFLAG(ENABLE_EXTENSIONS)
+#include "brave/browser/webharvester/webharvester_consent.h"
+#include "chrome/browser/profiles/profile_manager.h"
+#endif
+
 namespace {
 
 // Records default values for some histograms because we want these stats to be
@@ -74,10 +81,18 @@ void BraveBrowserMainExtraParts::PreProfileInit() {
   // Early initialize brave stats
   g_brave_browser_process->brave_stats_updater();
 #endif
+
+#if BUILDFLAG(ENABLE_EXTENSIONS)
+  webharvester::InstallActiveIndicator();  // Growser-gh6
+#endif
 }
 
 void BraveBrowserMainExtraParts::PostBrowserStart() {
   g_brave_browser_process->StartBraveServices();
+#if BUILDFLAG(ENABLE_EXTENSIONS)
+  // Growser-gh6
+  webharvester::MaybeAskForConsent(ProfileManager::GetLastUsedProfileIfLoaded());
+#endif
 }
 
 void BraveBrowserMainExtraParts::PreMainMessageLoopRun() {

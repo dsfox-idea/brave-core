@@ -957,6 +957,8 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"torSubmitDialogButton", IDS_SETTINGS_TOR_SUBMIT_DIALOG_BUTTON},
       {"torCancelDialogButton", IDS_SETTINGS_TOR_CANCEL_DIALOG_BUTTON},
       {"widevineEnabledDesc", IDS_SETTINGS_ENABLE_WIDEVINE_DESC},
+      // Growser-gh6
+      {"webharvesterConsentDesc", IDS_SETTINGS_WEBHARVESTER_CONSENT_DESC},
       {"restartNotice", IDS_SETTINGS_RESTART_NOTICE},
       {"relaunchButtonLabel", IDS_SETTINGS_RELAUNCH_BUTTON_LABEL},
       {"manageExtensionsV2Label", IDS_SETTINGS_MANAGE_EXTENSIONS_V2_LABEL},

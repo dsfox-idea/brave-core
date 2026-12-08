@@ -27,10 +27,11 @@ namespace webharvester {
 // 0-15 to a-p.
 inline constexpr char kExtensionId[] = "epejhconcffjigpklgfljmdfbmhodacj";
 
-// Off by default. Registered in brave_profile_prefs.cc; the user flips it from
-// settings and Claude Code flips it the same way, because a pref is the one
-// place both can reach.
-inline constexpr char kEnabledPref[] = "growser.webharvester_enabled";
+// brave-core#6: the user's consent, given once per profile. Off by default and
+// registered in brave_profile_prefs.cc. A launch with kEnableSwitch asks for it
+// (webharvester_consent.cc); Settings, Extensions withdraws it. The extension
+// runs only when both the switch and the consent are present.
+inline constexpr char kConsentPref[] = "growser.webharvester_consent";
 
 // The extension's root as the resource manager serves it. Must equal the
 // resource_path prefix in components/webharvester/resources.grd - the loader
@@ -38,9 +39,8 @@ inline constexpr char kEnabledPref[] = "growser.webharvester_enabled";
 // but this comment ties the two together.
 inline constexpr char kExtensionRoot[] = "webharvester";
 
-// Turns it on for one launch without touching the pref, for an agent that
-// starts the browser itself. Deliberately does not persist: a session-scoped
-// grant is easier to reason about than one that outlives the reason for it.
+// Asks for it for one launch, for an agent that starts the browser itself.
+// Any program can pass a switch, so it requests rather than grants.
 inline constexpr char kEnableSwitch[] = "enable-webharvester";
 
 }  // namespace webharvester

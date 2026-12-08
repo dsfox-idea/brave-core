@@ -312,10 +312,10 @@ void RegisterProfilePrefsForMigration(
   registry->RegisterBooleanPref(kOtherBookmarksMigrated, false);
 
   // growser (#212): webharvester ships with the browser and stays OFF until
-  // the user or Claude Code turns it on. The default is the security
-  // property - the extension declares 62 permissions and <all_urls>, and a
-  // component extension is granted all of it with no prompt.
-  registry->RegisterBooleanPref(webharvester::kEnabledPref, false);
+  // the user agrees. The default is the security property - the extension
+  // declares 62 permissions and <all_urls>, and a component extension is
+  // granted all of it with no prompt. Growser-gh6: the pref is the consent.
+  registry->RegisterBooleanPref(webharvester::kConsentPref, false);
 
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
   // Added 05/2021

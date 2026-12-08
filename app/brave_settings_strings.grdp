@@ -1468,6 +1468,10 @@
   <message name="IDS_SETTINGS_ENABLE_WIDEVINE_DESC" desc="Text fragment for enabling widevine component. 'Widevine' is the name of a plugin and should not be translated.">
     Use Widevine digital rights management (DRM) component to view protected streaming video and other content in the browser
   </message>
+  <!-- Growser-gh6 -->
+  <message name="IDS_SETTINGS_WEBHARVESTER_CONSENT_DESC" desc="Sub-label of the settings toggle that allows or withdraws consent for Webharvester, a bundled extension that lets a program on the computer control the browser. 'Webharvester' and 'Claude Code' are product names and should not be translated.">
+    Let a program that starts Growser, such as Claude Code, control it through Webharvester. Webharvester can read and change every site, your cookies and history.
+  </message>
   <message name="IDS_SETTINGS_MANAGE_EXTENSIONS_V2_LABEL" desc="The label of manage v2 extensions link in settings">
     Manifest V2 extensions
   </message>

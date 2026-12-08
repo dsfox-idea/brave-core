@@ -911,8 +911,10 @@ if (toolkit_views) {
 }
 
 if (enable_extensions) {
-  brave_chrome_browser_deps +=
-      [ "//brave/browser/extensions:brave_prefs_util_impl" ]
+  brave_chrome_browser_deps += [
+    "//brave/browser/extensions:brave_prefs_util_impl",
+    "//brave/browser/webharvester:impl",  # Growser-gh6
+  ]
 }
 
 if (enable_print_preview) {
