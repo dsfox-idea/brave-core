@@ -105,8 +105,6 @@ class SharedPinnedTabService : public KeyedService,
   void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabMoved(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Move* move);
-  // Growser-gh12
-  void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabRemoved(TabStripModel* tab_strip_model,
                     const TabStripModelChange::Remove* remove);
   void OnActiveTabChanged(TabStripModel* tab_strip_model);
