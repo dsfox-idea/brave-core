@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//extensions/buildflags/buildflags.gni")
+
+# brave-core#6: asking for consent to run webharvester, and showing it runs.
+assert(enable_extensions)
+
+source_set("webharvester") {
+  sources = [ "webharvester_consent.h" ]
+}
+
+source_set("impl") {
+  visibility = [ "//brave/browser:core" ]
+
+  sources = [ "webharvester_consent.cc" ]
+
+  public_deps = [ ":webharvester" ]
+
+  deps = [
+    "//base",
+    "//brave/app:brave_generated_resources_grit",
+    "//brave/browser/extensions:component_loader",
+    "//brave/components/webharvester",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui:simple_message_box_headers",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/startup",
+    "//components/prefs",
+    "//ui/base",
+    "//ui/gfx",
+  ]
+}

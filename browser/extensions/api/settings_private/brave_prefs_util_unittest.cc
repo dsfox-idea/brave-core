@@ -7,6 +7,7 @@
 
 #include "brave/components/ntp_background_images/common/pref_names.h"
 #include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/webharvester/webharvester.h"
 #include "chrome/test/base/testing_profile.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -37,6 +38,13 @@ TEST_F(BravePrefsUtilTest, NewTabBackgroundRowIsReachableFromSettings) {
   BravePrefsUtil prefs_util(&profile_);
   EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
       ntp_background_images::prefs::kNewTabPageShowBackgroundImage));
+}
+
+// brave-core#6: the Extensions page withdraws webharvester consent by name.
+TEST_F(BravePrefsUtilTest, WebharvesterConsentRowIsReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
+      webharvester::kConsentPref));
 }
 
 }  // namespace extensions

@@ -6,6 +6,7 @@
 #ifndef BRAVE_BROWSER_EXTENSIONS_BRAVE_COMPONENT_LOADER_H_
 #define BRAVE_BROWSER_EXTENSIONS_BRAVE_COMPONENT_LOADER_H_
 
+#include "base/functional/callback.h"  // Growser-gh6
 #include "base/memory/raw_ptr.h"
 #include "chrome/browser/extensions/component_loader.h"
 #include "components/prefs/pref_change_registrar.h"
@@ -29,11 +30,15 @@ class BraveComponentLoader : public ComponentLoader {
   // platforms this |skip_session_components| is expected to be unset.
   void AddDefaultComponentExtensions(bool skip_session_components) override;
 
+  // Growser-gh6: run each time webharvester is added, so the UI layer can show
+  // that it runs without this loader depending on the UI.
+  static void SetWebharvesterAddedCallback(base::RepeatingClosure callback);
+
  private:
   void UpdateBraveExtension();
 
-  // Growser-212: adds webharvester when its pref is on and removes it when
-  // the pref goes off, so the switch takes effect without a restart.
+  // Growser-212: adds webharvester when it is enabled and removes it when it
+  // goes off, so the setting takes effect without a restart.
   void UpdateWebharvesterExtension();
   bool WebharvesterEnabled() const;
 

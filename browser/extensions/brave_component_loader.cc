@@ -19,6 +19,7 @@
 #include "brave/components/constants/pref_names.h"
 // Growser-212
 #include "base/files/file_path.h"
+#include "base/no_destructor.h"  // Growser-gh6
 #include "brave/components/webharvester/grit/webharvester.h"
 #include "brave/components/webharvester/webharvester.h"
 #include "brave/components/web_discovery/buildflags/buildflags.h"
@@ -37,6 +38,16 @@
 
 namespace extensions {
 
+namespace {
+
+// Growser-gh6
+base::RepeatingClosure& WebharvesterAddedCallback() {
+  static base::NoDestructor<base::RepeatingClosure> callback;
+  return *callback;
+}
+
+}  // namespace
+
 BraveComponentLoader::BraveComponentLoader(Profile* profile)
     : ComponentLoader(profile),
       profile_(profile),
@@ -48,9 +59,10 @@ BraveComponentLoader::BraveComponentLoader(Profile* profile)
       base::BindRepeating(&BraveComponentLoader::UpdateBraveExtension,
                           base::Unretained(this)));
 #endif
-  // Growser-212: webharvester is off by default and the pref is the switch.
+  // Growser-212: webharvester is off by default. Growser-gh6: consent given
+  // while the browser runs loads it at once.
   pref_change_registrar_.Add(
-      webharvester::kEnabledPref,
+      webharvester::kConsentPref,  // Growser-gh6
       base::BindRepeating(&BraveComponentLoader::UpdateWebharvesterExtension,
                           base::Unretained(this)));
 }
@@ -118,12 +130,12 @@ void BraveComponentLoader::UpdateBraveExtension() {
 }
 
 // Growser-212: webharvester travels with the browser but does not run until
-// somebody says so. The pref is the durable answer; the switch is for an agent
-// that launches the browser itself and wants the grant to end with the session.
+// somebody says so. Growser-gh6: an agent asks with the switch for one launch,
+// and the user's consent, given once per profile, has to be there as well.
 bool BraveComponentLoader::WebharvesterEnabled() const {
   return base::CommandLine::ForCurrentProcess()->HasSwitch(
-             webharvester::kEnableSwitch) ||
-         profile_prefs_->GetBoolean(webharvester::kEnabledPref);
+             webharvester::kEnableSwitch) &&                    // Growser-gh6
+         profile_prefs_->GetBoolean(webharvester::kConsentPref);  // Growser-gh6
 }
 
 void BraveComponentLoader::UpdateWebharvesterExtension() {
@@ -150,6 +162,17 @@ void BraveComponentLoader::UpdateWebharvesterExtension() {
   const auto id = Add(std::move(*manifest),
                       base::FilePath::FromASCII(webharvester::kExtensionRoot));
   CHECK_EQ(id, webharvester::kExtensionId);
+  // Growser-gh6
+  if (!WebharvesterAddedCallback().is_null()) {
+    WebharvesterAddedCallback().Run();
+  }
+}
+
+// Growser-gh6
+// static
+void BraveComponentLoader::SetWebharvesterAddedCallback(
+    base::RepeatingClosure callback) {
+  WebharvesterAddedCallback() = std::move(callback);
 }
 
 }  // namespace extensions

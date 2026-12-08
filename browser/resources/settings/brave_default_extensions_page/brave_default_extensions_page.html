@@ -83,6 +83,11 @@
     <settings-toggle-button id="widevineEnabled" class="cr-row" checked="[[widevineEnabled_]]" label="Widevine"
       sub-label="$i18n{widevineEnabledDesc}" on-settings-boolean-control-change="onWidevineEnabledChange_">
     </settings-toggle-button>
+    <!-- Growser-gh6 -->
+    <settings-toggle-button id="webharvesterConsent" class="cr-row"
+      pref-key="growser.webharvester_consent" label="Webharvester"
+      sub-label="$i18n{webharvesterConsentDesc}">
+    </settings-toggle-button>
     <div class="settings-row" id="manageV2ExtensionsRow" hidden="[[!isExtensionsManifestV2FeatureEnabled_]]">
       <cr-link-row icon-class=" icon-external" label="$i18n{manageExtensionsV2Label}"
         sub-label="$i18n{manageExtensionsV2SubLabel}" on-click="openManageV2ExtensionPage_"

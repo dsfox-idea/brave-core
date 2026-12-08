@@ -138,6 +138,7 @@ source_set("extensions") {
 
     deps += [
       ":brave_prefs_util_impl",
+      "//brave/components/webharvester",  # Growser-gh6
       ":resources",
       "//brave/app:brave_generated_resources_grit",
       "//brave/browser:brave_global_features",

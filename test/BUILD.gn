@@ -751,6 +751,7 @@ test("brave_unit_tests") {
     deps += [
       "//brave/browser/extensions",
       "//brave/browser/extensions/manifest_v2:unit_tests",
+      "//brave/components/webharvester",  # Growser-gh6
       "//chrome/browser/extensions",
       "//extensions/browser",
       "//extensions/common",

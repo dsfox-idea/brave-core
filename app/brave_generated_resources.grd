@@ -949,6 +949,13 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         <message name="IDS_SIDEBAR_EDIT_PIN_URL" desc="Label for the sidebar pin starting URL field">
           URL
         </message>
+        <!-- Growser-gh6: asking for consent to run Webharvester -->
+        <message name="IDS_WEBHARVESTER_CONSENT_TITLE" desc="Title of the dialog that asks the user to allow Webharvester. 'Webharvester' is a product name and should not be translated.">
+          Allow Webharvester to control Growser?
+        </message>
+        <message name="IDS_WEBHARVESTER_CONSENT_MESSAGE" desc="Body of the dialog that asks the user to allow Webharvester, shown when a program started the browser with Webharvester requested. 'Webharvester' and 'Claude Code' are product names and should not be translated.">
+          A program started Growser and asks to turn on Webharvester. It can read and change every site, your cookies and history, and control the browser for that program. Allow it only if you started that program yourself, for example Claude Code. Your answer is remembered for this profile; you can withdraw it in Settings, Extensions.
+        </message>
         <message name="IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON" desc="Button to choose a custom icon to represent the sidebar pin">
           Choose icon
         </message>

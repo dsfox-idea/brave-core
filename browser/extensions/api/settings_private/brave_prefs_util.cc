@@ -72,6 +72,7 @@
 
 #if defined(TOOLKIT_VIEWS)
 #include "brave/components/sidebar/browser/pref_names.h"
+#include "brave/components/webharvester/webharvester.h"  // Growser-gh6
 #endif
 
 #if BUILDFLAG(ENABLE_SPEEDREADER)
@@ -379,6 +380,9 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
 
   // Media router pref
   (*s_brave_allowlist)[kEnableMediaRouterOnRestart] =
+      settings_api::PrefType::kBoolean;
+  // Growser-gh6
+  (*s_brave_allowlist)[webharvester::kConsentPref] =
       settings_api::PrefType::kBoolean;
 
 #if defined(TOOLKIT_VIEWS)
