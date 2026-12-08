@@ -8,4 +8,4 @@ substitutions:
     add_after_line:
       line: '      "//components/discardable_memory/service",'
       code: |2-
-              "//components/favicon/content",
+              "//components/favicon/content",  # Growser-gh29

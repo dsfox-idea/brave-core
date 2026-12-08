@@ -20,8 +20,8 @@
 #include "chrome/browser/ui/startup/startup_tab.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/sessions/core/session_types.h"
-#include "components/tabs/public/tab_interface.h"
-#include "content/public/browser/navigation_controller.h"
+#include "components/tabs/public/tab_interface.h"  // Growser-gh29
+#include "content/public/browser/navigation_controller.h"  // Growser-gh29
 #include "content/public/browser/web_contents.h"
 #include "url/gurl.h"
 #include "url/url_constants.h"  // Growser-gh61
@@ -48,6 +48,7 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
 
 }  // namespace sidebar
 
+// Growser-gh29
 namespace resource_coordinator {
 
 bool DiscardUnloadedRestoredTab(content::WebContents* contents);
@@ -105,7 +106,7 @@ bool ShouldDiscardRestoredTab(content::WebContents* contents) {
          contents->GetController().NeedsReload();
 }
 
-// Growser-gh61
+// Growser-gh61, Growser-gh29
 void LoadRestoredTabs(
     const std::vector<SessionRestoreDelegate::RestoredTab>& restored_tabs,
     base::TimeTicks restore_started,

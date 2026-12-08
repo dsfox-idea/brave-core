@@ -61,8 +61,9 @@ substitutions:
     regex:
       pattern: 'SessionRestoreDelegate::RestoreTabs(restored_tabs, restore_started_);'
       replace: |-
-        LoadRestoredTabs(restored_tabs, restore_started_,
-                         synchronous_ && !is_foreign_session_restore_);
+        // Growser-gh61, Growser-gh29
+              LoadRestoredTabs(restored_tabs, restore_started_,
+                               synchronous_ && !is_foreign_session_restore_);
   - description: Use saved preferences for local session pins and select an ordinary tab.
     regex:
       re_pattern: |-

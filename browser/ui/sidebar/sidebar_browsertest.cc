@@ -4112,7 +4112,7 @@ class SidebarPinFaviconBrowserTest : public SidebarPinnedTabsBrowserTest {
   }
 };
 
-// Growser-gh61
+// Growser-gh61, Growser-gh29
 IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
                        RetriesMissingFaviconAtParentDomainOncePerPinnedHost) {
   SetShowPinnedTabs(false);

@@ -8,4 +8,5 @@ substitutions:
     add_after_line:
       line: '  friend class TabLifecycleUnitSource;'
       code: |2-
+          // Growser-gh29
           friend bool DiscardUnloadedRestoredTab(content::WebContents* contents);

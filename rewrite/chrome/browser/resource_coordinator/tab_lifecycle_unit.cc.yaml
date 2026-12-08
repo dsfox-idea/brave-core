@@ -14,7 +14,8 @@ substitutions:
     regex:
       re_pattern: '(if \(is_discarded_\) \{\n)(    SetState\(mojom::LifecycleUnitState::DISCARDED\);)'
       replace: |-
-        \1    if (GetState() != mojom::LifecycleUnitState::DISCARDED) {
+        \1    // Growser-gh29
+            if (GetState() != mojom::LifecycleUnitState::DISCARDED) {
               RestoreDiscardedTabFavicon(web_contents());
             }
         \2
