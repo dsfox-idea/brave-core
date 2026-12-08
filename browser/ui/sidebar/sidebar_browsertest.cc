@@ -11,10 +11,13 @@
 
 #include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
+#include "base/files/scoped_temp_dir.h"  // Growser-gh60
 #include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"  // Growser-gh60
 #include "base/functional/function_ref.h"  // Growser-gh61
 #include "base/i18n/rtl.h"
 #include "base/i18n/test/scoped_rtl_for_testing.h"
+#include "base/memory/scoped_refptr.h"  // Growser-gh60
 #include "base/memory/weak_ptr.h"
 #include "base/run_loop.h"
 #include "base/scoped_observation.h"
@@ -27,6 +30,7 @@
 #include "base/files/file_util.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
+#include "base/threading/thread_restrictions.h"  // Growser-gh60
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -159,9 +163,11 @@
 #include "ui/gfx/image/image_skia_operations.h"
 #include "ui/gfx/image/image_skia_rep.h"
 #include "ui/gfx/image/image_unittest_util.h"
+#include "ui/shell_dialogs/fake_select_file_dialog.h"  // Growser-gh60
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/resize_area.h"
 #include "ui/views/controls/button/button_controller.h"  // Growser-gh61
+#include "ui/views/controls/button/image_button.h"  // Growser-gh60
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
@@ -3636,6 +3642,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, FollowsTheWindowHeight) {
   const gfx::Rect original_bounds =
       browser_view()->GetWidget()->GetWindowBoundsInScreen();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  // Growser-gh42: 28 DIP buttons and a 10 DIP gap give the pins a 38 DIP pitch.
+  auto* pins = GetSidebarPinnedTabsView();
+  EXPECT_EQ(38, pins->GetEntryForTesting(1)->y() -
+                    pins->GetEntryForTesting(0)->y());
 
   // Shrink until the sidebar cannot hold them all. Growser-149 moved the block
   // to the top of the sidebar and took away the divider above it, so it fits
@@ -3980,6 +3990,19 @@ IN_PROC_BROWSER_TEST_F(SidebarPinFaviconBrowserTest,
   }));
   EXPECT_NE(SK_ColorMAGENTA, color_at(2));
 
+  // Growser-gh60
+  auto* editor = OpenPinEditorForEntry(0);
+  ASSERT_TRUE(editor);
+  auto* preview = views::AsViewClass<views::ImageButton>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kIconButtonId));
+  ASSERT_TRUE(preview);
+  const auto current_icon = preview->GetImage(views::Button::STATE_NORMAL);
+  ASSERT_FALSE(current_icon.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            current_icon.GetRepresentation(1.0f).GetBitmap().getColor(4, 4));
+  editor->Close();
+
   SkBitmap custom_bitmap;
   custom_bitmap.allocN32Pixels(32, 32);
   custom_bitmap.eraseColor(SK_ColorGREEN);
@@ -4068,6 +4091,105 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   reopen.Wait();
   EXPECT_TRUE(reopen.last_navigation_succeeded());
   EXPECT_EQ(edited_url, reopen.last_navigation_url());
+}
+
+// Growser-gh60
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ImportedIconSurvivesDeletingTheSourceImage) {
+  SetShowPinnedTabs(true);
+  const GURL home("about:blank#custom-icon");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  auto* contents = tab_model()->GetActiveWebContents();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int index = tab_model()->GetIndexOfWebContents(contents);
+  ASSERT_GE(index, 0);
+  ASSERT_LT(index, HostedBySidebar());
+
+  base::ScopedAllowBlockingForTesting allow_file_io;
+  base::ScopedTempDir directory;
+  ASSERT_TRUE(directory.CreateUniqueTempDir());
+  const auto path = directory.GetPath().AppendASCII("pin-icon.png");
+  SkBitmap bitmap;
+  bitmap.allocN32Pixels(16, 16);
+  bitmap.eraseColor(SK_ColorMAGENTA);
+  const auto png = gfx::PNGCodec::EncodeBGRASkBitmap(bitmap, false);
+  ASSERT_TRUE(png);
+  ASSERT_TRUE(base::WriteFile(path, *png));
+
+  auto factory = std::make_unique<ui::FakeSelectFileDialog::Factory>();
+  auto* picker_factory = factory.get();
+  picker_factory->SetOpenCallback(base::DoNothing());
+  ui::ScopedSetSelectFileDialogFactory scoped_factory(std::move(factory));
+  auto* editor = OpenPinEditorForEntry(index);
+  ASSERT_TRUE(editor);
+  auto* icon_button = views::AsViewClass<views::ImageButton>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kIconButtonId));
+  ASSERT_TRUE(icon_button);
+  auto* dialog = editor->widget_delegate()->AsDialogDelegate();
+  ASSERT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+
+  icon_button->button_controller()->NotifyClick();
+  scoped_refptr<ui::FakeSelectFileDialog> picker(
+      picker_factory->GetLastDialog());
+  ASSERT_TRUE(picker);
+  EXPECT_FALSE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+  picker->CallFileSelectionCanceled();
+  picker.reset();
+  EXPECT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+
+  icon_button->button_controller()->NotifyClick();
+  picker = picker_factory->GetLastDialog();
+  ASSERT_TRUE(picker);
+  ASSERT_TRUE(picker->CallFileSelected(path, "png"));
+  picker.reset();
+  EXPECT_FALSE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk);
+  }));
+  auto* reset_icon = editor->GetContentsView()->GetViewByID(
+      SidebarEditPinBubble::kResetIconButtonId);
+  ASSERT_TRUE(reset_icon);
+  ASSERT_TRUE(reset_icon->GetVisible());
+  const auto preview = icon_button->GetImage(views::Button::STATE_NORMAL);
+  ASSERT_FALSE(preview.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            preview.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+  ASSERT_TRUE(base::DeleteFile(path));
+  dialog->AcceptDialog();
+
+  const auto icon = GetPinnedTabCustomIcon(contents);
+  ASSERT_FALSE(icon.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+  const auto drawn =
+      GetSidebarPinnedTabsView()->GetEntryForTesting(index)->GetImage(
+          views::Button::STATE_NORMAL);
+  ASSERT_FALSE(drawn.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            drawn.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
+  const std::string appearance = SerializePinnedTabAppearance(contents);
+  ASSERT_FALSE(appearance.empty());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
+    return std::ranges::any_of(saved, [&](const auto& pin) {
+      return pin.url == home && pin.sidebar_pin_appearance == appearance;
+    });
+  }));
+
+  editor = OpenPinEditorForEntry(index);
+  ASSERT_TRUE(editor);
+  icon_button = views::AsViewClass<views::ImageButton>(
+      editor->GetContentsView()->GetViewByID(
+          SidebarEditPinBubble::kIconButtonId));
+  ASSERT_TRUE(icon_button);
+  const auto reopened = icon_button->GetImage(views::Button::STATE_NORMAL);
+  ASSERT_FALSE(reopened.isNull());
+  EXPECT_EQ(SK_ColorMAGENTA,
+            reopened.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
 }
 
 // Growser-gh61

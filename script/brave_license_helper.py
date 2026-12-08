@@ -287,6 +287,20 @@ def AddBraveCredits(
                 "License": "MIT",
                 "License File": ["/brave/vendor/webharvester/LICENSE"],
             },
+            # Growser-gh59: uBlock Origin's scriptlets and redirect resources,
+            # bundled in the vendored resources.json the way Brave's own
+            # component carries them. Separate scripts that run in web pages.
+            os.path.join(
+                'brave', 'components', 'brave_shields', 'resources', 'adblock'
+            ): {
+                "Name": "uBlock Origin scriptlets and resources",
+                "URL": "https://github.com/brave/uBlock",
+                "License": "GPL-3.0",
+                "License File": [
+                    "/brave/components/brave_shields/resources/adblock/"
+                    "LICENSE-uBlock-Origin.txt"
+                ],
+            },
             os.path.join('brave', 'vendor', 'omaha'): {
                 "Name": "Omaha",
                 "URL": "https://github.com/brave/omaha",
@@ -418,6 +432,10 @@ def AddBraveCredits(
             'brave_vpn_wireguard_service',
         ),
         os.path.join('brave', 'components', 'filecoin'),
+        # Growser-gh59
+        os.path.join(
+            'brave', 'components', 'brave_shields', 'resources', 'adblock'
+        ),
         os.path.join(
             'brave',
             'android',

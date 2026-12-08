@@ -49,6 +49,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                              std::u16string label,
                              const GURL& home,
                              const gfx::ImageSkia& page_icon,
+                             const gfx::ImageSkia& current_icon,
                              std::string custom_icon,
                              SaveCallback save,
                              base::OnceClosure remove);
@@ -66,6 +67,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                        std::u16string label,
                        const GURL& home,
                        const gfx::ImageSkia& page_icon,
+                       const gfx::ImageSkia& current_icon,
                        std::string custom_icon,
                        SaveCallback save,
                        base::OnceClosure remove);
@@ -81,7 +83,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   void ChooseIcon();
   void ResetIcon();
   void OnIconFileRead(std::optional<std::vector<uint8_t>> bytes);
-  void OnIconDecoded(bool imported, const SkBitmap& bitmap);
+  void OnIconDecoded(const SkBitmap& bitmap);
   void RefreshIconPreview(const gfx::ImageSkia& icon);
   void UpdateButtonStates();
 

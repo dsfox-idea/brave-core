@@ -10,7 +10,9 @@ You can obtain one at https://mozilla.org/MPL/2.0/.
        filter rules refer to. Their component is served by go-updater.brave.com,
        which answers a fork "403 Missing auth header", so without this every
        ##+js(...) rule in every filter list is inert. Refreshed by
-       scripts/update-vendored-data.py from github.com/brave/adblock-resources. -->
+       scripts/update-vendored-data.py from github.com/brave/adblock-resources
+       plus uBlock Origin's scriptlets and redirect resources, the way the
+       upstream component packager assembles them (brave-core#59). -->
   <include name="IDR_ADBLOCK_RESOURCES_JSON" file="../brave_shields/resources/adblock/resources.json" type="BINDATA" compress="gzip" />
 
   <!-- growser (#87): the catalogue of filter lists. Its own component answers
