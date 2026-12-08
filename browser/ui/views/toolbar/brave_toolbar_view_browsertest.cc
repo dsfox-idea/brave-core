@@ -50,6 +50,7 @@
 #include "chrome/browser/ui/side_panel/side_panel_entry_key.h"
 #include "chrome/browser/ui/tabs/split_tab_menu_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/views/extensions/extensions_toolbar_button.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/frame/custom_corners_background.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
@@ -547,6 +548,21 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   verify(bookmark);
   reload->ChangeMode(ReloadControl::Mode::kStop, /*force=*/true);
   verify(reload);
+}
+
+// Growser: the Extensions glyph uses the same desktop size as navigation.
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, ExtensionsGlyphKeepsButtonSize) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  auto* button = toolbar_view_->GetExtensionsButton();
+  ASSERT_TRUE(button);
+  const auto& image = button->GetImageModel(views::Button::STATE_NORMAL);
+  ASSERT_TRUE(image && image->IsVectorIcon());
+  EXPECT_EQ(16, image->GetVectorIcon().icon_size());
+  EXPECT_EQ(gfx::Size(28, 28), button->GetPreferredSize());
+  const int original_minimum =
+      GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
+  EXPECT_EQ(gfx::Size(original_minimum, original_minimum),
+            button->GetMinimumSize());
 }
 
 // When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)

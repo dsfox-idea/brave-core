@@ -4,10 +4,19 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
-  - description:
-      'Follow kToolbarButtonIconSize instead of the hardcoded non-touch size, so
-      the icon honors #toolbars-small-icons like other toolbar buttons.'
+  - description: 'Match the Extensions menu glyph to the desktop omnibox size.'
     regex:
       pattern: 'return kDefaultIconSizeChromeRefresh;'
-      replace:
-        'return GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);'
+      replace: |-
+        return touch_ui
+                   ? GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)
+                   : GetLayoutConstant(
+                         LayoutConstant::kLocationBarLeadingIconSize);
+  - description: 'Retain the menu button minimum hit area.'
+    regex:
+      re_pattern: '(gfx::Size ExtensionsToolbarButton::GetMinimumSize\(\) const \{\s*)const int icon_size = GetIconSize\(\);'
+      replace: |-
+        \1const int icon_size =
+              ui::TouchUiController::Get()->touch_ui()
+                  ? GetIconSize()
+                  : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
