@@ -26,6 +26,7 @@ source_set("impl") {
     "//brave/components/webharvester",
     "//chrome/browser/profiles:profile",
     "//chrome/browser/ui:simple_message_box_headers",
+    "//chrome/browser/ui/browser_window",
     "//chrome/browser/ui/startup",
     "//components/prefs",
     "//ui/base",

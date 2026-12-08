@@ -12,11 +12,13 @@
 #include "brave/components/webharvester/webharvester.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
 #include "chrome/browser/ui/simple_message_box.h"
 #include "chrome/browser/ui/startup/automation_infobar_delegate.h"
 #include "components/prefs/pref_service.h"
+#include "ui/base/base_window.h"
 #include "ui/base/l10n/l10n_util.h"
-#include "ui/gfx/native_ui_types.h"
 
 namespace webharvester {
 
@@ -31,8 +33,17 @@ void MaybeAskForConsent(Profile* profile) {
       profile->GetPrefs()->GetBoolean(kConsentPref)) {
     return;
   }
+  // Anchored to a browser window: with no parent the message box is the
+  // platform's own, which blocks the UI thread - DevTools included, the very
+  // channel the agent asking for consent talks over. No window, no question:
+  // the extension stays off and the next launch asks.
+  BrowserWindowInterface* browser =
+      ProfileBrowserCollection::GetForProfile(profile)->GetLastActiveBrowser();
+  if (!browser) {
+    return;
+  }
   chrome::ShowQuestionMessageBoxAsync(
-      gfx::NativeWindow(),
+      browser->GetWindow()->GetNativeWindow(),
       l10n_util::GetStringUTF16(IDS_WEBHARVESTER_CONSENT_TITLE),
       l10n_util::GetStringUTF16(IDS_WEBHARVESTER_CONSENT_MESSAGE),
       base::BindOnce(
