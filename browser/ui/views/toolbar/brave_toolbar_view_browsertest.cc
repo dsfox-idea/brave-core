@@ -501,6 +501,10 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
 // Growser-gh81
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize));
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
+  EXPECT_EQ(gfx::Insets(6),
+            GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
   auto* back = toolbar_button_provider_->GetBackButton();
   auto* forward = toolbar_view_->forward_button();
   auto* reload = toolbar_view_->reload_button();
@@ -519,6 +523,11 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   verify(back);
   verify(forward);
   verify(reload);
+  auto* bookmark = toolbar_view_->bookmark_button();
+  ASSERT_TRUE(bookmark);
+  verify(bookmark);
+  bookmark->SetToggled(true);
+  verify(bookmark);
   reload->ChangeMode(ReloadControl::Mode::kStop, /*force=*/true);
   verify(reload);
 }

@@ -43,6 +43,9 @@ void BraveBookmarkButton::SetToggled(bool on) {
 }
 
 void BraveBookmarkButton::UpdateImageAndText() {
+  // Growser-gh81: Apply the toolbar's compact icon padding before using
+  // the bookmark-specific image and colors.
+  ToolbarButton::UpdateIcon();
   const gfx::VectorIcon& icon =
       active_ ? kLeoBookmarkAddedIcon : kLeoBrowserBookmarkNormalIcon;
   // Match other toolbar buttons while the bookmark bubble is open.

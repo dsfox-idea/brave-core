@@ -19,12 +19,12 @@
 
 namespace {
 
-// Growser-gh81: Match the navigation glyphs to the desktop toolbar density.
-constexpr int kNavigationIconSize = 16;
+// Growser-gh81: Use compact glyphs in the desktop navigation area.
+constexpr int kCompactToolbarIconSize = 16;
 
-bool IsNavigationButton(int id) {
+bool UsesCompactToolbarIcon(int id) {
   return id == VIEW_ID_BACK_BUTTON || id == VIEW_ID_FORWARD_BUTTON ||
-         id == VIEW_ID_RELOAD_BUTTON;
+         id == VIEW_ID_RELOAD_BUTTON || id == VIEW_ID_STAR_BUTTON;
 }
 
 }  // namespace
@@ -69,7 +69,7 @@ void ToolbarButton::InkDropRippleAnimationEnded(views::InkDropState state) {
 }
 
 void ToolbarButton::UpdateIcon() {
-  if (IsNavigationButton(GetID())) {
+  if (UsesCompactToolbarIcon(GetID())) {
     // Growser-gh81: Keep the hit target and center the smaller glyph.
     SetLayoutInsetDelta(gfx::Insets(
         (ToolbarButton_ChromiumImpl::GetIconSize() - GetIconSize()) / 2));
@@ -89,9 +89,9 @@ void ToolbarButton::UpdateIcon() {
 }
 
 int ToolbarButton::GetIconSize() const {
-  if (IsNavigationButton(GetID()) &&
+  if (UsesCompactToolbarIcon(GetID()) &&
       !ui::TouchUiController::Get()->touch_ui()) {
-    return kNavigationIconSize;
+    return kCompactToolbarIconSize;
   }
   return ToolbarButton_ChromiumImpl::GetIconSize();
 }
