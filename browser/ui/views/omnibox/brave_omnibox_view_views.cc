@@ -6,6 +6,7 @@
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
 #include <optional>
+#include <string_view>
 #include <utility>
 
 #include "base/functional/callback.h"
@@ -94,6 +95,26 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
       url_formatter::SchemeDisplay::OMIT_HTTP_AND_HTTPS);
   if (host.empty()) {
     return std::nullopt;
+  }
+
+  // Match the native field's www. elision without changing the trusted origin
+  // formatting or removing www. when it is part of the site's domain.
+  constexpr std::u16string_view kWwwPrefix = u"www.";
+  if (host.starts_with(kWwwPrefix)) {
+    const auto display_url = model->GetURLForDisplay();
+    std::u16string_view displayed_host(display_url);
+    for (const auto scheme : {std::u16string_view(u"https://"),
+                              std::u16string_view(u"http://")}) {
+      if (displayed_host.starts_with(scheme)) {
+        displayed_host.remove_prefix(scheme.size());
+        break;
+      }
+    }
+    displayed_host =
+        displayed_host.substr(0, displayed_host.find_first_of(u"/?#"));
+    if (displayed_host == std::u16string_view(host).substr(kWwwPrefix.size())) {
+      host.erase(0, kWwwPrefix.size());
+    }
   }
 
   // Show just the domain while loading or on a bare site address. Read the

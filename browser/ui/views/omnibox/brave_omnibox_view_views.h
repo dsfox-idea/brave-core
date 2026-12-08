@@ -63,6 +63,8 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
                            RestingAddressShowsHostAndTitle);
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,
                            RestingAddressHidesTitleWhileLoading);
+  FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,
+                           RestingAddressMatchesNativeWwwElision);
 
   struct RestingAddress {
     std::u16string host;

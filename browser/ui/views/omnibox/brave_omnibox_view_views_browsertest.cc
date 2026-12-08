@@ -34,6 +34,7 @@
 #include "content/public/test/browser_test_utils.h"
 #include "content/public/test/test_navigation_observer.h"
 #include "net/http/http_status_code.h"
+#include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/controllable_http_response.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "ui/base/clipboard/clipboard.h"
@@ -242,6 +243,38 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   ASSERT_TRUE(loaded);
   EXPECT_EQ(during_load->host, loaded->host);
   EXPECT_EQ(u"Slow page title", loaded->title);
+}
+
+// Growser-gh78
+IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
+                       RestingAddressMatchesNativeWwwElision) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  net::EmbeddedTestServer::ServerCertificateConfig cert;
+  cert.dns_names = {"www.example.com", "www.com"};
+  https_server.SetSSLConfig(cert);
+  https_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  host_resolver()->AddRule("www.example.com", "127.0.0.1");
+  host_resolver()->AddRule("www.com", "127.0.0.1");
+  ASSERT_TRUE(https_server.Start());
+
+  constexpr struct {
+    const char* domain;
+    const char* displayed_domain;
+  } kCases[] = {{"www.example.com", "example.com"}, {"www.com", "www.com"}};
+  auto* view = static_cast<BraveOmniboxViewViews*>(omnibox_view());
+  for (const auto& test : kCases) {
+    SCOPED_TRACE(test.domain);
+    const auto url = https_server.GetURL(test.domain, "/title1.html");
+    ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), url));
+    view->GetFocusManager()->ClearFocus();
+
+    const auto resting = view->GetRestingAddress(/*hovered=*/false);
+    ASSERT_TRUE(resting);
+    EXPECT_EQ(resting->host, base::UTF8ToUTF16(test.displayed_domain) + u":" +
+                                 base::UTF8ToUTF16(url.port()));
+    EXPECT_TRUE(view->GetText().starts_with(resting->host));
+    EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/true));
+  }
 }
 
 IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest, PasteAndSearchTest) {
