@@ -1,12 +1,12 @@
 diff --git a/chrome/browser/resource_coordinator/BUILD.gn b/chrome/browser/resource_coordinator/BUILD.gn
-index f324c915c40b77891e72f2dfc0b9ae32e71bb973..83b7925ea301eb006e24df2ba42c1003b0269a04 100644
+index f324c915c40b77891e72f2dfc0b9ae32e71bb973..c2d1857bc253fa5efad07926e131d074c9a74f54 100644
 --- a/chrome/browser/resource_coordinator/BUILD.gn
 +++ b/chrome/browser/resource_coordinator/BUILD.gn
 @@ -134,6 +134,7 @@ source_set("impl") {
        "//chrome/browser/web_applications",
        "//components/device_event_log",
        "//components/discardable_memory/service",
-+      "//components/favicon/content",
++      "//components/favicon/content",  # Growser-gh29
        "//components/ukm/content",
        "//ui/message_center",
      ]
