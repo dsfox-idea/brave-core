@@ -137,10 +137,12 @@
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
+#include "content/public/browser/javascript_dialog_manager.h"
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
+#include "content/public/browser/web_contents_delegate.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
 #include "content/public/test/test_navigation_observer.h"  // Growser-gh61
@@ -3244,6 +3246,142 @@ class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
  protected:
   bool ShouldForceShowAlwaysOption() const override { return false; }
 };
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       ToolbarHideSuspendsPinWithBeforeUnloadHandler) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* prefs = profile->GetPrefs();
+  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  prefs->SetBoolean(kShowSidePanelButton, true);
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto* contents = handle.Get()->GetContents();
+
+  // Registering a beforeunload handler does not itself cancel the close.
+  ASSERT_TRUE(content::ExecJs(
+      contents, "window.addEventListener('beforeunload', () => {});"));
+  ASSERT_TRUE(
+      base::test::RunUntil([&] { return contents->NeedToFireBeforeUnload(); }));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return controller()->pinned_tab_count_hosted_by_sidebar() == 1; }));
+
+  auto* button = GetSidePanelToolbarButton();
+  ASSERT_TRUE(button);
+  ASSERT_TRUE(button->GetVisible());
+  button->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
+  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
+
+  button->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
+           prefs->GetList(kSidebarSuspendedPins).empty();
+  }));
+  auto* restored_home = GetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0));
+  ASSERT_TRUE(restored_home);
+  EXPECT_EQ(home, *restored_home);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       ToolbarHideKeepsPinWhenBeforeUnloadIsCancelled) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* prefs = profile->GetPrefs();
+  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  prefs->SetBoolean(kShowSidePanelButton, true);
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto* contents = handle.Get()->GetContents();
+  ASSERT_TRUE(content::ExecJs(contents, R"(
+    window.onbeforeunload = event => {
+      event.preventDefault();
+      event.returnValue = 'unsaved';
+    };
+  )"));
+  content::PrepContentsForBeforeUnloadTest(contents);
+  ASSERT_TRUE(
+      base::test::RunUntil([&] { return contents->NeedToFireBeforeUnload(); }));
+  auto* dialog_manager =
+      contents->GetDelegate()->GetJavaScriptDialogManager(contents);
+  ASSERT_TRUE(dialog_manager);
+
+  auto* button = GetSidePanelToolbarButton();
+  ASSERT_TRUE(button);
+  button->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(ui_test_utils::WaitForAppModalDialog());
+  ASSERT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
+  ASSERT_TRUE(dialog_manager->HandleJavaScriptDialog(
+      contents, /*accept=*/false, /*prompt_override=*/nullptr));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return prefs->GetList(kSidebarSuspendedPins).empty(); }));
+  ASSERT_TRUE(handle.Get());
+  ASSERT_EQ(contents, handle.Get()->GetContents());
+  EXPECT_TRUE(handle.Get()->IsPinned());
+  ASSERT_TRUE(content::ExecJs(contents, "window.onbeforeunload = null;"));
+
+  button->button_controller()->NotifyClick();
+  ASSERT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(contents, tab_model()->GetWebContentsAt(0));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       RapidToolbarToggleSuspendsLivePinAgain) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* prefs = profile->GetPrefs();
+  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  prefs->SetBoolean(kShowSidePanelButton, true);
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+
+  auto* button = GetSidePanelToolbarButton();
+  ASSERT_TRUE(button);
+  button->button_controller()->NotifyClick();
+  ASSERT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(prefs->GetBoolean(kSidebarPinsSuspendedForNever));
+
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), GURL("about:blank#rapid-toggle-pin"),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+
+  // The second click arrives before the posted restore from the first click.
+  button->button_controller()->NotifyClick();
+  ASSERT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  button->button_controller()->NotifyClick();
+  ASSERT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
+  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
+}
 
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
                        DeferredClosePreservesSidebarPin) {
