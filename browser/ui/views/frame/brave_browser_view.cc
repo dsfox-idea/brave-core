@@ -1121,6 +1121,16 @@ void BraveBrowserView::SetPwaShieldsToolbarButton(
   pwa_shields_toolbar_button_ = button;
 }
 
+// Growser-gh78: refresh the painted address when the active page changes title.
+void BraveBrowserView::TitleWasSet(content::NavigationEntry* entry) {
+  BrowserView::TitleWasSet(entry);
+  if (auto* location_bar = GetLocationBarView()) {
+    if (auto* omnibox = location_bar->omnibox_view()) {
+      omnibox->SchedulePaint();
+    }
+  }
+}
+
 void BraveBrowserView::OnActiveTabChanged(content::WebContents* old_contents,
                                           content::WebContents* new_contents,
                                           int index,

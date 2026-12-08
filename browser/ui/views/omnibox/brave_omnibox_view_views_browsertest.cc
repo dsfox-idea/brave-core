@@ -18,6 +18,7 @@
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
@@ -30,12 +31,14 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "content/public/test/test_navigation_observer.h"
+#include "net/test/embedded_test_server/embedded_test_server.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
 #include "ui/base/clipboard/test/clipboard_test_util.h"
 #include "ui/base/clipboard/test/test_clipboard.h"  // Growser-156
 #include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield.h"
+#include "ui/views/focus/focus_manager.h"
 #include "url/gurl.h"
 
 namespace {
@@ -138,6 +141,44 @@ class BraveOmniboxViewViewsDisabledFeatureTest
  private:
   base::test::ScopedFeatureList features_;
 };
+
+// Growser-gh78
+IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
+                       RestingAddressShowsHostAndTitle) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  https_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  ASSERT_TRUE(https_server.Start());
+  const GURL url = https_server.GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), url));
+
+  auto* view = static_cast<BraveOmniboxViewViews*>(omnibox_view());
+  auto* contents = browser()->GetTabStripModel()->GetActiveWebContents();
+  view->GetFocusManager()->ClearFocus();
+
+  content::TitleWatcher watcher(contents, u"Updated page title");
+  ASSERT_TRUE(content::ExecJs(contents,
+                              "document.title = 'Updated page title'"));
+  EXPECT_EQ(u"Updated page title", watcher.WaitAndGetTitle());
+
+  const auto resting = view->GetRestingAddress(/*hovered=*/false);
+  ASSERT_TRUE(resting);
+  EXPECT_EQ(base::UTF8ToUTF16(url.host()) + u":" + base::UTF8ToUTF16(url.port()),
+            resting->host);
+  EXPECT_EQ(u"Updated page title", resting->title);
+  const auto native_text = view->GetText();
+  EXPECT_FALSE(native_text.contains(resting->title));
+
+  EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/true));
+  EXPECT_EQ(native_text, view->GetText());
+
+  view->RequestFocus();
+  ASSERT_TRUE(view->HasFocus());
+  EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
+
+  view->GetFocusManager()->ClearFocus();
+  ASSERT_TRUE(view->GetRestingAddress(/*hovered=*/false));
+  EXPECT_EQ(u"Updated page title", view->GetRestingAddress(/*hovered=*/false)->title);
+}
 
 IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest, PasteAndSearchTest) {
   auto* brave_omnibox_view =

@@ -142,6 +142,7 @@ class BraveBrowserView : public BrowserView,
                           int index,
                           int reason) override;
   void UpdateToolbar(content::WebContents* contents) override;
+  void TitleWasSet(content::NavigationEntry* entry) override;  // Growser-gh78
   bool UpdateToolbarSecurityState() override;
   bool AcceleratorPressed(const ui::Accelerator& accelerator) override;
   bool IsInTabDragging() const override;

@@ -9,6 +9,8 @@
 #include <utility>
 
 #include "base/functional/callback.h"
+#include "base/i18n/rtl.h"
+#include "base/strings/string_util.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
@@ -22,12 +24,20 @@
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/omnibox/browser/autocomplete_match.h"
+#include "components/omnibox/browser/location_bar_model.h"
 #include "components/omnibox/browser/omnibox_client.h"
 #include "components/search_engines/template_url_service.h"
+#include "components/security_state/core/security_state.h"
+#include "components/url_formatter/elide_url.h"
+#include "content/public/browser/web_contents.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/text_elider.h"
+#include "ui/gfx/text_utils.h"
+#include "url/origin.h"
 
 namespace {
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
@@ -49,9 +59,89 @@ BraveOmniboxViewViews::BraveOmniboxViewViews(bool popup_window_mode,
     : OmniboxViewViews(popup_window_mode,
                        controller,
                        location_bar_view,
-                       font_list) {}
+                       font_list),
+      location_bar_(location_bar_view) {}
 
 BraveOmniboxViewViews::~BraveOmniboxViewViews() = default;
+
+std::optional<BraveOmniboxViewViews::RestingAddress>
+BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
+  if (!location_bar_ || GetReadOnly() || HasFocus() || hovered ||
+      IsFullWebUIOmnibox() || controller()->edit_model()->has_focus() ||
+      controller()->IsPopupOpen()) {
+    return std::nullopt;
+  }
+
+  auto* model = location_bar_->GetLocationBarModel();
+  auto* contents = location_bar_->GetWebContents();
+  if (!model || !contents || !model->ShouldDisplayURL() ||
+      model->ShouldPreventElision() ||
+      model->GetSecurityLevel() == security_state::DANGEROUS ||
+      model->GetSecurityLevel() == security_state::WARNING) {
+    return std::nullopt;
+  }
+
+  const auto& url = contents->GetLastCommittedURL();
+  if (!url.SchemeIsHTTPOrHTTPS() || url != contents->GetVisibleURL() ||
+      url != model->GetURL()) {
+    return std::nullopt;
+  }
+
+  auto host = url_formatter::FormatOriginForSecurityDisplay(
+      url::Origin::Create(url),
+      url_formatter::SchemeDisplay::OMIT_HTTP_AND_HTTPS);
+  if (host.empty()) {
+    return std::nullopt;
+  }
+
+  auto title = base::CollapseWhitespace(contents->GetTitle(), true);
+  if (!title.empty()) {
+    base::i18n::SanitizeUserSuppliedString(&title);
+  }
+  return RestingAddress{std::move(host), std::move(title)};
+}
+
+void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
+  const auto address = GetRestingAddress(IsMouseHovered());
+  if (!address) {
+    OmniboxViewViews::OnPaint(canvas);
+    return;
+  }
+
+  auto bounds = GetContentsBounds();
+  const auto& font = GetFontList();
+  const int host_width = gfx::GetStringWidth(address->host, font);
+  if (host_width > bounds.width()) {
+    // Let the native URL field handle narrow widths and URL elision.
+    OmniboxViewViews::OnPaint(canvas);
+    return;
+  }
+
+  views::View::OnPaint(canvas);
+  const auto color = GetTextColor();
+  canvas->DrawStringRectWithFlags(address->host, font, color, bounds,
+                                  gfx::Canvas::TEXT_ALIGN_LEFT);
+
+  // The untrusted title must never reorder or obscure the trusted host.
+  if (!address->title.empty() && host_width < bounds.width()) {
+    bounds.Inset(gfx::Insets::TLBR(0, host_width, 0, 0));
+    canvas->DrawStringRectWithFlags(u" / " + address->title, font, color,
+                                    bounds, gfx::Canvas::TEXT_ALIGN_LEFT);
+  }
+}
+
+void BraveOmniboxViewViews::OnMouseEntered(const ui::MouseEvent& event) {
+  views::Textfield::OnMouseEntered(event);
+  SchedulePaint();
+}
+
+void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
+  if (location_bar_) {
+    location_bar_->OnOmniboxHovered(false);
+  }
+  SchedulePaint();
+}
+
 
 std::optional<GURL> BraveOmniboxViewViews::GetURLToCopy() {
   GURL url;

@@ -10,6 +10,7 @@
 
 #include "base/functional/callback_forward.h"
 #include "base/gtest_prod_util.h"
+#include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
 #include "ui/base/metadata/metadata_header_macros.h"
@@ -42,6 +43,11 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   bool GetAcceleratorForCommandId(int command_id,
                                   ui::Accelerator* accelerator) const override;
 
+  // Growser-gh78: only the painted address changes in its resting state.
+  void OnPaint(gfx::Canvas* canvas) override;
+  void OnMouseEntered(const ui::MouseEvent& event) override;
+  void OnMouseExited(const ui::MouseEvent& event) override;
+
   // ui::views::Textfield
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
   void ExecuteTextEditCommand(ui::TextEditCommand command) override;
@@ -53,6 +59,16 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
 
  private:
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest, PasteAndSearchTest);
+  FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,
+                           RestingAddressShowsHostAndTitle);
+
+  struct RestingAddress {
+    std::u16string host;
+    std::u16string title;
+  };
+  std::optional<RestingAddress> GetRestingAddress(bool hovered) const;
+
+  const raw_ptr<LocationBarView> location_bar_;  // Growser-gh78
 
   void GetClipboardTextForPasteAndSearch(
       base::OnceCallback<void(std::u16string)> callback);
