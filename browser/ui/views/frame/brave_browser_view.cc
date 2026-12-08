@@ -28,7 +28,6 @@
 #include "brave/browser/ui/page_info/features.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
@@ -1034,7 +1033,8 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
     return false;
   }
   if (pin_split_tabs_ &&
-      std::ranges::contains(*pin_split_tabs_, target.GetHandle())) {
+      std::ranges::find(*pin_split_tabs_, target.GetHandle()) !=
+          pin_split_tabs_->end()) {
     HideSplitView();
     return true;
   }
@@ -1065,6 +1065,7 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
       model->GetIndexOfTab(&target) < model->GetIndexOfTab(active);
   const bool restore_focus =
       multi_contents_view_->GetActiveContentsView()->HasFocus();
+  // MultiContentsView::CloseSplitView leaves the active page in pane 0.
   if (target_is_left) {
     // The active page has one native view. Detach it from the first pane
     // before putting it on the right.
@@ -1142,6 +1143,7 @@ bool BraveBrowserView::ReversePinSplit() {
     return false;
   }
   multi_contents_view_->SwapContentsInSplitView();
+  // Swapping updates the active index. Refresh the pane border and overlays.
   multi_contents_view_->SetActiveIndex(multi_contents_view_->GetActiveIndex());
   multi_contents_view_->InvalidateLayout();
   UpdatePinSplitToolbarButton();
@@ -1151,6 +1153,18 @@ bool BraveBrowserView::ReversePinSplit() {
 std::optional<int> BraveBrowserView::GetPinSplitActiveIndex() const {
   return pin_split_tabs_ ? std::optional(multi_contents_view_->GetActiveIndex())
                          : std::nullopt;
+}
+
+tabs::TabInterface* BraveBrowserView::GetPinSplitPartner(
+    tabs::TabInterface* tab) const {
+  if (!pin_split_tabs_) {
+    return nullptr;
+  }
+  const auto& [first, second] = *pin_split_tabs_;
+  if (first == tab->GetHandle()) {
+    return second.Get();
+  }
+  return second == tab->GetHandle() ? first.Get() : nullptr;
 }
 
 void BraveBrowserView::ClosePinSplit() {
@@ -1179,6 +1193,16 @@ void SeparatePinSplitViews(BrowserWindowInterface* browser) {
 }
 
 }  // namespace brave
+
+namespace sidebar {
+
+tabs::TabInterface* GetMixedSplitPartner(BrowserWindowInterface* browser,
+                                         tabs::TabInterface* tab) {
+  auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
+  return view ? view->GetPinSplitPartner(tab) : nullptr;
+}
+
+}  // namespace sidebar
 
 void BraveBrowserView::UpdatePinSplitToolbarButton() {
   if (auto* toolbar_view = toolbar()) {

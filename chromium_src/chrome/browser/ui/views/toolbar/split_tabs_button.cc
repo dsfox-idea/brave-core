@@ -40,12 +40,26 @@ SplitTabsToolbarButton::~SplitTabsToolbarButton() {
 }
 
 int SplitTabsToolbarButton::GetIconSize() const {
+  // Keep the glyph at 16 DIP in every state of the Split View control.
   return 16;
 }
 
-bool SplitTabsToolbarButton::IsActiveTabInSplit() {
-  return brave::GetPinSplitActiveIndex(browser_).has_value() ||
-         SplitTabsToolbarButton_ChromiumImpl::IsActiveTabInSplit();
+void SplitTabsToolbarButton::UpdateIcon() {
+  if (!brave::GetPinSplitActiveIndex(browser_)) {
+    SplitTabsToolbarButton_ChromiumImpl::UpdateIcon();
+    return;
+  }
+  const auto& icons = GetVectorIcons();
+  if (!icons || !GetColorProvider()) {
+    return;
+  }
+  const auto& icon = ui::TouchUiController::Get()->touch_ui()
+                         ? icons->touch_icon
+                         : icons->icon;
+  const SkColor color =
+      GetColorProvider()->GetColor(kColorToolbarActionItemEngaged);
+  UpdateIconsWithColors(icon, color, color, color,
+                        GetForegroundColor(ButtonState::STATE_DISABLED));
 }
 
 void SplitTabsToolbarButton::UpdateButtonVisibility() {

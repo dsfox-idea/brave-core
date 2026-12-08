@@ -112,6 +112,7 @@ class BraveBrowserView : public BrowserView,
   bool ResizePinSplit(double ratio);
   bool ReversePinSplit();
   std::optional<int> GetPinSplitActiveIndex() const;
+  tabs::TabInterface* GetPinSplitPartner(tabs::TabInterface* tab) const;
   void ClosePinSplit();
 
   // We use rounded corners even rounded corners setting is disabled.

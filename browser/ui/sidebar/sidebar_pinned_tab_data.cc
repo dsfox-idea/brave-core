@@ -276,6 +276,13 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
         break;
       }
     }
+    if (next_index < 0) {
+      if (auto* partner = GetMixedSplitPartner(browser.get(), active);
+          partner && partner->GetBrowserWindowInterface() == browser.get() &&
+          can_activate(partner)) {
+        next_index = model->GetIndexOfTab(partner);
+      }
+    }
     for (int offset = 1; next_index < 0 && offset < count; ++offset) {
       const int index = (active_index + offset) % count;
       if (can_activate(model->GetTabAtIndex(index))) {

@@ -186,6 +186,9 @@
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
 #include "ui/views/controls/image_view.h"
 #include "ui/views/controls/label.h"
+#include "ui/views/controls/menu/menu_controller.h"
+#include "ui/views/controls/menu/menu_item_view.h"
+#include "ui/views/controls/menu/submenu_view.h"
 #include "ui/views/test/views_test_utils.h"
 #include "ui/views/background.h"
 #include "ui/views/bubble/bubble_anchor.h"
@@ -2966,6 +2969,32 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
               right_pane->bounds().CenterPoint().x());
   }
 
+  views::LabelButton* GetSplitToolbarButton() {
+    return views::AsViewClass<views::LabelButton>(
+        browser_view()->toolbar()->GetViewByElementId(
+            kToolbarSplitTabsToolbarButtonElementId));
+  }
+
+  void SelectSplitToolbarMenuItem(views::LabelButton* button, size_t index) {
+    ASSERT_TRUE(button->GetVisible());
+    ASSERT_TRUE(button->OnKeyPressed(
+        ui::KeyEvent(ui::EventType::kKeyPressed, ui::VKEY_SPACE, ui::EF_NONE)));
+    auto* widget = button->GetWidget();
+    auto* menu = views::MenuController::GetForOwnerWidget(widget);
+    ASSERT_TRUE(menu);
+    auto* selected_item = menu->GetSelectedMenuItem();
+    ASSERT_TRUE(selected_item);
+    auto* submenu = selected_item->GetRootMenuItem()->GetSubmenu();
+    ASSERT_EQ(2u, submenu->GetMenuItems().size());
+    menu->SelectItemAndOpenSubmenu(submenu->GetMenuItemAt(index));
+    ui::KeyEvent accept(ui::EventType::kKeyPressed, ui::VKEY_RETURN,
+                        ui::EF_NONE);
+    menu->OnWillDispatchKeyEvent(&accept);
+    ASSERT_TRUE(base::test::RunUntil(
+        [&] { return !views::MenuController::GetForOwnerWidget(widget); }));
+    RunLayout();
+  }
+
   void ExpectRegularTabSplit(bool click_left_tab) {
     const int first = tab_model()->IndexOfFirstNonPinnedTab();
     ASSERT_TRUE(tab_model()->ContainsIndex(first));
@@ -2988,16 +3017,29 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     OptionClick(strip->tab_at(click_left_tab ? first : last));
     EXPECT_EQ(last + 1, tab_model()->count());
     ExpectSplitOrder(left, right);
+    auto* split_button = GetSplitToolbarButton();
+    ASSERT_TRUE(split_button);
+    EXPECT_TRUE(split_button->GetVisible());
+    EXPECT_EQ(gfx::Size(16, 16),
+              split_button->GetImage(views::Button::STATE_NORMAL).size());
   }
 
-  void ExpectClosingSplitPinDiscardsOnlyIt(bool close_from_mini_toolbar) {
+  void ExpectClosingSplitPinDiscardsOnlyIt(bool close_from_mini_toolbar,
+                                           bool pinned_partner) {
     SetShowPinnedTabs(true);
     const int hosted_count = HostedBySidebar();
-    ASSERT_GE(hosted_count, 2);
+    ASSERT_GE(hosted_count, pinned_partner ? 2 : 1);
     ASSERT_TRUE(embedded_test_server()->Start());
 
-    const int target_index = close_from_mini_toolbar ? 0 : 1;
-    const int partner_index = 1 - target_index;
+    const int target_index = close_from_mini_toolbar || !pinned_partner ? 0 : 1;
+    int partner_index = 1 - target_index;
+    if (!pinned_partner) {
+      const int first_regular_index = tab_model()->IndexOfFirstNonPinnedTab();
+      ASSERT_TRUE(tab_model()->ContainsIndex(first_regular_index));
+      chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+      partner_index = tab_model()->count() - 1;
+      ASSERT_GT(partner_index, first_regular_index);
+    }
     const auto target = tab_model()->GetTabAtIndex(target_index)->GetHandle();
     const auto partner = tab_model()->GetTabAtIndex(partner_index)->GetHandle();
     auto* target_contents = target.Get()->GetContents();
@@ -3007,7 +3049,9 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     ASSERT_TRUE(content::NavigateToURL(target_contents, target_home));
     ASSERT_TRUE(content::NavigateToURL(partner_contents, partner_home));
     SetPinnedTabHomeURL(target_contents, target_home);
-    SetPinnedTabHomeURL(partner_contents, partner_home);
+    if (pinned_partner) {
+      SetPinnedTabHomeURL(partner_contents, partner_home);
+    }
     ASSERT_TRUE(content::ExecJs(partner_contents, "window.partnerState = 42"));
 
     const int active_index =
@@ -3017,11 +3061,20 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     tab_model()->ActivateTabAt(active_index);
     RunLayout();
     const int tab_count = tab_model()->count();
-    OptionClick(EntryAt(clicked_index));
-    ASSERT_TRUE(target.Get()->GetSplit().has_value());
+    if (pinned_partner || close_from_mini_toolbar) {
+      OptionClick(EntryAt(clicked_index));
+    } else {
+      auto* strip = browser_view()->horizontal_tab_strip_for_testing();
+      OptionClick(strip->tab_at(clicked_index));
+    }
+    ASSERT_EQ(pinned_partner, target.Get()->GetSplit().has_value());
     ASSERT_EQ(target.Get()->GetSplit(), partner.Get()->GetSplit());
-    ExpectSplitOrder(tab_model()->GetWebContentsAt(0),
-                     tab_model()->GetWebContentsAt(1));
+    if (pinned_partner) {
+      ExpectSplitOrder(tab_model()->GetWebContentsAt(0),
+                       tab_model()->GetWebContentsAt(1));
+    } else {
+      ExpectSplitOrder(target_contents, partner_contents);
+    }
 
     if (close_from_mini_toolbar) {
       ASSERT_EQ(partner.Get(), tab_model()->GetActiveTab());
@@ -3052,7 +3105,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     EXPECT_EQ(tab_count, tab_model()->count());
     EXPECT_EQ(hosted_count, HostedBySidebar());
     EXPECT_TRUE(target.Get()->IsPinned());
-    EXPECT_TRUE(partner.Get()->IsPinned());
+    EXPECT_EQ(pinned_partner, partner.Get()->IsPinned());
     EXPECT_FALSE(target.Get()->GetSplit().has_value());
     EXPECT_FALSE(partner.Get()->GetSplit().has_value());
     EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
@@ -4994,10 +5047,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kPinSplitTabButton,
                                                   false);
   SetShowPinnedTabs(true);
-  auto* split_button =
-      views::AsViewClass<views::LabelButton>(
-          browser_view()->toolbar()->GetViewByElementId(
-              kToolbarSplitTabsToolbarButtonElementId));
+  auto* split_button = GetSplitToolbarButton();
   ASSERT_TRUE(split_button);
   EXPECT_FALSE(split_button->GetVisible());
 
@@ -5059,13 +5109,77 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickMixedSplitCanSwapAndSeparateFromToolbar) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kPinSplitTabButton,
+                                                  false);
+  SetShowPinnedTabs(true);
+  ASSERT_GT(HostedBySidebar(), 0);
+  const int regular_index = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_TRUE(tab_model()->ContainsIndex(regular_index));
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  const int tab_count = tab_model()->count();
+  const int unrelated_index = tab_count - 1;
+
+  tab_model()->ActivateTabAt(regular_index);
+  auto* pin = tab_model()->GetWebContentsAt(0);
+  auto* regular = tab_model()->GetActiveWebContents();
+  auto* unrelated = tab_model()->GetWebContentsAt(unrelated_index);
+  auto* split_button = GetSplitToolbarButton();
+  ASSERT_TRUE(split_button);
+  OptionClick(EntryAt(0));
+  ExpectSplitOrder(pin, regular);
+
+  auto* split_view = GetBraveMultiContentsView();
+  auto* left_pane = split_view->GetContentsContainerViewFor(pin);
+  ASSERT_TRUE(left_pane);
+  const int initial_left_width = left_pane->width();
+  split_view->OnResize(40, /*done_resizing=*/true);
+  RunLayout();
+  EXPECT_GT(left_pane->width(), initial_left_width);
+  EXPECT_LT(left_pane->width(), split_view->width());
+
+  SelectSplitToolbarMenuItem(split_button, /*index=*/0);  // Swap views.
+  ExpectSplitOrder(regular, pin);
+  EXPECT_EQ(regular, tab_model()->GetActiveWebContents());
+
+  SelectSplitToolbarMenuItem(split_button, /*index=*/1);  // Separate views.
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+  EXPECT_FALSE(split_button->GetVisible());
+  ASSERT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(pin, tab_model()->GetWebContentsAt(0));
+  EXPECT_EQ(regular, tab_model()->GetActiveWebContents());
+
+  OptionClick(EntryAt(0));
+  ExpectSplitOrder(pin, regular);
+  tab_model()->ActivateTabAt(unrelated_index);
+  RunLayout();
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+  EXPECT_FALSE(split_button->GetVisible());
+  EXPECT_EQ(unrelated, tab_model()->GetActiveWebContents());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        CloseSplitPinFromMiniToolbarDiscardsOnlyThatPin) {
-  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/true);
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/true,
+                                      /*pinned_partner=*/true);
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        CloseActiveSplitPinDiscardsOnlyThatPin) {
-  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false);
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false,
+                                      /*pinned_partner=*/true);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       CloseMixedSplitPinFromMiniToolbarKeepsRegularPartner) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/true,
+                                      /*pinned_partner=*/false);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       CloseActiveMixedSplitPinKeepsRegularPartner) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false,
+                                      /*pinned_partner=*/false);
 }
 
 // Brave's own sidebar buttons take no part in this: an entry dragged out of

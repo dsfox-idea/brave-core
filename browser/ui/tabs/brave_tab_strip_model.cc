@@ -173,11 +173,13 @@ void BraveTabStripModel::SplitWithActiveTab(int target_index) {
   // A saved group deletion confirmation can outlive either tab or the window.
   auto create_split = base::BindOnce(
       [](base::WeakPtr<BrowserWindowInterface> browser,
-         tabs::TabHandle active_handle, tabs::TabHandle clicked_handle) {
+         tabs::TabHandle active_handle, tabs::TabHandle clicked_handle,
+         const std::vector<tab_groups::TabGroupId>& approved_groups) {
         if (!browser) {
           return;
         }
-        auto* model = browser->GetTabStripModel();
+        auto* model =
+            static_cast<BraveTabStripModel*>(browser->GetTabStripModel());
         auto* active = active_handle.Get();
         auto* clicked = clicked_handle.Get();
         if (model->closing_all() || model->GetActiveTab() != active ||
@@ -187,20 +189,31 @@ void BraveTabStripModel::SplitWithActiveTab(int target_index) {
           return;
         }
 
+        if (active->GetGroup() != clicked->GetGroup()) {
+          auto groups_to_close =
+              model->GetGroupsDestroyedFromRemovingTabs({clicked});
+          // A tab can move into a different group while confirmation is open.
+          if (!std::ranges::all_of(groups_to_close, [&](const auto& group) {
+                return std::ranges::find(approved_groups, group) !=
+                       approved_groups.end();
+              })) {
+            return;
+          }
+          model->MarkTabGroupsForClosing(std::move(groups_to_close));
+        }
         sidebar::ReopenDiscardedSidebarPin(clicked);
         clicked->LoadIfNeeded();
         // AddToNewSplit uses the active tab as its pivot and sorts the pair by
         // model index for pane order.
-        model->AddToNewSplit(
-            {model->GetIndexOfTab(clicked)},
-            split_tabs::SplitTabVisualData(
-                split_tabs::SplitTabLayout::kSideBySide),
-            split_tabs::SplitTabCreatedSource::kKeyboardShortcut);
+        model->AddToNewSplit({model->GetIndexOfTab(clicked)},
+                             split_tabs::SplitTabVisualData(
+                                 split_tabs::SplitTabLayout::kSideBySide),
+                             split_tabs::SplitTabCreatedSource::kOptionClick);
       },
-      browser->GetWeakPtr(), active->GetHandle(), clicked->GetHandle());
+      browser->GetWeakPtr(), active->GetHandle(), clicked->GetHandle(),
+      groups_to_delete);
 
   if (!groups_to_delete.empty()) {
-    MarkTabGroupsForClosing(groups_to_delete);
     delegate()->OnRemovingAllTabsFromGroups(groups_to_delete,
                                             std::move(create_split));
     return;

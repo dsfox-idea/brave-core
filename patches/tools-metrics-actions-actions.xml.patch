@@ -1,0 +1,20 @@
+diff --git a/tools/metrics/actions/actions.xml b/tools/metrics/actions/actions.xml
+index 75fff65d3da77dc4e961b3e606cae5fa569fe888..791bc11ff54c45ac8528a84ae5e2fd95c7ad946b 100644
+--- a/tools/metrics/actions/actions.xml
++++ b/tools/metrics/actions/actions.xml
+@@ -37991,6 +37991,14 @@
+   </description>
+ </action>
+-
++
++<action name="SplitViewCreated_OptionClick">
++  <owner>support@growser.org</owner>
++  <description>
++    Recorded when the user creates a Split View by clicking a tab while
++    holding Alt (Option on macOS).
++  </description>
++</action>
++
+ <action name="SplitViewCreated_TabContextMenu">
+   <owner>agale@chromium.org</owner>
+   <owner>top-chrome-desktop-ui@google.com</owner>

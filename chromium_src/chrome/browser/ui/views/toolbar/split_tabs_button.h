@@ -42,11 +42,11 @@ class SplitTabsToolbarButton : public SplitTabsToolbarButton_ChromiumImpl,
   explicit SplitTabsToolbarButton(BrowserWindowInterface* browser);
   ~SplitTabsToolbarButton() override;
 
+  void UpdateIcon() override;
   void UpdateButtonVisibility() override;
 
  private:
   int GetIconSize() const override;
-  bool IsActiveTabInSplit() override;
   void ButtonPressed(const ui::Event& event) override;
   void ExecuteCommand(int command_id, int event_flags) override;
 
