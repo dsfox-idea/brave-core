@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
-index 34162965240381385a1dd90225c9765e28fdadc9..ccf35e948cbee3da51e454bf1f21a74e5da4046d 100644
+index 34162965240381385a1dd90225c9765e28fdadc9..2c74b22f19b811610d6998d1e573bedc8093301b 100644
 --- a/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 +++ b/chrome/browser/resource_coordinator/tab_lifecycle_unit.cc
 @@ -272,6 +272,8 @@ void TabLifecycleUnitSource::TabLifecycleUnit::FinishDiscard(
@@ -11,3 +11,13 @@ index 34162965240381385a1dd90225c9765e28fdadc9..ccf35e948cbee3da51e454bf1f21a74e
    // TODO(fdoray): Consider setting |initially_hidden| to true when the tab is
    // OCCLUDED. Will require checking that the tab reload correctly when it
    // becomes VISIBLE.
+@@ -439,6 +441,9 @@ void TabLifecycleUnitSource::TabLifecycleUnit::RecomputeLifecycleUnitState() {
+   performance_manager::PageLiveStateDecorator::SetIsDiscarded(web_contents(),
+                                                               is_discarded_);
+   if (is_discarded_) {
++    if (GetState() != mojom::LifecycleUnitState::DISCARDED) {
++      RestoreDiscardedTabFavicon(web_contents());
++    }
+     SetState(mojom::LifecycleUnitState::DISCARDED);
+   } else if (page_lifecycle_state_ ==
+              performance_manager::mojom::LifecycleState::kFrozen) {

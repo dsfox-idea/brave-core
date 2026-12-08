@@ -56,6 +56,7 @@
 #include "components/tabs/public/tab_interface.h"
 #include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
+#include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "net/base/url_util.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "skia/ext/image_operations.h"
@@ -558,29 +559,47 @@ void SidebarPinnedTabsView::OnLocalFavicon(
     return;
   }
 
-  // Growser-gh61: our backend's faviconV2 proxy, never Google directly - the
-  // request names the pinned site. No proxy built in means no request.
-  const GURL url = brave::GetProxiedFaviconURL(
-      GURL(base::StrCat({url::kHttpsScheme, url::kStandardSchemeSeparator,
-                         domain, "/"})));
+  FetchGoogleFavicon(domain, domain, /*allow_parent_domain=*/true);
+}
+
+void SidebarPinnedTabsView::FetchGoogleFavicon(std::string pin_host,
+                                              const std::string& lookup_host,
+                                              bool allow_parent_domain) {
   auto* service = ImageFetcherServiceFactory::GetForKey(
       browser_->GetProfile()->GetProfileKey());
   if (!service || !url.is_valid()) {
     return;
   }
+  const GURL url = net::AppendQueryParameter(
+      net::AppendQueryParameter(GURL("https://www.google.com/s2/favicons"),
+                                "domain", lookup_host),
+      "sz", "32");
   service->GetImageFetcher(image_fetcher::ImageFetcherConfig::kDiskCacheOnly)
       ->FetchImage(
           url,
           base::BindOnce(&SidebarPinnedTabsView::OnFetchedFavicon,
-                         weak_factory_.GetWeakPtr(), std::move(domain)),
+                         weak_factory_.GetWeakPtr(), std::move(pin_host),
+                         allow_parent_domain),
           image_fetcher::ImageFetcherParams(kPinnedFaviconTrafficAnnotation,
                                             "SidebarFavicon"));
 }
 
 void SidebarPinnedTabsView::OnFetchedFavicon(
     std::string domain,
+    bool allow_parent_domain,
     const gfx::Image& image,
     const image_fetcher::RequestMetadata& metadata) {
+  if (image.IsEmpty() && allow_parent_domain && IsDrawn() &&
+      !IsWindowClosing()) {
+    const auto parent_domain =
+        net::registry_controlled_domains::GetDomainAndRegistry(
+            domain, net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
+    if (!parent_domain.empty() && parent_domain != domain) {
+      FetchGoogleFavicon(std::move(domain), parent_domain,
+                         /*allow_parent_domain=*/false);
+      return;
+    }
+  }
   ApplyFallbackFavicon(domain, image);
 }
 
