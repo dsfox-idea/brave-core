@@ -287,6 +287,7 @@ void SharedPinnedTabService::Shutdown() {
 
   profile_ = nullptr;
   browsers_.clear();
+  unsynchronized_browsers_.clear();  // Growser-gh77
   last_active_browser_ = nullptr;
   closing_browsers_.clear();
   pinned_tab_data_.clear();
@@ -309,6 +310,7 @@ void SharedPinnedTabService::OnBrowserCreated(BrowserWindowInterface* browser) {
 
   browser->GetTabStripModel()->AddObserver(this);
   browsers_.insert(browser);
+  unsynchronized_browsers_.insert(browser);  // Growser-gh77
 }
 
 void SharedPinnedTabService::OnBrowserActivated(
@@ -334,7 +336,10 @@ void SharedPinnedTabService::OnBrowserActivated(
   DVLOG(2) << __FUNCTION__ << " " << model->count();
   DCHECK_LT(0, model->count()) << "We're assuming that browser has tabs";
 
-  SynchronizeNewBrowser(browser);
+  // Growser-gh77
+  if (unsynchronized_browsers_.erase(browser)) {
+    SynchronizeNewBrowser(browser);
+  }
 
   if (last_active_browser_ != browser) {
     last_active_browser_ = browser;
@@ -353,6 +358,7 @@ bool SharedPinnedTabService::BrowserClosing(TabStripModel* tab_strip_model) {
 
   browsers_.erase(browser);
   closing_browsers_.insert(browser);
+  unsynchronized_browsers_.erase(browser);  // Growser-gh77
   if (last_active_browser_ == browser) {
     last_active_browser_ = nullptr;
   }
@@ -400,6 +406,7 @@ bool SharedPinnedTabService::BrowserClosing(TabStripModel* tab_strip_model) {
 void SharedPinnedTabService::OnBrowserClosed(BrowserWindowInterface* browser) {
   DVLOG(2) << __FUNCTION__;
   closing_browsers_.erase(browser);
+  unsynchronized_browsers_.erase(browser);  // Growser-gh77
 
   // On Mac, even after the last browser is closed, the app could be still alive
   // on background. We should clean up the data in this case.

@@ -139,6 +139,11 @@ class SharedPinnedTabService : public KeyedService,
   raw_ptr<Profile> profile_;
 
   base::flat_set<raw_ptr<BrowserWindowInterface>> browsers_;
+  // Growser-gh77: windows that have not been synchronized yet. A window is
+  // synchronized once, on its first activation; after that the tab strip
+  // observers keep it in step. Synchronizing on every activation re-added
+  // pins whose unpin was still a posted task.
+  base::flat_set<raw_ptr<BrowserWindowInterface>> unsynchronized_browsers_;
   raw_ptr<BrowserWindowInterface> last_active_browser_ = nullptr;
 
   base::flat_set<raw_ptr<BrowserWindowInterface>> closing_browsers_;
