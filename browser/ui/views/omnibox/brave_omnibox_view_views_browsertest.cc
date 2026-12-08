@@ -42,9 +42,12 @@
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
 #include "ui/base/clipboard/test/clipboard_test_util.h"
 #include "ui/base/clipboard/test/test_clipboard.h"  // Growser-156
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/skia_util.h"
 #include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/focus/focus_manager.h"
+#include "ui/views/view_test_api.h"
 #include "url/gurl.h"
 
 namespace {
@@ -163,17 +166,35 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   auto* contents = browser()->GetTabStripModel()->GetActiveWebContents();
   view->GetFocusManager()->ClearFocus();
 
-  content::TitleWatcher watcher(contents, u"Updated page title");
-  ASSERT_TRUE(
-      content::ExecJs(contents, "document.title = 'Updated page title'"));
-  EXPECT_EQ(u"Updated page title", watcher.WaitAndGetTitle());
+  views::ViewTestApi view_test(view);
+  view_test.ClearNeedsPaint();
+  contents->UpdateTitleForEntry(
+      contents->GetController().GetLastCommittedEntry(),
+      u"(3) Updated page title");
+  EXPECT_TRUE(view_test.needs_paint());
 
   const auto resting = view->GetRestingAddress(/*hovered=*/false);
   ASSERT_TRUE(resting);
   EXPECT_EQ(
       base::UTF8ToUTF16(url.host()) + u":" + base::UTF8ToUTF16(url.port()),
       resting->host);
-  EXPECT_EQ(u"Updated page title", resting->title);
+  EXPECT_EQ(u"(3) Updated page title", resting->title);
+  const auto native_alignment = view->GetHorizontalAlignment();
+  const auto native_size = view->size();
+  for (const auto alignment : {gfx::ALIGN_LEFT, gfx::ALIGN_RIGHT}) {
+    view->SetHorizontalAlignment(alignment);
+    gfx::Canvas with_title(native_size, 1.0f, /*is_opaque=*/false);
+    gfx::Canvas host_only(native_size, 1.0f, /*is_opaque=*/false);
+    EXPECT_TRUE(view->PaintRestingAddress(&with_title, *resting));
+    EXPECT_TRUE(view->PaintRestingAddress(&host_only, {resting->host, {}}));
+    EXPECT_FALSE(
+        gfx::BitmapsAreEqual(with_title.GetBitmap(), host_only.GetBitmap()));
+  }
+  view->SetHorizontalAlignment(native_alignment);
+  view->SetSize(gfx::Size(1, native_size.height()));
+  gfx::Canvas narrow(view->size(), 1.0f, /*is_opaque=*/false);
+  EXPECT_FALSE(view->PaintRestingAddress(&narrow, *resting));
+  view->SetSize(native_size);
   const auto native_text = view->GetText();
   EXPECT_FALSE(native_text.contains(resting->title));
 
@@ -186,7 +207,7 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
 
   view->GetFocusManager()->ClearFocus();
   ASSERT_TRUE(view->GetRestingAddress(/*hovered=*/false));
-  EXPECT_EQ(u"Updated page title",
+  EXPECT_EQ(u"(3) Updated page title",
             view->GetRestingAddress(/*hovered=*/false)->title);
 
   content::TitleWatcher single_word(contents, u"Inbox");
@@ -201,7 +222,10 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
       u"Sign in to accounts.example.com",
       u"Open https://example for details",
       u"/ Account sign-in",
+      u"Secure / account login",
       u"Open accounts\u3002example\u3002com",
+      u"Open accounts\u2024example\uFE52com",
+      u"Check account \u2215 login",
       u"Check account \u202Edetails",
   };
   for (const auto title : kAddressLikeTitles) {

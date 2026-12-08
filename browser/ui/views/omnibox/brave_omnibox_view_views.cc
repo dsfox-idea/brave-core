@@ -6,6 +6,7 @@
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
 #include <algorithm>
+#include <memory>
 #include <optional>
 #include <string_view>
 #include <utility>
@@ -13,6 +14,8 @@
 #include "base/functional/callback.h"
 #include "base/i18n/break_iterator.h"
 #include "base/i18n/rtl.h"
+#include "base/no_destructor.h"
+#include "base/numerics/safe_conversions.h"
 #include "base/strings/string_util.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
@@ -37,12 +40,13 @@
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
 #include "third_party/icu/source/common/unicode/uchar.h"
+#include "third_party/icu/source/common/unicode/unistr.h"
+#include "third_party/icu/source/i18n/unicode/uspoof.h"
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
-#include "ui/gfx/font_list.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
 #include "ui/gfx/text_elider.h"
@@ -66,24 +70,52 @@ bool HasMultipleWords(std::u16string_view text) {
 }
 
 bool CanShowPageTitle(std::u16string_view title) {
-  // Keep URL-like text and explicit direction controls out of the address
-  // field. A period between words or at the end of a sentence is fine.
-  if (title.empty() || u_ispunct(title.front()) || title.contains(u"://") ||
-      std::ranges::any_of(title, [](char16_t ch) {
+  if (!HasMultipleWords(title) || std::ranges::any_of(title, [](char16_t ch) {
         return u_hasBinaryProperty(ch, UCHAR_BIDI_CONTROL);
       })) {
     return false;
   }
-  constexpr std::u16string_view kDomainSeparators = u".\u3002\uFF0E\uFF61";
-  for (size_t dot = title.find_first_of(kDomainSeparators);
+
+  // Compare visually equivalent text so look-alike punctuation cannot make a
+  // title resemble a domain or URL path. Keep the original text for painting.
+  static const base::NoDestructor<
+      std::unique_ptr<USpoofChecker, decltype(&uspoof_close)>>
+      checker([] {
+        UErrorCode status = U_ZERO_ERROR;
+        return std::unique_ptr<USpoofChecker, decltype(&uspoof_close)>(
+            uspoof_open(&status), &uspoof_close);
+      }());
+  if (!*checker) {
+    return false;
+  }
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString skeleton;
+  uspoof_getSkeletonUnicodeString(
+      checker->get(), 0,
+      icu::UnicodeString(false, title.data(),
+                         base::checked_cast<int32_t>(title.size())),
+      skeleton, &status);
+  if (U_FAILURE(status) || skeleton.isEmpty()) {
+    return false;
+  }
+  const std::u16string_view comparable(skeleton.getBuffer(), skeleton.length());
+  constexpr std::u16string_view kPathSeparators = u"/\\\u2044\u2215";
+  constexpr std::u16string_view kDomainSeparators =
+      u".\u2024\u2E31\u3002\uFE52\uFF0E\uFF61";
+  if (comparable.find_first_of(kPathSeparators) != std::u16string_view::npos ||
+      kDomainSeparators.contains(comparable.front())) {
+    return false;
+  }
+  // A period next to a space or ending a sentence remains ordinary prose.
+  for (size_t dot = comparable.find_first_of(kDomainSeparators);
        dot != std::u16string_view::npos;
-       dot = title.find_first_of(kDomainSeparators, dot + 1)) {
-    if (dot > 0 && dot + 1 < title.size() && title[dot - 1] != u' ' &&
-        title[dot + 1] != u' ') {
+       dot = comparable.find_first_of(kDomainSeparators, dot + 1)) {
+    if (dot > 0 && dot + 1 < comparable.size() && comparable[dot - 1] != u' ' &&
+        comparable[dot + 1] != u' ') {
       return false;
     }
   }
-  return HasMultipleWords(title);
+  return true;
 }
 
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
@@ -122,9 +154,12 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
   auto* model = location_bar_->GetLocationBarModel();
   auto* contents = location_bar_->GetWebContents();
   if (!model || !contents || !model->ShouldDisplayURL() ||
-      model->ShouldPreventElision() ||
-      model->GetSecurityLevel() == security_state::DANGEROUS ||
-      model->GetSecurityLevel() == security_state::WARNING) {
+      model->ShouldPreventElision()) {
+    return std::nullopt;
+  }
+  const auto security_level = model->GetSecurityLevel();
+  if (security_level == security_state::DANGEROUS ||
+      security_level == security_state::WARNING) {
     return std::nullopt;
   }
 
@@ -166,7 +201,8 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
   const bool bare_site =
       url.path() == "/" && !url.has_query() && !url.has_ref();
   const auto* entry = contents->GetController().GetLastCommittedEntry();
-  if (contents->IsLoading() || bare_site || !entry) {
+  if (security_level != security_state::SECURE || contents->IsLoading() ||
+      bare_site || !entry) {
     return RestingAddress{std::move(host), {}};
   }
 
@@ -181,11 +217,13 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 
 void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
   const auto address = GetRestingAddress(IsMouseHovered());
-  if (!address) {
+  if (!address || !PaintRestingAddress(canvas, *address)) {
     OmniboxViewViews::OnPaint(canvas);
-    return;
   }
+}
 
+bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
+                                                const RestingAddress& address) {
   const auto* native_text = GetRenderText();
   auto bounds = native_text->display_rect();
   const auto& font = GetFontList();
@@ -194,12 +232,11 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
   host_text->SetFontList(font);
   host_text->SetCursorEnabled(false);
   host_text->SetDirectionalityMode(gfx::DIRECTIONALITY_AS_URL);
-  host_text->SetText(address->host);
+  host_text->SetText(address.host);
   const int host_width = host_text->GetStringSize().width();
   if (host_width > bounds.width()) {
     // Let the native URL field handle narrow widths and URL elision.
-    OmniboxViewViews::OnPaint(canvas);
-    return;
+    return false;
   }
 
   // Replace only the resting paint. Editing, cursor and selection painting
@@ -211,18 +248,18 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
   host_text->SetDisplayRect(bounds);
   host_text->Draw(canvas);
 
-  // Keep the title visually distinct from both the trusted host and the
-  // native URL path, with its own bounds and an italic font.
+  // Render the title in separate bounds with extra space around the slash.
+  // The host and title use the native omnibox font.
   const auto* colors = GetColorProvider();
-  if (!colors || address->title.empty()) {
-    return;
+  if (!colors || address.title.empty()) {
+    return true;
   }
-  constexpr std::u16string_view kTitleSeparator = u" / ";
+  constexpr std::u16string_view kTitleSeparator = u"  /  ";
   const auto title_color = colors->GetColor(kColorOmniboxTextDimmed);
   const int separator_width = gfx::GetStringWidth(kTitleSeparator, font);
   if (color == title_color || bounds.width() - host_width - separator_width <
                                   gfx::GetStringWidth(u"\u2026", font)) {
-    return;
+    return true;
   }
 
   const bool right_aligned = alignment == gfx::ALIGN_RIGHT;
@@ -237,10 +274,10 @@ void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
   const int fixed_width = host_width + separator_width;
   bounds.Inset(right_aligned ? gfx::Insets::TLBR(0, 0, 0, fixed_width)
                              : gfx::Insets::TLBR(0, fixed_width, 0, 0));
-  canvas->DrawStringRectWithFlags(
-      address->title, font.DeriveWithStyle(gfx::Font::ITALIC), title_color,
-      bounds, right_aligned ? gfx::Canvas::TEXT_ALIGN_RIGHT
-                            : gfx::Canvas::TEXT_ALIGN_LEFT);
+  canvas->DrawStringRectWithFlags(address.title, font, title_color, bounds,
+                                  right_aligned ? gfx::Canvas::TEXT_ALIGN_RIGHT
+                                                : gfx::Canvas::TEXT_ALIGN_LEFT);
+  return true;
 }
 
 void BraveOmniboxViewViews::OnMouseEntered(const ui::MouseEvent& event) {

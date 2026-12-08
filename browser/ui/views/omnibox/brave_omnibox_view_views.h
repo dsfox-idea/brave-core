@@ -71,6 +71,7 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
     std::u16string title;
   };
   std::optional<RestingAddress> GetRestingAddress(bool hovered) const;
+  bool PaintRestingAddress(gfx::Canvas* canvas, const RestingAddress& address);
 
   const raw_ptr<LocationBarView> location_bar_;  // Growser-gh78
 
