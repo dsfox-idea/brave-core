@@ -14,8 +14,12 @@
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/test/shared_pinned_tab_service_browsertest.h"
+#include "brave/components/sidebar/browser/pref_names.h"
+#include "build/build_config.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -32,9 +36,11 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "net/dns/mock_host_resolver.h"
+#include "ui/base/accelerators/accelerator.h"
 
 SharedPinnedTabServiceBrowserTest::SharedPinnedTabServiceBrowserTest()
     : feature_list_(tabs::kBraveSharedPinnedTabs) {}
@@ -552,6 +558,8 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, BringAllTabs) {
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CloseTabShortCutShouldBeDisabled) {
   auto* browser = CreateNewBrowser();
+  browser->GetProfile()->GetPrefs()->SetBoolean(sidebar::kSidebarShowPinnedTabs,
+                                                false);
   chrome::NewTab(browser, NewTabTypes::kNewTabCommand);
 
   EXPECT_EQ(browser->tab_strip_model()->count(), 2);
@@ -577,3 +585,57 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   EXPECT_EQ(browser->tab_strip_model()->count(), 1);
 }
 #endif  // !BUILDFLAG(IS_MAC)
+
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       CloseShortcutProtectsSelectedTabStripPin) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      sidebar::kSidebarShowPinnedTabs, true);
+  auto* model = browser()->GetTabStripModel();
+  chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  ASSERT_TRUE(content::NavigateToURL(model->GetActiveWebContents(),
+                                     https_server()->GetURL("/sidebar-pin")));
+  const int sidebar_index = model->SetTabPinned(model->active_index(), true);
+  const auto sidebar_pin = model->GetActiveTab()->GetHandle();
+  chrome::NewTab(browser(), NewTabTypes::kNewTabCommand);
+  const int strip_index = model->SetTabPinned(model->active_index(), true);
+  const auto strip_pin = model->GetActiveTab()->GetHandle();
+  ASSERT_EQ(sidebar_index + 1, strip_index);
+
+  model->ExtendSelectionTo(sidebar_index);
+  ASSERT_EQ(sidebar_index, model->active_index());
+  ASSERT_TRUE(model->selection_model().IsSelected(strip_pin.Get()));
+
+  // Model a sidebar with room for the first pin but not the next one.
+  auto* controller = sidebar::SidebarController::From(browser());
+  ASSERT_TRUE(controller);
+  controller->SetPinnedTabCountHostedBySidebar(strip_index);
+  EXPECT_FALSE(
+      sidebar::CanCloseSidebarPinWithShortcut(browser(), sidebar_pin.Get()));
+
+#if !BUILDFLAG(IS_MAC)
+  auto* view = BrowserView::GetBrowserViewForBrowser(browser());
+  const ui::Accelerator close_tab(ui::VKEY_W, ui::EF_PLATFORM_ACCELERATOR);
+  const int tab_count = model->count();
+  EXPECT_TRUE(view->AcceleratorPressed(close_tab));
+  base::RunLoop().RunUntilIdle();
+  ASSERT_TRUE(strip_pin.Get());
+  ASSERT_TRUE(sidebar_pin.Get());
+  EXPECT_FALSE(sidebar_pin.Get()->GetContents()->WasDiscarded());
+  EXPECT_EQ(tab_count, model->count());
+#endif
+
+  model->ActivateTabAt(sidebar_index);
+  controller->SetPinnedTabCountHostedBySidebar(strip_index);
+  EXPECT_TRUE(
+      sidebar::CanCloseSidebarPinWithShortcut(browser(), sidebar_pin.Get()));
+
+#if !BUILDFLAG(IS_MAC)
+  EXPECT_TRUE(view->AcceleratorPressed(close_tab));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    auto* tab = sidebar_pin.Get();
+    return tab && tab->GetContents()->WasDiscarded();
+  }));
+  EXPECT_TRUE(sidebar_pin.Get()->IsPinned());
+  EXPECT_EQ(tab_count, model->count());
+#endif
+}

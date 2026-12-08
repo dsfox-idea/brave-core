@@ -30,6 +30,11 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
+// Returns true if the close shortcut can discard the active sidebar pin
+// without closing any selected pins in the tab strip.
+bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
+                                    tabs::TabInterface* active_tab);
+
 // Returns true if closing the indicated tabs would leave only discarded pins.
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only);

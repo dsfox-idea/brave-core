@@ -202,9 +202,18 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
 // strip: a close there must close them, as it does any other tab.
 bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) {
   auto* controller = SidebarController::From(browser);
-  return controller && tab->IsPinned() &&
-         browser->GetTabStripModel()->GetIndexOfTab(tab) <
-             controller->pinned_tab_count_hosted_by_sidebar();
+  if (!controller || !tab->IsPinned()) {
+    return false;
+  }
+  const int index = browser->GetTabStripModel()->GetIndexOfTab(tab);
+  return index >= 0 && index < controller->pinned_tab_count_hosted_by_sidebar();
+}
+
+bool ShouldDiscardSidebarPinOnClose(BrowserWindowInterface* browser,
+                                    tabs::TabInterface* tab) {
+  return browser && tab && IsShownInSidebar(browser, tab) &&
+         ShouldHostSidebarPinnedTabs(browser) &&
+         !IsWebPanelTab(browser, tab->GetContents());
 }
 
 void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
@@ -238,6 +247,19 @@ bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
 
   auto* vertical_tabs = VerticalTabController::From(browser);
   return !vertical_tabs || !vertical_tabs->ShouldShowBraveVerticalTabs();
+}
+
+bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
+                                    tabs::TabInterface* active_tab) {
+  if (!ShouldDiscardSidebarPinOnClose(browser, active_tab)) {
+    return false;
+  }
+  return std::ranges::all_of(
+      browser->GetTabStripModel()->selection_model().selected_tabs(),
+      [browser, active_tab](tabs::TabInterface* tab) {
+        return tab == active_tab || !tab->IsPinned() ||
+               ShouldDiscardSidebarPinOnClose(browser, tab);
+      });
 }
 
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
@@ -530,8 +552,7 @@ void SchedulePinnedTabDiscards(
     BrowserWindowInterface* browser,
     uint32_t close_types,
     std::vector<content::WebContents*>& closing_contents) {
-  if (!(close_types & TabCloseTypes::CLOSE_USER_GESTURE) ||
-      !ShouldHostSidebarPinnedTabs(browser)) {
+  if (!browser || !(close_types & TabCloseTypes::CLOSE_USER_GESTURE)) {
     return;
   }
 
@@ -541,8 +562,7 @@ void SchedulePinnedTabDiscards(
     auto* tab = model->GetTabForWebContents(contents);
     // Growser-gh61: only a pin the sidebar shows is kept; a pin on the tab
     // strip closes.
-    if (!tab || !IsShownInSidebar(browser, tab) ||
-        IsWebPanelTab(browser, contents)) {
+    if (!ShouldDiscardSidebarPinOnClose(browser, tab)) {
       return false;
     }
     if (brave_tabs::ResolveSharedPinnedTab(contents) != contents) {
