@@ -295,6 +295,7 @@ void SidebarController::OnShowSidebarOptionChanged(
     sidebar_->SetSidebarShowOption(option);
     return;
   }
+  browser_->GetProfile()->GetPrefs()->ClearPref(kSidebarPinsSuspendedForNever);
   sidebar_->SetSidebarShowOption(option);
   // Lay out restored pins only after every window has the new display option.
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
