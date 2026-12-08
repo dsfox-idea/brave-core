@@ -1,0 +1,131 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: 'Omit pinned tabs while their pages are discarded.'
+    regex:
+      pattern: |2-
+        void RemoveMenuItems(NSArray* menu_items) {
+      replace: |2-
+        // Growser-gh83
+        bool ShouldShowTabInMenu(tabs::TabInterface* tab) {
+          return !tab->IsPinned() || !tab->GetContents()->WasDiscarded();
+        }
+
+        void RemoveMenuItems(NSArray* menu_items) {
+  - description: 'Pass the dirty state when the menu requests its latest contents.'
+    count: 3
+    regex:
+      pattern: |2-
+        base::RepeatingCallback<void()>
+      replace: |2-
+        base::RepeatingCallback<void(bool)>
+  - description: 'Check discard visibility even when the model did not mark the menu dirty.'
+    regex:
+      pattern: |2-
+          if (_rebuildMenu) {
+            _rebuildCallback.Run();
+            _rebuildMenu = NO;
+          }
+      replace: |2-
+          _rebuildCallback.Run(_rebuildMenu);
+          _rebuildMenu = NO;
+  - description: 'Reconcile tab visibility when updating the menu.'
+    regex:
+      pattern: |2-
+        &TabMenuBridge::AddDynamicItemsFromModel,
+      replace: |2-
+        &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,
+  - description: 'Keep the existing menu items when neither the model nor visibility changed.'
+    regex:
+      pattern: |2-
+        void TabMenuBridge::AddDynamicItemsFromModel() {
+      replace: |2-
+        void TabMenuBridge::RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu) {
+          if (!model_) {
+            return;
+          }
+          if (!rebuild_menu) {
+            for (tabs::TabInterface* tab : *model_) {
+              if (ShouldShowTabInMenu(tab) != tab_to_menu_item_.contains(tab)) {
+                rebuild_menu = true;
+                break;
+              }
+            }
+          }
+          if (rebuild_menu) {
+            AddDynamicItemsFromModel();
+          }
+        }
+
+        void TabMenuBridge::AddDynamicItemsFromModel() {
+  - description: 'Skip hidden pins before taking an item from the menu recycle list.'
+    regex:
+      pattern: |2-
+          dynamic_items_start_ = tabMenu.numberOfItems - recyclable_items.count;
+          for (int i = 0; i < model_->count(); ++i) {
+            NSMenuItem* item;
+      replace: |2-
+          for (int i = 0; i < model_->count(); ++i) {
+            tabs::TabInterface* tab = model_->GetTabAtIndex(i);
+            if (!ShouldShowTabInMenu(tab)) {
+              continue;
+            }
+            NSMenuItem* item;
+  - description: 'Reuse the tab checked before creating or recycling its menu item.'
+    regex:
+      pattern: |2-
+            tabs::TabInterface* tab = model_->GetTabAtIndex(i);
+            UpdateItemForWebContents(item, tab->GetContents(), model_);
+      replace: |2-
+            UpdateItemForWebContents(item, tab->GetContents(), model_);
+  - description: 'Handle replacement by tab identity because some model indices are omitted.'
+    regex:
+      pattern: |2-
+          // If a single WebContents is being replaced, just regenerate that one menu
+          // item.
+          if (change.type() == TabStripModelChange::kReplaced) {
+            const TabStripModelChange::Replace* replace = change.GetReplace();
+            int menu_index = replace->index + dynamic_items_start_;
+            UpdateItemForWebContents([menu_item_.submenu itemAtIndex:menu_index],
+                                     replace -> new_contents, model_);
+            return;
+          }
+      replace: |2-
+          if (change.type() == TabStripModelChange::kReplaced) {
+            OnTabChangedAt(change.GetReplace()->tab, TabChangeType::kAll);
+            return;
+          }
+  - description: 'Notice discard or reload on a loading-only update when it changes membership.'
+    regex:
+      pattern: |2-
+          // Ignore loading state changes - they happen very often during page load and
+          // are used to drive the load spinner, which is not interesting to this menu.
+          if (change_type == TabChangeType::kLoadingOnly) {
+      replace: |2-
+          auto it = tab_to_menu_item_.find(tab);
+          const bool membership_changed =
+              ShouldShowTabInMenu(tab) != (it != tab_to_menu_item_.end());
+          // Loading changes matter here only if a pin enters or leaves the menu.
+          if (change_type == TabChangeType::kLoadingOnly && !membership_changed) {
+  - description: 'Rebuild the menu when a tab becomes visible or hidden.'
+    regex:
+      pattern: |2-
+          auto it = tab_to_menu_item_.find(tab);
+          if (it == tab_to_menu_item_.end()) {
+            // If OnTabChangedAt fires before this observer has observed a newly added
+            // tab, it will not be in the map yet. Early-out safely here; the item will
+            // be created when we process the addition notification.
+            return;
+          }
+
+          NSMenuItem* item = it->second;
+          UpdateItemForWebContents(item, tab->GetContents(), model_);
+      replace: |2-
+          if (membership_changed) {
+            AddDynamicItemsFromModel();
+          } else if (it != tab_to_menu_item_.end()) {
+            UpdateItemForWebContents(it->second, tab->GetContents(), model_);
+          }

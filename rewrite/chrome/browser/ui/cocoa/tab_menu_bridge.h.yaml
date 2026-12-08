@@ -1,0 +1,22 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: 'Refresh dynamic menu items at display time.'
+    regex:
+      pattern: |2-
+          void AddDynamicItemsFromModel();
+      replace: |2-
+          void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);
+          void AddDynamicItemsFromModel();
+  - description: 'Remove the obsolete offset between menu and model indices.'
+    regex:
+      pattern: |2+
+          // When created, this class remembers how many items were present in the
+          // non-dynamic section of the menu. This offset is used to map menu items to
+          // their underlying tabs.
+          int dynamic_items_start_;
+
+      replace: ''
