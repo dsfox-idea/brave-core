@@ -26,7 +26,6 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/values.h"
 #include "brave/browser/sessions/brave_session_keys.h"
-#include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/components/containers/buildflags/buildflags.h"
@@ -209,16 +208,6 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
   }
 }
 
-// Growser-gh61: whether the sidebar shows |tab| right now. Pins that do not
-// fit, and every pin while a mouse-over sidebar is hidden, are on the tab
-// strip: a close there must close them, as it does any other tab.
-bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) {
-  auto* controller = SidebarController::From(browser);
-  return controller && tab->IsPinned() &&
-         browser->GetTabStripModel()->GetIndexOfTab(tab) <
-             controller->pinned_tab_count_hosted_by_sidebar();
-}
-
 #if BUILDFLAG(ENABLE_CONTAINERS)
 // Growser-gh15: a shared pin can live in another window of this profile.
 tabs::TabInterface* GetContainerEditablePin(BrowserWindowInterface* browser,
@@ -286,9 +275,7 @@ bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
       continue;
     }
     if (tab->IsPinned()) {
-      // Growser-gh61: a pin on the tab strip is a tab the window still shows.
-      if (tab == active_tab || !contents->WasDiscarded() ||
-          !IsShownInSidebar(browser, tab)) {
+      if (tab == active_tab || !contents->WasDiscarded()) {
         return false;
       }
       has_discarded_pin = true;
@@ -683,10 +670,9 @@ void SchedulePinnedTabDiscards(
   std::vector<tabs::TabHandle> pins;
   std::erase_if(closing_contents, [&](content::WebContents* contents) {
     auto* tab = model->GetTabForWebContents(contents);
-    // Growser-gh61: only a pin the sidebar shows is kept; a pin on the tab
-    // strip closes.
-    if (!tab || !IsShownInSidebar(browser, tab) ||
-        IsWebPanelTab(browser, contents)) {
+    // Growser-gh77: every pin lives in the sidebar, so every pin is kept -
+    // whether or not the sidebar has laid out yet.
+    if (!tab || !tab->IsPinned() || IsWebPanelTab(browser, contents)) {
       return false;
     }
     if (brave_tabs::ResolveSharedPinnedTab(contents) != contents) {

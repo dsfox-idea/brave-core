@@ -3273,18 +3273,21 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_TRUE(base::test::RunUntil([&] { return !window; }));
 }
 
-// Growser-gh61: only a pin the sidebar shows is kept on close. While the
-// sidebar is away (mouse-over mode, or the pin does not fit) the pin is on the
-// tab strip, and closing it there closes it, as any other tab.
+// Growser-gh77: every pin lives in the sidebar, so closing one keeps it even
+// while the sidebar hosts none yet - a new window before its first layout.
+// Deciding by the hosted count closed such a pin (Ctrl+W on Windows).
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ClosingAPinOnTheTabStripClosesIt) {
+                       ClosingAPinKeepsItBeforeTheSidebarHostsIt) {
   SetShowPinnedTabs(true);
   GetSidebarPinnedTabsView()->SetVisible(false);
   ASSERT_EQ(0, HostedBySidebar());
 
   tab_model()->CloseWebContentsAt(0, TabCloseTypes::CLOSE_USER_GESTURE);
   base::RunLoop().RunUntilIdle();
-  EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(kPinnedTabCount, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(
+      brave_tabs::ResolveSharedPinnedTab(tab_model()->GetWebContentsAt(0))
+          ->WasDiscarded());
 }
 
 // Growser-gh61: pinning remembers where the pin starts, not what the page is

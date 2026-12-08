@@ -17,6 +17,7 @@
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh15
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/test/shared_pinned_tab_service_browsertest.h"
+#include "chrome/app/chrome_command_ids.h"  // Growser-gh77
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -648,7 +649,10 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, BringAllTabs) {
   }));
 }
 
-// Growser-gh77: Ctrl+W on a shared pin unloads it and keeps the pin.
+#endif  // !BUILDFLAG(IS_MAC)
+
+// Growser-gh77: Close Tab (Ctrl+W, Cmd+W) on a shared pin unloads it and keeps
+// the pin - also in a window whose sidebar has not laid out yet.
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CloseTabShortcutUnloadsASharedPin) {
   auto* browser = CreateNewBrowser();
@@ -661,10 +665,7 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   EXPECT_EQ(model->SetTabPinned(1, true), 0);
   EXPECT_EQ(model->active_index(), 0);
 
-  auto* browser_view =
-      static_cast<BrowserView*>(BrowserWindow::FromBrowser(browser));
-  browser_view->AcceleratorPressed(
-      ui::Accelerator(ui::VKEY_W, ui::EF_CONTROL_DOWN));
+  chrome::ExecuteCommand(browser, IDC_CLOSE_TAB);
 
   ASSERT_TRUE(base::test::RunUntil([&] {
     return brave_tabs::ResolveSharedPinnedTab(model->GetWebContentsAt(0))
@@ -673,4 +674,3 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
   EXPECT_EQ(model->count(), 2);
   EXPECT_TRUE(model->IsTabPinned(0));
 }
-#endif  // !BUILDFLAG(IS_MAC)
