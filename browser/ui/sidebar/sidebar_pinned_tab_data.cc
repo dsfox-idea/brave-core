@@ -24,6 +24,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/supports_user_data.h"
 #include "base/task/sequenced_task_runner.h"
+#include "base/unguessable_token.h"
 #include "base/values.h"
 #include "brave/browser/sessions/brave_session_keys.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
@@ -46,11 +47,13 @@
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
 #include "components/prefs/pref_service.h"
+#include "components/prefs/scoped_user_pref_update.h"
 #include "components/sessions/content/session_tab_helper.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/web_contents.h"
+#include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "content/public/common/referrer.h"
 #include "third_party/skia/include/core/SkBitmap.h"
@@ -147,6 +150,81 @@ class SidebarPinnedTabData
 };
 
 WEB_CONTENTS_USER_DATA_KEY_IMPL(SidebarPinnedTabData);
+
+// Identifies the saved row for a pin whose standard close can show a dialog.
+// The ID is independent of the URL so cancelling one close preserves any
+// other pins that have the same appearance and starting URL.
+constexpr char kSuspendedPinCloseId[] = "sidebar_pin_close_id";
+
+class PendingSidebarPinClose
+    : public content::WebContentsObserver,
+      public content::WebContentsUserData<PendingSidebarPinClose> {
+ public:
+  void BeforeUnloadFired(bool proceed) override {
+    if (proceed) {
+      return;
+    }
+
+    auto* contents = web_contents();
+    auto* profile = Profile::FromBrowserContext(contents->GetBrowserContext());
+    {
+      ScopedListPrefUpdate saved(profile->GetPrefs(), kSidebarSuspendedPins);
+      saved->EraseIf([this](const base::Value& row) {
+        const auto* dict = row.GetIfDict();
+        const auto* id =
+            dict ? dict->FindString(kSuspendedPinCloseId) : nullptr;
+        return id && *id == id_;
+      });
+    }
+    ResumeRestore();
+    contents->RemoveUserData(UserDataKey());
+  }
+
+  void WebContentsDestroyed() override { ResumeRestore(); }
+
+ private:
+  friend class content::WebContentsUserData<PendingSidebarPinClose>;
+  WEB_CONTENTS_USER_DATA_KEY_DECL();
+
+  PendingSidebarPinClose(content::WebContents* contents,
+                         base::WeakPtr<BrowserWindowInterface> browser,
+                         std::string id)
+      : content::WebContentsObserver(contents),
+        content::WebContentsUserData<PendingSidebarPinClose>(*contents),
+        browser_(std::move(browser)),
+        id_(std::move(id)) {}
+
+  void ResumeRestore() {
+    if (browser_ &&
+        browser_->GetProfile()->GetPrefs()->GetInteger(kSidebarShowOption) !=
+            static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
+      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+          FROM_HERE,
+          base::BindOnce(&UpdateSidebarPinsForShowPreference, browser_));
+    }
+  }
+
+  base::WeakPtr<BrowserWindowInterface> browser_;
+  std::string id_;
+};
+
+WEB_CONTENTS_USER_DATA_KEY_IMPL(PendingSidebarPinClose);
+
+bool HasPendingSidebarPinClose(Profile* profile) {
+  bool pending = false;
+  ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
+      [&](BrowserWindowInterface* window) {
+        if (window->GetProfile() == profile) {
+          pending = std::ranges::any_of(
+              *window->GetTabStripModel(), [](tabs::TabInterface* tab) {
+                return PendingSidebarPinClose::FromWebContents(
+                           tab->GetContents()) != nullptr;
+              });
+        }
+        return !pending;
+      });
+  return pending;
+}
 
 void SavePinSessionData(BrowserWindowInterface* browser,
                         content::WebContents* contents) {
@@ -302,7 +380,11 @@ void UpdateSidebarPinsForShowPreference(
   if (prefs->GetInteger(kSidebarShowOption) !=
       static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
     prefs->ClearPref(kSidebarPinsSuspendedForNever);
-    RestoreSuspendedSidebarPins(browser.get());
+    // Let pending closes settle before restoring the ordered snapshot. If a
+    // close is cancelled, the original tab keeps its pin.
+    if (!HasPendingSidebarPinClose(profile)) {
+      RestoreSuspendedSidebarPins(browser.get());
+    }
     return;
   }
 
@@ -337,12 +419,16 @@ void UpdateSidebarPinsForShowPreference(
             continue;
           }
           auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
-          if (!contents || contents->NeedToFireBeforeUnload()) {
+          if (!contents || PendingSidebarPinClose::FromWebContents(contents)) {
             continue;
           }
           ++closable_pins;
           if (seen.insert(contents).second) {
-            pins.push_back(tab->GetHandle());
+            // Close the live page so any beforeunload handler gets the
+            // standard browser close flow before the shared pin is removed.
+            auto* owner_tab =
+                tabs::TabInterface::MaybeGetFromContents(contents);
+            pins.push_back((owner_tab ? owner_tab : tab)->GetHandle());
           }
         }
         if (closable_pins > 0 && closable_pins == model->count()) {
@@ -377,8 +463,7 @@ void UpdateSidebarPinsForShowPreference(
     }
     auto* model = window->GetTabStripModel();
     auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
-    if (!contents || contents->NeedToFireBeforeUnload() ||
-        !model->IsTabClosable(tab)) {
+    if (!contents || !model->IsTabClosable(tab)) {
       continue;
     }
     auto entry = EncodeSuspendedSidebarPin(contents);
@@ -386,6 +471,12 @@ void UpdateSidebarPinsForShowPreference(
       continue;
     }
 
+    if (contents == tab->GetContents() && contents->NeedToFireBeforeUnload()) {
+      std::string id = base::UnguessableToken::Create().ToString();
+      entry->GetDict().Set(kSuspendedPinCloseId, id);
+      PendingSidebarPinClose::CreateForWebContents(
+          contents, window->GetWeakPtr(), std::move(id));
+    }
     saved.Append(std::move(*entry));
     pins_to_close.push_back(handle);
   }
