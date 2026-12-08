@@ -369,6 +369,10 @@ action("package") {
   if (growser_mac_provisioned && !skip_signing) {
     deps += [ ":copy_provisionprofile" ]
     args += [ "--provisioning_profile_basename=growser" ]
+    if (!is_official_build) {
+      # Growser: development signing otherwise omits the required profile.
+      args += [ "--embed-development-provisioning-profile" ]
+    }
   }
   if (notarize) {
     args += [ "--notarize" ]
