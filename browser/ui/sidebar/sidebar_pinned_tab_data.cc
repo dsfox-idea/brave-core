@@ -658,11 +658,6 @@ bool SetPinnedTabContainer(BrowserWindowInterface* browser,
   if (containers::GetContainerIdForWebContents(contents) == container_id) {
     return true;
   }
-  // Growser-gh15: replacing WebContents bypasses the standard close flow.
-  // Leave pages that request a beforeunload dialog intact.
-  if (contents->NeedToFireBeforeUnload()) {
-    return false;
-  }
   auto* owner = tab->GetBrowserWindowInterface();
   auto* profile = owner->GetProfile();
   std::optional<content::StoragePartitionConfig> partition;
@@ -688,6 +683,7 @@ bool SetPinnedTabContainer(BrowserWindowInterface* browser,
     params.site_instance = content::SiteInstance::CreateForFixedStoragePartition(
         profile, url, *partition);
   }
+  // An explicit partition change reloads the pinned page in fresh contents.
   auto replacement = content::WebContents::Create(params);
   auto* new_contents = replacement.get();
   containers::ContainersWebContentsUserData::CreateForWebContents(

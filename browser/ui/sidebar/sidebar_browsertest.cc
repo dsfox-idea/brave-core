@@ -5087,7 +5087,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
 // Growser-gh15
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
-                       KeepsPinWhenPageRequestsBeforeUnload) {
+                       SwitchesPinWithBeforeUnloadHandler) {
   auto* profile = browser()->GetProfile();
   containers::SetContainersEnabled(true, profile->GetPrefs());
   const std::string container_id = AddPinTestContainer(profile);
@@ -5100,22 +5100,31 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
       ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
   const auto handle = tab_model()->GetActiveTab()->GetHandle();
   tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  const int index = tab_model()->GetIndexOfTab(handle.Get());
+  const int count = tab_model()->count();
   auto* original = handle.Get()->GetContents();
   ASSERT_TRUE(content::ExecJs(original, R"(
-    window.onbeforeunload = (event) => {
+    document.cookie = 'session=default';
+    window.onbeforeunload = event => {
       event.preventDefault();
       event.returnValue = 'unsaved';
     };
   )"));
-  EXPECT_TRUE(base::test::RunUntil(
+  content::PrepContentsForBeforeUnloadTest(original);
+  ASSERT_TRUE(base::test::RunUntil(
       [&] { return original->NeedToFireBeforeUnload(); }));
-  EXPECT_FALSE(SetPinnedTabContainer(browser(), original, container_id));
+
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), original, container_id));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return PinHasLoaded(handle, original, home); }));
+  EXPECT_EQ(index, tab_model()->GetIndexOfTab(handle.Get()));
+  EXPECT_EQ(count, tab_model()->count());
+  EXPECT_TRUE(handle.Get()->IsPinned());
   auto* current = handle.Get()->GetContents();
-  EXPECT_EQ(original, current);
-  EXPECT_TRUE(content::ExecJs(current, "window.onbeforeunload = null;"));
   const auto selection = GetPinnedTabContainerSelection(browser(), current);
   ASSERT_TRUE(selection);
-  EXPECT_TRUE(selection->selected_id.empty());
+  EXPECT_EQ(container_id, selection->selected_id);
+  EXPECT_EQ("", content::EvalJs(current, "document.cookie"));
 }
 
 // Growser-gh15
