@@ -3246,6 +3246,53 @@ class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
 };
 
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
+                       DeferredClosePreservesSidebarPin) {
+  using ShowOption = SidebarService::ShowSidebarOption;
+  auto* profile = browser()->GetProfile();
+  auto* profile_prefs = profile->GetPrefs();
+  profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  auto* service = SidebarServiceFactory::GetForProfile(profile);
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  auto* contents = tab_model()->GetActiveWebContents();
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  EditSidebarPin(browser(), contents, u"Deferred pin", home, {});
+
+  // A pagehide listener defers close without asking the user for confirmation.
+  ASSERT_TRUE(content::ExecJs(
+      contents, "window.addEventListener('pagehide', () => {});"));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return contents->NeedToFireBeforeUnloadOrUnloadEvents(); }));
+  ASSERT_FALSE(contents->NeedToFireBeforeUnload());
+
+  service->SetSidebarShowOption(ShowOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
+  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(1u, profile_prefs->GetList(kSidebarSuspendedPins).size());
+
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
+           profile_prefs->GetList(kSidebarSuspendedPins).empty();
+  }));
+  EXPECT_EQ(2, tab_model()->count());
+  auto* restored = tab_model()->GetWebContentsAt(0);
+  const auto* restored_home = GetPinnedTabHomeURL(restored);
+  const auto* restored_label = GetPinnedTabLabel(restored);
+  ASSERT_TRUE(restored_home);
+  ASSERT_TRUE(restored_label);
+  EXPECT_EQ(home, *restored_home);
+  EXPECT_EQ(u"Deferred pin", *restored_label);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
                        PRE_ReenablingSidebarAfterRestartRestoresPins) {
   auto* profile = browser()->GetProfile();
   profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);

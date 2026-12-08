@@ -365,6 +365,7 @@ void UpdateSidebarPinsForShowPreference(
   }
 
   auto saved = prefs->GetList(kSidebarSuspendedPins).Clone();
+  std::vector<tabs::TabHandle> pins_to_close;
   for (const auto& handle : pins) {
     auto* tab = handle.Get();
     if (!tab || !tab->IsPinned()) {
@@ -385,15 +386,28 @@ void UpdateSidebarPinsForShowPreference(
       continue;
     }
 
-    model->CloseWebContentsAt(model->GetIndexOfTab(tab),
-                              TabCloseTypes::CLOSE_NONE);
-    if (!handle.Get()) {
-      saved.Append(std::move(*entry));
-    }
+    saved.Append(std::move(*entry));
+    pins_to_close.push_back(handle);
   }
 
+  // Save the configuration in pin order before any close can run unload
+  // handlers or notify another window. Whether the page closes immediately
+  // has no bearing on whether its pin should be restored.
   prefs->SetList(kSidebarSuspendedPins, std::move(saved));
   prefs->SetBoolean(kSidebarPinsSuspendedForNever, true);
+  for (const auto& handle : pins_to_close) {
+    auto* tab = handle.Get();
+    if (!tab || !tab->IsPinned()) {
+      continue;
+    }
+    auto* window = tab->GetBrowserWindowInterface();
+    if (!window || window->IsDeleteScheduled()) {
+      continue;
+    }
+    auto* model = window->GetTabStripModel();
+    model->CloseWebContentsAt(model->GetIndexOfTab(tab),
+                              TabCloseTypes::CLOSE_NONE);
+  }
   PinnedTabCodec::WritePinnedTabs(profile);
   prefs->CommitPendingWrite();
 }
