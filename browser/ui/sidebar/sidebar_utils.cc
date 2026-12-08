@@ -33,7 +33,6 @@
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/side_panel/side_panel_entry_id.h"
-#include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/ui_features.h"
 #include "chrome/common/pref_names.h"
@@ -375,15 +374,12 @@ bool IsDisabledItemForGuest(SidebarItem::BuiltInItemType type) {
   return false;
 }
 
-SidebarService::ShowSidebarOption GetDefaultShowSidebarOption(
-    version_info::Channel channel) {
+SidebarService::ShowSidebarOption GetDefaultShowSidebarOption() {
 #if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
   return ShowSidebarOption::kShowNever;
 #else
   if (!base::CommandLine::ForCurrentProcess()->HasSwitch(
-          switches::kDontShowSidebarOnNonStable) &&
-      (channel != version_info::Channel::STABLE ||
-       base::FeatureList::IsEnabled(tabs::kBraveSharedPinnedTabs))) {
+          switches::kDontShowSidebarOnNonStable)) {
     return ShowSidebarOption::kShowAlways;
   }
 

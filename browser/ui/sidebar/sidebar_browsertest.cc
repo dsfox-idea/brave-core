@@ -27,6 +27,7 @@
 #include "base/files/file_util.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/test_timeouts.h"
+#include "base/test/test_future.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -83,12 +84,16 @@
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "build/build_config.h"
-#include "chrome/app/chrome_command_ids.h"  // Growser-gh61
+#include "chrome/app/chrome_command_ids.h"     // Growser-gh61
+#include "chrome/browser/browser_process.h"  // Growser-gh58
 // Growser-gh61
 #include "chrome/browser/image_fetcher/image_fetcher_service_factory.h"
 #include "chrome/browser/prefs/session_startup_pref.h"  // Growser-gh61
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/profiles/profile_key.h"  // Growser-gh61
+#include "chrome/browser/profiles/profile_key.h"        // Growser-gh61
+#include "chrome/browser/profiles/profile_manager.h"    // Growser-gh58
+#include "chrome/browser/profiles/profile_test_util.h"  // Growser-gh58
+#include "chrome/browser/profiles/profile_window.h"     // Growser-gh58
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/sessions/session_service.h"          // Growser-gh61
 #include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
@@ -3489,6 +3494,37 @@ IN_PROC_BROWSER_TEST_F(SidebarColdPinFaviconBrowserTest,
   EXPECT_TRUE(pin->WasDiscarded());
   EXPECT_FALSE(pin->IsLoading());
   EXPECT_NE(pin, tab_model()->GetActiveWebContents());
+}
+
+// Growser-gh58
+IN_PROC_BROWSER_TEST_F(SidebarDefaultPinsBrowserTest,
+                       NewProfileWindowShowsSidebarWithDefaultPins) {
+  auto* profile_manager = g_browser_process->profile_manager();
+  Profile& profile = profiles::testing::CreateProfileSync(
+      profile_manager, profile_manager->GenerateNextProfileDirectoryPath());
+  EXPECT_TRUE(profile.GetPrefs()->GetBoolean(prefs::kCtrlTabMru));
+  base::test::TestFuture<BrowserWindowInterface*> opened;
+  // Match the profile picker's signed-out flow in an already running process.
+  profiles::OpenBrowserWindowForProfile(
+      opened.GetCallback(), /*always_create=*/false,
+      /*is_new_profile=*/false, /*open_command_line_urls=*/false, &profile);
+  auto* new_browser = opened.Get();
+  ASSERT_TRUE(new_browser);
+  EXPECT_EQ(&profile, new_browser->GetProfile());
+  auto* model = new_browser->GetTabStripModel();
+  EXPECT_EQ(7, model->IndexOfFirstNonPinnedTab());
+  for (int i = 0; i < model->IndexOfFirstNonPinnedTab(); ++i) {
+    EXPECT_TRUE(model->GetWebContentsAt(i)->WasDiscarded());
+  }
+
+  auto* view = static_cast<BraveBrowserView*>(
+      BrowserView::GetBrowserViewForBrowser(new_browser));
+  ASSERT_TRUE(view);
+  auto* service = SidebarServiceFactory::GetForProfile(&profile);
+  ASSERT_TRUE(service);
+  EXPECT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
+            service->GetSidebarShowOption());
+  EXPECT_TRUE(base::test::RunUntil([&] { return view->IsSidebarVisible(); }));
 }
 
 // Growser-gh61
