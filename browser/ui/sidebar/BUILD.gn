@@ -212,9 +212,12 @@ source_set("browser_tests") {
     "//brave/components/static_redirect_helper",  # Growser-gh61
     "//brave/components/tor/buildflags",
     "//chrome/browser",
-    "//chrome/browser/image_fetcher",  # Growser-gh61
+    "//chrome/browser:browser_process",
+    "//chrome/browser/image_fetcher",
     "//chrome/browser/prefs:util",
+    "//chrome/browser/profiles",
     "//chrome/browser/profiles:profile",
+    "//chrome/browser/profiles:profile_test_util",
     "//chrome/browser/search_engines",
     "//chrome/browser/sessions",
     "//chrome/browser/ui:browser_tabstrip",

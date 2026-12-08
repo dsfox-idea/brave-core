@@ -40,6 +40,5 @@ substitutions:
 
           // Growser-gh61
           if (browser && !headless::ShouldProcessHeadlessCommands()) {
-            sidebar::RestoreStartupSidebarPins(
-                browser, process_startup == chrome::startup::IsProcessStartup::kYes);
+            sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/true);
           }

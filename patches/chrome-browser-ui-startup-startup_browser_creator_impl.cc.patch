@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/startup/startup_browser_creator_impl.cc b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
-index 76fae29e58107f66ffc0539387735647c212f336..e7e97d7cb1fa09cceca51b4544b39f5db6687779 100644
+index 76fae29e58107f66ffc0539387735647c212f336..9989a80825890dcf85fc90e342b83cae5fbd9484 100644
 --- a/chrome/browser/ui/startup/startup_browser_creator_impl.cc
 +++ b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
 @@ -374,6 +374,9 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::OpenTabsInBrowser(
@@ -50,14 +50,13 @@ index 76fae29e58107f66ffc0539387735647c212f336..e7e97d7cb1fa09cceca51b4544b39f5d
  
    // Return immediately if we start an async restore, since the remainder of
    // that process is self-contained.
-@@ -797,6 +805,12 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::RestoreOrCreateBrowser(
+@@ -797,6 +804,10 @@ BrowserWindowInterface* StartupBrowserCreatorImpl::RestoreOrCreateBrowser(
             ? (TabOverWrite::kYes)
             : (TabOverWrite::kNo)));
  
 +  // Growser-gh61
 +  if (browser && !headless::ShouldProcessHeadlessCommands()) {
-+    sidebar::RestoreStartupSidebarPins(
-+        browser, process_startup == chrome::startup::IsProcessStartup::kYes);
++    sidebar::RestoreStartupSidebarPins(browser, /*restore_defaults=*/true);
 +  }
 +
    // Now that a restore is no longer possible, it is safe to clear session
