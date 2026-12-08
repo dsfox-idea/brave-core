@@ -56,6 +56,7 @@
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
 #include "chrome/browser/ui/views/side_panel/side_panel_coordinator.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
+#include "chrome/browser/ui/views/toolbar/reload_button.h"
 #include "chrome/browser/ui/views/toolbar/split_tabs_button.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/common/pref_names.h"
@@ -72,6 +73,7 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/button/button_controller.h"
 #include "ui/views/view.h"
@@ -502,6 +504,31 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, OmniboxVisibilityToggle) {
     chrome::ExecuteCommand(browser(), command);
     verify(true, IDS_GROWSER_HIDE_ADDRESS_BAR);
   }
+}
+
+// Growser-gh81
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  auto* back = toolbar_button_provider_->GetBackButton();
+  auto* forward = toolbar_view_->forward_button();
+  auto* reload = toolbar_view_->reload_button();
+  ASSERT_TRUE(back);
+  ASSERT_TRUE(forward);
+  ASSERT_TRUE(reload);
+  const auto verify = [](ToolbarButton* button) {
+    for (auto state : {views::Button::STATE_NORMAL,
+                       views::Button::STATE_DISABLED}) {
+      const auto& image = button->GetImageModel(state);
+      ASSERT_TRUE(image && image->IsVectorIcon());
+      EXPECT_EQ(16, image->GetVectorIcon().icon_size());
+    }
+    EXPECT_EQ(28, button->GetPreferredSize().height());
+  };
+  verify(back);
+  verify(forward);
+  verify(reload);
+  reload->ChangeMode(ReloadControl::Mode::kStop, /*force=*/true);
+  verify(reload);
 }
 
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
