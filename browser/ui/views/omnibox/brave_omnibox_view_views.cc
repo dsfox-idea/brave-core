@@ -100,8 +100,10 @@ bool CanShowPageTitle(std::u16string_view title) {
   }
   const std::u16string_view comparable(skeleton.getBuffer(), skeleton.length());
   constexpr std::u16string_view kPathSeparators = u"/\\\u2044\u2215";
+  // ICU represents the ideographic full stop U+3002 as a low ring U+02F3
+  // in the skeleton. IDNA treats the original character as a domain dot.
   constexpr std::u16string_view kDomainSeparators =
-      u".\u2024\u2E31\u3002\uFE52\uFF0E\uFF61";
+      u".\u02F3\u2024\u2E31\u3002\uFE52\uFF0E\uFF61";
   if (comparable.find_first_of(kPathSeparators) != std::u16string_view::npos ||
       kDomainSeparators.contains(comparable.front())) {
     return false;
