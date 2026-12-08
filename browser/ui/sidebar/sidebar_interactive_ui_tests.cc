@@ -14,7 +14,6 @@
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"  // Growser-gh61
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"  // Growser-gh61
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
-#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh61
 #include "brave/components/sidebar/browser/sidebar_item.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"  // Growser-gh61
 #include "chrome/app/chrome_command_ids.h"  // Growser-gh61
@@ -137,8 +136,6 @@ class SidebarPinnedTabHoverInteractiveUITest : public SidebarBrowserTest {
       chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
       tab_model()->SetTabPinned(i, true);
     }
-    browser()->GetProfile()->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs,
-                                                    true);
     views::test::RunScheduledLayout(browser_view());
     browser_view()->DeprecatedLayoutImmediately();
     ASSERT_GE(GetSidebarPinnedTabsView()->hosted_count(), 3);

@@ -17,7 +17,6 @@
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh15
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/test/shared_pinned_tab_service_browsertest.h"
-#include "brave/components/sidebar/browser/pref_names.h"  // Growser-gh15
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -647,35 +646,29 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, BringAllTabs) {
   }));
 }
 
+// Growser-gh77: Ctrl+W on a shared pin unloads it and keeps the pin.
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
-                       CloseTabShortCutShouldBeDisabled) {
-  // Growser-gh15: this tests the tab-strip shortcut. Closing a sidebar pin
-  // intentionally suspends it in place.
-  browser()->GetProfile()->GetPrefs()->SetBoolean(sidebar::kSidebarShowPinnedTabs,
-                                                 false);
+                       CloseTabShortcutUnloadsASharedPin) {
   auto* browser = CreateNewBrowser();
   chrome::NewTab(browser, NewTabTypes::kNewTabCommand);
+  auto* model = browser->tab_strip_model();
 
-  EXPECT_EQ(browser->tab_strip_model()->count(), 2);
-  EXPECT_EQ(browser->tab_strip_model()->active_index(), 1);
+  EXPECT_EQ(model->count(), 2);
+  EXPECT_EQ(model->active_index(), 1);
 
-  EXPECT_EQ(browser->tab_strip_model()->SetTabPinned(1, true), 0);
-  EXPECT_EQ(browser->tab_strip_model()->active_index(), 0);
+  EXPECT_EQ(model->SetTabPinned(1, true), 0);
+  EXPECT_EQ(model->active_index(), 0);
 
   auto* browser_view =
       static_cast<BrowserView*>(BrowserWindow::FromBrowser(browser));
-
-  // When Command + w is pressed
   browser_view->AcceleratorPressed(
       ui::Accelerator(ui::VKEY_W, ui::EF_CONTROL_DOWN));
 
-  // Then the tab should not be closed.
-  EXPECT_EQ(browser->tab_strip_model()->count(), 2);
-
-  // When other ways to close the tab are tried
-  chrome::ExecuteCommand(browser, IDC_CLOSE_TAB);
-
-  // Then tab should be closed
-  EXPECT_EQ(browser->tab_strip_model()->count(), 1);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return brave_tabs::ResolveSharedPinnedTab(model->GetWebContentsAt(0))
+        ->WasDiscarded();
+  }));
+  EXPECT_EQ(model->count(), 2);
+  EXPECT_TRUE(model->IsTabPinned(0));
 }
 #endif  // !BUILDFLAG(IS_MAC)
