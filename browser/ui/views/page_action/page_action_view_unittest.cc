@@ -266,6 +266,31 @@ TEST_F(PageActionViewTest, OverrideBackgroundColorReturnsModelValue) {
   EXPECT_EQ(page_action_view()->GetBackgroundColor(), SK_ColorRED);
 }
 
+TEST_F(PageActionViewTest, RepaintsVisibleChipWhenBackgroundOverrideChanges) {
+  ON_CALL(*model(), GetOverrideBackgroundColor())
+      .WillByDefault(Return(std::optional<SkColor>(SK_ColorRED)));
+  page_action_view()->OnPageActionModelChanged(*model());
+  page_action_view()->OnThemeChanged();
+  ASSERT_TRUE(page_action_view()->IsChipVisible());
+  ASSERT_NE(page_action_view()->GetBackground(), nullptr);
+  EXPECT_EQ(page_action_view()->GetBackground()->color(), SK_ColorRED);
+
+  // A sidebar pin can change Containers while the suggestion chip stays open.
+  ON_CALL(*model(), GetOverrideBackgroundColor())
+      .WillByDefault(Return(std::optional<SkColor>(SK_ColorBLUE)));
+  page_action_view()->OnPageActionModelChanged(*model());
+  EXPECT_TRUE(page_action_view()->IsChipVisible());
+  ASSERT_NE(page_action_view()->GetBackground(), nullptr);
+  EXPECT_EQ(page_action_view()->GetBackground()->color(), SK_ColorBLUE);
+
+  ON_CALL(*model(), GetOverrideBackgroundColor())
+      .WillByDefault(Return(std::nullopt));
+  page_action_view()->OnPageActionModelChanged(*model());
+  EXPECT_TRUE(page_action_view()->IsChipVisible());
+  ASSERT_NE(page_action_view()->GetBackground(), nullptr);
+  EXPECT_EQ(page_action_view()->GetBackground()->color(), SK_ColorTRANSPARENT);
+}
+
 TEST_F(PageActionViewTest, OverrideBorderReturnsModelValue) {
   EXPECT_CALL(*model(), GetOverrideBorder())
       .WillRepeatedly(

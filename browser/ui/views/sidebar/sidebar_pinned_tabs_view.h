@@ -14,9 +14,11 @@
 #include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "base/scoped_observation.h"
 #include "base/task/cancelable_task_tracker.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_drag_context.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
+#include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_member.h"
 #include "ui/base/metadata/metadata_header_macros.h"
@@ -24,6 +26,14 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/views/context_menu_controller.h"
 #include "ui/views/view.h"
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+#include "brave/components/containers/core/browser/containers_service_observer.h"
+
+namespace containers {
+class ContainersService;
+}  // namespace containers
+#endif
 
 class BrowserWindowInterface;
 class BraveTabStrip;
@@ -54,6 +64,9 @@ struct RequestMetadata;
 class SidebarPinnedTabsView : public views::View,
                               public TabStripModelObserver,
                               public views::ContextMenuController,
+#if BUILDFLAG(ENABLE_CONTAINERS)
+                              private containers::ContainersServiceObserver,
+#endif
                               public SidebarPinnedTabView::DragDelegate {
   METADATA_HEADER(SidebarPinnedTabsView, views::View)
 
@@ -114,6 +127,11 @@ class SidebarPinnedTabsView : public views::View,
   void OnEntryDragCancelled(SidebarPinnedTabView* entry) override;
 
  private:
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  // containers::ContainersServiceObserver:
+  void OnContainersListChanged() override;
+#endif
+
   // The Tab the entry mirrors, looked up in the tab strip.
   Tab* GetTabForEntry(size_t entry_index) const;
   BraveTabStrip* GetBraveTabStrip() const;
@@ -175,6 +193,11 @@ class SidebarPinnedTabsView : public views::View,
   // An empty entry represents a pending lookup or an unavailable favicon.
   base::flat_map<std::string, gfx::ImageSkia> fallback_favicons_;
   base::CancelableTaskTracker favicon_tasks_;
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  base::ScopedObservation<containers::ContainersService,
+                          containers::ContainersServiceObserver>
+      containers_observation_{this};
+#endif
   base::WeakPtrFactory<SidebarPinnedTabsView> weak_factory_{this};
 };
 

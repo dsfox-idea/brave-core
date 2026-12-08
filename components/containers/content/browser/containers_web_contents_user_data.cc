@@ -29,7 +29,9 @@ ContainersWebContentsUserData::~ContainersWebContentsUserData() = default;
 void ContainersWebContentsUserData::CopyContainerStateForDiscardedContents(
     content::WebContents* old_contents,
     content::WebContents* new_contents) {
-  if (!old_contents || !new_contents) {
+  // Growser-gh15: a pin swap can explicitly select a different Container or
+  // the default session before the discard observers are notified.
+  if (!old_contents || !new_contents || FromWebContents(new_contents)) {
     return;
   }
 

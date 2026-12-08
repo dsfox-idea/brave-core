@@ -18,6 +18,7 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
+#include "brave/components/containers/buildflags/buildflags.h"  // Growser-gh15
 #include "brave/grit/brave_generated_resources.h"
 #include "components/strings/grit/components_strings.h"
 #include "components/vector_icons/vector_icons.h"
@@ -26,6 +27,7 @@
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/models/image_model.h"
+#include "ui/base/models/simple_combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/base/ui_base_types.h"
 #include "ui/color/color_id.h"
@@ -39,10 +41,12 @@
 #include "ui/views/background.h"
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/controls/button/md_text_button.h"
+#include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/layout/box_layout.h"
 #include "ui/views/view.h"
+#include "ui/views/view_tracker.h"  // Growser-gh15
 #include "ui/views/widget/widget.h"
 
 namespace {
@@ -64,11 +68,68 @@ views::BubbleBorder::Arrow ArrowForAnchor(views::View* anchor) {
              : views::BubbleBorder::RIGHT_TOP;
 }
 
-void AddFieldLabel(views::View* parent, int message_id) {
+views::Label* AddFieldLabel(views::View* parent, int message_id) {
   auto* label = parent->AddChildView(
       std::make_unique<views::Label>(l10n_util::GetStringUTF16(message_id)));
   label->SetHorizontalAlignment(gfx::ALIGN_LEFT);
+  return label;
 }
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+// Growser-gh15
+void AddContainerSelector(views::View* form,
+                          SidebarEditPinBubble::ContainerControl control) {
+  const auto tooltip =
+      l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER_TOOLTIP);
+  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_CONTAINER)
+      ->SetCustomTooltipText(tooltip);
+  std::vector<std::string> ids(1);
+  std::vector<ui::SimpleComboboxModel::Item> items;
+  items.emplace_back(
+      l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_NO_PARTITION));
+  std::optional<size_t> selected;
+  if (control.selected_id.empty()) {
+    selected = 0;
+  }
+  for (auto& [id, label] : control.containers) {
+    if (id == control.selected_id) {
+      selected = items.size();
+    }
+    ids.push_back(std::move(id));
+    items.emplace_back(std::move(label));
+  }
+
+  auto* selector = form->AddChildView(std::make_unique<views::Combobox>(
+      std::make_unique<ui::SimpleComboboxModel>(std::move(items))));
+  selector->SetID(SidebarEditPinBubble::kContainerSelectorId);
+  selector->GetViewAccessibility().SetName(
+      l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CONTAINER));
+  selector->SetTooltipTextAndAccessibleName(tooltip);
+  selector->SetSelectedIndex(selected);
+  selector->SetSizeToLargestLabel(false);
+  selector->SetCallback(base::BindRepeating(
+      [](views::Combobox* selector, const std::vector<std::string>& ids,
+         const base::RepeatingCallback<bool(const std::string&)>& select,
+         std::optional<size_t>& selected) {
+        const auto next = selector->GetSelectedIndex();
+        if (!next || next == selected) {
+          return;
+        }
+        views::ViewTracker tracker(selector);
+        const bool changed = select.Run(ids[*next]);
+        if (!tracker.view()) {
+          return;
+        }
+        if (changed) {
+          selected = next;
+        } else {
+          selector->SetSelectedIndex(selected);
+        }
+      },
+      base::Unretained(selector), std::move(ids), std::move(control.select),
+      base::OwnedRef(selected)));
+}
+#endif
 
 SkBitmap ResizeIcon(const SkBitmap& bitmap, int max_side) {
   const double scale =
@@ -85,13 +146,15 @@ SkBitmap ResizeIcon(const SkBitmap& bitmap, int max_side) {
 }  // namespace
 
 // static
-views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
-                                          std::u16string label,
-                                          const GURL& home,
-                                          const gfx::ImageSkia& page_icon,
-                                          std::string custom_icon,
-                                          SaveCallback save,
-                                          base::OnceClosure remove) {
+views::Widget* SidebarEditPinBubble::Show(
+    views::View* anchor,
+    std::u16string label,
+    const GURL& home,
+    const gfx::ImageSkia& page_icon,
+    std::string custom_icon,
+    SaveCallback save,
+    base::OnceClosure remove,
+    std::optional<ContainerControl> container_control) {
   struct BubbleOwner {
     std::unique_ptr<SidebarEditPinBubble> delegate;
     std::unique_ptr<views::Widget> widget;
@@ -99,7 +162,7 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
   auto owner = std::make_unique<BubbleOwner>();
   owner->delegate.reset(new SidebarEditPinBubble(
       anchor, std::move(label), home, page_icon, std::move(custom_icon),
-      std::move(save), std::move(remove)));
+      std::move(save), std::move(remove), std::move(container_control)));
   auto* owner_ptr = owner.get();
   owner_ptr->widget = views::BubbleDialogDelegate::CreateBubble(
       owner_ptr->delegate.get(),
@@ -132,16 +195,18 @@ views::Widget* SidebarEditPinBubble::Show(views::View* anchor,
 views::Widget* SidebarEditPinBubble::ShowNew(views::View* anchor,
                                              SaveCallback add) {
   return Show(anchor, {}, GURL(), gfx::ImageSkia(), {}, std::move(add),
-              base::OnceClosure());
+              base::OnceClosure(), std::nullopt);
 }
 
-SidebarEditPinBubble::SidebarEditPinBubble(views::View* anchor,
-                                           std::u16string label,
-                                           const GURL& home,
-                                           const gfx::ImageSkia& page_icon,
-                                           std::string custom_icon,
-                                           SaveCallback save,
-                                           base::OnceClosure remove)
+SidebarEditPinBubble::SidebarEditPinBubble(
+    views::View* anchor,
+    std::u16string label,
+    const GURL& home,
+    const gfx::ImageSkia& page_icon,
+    std::string custom_icon,
+    SaveCallback save,
+    base::OnceClosure remove,
+    std::optional<ContainerControl> container_control)
     : BubbleDialogDelegate(anchor, ArrowForAnchor(anchor)),
       original_home_(home),
       page_icon_(page_icon),
@@ -211,6 +276,12 @@ SidebarEditPinBubble::SidebarEditPinBubble(views::View* anchor,
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_RESET_ICON)));
   reset_icon_->SetID(kResetIconButtonId);
   reset_icon_->SetVisible(!custom_icon_.empty());
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  if (container_control) {
+    AddContainerSelector(form, std::move(*container_control));
+  }
+#endif
 
   if (remove_) {
     auto* remove_button =

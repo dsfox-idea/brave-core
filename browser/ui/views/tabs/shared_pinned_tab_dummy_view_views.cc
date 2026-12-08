@@ -33,10 +33,9 @@
 
 // static
 void SharedPinnedTabDummyView::CreateAndInstall(
-    content::WebContents* shared_contents,
     content::WebContents* dummy_contents) {
-  auto dummy_view = base::WrapUnique(
-      new SharedPinnedTabDummyViewViews(shared_contents, dummy_contents));
+  auto dummy_view =
+      base::WrapUnique(new SharedPinnedTabDummyViewViews(dummy_contents));
   auto* dummy_view_ptr = dummy_view.get();
 
   auto* browser = GlobalBrowserCollection::GetInstance()->FindBrowserWithTab(
@@ -59,9 +58,8 @@ void SharedPinnedTabDummyView::CreateAndInstall(
 }
 
 SharedPinnedTabDummyViewViews::SharedPinnedTabDummyViewViews(
-    content::WebContents* shared_contents,
     content::WebContents* dummy_contents)
-    : SharedPinnedTabDummyView(shared_contents, dummy_contents),
+    : SharedPinnedTabDummyView(dummy_contents),
       thumbnail_(ThumbnailTabHelper::From(
                      tabs::TabInterface::GetFromContents(dummy_contents))
                      ->thumbnail()),

@@ -9,15 +9,22 @@
 #include <Carbon/Carbon.h>
 
 #include "base/test/run_until.h"
+#include "brave/components/sidebar/browser/pref_names.h"
 #include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #import "chrome/browser/ui/views/frame/browser_native_widget_mac.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/test/base/interactive_test_utils.h"
+#include "components/prefs/pref_service.h"
 
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CloseTabShortCutShouldBeDisabled) {
+  // Growser-gh15: this tests the tab-strip shortcut. Closing a sidebar pin
+  // intentionally suspends it in place.
+  browser()->GetProfile()->GetPrefs()->SetBoolean(sidebar::kSidebarShowPinnedTabs,
+                                                 false);
   auto* browser = CreateNewBrowser();
   chrome::NewTab(browser, NewTabTypes::kNewTabCommand);
 

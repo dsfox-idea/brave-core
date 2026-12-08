@@ -14,8 +14,10 @@
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/test/shared_pinned_tab_service_browsertest.h"
+#include "brave/components/sidebar/browser/pref_names.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
@@ -25,6 +27,8 @@
 #include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/features.h"
+#include "chrome/browser/ui/tabs/pinned_tab_codec.h"
+#include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/toasts/toast_features.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -32,6 +36,9 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/site_instance.h"
+#include "content/public/browser/storage_partition_config.h"
+#include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "net/dns/mock_host_resolver.h"
@@ -275,6 +282,43 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, ActivatePinnedTab) {
       tab_strip_model_1->GetWebContentsAt(0)));
 }
 
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       MovingSharedPinPreservesEditedMetadata) {
+  auto* source_model = browser()->tab_strip_model();
+  auto* contents = source_model->GetActiveWebContents();
+  const GURL original_home = https_server()->GetURL("a.com", "/original");
+  const GURL edited_home = https_server()->GetURL("a.com", "/edited");
+  ASSERT_TRUE(content::NavigateToURL(contents, original_home));
+  source_model->SetTabPinned(0, true);
+
+  auto* other_browser = CreateNewBrowser();
+  auto* other_model = other_browser->tab_strip_model();
+  ASSERT_TRUE(base::test::RunUntil([&] { return other_model->IsTabPinned(0); }));
+  auto* placeholder = other_model->GetWebContentsAt(0);
+  ASSERT_NE(contents, placeholder);
+  ASSERT_EQ(contents, brave_tabs::ResolveSharedPinnedTab(placeholder));
+  // The receiving window can have stale metadata from before the live edit.
+  sidebar::SetPinnedTabHomeURL(placeholder, original_home);
+  sidebar::EditSidebarPin(browser(), contents, u"Renamed pin", edited_home, {});
+  ASSERT_TRUE(content::WaitForLoadStop(contents));
+
+  BrowserWindow::FromBrowser(other_browser)->Show();
+  ui::ListSelectionModel selection;
+  selection.set_active(0);
+  selection.SetSelectedIndex(0);
+  other_model->SetSelectionFromModel(selection);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return other_model->GetWebContentsAt(0) == contents; }));
+
+  const auto* home = sidebar::GetPinnedTabHomeURL(contents);
+  ASSERT_TRUE(home);
+  EXPECT_EQ(edited_home, *home);
+  const auto* label = sidebar::GetPinnedTabLabel(contents);
+  ASSERT_TRUE(label);
+  EXPECT_EQ(u"Renamed pin", *label);
+}
+
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, NewBrowser) {
   // Precondition
   auto* browser_1 = browser();
@@ -297,6 +341,57 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, NewBrowser) {
       tab_strip_model_2->GetWebContentsAt(0)));
   EXPECT_FALSE(shared_pinned_tab_service->IsSharedContents(
       tab_strip_model_2->GetWebContentsAt(0)));
+}
+
+IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
+                       SameUrlPinsInDifferentPartitionsRemainDistinct) {
+  auto* model_a = browser()->tab_strip_model();
+  const GURL url = https_server()->GetURL("a.com", "/");
+  auto* contents_a = model_a->GetActiveWebContents();
+  ASSERT_TRUE(content::NavigateToURL(contents_a, url));
+  model_a->SetTabPinned(0, true);
+
+  auto* other_browser = CreateNewBrowser();
+  auto* model_b = other_browser->GetTabStripModel();
+  ASSERT_TRUE(base::test::RunUntil([&] { return model_b->IsTabPinned(0); }));
+
+  auto* profile = other_browser->GetProfile();
+  auto config = content::StoragePartitionConfig::Create(
+      profile, "shared-pinned-tab-test", "partition-b", /*in_memory=*/true);
+  auto site = content::SiteInstance::CreateForFixedStoragePartition(
+      profile, url, config);
+  auto contents = content::WebContents::Create({profile, site});
+  auto* contents_b = contents.get();
+  model_b->InsertWebContentsAt(model_b->count(), std::move(contents),
+                               ADD_ACTIVE);
+  ASSERT_TRUE(content::NavigateToURL(contents_b, url));
+  contents = model_b->DetachWebContentsAtForInsertion(
+      model_b->GetIndexOfWebContents(contents_b));
+  model_b->InsertWebContentsAt(0, std::move(contents),
+                               ADD_PINNED | ADD_FORCE_INDEX);
+
+  auto* service = GetForBrowser(browser());
+  ASSERT_TRUE(service);
+  EXPECT_TRUE(service->IsSharedContents(contents_b));
+  EXPECT_FALSE(service->IsDummyContents(contents_b));
+  EXPECT_EQ(2, model_a->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(2, model_b->IndexOfFirstNonPinnedTab());
+
+  PinnedTabCodec::WritePinnedTabs(profile);
+  const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+  ASSERT_EQ(2u, saved.size());
+  EXPECT_EQ(url, saved.front().url);
+  EXPECT_EQ(url, saved.back().url);
+
+  auto replacement = content::WebContents::Create({profile, site});
+  auto* fresh = replacement.get();
+  model_b->DiscardWebContents(contents_b, std::move(replacement)).reset();
+
+  EXPECT_TRUE(service->IsSharedContents(fresh));
+  auto* placeholder =
+      model_a->GetWebContentsAt(model_b->GetIndexOfWebContents(fresh));
+  EXPECT_TRUE(service->IsDummyContents(placeholder));
+  EXPECT_EQ(fresh, brave_tabs::ResolveSharedPinnedTab(placeholder));
 }
 
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, SynchronizeURL) {
@@ -485,6 +580,10 @@ IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest, BringAllTabs) {
 
 IN_PROC_BROWSER_TEST_F(SharedPinnedTabServiceBrowserTest,
                        CloseTabShortCutShouldBeDisabled) {
+  // Growser-gh15: this tests the tab-strip shortcut. Closing a sidebar pin
+  // intentionally suspends it in place.
+  browser()->GetProfile()->GetPrefs()->SetBoolean(sidebar::kSidebarShowPinnedTabs,
+                                                 false);
   auto* browser = CreateNewBrowser();
   chrome::NewTab(browser, NewTabTypes::kNewTabCommand);
 

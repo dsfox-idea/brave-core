@@ -8,6 +8,7 @@
 #include <atomic>
 #include <optional>
 #include <string_view>
+#include <variant>  // Growser-gh15
 
 #include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
@@ -26,7 +27,9 @@
 #include "base/test/run_until.h"
 #include "base/files/file_util.h"
 #include "base/test/scoped_feature_list.h"
+#include "base/test/test_future.h"  // Growser-gh15
 #include "base/test/test_timeouts.h"
+#include "base/threading/thread_restrictions.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/sessions/brave_session_keys.h"  // Growser-gh61
 #include "brave/browser/ui/browser_commands.h"
@@ -61,7 +64,7 @@
 #include "brave/browser/ui/views/sidebar/sidebar_items_scroll_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
-#include "brave/browser/ui/views/tabs/brave_tab_strip.h"
+#include "brave/components/containers/core/browser/containers_settings_handler.h"  // Growser-gh15
 #include "brave/components/containers/core/browser/containers_test_utils.h"
 #include "brave/components/containers/core/common/features.h"
 #include "brave/components/containers/core/mojom/containers.mojom.h"
@@ -96,6 +99,7 @@
 #include "chrome/browser/themes/theme_service_factory.h"
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "brave/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window.h"
@@ -120,6 +124,7 @@
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
+#include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "chrome/common/chrome_switches.h"
@@ -130,6 +135,7 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
@@ -141,6 +147,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/ui_base_features.h"
@@ -166,11 +173,17 @@
 #include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
+#include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
+#include "ui/views/controls/image_view.h"
+#include "ui/views/controls/label.h"
 #include "ui/views/test/views_test_utils.h"
+#include "ui/views/background.h"
+#include "ui/views/bubble/bubble_anchor.h"
 #include "ui/views/view_utils.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/views/paint_info.h"
 #include "ui/compositor/canvas_painter.h"
+#include "ui/gfx/canvas.h"
 #include "ui/views/widget/any_widget_observer.h"  // Growser-gh61
 #include "ui/views/widget/widget_utils.h"
 #include "ui/views/window/dialog_delegate.h"  // Growser-gh61
@@ -4379,19 +4392,328 @@ class SidebarPinnedTabsContainerBrowserTest
   base::test::ScopedFeatureList feature_list_;
 };
 
-// A pinned tab in a container wears the container's accent in the sidebar, and
-// wears the tab strip's answer rather than one worked out again here: the test
-// compares against what BraveTabStrip gives for the same tab, so the two
-// surfaces cannot drift apart without this failing.
+namespace {
+
+// Growser-gh15: create the named Container through Brave's settings handler.
+std::string AddPinTestContainer(Profile *profile,
+                                std::string_view name = "Pin test account",
+                                SkColor color = SK_ColorBLUE) {
+  containers::ContainersSettingsHandler settings(profile->GetPrefs());
+  base::test::TestFuture<
+      std::optional<containers::mojom::ContainerOperationError>>
+      result;
+  settings.AddContainer(
+      containers::MakeContainer("", std::string(name),
+                                containers::mojom::Icon::kDefault, color),
+      result.GetCallback());
+  EXPECT_EQ(std::nullopt, result.Get());
+
+  base::test::TestFuture<std::vector<containers::mojom::ContainerPtr>> list;
+  settings.GetContainers(list.GetCallback());
+  const auto &containers = list.Get();
+  const auto entry =
+      std::ranges::find(containers, name, &containers::mojom::Container::name);
+  return entry == containers.end() ? std::string() : (*entry)->id;
+}
+
+bool PinHasLoaded(tabs::TabHandle handle, const content::WebContents *previous,
+                  const GURL &url) {
+  const auto *tab = handle.Get();
+  if (!tab) {
+    return false;
+  }
+  auto *contents = tab->GetContents();
+  return contents != previous && !contents->IsLoading() &&
+         contents->GetPrimaryMainFrame()->GetLastCommittedURL() == url;
+}
+
+} // namespace
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       SelectsExistingContainerAndReloadsSidebarPin) {
+  auto *profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int index = tab_model()->GetIndexOfTab(handle.Get());
+  const int count = tab_model()->count();
+  ASSERT_LT(index, HostedBySidebar());
+  auto *initial = handle.Get()->GetContents();
+  ASSERT_TRUE(content::ExecJs(initial, "document.cookie = 'session=default'"));
+
+  auto select = [&](bool use_container) {
+    auto *previous = handle.Get()->GetContents();
+    auto *editor = OpenPinEditorForEntry(index);
+    if (!editor) {
+      return false;
+    }
+    auto *selector = views::AsViewClass<views::Combobox>(
+        editor->GetContentsView()->GetViewByID(
+            SidebarEditPinBubble::kContainerSelectorId));
+    if (!selector) {
+      return false;
+    }
+    const auto tooltip = selector->GetTooltipTextAndAccessibleName();
+    EXPECT_FALSE(tooltip.empty());
+    const auto expect_tooltip = [&](views::View* view) {
+      gfx::Point point = view->GetLocalBounds().CenterPoint();
+      auto* handler = view->GetTooltipHandlerForPoint(point);
+      ASSERT_TRUE(handler);
+      views::View::ConvertPointToTarget(view, handler, &point);
+      EXPECT_EQ(tooltip, handler->GetRenderedTooltipText(point));
+    };
+    expect_tooltip(selector);
+    const auto& fields = selector->parent()->children();
+    const auto partition_label = std::ranges::find_if(
+        fields, [](views::View* child) {
+          auto* label = views::AsViewClass<views::Label>(child);
+          return label && label->GetText() == u"Partition";
+        });
+    EXPECT_NE(partition_label, fields.end());
+    if (partition_label != fields.end()) {
+      expect_tooltip(*partition_label);
+    }
+    const auto *model = selector->GetModel();
+    size_t index_of_container = 1;
+    while (index_of_container < model->GetItemCount() &&
+           model->GetItemAt(index_of_container) != u"Pin test account") {
+      ++index_of_container;
+    }
+    if (index_of_container == model->GetItemCount()) {
+      return false;
+    }
+    EXPECT_EQ(use_container ? 0u : index_of_container,
+              selector->GetSelectedIndex());
+    const auto editor_ref = editor->GetWeakPtr();
+    selector->MenuSelectionAt(use_container ? index_of_container : 0);
+    if (editor_ref) {
+      editor_ref->CloseNow();
+    }
+    return base::test::RunUntil(
+        [&] { return PinHasLoaded(handle, previous, home); });
+  };
+
+  ASSERT_TRUE(select(true));
+  auto *isolated = handle.Get()->GetContents();
+  EXPECT_EQ(index, tab_model()->GetIndexOfTab(handle.Get()));
+  EXPECT_EQ(count, tab_model()->count());
+  ASSERT_TRUE(handle.Get()->IsPinned());
+  EXPECT_EQ("", content::EvalJs(isolated, "document.cookie"));
+  ASSERT_TRUE(content::ExecJs(isolated, "document.cookie = 'session=account'"));
+  const auto selection = GetPinnedTabContainerSelection(browser(), isolated);
+  ASSERT_TRUE(selection);
+  EXPECT_EQ(container_id, selection->selected_id);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    return std::ranges::any_of(saved, [&](const auto &pin) {
+      const auto *id = std::get_if<containers::ContainerId>(&pin.container);
+      return pin.url == home && pin.is_sidebar_pinned && id &&
+             id->value() == container_id;
+    });
+  }));
+
+  {
+    content::WebContentsAddedObserver child_observer;
+    ASSERT_TRUE(content::ExecJs(
+        isolated,
+        content::JsReplace("const link = document.createElement('a');"
+                           "link.href = $1; link.target = '_blank';"
+                           "link.rel = 'noopener'; document.body.append(link);"
+                           "link.click();",
+                           embedded_test_server()->GetURL("/title2.html"))));
+    auto *child = child_observer.GetWebContents();
+    ASSERT_TRUE(child);
+    ASSERT_TRUE(content::WaitForLoadStop(child));
+    EXPECT_EQ("session=account", content::EvalJs(child, "document.cookie"));
+  }
+
+  ASSERT_TRUE(select(false));
+  auto *ordinary = handle.Get()->GetContents();
+  EXPECT_EQ("session=default", content::EvalJs(ordinary, "document.cookie"));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    return std::ranges::any_of(saved, [&](const auto &pin) {
+      return pin.url == home && pin.is_sidebar_pinned &&
+             std::holds_alternative<std::monostate>(pin.container);
+    });
+  }));
+
+  ASSERT_TRUE(select(true));
+  EXPECT_EQ("session=account",
+            content::EvalJs(handle.Get()->GetContents(), "document.cookie"));
+}
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       KeepsPinWhenPageRequestsBeforeUnload) {
+  auto* profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto* original = handle.Get()->GetContents();
+  ASSERT_TRUE(content::ExecJs(original, R"(
+    window.onbeforeunload = (event) => {
+      event.preventDefault();
+      event.returnValue = 'unsaved';
+    };
+  )"));
+  EXPECT_TRUE(base::test::RunUntil(
+      [&] { return original->NeedToFireBeforeUnload(); }));
+  EXPECT_FALSE(SetPinnedTabContainer(browser(), original, container_id));
+  auto* current = handle.Get()->GetContents();
+  EXPECT_EQ(original, current);
+  EXPECT_TRUE(content::ExecJs(current, "window.onbeforeunload = null;"));
+  const auto selection = GetPinnedTabContainerSelection(browser(), current);
+  ASSERT_TRUE(selection);
+  EXPECT_TRUE(selection->selected_id.empty());
+}
+
+// Growser-gh15
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
+                       PartitionChipColorUpdatesWhenReassigningPin) {
+  auto* profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string blue = AddPinTestContainer(profile, "Blue account",
+                                               SK_ColorBLUE);
+  const std::string red = AddPinTestContainer(profile, "Red account",
+                                              SK_ColorRED);
+  ASSERT_FALSE(blue.empty());
+  ASSERT_FALSE(red.empty());
+  SetShowPinnedTabs(true);
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+
+  const auto painted_chip_color = [&]() -> std::optional<SkColor> {
+    auto* chip = browser_view()->toolbar_button_provider()
+                     ->GetPageActionBubbleAnchor(kActionShowPartitionedStorage)
+                     .GetIfView();
+    if (!chip || !chip->GetBackground()) {
+      return std::nullopt;
+    }
+    return chip->GetBackground()->color().ResolveToSkColor(
+        chip->GetColorProvider());
+  };
+
+  auto* initial = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), initial, blue));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return PinHasLoaded(handle, initial, home) &&
+           painted_chip_color() == SK_ColorBLUE;
+  }));
+
+  auto* previous = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), previous, red));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return PinHasLoaded(handle, previous, home); }));
+  EXPECT_EQ(SK_ColorRED, painted_chip_color());
+}
+
+// Growser-gh15
+class SidebarPinContainerStartupBrowserTest : public SidebarBrowserTest {
+public:
+  SidebarPinContainerStartupBrowserTest() {
+    set_open_about_blank_on_browser_launch(false);
+  }
+
+private:
+  base::test::ScopedFeatureList feature_list_{
+      containers::features::kContainers};
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
+                       PRE_RestoresSelectedContainer) {
+  auto *profile = browser()->GetProfile();
+  containers::SetContainersEnabled(true, profile->GetPrefs());
+  const std::string container_id = AddPinTestContainer(profile);
+  ASSERT_FALSE(container_id.empty());
+  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
+  SessionStartupPref::SetStartupPref(
+      profile, SessionStartupPref(SessionStartupPref::DEFAULT));
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), home));
+  const auto handle = tab_model()->GetActiveTab()->GetHandle();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  auto *original = handle.Get()->GetContents();
+  ASSERT_TRUE(SetPinnedTabContainer(browser(), original, container_id));
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return PinHasLoaded(handle, original, home); }));
+  ASSERT_TRUE(content::ExecJs(
+      handle.Get()->GetContents(),
+      "document.cookie = 'session=account; Max-Age=3600; Path=/'"));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    const auto saved = PinnedTabCodec::ReadPinnedTabs(profile);
+    if (saved.size() != 1 || saved.front().url != home) {
+      return false;
+    }
+    const auto *id =
+        std::get_if<containers::ContainerId>(&saved.front().container);
+    return id && id->value() == container_id;
+  }));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinContainerStartupBrowserTest,
+                       RestoresSelectedContainer) {
+  const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
+  ASSERT_EQ(1u, saved.size());
+  const auto *id =
+      std::get_if<containers::ContainerId>(&saved.front().container);
+  ASSERT_TRUE(id);
+  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
+  auto *pin = tab_model()->GetWebContentsAt(0);
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(saved.front().url, *GetPinnedTabHomeURL(pin));
+  const auto selection = GetPinnedTabContainerSelection(browser(), pin);
+  ASSERT_TRUE(selection);
+  EXPECT_EQ(id->value(), selection->selected_id);
+
+  // Cookies are scoped to the host. The server in this run may use a new port.
+  ASSERT_TRUE(embedded_test_server()->Start());
+  const GURL home = embedded_test_server()->GetURL("/title1.html");
+  content::TestNavigationObserver reopen(pin);
+  EditSidebarPin(browser(), pin, u"", home, {});
+  tab_model()->ActivateTabAt(0);
+  reopen.Wait();
+  ASSERT_TRUE(reopen.last_navigation_succeeded());
+  EXPECT_EQ(home, reopen.last_navigation_url());
+  EXPECT_EQ("session=account", content::EvalJs(pin, "document.cookie"));
+}
+
+// A sidebar pin uses the native Container border color and paints only a thin
+// outline on the accent layer.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
                        EntryWearsContainerAccent) {
   containers::SetContainersEnabled(true, browser()->GetProfile()->GetPrefs());
 
-  auto container = containers::mojom::Container::New();
-  container->id = "growser-148-test";
-  container->name = "Test";
-  container->icon = containers::mojom::Icon::kWork;
-  container->background_color = SK_ColorBLUE;
+  const std::string container_id = AddPinTestContainer(browser()->GetProfile());
+  ASSERT_FALSE(container_id.empty());
+  auto container = containers::MakeContainer(container_id, "Pin test account");
+  const SkColor expected_color = container->background_color;
   // A real URL, not about:blank: the container is carried by the storage
   // partition the tab is created with, and about:blank does not get one.
   ASSERT_TRUE(embedded_test_server()->Start());
@@ -4405,54 +4727,37 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
   const int index = tab_model()->GetIndexOfWebContents(contents);
   ASSERT_LT(index, tab_model()->IndexOfFirstNonPinnedTab());
 
-  // Capture what the strip draws for this tab BEFORE the sidebar takes it
-  // over: a hosted tab is hidden, and a hidden view paints nothing, so a
-  // capture taken afterwards would be blank and prove nothing.
-  {
-    auto* strip_before = views::AsViewClass<BraveTabStrip>(
-        browser_view()->horizontal_tab_strip_for_testing());
-    Tab* tab_before = strip_before->tab_at(index);
-    if (const char* dir = getenv("GROWSER_TEST_PNG_DIR")) {
-      SkBitmap tab_bitmap;
-      const gfx::Size tab_size(tab_before->bounds().right(), tab_before->bounds().bottom());
-      {
-        ui::CanvasPainter tab_painter(&tab_bitmap, tab_size, 1.f,
-                                      SK_ColorTRANSPARENT, false);
-        tab_before->Paint(views::PaintInfo::CreateRootPaintInfo(tab_painter.context(),
-                                                         tab_size));
-      }
-      std::optional<std::vector<uint8_t>> tab_png =
-          gfx::PNGCodec::EncodeBGRASkBitmap(tab_bitmap, false);
-      if (tab_png) {
-        base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
-                            "tabstrip-pinned-tab.png"),
-                        *tab_png);
-      }
-    }
-
-  }
-
   SetShowPinnedTabs(true);
   ASSERT_GT(HostedBySidebar(), index);
 
-  auto* tab_strip = views::AsViewClass<BraveTabStrip>(
-      browser_view()->horizontal_tab_strip_for_testing());
-  Tab* tab = tab_strip->tab_at(index);
-  ASSERT_TRUE(tab_strip->ShouldPaintTabAccent(tab))
-      << "the tab strip does not think this tab is in a container";
-
   auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
   ASSERT_TRUE(entry);
-  ASSERT_TRUE(entry->accent_colors().has_value());
+  ASSERT_TRUE(entry->container_border_color());
+  EXPECT_NE(SK_AlphaTRANSPARENT, SkColorGetA(*entry->container_border_color()));
 
-  const auto expected = tab_strip->GetTabAccentColors(tab);
-  ASSERT_TRUE(expected.has_value());
-  EXPECT_EQ(expected->border_color, entry->accent_colors()->border_color);
-  EXPECT_EQ(expected->background_color,
-            entry->accent_colors()->background_color);
-  EXPECT_EQ(expected->icon_border_color,
-            entry->accent_colors()->icon_border_color);
-  EXPECT_TRUE(entry->has_accent_icon());
+  auto* sidebar = GetSidebarPinnedTabsView();
+  const auto active_bar_color = [sidebar](const SidebarPinnedTabView& pin) {
+    gfx::Canvas canvas(sidebar->size(), 1.f, /*is_opaque=*/false);
+    sidebar->OnPaintBackground(&canvas);
+    const int center_y = pin.y() + pin.GetContentsBounds().CenterPoint().y();
+    return canvas.GetBitmap().getColor(sidebar->width() - 1, center_y);
+  };
+  const SkColor container_pin_active_bar = active_bar_color(*entry);
+  EXPECT_NE(SK_ColorTRANSPARENT, container_pin_active_bar);
+
+  // Compare the active marker with an unassigned pin, then check that the
+  // inactive Container pin still shows its own outline.
+  ASSERT_NE(index, 0);
+  tab_model()->ActivateTabAt(0);
+  RunLayout();
+  auto* unassigned = sidebar->GetEntryForTesting(0);
+  ASSERT_TRUE(unassigned);
+  ASSERT_TRUE(unassigned->is_active_tab());
+  EXPECT_EQ(container_pin_active_bar, active_bar_color(*unassigned));
+  entry = GetSidebarPinnedTabsView()->GetEntryForTesting(index);
+  ASSERT_TRUE(entry);
+  EXPECT_FALSE(entry->is_active_tab());
+  EXPECT_EQ(expected_color, entry->container_border_color());
 
   // Painted, not just stored - but the accent lives on its own layer (it has
   // to, to sit above the ink drop), and a layer is absent from any capture of
@@ -4462,11 +4767,20 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     views::View* overlay = entry->GetAccentOverlayForTesting();
     ASSERT_TRUE(overlay);
     EXPECT_TRUE(entry->IsAccentOnItsOwnLayer());
-    EXPECT_EQ(entry->GetContentsBounds().size(), overlay->size())
-        << "the accent overlay does not cover the button";
+    const auto favicon = std::ranges::find_if(
+        entry->children(), [](const views::View* child) {
+          return views::IsViewClass<views::ImageView>(child);
+        });
+    ASSERT_NE(entry->children().end(), favicon);
+    const gfx::Rect favicon_bounds = (*favicon)->bounds();
+    EXPECT_EQ(favicon_bounds.CenterPoint(), overlay->bounds().CenterPoint());
+    EXPECT_EQ(overlay->width(), overlay->height());
+    auto padded_favicon = favicon_bounds;
+    padded_favicon.Outset(2);
+    EXPECT_EQ(padded_favicon, overlay->bounds());
 
     SkBitmap bitmap;
-    const gfx::Size size(overlay->bounds().right(), overlay->bounds().bottom());
+    const gfx::Size size = overlay->size();
     {
       // CanvasPainter rasterises into the bitmap in its destructor: reading it
       // while the painter is alive reports "nothing painted" for a view that
@@ -4480,8 +4794,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
     for (int x = 0; x < size.width(); x++) {
       for (int y = 0; y < size.height(); y++) {
         const SkColor color = bitmap.getColor(x, y);
-        if (color == expected->background_color ||
-            color == expected->border_color) {
+        if (color == expected_color) {
           accent_pixels++;
         }
       }
@@ -4492,6 +4805,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
           gfx::PNGCodec::EncodeBGRASkBitmap(bitmap, false);
       LOG(ERROR) << "overlay " << size.ToString() << " accent=" << accent_pixels;
       if (png) {
+        base::ScopedAllowBlockingForTesting allow_blocking;
         base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
                             "sidebar-entry-accent.png"),
                         *png);
@@ -4500,37 +4814,41 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsContainerBrowserTest,
 
     EXPECT_GT(accent_pixels, 0) << "the accent never reached the pixels";
 
-    // Growser-150: the light for the active tab is painted on the entry's own
-    // canvas (it has to be, to sit under the favicon), so unlike the accent it
-    // does show up in a canvas capture - of the whole block, so that "only the
-    // active entry has it" is visible in one picture.
-    if (const char* dir = getenv("GROWSER_TEST_PNG_DIR")) {
-      views::View* block = GetSidebarPinnedTabsView();
-      SkBitmap block_bitmap;
-      const gfx::Size block_size(block->bounds().right(),
-                                 block->bounds().bottom());
-      {
-        ui::CanvasPainter block_painter(&block_bitmap, block_size, 1.f,
-                                        SK_ColorTRANSPARENT, false);
-        block->Paint(views::PaintInfo::CreateRootPaintInfo(
-            block_painter.context(), block_size));
+    // At 1x scale each center line intersects one pixel at each edge.
+    int center_column_pixels = 0;
+    int center_row_pixels = 0;
+    const int center = size.width() / 2;
+    for (int i = 0; i < size.width(); ++i) {
+      if (SkColorGetA(bitmap.getColor(center, i)) != 0) {
+        ++center_column_pixels;
       }
-      std::optional<std::vector<uint8_t>> block_png =
-          gfx::PNGCodec::EncodeBGRASkBitmap(block_bitmap, false);
-      if (block_png) {
-        base::WriteFile(base::FilePath::FromUTF8Unsafe(dir).AppendASCII(
-                            "sidebar-block-live.png"),
-                        *block_png);
+      if (SkColorGetA(bitmap.getColor(i, center)) != 0) {
+        ++center_row_pixels;
       }
     }
+    EXPECT_EQ(2, center_column_pixels);
+    EXPECT_EQ(2, center_row_pixels);
+    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(0, 0));
+    EXPECT_EQ(SK_ColorTRANSPARENT, bitmap.getColor(center, center));
   }
-
 
   // A tab in no container is drawn plain - the entries the fixture pinned.
   auto* plain = GetSidebarPinnedTabsView()->GetEntryForTesting(0);
   ASSERT_TRUE(plain);
-  EXPECT_FALSE(plain->accent_colors().has_value());
-  EXPECT_FALSE(plain->has_accent_icon());
+  EXPECT_FALSE(plain->container_border_color().has_value());
+  EXPECT_FALSE(plain->GetAccentOverlayForTesting()->GetVisible());
+
+  // Editing a Container in Settings updates its pinned tab without switching
+  // tabs or reloading the page.
+  containers::ContainersSettingsHandler settings(
+      browser()->GetProfile()->GetPrefs());
+  base::test::TestFuture<
+      std::optional<containers::mojom::ContainerOperationError>> update_result;
+  container->background_color = SK_ColorRED;
+  settings.UpdateContainer(std::move(container), update_result.GetCallback());
+  ASSERT_EQ(std::nullopt, update_result.Get());
+  EXPECT_EQ(SK_ColorRED, entry->container_border_color());
+  EXPECT_EQ(contents, tab_model()->GetWebContentsAt(index));
 }
 
 
