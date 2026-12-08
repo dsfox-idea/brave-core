@@ -14,6 +14,7 @@
 #include "base/base64.h"
 #include "base/containers/flat_set.h"
 #include "base/containers/span.h"
+#include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/json/json_reader.h"
 #include "base/json/json_writer.h"
@@ -58,9 +59,22 @@
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
+#include "brave/browser/containers/container_specifier_utils.h"
+#include "brave/browser/containers/containers_service_factory.h"
+#include "brave/components/containers/content/browser/containers_web_contents_user_data.h"
 #include "brave/components/containers/content/browser/storage_partition_utils.h"
+#include "brave/components/containers/core/browser/containers_service.h"
+#include "brave/components/containers/core/common/features.h"
+#include "brave/components/containers/core/mojom/containers.mojom.h"
+#include "content/public/browser/navigation_entry_restore_context.h"
 #include "content/public/browser/security_principal.h"
 #include "content/public/browser/site_instance.h"
+#include "content/public/browser/storage_partition_config.h"
+#include "third_party/blink/public/common/page_state/page_state.h"
+
+namespace brave_tabs {
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
+}  // namespace brave_tabs
 #endif
 
 namespace sidebar {
@@ -207,6 +221,32 @@ bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) 
              controller->pinned_tab_count_hosted_by_sidebar();
 }
 
+#if BUILDFLAG(ENABLE_CONTAINERS)
+// Growser-gh15: a shared pin can live in another window of this profile.
+tabs::TabInterface* GetContainerEditablePin(BrowserWindowInterface* browser,
+                                            content::WebContents* contents) {
+  if (!browser || !browser->GetProfile()->IsRegularProfile() ||
+      !base::FeatureList::IsEnabled(containers::features::kContainers)) {
+    return nullptr;
+  }
+  auto* service = ContainersServiceFactory::GetForProfile(browser->GetProfile());
+  if (!service || !service->ShouldShowContainerControls()) {
+    return nullptr;
+  }
+  contents = brave_tabs::ResolveSharedPinnedTab(contents);
+  if (!contents || contents->GetBrowserContext() != browser->GetProfile()) {
+    return nullptr;
+  }
+  auto* tab = tabs::TabInterface::MaybeGetFromContents(contents);
+  const auto* home = GetPinnedTabHomeURL(contents);
+  if (!tab || !tab->IsPinned() || !home || !home->SchemeIsHTTPOrHTTPS()) {
+    return nullptr;
+  }
+  auto* owner = tab->GetBrowserWindowInterface();
+  return owner && !owner->GetTabStripModel()->closing_all() ? tab : nullptr;
+}
+#endif
+
 void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
   // Save after the model or startup transaction, when the window and all of
   // its newly pinned tabs are visible to the profile's pinned-tab codec.
@@ -329,6 +369,116 @@ void RestorePinnedTabAppearance(content::WebContents* contents,
                       icon ? *icon : std::string());
 }
 
+std::optional<PinContainerSelection> GetPinnedTabContainerSelection(
+    BrowserWindowInterface* browser,
+    content::WebContents* contents) {
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  auto* tab = GetContainerEditablePin(browser, contents);
+  if (!tab) {
+    return std::nullopt;
+  }
+  auto* service = ContainersServiceFactory::GetForProfile(browser->GetProfile());
+  PinContainerSelection selection;
+  selection.selected_id =
+      containers::GetContainerIdForWebContents(tab->GetContents());
+  auto named = service->GetContainers();
+  // Preserve the current selection even if this pin opened in a temporary
+  // Container. The other choices come from the normal Containers list.
+  if (!selection.selected_id.empty() &&
+      std::ranges::none_of(named, [&](const auto& container) {
+        return container->id == selection.selected_id;
+      })) {
+    if (auto active = service->GetRuntimeContainerById(selection.selected_id)) {
+      named.push_back(std::move(active));
+    }
+  }
+  for (const auto& container : named) {
+    selection.containers.emplace_back(container->id,
+                                      base::UTF8ToUTF16(container->name));
+  }
+  return selection;
+#else
+  return std::nullopt;
+#endif
+}
+
+bool SetPinnedTabContainer(BrowserWindowInterface* browser,
+                           content::WebContents* contents,
+                           const std::string& container_id) {
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  auto* tab = GetContainerEditablePin(browser, contents);
+  if (!tab) {
+    return false;
+  }
+  contents = tab->GetContents();
+  if (containers::GetContainerIdForWebContents(contents) == container_id) {
+    return true;
+  }
+  // Growser-gh15: replacing WebContents bypasses the standard close flow.
+  // Leave pages that request a beforeunload dialog intact.
+  if (contents->NeedToFireBeforeUnload()) {
+    return false;
+  }
+  auto* owner = tab->GetBrowserWindowInterface();
+  auto* profile = owner->GetProfile();
+  std::optional<content::StoragePartitionConfig> partition;
+  if (!container_id.empty()) {
+    partition = containers::GetStoragePartitionConfigForContainerSpecifier(
+        profile, containers::ContainerId(container_id));
+    if (!partition) {
+      return false;
+    }
+  }
+
+  const auto& committed = contents->GetLastCommittedURL();
+  auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  const GURL url = !contents->WasDiscarded() && committed.SchemeIsHTTPOrHTTPS()
+                       ? committed
+                       : data->url;
+  content::WebContents::CreateParams params(profile);
+  params.initially_hidden =
+      contents->GetVisibility() == content::Visibility::HIDDEN;
+  params.last_active_time = contents->GetLastActiveTime();
+  params.last_active_time_ticks = contents->GetLastActiveTimeTicks();
+  if (partition) {
+    params.site_instance = content::SiteInstance::CreateForFixedStoragePartition(
+        profile, url, *partition);
+  }
+  auto replacement = content::WebContents::Create(params);
+  auto* new_contents = replacement.get();
+  containers::ContainersWebContentsUserData::CreateForWebContents(
+      new_contents, partition ? partition->partition_name() : std::string());
+  new_contents->SetAudioMuted(contents->IsAudioMuted());
+
+  // Give the normal pin and session codecs an entry to save while loading.
+  auto entry = content::NavigationController::CreateNavigationEntry(
+      url, content::Referrer(), /*initiator_origin=*/std::nullopt,
+      /*initiator_base_url=*/std::nullopt, ui::PAGE_TRANSITION_AUTO_BOOKMARK,
+      /*is_renderer_initiated=*/false, /*extra_headers=*/{}, profile,
+      /*blob_url_loader_factory=*/nullptr);
+  auto restore_context = content::NavigationEntryRestoreContext::Create();
+  entry->SetPageState(blink::PageState::CreateFromURL(url),
+                      restore_context.get());
+  if (partition) {
+    entry->SetStoragePartitionKeyToRestore(
+        std::pair(partition->partition_domain(), partition->partition_name()));
+  }
+  std::vector<std::unique_ptr<content::NavigationEntry>> entries;
+  entries.push_back(std::move(entry));
+  new_contents->GetController().Restore(0, content::RestoreType::kRestored,
+                                        &entries);
+  data->reopen_at_home = false;
+  auto previous = owner->GetTabStripModel()->DiscardWebContents(
+      contents, std::move(replacement));
+  SavePinSessionData(owner, new_contents);
+  SchedulePinnedTabPreferencesSave(owner);
+  new_contents->GetController().LoadIfNecessary();
+  return true;
+#else
+  return false;
+#endif
+}
+
 void EditSidebarPin(BrowserWindowInterface* browser,
                     content::WebContents* contents,
                     const std::u16string& label,
@@ -429,8 +579,11 @@ void OnPinnedTabMoved(tabs::TabInterface* tab) {
 
 void CopyPinnedTabHomeURL(content::WebContents* old_contents,
                           content::WebContents* new_contents) {
+  // Growser-gh15: moving a shared pin can replace a placeholder with the live
+  // contents. Keep the live pin's saved metadata in that case.
   if (brave_tabs::ResolveSharedPinnedTab(old_contents) != old_contents ||
-      brave_tabs::ResolveSharedPinnedTab(new_contents) != new_contents) {
+      brave_tabs::ResolveSharedPinnedTab(new_contents) != new_contents ||
+      SidebarPinnedTabData::FromWebContents(new_contents)) {
     return;
   }
   if (const auto* old = SidebarPinnedTabData::FromWebContents(old_contents)) {

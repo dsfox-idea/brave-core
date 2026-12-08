@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 
+#include <algorithm>
 #include <memory>
 #include <utility>
 
@@ -31,26 +32,14 @@
 
 namespace {
 
-// The tab strip's badge, at its numbers: a 16px disc carrying a 12px container
-// icon (BraveTab::SmallAccentIconView).
-constexpr int kBadgeSize = 16;
-constexpr int kBadgeIconSize = 12;
-
-// The accent outline. The tab strip strokes the tab's own rounded-rectangle
-// shape, so the entry gets a rounded rectangle too rather than a circle - a
-// ring reads as a different thing standing next to the strip.
+// Leave room between the favicon and its one-DIP Container outline.
+constexpr int kOutlineIconPadding = 2;
 constexpr float kOutlineStrokeWidth = 1.0f;
-constexpr float kOutlineCornerRadius = 8.0f;
+constexpr float kOutlineCornerRadius = 5.0f;
 
 }  // namespace
 
-// Everything accent-coloured lives here, on its own layer, and that is the
-// point: ConfigureInkDrop puts the button's ink drop in LayerRegion::kAbove, so
-// anything painted onto the button's canvas ends up *under* the hover and
-// activation highlight - which is what made the badge look like it was behind
-// the favicon and washed the entry out after a hover. The tab strip has the
-// same problem and answers it the same way: BraveTab::SmallAccentIconView is a
-// child that paints to a layer.
+// Paint the outline above the button's hover and activation highlight.
 class SidebarPinnedTabView::AccentOverlayView : public views::View {
   METADATA_HEADER(AccentOverlayView, views::View)
 
@@ -66,16 +55,17 @@ class SidebarPinnedTabView::AccentOverlayView : public views::View {
   AccentOverlayView& operator=(const AccentOverlayView&) = delete;
   ~AccentOverlayView() override = default;
 
-  void SetAccent(std::optional<TabAccentColors> colors, ui::ImageModel icon) {
-    colors_ = colors;
-    icon_ = std::move(icon);
-    SetVisible(colors_.has_value());
+  void SetColor(std::optional<SkColor> color) {
+    color_ = color;
+    SetVisible(color_.has_value());
     SchedulePaint();
   }
 
+  std::optional<SkColor> color() const { return color_; }
+
   // views::View:
   void OnPaint(gfx::Canvas* canvas) override {
-    if (!colors_.has_value()) {
+    if (!color_.has_value()) {
       return;
     }
 
@@ -86,38 +76,12 @@ class SidebarPinnedTabView::AccentOverlayView : public views::View {
     outline_flags.setAntiAlias(true);
     outline_flags.setStyle(cc::PaintFlags::kStroke_Style);
     outline_flags.setStrokeWidth(kOutlineStrokeWidth);
-    outline_flags.setColor(colors_->border_color);
+    outline_flags.setColor(*color_);
     canvas->DrawRoundRect(bounds, kOutlineCornerRadius, outline_flags);
-
-    if (icon_.IsEmpty()) {
-      return;
-    }
-
-    // Bottom-left, where BraveTab puts the small accent icon.
-    const gfx::Point center(GetLocalBounds().x() + kBadgeSize / 2,
-                            GetLocalBounds().bottom() - kBadgeSize / 2);
-
-    cc::PaintFlags badge_flags;
-    badge_flags.setAntiAlias(true);
-    badge_flags.setStyle(cc::PaintFlags::kFill_Style);
-    badge_flags.setColor(colors_->background_color);
-    canvas->DrawCircle(center, kBadgeSize / 2, badge_flags);
-
-    badge_flags.setStyle(cc::PaintFlags::kStroke_Style);
-    badge_flags.setStrokeWidth(1);
-    badge_flags.setColor(colors_->icon_border_color);
-    canvas->DrawCircle(center, kBadgeSize / 2 - 0.5f, badge_flags);
-
-    const gfx::ImageSkia image = icon_.Rasterize(GetColorProvider());
-    canvas->DrawImageInt(image, 0, 0, image.width(), image.height(),
-                         center.x() - kBadgeIconSize / 2,
-                         center.y() - kBadgeIconSize / 2, kBadgeIconSize,
-                         kBadgeIconSize, true);
   }
 
  private:
-  std::optional<TabAccentColors> colors_;
-  ui::ImageModel icon_;
+  std::optional<SkColor> color_;
 };
 
 BEGIN_METADATA(SidebarPinnedTabView, AccentOverlayView)
@@ -131,12 +95,13 @@ SidebarPinnedTabView::SidebarPinnedTabView(
 
 SidebarPinnedTabView::~SidebarPinnedTabView() = default;
 
-void SidebarPinnedTabView::SetContainerAccent(
-    std::optional<TabAccentColors> colors,
-    ui::ImageModel icon) {
-  accent_colors_ = colors;
-  has_accent_icon_ = !icon.IsEmpty();
-  accent_overlay_->SetAccent(colors, std::move(icon));
+void SidebarPinnedTabView::SetContainerBorderColor(
+    std::optional<SkColor> color) {
+  accent_overlay_->SetColor(color);
+}
+
+std::optional<SkColor> SidebarPinnedTabView::container_border_color() const {
+  return accent_overlay_->color();
 }
 
 bool SidebarPinnedTabView::IsAccentOnItsOwnLayer() const {
@@ -160,8 +125,19 @@ views::View* SidebarPinnedTabView::GetAccentOverlayForTesting() {
 void SidebarPinnedTabView::Layout(PassKey key) {
   LayoutSuperclass<SidebarItemView>(this);
 
-  // Over the favicon, inside the button's own margins.
-  accent_overlay_->SetBoundsRect(GetContentsBounds());
+  // Growser-gh15: follow the favicon's position, independent of the tile size.
+  const gfx::Rect& icon = image_container_view()->bounds();
+  if (icon.IsEmpty()) {
+    accent_overlay_->SetBoundsRect({});
+    return;
+  }
+  const int side = std::min({std::max(icon.width(), icon.height()) +
+                                 2 * kOutlineIconPadding,
+                             width(), height()});
+  const gfx::Point center = icon.CenterPoint();
+  gfx::Rect outline(center.x() - side / 2, center.y() - side / 2, side, side);
+  outline.AdjustToFit(GetLocalBounds());
+  accent_overlay_->SetBoundsRect(outline);
 }
 
 // Growser-165: everything below only forwards. The block decides what the

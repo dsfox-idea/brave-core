@@ -6,8 +6,7 @@
 #include "brave/browser/ui/tabs/shared_pinned_tab_dummy_view.h"
 
 SharedPinnedTabDummyView::SharedPinnedTabDummyView(
-    content::WebContents* shared_contents,
     content::WebContents* dummy_contents)
-    : shared_contents_(shared_contents), dummy_contents_(dummy_contents) {}
+    : dummy_contents_(dummy_contents) {}
 
 SharedPinnedTabDummyView::~SharedPinnedTabDummyView() = default;

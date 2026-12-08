@@ -35,6 +35,9 @@
 #include "chrome/browser/ui/webui/webui_embedding_context.h"
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/navigation_handle.h"
+#include "content/public/browser/security_principal.h"
+#include "content/public/browser/site_instance.h"
+#include "content/public/browser/storage_partition_config.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 
@@ -59,6 +62,7 @@ class DummyContentsData
   static void RemoveFromWebContents(content::WebContents* contents);
 
   void SynchronizeURL();
+  void RebindSharedContents(content::WebContents* contents);
 
   content::WebContents* dummy_contents() { return shared_contents_; }
   content::WebContents* shared_contents() { return shared_contents_; }
@@ -112,6 +116,14 @@ class SharedContentsData
 
   void RemoveDummyContents(content::WebContents* contents) {
     dummy_contentses_.erase(contents);
+  }
+
+  void TransferDummyContentsTo(SharedContentsData& replacement) {
+    dummy_contentses_.swap(replacement.dummy_contentses_);
+    for (content::WebContents* dummy : replacement.dummy_contentses_) {
+      DummyContentsData::FromWebContents(dummy)->RebindSharedContents(
+          replacement.web_contents());
+    }
   }
 
  private:
@@ -191,21 +203,32 @@ void DummyContentsData::SynchronizeURL() {
       visible_url);
 }
 
+void DummyContentsData::RebindSharedContents(content::WebContents* contents) {
+  shared_contents_ = contents;
+  SynchronizeURL();
+}
+
 void DummyContentsData::ShowDummyView() {
-  SharedPinnedTabDummyView::CreateAndInstall(shared_contents_, dummy_contents_);
+  SharedPinnedTabDummyView::CreateAndInstall(dummy_contents_);
 }
 
 WEB_CONTENTS_USER_DATA_KEY_IMPL(DummyContentsData);
+
+const content::StoragePartitionConfig& GetPinStoragePartitionConfig(
+    content::WebContents* contents) {
+  return brave_tabs::ResolveSharedPinnedTab(contents)->GetSiteInstance()
+      ->GetSecurityPrincipal()
+      .GetStoragePartitionConfig();
+}
 
 }  // namespace
 
 // Growser-gh12
 content::WebContents* brave_tabs::ResolveSharedPinnedTab(
     content::WebContents* contents) {
-  if (auto* dummy = DummyContentsData::FromWebContents(contents)) {
-    return dummy->shared_contents();
-  }
-  return contents;
+  auto* placeholder =
+      contents ? DummyContentsData::FromWebContents(contents) : nullptr;
+  return placeholder ? placeholder->shared_contents() : contents;
 }
 
 SharedPinnedTabService::SharedPinnedTabService(Profile* profile)
@@ -539,7 +562,10 @@ void SharedPinnedTabService::OnTabAdded(
         tab_strip_model->GetTabAtIndex(current_index));
     if (static_cast<int>(pinned_tab_data_.size()) > current_index &&
         pinned_tab_data_.at(current_index).renderer_data.last_committed_url ==
-            tab_renderer_data.last_committed_url) {
+            tab_renderer_data.last_committed_url &&
+        GetPinStoragePartitionConfig(
+            pinned_tab_data_.at(current_index).shared_contents) ==
+            GetPinStoragePartitionConfig(contents_with_index.contents)) {
       DummyContentsData::CreateForWebContents(
           /* dummy_contents= */ contents_with_index.contents,
           /* shared_contents= */ pinned_tab_data_.at(current_index)
@@ -558,6 +584,26 @@ void SharedPinnedTabService::OnTabAdded(
 
     SynchronizeNewPinnedTab(contents_with_index.index);
   }
+}
+
+void SharedPinnedTabService::OnTabReplaced(
+    const TabStripModelChange::Replace& replace) {
+  auto* old_data = SharedContentsData::FromWebContents(replace.old_contents);
+  if (!old_data) {
+    return;
+  }
+
+  auto pinned_tab = std::ranges::find(pinned_tab_data_, replace.old_contents,
+                                      &PinnedTabData::shared_contents);
+  if (pinned_tab == pinned_tab_data_.end()) {
+    return;
+  }
+
+  SharedContentsData::CreateForWebContents(replace.new_contents);
+  pinned_tab->shared_contents = replace.new_contents;
+  old_data->TransferDummyContentsTo(
+      *SharedContentsData::FromWebContents(replace.new_contents));
+  OnTabChangedAt(replace.tab, TabChangeType::kAll);
 }
 
 void SharedPinnedTabService::OnTabMoved(TabStripModel* tab_strip_model,
@@ -828,9 +874,12 @@ void SharedPinnedTabService::SynchronizeNewBrowser(
 
   if (std::ranges::equal(
           new_pinned_tabs, pinned_tab_data_,
-          [&](const auto& new_pin_tab, const auto& old_pin_tab) {
+          [](const auto& new_pin_tab, const auto& old_pin_tab) {
             return new_pin_tab.renderer_data.last_committed_url ==
-                   old_pin_tab.renderer_data.last_committed_url;
+                       old_pin_tab.renderer_data.last_committed_url &&
+                   GetPinStoragePartitionConfig(new_pin_tab.shared_contents) ==
+                       GetPinStoragePartitionConfig(
+                           old_pin_tab.shared_contents);
           })) {
     DVLOG(2) << __FUNCTION__ << " Shared pinned tabs in sync";
     // Tabs are already in sync. Check web contents data is attached properly

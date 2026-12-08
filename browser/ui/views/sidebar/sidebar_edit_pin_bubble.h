@@ -10,6 +10,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "base/functional/callback.h"
@@ -39,11 +40,19 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   using SaveCallback = base::RepeatingCallback<
       void(const std::u16string&, const GURL&, const std::string&)>;
 
+  // Growser-gh15
+  struct ContainerControl {
+    std::vector<std::pair<std::string, std::u16string>> containers;
+    std::string selected_id;
+    base::RepeatingCallback<bool(const std::string&)> select;
+  };
+
   static constexpr int kLabelFieldId = 1;
   static constexpr int kURLFieldId = 2;
   static constexpr int kRemoveButtonId = 3;
   static constexpr int kIconButtonId = 4;
   static constexpr int kResetIconButtonId = 5;
+  static constexpr int kContainerSelectorId = 6;  // Growser-gh15
 
   static views::Widget* Show(views::View* anchor,
                              std::u16string label,
@@ -52,7 +61,8 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                              const gfx::ImageSkia& current_icon,
                              std::string custom_icon,
                              SaveCallback save,
-                             base::OnceClosure remove);
+                             base::OnceClosure remove,
+                             std::optional<ContainerControl> container_control);
 
   static views::Widget* ShowNew(views::View* anchor, SaveCallback add);
 
@@ -70,7 +80,8 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                        const gfx::ImageSkia& current_icon,
                        std::string custom_icon,
                        SaveCallback save,
-                       base::OnceClosure remove);
+                       base::OnceClosure remove,
+                       std::optional<ContainerControl> container_control);
 
   void ContentsChanged(views::Textfield* sender,
                        const std::u16string& new_contents) override;

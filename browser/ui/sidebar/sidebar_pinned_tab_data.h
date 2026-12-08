@@ -7,8 +7,10 @@
 #define BRAVE_BROWSER_UI_SIDEBAR_SIDEBAR_PINNED_TAB_DATA_H_
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 class BrowserWindowInterface;
@@ -42,6 +44,19 @@ std::string GetPinnedTabEncodedIcon(content::WebContents* contents);
 std::string SerializePinnedTabAppearance(content::WebContents* contents);
 void RestorePinnedTabAppearance(content::WebContents* contents,
                                 std::string_view appearance);
+// Growser-gh15: select a Brave Container for this sidebar pin.
+struct PinContainerSelection {
+  std::vector<std::pair<std::string, std::u16string>> containers;
+  std::string selected_id;
+};
+
+std::optional<PinContainerSelection> GetPinnedTabContainerSelection(
+    BrowserWindowInterface* browser,
+    content::WebContents* contents);
+bool SetPinnedTabContainer(BrowserWindowInterface* browser,
+                           content::WebContents* contents,
+                           const std::string& container_id);
+
 void EditSidebarPin(BrowserWindowInterface* browser,
                     content::WebContents* contents,
                     const std::u16string& label,

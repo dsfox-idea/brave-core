@@ -25,6 +25,17 @@ class Profile;
 class BrowserWindowInterface;
 class BrowserCollection;
 
+namespace content {
+class WebContents;
+}  // namespace content
+
+namespace brave_tabs {
+
+// Returns the live pin for a placeholder, or the supplied contents otherwise.
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
+
+}  // namespace brave_tabs
+
 // SharedPinnedTabService observes pinned tabs and synchronizes it to all
 // windows with the same profile. When a pinned tab in a window is activated,
 // the pinned tab's web contents could be replaced with a web contents that
@@ -91,6 +102,7 @@ class SharedPinnedTabService : public KeyedService,
  private:
   void OnTabAdded(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Insert* insert);
+  void OnTabReplaced(const TabStripModelChange::Replace& replace);
   void OnTabMoved(TabStripModel* tab_strip_model,
                   const TabStripModelChange::Move* move);
   // Growser-gh12

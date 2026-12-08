@@ -32,8 +32,7 @@ class SharedPinnedTabDummyViewViews : public SharedPinnedTabDummyView,
   friend class SharedPinnedTabDummyView;
 
   // Use SharedPinnedTabDummyView::CreateAndInstall() instead.
-  SharedPinnedTabDummyViewViews(content::WebContents* shared_contents,
-                                content::WebContents* dummy_contents);
+  explicit SharedPinnedTabDummyViewViews(content::WebContents* dummy_contents);
 
   scoped_refptr<ThumbnailImage> thumbnail_;
   std::unique_ptr<ThumbnailImage::Subscription> subscription_;

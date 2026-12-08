@@ -24,6 +24,12 @@ namespace content {
 class WebContents;
 }  // namespace content
 
+namespace brave_tabs {
+
+content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
+
+}  // namespace brave_tabs
+
 namespace sidebar {
 
 // A sidebar web panel is backed by a pinned tab, but it isn't one of the user's

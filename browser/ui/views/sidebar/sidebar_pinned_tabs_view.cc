@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <optional>  // Growser-gh15
 #include <utility>
 
 #include "base/check_op.h"
@@ -18,11 +19,13 @@
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tabs_layout.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh15
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
+#include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
@@ -73,6 +76,14 @@
 #include "ui/views/view_utils.h"
 #include "ui/views/widget/widget.h"
 
+#if BUILDFLAG(ENABLE_CONTAINERS)
+#include "brave/browser/containers/containers_service_factory.h"
+#include "brave/components/containers/content/browser/storage_partition_utils.h"
+#include "brave/components/containers/core/browser/containers_service.h"
+#include "brave/components/containers/core/browser/unknown_container.h"
+#include "brave/components/containers/core/mojom/containers.mojom.h"
+#endif
+
 namespace {
 
 constexpr gfx::Size kIconSize(SidebarButtonView::kExternalIconSize,
@@ -120,6 +131,18 @@ constexpr int kActiveGlowBlur = 22;
 constexpr int kActiveGlowOffset = 0;
 constexpr SkAlpha kActiveGlowAlpha = 0xB3;
 
+// Growser-gh15: a shared pin can live in another window while being edited.
+tabs::TabInterface* GetSidebarPinForEdit(BrowserWindowInterface* browser,
+                                        tabs::TabHandle handle) {
+  auto* pin = handle.Get();
+  if (!browser || !pin || !pin->IsPinned() ||
+      pin->GetBrowserWindowInterface() != browser) {
+    return nullptr;
+  }
+  return tabs::TabInterface::MaybeGetFromContents(
+      brave_tabs::ResolveSharedPinnedTab(pin->GetContents()));
+}
+
 }  // namespace
 
 SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
@@ -152,6 +175,12 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
       &SidebarPinnedTabsView::ShowNewPinBubble, base::Unretained(this)));
 
   browser_->GetTabStripModel()->AddObserver(this);
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  if (auto* service =
+          ContainersServiceFactory::GetForProfile(browser_->GetProfile())) {
+    containers_observation_.Observe(service);
+  }
+#endif
   RebuildEntries();
 }
 
@@ -232,12 +261,9 @@ void SidebarPinnedTabsView::OnPaintBackground(gfx::Canvas* canvas) {
       continue;
     }
 
-    // The container's colour when there is one, so the light and the container
-    // accent read as one thing rather than two decorations.
-    const SkColor color =
-        entry->accent_colors().has_value()
-            ? entry->accent_colors()->border_color
-            : color_provider->GetColor(kColorSidebarButtonPressed);
+    // Growser-gh15: the active indicator follows the sidebar theme. The
+    // outline around the favicon carries the assigned partition's color.
+    const SkColor color = color_provider->GetColor(kColorSidebarButtonPressed);
 
     // As tall as the icon square the entry draws, not as the favicon inside it.
     gfx::Rect icon = entry->GetContentsBounds();
@@ -298,6 +324,17 @@ void SidebarPinnedTabsView::OnThemeChanged() {
     UpdateEntry(i);
   }
 }
+
+#if BUILDFLAG(ENABLE_CONTAINERS)
+void SidebarPinnedTabsView::OnContainersListChanged() {
+  if (IsWindowClosing()) {
+    return;
+  }
+  for (size_t i = 0; i < entries_.size(); ++i) {
+    UpdateEntry(i);
+  }
+}
+#endif
 
 void SidebarPinnedTabsView::OnTabStripModelChanged(
     TabStripModel* tab_strip_model,
@@ -403,12 +440,16 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
   auto* model = browser_->GetTabStripModel();
   const int index = static_cast<int>(entry_index);
-  content::WebContents* contents = model->GetWebContentsAt(index);
+  auto* window_contents = model->GetWebContentsAt(index);
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(window_contents);
   if (!contents) {
     return;
   }
 
-  sidebar::RememberPinnedTabHomeURL(browser_, contents);
+  // Only the owning window writes the pin's metadata to its session.
+  if (contents == window_contents) {
+    sidebar::RememberPinnedTabHomeURL(browser_, contents);
+  }
   SidebarPinnedTabView* entry = entries_[entry_index];
 
   const auto* label = sidebar::GetPinnedTabLabel(contents);
@@ -417,9 +458,6 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
     title = base::UTF8ToUTF16(contents->GetVisibleURL().spec());
   }
   entry->SetAccessibleName(title);
-
-  auto* tab_strip = GetBraveTabStrip();
-  Tab* tab = GetTabForEntry(entry_index);
 
   gfx::ImageSkia icon = sidebar::GetPinnedTabCustomIcon(contents);
   if (icon.isNull()) {
@@ -441,19 +479,26 @@ void SidebarPinnedTabsView::UpdateEntry(size_t entry_index) {
 
   entry->SetActiveTab(model->active_index() == index);
 
-  // Whatever the tab strip would draw for this tab, drawn here too. Asked of
-  // the strip rather than worked out again, so the two cannot disagree.
-  if (tab_strip && tab && tab_strip->ShouldPaintTabAccent(tab)) {
-    entry->SetContainerAccent(tab_strip->GetTabAccentColors(tab),
-                              tab_strip->GetTabAccentIcon(tab));
-  } else {
-    entry->SetContainerAccent(std::nullopt, ui::ImageModel());
+  std::optional<SkColor> border_color;
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  // Growser-gh15: the sidebar outline identifies the Container in every tab
+  // state. Shared pins use the live tab's Container in all windows.
+  if (auto* service =
+          ContainersServiceFactory::GetForProfile(browser_->GetProfile())) {
+    const std::string id = containers::GetContainerIdForWebContents(contents);
+    if (!id.empty()) {
+      const auto container = service->GetRuntimeContainerById(id);
+      border_color = container ? container->background_color
+                               : containers::kUnknownContainerBackgroundColor;
+    }
   }
+#endif
+  entry->SetContainerBorderColor(border_color);
 }
 
 gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
-  auto* model = browser_->GetTabStripModel();
-  auto* contents = model->GetWebContentsAt(index);
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(
+      browser_->GetTabStripModel()->GetWebContentsAt(index));
   if (!contents) {
     return {};
   }
@@ -469,7 +514,7 @@ gfx::ImageSkia SidebarPinnedTabsView::GetPageIcon(int index) const {
 
   // Read the tab model instead of the tab strip view, whose favicon update can
   // arrive after the sidebar model notification.
-  if (auto* tab = model->GetTabAtIndex(index)) {
+  if (auto* tab = tabs::TabInterface::MaybeGetFromContents(contents)) {
     const auto favicon = tabs::TabData::FromTabInterface(tab).favicon;
     // The tab strip represents its generic globe with an image generator.
     if (!favicon.IsEmpty() && !favicon.IsImageGenerator()) {
@@ -521,7 +566,8 @@ void SidebarPinnedTabsView::OnLocalFavicon(
     auto* model = browser_->GetTabStripModel();
     for (int i = 0; i < hosted_count_ && i < model->IndexOfFirstNonPinnedTab();
          ++i) {
-      auto* contents = model->GetWebContentsAt(i);
+      auto* contents =
+          brave_tabs::ResolveSharedPinnedTab(model->GetWebContentsAt(i));
       const auto* home = sidebar::GetPinnedTabHomeURL(contents);
       if (home && home->host() == domain &&
           sidebar::GetPinnedTabCustomIcon(contents).isNull() &&
@@ -690,7 +736,8 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
   if (!tab || !tab->IsPinned()) {
     return;
   }
-  auto* contents = tab->GetContents();
+  // Growser-gh15
+  auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
   const auto* home = sidebar::GetPinnedTabHomeURL(contents);
   if (!home) {
     return;
@@ -708,6 +755,23 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
       page_icon = cached_icon->second;
     }
   }
+  // Growser-gh15
+  std::optional<SidebarEditPinBubble::ContainerControl> container_control;
+  if (auto selection =
+          sidebar::GetPinnedTabContainerSelection(browser_, tab->GetContents())) {
+    container_control.emplace(SidebarEditPinBubble::ContainerControl{
+        std::move(selection->containers), std::move(selection->selected_id),
+        base::BindRepeating(
+            [](base::WeakPtr<BrowserWindowInterface> browser,
+               tabs::TabHandle handle, const std::string& id) {
+              auto* pin = handle.Get();
+              return browser && pin && pin->IsPinned() &&
+                     pin->GetBrowserWindowInterface() == browser.get() &&
+                     sidebar::SetPinnedTabContainer(browser.get(),
+                                                    pin->GetContents(), id);
+            },
+            browser_->GetWeakPtr(), tab->GetHandle())});
+  }
   pin_bubble_ =
       SidebarEditPinBubble::Show(
           source, label ? *label : contents->GetTitle(), *home, page_icon,
@@ -717,25 +781,26 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle, const std::u16string& label,
                  const GURL& url, const std::string& icon) {
-                auto* pin = handle.Get();
-                if (browser && pin && pin->IsPinned() &&
-                    pin->GetBrowserWindowInterface() == browser.get()) {
-                  sidebar::EditSidebarPin(browser.get(), pin->GetContents(),
-                                          label, url, icon);
+                if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
+                  if (auto* owner = pin->GetBrowserWindowInterface()) {
+                    sidebar::EditSidebarPin(owner, pin->GetContents(), label,
+                                            url, icon);
+                  }
                 }
               },
               browser_->GetWeakPtr(), tab->GetHandle()),
           base::BindOnce(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle) {
-                auto* pin = handle.Get();
-                if (browser && pin && pin->IsPinned() &&
-                    pin->GetBrowserWindowInterface() == browser.get()) {
-                  auto* model = browser->GetTabStripModel();
-                  model->SetTabPinned(model->GetIndexOfTab(pin), false);
+                if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
+                  if (auto* owner = pin->GetBrowserWindowInterface()) {
+                    auto* model = owner->GetTabStripModel();
+                    model->SetTabPinned(model->GetIndexOfTab(pin), false);
+                  }
                 }
               },
-              browser_->GetWeakPtr(), tab->GetHandle()))
+              browser_->GetWeakPtr(), tab->GetHandle()),
+          std::move(container_control))
           ->GetWeakPtr();
 }
 

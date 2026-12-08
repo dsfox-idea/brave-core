@@ -23,16 +23,13 @@ class SharedPinnedTabDummyView {
   // Install the view on given web contents by transferring ownership of dummy
   // view to the web view. The dummy view will be uninstalled automatically when
   // the web view's web contents changes.
-  static void CreateAndInstall(content::WebContents* shared_contents,
-                               content::WebContents* dummy_contents);
+  static void CreateAndInstall(content::WebContents* dummy_contents);
 
   virtual ~SharedPinnedTabDummyView();
 
  protected:
-  SharedPinnedTabDummyView(content::WebContents* shared_contents,
-                           content::WebContents* dummy_contents);
+  explicit SharedPinnedTabDummyView(content::WebContents* dummy_contents);
 
-  raw_ptr<content::WebContents> shared_contents_;
   raw_ptr<content::WebContents> dummy_contents_;
 };
 

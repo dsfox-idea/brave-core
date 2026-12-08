@@ -14,22 +14,16 @@
 #include "base/memory/raw_ptr.h"
 #include "base/timer/timer.h"
 #include "brave/browser/ui/views/sidebar/sidebar_item_view.h"
-#include "brave/browser/ui/views/tabs/accent_color/brave_tab_accent_types.h"
+#include "third_party/skia/include/core/SkColor.h"
 #include "ui/base/metadata/metadata_header_macros.h"
-#include "ui/base/models/image_model.h"
 
 namespace views {
 class BubbleDialogDelegate;
 class Widget;
 }
 
-// A sidebar entry for a pinned tab. It is a sidebar button like any other,
-// plus the container accent the same tab wears in the tab strip: the outline,
-// and the badge with the container's icon.
-//
-// It computes none of that. The owner hands it what the tab strip answers for
-// the mirrored tab, so the two surfaces cannot drift apart - which is what
-// "the same as in the tab strip" has to mean.
+// A pinned tab button with a thin outline in the tab strip's Container color
+// when a Container is assigned.
 class SidebarPinnedTabView : public SidebarItemView {
   METADATA_HEADER(SidebarPinnedTabView, SidebarItemView)
 
@@ -62,10 +56,8 @@ class SidebarPinnedTabView : public SidebarItemView {
   SidebarPinnedTabView(const SidebarPinnedTabView&) = delete;
   SidebarPinnedTabView& operator=(const SidebarPinnedTabView&) = delete;
 
-  // |colors| empty means the tab is in no container and the entry is drawn
-  // plain. |icon| is the container icon, already in the accent colour.
-  void SetContainerAccent(std::optional<TabAccentColors> colors,
-                          ui::ImageModel icon);
+  void SetContainerBorderColor(std::optional<SkColor> color);
+  std::optional<SkColor> container_border_color() const;
 
   // Growser-150: the block paints a light on the sidebar's right edge for the
   // active entry, and needs to know which one that is.
@@ -73,11 +65,6 @@ class SidebarPinnedTabView : public SidebarItemView {
   // here as well as passed on.
   void SetActiveTab(bool active);
   bool is_active_tab() const { return is_active_tab_; }
-
-  const std::optional<TabAccentColors>& accent_colors() const {
-    return accent_colors_;
-  }
-  bool has_accent_icon() const { return has_accent_icon_; }
 
   // The accent has to be on a layer of its own to sit above the ink drop; a
   // test holds it to that, because losing the layer is invisible in the code
@@ -111,9 +98,7 @@ class SidebarPinnedTabView : public SidebarItemView {
   void HideHoverPopup();
 
   raw_ptr<AccentOverlayView> accent_overlay_ = nullptr;
-  std::optional<TabAccentColors> accent_colors_;
   bool is_active_tab_ = false;
-  bool has_accent_icon_ = false;
 
   raw_ptr<DragDelegate> drag_delegate_ = nullptr;
   bool dragging_ = false;
