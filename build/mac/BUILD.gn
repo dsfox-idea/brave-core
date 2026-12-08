@@ -305,7 +305,7 @@ if (install_omaha4_with_pkg) {
 # Growser-449
 copy("copy_provisionprofile") {
   visibility = [ ":package" ]
-  sources = [ growser_mac_provisionprofile ]
+  sources = [ growser_mac_provisionprofile ]  # Growser-gh71
   outputs = [ "$packaging_dir/growser.provisionprofile" ]
 }
 

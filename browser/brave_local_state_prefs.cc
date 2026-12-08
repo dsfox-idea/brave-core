@@ -100,6 +100,7 @@
 #include "brave/browser/themes/brave_dark_mode_utils.h"
 #include "brave/browser/ui/whats_new/whats_new_util.h"
 #include "chrome/browser/first_run/first_run.h"
+#include "components/performance_manager/public/user_tuning/prefs.h"  // Growser-gh17
 #endif  // !BUILDFLAG(IS_ANDROID)
 
 #if defined(TOOLKIT_VIEWS)
@@ -204,6 +205,14 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   // Turn off super annoying 'Hold to quit'
   registry->SetDefaultPrefValue(prefs::kConfirmToQuitEnabled,
                                 base::Value(false));
+#endif
+#if !BUILDFLAG(IS_ANDROID)
+  // Growser-gh17: Memory Saver is on, in its Balanced mode (the upstream
+  // default aggressiveness), until the user chooses otherwise.
+  registry->SetDefaultPrefValue(
+      performance_manager::user_tuning::prefs::kMemorySaverModeState,
+      base::Value(static_cast<int>(performance_manager::user_tuning::prefs::
+                                       MemorySaverModeState::kEnabled)));
 #endif
 #if BUILDFLAG(ENABLE_TOR)
   tor::TorProfileService::RegisterLocalStatePrefs(registry);
