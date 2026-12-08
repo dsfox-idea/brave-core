@@ -9,57 +9,6 @@
 
 namespace sidebar {
 
-namespace {
-
-constexpr int kEntry = 28;
-constexpr int kSpacing = 10;
-constexpr int kOuterMargins = 8;
-
-int Capacity(int available_height) {
-  return CalculatePinnedTabsCapacity(available_height, kEntry, kSpacing,
-                                     kOuterMargins);
-}
-
-}  // namespace
-
-TEST(SidebarPinnedTabsLayoutTest, NoRoomHostsNothing) {
-  EXPECT_EQ(0, Capacity(0));
-  EXPECT_EQ(0, Capacity(-100));
-  // One pixel short of the first entry.
-  EXPECT_EQ(0, Capacity(35));
-}
-
-TEST(SidebarPinnedTabsLayoutTest, ExactFit) {
-  EXPECT_EQ(1, Capacity(36));
-  EXPECT_EQ(2, Capacity(74));
-  EXPECT_EQ(10, Capacity(378));
-}
-
-TEST(SidebarPinnedTabsLayoutTest, PartialEntryDoesNotCount) {
-  // Room for three and most of a fourth: the fourth stays on the tab strip
-  // rather than being squeezed in.
-  EXPECT_EQ(3, Capacity(112));
-  EXPECT_EQ(3, Capacity(149));
-  EXPECT_EQ(4, Capacity(150));
-}
-
-TEST(SidebarPinnedTabsLayoutTest, GrowsAndShrinksWithHeight) {
-  // The number only ever moves with the height, so a window resize can move
-  // entries in either direction without any other state.
-  int previous = 0;
-  for (int height = 0; height < 1000; ++height) {
-    const int capacity = Capacity(height);
-    EXPECT_GE(capacity, previous);
-    EXPECT_LE(capacity - previous, 1);
-    previous = capacity;
-  }
-}
-
-TEST(SidebarPinnedTabsLayoutTest, DegenerateEntryHeight) {
-  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, 0, kSpacing, kOuterMargins));
-  EXPECT_EQ(0, CalculatePinnedTabsCapacity(1000, -1, kSpacing, kOuterMargins));
-}
-
 // Growser-183: the active tab's glow is a dark-theme decoration. The rule is
 // asked of the sidebar's own colour, so a dark custom theme under a light
 // system keeps the glow and a light one loses it whatever the system says.

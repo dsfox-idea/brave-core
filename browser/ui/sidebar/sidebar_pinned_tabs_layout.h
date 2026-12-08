@@ -10,16 +10,6 @@
 
 namespace sidebar {
 
-// How many pinned tabs the sidebar can host in |available_height|.
-//
-// Entries have a fixed |entry_height| and |spacing| between neighbours.
-// |outer_margins| is the combined space above and below the entries.
-// Pins that do not fit stay on the tab strip.
-int CalculatePinnedTabsCapacity(int available_height,
-                                int entry_height,
-                                int spacing,
-                                int outer_margins);
-
 // Growser-183: whether the active entry's glow belongs on a sidebar of this
 // colour. The glow reads as light coming off the edge on a dark surface; on a
 // light one the same shadow only tints the background around the bar, which

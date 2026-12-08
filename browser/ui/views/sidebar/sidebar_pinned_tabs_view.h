@@ -20,7 +20,6 @@
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
-#include "components/prefs/pref_member.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/image/image_skia.h"
@@ -55,12 +54,9 @@ struct RequestMetadata;
 
 // The pinned tabs the sidebar hosts, at the top of the sidebar.
 //
-// The block hosts as many pinned tabs as fit by height and no more: entries
-// keep a fixed height and are never squeezed to let one more in. Whatever does
-// not fit stays on the tab strip, and the count is republished on every layout,
-// so resizing the window moves entries between the two surfaces on its own.
-//
-// It hosts tabs while the sidebar is visible and the tab strip is horizontal.
+// Growser-gh77: pins live only in the sidebar. The block hosts every pinned
+// tab, with fixed-height entries, and the sidebar scrolls it when they do not
+// fit; the tab strip, horizontal or vertical, never draws them.
 class SidebarPinnedTabsView : public views::View,
                               public TabStripModelObserver,
                               public views::ContextMenuController,
@@ -82,6 +78,10 @@ class SidebarPinnedTabsView : public views::View,
   int hosted_count() const { return hosted_count_; }
   bool IsEditPinBubbleVisible() const;
   views::Button* GetAddPinButtonForTesting();  // IN-TEST
+
+  // Growser-gh77: the add button, for the sidebar to place below the
+  // scrolling pins. Called once, right after construction.
+  std::unique_ptr<SidebarButtonView> TakeAddPinButton();
 
   // The tab whose context menu an entry's right click opens; null when the
   // entry does not correspond to a pinned tab any more.
@@ -161,7 +161,6 @@ class SidebarPinnedTabsView : public views::View,
   void ShowNewPinBubble();
   std::u16string GetShortcutText(size_t entry_index) const;
   void OnEntryPressed(size_t entry_index);
-  void OnSettingChanged();
 
   // Tells the tab strip how many leading pinned tabs it must not draw.
   // Growser-195: how many entries fit right now, in one place - Layout and
@@ -180,6 +179,8 @@ class SidebarPinnedTabsView : public views::View,
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   std::vector<raw_ptr<SidebarPinnedTabView>> entries_;
   int hosted_count_ = 0;
+  // Owned here until the sidebar takes it.
+  std::unique_ptr<SidebarButtonView> owned_add_pin_button_;
   raw_ptr<SidebarButtonView> add_pin_button_ = nullptr;
   base::WeakPtr<views::Widget> pin_bubble_;
 
@@ -188,8 +189,6 @@ class SidebarPinnedTabsView : public views::View,
   gfx::Point press_point_;
   bool dragging_ = false;
 
-  BooleanPrefMember show_pinned_tabs_;
-  BooleanPrefMember vertical_tabs_enabled_;
 
   // An empty entry represents a pending lookup or an unavailable favicon.
   base::flat_map<std::string, gfx::ImageSkia> fallback_favicons_;

@@ -5,6 +5,9 @@
 
 #include "brave/browser/ui/views/sidebar/sidebar_control_view.h"
 
+#include <limits>  // Growser-gh77
+#include <memory>  // Growser-gh77
+
 #include "base/check.h"
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/ui/color/brave_color_id.h"
@@ -34,6 +37,7 @@
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/views/background.h"
 #include "ui/views/controls/menu/menu_runner.h"
+#include "ui/views/controls/scroll_view.h"  // Growser-gh77
 #include "ui/views/controls/separator.h"
 #include "ui/views/layout/flex_layout.h"
 
@@ -168,12 +172,27 @@ void SidebarControlView::AddChildViews() {
   // Growser-149: pinned tabs first, at the very top of the sidebar. What is
   // left of the legacy sidebar - bookmarks, reading list - sits at the bottom
   // with the settings gear, behind a separator.
-  sidebar_pinned_tabs_view_ =
-      AddChildView(std::make_unique<SidebarPinnedTabsView>(browser_));
-  sidebar_pinned_tabs_view_->SetProperty(
+  // Growser-gh77: every pin lives here. When they do not fit, they scroll;
+  // the add button below them and the block at the bottom stay put.
+  auto pinned_tabs = std::make_unique<SidebarPinnedTabsView>(browser_);
+  sidebar_pinned_tabs_view_ = pinned_tabs.get();
+  auto add_pin_button = pinned_tabs->TakeAddPinButton();
+  auto* pinned_tabs_scroll = AddChildView(std::make_unique<views::ScrollView>(
+      views::ScrollView::ScrollWithLayers::kEnabled));
+  pinned_tabs_scroll->SetHorizontalScrollBarMode(
+      views::ScrollView::ScrollBarMode::kDisabled);
+  pinned_tabs_scroll->SetVerticalScrollBarMode(
+      views::ScrollView::ScrollBarMode::kHiddenButEnabled);
+  pinned_tabs_scroll->SetBackgroundColor(std::nullopt);
+  pinned_tabs_scroll->SetDrawOverflowIndicator(false);
+  pinned_tabs_scroll->ClipHeightTo(0, std::numeric_limits<int>::max());
+  pinned_tabs_scroll->SetContents(std::move(pinned_tabs));
+  pinned_tabs_scroll->SetProperty(
       views::kFlexBehaviorKey,
-      views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToZero)
+      views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToZero,
+                               views::MaximumFlexSizeRule::kPreferred)
           .WithOrder(2));
+  AddChildView(std::move(add_pin_button));
 
   // Pushes the bottom block down. Everything in that block is inflexible, so
   // it always keeps its space and the pinned tabs take whatever is left.
@@ -201,8 +220,7 @@ void SidebarControlView::AddChildViews() {
   // scroll view turns into scrolling - so on a short window the legacy block
   // slid under its own chevrons while every pinned tab stayed put. The pinned
   // block is the one that gives way now: it is the only flexible child left,
-  // and its Layout() turns the height it gets into the number of tabs it
-  // hosts, handing the rest to the tabstrip.
+  // and it scrolls (Growser-gh77).
   sidebar_items_view_ =
       AddChildView(std::make_unique<SidebarItemsScrollView>(browser_));
 

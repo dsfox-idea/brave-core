@@ -18,14 +18,12 @@
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_pinned_tabs_layout.h"
-#include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh15
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/containers/buildflags/buildflags.h"
-#include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/vector_icons/vector_icons.h"
@@ -150,17 +148,12 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
       views::BoxLayout::Orientation::kVertical, gfx::Insets(), kSpacing,
       /*collapse_margins_spacing=*/true));
 
-  auto* prefs = browser_->GetProfile()->GetPrefs();
-  auto on_setting_changed = base::BindRepeating(
-      &SidebarPinnedTabsView::OnSettingChanged, base::Unretained(this));
-  show_pinned_tabs_.Init(sidebar::kSidebarShowPinnedTabs, prefs,
-                         on_setting_changed);
-  vertical_tabs_enabled_.Init(brave_tabs::kVerticalTabsEnabled, prefs,
-                              on_setting_changed);
-
+  // Growser-gh77: pins live only in the sidebar, so no setting decides whether
+  // this block hosts them. The add button is created here and handed to the
+  // sidebar (TakeAddPinButton) so it stays put while the pins scroll.
   const auto add_label = l10n_util::GetStringUTF16(IDS_SIDEBAR_NEW_PIN_TITLE);
-  add_pin_button_ =
-      AddChildView(std::make_unique<SidebarButtonView>(add_label));
+  owned_add_pin_button_ = std::make_unique<SidebarButtonView>(add_label);
+  add_pin_button_ = owned_add_pin_button_.get();
   add_pin_button_->SetImageModel(
       views::Button::STATE_NORMAL,
       ui::ImageModel::FromVectorIcon(kLeoPlusAddIcon, kColorSidebarButtonBase,
@@ -202,11 +195,8 @@ int SidebarPinnedTabsView::HostedCapacity() const {
   if (!IsDrawn() || !IsHostingEnabled()) {
     return 0;
   }
-  // Keep the add button visible when some pins need to overflow to the strip.
-  const int capacity = sidebar::CalculatePinnedTabsCapacity(
-      height() - kEntryHeight - kSpacing, kEntryHeight, kSpacing,
-      kOuterMargins);
-  return std::min(capacity, static_cast<int>(entries_.size()));
+  // Growser-gh77: every pin; the block scrolls when they do not fit.
+  return static_cast<int>(entries_.size());
 }
 
 // Growser-150: the light for the tab the user is looking at - a 2px bar at the
@@ -276,11 +266,12 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
     return {0, 0};
   }
 
-  // Ask for everything: the layout hands over what it can spare, and Layout()
-  // turns that height into the number of entries that fit.
-  // The entries and the add button that follows them.
+  // Growser-gh77: room for every entry; the sidebar scrolls this block.
   const int width = kEntryHeight + SidebarButtonView::kMargin * 2;
-  const int count = static_cast<int>(entries_.size()) + 1;
+  const int count = static_cast<int>(entries_.size());
+  if (!count) {
+    return {width, 0};
+  }
   const int height = kOuterMargins + count * kEntryHeight +
                      (count - 1) * kSpacing;
   return {width, height};
@@ -800,19 +791,8 @@ views::Button* SidebarPinnedTabsView::GetAddPinButtonForTesting() {
   return add_pin_button_;
 }
 
-void SidebarPinnedTabsView::OnSettingChanged() {
-  // The entries themselves follow the setting now, so this both creates and
-  // drops them.
-  RebuildEntries();
-
-  // Hosting can only be turned off from here, and an invisible or zero-height
-  // block is never laid out again - so hand the tabs back right away rather
-  // than waiting for a layout that may not come.
-  if (!IsHostingEnabled()) {
-    PublishHostedCount(0);
-  }
-
-  InvalidateLayout();
+std::unique_ptr<SidebarButtonView> SidebarPinnedTabsView::TakeAddPinButton() {
+  return std::move(owned_add_pin_button_);
 }
 
 void SidebarPinnedTabsView::VisibilityChanged(views::View* starting_from,
