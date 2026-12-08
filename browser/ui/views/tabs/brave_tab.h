@@ -28,6 +28,7 @@ class ImageButton;
 }  // namespace views
 
 namespace tabs {
+class TabInterface;
 class TreeTabNode;
 }  // namespace tabs
 
@@ -53,6 +54,9 @@ class BraveTab : public Tab
   static int GetTabMinWidthForMode(brave_tabs::TabMinWidthMode mode,
                                    int min_width,
                                    int standard_width);
+
+  static bool IsSplitViewClick(const ui::Event& event);
+  static void SplitWithActiveTabOnClick(tabs::TabInterface& target);
 
   explicit BraveTab(tabs::TabHandle handle, TabSlotController* controller);
   BraveTab(const BraveTab&) = delete;
@@ -94,6 +98,10 @@ class BraveTab : public Tab
   void AddedToWidget() override;
   void RemovedFromWidget() override;
   bool IsHovering() const override;
+  bool OnMousePressed(const ui::MouseEvent& event) override;
+  bool OnMouseDragged(const ui::MouseEvent& event) override;
+  void OnMouseReleased(const ui::MouseEvent& event) override;
+  void OnMouseCaptureLost() override;
 
   // Returns whether this tab should have an accent painted.
   bool ShouldPaintTabAccent() const;
@@ -224,6 +232,9 @@ class BraveTab : public Tab
   bool showing_close_button_for_test() const { return showing_close_button_; }
 
   raw_ptr<SmallAccentIconView> small_accent_icon_view_ = nullptr;  // not owned
+
+  std::optional<gfx::Point> split_click_origin_;
+  bool split_click_dragged_ = false;
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
   base::ScopedObservation<containers::ContainersService,

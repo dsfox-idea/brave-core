@@ -103,6 +103,7 @@
 #include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
+#include "chrome/browser/ui/browser_element_identifiers.h"
 #include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "brave/browser/ui/browser_commands.h"
@@ -131,6 +132,7 @@
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
+#include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/common/chrome_switches.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/test/base/in_process_browser_test.h"
@@ -2931,9 +2933,133 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   // Growser-gh61: rather than test the harness, these drive the
   // handlers directly and assert separately, with EventHandlerAt(), that a
   // real click at that point would be delivered to the entry.
-  ui::MouseEvent MouseEventAt(ui::EventType type, const gfx::Point& p) {
+  ui::MouseEvent MouseEventAt(ui::EventType type,
+                              const gfx::Point& p,
+                              int modifiers = 0) {
     return ui::MouseEvent(type, p, p, ui::EventTimeForNow(),
-                          ui::EF_LEFT_MOUSE_BUTTON, ui::EF_LEFT_MOUSE_BUTTON);
+                          ui::EF_LEFT_MOUSE_BUTTON | modifiers,
+                          ui::EF_LEFT_MOUSE_BUTTON);
+  }
+
+  void OptionClick(views::View* view) {
+    ASSERT_TRUE(view);
+    const gfx::Point center = view->GetLocalBounds().CenterPoint();
+    ASSERT_TRUE(view->OnMousePressed(
+        MouseEventAt(ui::EventType::kMousePressed, center, ui::EF_ALT_DOWN)));
+    view->OnMouseReleased(
+        MouseEventAt(ui::EventType::kMouseReleased, center, ui::EF_ALT_DOWN));
+    base::RunLoop().RunUntilIdle();
+    RunLayout();
+  }
+
+  void ExpectSplitOrder(content::WebContents* left,
+                        content::WebContents* right) {
+    auto* split_view = GetBraveMultiContentsView();
+    ASSERT_TRUE(split_view->IsInSplitView());
+    auto* left_pane = split_view->GetContentsContainerViewFor(left);
+    auto* right_pane = split_view->GetContentsContainerViewFor(right);
+    ASSERT_TRUE(left_pane);
+    ASSERT_TRUE(right_pane);
+    EXPECT_TRUE(left_pane->GetVisible());
+    EXPECT_TRUE(right_pane->GetVisible());
+    EXPECT_LT(left_pane->bounds().CenterPoint().x(),
+              right_pane->bounds().CenterPoint().x());
+  }
+
+  void ExpectRegularTabSplit(bool click_left_tab) {
+    const int first = tab_model()->IndexOfFirstNonPinnedTab();
+    ASSERT_TRUE(tab_model()->ContainsIndex(first));
+    for (int i = 0; i < 2; ++i) {
+      chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+    }
+    const int last = tab_model()->count() - 1;
+    auto* left = tab_model()->GetWebContentsAt(first);
+    auto* right = tab_model()->GetWebContentsAt(last);
+    tab_model()->ActivateTabAt(click_left_tab ? last : first);
+    RunLayout();
+    auto* strip = browser_view()->horizontal_tab_strip_for_testing();
+
+    // Option-clicking the current tab leaves it as the sole visible page.
+    const int active_index = tab_model()->active_index();
+    OptionClick(strip->tab_at(active_index));
+    ASSERT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+    EXPECT_EQ(active_index, tab_model()->active_index());
+
+    OptionClick(strip->tab_at(click_left_tab ? first : last));
+    EXPECT_EQ(last + 1, tab_model()->count());
+    ExpectSplitOrder(left, right);
+  }
+
+  void ExpectClosingSplitPinDiscardsOnlyIt(bool close_from_mini_toolbar) {
+    SetShowPinnedTabs(true);
+    const int hosted_count = HostedBySidebar();
+    ASSERT_GE(hosted_count, 2);
+    ASSERT_TRUE(embedded_test_server()->Start());
+
+    const int target_index = close_from_mini_toolbar ? 0 : 1;
+    const int partner_index = 1 - target_index;
+    const auto target = tab_model()->GetTabAtIndex(target_index)->GetHandle();
+    const auto partner = tab_model()->GetTabAtIndex(partner_index)->GetHandle();
+    auto* target_contents = target.Get()->GetContents();
+    auto* partner_contents = partner.Get()->GetContents();
+    const auto target_home = embedded_test_server()->GetURL("/title1.html");
+    const auto partner_home = embedded_test_server()->GetURL("/title2.html");
+    ASSERT_TRUE(content::NavigateToURL(target_contents, target_home));
+    ASSERT_TRUE(content::NavigateToURL(partner_contents, partner_home));
+    SetPinnedTabHomeURL(target_contents, target_home);
+    SetPinnedTabHomeURL(partner_contents, partner_home);
+    ASSERT_TRUE(content::ExecJs(partner_contents, "window.partnerState = 42"));
+
+    const int active_index =
+        close_from_mini_toolbar ? partner_index : target_index;
+    const int clicked_index =
+        close_from_mini_toolbar ? target_index : partner_index;
+    tab_model()->ActivateTabAt(active_index);
+    RunLayout();
+    const int tab_count = tab_model()->count();
+    OptionClick(EntryAt(clicked_index));
+    ASSERT_TRUE(target.Get()->GetSplit().has_value());
+    ASSERT_EQ(target.Get()->GetSplit(), partner.Get()->GetSplit());
+    ExpectSplitOrder(tab_model()->GetWebContentsAt(0),
+                     tab_model()->GetWebContentsAt(1));
+
+    if (close_from_mini_toolbar) {
+      ASSERT_EQ(partner.Get(), tab_model()->GetActiveTab());
+      auto* target_pane =
+          GetBraveMultiContentsView()->GetContentsContainerViewFor(
+              target_contents);
+      ASSERT_TRUE(target_pane);
+      auto* mini_toolbar = target_pane->mini_toolbar();
+      ASSERT_TRUE(mini_toolbar->GetVisible());
+      auto* close_button = mini_toolbar->close_button_for_testing();
+      ASSERT_TRUE(close_button->GetVisible());
+      const auto center = close_button->GetLocalBounds().CenterPoint();
+      ASSERT_TRUE(close_button->OnMousePressed(
+          MouseEventAt(ui::EventType::kMousePressed, center)));
+      close_button->OnMouseReleased(
+          MouseEventAt(ui::EventType::kMouseReleased, center));
+    } else {
+      ASSERT_EQ(target.Get(), tab_model()->GetActiveTab());
+      chrome::CloseTab(browser());
+    }
+
+    ASSERT_TRUE(base::test::RunUntil([&] {
+      auto* closed_tab = target.Get();
+      return !closed_tab || closed_tab->GetContents()->WasDiscarded();
+    }));
+    ASSERT_TRUE(target.Get());
+    ASSERT_TRUE(partner.Get());
+    EXPECT_EQ(tab_count, tab_model()->count());
+    EXPECT_EQ(hosted_count, HostedBySidebar());
+    EXPECT_TRUE(target.Get()->IsPinned());
+    EXPECT_TRUE(partner.Get()->IsPinned());
+    EXPECT_FALSE(target.Get()->GetSplit().has_value());
+    EXPECT_FALSE(partner.Get()->GetSplit().has_value());
+    EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+    EXPECT_EQ(partner.Get(), tab_model()->GetActiveTab());
+    ASSERT_EQ(partner_contents, partner.Get()->GetContents());
+    EXPECT_FALSE(partner_contents->WasDiscarded());
+    EXPECT_EQ(42, content::EvalJs(partner_contents, "window.partnerState"));
   }
 
   // Presses on the entry at |from| and drags through |waypoints| (given in the
@@ -4832,31 +4958,114 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 // this is the thing it can break without breaking anything else.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, AClickIsStillAClick) {
   SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  ASSERT_GT(HostedBySidebar(), 0);
 
   const std::vector<content::WebContents*> before = PinnedContents();
-  ASSERT_NE(2, tab_model()->active_index());
+  const int regular_index = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_TRUE(tab_model()->ContainsIndex(regular_index));
+  tab_model()->ActivateTabAt(regular_index);
+  RunLayout();
 
   // That a real click would land here, rather than on something covering the
   // entry, is the half this test cannot drive itself.
   const gfx::Point center_in_screen =
-      EntryAt(2)->GetBoundsInScreen().CenterPoint();
+      EntryAt(0)->GetBoundsInScreen().CenterPoint();
   views::View* handler = EventHandlerAt(center_in_screen);
-  ASSERT_EQ(EntryAt(2), handler)
+  ASSERT_EQ(EntryAt(0), handler)
       << "a click on the entry would go to "
       << (handler ? handler->GetClassName() : "nothing");
 
-  views::View* entry = EntryAt(2);
+  views::View* entry = EntryAt(0);
   const gfx::Point center = entry->GetLocalBounds().CenterPoint();
   entry->OnMousePressed(MouseEventAt(ui::EventType::kMousePressed, center));
   EXPECT_EQ(views::Button::STATE_PRESSED,
-            GetSidebarPinnedTabsView()->GetEntryForTesting(2)->GetState())
+            GetSidebarPinnedTabsView()->GetEntryForTesting(0)->GetState())
       << "the press did not put the entry's button in its pressed state";
   entry->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
   RunLayout();
 
-  EXPECT_EQ(2, tab_model()->active_index());
+  EXPECT_EQ(0, tab_model()->active_index());
   EXPECT_EQ(before, PinnedContents()) << "a click must not reorder anything";
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickSidebarPinOpensSplitOnLeft) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kPinSplitTabButton,
+                                                  false);
+  SetShowPinnedTabs(true);
+  auto* split_button =
+      views::AsViewClass<views::LabelButton>(
+          browser_view()->toolbar()->GetViewByElementId(
+              kToolbarSplitTabsToolbarButtonElementId));
+  ASSERT_TRUE(split_button);
+  EXPECT_FALSE(split_button->GetVisible());
+
+  const int hosted_count = HostedBySidebar();
+  ASSERT_GT(hosted_count, 0);
+  const int regular_index = tab_model()->IndexOfFirstNonPinnedTab();
+  ASSERT_TRUE(tab_model()->ContainsIndex(regular_index));
+  tab_model()->ActivateTabAt(regular_index);
+  const int tab_count = tab_model()->count();
+  const auto pin = tab_model()->GetTabAtIndex(0)->GetHandle();
+  const auto regular = tab_model()->GetActiveTab()->GetHandle();
+  auto* pin_contents = pin.Get()->GetContents();
+  auto* regular_contents = regular.Get()->GetContents();
+
+  OptionClick(EntryAt(0));
+
+  ExpectSplitOrder(pin_contents, regular_contents);
+  EXPECT_TRUE(split_button->GetVisible());
+  EXPECT_EQ(gfx::Size(16, 16),
+            split_button->GetImage(views::Button::STATE_NORMAL).size());
+  ASSERT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(regular.Get(), tab_model()->GetActiveTab());
+  ASSERT_EQ(pin.Get(), tab_model()->GetTabAtIndex(0));
+  ASSERT_EQ(regular.Get(), tab_model()->GetTabAtIndex(regular_index));
+  EXPECT_TRUE(pin.Get()->IsPinned());
+  EXPECT_FALSE(regular.Get()->IsPinned());
+  EXPECT_EQ(hosted_count, HostedBySidebar());
+
+  tab_model()->ActivateTabAt(0);
+  base::RunLoop().RunUntilIdle();
+  RunLayout();
+  EXPECT_EQ(pin.Get(), tab_model()->GetActiveTab());
+  ExpectSplitOrder(pin_contents, regular_contents);
+  EXPECT_TRUE(split_button->GetVisible());
+
+  auto* strip = browser_view()->horizontal_tab_strip_for_testing();
+  OptionClick(strip->tab_at(regular_index));
+
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+  EXPECT_FALSE(split_button->GetVisible());
+  ASSERT_EQ(tab_count, tab_model()->count());
+  ASSERT_EQ(pin.Get(), tab_model()->GetTabAtIndex(0));
+  ASSERT_EQ(regular.Get(), tab_model()->GetTabAtIndex(regular_index));
+  EXPECT_EQ(pin_contents, pin.Get()->GetContents());
+  EXPECT_EQ(regular_contents, regular.Get()->GetContents());
+  EXPECT_TRUE(pin.Get()->IsPinned());
+  EXPECT_FALSE(regular.Get()->IsPinned());
+  EXPECT_EQ(hosted_count, HostedBySidebar());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickEarlierRegularTabOpensSplitOnLeft) {
+  ExpectRegularTabSplit(/*click_left_tab=*/true);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickLaterRegularTabOpensSplitOnRight) {
+  ExpectRegularTabSplit(/*click_left_tab=*/false);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       CloseSplitPinFromMiniToolbarDiscardsOnlyThatPin) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/true);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       CloseActiveSplitPinDiscardsOnlyThatPin) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false);
 }
 
 // Brave's own sidebar buttons take no part in this: an entry dragged out of

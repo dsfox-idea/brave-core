@@ -1230,6 +1230,7 @@ source_set("ui") {
     deps += [
       "//brave/browser/ui/views/brave_tooltips",
       "//brave/browser/ui/views/page_info",
+      "//components/split_tabs",
       "//ui/views/controls/webview",
     ]
   }

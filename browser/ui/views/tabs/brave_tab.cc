@@ -11,9 +11,12 @@
 
 #include "base/check.h"
 #include "base/feature_list.h"
+#include "base/functional/bind.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/task/sequenced_task_runner.h"
 #include "brave/browser/ui/containers/container_model.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "brave/browser/ui/views/frame/vertical_tabs/vertical_tab_strip_container_view.h"
@@ -23,6 +26,7 @@
 #include "brave/grit/brave_generated_resources.h"
 #include "cc/paint/paint_flags.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/tabs/alert/tab_alert_controller.h"
 #include "chrome/browser/ui/tabs/features.h"
@@ -30,11 +34,13 @@
 #include "chrome/browser/ui/views/tabs/tab/alert_indicator_button.h"
 #include "chrome/browser/ui/views/tabs/tab/tab_close_button.h"
 #include "chrome/browser/ui/views/tabs/tab_slot_controller.h"
+#include "components/tabs/public/tab_interface.h"
 #include "components/vector_icons/vector_icons.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/layer.h"
+#include "ui/events/event.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/favicon_size.h"
@@ -51,9 +57,7 @@
 #include "brave/components/containers/content/browser/storage_partition_utils.h"
 #include "brave/components/containers/core/browser/containers_service.h"
 #include "brave/components/containers/core/common/features.h"
-#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/exclusive_access/exclusive_access_manager.h"
-#include "components/tabs/public/tab_interface.h"
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
 namespace {
@@ -118,6 +122,90 @@ std::u16string GetContainerNameForTab(const BraveTab& tab) {
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
 }  // namespace
+
+// static
+bool BraveTab::IsSplitViewClick(const ui::Event& event) {
+  return event.IsMouseEvent() &&
+         event.AsMouseEvent()->IsOnlyLeftMouseButton() && event.IsAltDown() &&
+         !event.IsShiftDown() && !event.IsControlDown() &&
+         !event.IsCommandDown();
+}
+
+// static
+void BraveTab::SplitWithActiveTabOnClick(tabs::TabInterface& target) {
+  auto* browser = target.GetBrowserWindowInterface();
+  auto* active = browser ? browser->GetActiveTabInterface() : nullptr;
+  if (!active || active == &target) {
+    return;
+  }
+
+  // Creating a split can move or repin a tab and rebuild the view that
+  // dispatched the click. Let the mouse event finish before changing the model.
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE,
+      base::BindOnce(
+          [](base::WeakPtr<BrowserWindowInterface> browser,
+             tabs::TabHandle active_handle, tabs::TabHandle target_handle) {
+            auto* active = active_handle.Get();
+            auto* target = target_handle.Get();
+            if (!browser || !active || !target ||
+                browser->GetActiveTabInterface() != active ||
+                target->GetBrowserWindowInterface() != browser.get()) {
+              return;
+            }
+            if (auto* view =
+                    BraveBrowserView::GetBrowserViewForBrowser(browser.get());
+                view && view->MaybeOpenPinSplitForTab(*target)) {
+              return;
+            }
+            auto* model =
+                static_cast<BraveTabStripModel*>(browser->GetTabStripModel());
+            model->SplitWithActiveTab(model->GetIndexOfTab(target));
+          },
+          browser->GetWeakPtr(), active->GetHandle(), target.GetHandle()));
+}
+
+bool BraveTab::OnMousePressed(const ui::MouseEvent& event) {
+  if (!IsSplitViewClick(event)) {
+    return Tab::OnMousePressed(event);
+  }
+
+  // The regular press handler would activate the target before the release.
+  split_click_origin_ = event.root_location();
+  split_click_dragged_ = false;
+  controller()->UpdateHoverCard(nullptr, HoverCardUpdateType::kEvent);
+  return true;
+}
+
+bool BraveTab::OnMouseDragged(const ui::MouseEvent& event) {
+  if (!split_click_origin_) {
+    return Tab::OnMouseDragged(event);
+  }
+  split_click_dragged_ |=
+      ExceededDragThreshold(event.root_location() - *split_click_origin_);
+  return true;
+}
+
+void BraveTab::OnMouseReleased(const ui::MouseEvent& event) {
+  if (!std::exchange(split_click_origin_, std::nullopt)) {
+    Tab::OnMouseReleased(event);
+    return;
+  }
+
+  if (split_click_dragged_ || closing() || !IsSplitViewClick(event) ||
+      !HitTestPoint(event.location())) {
+    return;
+  }
+  if (auto* tab = tab_handle().Get()) {
+    SplitWithActiveTabOnClick(*tab);
+  }
+}
+
+void BraveTab::OnMouseCaptureLost() {
+  if (!std::exchange(split_click_origin_, std::nullopt)) {
+    Tab::OnMouseCaptureLost();
+  }
+}
 
 BraveTab::SmallAccentIconView::SmallAccentIconView() {
   SetCanProcessEventsWithinSubtree(false);

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..ee0516de9511281e82e984b168319944e58f3243 100644
+index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..cc7891d140da25c3d8e7075d4f7ae3ca952f5741 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
 @@ -407,7 +407,7 @@ content::WebContents* DuplicateTabAt(BrowserWindowInterface* browser,
@@ -66,7 +66,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..ee0516de9511281e82e984b168319944
                               NewTabTypes context) {
    if (context != NewTabTypes::kNoUserAction) {
      base::RecordAction(base::UserMetricsAction("NewTab"));
-@@ -1472,7 +1488,21 @@ void CloseTab(BrowserWindowInterface* browser) {
+@@ -1472,7 +1488,23 @@ void CloseTab(BrowserWindowInterface* browser) {
        active_tab->IsSplit() &&
        browser->GetTabStripModel()->selection_model().size() == 2;
  
@@ -87,9 +87,12 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..ee0516de9511281e82e984b168319944
 +  }
 +  if (active_tab_only) {
      RecordTabCloseCount(1);
-     active_tab->GetContents()->Close();
+-    active_tab->GetContents()->Close();
++    if (!sidebar::CloseSplitSidebarPin(browser, active_tab)) {
++      active_tab->GetContents()->Close();
++    }
      return;
-@@ -1492,6 +1522,7 @@ void CloseTab(BrowserWindowInterface* browser) {
+@@ -1492,6 +1524,7 @@ void CloseTab(BrowserWindowInterface* browser) {
  #endif
  
    ToastController* toast_controller = ToastController::From(browser);
@@ -97,7 +100,7 @@ index 99a8ccd83b4f7da993daafa2d8776d6dc91e122a..ee0516de9511281e82e984b168319944
    if (!toast_controller) {
      CloseSelectedTabAndRecordTabCountMetric(browser);
      return;
-@@ -1809,8 +1840,14 @@ void NewSplitTab(BrowserWindowInterface* browser,
+@@ -1809,8 +1842,14 @@ void NewSplitTab(BrowserWindowInterface* browser,
    const GURL new_tab_url =
        !browser->GetProfile()->IsPrimaryOTRProfileWithRegularParent() &&
                tab_strip_model->count() > 1

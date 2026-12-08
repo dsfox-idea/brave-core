@@ -34,6 +34,8 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
                                bool restore_defaults);
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only);
+bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
+                          tabs::TabInterface* tab);
 
 }  // namespace sidebar
 

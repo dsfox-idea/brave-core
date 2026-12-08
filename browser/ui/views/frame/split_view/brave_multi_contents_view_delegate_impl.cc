@@ -8,6 +8,7 @@
 #include "base/types/to_address.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
+#include "brave/browser/ui/views/frame/brave_browser_view.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/tabs/public/tab_interface.h"
@@ -29,6 +30,11 @@ void BraveMultiContentsViewDelegateImpl::WebContentsFocused(
   // already inside CloseAllTabs(), the TabStripModel reentrancy guard fires.
   // Skip the activation when tabs are being closed.
   if (model->closing_all()) {
+    return;
+  }
+
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(&*bwi_);
+      view && view->ActivatePinSplitContents(contents)) {
     return;
   }
 
@@ -56,14 +62,37 @@ void BraveMultiContentsViewDelegateImpl::WebContentsFocused(
 
 void BraveMultiContentsViewDelegateImpl::ResizeWebContents(double ratio,
                                                            bool done_resizing) {
+  auto* model = bwi_->GetTabStripModel();
+  if (model->closing_all()) {
+    return;
+  }
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(&*bwi_);
+      view && view->ResizePinSplit(ratio)) {
+    return;
+  }
   // Upstream assumes active tab is split tab when resizing happens.
   // But, split tab is not active tab when panel is active.
   // TODO(https://github.com/brave/brave-browser/issues/33533):
   // Need to handle split view resize when web panel is active.
   // If not skip, crash happened now due to above reason.
-  if (!bwi_->GetTabStripModel()->GetActiveTab()->GetSplit()) {
+  if (!model->GetActiveTab() || !model->GetActiveTab()->IsSplit()) {
     return;
   }
 
   MultiContentsViewDelegateImpl::ResizeWebContents(ratio, done_resizing);
+}
+
+void BraveMultiContentsViewDelegateImpl::ReverseWebContents() {
+  auto* model = bwi_->GetTabStripModel();
+  if (model->closing_all()) {
+    return;
+  }
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(&*bwi_);
+      view && view->ReversePinSplit()) {
+    return;
+  }
+  if (auto* active_tab = model->GetActiveTab();
+      active_tab && active_tab->IsSplit()) {
+    MultiContentsViewDelegateImpl::ReverseWebContents();
+  }
 }

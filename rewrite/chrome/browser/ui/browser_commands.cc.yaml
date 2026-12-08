@@ -97,15 +97,18 @@ substitutions:
           }
 
   - description: |-
-      Scope CloseTab() to the active tab when its whole tree-tab subtree
-      is selected.
+      Scope CloseTab() to the active tab when its split or tree-tab subtree
+      is selected. Keep sidebar pins when closing one pane of a split.
 
       When `only_active_split_tab_selected` is true, the close will perform on
       only the active tab of split view. Likewise, when the selected tabs
       represent a whole tree tab, fallback to the active tab only closing.
 
     regex:
-      pattern: 'if (only_active_split_tab_selected) {'
+      pattern: |-
+        if (only_active_split_tab_selected) {
+            RecordTabCloseCount(1);
+            active_tab->GetContents()->Close();
       replace: |-
         // Growser-gh61
           const bool active_tab_only =
@@ -122,6 +125,10 @@ substitutions:
             return;
           }
           if (active_tab_only) {
+            RecordTabCloseCount(1);
+            if (!sidebar::CloseSplitSidebarPin(browser, active_tab)) {
+              active_tab->GetContents()->Close();
+            }
 
   - description: |-
       Make the tab being duplicated the opener in DuplicateTabAt() in tree tab

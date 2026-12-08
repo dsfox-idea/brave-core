@@ -88,6 +88,10 @@ class BraveTabStripModel : public TabStripModel {
   // split tabs.
   bool IsOnlyActiveTabAndTreeDescendantsSelected();
 
+  // Creates a native side-by-side split between tabs of the same pinned state,
+  // placing the earlier tab on the left.
+  void SplitWithActiveTab(int target_index);
+
   // TabStripModel:
   std::vector<std::variant<std::unique_ptr<DetachedTab>,
                            std::unique_ptr<DetachedTabCollection>>>

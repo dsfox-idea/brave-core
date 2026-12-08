@@ -6,6 +6,8 @@
 #ifndef BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_TOOLBAR_SPLIT_TABS_BUTTON_H_
 #define BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_TOOLBAR_SPLIT_TABS_BUTTON_H_
 
+#include "ui/menus/simple_menu_model.h"
+
 class SplitTabsToolbarButton;
 
 using BraveSplitTabsToolbarButton = SplitTabsToolbarButton;
@@ -23,12 +25,32 @@ using BraveSplitTabsToolbarButton = SplitTabsToolbarButton;
 
 #undef GetIconsForTesting
 
-class SplitTabsToolbarButton : public SplitTabsToolbarButton_ChromiumImpl {
+namespace brave {
+
+// Implemented by BraveBrowserView, which owns mixed pinned/regular splits.
+std::optional<int> GetPinSplitActiveIndex(BrowserWindowInterface* browser);
+void SwapPinSplitViews(BrowserWindowInterface* browser);
+void SeparatePinSplitViews(BrowserWindowInterface* browser);
+
+}  // namespace brave
+
+class SplitTabsToolbarButton : public SplitTabsToolbarButton_ChromiumImpl,
+                               public ui::SimpleMenuModel::Delegate {
   METADATA_HEADER(SplitTabsToolbarButton, SplitTabsToolbarButton_ChromiumImpl)
 
  public:
   explicit SplitTabsToolbarButton(BrowserWindowInterface* browser);
   ~SplitTabsToolbarButton() override;
+
+  void UpdateButtonVisibility() override;
+
+ private:
+  int GetIconSize() const override;
+  bool IsActiveTabInSplit() override;
+  void ButtonPressed(const ui::Event& event) override;
+  void ExecuteCommand(int command_id, int event_flags) override;
+
+  ui::SimpleMenuModel pin_split_menu_{this};
 };
 
 #endif  // BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_TOOLBAR_SPLIT_TABS_BUTTON_H_
