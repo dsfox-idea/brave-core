@@ -52,6 +52,8 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   void UpdateContextMenu(ui::SimpleMenuModel* menu_contents) override;
 
  private:
+  void SetEmphasis(bool emphasize, const gfx::Range& range) override;
+
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest, PasteAndSearchTest);
 
   void GetClipboardTextForPasteAndSearch(

@@ -12,8 +12,10 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/omnibox/clipboard_utils.h"
@@ -27,6 +29,8 @@
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/color/color_provider.h"
+#include "ui/gfx/range/range.h"
 #include "ui/gfx/text_elider.h"
 
 namespace {
@@ -52,6 +56,22 @@ BraveOmniboxViewViews::BraveOmniboxViewViews(bool popup_window_mode,
                        font_list) {}
 
 BraveOmniboxViewViews::~BraveOmniboxViewViews() = default;
+
+void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
+                                       const gfx::Range& range) {
+  const auto* color_provider = GetColorProvider();
+  if (!HasDarkChromeIconColors(color_provider)) {
+    OmniboxViewViews::SetEmphasis(emphasize, range);
+    return;
+  }
+
+  const SkColor color = color_provider->GetColor(kColorOmniboxActionIcon);
+  if (range.IsValid()) {
+    ApplyColor(color, range);
+  } else {
+    SetColor(color);
+  }
+}
 
 std::optional<GURL> BraveOmniboxViewViews::GetURLToCopy() {
   GURL url;

@@ -27,6 +27,10 @@ class SidebarButtonView : public views::LabelButton {
   // mask-to-bounds layers (see the static_assert in the .cc).
   static constexpr int kMargin = 4;
 
+  static ui::ImageModel ThemedVectorIcon(const gfx::VectorIcon& icon,
+                                       ButtonState state);
+  void SetThemedVectorIcon(const gfx::VectorIcon& icon);
+
   explicit SidebarButtonView(const std::u16string& accessible_name);
   ~SidebarButtonView() override;
 

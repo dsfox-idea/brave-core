@@ -9,6 +9,7 @@
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/darker_theme/features.h"
 #include "brave/ui/color/nala/nala_color_id.h"
+#include "build/build_config.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_mixers.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -35,8 +36,12 @@ class BraveColorMixersTest : public testing::Test {
     AddColorMixers();
   }
 
-  void SetDarkerScheme() {
+  void SetDarkMode() {
     color_provider_key_.color_mode = ui::ColorProviderKey::ColorMode::kDark;
+  }
+
+  void SetDarkerScheme() {
+    SetDarkMode();
     color_provider_key_.scheme_variant =
         ui::ColorProviderKey::SchemeVariant::kDarker;
   }
@@ -63,6 +68,27 @@ class BraveColorMixersTest : public testing::Test {
   ui::ColorProvider color_provider_;
   ui::ColorProviderKey color_provider_key_;
 };
+
+#if BUILDFLAG(IS_MAC)
+TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
+  SetDarkMode();
+  AddUiAndChromeColorMixers();
+
+  const SkColor available = SkColorSetRGB(0x83, 0x83, 0x85);
+  const SkColor highlighted = SkColorSetRGB(0xF1, 0xF3, 0xF4);
+  const SkColor unavailable = SkColorSetRGB(0x67, 0x67, 0x68);
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIcon), available);
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconHighlighted),
+            highlighted);
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconDisabled),
+            unavailable);
+  EXPECT_EQ(color_provider().GetColor(kColorOmniboxActionIcon), available);
+  EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxActionIconHighlighted),
+            highlighted);
+  EXPECT_EQ(color_provider().GetColor(kColorOmniboxActionIconInactive),
+            unavailable);
+}
+#endif
 
 TEST_F(BraveColorMixersTest, ColorOverrideTest) {
   AddColorMixers();
