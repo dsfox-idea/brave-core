@@ -24,7 +24,6 @@
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
-#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/omnibox/clipboard_utils.h"
@@ -122,6 +121,15 @@ bool CanShowPageTitle(std::u16string_view title) {
     }
   }
   return true;
+}
+
+SkColor GetAddressTextColor(const ui::ColorProvider& colors,
+                            SkColor background) {
+  const SkColor color = colors.GetColor(kColorBraveOmniboxAddressText);
+  if (HasDarkChromeIconColors(&colors)) {
+    return color_utils::BlendForMinContrast(color, background).color;
+  }
+  return color;
 }
 
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
@@ -248,31 +256,21 @@ bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
   // Replace only the resting paint. Editing, cursor and selection painting
   // still run through OmniboxViewViews::OnPaint.
   views::View::OnPaint(canvas);
-  const auto* colors = GetColorProvider();
-  const bool use_dark_text = HasDarkChromeIconColors(colors);
-  const auto color =
-      use_dark_text ? colors->GetColor(kColorOmniboxText) : GetTextColor();
+  const SkColor color =
+      GetAddressTextColor(*GetColorProvider(), GetBackgroundColor());
   host_text->SetColor(color);
   host_text->SetHorizontalAlignment(alignment);
   host_text->SetDisplayRect(bounds);
   host_text->Draw(canvas);
 
   // Render the title in separate bounds with extra space around the slash.
-  // The host and title use the native omnibox font.
-  if (!colors || address.title.empty()) {
+  if (address.title.empty()) {
     return true;
   }
   constexpr std::u16string_view kTitleSeparator = u"  /  ";
-  const auto title_color =
-      use_dark_text
-          ? color_utils::BlendForMinContrast(
-                colors->GetColor(kColorBraveOmniboxAddressText),
-                GetBackgroundColor())
-                .color
-          : colors->GetColor(kColorOmniboxTextDimmed);
   const int separator_width = gfx::GetStringWidth(kTitleSeparator, font);
-  if (color == title_color || bounds.width() - host_width - separator_width <
-                                  gfx::GetStringWidth(u"\u2026", font)) {
+  if (bounds.width() - host_width - separator_width <
+      gfx::GetStringWidth(u"\u2026", font)) {
     return true;
   }
 
@@ -283,12 +281,12 @@ bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
                              ? bounds.right() - host_width - separator_width
                              : bounds.x() + host_width);
   canvas->DrawStringRectWithFlags(
-      kTitleSeparator, font, title_color, separator_bounds,
+      kTitleSeparator, font, color, separator_bounds,
       gfx::Canvas::TEXT_ALIGN_LEFT | gfx::Canvas::NO_ELLIPSIS);
   const int fixed_width = host_width + separator_width;
   bounds.Inset(right_aligned ? gfx::Insets::TLBR(0, 0, 0, fixed_width)
                              : gfx::Insets::TLBR(0, fixed_width, 0, 0));
-  canvas->DrawStringRectWithFlags(address.title, font, title_color, bounds,
+  canvas->DrawStringRectWithFlags(address.title, font, color, bounds,
                                   right_aligned ? gfx::Canvas::TEXT_ALIGN_RIGHT
                                                 : gfx::Canvas::TEXT_ALIGN_LEFT);
   return true;
@@ -304,22 +302,12 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
   SchedulePaint();
 }
 
-void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
-                                      const gfx::Range& range) {
-  const auto* color_provider = GetColorProvider();
-  // Use the address gray for whole-field text, including typed queries.
-  // Keep the native brighter emphasis for the hostname of a displayed URL.
-  if ((emphasize && range.IsValid()) ||
-      !HasDarkChromeIconColors(color_provider)) {
-    OmniboxViewViews::SetEmphasis(emphasize, range);
-    return;
-  }
-
-  const SkColor preferred_color =
-      color_provider->GetColor(kColorBraveOmniboxAddressText);
+void BraveOmniboxViewViews::SetEmphasis(bool /*emphasize*/,
+                                       const gfx::Range& range) {
+  // Use one foreground color for normal URL and input text. Chromium applies
+  // certificate warning styling separately through UpdateSchemeStyle().
   const SkColor color =
-      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
-          .color;
+      GetAddressTextColor(*GetColorProvider(), GetBackgroundColor());
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {
