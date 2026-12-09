@@ -9,7 +9,9 @@
 #include <memory>
 #include <vector>
 
+#include "base/callback_list.h"
 #include "base/gtest_prod_util.h"
+#include "base/memory/weak_ptr.h"
 #include "base/types/pass_key.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/browser/ui/views/view_shadow.h"
@@ -23,12 +25,21 @@
 
 class BraveActionsContainer;
 class BraveActionsContainerTest;
+class BraveBookmarkButton;
 class BraveShieldsPageInfoController;
 class BrowserWindowInterface;
 class PromotionButtonController;
 class PromotionButtonView;
 class RewardsBrowserTest;
 class SkPath;
+
+namespace tabs {
+class TabInterface;
+}
+
+namespace views {
+class ImageView;
+}
 
 namespace policy {
 FORWARD_DECLARE_TEST(BraveRewardsPolicyTest, RewardsIconIsHidden);
@@ -51,6 +62,9 @@ class BraveLocationBarView : public LocationBarView {
 
   void Init() override;
   void Update(content::WebContents* contents) override;
+  BraveBookmarkButton* AddBookmarkButton(
+      std::unique_ptr<BraveBookmarkButton> button);
+  views::View* GetLeadingLocationDecoration(bool allow_site_favicon) override;
   BraveActionsContainer* GetBraveActionsContainer() { return brave_actions_; }
 
   // LocationBarView:
@@ -95,6 +109,8 @@ class BraveLocationBarView : public LocationBarView {
   FRIEND_TEST_ALL_PREFIXES(policy::BraveRewardsPolicyTest, RewardsIconIsHidden);
   FRIEND_TEST_ALL_PREFIXES(BraveLocationBarViewBrowserTest,
                            SearchConversionButtonTest);
+  FRIEND_TEST_ALL_PREFIXES(BraveLocationBarViewBrowserTest,
+                           SiteFaviconAndControlsUseSeparateSlots);
   friend class ::BraveActionsContainerTest;
   friend class ::RewardsBrowserTest;
 
@@ -102,6 +118,7 @@ class BraveLocationBarView : public LocationBarView {
   void OnChangedImpl(bool suppress_animations) override;
 
   void SetupShadow();
+  void UpdateSiteFavicon();
 
   // Prevent layout with invalid rect.
   // It also could make omnibox popup have wrong position.
@@ -109,6 +126,10 @@ class BraveLocationBarView : public LocationBarView {
   bool ignore_layout_ = false;
   std::unique_ptr<ViewShadow> shadow_;
   raw_ptr<BraveActionsContainer> brave_actions_ = nullptr;
+  raw_ptr<BraveBookmarkButton> bookmark_button_ = nullptr;
+  raw_ptr<views::ImageView> site_favicon_ = nullptr;
+  base::WeakPtr<tabs::TabInterface> favicon_tab_;
+  base::CallbackListSubscription favicon_subscription_;
   std::unique_ptr<PromotionButtonController> promotion_controller_;
   raw_ptr<PromotionButtonView> promotion_button_ = nullptr;
   std::unique_ptr<BraveShieldsPageInfoController> shields_page_info_controller_;

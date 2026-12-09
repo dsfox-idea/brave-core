@@ -13,8 +13,10 @@
 #include "base/test/bind.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/time/time.h"
+#include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_controller.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_view.h"
+#include "brave/browser/ui/views/toolbar/bookmark_button.h"
 #include "brave/components/brave_search_conversion/features.h"
 #include "brave/components/brave_search_conversion/pref_names.h"
 #include "brave/components/search_engines/brave_prepopulated_engines.h"
@@ -28,11 +30,13 @@
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/view_ids.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
+#include "chrome/browser/ui/views/location_bar/location_icon_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/interactive_test_utils.h"
 #include "chrome/test/base/search_test_utils.h"
+#include "chrome/test/base/ui_test_utils.h"
 #include "components/favicon/core/favicon_service.h"
 #include "components/favicon_base/favicon_types.h"
 #include "components/history/core/browser/history_service.h"
@@ -45,12 +49,14 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
+#include "net/test/embedded_test_server/embedded_test_server.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/gfx/vector_icon_types.h"
+#include "ui/views/controls/image_view.h"
 #include "ui/views/view_observer.h"
 
 class BraveLocationBarViewBrowserTest : public InProcessBrowserTest {
@@ -280,6 +286,34 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
                 ? &vector_icons::kSearchIcon
                 : &vector_icons::kSearchChromeRefreshOldIcon,
             icon.GetVectorIcon().vector_icon());
+}
+
+IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
+                       SiteFaviconAndControlsUseSeparateSlots) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  https_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  ASSERT_TRUE(https_server.Start());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                          https_server.GetURL("/title1.html")));
+  location_bar()->DeprecatedLayoutImmediately();
+
+  auto* favicon = location_bar()->site_favicon_.get();
+  auto* bookmark = toolbar()->bookmark_button();
+  auto* site_info = location_bar()->location_icon_view();
+  auto* shields = location_bar()->GetBraveActionsContainer();
+  ASSERT_TRUE(favicon && bookmark && site_info && shields);
+  EXPECT_TRUE(favicon->GetVisible());
+  EXPECT_FALSE(favicon->GetImageModel().IsEmpty());
+  EXPECT_EQ(bookmark->parent(), location_bar());
+  EXPECT_LE(favicon->bounds().right(), omnibox_view()->x());
+  EXPECT_LE(omnibox_view()->bounds().right(), bookmark->x());
+  EXPECT_LE(bookmark->bounds().right(), site_info->x());
+  EXPECT_LE(site_info->bounds().right(), shields->x());
+
+  omnibox_view()->SetUserText(u"a search in progress", /*update_popup=*/false);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_FALSE(favicon->GetVisible());
+  EXPECT_LE(site_info->bounds().right(), omnibox_view()->x());
 }
 
 // After resizing the toolbar to a narrower width, every visible child of the

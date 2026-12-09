@@ -78,29 +78,64 @@ substitutions:
         \2}
         \2\3
 
+  - description: 'Use the favicon slot when no leading chip needs the space.'
+    regex:
+      re_pattern: '(  if \(ShouldShowKeywordBubble\(\)\) \{\n    location_icon_view_->SetVisible\(false\);)'
+      replace: |2-
+          const bool show_keyword = ShouldShowKeywordBubble();
+          auto* promotion_button = GetSearchPromotionButton();
+          const bool show_promotion = promotion_button && promotion_button->GetVisible();
+          const bool show_location_icon_label = location_icon_view_->GetShowText();
+          const bool show_location_icon = !ShouldChipOverrideLocationIcon();
+          views::View* leading_location = GetLeadingLocationDecoration(
+              !show_keyword && !show_promotion && !show_location_icon_label &&
+              show_location_icon);
+
+          if (show_keyword) {
+            location_icon_view_->SetVisible(false);
+
   - description: 'Lay out the search promotion button as a leading decoration.'
     regex:
-      re_pattern: '(\} else if \(location_icon_view_->GetShowText\(\) &&)'
+      re_pattern: '\} else if \(location_icon_view_->GetShowText\(\) &&\s*!ShouldChipOverrideLocationIcon\(\)\) \{'
       replace: |-
-        } else if (GetSearchPromotionButton() &&
-                   GetSearchPromotionButton()->GetVisible()) {
+        } else if (show_promotion) {
             leading_decorations.AddDecoration(
                 vertical_padding, location_height, false,
                 kLeadingDecorationMaxFraction, /*intra_item_padding=*/0, 0,
-                GetSearchPromotionButton());
-          \1
+                promotion_button);
+          } else if (show_location_icon_label && show_location_icon) {
 
-  - description: 'Lay out the Brave right-most trailing views.'
+  - description: 'Keep the location icon visible when its slot shows a favicon.'
     regex:
-      re_pattern: '(\n)(\s*)(add_trailing_decoration\(\s*page_action_container_,)'
+      re_pattern: '\} else if \(!ShouldChipOverrideLocationIcon\(\)\) \{\s*location_icon_view_->SetVisible\(true\);\s*leading_decorations.AddDecoration\(vertical_padding, location_height, false,\s*0, /\*intra_item_padding=\*/0, icon_left,\s*location_icon_view_\);'
+      replace: |-
+        } else if (show_location_icon) {
+            location_icon_view_->SetVisible(true);
+            leading_decorations.AddDecoration(vertical_padding, location_height, false,
+                                              0, /*intra_item_padding=*/0, icon_left,
+                                              leading_location);
+
+  - description: 'Lay out the Brave right-most trailing views in both page-action layouts.'
+    regex:
+      re_pattern: '(\n)([ ]*)(if \(features::IsPageActionsElevatedToolbarEnabled\(\)\) \{\n[ ]+if \(page_action_container_ && page_action_container_->GetVisible\(\)\) \{)'
       replace: |-
         \1\2auto right_most_trailing_views = GetRightMostTrailingViews();
         \2for (auto* item : std::views::reverse(right_most_trailing_views)) {
-        \2  add_trailing_decoration(
-        \2      item, /*intra_item_padding=*/0,
-        \2      /*edge_padding=*/trailing_decorations_edge_padding);
+        \2  add_trailing_decoration(item, /*intra_item_padding=*/0,
+        \2                          /*edge_padding=*/trailing_decorations_edge_padding);
         \2}
+
         \2\3
+
+  - description: 'Anchor Page Info to the visible location icon.'
+    regex:
+      re_pattern: '(  std::unique_ptr<PageInfoBubbleSpecification> specification =\n      PageInfoBubbleSpecification::Builder\()views::BubbleAnchor\(this\),'
+      replace: |2-
+          views::View* anchor = this;
+          if (location_icon_view_->GetVisible()) {
+            anchor = location_icon_view_;
+          }
+        \1views::BubbleAnchor(anchor),
 
   - description: 'Lay out the Brave left-most trailing views.'
     regex:

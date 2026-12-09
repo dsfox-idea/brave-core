@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbcf2c54940 100644
+index a6921243f52866a61e1a2a66009f26ecb7bb8a95..91e23ffcebc6a805d2a51291c6c50b491fe28928 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
 @@ -342,7 +342,7 @@ void LocationBarView::Init() {
@@ -83,33 +83,62 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbc
      text_left +=
          GetLayoutConstant(LayoutConstant::kLocationBarKeywordInputTextIndent);
    }
-@@ -903,6 +908,12 @@ void LocationBarView::Layout(PassKey) {
+@@ -897,23 +902,36 @@ void LocationBarView::Layout(PassKey) {
+                                       permission_dashboard_view_);
+   }
+
+-  if (ShouldShowKeywordBubble()) {
++  const bool show_keyword = ShouldShowKeywordBubble();
++  auto* promotion_button = GetSearchPromotionButton();
++  const bool show_promotion = promotion_button && promotion_button->GetVisible();
++  const bool show_location_icon_label = location_icon_view_->GetShowText();
++  const bool show_location_icon = !ShouldChipOverrideLocationIcon();
++  views::View* leading_location = GetLeadingLocationDecoration(
++      !show_keyword && !show_promotion && !show_location_icon_label &&
++      show_location_icon);
++
++  if (show_keyword) {
+     location_icon_view_->SetVisible(false);
+     leading_decorations.AddDecoration(
          vertical_padding, location_height, false, kLeadingDecorationMaxFraction,
          /*intra_item_padding=*/0, icon_left, selected_keyword_view_);
      selected_keyword_view_->SetKeyword(keyword);
-+  } else if (GetSearchPromotionButton() &&
-+           GetSearchPromotionButton()->GetVisible()) {
+-  } else if (location_icon_view_->GetShowText() &&
+-             !ShouldChipOverrideLocationIcon()) {
++  } else if (show_promotion) {
 +    leading_decorations.AddDecoration(
 +        vertical_padding, location_height, false,
 +        kLeadingDecorationMaxFraction, /*intra_item_padding=*/0, 0,
-+        GetSearchPromotionButton());
-   } else if (location_icon_view_->GetShowText() &&
-              !ShouldChipOverrideLocationIcon()) {
++        promotion_button);
++  } else if (show_location_icon_label && show_location_icon) {
      location_icon_view_->SetVisible(true);
-@@ -948,6 +959,12 @@ void LocationBarView::Layout(PassKey) {
-     // When the AIM page action is shown as the right-most page action in the
-     // location bar, it should be positioned flush against the right edge of the
-     // location bar.
-+    auto right_most_trailing_views = GetRightMostTrailingViews();
-+    for (auto* item : std::views::reverse(right_most_trailing_views)) {
-+      add_trailing_decoration(
-+          item, /*intra_item_padding=*/0,
-+          /*edge_padding=*/trailing_decorations_edge_padding);
-+    }
-     add_trailing_decoration(
-         page_action_container_,
-         /*intra_item_padding=*/0,
-@@ -968,6 +985,12 @@ void LocationBarView::Layout(PassKey) {
+     leading_decorations.AddDecoration(
+         vertical_padding, location_height, false, kLeadingDecorationMaxFraction,
+         /*intra_item_padding=*/0, icon_left, location_icon_view_);
+-  } else if (!ShouldChipOverrideLocationIcon()) {
++  } else if (show_location_icon) {
+     location_icon_view_->SetVisible(true);
+     leading_decorations.AddDecoration(vertical_padding, location_height, false,
+                                       0, /*intra_item_padding=*/0, icon_left,
+-                                      location_icon_view_);
++                                      leading_location);
+   } else {
+     location_icon_view_->SetVisible(false);
+   }
+@@ -927,6 +945,12 @@ void LocationBarView::Layout(PassKey) {
+     }
+   };
+
++  auto right_most_trailing_views = GetRightMostTrailingViews();
++  for (auto* item : std::views::reverse(right_most_trailing_views)) {
++    add_trailing_decoration(item, /*intra_item_padding=*/0,
++                            /*edge_padding=*/trailing_decorations_edge_padding);
++  }
++
+   if (features::IsPageActionsElevatedToolbarEnabled()) {
+     if (page_action_container_ && page_action_container_->GetVisible()) {
+       const bool is_capsule_active = page_action_container_->IsCapsuleActive();
+@@ -968,6 +992,12 @@ void LocationBarView::Layout(PassKey) {
  
    add_trailing_decoration(clear_all_button_, /*intra_item_padding=*/0,
                            /*edge_padding=*/trailing_decorations_edge_padding);
@@ -122,7 +151,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbc
  
    // Perform layout.
    int entry_width = width();
-@@ -1534,8 +1557,8 @@ void LocationBarView::RefreshBackground() {
+@@ -1534,8 +1564,8 @@ void LocationBarView::RefreshBackground() {
      // Under CR23 guidelines, if the Omnibox is unfocused, but still contains
      // in-progress user input, the background color matches the popup (unless
      // high-contrast mode is enabled).
@@ -133,7 +162,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbc
      background_color_ = gfx::Tween::ColorValueBetween(opacity, normal, hovered);
    }
  
-@@ -1564,7 +1587,15 @@ void LocationBarView::RefreshBackground() {
+@@ -1564,7 +1594,15 @@ void LocationBarView::RefreshBackground() {
 
    // Keep the views::Textfield in sync. It needs an opaque background to
    // correctly enable subpixel AA.
@@ -149,7 +178,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbc
 
    // The divider between indicators and request chips should have the same color
    // as the omnibox.
-@@ -1674,10 +1705,17 @@ void LocationBarView::RefreshClearAllButtonIcon() {
+@@ -1674,10 +1712,17 @@ void LocationBarView::RefreshClearAllButtonIcon() {
                                  : features::IsRoundedIconsEnabled()
                                      ? kCloseIcon
                                      : kTabCloseNormalOldIcon;
@@ -171,3 +200,17 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..87de24eb4c551db9efd49281ff5b8bbc
    clear_all_button_->SetBorder(views::CreateEmptyBorder(
        GetLayoutInsets(LOCATION_BAR_ICON_INTERIOR_PADDING)));
  }
+@@ -2541,8 +2586,12 @@ bool LocationBarView::ShowPageInfoDialog() {
+
+   DCHECK(GetWidget());
+
++  views::View* anchor = this;
++  if (location_icon_view_->GetVisible()) {
++    anchor = location_icon_view_;
++  }
+   std::unique_ptr<PageInfoBubbleSpecification> specification =
+-      PageInfoBubbleSpecification::Builder(views::BubbleAnchor(this),
++      PageInfoBubbleSpecification::Builder(views::BubbleAnchor(anchor),
+                                            GetWidget()->GetNativeWindow(),
+                                            contents, entry->GetVirtualURL())
+           .AddInitializedCallback(

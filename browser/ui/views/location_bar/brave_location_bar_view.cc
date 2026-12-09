@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "base/functional/bind.h"
 #include "base/feature_list.h"
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/themes/brave_theme_service.h"
@@ -20,40 +21,53 @@
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_controller.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_view.h"
 #include "brave/browser/ui/views/location_bar/brave_shields_page_info_controller.h"
+#include "brave/browser/ui/views/toolbar/bookmark_button.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/components/commander/common/buildflags/buildflags.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/grit/brave_theme_resources.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/themes/theme_service_factory.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_theme.h"
+#include "chrome/browser/ui/tab_ui_helper.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
+#include "chrome/browser/ui/views/location_bar/location_icon_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
 #include "chrome/grit/branded_strings.h"
+#include "components/favicon/content/content_favicon_driver.h"
 #include "components/grit/brave_components_strings.h"
+#include "components/omnibox/browser/location_bar_model.h"
+#include "components/security_state/core/security_state.h"
+#include "components/tabs/public/tab_interface.h"
+#include "components/vector_icons/vector_icons.h"
 #include "components/version_info/channel.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/web_contents.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/models/image_model.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/skia_conversions.h"
+#include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/paint_vector_icon.h"
+#include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/controls/focus_ring.h"
 #include "ui/views/controls/highlight_path_generator.h"
+#include "ui/views/controls/image_view.h"
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
 #include "brave/browser/ui/tabs/public/brave_tab_features.h"
 #include "brave/browser/ui/views/page_action/playlist_page_action_controller.h"
-#include "components/tabs/public/tab_interface.h"
 #endif
 
 #if BUILDFLAG(ENABLE_COMMANDER)
@@ -133,6 +147,14 @@ void BraveLocationBarView::Init() {
   brave_actions_ = AddChildView(
       std::make_unique<BraveActionsContainer>(browser_, GetProfile()));
   brave_actions_->Init();
+  if (!is_popup_mode_ && browser_ &&
+      browser_->GetType() == BrowserWindowInterface::TYPE_NORMAL) {
+    site_favicon_ = AddChildView(std::make_unique<views::ImageView>());
+    site_favicon_->SetImageSize(gfx::Size(16, 16));
+    site_favicon_->SetCanProcessEventsWithinSubtree(false);
+    site_favicon_->GetViewAccessibility().SetIsIgnored(true);
+    site_favicon_->SetVisible(false);
+  }
   // Call Update again to cause a Layout
   Update(nullptr);
 
@@ -175,7 +197,74 @@ void BraveLocationBarView::Update(content::WebContents* contents) {
     shields_page_info_controller_->UpdateWebContents(contents);
   }
 
+  UpdateSiteFavicon();
   LocationBarView::Update(contents);
+}
+
+BraveBookmarkButton* BraveLocationBarView::AddBookmarkButton(
+    std::unique_ptr<BraveBookmarkButton> button) {
+  bookmark_button_ = AddChildView(std::move(button));
+  bookmark_button_->InsertBeforeInFocusList(brave_actions_);
+  return bookmark_button_;
+}
+
+void BraveLocationBarView::UpdateSiteFavicon() {
+  if (!site_favicon_) {
+    return;
+  }
+  auto* contents = GetWebContents();
+  auto* tab = contents ? tabs::TabInterface::MaybeGetFromContents(contents)
+                       : nullptr;
+  auto* helper = tab ? TabUIHelper::From(tab) : nullptr;
+  if (tab != favicon_tab_.get()) {
+    favicon_subscription_ = {};
+    favicon_tab_ = tab ? tab->GetWeakPtr() : base::WeakPtr<tabs::TabInterface>();
+    if (helper) {
+      favicon_subscription_ = helper->AddTabUIChangeCallback(
+          base::BindRepeating(&BraveLocationBarView::UpdateSiteFavicon,
+                              base::Unretained(this)));
+    }
+  }
+  auto* driver = contents
+                     ? favicon::ContentFaviconDriver::FromWebContents(contents)
+                     : nullptr;
+  const gfx::Image image = driver && driver->FaviconIsValid()
+                               ? driver->GetFavicon()
+                               : gfx::Image();
+  site_favicon_->SetImage(
+      image.IsEmpty() ? ui::ImageModel::FromVectorIcon(
+                            vector_icons::kGlobeIcon, kColorOmniboxActionIcon, 16)
+                      : ui::ImageModel::FromImage(image));
+}
+
+views::View* BraveLocationBarView::GetLeadingLocationDecoration(
+    bool allow_site_favicon) {
+  if (!site_favicon_) {
+    return location_icon_view();
+  }
+
+  auto* contents = GetWebContents();
+  const auto security_level = GetLocationBarModel()->GetSecurityLevel();
+  const bool show_site_favicon =
+      allow_site_favicon && contents && !IsEditingOrEmpty() &&
+      contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS() &&
+      contents->GetVisibleURL() == contents->GetLastCommittedURL() &&
+      security_level != security_state::DANGEROUS &&
+      security_level != security_state::WARNING &&
+      !site_favicon_->GetImageModel().IsEmpty();
+  if (site_favicon_->GetVisible() != show_site_favicon) {
+    site_favicon_->SetVisible(show_site_favicon);
+    views::View* next = brave_actions_.get();
+    if (!show_site_favicon) {
+      next = omnibox_view_.get();
+    }
+    location_icon_view()->InsertBeforeInFocusList(next);
+  }
+  if (show_site_favicon) {
+    site_favicon_->SetPreferredSize(location_icon_view()->GetPreferredSize());
+    return site_favicon_;
+  }
+  return location_icon_view();
 }
 
 void BraveLocationBarView::OnOmniboxBlurred() {
@@ -225,10 +314,15 @@ void BraveLocationBarView::OnChangedImpl(bool suppress_animations) {
 
 std::vector<views::View*> BraveLocationBarView::GetRightMostTrailingViews() {
   std::vector<views::View*> views;
+  if (bookmark_button_) {
+    views.push_back(bookmark_button_);
+  }
+  if (site_favicon_ && site_favicon_->GetVisible()) {
+    views.push_back(location_icon_view());
+  }
   if (brave_actions_) {
     views.push_back(brave_actions_);
   }
-
   return views;
 }
 
@@ -255,6 +349,12 @@ int BraveLocationBarView::GetMinimumTrailingWidth() const {
 
   if (brave_actions_ && brave_actions_->GetVisible()) {
     trailing_width += brave_actions_->GetMinimumSize().width() + elem_pad;
+  }
+  if (bookmark_button_ && bookmark_button_->GetVisible()) {
+    trailing_width += bookmark_button_->GetPreferredSize().width() + elem_pad;
+  }
+  if (site_favicon_ && site_favicon_->GetVisible()) {
+    trailing_width += location_icon_view_->GetPreferredSize().width() + elem_pad;
   }
 
   return trailing_width;
