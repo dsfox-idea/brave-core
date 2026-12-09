@@ -78,6 +78,8 @@
 
 namespace {
 
+constexpr int kOmniboxFaviconSize = 18;
+
 class BraveLocationBarViewFocusRingHighlightPathGenerator
     : public views::HighlightPathGenerator {
  public:
@@ -150,7 +152,9 @@ void BraveLocationBarView::Init() {
   if (!is_popup_mode_ && browser_ &&
       browser_->GetType() == BrowserWindowInterface::TYPE_NORMAL) {
     site_favicon_ = AddChildView(std::make_unique<views::ImageView>());
-    site_favicon_->SetImageSize(gfx::Size(16, 16));
+    const gfx::Size favicon_size(kOmniboxFaviconSize, kOmniboxFaviconSize);
+    site_favicon_->SetImageSize(favicon_size);
+    site_favicon_->SetPreferredSize(favicon_size);
     site_favicon_->SetCanProcessEventsWithinSubtree(false);
     site_favicon_->GetViewAccessibility().SetIsIgnored(true);
     site_favicon_->SetVisible(false);
@@ -204,7 +208,6 @@ void BraveLocationBarView::Update(content::WebContents* contents) {
 BraveBookmarkButton* BraveLocationBarView::AddBookmarkButton(
     std::unique_ptr<BraveBookmarkButton> button) {
   bookmark_button_ = AddChildView(std::move(button));
-  bookmark_button_->InsertBeforeInFocusList(brave_actions_);
   return bookmark_button_;
 }
 
@@ -233,7 +236,8 @@ void BraveLocationBarView::UpdateSiteFavicon() {
                                : gfx::Image();
   site_favicon_->SetImage(
       image.IsEmpty() ? ui::ImageModel::FromVectorIcon(
-                            vector_icons::kGlobeIcon, kColorOmniboxActionIcon, 16)
+                            vector_icons::kGlobeIcon, kColorOmniboxActionIcon,
+                            kOmniboxFaviconSize)
                       : ui::ImageModel::FromImage(image));
 }
 
@@ -261,7 +265,6 @@ views::View* BraveLocationBarView::GetLeadingLocationDecoration(
     location_icon_view()->InsertBeforeInFocusList(next);
   }
   if (show_site_favicon) {
-    site_favicon_->SetPreferredSize(location_icon_view()->GetPreferredSize());
     return site_favicon_;
   }
   return location_icon_view();
@@ -314,14 +317,14 @@ void BraveLocationBarView::OnChangedImpl(bool suppress_animations) {
 
 std::vector<views::View*> BraveLocationBarView::GetRightMostTrailingViews() {
   std::vector<views::View*> views;
-  if (bookmark_button_) {
-    views.push_back(bookmark_button_);
-  }
   if (site_favicon_ && site_favicon_->GetVisible()) {
     views.push_back(location_icon_view());
   }
   if (brave_actions_) {
     views.push_back(brave_actions_);
+  }
+  if (bookmark_button_) {
+    views.push_back(bookmark_button_);
   }
   return views;
 }

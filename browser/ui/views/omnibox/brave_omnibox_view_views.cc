@@ -311,7 +311,7 @@ bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
   if (address.title.empty()) {
     return true;
   }
-  constexpr std::u16string_view kTitleSeparator = u"  /  ";
+  constexpr std::u16string_view kTitleSeparator = u" / ";
   const int separator_width = gfx::GetStringWidth(kTitleSeparator, font);
   if (bounds.width() - host_width - separator_width <
       gfx::GetStringWidth(u"\u2026", font)) {

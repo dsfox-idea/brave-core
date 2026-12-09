@@ -78,21 +78,35 @@ substitutions:
         \2}
         \2\3
 
-  - description: 'Use the favicon slot when no leading chip needs the space.'
+  - description: 'Defer leading layout until the active decoration is known.'
     regex:
-      re_pattern: '(  if \(ShouldShowKeywordBubble\(\)\) \{\n    location_icon_view_->SetVisible\(false\);)'
-      replace: |2-
-          const bool show_keyword = ShouldShowKeywordBubble();
-          auto* promotion_button = GetSearchPromotionButton();
-          const bool show_promotion = promotion_button && promotion_button->GetVisible();
-          const bool show_location_icon_label = location_icon_view_->GetShowText();
-          const bool show_location_icon = !ShouldChipOverrideLocationIcon();
-          views::View* leading_location = GetLeadingLocationDecoration(
-              !show_keyword && !show_promotion && !show_location_icon_label &&
-              show_location_icon);
+      re_pattern: '  LocationBarLayout leading_decorations\(LocationBarLayout::Position::kLeftEdge,\s*text_left\);\n'
+      replace: ''
 
-          if (show_keyword) {
-            location_icon_view_->SetVisible(false);
+  - description: 'Use the compact favicon gap when no leading chip needs the space.'
+    regex:
+      re_pattern: '(\n)(  )(const bool show_overriding_permission_chip =\n)'
+      replace: |-
+        \1\2const bool show_keyword = ShouldShowKeywordBubble();
+        \2auto* promotion_button = GetSearchPromotionButton();
+        \2const bool show_promotion = promotion_button && promotion_button->GetVisible();
+        \2const bool show_location_icon_label = location_icon_view_->GetShowText();
+        \2const bool show_location_icon = !ShouldChipOverrideLocationIcon();
+        \2views::View* leading_location = GetLeadingLocationDecoration(
+        \2    !show_keyword && !show_promotion && !show_location_icon_label &&
+        \2    show_location_icon);
+        \2constexpr int kSiteFaviconTextPadding = 6;
+        \2const bool has_site_favicon = leading_location != location_icon_view_.get();
+        \2LocationBarLayout leading_decorations(
+        \2    LocationBarLayout::Position::kLeftEdge,
+        \2    has_site_favicon ? kSiteFaviconTextPadding : text_left);
+
+        \2\3
+
+  - description: 'Reuse the keyword state used to select the leading decoration.'
+    regex:
+      re_pattern: 'if \(ShouldShowKeywordBubble\(\)\)( \{\n    location_icon_view_->SetVisible\(false\);)'
+      replace: 'if (show_keyword)\1'
 
   - description: 'Lay out the search promotion button as a leading decoration.'
     regex:

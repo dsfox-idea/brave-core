@@ -305,10 +305,11 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   EXPECT_TRUE(favicon->GetVisible());
   EXPECT_FALSE(favicon->GetImageModel().IsEmpty());
   EXPECT_EQ(bookmark->parent(), location_bar());
-  EXPECT_LE(favicon->bounds().right(), omnibox_view()->x());
-  EXPECT_LE(omnibox_view()->bounds().right(), bookmark->x());
-  EXPECT_LE(bookmark->bounds().right(), site_info->x());
+  EXPECT_EQ(favicon->width(), 18);
+  EXPECT_EQ(omnibox_view()->x() - favicon->bounds().right(), 6);
+  EXPECT_LE(omnibox_view()->bounds().right(), site_info->x());
   EXPECT_LE(site_info->bounds().right(), shields->x());
+  EXPECT_LE(shields->bounds().right(), bookmark->x());
 
   omnibox_view()->SetUserText(u"a search in progress", /*update_popup=*/false);
   location_bar()->DeprecatedLayoutImmediately();
