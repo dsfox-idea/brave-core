@@ -22,17 +22,23 @@
 #include "chrome/browser/history/history_service_factory.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_view.h"
+#include "chrome/browser/ui/page_action/page_action_controller.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/view_ids.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
+#include "chrome/browser/ui/views/location_bar/location_icon_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
+#include "chrome/browser/ui/views/page_action/page_action_container_view.h"
+#include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/interactive_test_utils.h"
 #include "chrome/test/base/search_test_utils.h"
+#include "chrome/test/base/ui_test_utils.h"
 #include "components/favicon/core/favicon_service.h"
 #include "components/favicon_base/favicon_types.h"
 #include "components/history/core/browser/history_service.h"
@@ -41,17 +47,24 @@
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_data_util.h"
 #include "components/search_engines/template_url_service.h"
+#include "components/tabs/public/tab_interface.h"
 #include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
+#include "net/test/embedded_test_server/embedded_test_server.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/ui_base_features.h"
+#include "ui/events/event.h"
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/gfx/vector_icon_types.h"
+#include "ui/views/controls/button/label_button.h"
+#include "ui/views/controls/image_view.h"
+#include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_observer.h"
+#include "ui/views/view_utils.h"
 
 class BraveLocationBarViewBrowserTest : public InProcessBrowserTest {
  public:
@@ -154,6 +167,10 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   auto brave_search_data = TemplateURLDataFromPrepopulatedEngine(
       TemplateURLPrepopulateData::brave_search);
   TemplateURL brave_template_url(*brave_search_data);
+
+  ui::MouseEvent entered(ui::EventType::kMouseEntered, gfx::PointF(),
+                         gfx::PointF(), {}, {}, {});
+  location_bar()->OnMouseEntered(entered);
 
   // Set non brave search as a default provider and type any input.
   // Check promotion button is launched.
@@ -280,6 +297,108 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
                 ? &vector_icons::kSearchIcon
                 : &vector_icons::kSearchChromeRefreshOldIcon,
             icon.GetVectorIcon().vector_icon());
+}
+
+IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
+                       SiteFaviconAndControlsUseSeparateSlots) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  https_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  ASSERT_TRUE(https_server.Start());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                          https_server.GetURL("/title1.html")));
+  location_bar()->DeprecatedLayoutImmediately();
+
+  auto* favicon = location_bar()->site_favicon_.get();
+  auto* bookmark = views::AsViewClass<views::LabelButton>(
+      location_bar()->GetViewByID(VIEW_ID_STAR_BUTTON));
+  auto* site_info = location_bar()->location_icon_view();
+  const auto trailing = location_bar()->GetRightMostTrailingViews();
+  ASSERT_EQ(trailing.size(), 3u);
+  auto* shields = trailing.front();
+  ASSERT_TRUE(favicon && bookmark && site_info && shields);
+  ui::MouseEvent entered(ui::EventType::kMouseEntered, gfx::PointF(),
+                         gfx::PointF(), {}, {}, {});
+  ui::MouseEvent exited(ui::EventType::kMouseExited, gfx::PointF(), gfx::PointF(),
+                        {}, {}, {});
+  location_bar()->OnMouseExited(exited);
+  auto* focus_manager = location_bar()->GetFocusManager();
+  ASSERT_TRUE(focus_manager);
+  focus_manager->ClearFocus();
+  auto* page_action_controller = page_actions::PageActionController::From(
+      tabs::TabInterface::GetFromContents(web_contents()));
+  ASSERT_TRUE(page_action_controller);
+  page_action_controller->Show(kActionShowTranslate);
+  auto* translate =
+      location_bar()->page_action_container()->GetPageActionView(
+          kActionShowTranslate);
+  ASSERT_TRUE(translate);
+  page_action_controller->Show(kActionShowFileSystemAccess);
+  auto* file_access =
+      location_bar()->page_action_container()->GetPageActionView(
+          kActionShowFileSystemAccess);
+  ASSERT_TRUE(file_access);
+
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_TRUE(favicon->GetVisible());
+  EXPECT_FALSE(favicon->GetImageModel().IsEmpty());
+  EXPECT_EQ(bookmark->parent(), location_bar());
+  EXPECT_EQ(favicon->width(), 16);
+  EXPECT_EQ(omnibox_view()->x() - favicon->bounds().right(), 6);
+  EXPECT_FALSE(site_info->GetVisible());
+  EXPECT_TRUE(bookmark->GetVisible());
+  EXPECT_FALSE(shields->GetVisible());
+  EXPECT_FALSE(translate->GetVisible());
+  EXPECT_TRUE(file_access->GetVisible());
+  EXPECT_LE(omnibox_view()->bounds().right(), bookmark->x());
+  const gfx::Rect bookmark_bounds = bookmark->bounds();
+
+  const auto& site_info_icon =
+      site_info->GetImageModel(views::Button::STATE_NORMAL);
+  const auto& bookmark_icon =
+      bookmark->GetImageModel(views::Button::STATE_NORMAL);
+  ASSERT_TRUE(site_info_icon && site_info_icon->IsVectorIcon());
+  ASSERT_TRUE(bookmark_icon && bookmark_icon->IsVectorIcon());
+  EXPECT_EQ(site_info_icon->GetVectorIcon().color().ResolveToSkColor(
+                site_info->GetColorProvider()),
+            bookmark_icon->GetVectorIcon().color().ResolveToSkColor(
+                bookmark->GetColorProvider()));
+
+  location_bar()->OnMouseEntered(entered);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_TRUE(shields->GetVisible());
+  EXPECT_TRUE(site_info->GetVisible());
+  EXPECT_TRUE(translate->GetVisible());
+  EXPECT_TRUE(site_info->GetImageModel(views::Button::STATE_HOVERED));
+  EXPECT_EQ(bookmark->bounds(), bookmark_bounds);
+  EXPECT_LE(shields->bounds().right(), site_info->x());
+  EXPECT_LE(site_info->bounds().right(), bookmark->x());
+
+  location_bar()->OnMouseExited(exited);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_FALSE(shields->GetVisible());
+  EXPECT_FALSE(translate->GetVisible());
+  EXPECT_TRUE(file_access->GetVisible());
+  EXPECT_FALSE(site_info->GetVisible());
+  EXPECT_TRUE(bookmark->GetVisible());
+
+  focus_manager->SetFocusedView(bookmark);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_TRUE(site_info->GetVisible());
+  EXPECT_TRUE(translate->GetVisible());
+
+  focus_manager->SetFocusedView(site_info);
+  location_bar()->OnMouseExited(exited);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_EQ(focus_manager->GetFocusedView(), site_info);
+
+  focus_manager->ClearFocus();
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_FALSE(site_info->GetVisible());
+
+  omnibox_view()->SetUserText(u"a search in progress", /*update_popup=*/false);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_FALSE(favicon->GetVisible());
+  EXPECT_LE(site_info->bounds().right(), omnibox_view()->x());
 }
 
 // After resizing the toolbar to a narrower width, every visible child of the

@@ -78,29 +78,81 @@ substitutions:
         \2}
         \2\3
 
+  - description: 'Defer leading layout until the active decoration is known.'
+    regex:
+      re_pattern: '  LocationBarLayout leading_decorations\(LocationBarLayout::Position::kLeftEdge,\s*text_left\);\n'
+      replace: ''
+
+  - description: 'Use the compact favicon gap when no leading chip needs the space.'
+    regex:
+      re_pattern: '(\n)(  )(const bool show_overriding_permission_chip =\n)'
+      replace: |-
+        \1\2const bool show_keyword = ShouldShowKeywordBubble();
+        \2auto* promotion_button = GetSearchPromotionButton();
+        \2const bool show_promotion = promotion_button && promotion_button->GetVisible();
+        \2const bool show_location_icon_label = location_icon_view_->GetShowText();
+        \2const bool show_location_icon = !ShouldChipOverrideLocationIcon();
+        \2views::View* leading_location = GetLeadingLocationDecoration(
+        \2    !show_keyword && !show_promotion && !show_location_icon_label &&
+        \2    show_location_icon);
+
+        \2constexpr int kSiteFaviconTextPadding = 6;
+        \2const bool has_site_favicon = leading_location != location_icon_view_.get();
+        \2LocationBarLayout leading_decorations(
+        \2    LocationBarLayout::Position::kLeftEdge,
+        \2    has_site_favicon ? kSiteFaviconTextPadding : text_left);
+
+        \2\3
+
+  - description: 'Reuse the keyword state used to select the leading decoration.'
+    regex:
+      re_pattern: 'if \(ShouldShowKeywordBubble\(\)\)( \{\n    location_icon_view_->SetVisible\(false\);)'
+      replace: 'if (show_keyword)\1'
+
   - description: 'Lay out the search promotion button as a leading decoration.'
     regex:
-      re_pattern: '(\} else if \(location_icon_view_->GetShowText\(\) &&)'
+      re_pattern: '\} else if \(location_icon_view_->GetShowText\(\) &&\s*!ShouldChipOverrideLocationIcon\(\)\) \{'
       replace: |-
-        } else if (GetSearchPromotionButton() &&
-                   GetSearchPromotionButton()->GetVisible()) {
+        } else if (show_promotion) {
             leading_decorations.AddDecoration(
                 vertical_padding, location_height, false,
                 kLeadingDecorationMaxFraction, /*intra_item_padding=*/0, 0,
-                GetSearchPromotionButton());
-          \1
+                promotion_button);
+          } else if (show_location_icon_label && show_location_icon) {
 
-  - description: 'Lay out the Brave right-most trailing views.'
+  - description: 'Let the Brave favicon layout control the moved site information button.'
     regex:
-      re_pattern: '(\n)(\s*)(add_trailing_decoration\(\s*page_action_container_,)'
+      re_pattern: '\} else if \(!ShouldChipOverrideLocationIcon\(\)\) \{\s*location_icon_view_->SetVisible\(true\);\s*leading_decorations.AddDecoration\(vertical_padding, location_height, false,\s*0, /\*intra_item_padding=\*/0, icon_left,\s*location_icon_view_\);'
+      replace: |-
+        } else if (show_location_icon) {
+            if (!has_site_favicon) {
+              location_icon_view_->SetVisible(true);
+            }
+            leading_decorations.AddDecoration(vertical_padding, location_height, false,
+                                              0, /*intra_item_padding=*/0, icon_left,
+                                              leading_location);
+
+  - description: 'Lay out the Brave right-most trailing views in both page-action layouts.'
+    regex:
+      re_pattern: '(\n)([ ]*)(if \(features::IsPageActionsElevatedToolbarEnabled\(\)\) \{\n[ ]+if \(page_action_container_ && page_action_container_->GetVisible\(\)\) \{)'
       replace: |-
         \1\2auto right_most_trailing_views = GetRightMostTrailingViews();
         \2for (auto* item : std::views::reverse(right_most_trailing_views)) {
-        \2  add_trailing_decoration(
-        \2      item, /*intra_item_padding=*/0,
-        \2      /*edge_padding=*/trailing_decorations_edge_padding);
+        \2  add_trailing_decoration(item, /*intra_item_padding=*/0,
+        \2                          /*edge_padding=*/trailing_decorations_edge_padding);
         \2}
+
         \2\3
+
+  - description: 'Anchor Page Info to the visible location icon.'
+    regex:
+      re_pattern: '(  std::unique_ptr<PageInfoBubbleSpecification> specification =\n      PageInfoBubbleSpecification::Builder\()views::BubbleAnchor\(this\),'
+      replace: |2-
+          views::View* anchor = this;
+          if (location_icon_view_->GetVisible()) {
+            anchor = location_icon_view_;
+          }
+        \1views::BubbleAnchor(anchor),
 
   - description: 'Lay out the Brave left-most trailing views.'
     regex:
@@ -139,31 +191,23 @@ substitutions:
       re_pattern: '(GetLayoutConstant\(LayoutConstant::kLocationBarKeywordInputIconIndent\));'
       replace: '\1 - 7;  // Growser-32'
 
-  - description: |
-      Growser-gh96: the clear-all button is an OmniboxClearButton (defined in
-      the chromium_src override) so it can show the dark palette's hover color.
+  - description: Keep the clear button glyph compact with its normal target.
     regex:
-      pattern: |2-
-          auto clear_all_button = views::CreateVectorImageButton(base::BindRepeating(
-              static_cast<void (OmniboxView::*)(const std::u16string&)>(
-                  &OmniboxView::SetUserText),
-              base::Unretained(omnibox_view_), std::u16string()));
-      replace: |2-
-          auto clear_all_button = std::make_unique<OmniboxClearButton>(  // Growser-gh96
+      re_pattern: |-
+        (auto clear_all_button = )views::CreateVectorImageButton\(base::BindRepeating\(\n      static_cast<void \(OmniboxView::\*\)\(const std::u16string&\)>\(\n          &OmniboxView::SetUserText\),\n      base::Unretained\(omnibox_view_\), std::u16string\(\)\)\);
+      replace: |-
+        \1std::make_unique<OmniboxClearButton>(
               base::BindRepeating(
                   static_cast<void (OmniboxView::*)(const std::u16string&)>(
                       &OmniboxView::SetUserText),
                   base::Unretained(omnibox_view_), std::u16string()));
 
-  - description: 'Growser-gh96: color the clear-all icon from the dark palette.'
+  - description: Use the theme's dark toolbar colors for the clear button.
     regex:
-      pattern: |2-
-          SetImageFromVectorIconWithColor(
-              clear_all_button_, icon,
-              {kColorLocationBarClearAllButtonIcon,
-               kColorLocationBarClearAllButtonIconDisabled});
-      replace: |2-
-          if (HasDarkChromeIconColors(GetColorProvider())) {  // Growser-gh96
+      re_pattern: |-
+        SetImageFromVectorIconWithColor\(\n      clear_all_button_, icon,\n      \{kColorLocationBarClearAllButtonIcon,\n       kColorLocationBarClearAllButtonIconDisabled\}\);
+      replace: |-
+        if (HasDarkChromeIconColors(GetColorProvider())) {
             SetImageFromVectorIconWithColor(
                 clear_all_button_, icon,
                 {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,

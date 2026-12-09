@@ -370,14 +370,13 @@ void BraveToolbarView::Init() {
     CreateWorkspaceButtonIfNeeded();
   }
 
-  bookmark_ =
-      AddChildViewAt(std::make_unique<BraveBookmarkButton>(base::BindRepeating(
-                         callback, browser_, IDC_BOOKMARK_THIS_TAB)),
-                     *GetIndexOf(location_bar_view_));
+  bookmark_ = static_cast<BraveLocationBarView*>(location_bar_view_)
+                  ->AddBookmarkButton(std::make_unique<BraveBookmarkButton>(
+                      base::BindRepeating(callback, browser_,
+                                          IDC_BOOKMARK_THIS_TAB)));
   bookmark_->SetTriggerableEventFlags(ui::EF_LEFT_MOUSE_BUTTON |
                                       ui::EF_MIDDLE_MOUSE_BUTTON);
   bookmark_->UpdateImageAndText();
-  SetBraveButtonFlexBehavior(bookmark_);
 
   // Growser-gh80: Put the sidebar control directly before Back.
   if (auto* controller = sidebar::SidebarController::From(browser())) {
@@ -629,7 +628,6 @@ void BraveToolbarView::Layout(PassKey) {
   if (!location_bar_is_wide_.GetValue()) {
     guard.set_ignore_layout(false);
     ResetLocationBarBounds();
-    ResetBookmarkButtonBounds();
   }
 }
 
@@ -662,20 +660,6 @@ void BraveToolbarView::ResetLocationBarBounds() {
                                 location_bar_view_->y(),
                                 location_bar_view_->width() - margin.width(),
                                 location_bar_view_->height());
-}
-
-void BraveToolbarView::ResetBookmarkButtonBounds() {
-  DCHECK_EQ(DisplayMode::kNormal, display_mode_);
-
-  int button_right_margin =
-      GetLayoutConstant(LayoutConstant::kLocationBarMargin);
-
-  if (bookmark_ && bookmark_->GetVisible()) {
-    const int bookmark_width = bookmark_->GetPreferredSize().width();
-    const int bookmark_x =
-        location_bar_view_->x() - bookmark_width - button_right_margin;
-    bookmark_->SetX(bookmark_x);
-  }
 }
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
