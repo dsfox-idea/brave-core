@@ -304,16 +304,15 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 }
 
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
-                                      const gfx::Range& range) {
+                                       const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
-  // Use the address gray for whole-field text, including typed queries.
-  // Keep the native brighter emphasis for the hostname of a displayed URL.
-  if ((emphasize && range.IsValid()) ||
-      !HasDarkChromeIconColors(color_provider)) {
+  if (!HasDarkChromeIconColors(color_provider)) {
     OmniboxViewViews::SetEmphasis(emphasize, range);
     return;
   }
 
+  // Use one foreground color for normal URL and input text in this palette.
+  // Chromium applies certificate warning styling separately.
   const SkColor preferred_color =
       color_provider->GetColor(kColorBraveOmniboxAddressText);
   const SkColor color =
