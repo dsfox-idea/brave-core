@@ -91,6 +91,7 @@ substitutions:
         \2    !show_keyword && !show_promotion && !show_location_icon_label &&
         \2    show_location_icon);
 
+        \2constexpr int kSiteFaviconLeadingPadding = 4;
         \2constexpr int kSiteFaviconTextPadding = 6;
         \2const bool has_site_favicon = leading_location != location_icon_view_.get();
         \2LocationBarLayout leading_decorations(
@@ -123,9 +124,11 @@ substitutions:
             if (!has_site_favicon) {
               location_icon_view_->SetVisible(true);
             }
-            leading_decorations.AddDecoration(vertical_padding, location_height, false,
-                                              0, /*intra_item_padding=*/0, icon_left,
-                                              leading_location);
+            const int leading_padding =
+                icon_left + (has_site_favicon ? kSiteFaviconLeadingPadding : 0);
+            leading_decorations.AddDecoration(
+                vertical_padding, location_height, false, 0,
+                /*intra_item_padding=*/0, leading_padding, leading_location);
 
   - description: 'Lay out the Brave right-most trailing views in both page-action layouts.'
     regex:
