@@ -20,6 +20,7 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
@@ -48,6 +49,7 @@
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/color_utils.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/render_text.h"
@@ -246,7 +248,10 @@ bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
   // Replace only the resting paint. Editing, cursor and selection painting
   // still run through OmniboxViewViews::OnPaint.
   views::View::OnPaint(canvas);
-  const auto color = GetTextColor();
+  const auto* colors = GetColorProvider();
+  const bool use_dark_text = HasDarkChromeIconColors(colors);
+  const auto color =
+      use_dark_text ? colors->GetColor(kColorOmniboxText) : GetTextColor();
   host_text->SetColor(color);
   host_text->SetHorizontalAlignment(alignment);
   host_text->SetDisplayRect(bounds);
@@ -254,12 +259,17 @@ bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
 
   // Render the title in separate bounds with extra space around the slash.
   // The host and title use the native omnibox font.
-  const auto* colors = GetColorProvider();
   if (!colors || address.title.empty()) {
     return true;
   }
   constexpr std::u16string_view kTitleSeparator = u"  /  ";
-  const auto title_color = colors->GetColor(kColorOmniboxTextDimmed);
+  const auto title_color =
+      use_dark_text
+          ? color_utils::BlendForMinContrast(
+                colors->GetColor(kColorBraveOmniboxAddressText),
+                GetBackgroundColor())
+                .color
+          : colors->GetColor(kColorOmniboxTextDimmed);
   const int separator_width = gfx::GetStringWidth(kTitleSeparator, font);
   if (color == title_color || bounds.width() - host_width - separator_width <
                                   gfx::GetStringWidth(u"\u2026", font)) {
@@ -297,12 +307,18 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
-  if (!HasDarkChromeIconColors(color_provider)) {
+  // Keep the hostname distinct from the rest of a displayed URL.
+  if ((emphasize && range.IsValid()) ||
+      !HasDarkChromeIconColors(color_provider)) {
     OmniboxViewViews::SetEmphasis(emphasize, range);
     return;
   }
 
-  const SkColor color = color_provider->GetColor(kColorOmniboxActionIcon);
+  const SkColor preferred_color =
+      color_provider->GetColor(kColorBraveOmniboxAddressText);
+  const SkColor color =
+      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
+          .color;
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {
