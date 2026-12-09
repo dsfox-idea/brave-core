@@ -312,6 +312,7 @@ void AddBraveColorMixerForAllThemes(ui::ColorProvider* provider,
   mixer[kColorToolbarButtonActivated] = {SkColorSetRGB(0x2A, 0xB7, 0x70)};
   mixer[kColorSidebarButtonPressed] = {kColorToolbarButtonActivated};
   mixer[kColorSidebarButtonIcon] = {kColorSidebarButtonBase};
+  mixer[kColorSidebarButtonIconHovered] = {kColorSidebarButtonBase};
   mixer[kColorSidebarButtonIconHighlighted] = {kColorSidebarButtonPressed};
   mixer[kColorSidebarButtonIconDisabled] = {kColorToolbarButtonIconInactive};
 
@@ -732,6 +733,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
 
   // Transparent indicates that controls should keep their original images.
   mixer[kColorBraveOmniboxActionIconHighlighted] = {SK_ColorTRANSPARENT};
+  mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxText};
 #if BUILDFLAG(IS_MAC)
   if (is_dark && !key.custom_theme && !ShouldApplyHighContrastColors(key) &&
       key.scheme_variant != ui::ColorProviderKey::SchemeVariant::kDarker) {
@@ -740,10 +742,12 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
     mixer[kColorSidebarButtonIcon] = ui::GetResultingPaintColor(
         kColorToolbarButtonIconInactive, kColorToolbar);
     mixer[kColorSidebarButtonIconHighlighted] = {kColorToolbarButtonIcon};
+    mixer[kColorSidebarButtonIconHovered] = {kColorSidebarButtonIconHighlighted};
     mixer[kColorSidebarButtonIconDisabled] = {kColorOmniboxActionIconInactive};
     mixer[kColorOmniboxActionIcon] = {kColorSidebarButtonIcon};
     mixer[kColorBraveOmniboxActionIconHighlighted] = {
         kColorSidebarButtonIconHighlighted};
+    mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxActionIcon};
   }
 #endif
 

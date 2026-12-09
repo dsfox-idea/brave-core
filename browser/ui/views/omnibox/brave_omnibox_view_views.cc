@@ -22,6 +22,7 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
@@ -54,6 +55,7 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
+#include "ui/gfx/color_utils.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/text_elider.h"
 // Growser-gh78
@@ -304,12 +306,18 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
-  if (!HasDarkChromeIconColors(color_provider)) {
+  // Keep the hostname distinct from the rest of a displayed URL.
+  if ((emphasize && range.IsValid()) ||
+      !HasDarkChromeIconColors(color_provider)) {
     OmniboxViewViews::SetEmphasis(emphasize, range);
     return;
   }
 
-  const SkColor color = color_provider->GetColor(kColorOmniboxActionIcon);
+  const SkColor preferred_color =
+      color_provider->GetColor(kColorBraveOmniboxAddressText);
+  const SkColor color =
+      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
+          .color;
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {

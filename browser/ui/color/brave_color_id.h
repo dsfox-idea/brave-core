@@ -61,6 +61,7 @@
     E_CPONLY(kColorSidebarArrowNormal)                        \
     E_CPONLY(kColorSidebarButtonBase)                         \
     E_CPONLY(kColorSidebarButtonIcon)                         \
+    E_CPONLY(kColorSidebarButtonIconHovered)                  \
     E_CPONLY(kColorSidebarButtonIconHighlighted)              \
     E_CPONLY(kColorSidebarButtonIconDisabled)                 \
     E_CPONLY(kColorSidebarButtonPressed)                      \
@@ -151,6 +152,7 @@
 
 #define BRAVE_OMNIBOX_COLOR_IDS \
     E_CPONLY(kColorBraveOmniboxActionIconHighlighted) \
+    E_CPONLY(kColorBraveOmniboxAddressText) \
     E_CPONLY(kColorBraveOmniboxResultViewSeparator)
 
 #define BRAVE_EXTENSION_MENU_COLOR_IDS \
