@@ -9,8 +9,10 @@
 #include <utility>
 
 #include "base/check.h"
-#include "base/functional/bind.h"
 #include "base/feature_list.h"
+#include "base/functional/bind.h"
+#include "base/scoped_multi_source_observation.h"
+#include "base/task/bind_post_task.h"
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/themes/brave_theme_service.h"
 #include "brave/browser/ui/color/brave_color_id.h"
@@ -19,6 +21,7 @@
 // Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
+#include "brave/browser/ui/views/brave_actions/brave_shields_action_view.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_controller.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_view.h"
 #include "brave/browser/ui/views/location_bar/brave_shields_page_info_controller.h"
@@ -56,6 +59,7 @@
 #include "content/public/browser/web_contents.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/compositor/layer.h"
@@ -70,7 +74,10 @@
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"
 #include "ui/views/focus/focus_manager.h"
+#include "ui/views/view_class_properties.h"
+#include "ui/views/view_observer.h"
 #include "ui/views/view_utils.h"
+#include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
 #include "brave/browser/ui/tabs/public/brave_tab_features.h"
@@ -113,6 +120,31 @@ std::optional<BraveColorIds> GetFocusRingColor(Profile* profile) {
 }
 
 }  // namespace
+
+class BraveLocationBarView::BubbleAnchorObserver : public views::ViewObserver {
+ public:
+  explicit BubbleAnchorObserver(base::RepeatingClosure on_changed)
+      : on_changed_(std::move(on_changed)) {}
+
+  void Observe(views::View* anchor) { observations_.AddObservation(anchor); }
+
+ private:
+  void OnViewPropertyChanged(views::View* observed_view,
+                             const void* key,
+                             int64_t old_value) override {
+    if (key == views::kAnchoredDialogKey) {
+      on_changed_.Run();
+    }
+  }
+
+  void OnViewIsDeleting(views::View* observed_view) override {
+    observations_.RemoveObservation(observed_view);
+  }
+
+  base::RepeatingClosure on_changed_;
+  base::ScopedMultiSourceObservation<views::View, views::ViewObserver>
+      observations_{this};
+};
 
 BraveLocationBarView::BraveLocationBarView(BrowserWindowInterface* browser,
                                            Profile* profile,
@@ -166,6 +198,15 @@ void BraveLocationBarView::Init() {
     site_favicon_->GetViewAccessibility().SetIsIgnored(true);
     site_favicon_->SetVisible(false);
     SetNotifyEnterExitOnChild(true);
+    // Let dialogs finish transferring focus before changing their anchors.
+    bubble_anchor_observer_ = std::make_unique<BubbleAnchorObserver>(
+        base::BindPostTaskToCurrentDefault(base::BindRepeating(
+            &BraveLocationBarView::UpdateOptionalControlsVisibility,
+            controls_weak_factory_.GetWeakPtr())));
+    bubble_anchor_observer_->Observe(location_icon_view());
+    if (auto* shields = brave_actions_->GetShieldsActionView()) {
+      bubble_anchor_observer_->Observe(shields);
+    }
     touch_ui_subscription_ = ui::TouchUiController::Get()->RegisterCallback(
         base::BindRepeating(
             &BraveLocationBarView::UpdateOptionalControlsVisibility,
@@ -264,10 +305,10 @@ views::View* BraveLocationBarView::GetLeadingLocationDecoration(
   const auto security_level = GetLocationBarModel()->GetSecurityLevel();
   const bool show_site_favicon =
       allow_site_favicon && contents && !IsEditingOrEmpty() &&
-      contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS() &&
+      !GetOmniboxController()->IsPopupOpen() &&
+      contents->GetLastCommittedURL().SchemeIs(url::kHttpsScheme) &&
       contents->GetVisibleURL() == contents->GetLastCommittedURL() &&
-      security_level != security_state::DANGEROUS &&
-      security_level != security_state::WARNING &&
+      security_level == security_state::SECURE &&
       !site_favicon_->GetImageModel().IsEmpty();
   if (site_favicon_->GetVisible() != show_site_favicon) {
     site_favicon_->SetVisible(show_site_favicon);
@@ -321,6 +362,7 @@ void BraveLocationBarView::OnChangedImpl(bool suppress_animations) {
 }
 
 void BraveLocationBarView::OnMouseEntered(const ui::MouseEvent& event) {
+  OnOmniboxHovered(true);
   pointer_over_location_bar_ = true;
   UpdateOptionalControlsVisibility();
 }
@@ -340,10 +382,15 @@ void BraveLocationBarView::OnDidChangeFocus(views::View* before,
 }
 
 bool BraveLocationBarView::ShouldShowOptionalControls() const {
+  if (!site_favicon_ || pointer_over_location_bar_ ||
+      ui::TouchUiController::Get()->touch_ui()) {
+    return true;
+  }
   const auto* focus_manager = GetFocusManager();
-  return !site_favicon_ || pointer_over_location_bar_ ||
-         ui::TouchUiController::Get()->touch_ui() ||
-         (focus_manager && Contains(focus_manager->GetFocusedView()));
+  const auto* shields = brave_actions_->GetShieldsActionView();
+  return (focus_manager && Contains(focus_manager->GetFocusedView())) ||
+         location_icon_view_->GetProperty(views::kAnchoredDialogKey) ||
+         (shields && shields->GetProperty(views::kAnchoredDialogKey));
 }
 
 void BraveLocationBarView::UpdateOptionalControlsVisibility() {
@@ -351,23 +398,25 @@ void BraveLocationBarView::UpdateOptionalControlsVisibility() {
     return;
   }
 
-  const bool hide_controls = !ShouldShowOptionalControls();
-  // Visibility callbacks can reorder these views within the container.
-  const auto action_views = page_action_container()->children();
-  const page_actions::PageActionPropertiesProvider properties;
-  for (views::View* child : action_views) {
-    auto* action = views::AsViewClass<page_actions::PageActionView>(child);
-    if (!action) {
-      continue;
+  if (auto* container = page_action_container()) {
+    const bool hide_controls = !ShouldShowOptionalControls();
+    // Visibility callbacks can reorder these views within the container.
+    const auto action_views = container->children();
+    const page_actions::PageActionPropertiesProvider properties;
+    for (views::View* child : action_views) {
+      auto* action = views::AsViewClass<page_actions::PageActionView>(child);
+      if (!action) {
+        continue;
+      }
+      const auto action_id = action->GetActionId();
+      // Keep active access and security indicators visible at rest.
+      using page_actions::PageActionPriorityCategory;
+      const bool always_show =
+          action_id == kActionShowFileSystemAccess ||
+          properties.GetProperties(action_id).priority ==
+              PageActionPriorityCategory::kSecurityTrustAndPermissions;
+      action->SetHiddenForOmniboxHover(hide_controls && !always_show);
     }
-    const auto action_id = action->GetActionId();
-    // Keep active access and security indicators visible at rest.
-    using page_actions::PageActionPriorityCategory;
-    const bool always_show =
-        action_id == kActionShowFileSystemAccess ||
-        properties.GetProperties(action_id).priority ==
-            PageActionPriorityCategory::kSecurityTrustAndPermissions;
-    action->SetHiddenForOmniboxHover(hide_controls && !always_show);
   }
 
   UpdateOptionalButtons();
