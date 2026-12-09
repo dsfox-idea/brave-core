@@ -345,7 +345,6 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   EXPECT_FALSE(favicon->GetImageModel().IsEmpty());
   EXPECT_EQ(bookmark->parent(), location_bar());
   EXPECT_EQ(favicon->GetImageBounds().size(), gfx::Size(16, 16));
-  EXPECT_TRUE(favicon->GetBorder());
   EXPECT_EQ(omnibox_view()->x() - favicon->bounds().right(), 6);
   EXPECT_FALSE(site_info->GetVisible());
   EXPECT_TRUE(bookmark->GetVisible());

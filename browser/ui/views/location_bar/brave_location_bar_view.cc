@@ -69,7 +69,6 @@
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/views/accessibility/view_accessibility.h"
-#include "ui/views/border.h"
 #include "ui/views/controls/focus_ring.h"
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"
@@ -191,13 +190,9 @@ void BraveLocationBarView::Init() {
   if (!is_popup_mode_ && browser_ &&
       browser_->GetType() == BrowserWindowInterface::TYPE_NORMAL) {
     site_favicon_ = AddChildView(std::make_unique<views::ImageView>());
-    constexpr int kFaviconFrameWidth = 1;
-    constexpr int kFaviconFrameRadius = 4;
     const gfx::Size favicon_size(kOmniboxFaviconSize, kOmniboxFaviconSize);
     site_favicon_->SetImageSize(favicon_size);
-    // Frame page artwork to distinguish it from browser-drawn trust controls.
-    site_favicon_->SetBorder(views::CreateRoundedRectBorder(
-        kFaviconFrameWidth, kFaviconFrameRadius, kColorOmniboxBubbleOutline));
+    site_favicon_->SetPreferredSize(favicon_size);
     site_favicon_->SetCanProcessEventsWithinSubtree(false);
     site_favicon_->GetViewAccessibility().SetIsIgnored(true);
     site_favicon_->SetVisible(false);
