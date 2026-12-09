@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_icon_view.cc b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..6c3e9aa078f4d612e808e3690a5a9d3dda8df45b 100644
+index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a409505e5bdebf 100644
 --- a/chrome/browser/ui/views/location_bar/location_icon_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_icon_view.cc
 @@ -217,6 +217,13 @@ void LocationIconView::MaybeAnimateIcon(bool open) {
@@ -24,7 +24,8 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..6c3e9aa078f4d612e808e3690a5a9d3d
 +  std::optional<ui::ImageModel> inactive_image;
 +  const auto* vector_icon =
 +      icon.IsVectorIcon() ? icon.GetVectorIcon().vector_icon() : nullptr;
-+  if (vector_icon &&
++  const auto* provider = GetColorProvider();
++  if (provider && vector_icon &&
 +      (vector_icon == &kLeoTuneSmallIcon ||
 +       vector_icon == &omnibox::kPageInfoCustomIcon ||
 +       vector_icon == &omnibox::kSecurePageInfoChromeRefreshOldIcon ||
@@ -34,7 +35,7 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..6c3e9aa078f4d612e808e3690a5a9d3d
 +      GetSecurityLevel() != security_state::DANGEROUS &&
 +      GetSecurityLevel() != security_state::WARNING) {
 +    const int size = icon.Size().width();
-+    if (HasDarkChromeIconColors(GetColorProvider())) {
++    if (HasDarkChromeIconColors(provider)) {
 +      icon = ui::ImageModel::FromVectorIcon(*vector_icon, kColorOmniboxActionIcon,
 +                                           size);
 +      highlighted_image = ui::ImageModel::FromVectorIcon(
@@ -44,7 +45,6 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..6c3e9aa078f4d612e808e3690a5a9d3d
 +    } else {
 +      icon = ui::ImageModel::FromVectorIcon(*vector_icon, kColorToolbarButtonIcon,
 +                                           size);
-+      const auto* provider = GetColorProvider();
 +      const SkColor hover = provider->GetColor(kColorToolbarButtonIconHovered);
 +      highlighted_image = ui::ImageModel::FromVectorIcon(
 +          *vector_icon,

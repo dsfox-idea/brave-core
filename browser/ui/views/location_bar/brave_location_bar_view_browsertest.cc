@@ -34,6 +34,7 @@
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
 #include "chrome/browser/ui/views/page_action/page_action_container_view.h"
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
+#include "chrome/browser/ui/views/page_info/page_info_bubble_view_base.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/interactive_test_utils.h"
@@ -65,6 +66,7 @@
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_observer.h"
 #include "ui/views/view_utils.h"
+#include "ui/views/widget/widget.h"
 
 class BraveLocationBarViewBrowserTest : public InProcessBrowserTest {
  public:
@@ -342,7 +344,8 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   EXPECT_TRUE(favicon->GetVisible());
   EXPECT_FALSE(favicon->GetImageModel().IsEmpty());
   EXPECT_EQ(bookmark->parent(), location_bar());
-  EXPECT_EQ(favicon->width(), 16);
+  EXPECT_EQ(favicon->GetImageBounds().size(), gfx::Size(16, 16));
+  EXPECT_TRUE(favicon->GetBorder());
   EXPECT_EQ(omnibox_view()->x() - favicon->bounds().right(), 6);
   EXPECT_FALSE(site_info->GetVisible());
   EXPECT_TRUE(bookmark->GetVisible());
@@ -395,9 +398,32 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   location_bar()->DeprecatedLayoutImmediately();
   EXPECT_FALSE(site_info->GetVisible());
 
+  location_bar()->OnMouseEntered(entered);
+  location_bar()->DeprecatedLayoutImmediately();
+  ASSERT_TRUE(location_bar()->ShowPageInfoDialog());
+  auto* page_info =
+      PageInfoBubbleViewBase::GetPageInfoBubbleForTesting(web_contents());
+  ASSERT_TRUE(page_info);
+  EXPECT_EQ(page_info->GetAnchorView(), site_info);
+  location_bar()->OnMouseExited(exited);
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_TRUE(site_info->GetVisible());
+  page_info->GetWidget()->CloseNow();
+  base::RunLoop().RunUntilIdle();
+
   omnibox_view()->SetUserText(u"a search in progress", /*update_popup=*/false);
   location_bar()->DeprecatedLayoutImmediately();
   EXPECT_FALSE(favicon->GetVisible());
+  EXPECT_LE(site_info->bounds().right(), omnibox_view()->x());
+
+  net::EmbeddedTestServer http_server(net::EmbeddedTestServer::TYPE_HTTP);
+  http_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  ASSERT_TRUE(http_server.Start());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                          http_server.GetURL("/title1.html")));
+  location_bar()->DeprecatedLayoutImmediately();
+  EXPECT_FALSE(favicon->GetVisible());
+  EXPECT_TRUE(site_info->GetVisible());
   EXPECT_LE(site_info->bounds().right(), omnibox_view()->x());
 }
 
