@@ -57,7 +57,9 @@ ui::ImageModel SidebarButtonView::ThemedVectorIcon(const gfx::VectorIcon& icon,
   ui::ColorId color = kColorSidebarButtonIcon;
   if (state == STATE_DISABLED) {
     color = kColorSidebarButtonIconDisabled;
-  } else if (state == STATE_HOVERED || state == STATE_PRESSED) {
+  } else if (state == STATE_HOVERED) {
+    color = kColorSidebarButtonIconHovered;
+  } else if (state == STATE_PRESSED) {
     color = kColorSidebarButtonIconHighlighted;
   }
   return ui::ImageModel::FromVectorIcon(icon, color, GetDefaultIconSize());

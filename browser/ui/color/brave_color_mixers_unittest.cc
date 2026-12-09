@@ -7,6 +7,7 @@
 
 #include "base/test/scoped_feature_list.h"
 #include "brave/browser/ui/color/brave_color_id.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"
 #include "brave/browser/ui/darker_theme/features.h"
 #include "brave/ui/color/nala/nala_color_id.h"
 #include "build/build_config.h"
@@ -77,7 +78,10 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
   const SkColor available = SkColorSetRGB(0x83, 0x83, 0x85);
   const SkColor highlighted = SkColorSetRGB(0xF1, 0xF3, 0xF4);
   const SkColor unavailable = SkColorSetRGB(0x67, 0x67, 0x68);
+  EXPECT_TRUE(HasDarkChromeIconColors(&color_provider()));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIcon), available);
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconHovered),
+            highlighted);
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconHighlighted),
             highlighted);
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconDisabled),
@@ -87,8 +91,26 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
             highlighted);
   EXPECT_EQ(color_provider().GetColor(kColorOmniboxActionIconInactive),
             unavailable);
+  EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText), available);
+}
+
+TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
+  base::test::ScopedFeatureList feature_list(
+      darker_theme::features::kBraveDarkerTheme);
+  SetDarkerScheme();
+  AddUiAndChromeColorMixers();
+  EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
 }
 #endif
+
+TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
+  AddUiAndChromeColorMixers();
+  EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonBase),
+            color_provider().GetColor(kColorSidebarButtonIconHovered));
+  EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),
+            color_provider().GetColor(kColorSidebarButtonIconHighlighted));
+}
 
 TEST_F(BraveColorMixersTest, ColorOverrideTest) {
   AddColorMixers();

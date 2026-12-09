@@ -5,7 +5,6 @@
 
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
-#include "ui/views/widget/widget.h"
 
 // Early return from `UpdateBackground` in order to avoid resetting the ink drop
 // and clearing the current ink drop state. Since we always use the same
