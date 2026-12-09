@@ -463,10 +463,8 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest_AIChatDisabled,
 }
 #endif
 
-// When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)
-// must collapse to zero width before the location bar is forced below its
-// minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
-// GetMinimumSize() in BraveLocationBarView.
+// Narrow toolbars collapse the optional sidebar button before squeezing the
+// location bar. The bookmark button stays inside the location bar.
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
                        BraveButtonsCollapseBeforeLocationBarShrinks) {
   auto* location_bar =
@@ -480,7 +478,11 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
   toolbar_bounds.set_width(location_bar_min + 150);
   toolbar_view_->SetBoundsRect(toolbar_bounds);
 
-  EXPECT_FALSE(toolbar_view_->bookmark_button()->GetVisible());
+  auto* bookmark = toolbar_view_->bookmark_button();
+  ASSERT_TRUE(bookmark);
+  EXPECT_EQ(bookmark->parent(), location_bar);
+  EXPECT_TRUE(bookmark->GetVisible());
+  EXPECT_TRUE(location_bar->GetLocalBounds().Contains(bookmark->bounds()));
   EXPECT_FALSE(toolbar_view_->side_panel_button()->GetVisible());
   EXPECT_GE(location_bar->width(), location_bar_min)
       << "location bar width: " << location_bar->width()
