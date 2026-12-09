@@ -95,6 +95,12 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
             unavailable);
   EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText),
             available);
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
+            color_provider().GetColor(kColorOmniboxResultsBackground));
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackground),
+            color_provider().GetColor(kColorToolbar));
+  EXPECT_NE(color_provider().GetColor(kColorLocationBarBackground),
+            color_provider().GetColor(kColorLocationBarBackgroundHovered));
 }
 
 TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
@@ -109,6 +115,8 @@ TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
 TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
   AddUiAndChromeColorMixers();
   EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
+            color_provider().GetColor(kColorLocationBarBackground));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonBase),
             color_provider().GetColor(kColorSidebarButtonIconHovered));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),

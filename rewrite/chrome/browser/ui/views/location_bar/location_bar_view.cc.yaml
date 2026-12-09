@@ -43,6 +43,22 @@ substitutions:
         normal = color_provider->GetColor(kColorLocationBarBackground);
             hovered = color_provider->GetColor(kColorLocationBarBackgroundHovered);
 
+  - description: 'Refresh URL foreground contrast as the hover background changes.'
+    regex:
+      re_pattern: '^(  )// correctly enable subpixel AA\.\n\1omnibox_view_->SetBackgroundColor\(background_color_\);$'
+      re_flags: [MULTILINE]
+      replace: |-
+        \1// correctly enable subpixel AA.
+        \1const bool update_text_contrast =
+        \1    !omnibox_view_->HasFocus() &&
+        \1    !GetOmniboxController()->edit_model()->has_focus() && !input_in_progress &&
+        \1    HasDarkChromeIconColors(color_provider) &&
+        \1    omnibox_view_->GetBackgroundColor() != background_color_;
+        \1omnibox_view_->SetBackgroundColor(background_color_);
+        \1if (update_text_contrast) {
+        \1  omnibox_view_->EmphasizeURLComponents();
+        \1}
+
   - description: |-
       Adjust the leading decoration padding.
 

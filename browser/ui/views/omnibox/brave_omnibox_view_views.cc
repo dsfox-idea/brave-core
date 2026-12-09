@@ -306,6 +306,20 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 }
 
 // Growser-gh96
+void BraveOmniboxViewViews::OnFocus() {
+  OmniboxViewViews::OnFocus();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
+void BraveOmniboxViewViews::OnBlur() {
+  OmniboxViewViews::OnBlur();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
@@ -314,13 +328,16 @@ void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
     return;
   }
 
-  // Use one foreground color for normal URL and input text in this palette.
   // Chromium applies certificate warning styling separately.
-  const SkColor preferred_color =
-      color_provider->GetColor(kColorBraveOmniboxAddressText);
+  const auto* model = controller()->edit_model();
+  const bool editing =
+      HasFocus() || model->has_focus() || model->user_input_in_progress();
   const SkColor color =
-      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
-          .color;
+      editing ? color_provider->GetColor(kColorOmniboxText)
+              : color_utils::BlendForMinContrast(
+                    color_provider->GetColor(kColorBraveOmniboxAddressText),
+                    GetBackgroundColor())
+                    .color;
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {
