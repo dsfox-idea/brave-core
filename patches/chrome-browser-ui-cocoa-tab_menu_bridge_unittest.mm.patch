@@ -1,20 +1,21 @@
 diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm b/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
-index e3989ed79bf63d09a83fff7b0ea20207d22ac5df..42fa3634756b3be045ade2023363a4f07776a375 100644
+index e3989ed79bf63d09a83fff7b0ea20207d22ac5df..a20f3e052b3bddee785917cce31a8b01065da0ae 100644
 --- a/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
 +++ b/chrome/browser/ui/cocoa/tab_menu_bridge_unittest.mm
 @@ -28,6 +28,7 @@
  #include "content/public/test/web_contents_tester.h"
  #include "testing/gtest/include/gtest/gtest.h"
  #include "testing/gtest_mac.h"
-+#include "url/gurl.h"
++#include "url/gurl.h"  // Growser-gh83
  
  namespace {
  constexpr int kStaticItemCount = 4;
-@@ -405,3 +406,54 @@ TEST_F(TabMenuBridgeTest, ClickingMenuItemAfterReorderActivatesCorrectTab) {
+@@ -405,3 +406,56 @@ TEST_F(TabMenuBridgeTest, ClickingMenuItemAfterReorderActivatesCorrectTab) {
    bridge.OnDynamicItemChosen(tab1_item);
    EXPECT_EQ(ActiveTabName(), "Tab 1");
  }
 +
++// Growser-gh83
 +TEST_F(TabMenuBridgeTest, TracksDiscardedPinnedTabs) {
 +  AddModelTabNamed("Loaded pin", model());
 +  AddModelTabNamed("Discarded pin", model());
@@ -50,6 +51,7 @@ index e3989ed79bf63d09a83fff7b0ea20207d22ac5df..42fa3634756b3be045ade2023363a4f0
 +      {"Loaded pin", "Unpinned discarded tab", "Active tab"});
 +}
 +
++// Growser-gh83
 +TEST_F(TabMenuBridgeTest, UpdatesReplacementAfterHiddenPin) {
 +  AddModelTabNamed("Discarded pin", model());
 +  AddModelTabNamed("Background tab", model());

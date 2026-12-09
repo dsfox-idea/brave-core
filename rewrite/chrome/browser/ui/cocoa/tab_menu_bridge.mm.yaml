@@ -18,10 +18,8 @@ substitutions:
   - description: 'Pass the dirty state when the menu requests its latest contents.'
     count: 3
     regex:
-      pattern: |2-
-        base::RepeatingCallback<void()>
-      replace: |2-
-        base::RepeatingCallback<void(bool)>
+      re_pattern: 'base::RepeatingCallback<void\(\)>(.*)'
+      replace: 'base::RepeatingCallback<void(bool)>\1  // Growser-gh83'
   - description: 'Check discard visibility even when the model did not mark the menu dirty.'
     regex:
       pattern: |2-
@@ -30,6 +28,7 @@ substitutions:
             _rebuildMenu = NO;
           }
       replace: |2-
+          // Growser-gh83: also notice pins discarded or reloaded since last open.
           _rebuildCallback.Run(_rebuildMenu);
           _rebuildMenu = NO;
   - description: 'Reconcile tab visibility when updating the menu.'
@@ -37,12 +36,13 @@ substitutions:
       pattern: |2-
         &TabMenuBridge::AddDynamicItemsFromModel,
       replace: |2-
-        &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,
+        &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,  // Growser-gh83
   - description: 'Keep the existing menu items when neither the model nor visibility changed.'
     regex:
       pattern: |2-
         void TabMenuBridge::AddDynamicItemsFromModel() {
       replace: |2-
+        // Growser-gh83
         void TabMenuBridge::RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu) {
           if (!model_) {
             return;
@@ -69,8 +69,8 @@ substitutions:
             NSMenuItem* item;
       replace: |2-
           for (int i = 0; i < model_->count(); ++i) {
-            tabs::TabInterface* tab = model_->GetTabAtIndex(i);
-            if (!ShouldShowTabInMenu(tab)) {
+            tabs::TabInterface* tab = model_->GetTabAtIndex(i);  // Growser-gh83
+            if (!ShouldShowTabInMenu(tab)) {  // Growser-gh83
               continue;
             }
             NSMenuItem* item;
@@ -95,6 +95,7 @@ substitutions:
           }
       replace: |2-
           if (change.type() == TabStripModelChange::kReplaced) {
+            // Growser-gh83: hidden pins shift indices, so find the item by tab.
             OnTabChangedAt(change.GetReplace()->tab, TabChangeType::kAll);
             return;
           }
@@ -108,7 +109,8 @@ substitutions:
           auto it = tab_to_menu_item_.find(tab);
           const bool membership_changed =
               ShouldShowTabInMenu(tab) != (it != tab_to_menu_item_.end());
-          // Loading changes matter here only if a pin enters or leaves the menu.
+          // Growser-gh83: loading changes matter here only if a pin enters or
+          // leaves the menu.
           if (change_type == TabChangeType::kLoadingOnly && !membership_changed) {
   - description: 'Rebuild the menu when a tab becomes visible or hidden.'
     regex:
@@ -124,7 +126,7 @@ substitutions:
           NSMenuItem* item = it->second;
           UpdateItemForWebContents(item, tab->GetContents(), model_);
       replace: |2-
-          if (membership_changed) {
+          if (membership_changed) {  // Growser-gh83
             AddDynamicItemsFromModel();
           } else if (it != tab_to_menu_item_.end()) {
             UpdateItemForWebContents(it->second, tab->GetContents(), model_);

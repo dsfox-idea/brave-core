@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge.mm b/chrome/browser/ui/cocoa/tab_menu_bridge.mm
-index 1674a2e..a5c9be3 100644
+index 1674a2e406d3d3e0e341833cf9c116e645c36355..460a299edd90c310403b602ce6a058748efdcbd9 100644
 --- a/chrome/browser/ui/cocoa/tab_menu_bridge.mm
 +++ b/chrome/browser/ui/cocoa/tab_menu_bridge.mm
-@@ -70,6 +70,11 @@
+@@ -70,6 +70,11 @@ void UpdateItemForWebContents(NSMenuItem* item,
    }
  }
  
@@ -14,32 +14,32 @@ index 1674a2e..a5c9be3 100644
  void RemoveMenuItems(NSArray* menu_items) {
    NSMenu* tab_menu = [[menu_items firstObject] menu];
  
-@@ -86,13 +91,13 @@
+@@ -86,13 +91,13 @@ void RemoveMenuItems(NSArray* menu_items) {
  
  - (instancetype)initWithCallback:(MenuItemCallback)callback
                   rebuildCallback:
 -                     (base::RepeatingCallback<void()>)rebuildCallback;
-+                     (base::RepeatingCallback<void(bool)>)rebuildCallback;
++                     (base::RepeatingCallback<void(bool)>)rebuildCallback;  // Growser-gh83
  - (void)activateTab:(id)sender;
  @end
  
  @implementation TabMenuListener {
    MenuItemCallback _callback;
 -  base::RepeatingCallback<void()> _rebuildCallback;
-+  base::RepeatingCallback<void(bool)> _rebuildCallback;
++  base::RepeatingCallback<void(bool)> _rebuildCallback;  // Growser-gh83
  }
  
  @synthesize menuOpen = _menuOpen;
-@@ -100,7 +105,7 @@
+@@ -100,7 +105,7 @@ void RemoveMenuItems(NSArray* menu_items) {
  
  - (instancetype)initWithCallback:(MenuItemCallback)callback
                   rebuildCallback:
 -                     (base::RepeatingCallback<void()>)rebuildCallback {
-+                     (base::RepeatingCallback<void(bool)>)rebuildCallback {
++                     (base::RepeatingCallback<void(bool)>)rebuildCallback {  // Growser-gh83
    if ((self = [super init])) {
      _callback = callback;
      _rebuildCallback = rebuildCallback;
-@@ -109,10 +114,8 @@
+@@ -109,10 +114,9 @@ void RemoveMenuItems(NSArray* menu_items) {
  }
  
  - (void)menuNeedsUpdate:(NSMenu*)menu {
@@ -47,24 +47,26 @@ index 1674a2e..a5c9be3 100644
 -    _rebuildCallback.Run();
 -    _rebuildMenu = NO;
 -  }
++  // Growser-gh83: also notice pins discarded or reloaded since last open.
 +  _rebuildCallback.Run(_rebuildMenu);
 +  _rebuildMenu = NO;
  }
  
  - (IBAction)activateTab:(id)sender {
-@@ -138,7 +141,7 @@
+@@ -138,7 +142,7 @@ TabMenuBridge::TabMenuBridge(NSMenuItem* menu_item) : menu_item_(menu_item) {
                             // will be destructed before this class.
                             base::Unretained(this))
         rebuildCallback:base::BindRepeating(
 -                           &TabMenuBridge::AddDynamicItemsFromModel,
-+                           &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,
++                           &TabMenuBridge::RefreshDynamicItemsOnMenuUpdate,  // Growser-gh83
                             // Unretained is safe here: this class owns
                             // MenuListener, which holds the callback
                             // being constructed here, so the callback
-@@ -194,6 +197,23 @@
+@@ -194,6 +198,24 @@ NSMutableArray* TabMenuBridge::DynamicMenuItems() {
    return array;
  }
  
++// Growser-gh83
 +void TabMenuBridge::RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu) {
 +  if (!model_) {
 +    return;
@@ -85,20 +87,20 @@ index 1674a2e..a5c9be3 100644
  void TabMenuBridge::AddDynamicItemsFromModel() {
    if (!model_) {
      return;
-@@ -204,8 +224,11 @@
+@@ -204,8 +226,11 @@ void TabMenuBridge::AddDynamicItemsFromModel() {
  
    menu_item_to_tab_.clear();
    tab_to_menu_item_.clear();
 -  dynamic_items_start_ = tabMenu.numberOfItems - recyclable_items.count;
    for (int i = 0; i < model_->count(); ++i) {
-+    tabs::TabInterface* tab = model_->GetTabAtIndex(i);
-+    if (!ShouldShowTabInMenu(tab)) {
++    tabs::TabInterface* tab = model_->GetTabAtIndex(i);  // Growser-gh83
++    if (!ShouldShowTabInMenu(tab)) {  // Growser-gh83
 +      continue;
 +    }
      NSMenuItem* item;
  
      if (recyclable_items.count) {
-@@ -223,7 +246,6 @@
+@@ -223,7 +248,6 @@ void TabMenuBridge::AddDynamicItemsFromModel() {
        [item setState:NSControlStateValueOn];
      }
  
@@ -106,7 +108,7 @@ index 1674a2e..a5c9be3 100644
      UpdateItemForWebContents(item, tab->GetContents(), model_);
      menu_item_to_tab_[item] = tab;
      tab_to_menu_item_[tab] = item;
-@@ -282,13 +304,8 @@
+@@ -282,13 +306,9 @@ void TabMenuBridge::OnTabStripModelChanged(
      return;
    }
  
@@ -117,11 +119,12 @@ index 1674a2e..a5c9be3 100644
 -    int menu_index = replace->index + dynamic_items_start_;
 -    UpdateItemForWebContents([menu_item_.submenu itemAtIndex:menu_index],
 -                             replace -> new_contents, model_);
++    // Growser-gh83: hidden pins shift indices, so find the item by tab.
 +    OnTabChangedAt(change.GetReplace()->tab, TabChangeType::kAll);
      return;
    }
  
-@@ -299,9 +316,11 @@
+@@ -299,9 +319,12 @@ void TabMenuBridge::OnTabChangedAt(tabs::TabInterface* tab,
                                     TabChangeType change_type) {
    CHECK(model_, base::NotFatalUntil::M162);
  
@@ -131,12 +134,13 @@ index 1674a2e..a5c9be3 100644
 +  auto it = tab_to_menu_item_.find(tab);
 +  const bool membership_changed =
 +      ShouldShowTabInMenu(tab) != (it != tab_to_menu_item_.end());
-+  // Loading changes matter here only if a pin enters or leaves the menu.
++  // Growser-gh83: loading changes matter here only if a pin enters or
++  // leaves the menu.
 +  if (change_type == TabChangeType::kLoadingOnly && !membership_changed) {
      return;
    }
  
-@@ -310,16 +329,11 @@
+@@ -310,16 +333,11 @@ void TabMenuBridge::OnTabChangedAt(tabs::TabInterface* tab,
      return;
    }
  
@@ -146,15 +150,14 @@ index 1674a2e..a5c9be3 100644
 -    // tab, it will not be in the map yet. Early-out safely here; the item will
 -    // be created when we process the addition notification.
 -    return;
--  }
--
--  NSMenuItem* item = it->second;
--  UpdateItemForWebContents(item, tab->GetContents(), model_);
-+  if (membership_changed) {
++  if (membership_changed) {  // Growser-gh83
 +    AddDynamicItemsFromModel();
 +  } else if (it != tab_to_menu_item_.end()) {
 +    UpdateItemForWebContents(it->second, tab->GetContents(), model_);
-+  }
+   }
+-
+-  NSMenuItem* item = it->second;
+-  UpdateItemForWebContents(item, tab->GetContents(), model_);
  }
  
  // If a tab group is changed, update group indicator for each tab.

@@ -9,7 +9,7 @@ substitutions:
       pattern: |2-
           void AddDynamicItemsFromModel();
       replace: |2-
-          void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);
+          void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);  // Growser-gh83
           void AddDynamicItemsFromModel();
   - description: 'Remove the obsolete offset between menu and model indices.'
     regex:
@@ -19,4 +19,8 @@ substitutions:
           // their underlying tabs.
           int dynamic_items_start_;
 
-      replace: ''
+      replace: |2+
+          // Growser-gh83: menu items are found by tab (tab_to_menu_item_), not by
+          // an offset into the menu, since discarded pins are left out.
+
+

@@ -9,12 +9,13 @@ substitutions:
       pattern: '#include "testing/gtest_mac.h"'
       replace: |-
         #include "testing/gtest_mac.h"
-        #include "url/gurl.h"
+        #include "url/gurl.h"  // Growser-gh83
 
   - description: Cover menu updates when discarded sidebar pins are hidden.
     add_at_end_of_the_file:
       code: |-
 
+        // Growser-gh83
         TEST_F(TabMenuBridgeTest, TracksDiscardedPinnedTabs) {
           AddModelTabNamed("Loaded pin", model());
           AddModelTabNamed("Discarded pin", model());
@@ -50,6 +51,7 @@ substitutions:
               {"Loaded pin", "Unpinned discarded tab", "Active tab"});
         }
 
+        // Growser-gh83
         TEST_F(TabMenuBridgeTest, UpdatesReplacementAfterHiddenPin) {
           AddModelTabNamed("Discarded pin", model());
           AddModelTabNamed("Background tab", model());

@@ -1,16 +1,16 @@
 diff --git a/chrome/browser/ui/cocoa/tab_menu_bridge.h b/chrome/browser/ui/cocoa/tab_menu_bridge.h
-index a8078b8..7343043 100644
+index a8078b8cd254891f6e12e13e8d34a3171680b08f..2473b7c8c7b332faff2ec41e38b113fcc26f0716 100644
 --- a/chrome/browser/ui/cocoa/tab_menu_bridge.h
 +++ b/chrome/browser/ui/cocoa/tab_menu_bridge.h
-@@ -58,6 +58,7 @@
+@@ -58,6 +58,7 @@ class TabMenuBridge : public TabStripModelObserver {
  
    // These methods are used manage the dynamic menu items.
    NSMutableArray* DynamicMenuItems();
-+  void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);
++  void RefreshDynamicItemsOnMenuUpdate(bool rebuild_menu);  // Growser-gh83
    void AddDynamicItemsFromModel();
  
    // This method exists to be called back into from the Cocoa part of this
-@@ -83,11 +84,6 @@
+@@ -83,10 +84,9 @@ class TabMenuBridge : public TabStripModelObserver {
    NSMenuItem* __weak menu_item_;
    TabMenuListener* __strong menu_listener_;
  
@@ -18,7 +18,9 @@ index a8078b8..7343043 100644
 -  // non-dynamic section of the menu. This offset is used to map menu items to
 -  // their underlying tabs.
 -  int dynamic_items_start_;
--
++  // Growser-gh83: menu items are found by tab (tab_to_menu_item_), not by
++  // an offset into the menu, since discarded pins are left out.
++
+ 
    // Maps each dynamic NSMenuItem to the TabInterface it was created for.
    // This allows activating the correct tab even if the menu becomes stale
-   // (e.g., a tab is closed or reordered while the menu is open).
