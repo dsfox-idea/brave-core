@@ -11,6 +11,7 @@
 #include <string_view>
 #include <utility>
 
+#include "base/auto_reset.h"
 #include "base/functional/callback.h"
 #include "base/i18n/break_iterator.h"
 #include "base/i18n/rtl.h"
@@ -31,10 +32,12 @@
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
+#include "chrome/browser/ui/views/omnibox/omnibox_placeholder_util.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/location_bar_model.h"
 #include "components/omnibox/browser/omnibox_client.h"
+#include "components/omnibox/browser/page_classification_functions.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/security_state/core/security_state.h"
 #include "components/url_formatter/elide_url.h"
@@ -53,6 +56,7 @@
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/render_text.h"
+#include "ui/gfx/scoped_canvas.h"
 #include "ui/gfx/text_elider.h"
 #include "ui/gfx/text_utils.h"
 #include "url/origin.h"
@@ -231,10 +235,49 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 }
 
 void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
+  if (PaintRestingNtpPlaceholder(canvas)) {
+    return;
+  }
   const auto address = GetRestingAddress(IsMouseHovered());
   if (!address || !PaintRestingAddress(canvas, *address)) {
     OmniboxViewViews::OnPaint(canvas);
   }
+}
+
+bool BraveOmniboxViewViews::PaintRestingNtpPlaceholder(gfx::Canvas* canvas) {
+  const auto* colors = GetColorProvider();
+  const auto* model = controller()->edit_model();
+  if (!HasDarkChromeIconColors(colors) || IsFullWebUIOmnibox() || HasFocus() ||
+      model->has_focus() || model->user_input_in_progress() ||
+      !ShouldShowPlaceholderText() ||
+      !omnibox::IsNTPPage(model->GetPageClassification()) ||
+      omnibox::ShouldUseDimPlaceholderColor(*controller())) {
+    return false;
+  }
+
+  {
+    base::AutoReset<bool> suppress_placeholder(&suppress_native_ntp_placeholder_,
+                                               true);
+    OmniboxViewViews::OnPaint(canvas);
+  }
+
+  const auto bounds = GetRenderText()->display_rect();
+  gfx::ScopedCanvas scoped_canvas(canvas);
+  canvas->ClipRect(bounds);
+  const SkColor background = GetBackgroundColor();
+  int flags = placeholder_text_draw_flags();
+  if (SkColorGetA(background) != SK_AlphaOPAQUE) {
+    flags |= gfx::Canvas::NO_SUBPIXEL_RENDERING;
+  }
+  canvas->DrawStringRectWithFlags(
+      GetPlaceholderText(), GetFontList(),
+      GetAddressTextColor(*colors, background), bounds, flags);
+  return true;
+}
+
+bool BraveOmniboxViewViews::ShouldShowPlaceholderText() const {
+  return !suppress_native_ntp_placeholder_ &&
+         OmniboxViewViews::ShouldShowPlaceholderText();
 }
 
 bool BraveOmniboxViewViews::PaintRestingAddress(gfx::Canvas* canvas,
