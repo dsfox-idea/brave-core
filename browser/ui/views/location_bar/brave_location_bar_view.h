@@ -116,6 +116,13 @@ class BraveLocationBarView : public LocationBarView {
 
   // LocationBarView:
   void OnChangedImpl(bool suppress_animations) override;
+  void OnDidChangeFocus(views::View* before, views::View* now) override;
+  void OnMouseEntered(const ui::MouseEvent& event) override;
+  void OnMouseExited(const ui::MouseEvent& event) override;
+
+  bool ShouldShowOptionalControls() const;
+  void UpdateOptionalControlsVisibility();
+  void UpdateOptionalButtons();
 
   void SetupShadow();
   void UpdateSiteFavicon();
@@ -124,12 +131,14 @@ class BraveLocationBarView : public LocationBarView {
   // It also could make omnibox popup have wrong position.
   // See the comments of BraveToolbarView::Layout().
   bool ignore_layout_ = false;
+  bool pointer_over_location_bar_ = false;
   std::unique_ptr<ViewShadow> shadow_;
   raw_ptr<BraveActionsContainer> brave_actions_ = nullptr;
   raw_ptr<BraveBookmarkButton> bookmark_button_ = nullptr;
   raw_ptr<views::ImageView> site_favicon_ = nullptr;
   base::WeakPtr<tabs::TabInterface> favicon_tab_;
   base::CallbackListSubscription favicon_subscription_;
+  base::CallbackListSubscription touch_ui_subscription_;
   std::unique_ptr<PromotionButtonController> promotion_controller_;
   raw_ptr<PromotionButtonView> promotion_button_ = nullptr;
   std::unique_ptr<BraveShieldsPageInfoController> shields_page_info_controller_;

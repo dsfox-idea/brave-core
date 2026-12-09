@@ -95,6 +95,7 @@ substitutions:
         \2views::View* leading_location = GetLeadingLocationDecoration(
         \2    !show_keyword && !show_promotion && !show_location_icon_label &&
         \2    show_location_icon);
+
         \2constexpr int kSiteFaviconTextPadding = 6;
         \2const bool has_site_favicon = leading_location != location_icon_view_.get();
         \2LocationBarLayout leading_decorations(
@@ -119,12 +120,14 @@ substitutions:
                 promotion_button);
           } else if (show_location_icon_label && show_location_icon) {
 
-  - description: 'Keep the location icon visible when its slot shows a favicon.'
+  - description: 'Let the Brave favicon layout control the moved site information button.'
     regex:
       re_pattern: '\} else if \(!ShouldChipOverrideLocationIcon\(\)\) \{\s*location_icon_view_->SetVisible\(true\);\s*leading_decorations.AddDecoration\(vertical_padding, location_height, false,\s*0, /\*intra_item_padding=\*/0, icon_left,\s*location_icon_view_\);'
       replace: |-
         } else if (show_location_icon) {
-            location_icon_view_->SetVisible(true);
+            if (!has_site_favicon) {
+              location_icon_view_->SetVisible(true);
+            }
             leading_decorations.AddDecoration(vertical_padding, location_height, false,
                                               0, /*intra_item_padding=*/0, icon_left,
                                               leading_location);
@@ -187,3 +190,31 @@ substitutions:
     regex:
       re_pattern: '(GetLayoutConstant\(LayoutConstant::kLocationBarKeywordInputIconIndent\));'
       replace: '\1 - 7;  // Growser-32'
+
+  - description: Keep the clear button glyph compact with its normal target.
+    regex:
+      re_pattern: |-
+        (auto clear_all_button = )views::CreateVectorImageButton\(base::BindRepeating\(\n      static_cast<void \(OmniboxView::\*\)\(const std::u16string&\)>\(\n          &OmniboxView::SetUserText\),\n      base::Unretained\(omnibox_view_\), std::u16string\(\)\)\);
+      replace: |-
+        \1std::make_unique<OmniboxClearButton>(
+              base::BindRepeating(
+                  static_cast<void (OmniboxView::*)(const std::u16string&)>(
+                      &OmniboxView::SetUserText),
+                  base::Unretained(omnibox_view_), std::u16string()));
+
+  - description: Use the theme's dark toolbar colors for the clear button.
+    regex:
+      re_pattern: |-
+        SetImageFromVectorIconWithColor\(\n      clear_all_button_, icon,\n      \{kColorLocationBarClearAllButtonIcon,\n       kColorLocationBarClearAllButtonIconDisabled\}\);
+      replace: |-
+        if (HasDarkChromeIconColors(GetColorProvider())) {
+            SetImageFromVectorIconWithColor(
+                clear_all_button_, icon,
+                {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,
+                 kColorBraveOmniboxActionIconHighlighted});
+          } else {
+            SetImageFromVectorIconWithColor(
+                clear_all_button_, icon,
+                {kColorLocationBarClearAllButtonIcon,
+                 kColorLocationBarClearAllButtonIconDisabled});
+          }

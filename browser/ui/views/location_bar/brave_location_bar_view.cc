@@ -28,17 +28,21 @@
 #include "brave/grit/brave_theme_resources.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/themes/theme_service_factory.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_theme.h"
+#include "chrome/browser/ui/page_action/page_action_properties_provider.h"
 #include "chrome/browser/ui/tab_ui_helper.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/browser/ui/views/location_bar/location_icon_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
+#include "chrome/browser/ui/views/page_action/page_action_container_view.h"
+#include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/grit/branded_strings.h"
 #include "components/favicon/content/content_favicon_driver.h"
 #include "components/grit/brave_components_strings.h"
@@ -64,6 +68,8 @@
 #include "ui/views/controls/focus_ring.h"
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"
+#include "ui/views/focus/focus_manager.h"
+#include "ui/views/view_utils.h"
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
 #include "brave/browser/ui/tabs/public/brave_tab_features.h"
@@ -78,7 +84,7 @@
 
 namespace {
 
-constexpr int kOmniboxFaviconSize = 18;
+constexpr int kOmniboxFaviconSize = 16;
 
 class BraveLocationBarViewFocusRingHighlightPathGenerator
     : public views::HighlightPathGenerator {
@@ -158,6 +164,12 @@ void BraveLocationBarView::Init() {
     site_favicon_->SetCanProcessEventsWithinSubtree(false);
     site_favicon_->GetViewAccessibility().SetIsIgnored(true);
     site_favicon_->SetVisible(false);
+    SetNotifyEnterExitOnChild(true);
+    touch_ui_subscription_ = ui::TouchUiController::Get()->RegisterCallback(
+        base::BindRepeating(
+            &BraveLocationBarView::UpdateOptionalControlsVisibility,
+            base::Unretained(this)));
+    UpdateOptionalControlsVisibility();
   }
   // Call Update again to cause a Layout
   Update(nullptr);
@@ -258,13 +270,14 @@ views::View* BraveLocationBarView::GetLeadingLocationDecoration(
       !site_favicon_->GetImageModel().IsEmpty();
   if (site_favicon_->GetVisible() != show_site_favicon) {
     site_favicon_->SetVisible(show_site_favicon);
-    views::View* next = brave_actions_.get();
-    if (!show_site_favicon) {
-      next = omnibox_view_.get();
+    if (show_site_favicon) {
+      location_icon_view()->InsertAfterInFocusList(brave_actions_);
+    } else {
+      location_icon_view()->InsertBeforeInFocusList(omnibox_view_);
     }
-    location_icon_view()->InsertBeforeInFocusList(next);
   }
   if (show_site_favicon) {
+    location_icon_view()->SetVisible(ShouldShowOptionalControls());
     return site_favicon_;
   }
   return location_icon_view();
@@ -300,28 +313,88 @@ void BraveLocationBarView::OnVisibleBoundsChanged() {
 }
 
 void BraveLocationBarView::OnChangedImpl(bool suppress_animations) {
-  if (brave_actions_) {
-    brave_actions_->SetShouldHide(ShouldHidePageActionIcons());
-  }
-
-  if (promotion_controller_) {
-    const bool show_button =
-        promotion_controller_->ShouldShowSearchPromotionButton() &&
-        !ShouldChipOverrideLocationIcon() && !ShouldShowKeywordBubble();
-    promotion_controller_->Show(show_button);
-  }
+  UpdateOptionalButtons();
 
   // Invalidates the layout, so it picks up the visibility changes above.
   LocationBarView::OnChangedImpl(suppress_animations);
 }
 
+void BraveLocationBarView::OnMouseEntered(const ui::MouseEvent& event) {
+  pointer_over_location_bar_ = true;
+  UpdateOptionalControlsVisibility();
+}
+
+void BraveLocationBarView::OnMouseExited(const ui::MouseEvent& event) {
+  LocationBarView::OnMouseExited(event);
+  pointer_over_location_bar_ = false;
+  UpdateOptionalControlsVisibility();
+}
+
+void BraveLocationBarView::OnDidChangeFocus(views::View* before,
+                                             views::View* now) {
+  LocationBarView::OnDidChangeFocus(before, now);
+  if (Contains(before) != Contains(now)) {
+    UpdateOptionalControlsVisibility();
+  }
+}
+
+bool BraveLocationBarView::ShouldShowOptionalControls() const {
+  const auto* focus_manager = GetFocusManager();
+  return !site_favicon_ || pointer_over_location_bar_ ||
+         ui::TouchUiController::Get()->touch_ui() ||
+         (focus_manager && Contains(focus_manager->GetFocusedView()));
+}
+
+void BraveLocationBarView::UpdateOptionalControlsVisibility() {
+  if (!site_favicon_) {
+    return;
+  }
+
+  const bool hide_controls = !ShouldShowOptionalControls();
+  // Visibility callbacks can reorder these views within the container.
+  const auto action_views = page_action_container()->children();
+  const page_actions::PageActionPropertiesProvider properties;
+  for (views::View* child : action_views) {
+    auto* action = views::AsViewClass<page_actions::PageActionView>(child);
+    if (!action) {
+      continue;
+    }
+    const auto action_id = action->GetActionId();
+    // Keep active access and security indicators visible at rest.
+    using page_actions::PageActionPriorityCategory;
+    const bool always_show =
+        action_id == kActionShowFileSystemAccess ||
+        properties.GetProperties(action_id).priority ==
+            PageActionPriorityCategory::kSecurityTrustAndPermissions;
+    action->SetHiddenForOmniboxHover(hide_controls && !always_show);
+  }
+
+  UpdateOptionalButtons();
+  InvalidateLayout();
+}
+
+void BraveLocationBarView::UpdateOptionalButtons() {
+  const bool hide_controls = !ShouldShowOptionalControls();
+  if (brave_actions_) {
+    brave_actions_->SetShouldHide(hide_controls || ShouldHidePageActionIcons());
+  }
+
+  if (promotion_controller_) {
+    const bool show_button =
+        !hide_controls &&
+        promotion_controller_->ShouldShowSearchPromotionButton() &&
+        !ShouldChipOverrideLocationIcon() && !ShouldShowKeywordBubble();
+    promotion_controller_->Show(show_button);
+  }
+}
+
 std::vector<views::View*> BraveLocationBarView::GetRightMostTrailingViews() {
   std::vector<views::View*> views;
-  if (site_favicon_ && site_favicon_->GetVisible()) {
-    views.push_back(location_icon_view());
-  }
   if (brave_actions_) {
     views.push_back(brave_actions_);
+  }
+  if (site_favicon_ && site_favicon_->GetVisible()) {
+    views.push_back(location_icon_view());
   }
   if (bookmark_button_) {
     views.push_back(bookmark_button_);
@@ -356,7 +429,8 @@ int BraveLocationBarView::GetMinimumTrailingWidth() const {
   if (bookmark_button_ && bookmark_button_->GetVisible()) {
     trailing_width += bookmark_button_->GetPreferredSize().width() + elem_pad;
   }
-  if (site_favicon_ && site_favicon_->GetVisible()) {
+  if (site_favicon_ && site_favicon_->GetVisible() &&
+      location_icon_view_->GetVisible()) {
     trailing_width += location_icon_view_->GetPreferredSize().width() + elem_pad;
   }
 
@@ -415,11 +489,16 @@ void BraveLocationBarView::OnThemeChanged() {
 }
 
 void BraveLocationBarView::AddedToWidget() {
+  LocationBarView::AddedToWidget();
   SetupShadow();
 }
 
 void BraveLocationBarView::ChildVisibilityChanged(views::View* child) {
   LocationBarView::ChildVisibilityChanged(child);
+  // Layout determines the location icon's visibility along with its position.
+  if (child == location_icon_view()) {
+    return;
+  }
   // Normally, PageActionIcons are in a container which is always visible, only
   // the size changes when an icon is shown or hidden. The LocationBarView
   // does not listen to ChildVisibilityChanged events so we must make we Layout

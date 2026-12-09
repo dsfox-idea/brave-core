@@ -5,6 +5,8 @@
 
 #include "chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h"
 
+#include "chrome/browser/ui/view_ids.h"
+
 #define ConfigureInkDrop ConfigureInkDrop_UnUsed
 
 #include <chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc>
@@ -14,14 +16,24 @@
 void ConfigureInkDrop(
     views::Button* host,
     std::unique_ptr<views::HighlightPathGenerator> highlight_generator) {
+  host->SetHasInkDropActionOnClick(true);
+  views::InkDrop::Get(host)->SetMode(views::InkDropHost::InkDropMode::ON);
+
+  if (host->GetID() == VIEW_ID_STAR_BUTTON && !highlight_generator) {
+    views::InstallRoundRectHighlightPathGenerator(
+        host, gfx::Insets(),
+        GetLayoutConstant(LayoutConstant::kLocationBarChildCornerRadius));
+    ConfigureToolbarInkdropForRefresh2023(host, kColorOmniboxIconHover,
+                                          kColorOmniboxIconPressed);
+    return;
+  }
+
   if (!highlight_generator) {
     highlight_generator =
         std::make_unique<ToolbarButtonHighlightPathGenerator>();
   }
 
-  host->SetHasInkDropActionOnClick(true);
   views::HighlightPathGenerator::Install(host, std::move(highlight_generator));
-  views::InkDrop::Get(host)->SetMode(views::InkDropHost::InkDropMode::ON);
   CreateToolbarInkdropCallbacks(host, kColorToolbarInkDropHover,
                                 kColorToolbarInkDropRipple);
 }
