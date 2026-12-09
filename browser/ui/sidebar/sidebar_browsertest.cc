@@ -5101,4 +5101,26 @@ IN_PROC_BROWSER_TEST_F(SidebarTorBrowserTest,
 }
 #endif  // BUILDFLAG(ENABLE_TOR)
 
+// Growser-gh18: browser fullscreen (F11, the green button on macOS) keeps the
+// sidebar at its width, and leaving fullscreen keeps it too.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, BrowserFullscreenKeepsTheSidebar) {
+  auto* sidebar = GetSidebarContainerView();
+  RunScheduledLayouts();
+  ASSERT_TRUE(sidebar->IsSidebarVisible());
+  const int width = sidebar->width();
+  ASSERT_GT(width, 0);
+
+  ui_test_utils::ToggleFullscreenModeAndWait(browser());
+  ASSERT_TRUE(browser_view()->IsFullscreen());
+  RunScheduledLayouts();
+  EXPECT_TRUE(sidebar->IsSidebarVisible());
+  EXPECT_EQ(width, sidebar->width()) << "sidebar width in fullscreen";
+
+  ui_test_utils::ToggleFullscreenModeAndWait(browser());
+  ASSERT_FALSE(browser_view()->IsFullscreen());
+  RunScheduledLayouts();
+  EXPECT_TRUE(sidebar->IsSidebarVisible());
+  EXPECT_EQ(width, sidebar->width()) << "sidebar width after fullscreen";
+}
+
 }  // namespace sidebar
