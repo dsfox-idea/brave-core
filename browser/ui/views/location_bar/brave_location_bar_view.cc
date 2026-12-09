@@ -46,6 +46,7 @@
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/paint_vector_icon.h"
+#include "ui/views/controls/focus_ring.h"
 #include "ui/views/controls/highlight_path_generator.h"
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
@@ -108,6 +109,7 @@ void BraveLocationBarView::Init() {
   // Change focus ring highlight path
   views::FocusRing* focus_ring = views::FocusRing::Get(this);
   if (focus_ring) {
+    focus_ring->SetHaloThickness(1.0f);
     focus_ring->SetPathGenerator(
         std::make_unique<
             BraveLocationBarViewFocusRingHighlightPathGenerator>());

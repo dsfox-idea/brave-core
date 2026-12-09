@@ -20,6 +20,7 @@
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
@@ -42,9 +43,12 @@
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
 #include "ui/base/clipboard/test/clipboard_test_util.h"
 #include "ui/base/clipboard/test/test_clipboard.h"  // Growser-156
+#include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/render_text_test_api.h"
 #include "ui/gfx/skia_util.h"
 #include "ui/strings/grit/ui_strings.h"
+#include "ui/views/controls/focus_ring.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_test_api.h"
@@ -204,6 +208,17 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   view->RequestFocus();
   ASSERT_TRUE(base::test::RunUntil([&] { return view->HasFocus(); }));
   EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
+  const auto editing_color =
+      view->GetColorProvider()->GetColor(kColorOmniboxText);
+  ASSERT_FALSE(view->GetText().empty());
+  gfx::test::RenderTextTestApi render_text(view->GetRenderText());
+  const auto& focused_colors = render_text.colors();
+  EXPECT_EQ(focused_colors.GetBreak(0)->second, editing_color);
+  EXPECT_EQ(focused_colors.GetBreak(view->GetText().size() - 1)->second,
+            editing_color);
+  auto* focus_ring = views::FocusRing::Get(view->location_bar_);
+  ASSERT_TRUE(focus_ring);
+  EXPECT_FLOAT_EQ(focus_ring->GetHaloThickness(), 1.0f);
 
   view->GetFocusManager()->ClearFocus();
   ASSERT_TRUE(view->GetRestingAddress(/*hovered=*/false));
@@ -266,6 +281,7 @@ IN_PROC_BROWSER_TEST_F(BraveOmniboxViewViewsTest,
   view->GetFocusManager()->ClearFocus();
   EXPECT_FALSE(view->GetRestingAddress(/*hovered=*/false));
   EXPECT_EQ(draft, view->GetText());
+  EXPECT_EQ(render_text.colors().GetBreak(0)->second, editing_color);
 }
 
 // Growser-gh78

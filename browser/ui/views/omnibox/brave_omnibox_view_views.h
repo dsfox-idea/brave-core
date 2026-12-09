@@ -47,6 +47,8 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   void OnPaint(gfx::Canvas* canvas) override;
   void OnMouseEntered(const ui::MouseEvent& event) override;
   void OnMouseExited(const ui::MouseEvent& event) override;
+  void OnFocus() override;
+  void OnBlur() override;
 
   // ui::views::Textfield
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
