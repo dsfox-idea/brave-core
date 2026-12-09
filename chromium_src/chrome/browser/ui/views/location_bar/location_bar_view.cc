@@ -33,9 +33,9 @@ class OmniboxClearButton : public views::ImageButton {
  private:
   void AddedToWidget() override {
     views::ImageButton::AddedToWidget();
-    activation_subscription_ = GetWidget()->RegisterPaintAsActiveChangedCallback(
-        base::BindRepeating(&OmniboxClearButton::SchedulePaint,
-                            base::Unretained(this)));
+    activation_subscription_ =
+        GetWidget()->RegisterPaintAsActiveChangedCallback(base::BindRepeating(
+            &OmniboxClearButton::SchedulePaint, base::Unretained(this)));
   }
 
   void RemovedFromWidget() override {
