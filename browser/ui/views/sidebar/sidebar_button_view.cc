@@ -53,7 +53,7 @@ SidebarButtonView::~SidebarButtonView() = default;
 
 // static
 ui::ImageModel SidebarButtonView::ThemedVectorIcon(const gfx::VectorIcon& icon,
-                                                 ButtonState state) {
+                                                  ButtonState state) {
   ui::ColorId color = kColorSidebarButtonIcon;
   if (state == STATE_DISABLED) {
     color = kColorSidebarButtonIconDisabled;

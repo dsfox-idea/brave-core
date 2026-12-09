@@ -305,9 +305,10 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 }
 
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
-                                       const gfx::Range& range) {
+                                      const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
-  // Keep the hostname distinct from the rest of a displayed URL.
+  // Use the address gray for whole-field text, including typed queries.
+  // Keep the native brighter emphasis for the hostname of a displayed URL.
   if ((emphasize && range.IsValid()) ||
       !HasDarkChromeIconColors(color_provider)) {
     OmniboxViewViews::SetEmphasis(emphasize, range);

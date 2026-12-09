@@ -242,8 +242,8 @@ void WalletButton::UpdateImageAndText() {
   const SkColor icon_color = UsesDarkToolbarIconColors()
                                  ? GetForegroundColor(STATE_NORMAL)
                                  : color_provider->GetColor(color_id);
-  auto icon =
-      gfx::CreateVectorIcon(kLeoProductBraveWalletIcon, GetIconSize(), icon_color);
+  auto icon = gfx::CreateVectorIcon(kLeoProductBraveWalletIcon, GetIconSize(),
+                                    icon_color);
 
   size_t icon_size = std::max(icon.width(), icon.height());
   auto badge_size = brave::BraveIconWithBadgeImageSource::GetMaxBadgeSize();
