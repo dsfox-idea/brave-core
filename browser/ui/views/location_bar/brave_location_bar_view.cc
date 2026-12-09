@@ -13,6 +13,7 @@
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/themes/brave_theme_service.h"
 #include "brave/browser/ui/color/brave_color_id.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"
 #include "brave/browser/ui/page_info/features.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
@@ -109,7 +110,6 @@ void BraveLocationBarView::Init() {
   // Change focus ring highlight path
   views::FocusRing* focus_ring = views::FocusRing::Get(this);
   if (focus_ring) {
-    focus_ring->SetHaloThickness(1.0f);
     focus_ring->SetPathGenerator(
         std::make_unique<
             BraveLocationBarViewFocusRingHighlightPathGenerator>());
@@ -295,6 +295,13 @@ gfx::Size BraveLocationBarView::GetMinimumSize() const {
 
 void BraveLocationBarView::OnThemeChanged() {
   LocationBarView::OnThemeChanged();
+
+  if (auto* focus_ring = views::FocusRing::Get(this)) {
+    focus_ring->SetHaloThickness(
+        HasDarkChromeIconColors(GetColorProvider())
+            ? 1.0f
+            : views::FocusRing::kDefaultHaloThickness);
+  }
 
   if (!IsInitialized()) {
     return;
