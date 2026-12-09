@@ -91,7 +91,8 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
             highlighted);
   EXPECT_EQ(color_provider().GetColor(kColorOmniboxActionIconInactive),
             unavailable);
-  EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText), available);
+  EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText),
+            available);
 }
 
 TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
