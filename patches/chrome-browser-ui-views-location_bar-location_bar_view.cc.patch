@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index a6921243f52866a61e1a2a66009f26ecb7bb8a95..f9f2e2e8b94017641866540c2e82c5a7d2e935ba 100644
+index a6921243f52866a61e1a2a66009f26ecb7bb8a95..02903db1b7984f136a6975d0d2e6b466bc508281 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
 @@ -342,7 +342,7 @@ void LocationBarView::Init() {
@@ -124,7 +124,23 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..f9f2e2e8b94017641866540c2e82c5a7
      background_color_ = gfx::Tween::ColorValueBetween(opacity, normal, hovered);
    }
  
-@@ -1674,10 +1697,17 @@ void LocationBarView::RefreshClearAllButtonIcon() {
+@@ -1564,7 +1587,15 @@ void LocationBarView::RefreshBackground() {
+
+   // Keep the views::Textfield in sync. It needs an opaque background to
+   // correctly enable subpixel AA.
++  const bool update_text_contrast =
++      !omnibox_view_->HasFocus() &&
++      !GetOmniboxController()->edit_model()->has_focus() && !input_in_progress &&
++      HasDarkChromeIconColors(color_provider) &&
++      omnibox_view_->GetBackgroundColor() != background_color_;
+   omnibox_view_->SetBackgroundColor(background_color_);
++  if (update_text_contrast) {
++    omnibox_view_->EmphasizeURLComponents();
++  }
+
+   // The divider between indicators and request chips should have the same color
+   // as the omnibox.
+@@ -1674,10 +1705,17 @@ void LocationBarView::RefreshClearAllButtonIcon() {
                                  : features::IsRoundedIconsEnabled()
                                      ? kCloseIcon
                                      : kTabCloseNormalOldIcon;

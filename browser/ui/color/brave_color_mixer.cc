@@ -734,22 +734,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
   // Transparent indicates that controls should keep their original images.
   mixer[kColorBraveOmniboxActionIconHighlighted] = {SK_ColorTRANSPARENT};
   mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxText};
-#if BUILDFLAG(IS_MAC)
-  if (is_dark && !key.custom_theme && !ShouldApplyHighContrastColors(key) &&
-      key.scheme_variant != ui::ColorProviderKey::SchemeVariant::kDarker) {
-    // Reuse the old inactive sidebar tint for available icons, made opaque
-    // against the toolbar so it matches on both surfaces.
-    mixer[kColorSidebarButtonIcon] = ui::GetResultingPaintColor(
-        kColorToolbarButtonIconInactive, kColorToolbar);
-    mixer[kColorSidebarButtonIconHighlighted] = {kColorToolbarButtonIcon};
-    mixer[kColorSidebarButtonIconHovered] = {kColorSidebarButtonIconHighlighted};
-    mixer[kColorSidebarButtonIconDisabled] = {kColorOmniboxActionIconInactive};
-    mixer[kColorOmniboxActionIcon] = {kColorSidebarButtonIcon};
-    mixer[kColorBraveOmniboxActionIconHighlighted] = {
-        kColorSidebarButtonIconHighlighted};
-    mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxActionIcon};
-  }
-#endif
+  mixer[kColorLocationBarBackgroundHovered] = {kColorLocationBarBackground};
 
   if (!key.custom_theme) {
     mixer[kColorToolbarContentAreaSeparator] = {nala::kColorDividerSubtle};
@@ -785,11 +770,28 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
     }
   }
 
+#if BUILDFLAG(IS_MAC)
+  if (is_dark && !key.custom_theme && !ShouldApplyHighContrastColors(key) &&
+      key.scheme_variant != ui::ColorProviderKey::SchemeVariant::kDarker) {
+    // Reuse the old inactive sidebar tint for available icons, made opaque
+    // against the toolbar so it matches on both surfaces.
+    mixer[kColorSidebarButtonIcon] = ui::GetResultingPaintColor(
+        kColorToolbarButtonIconInactive, kColorToolbar);
+    mixer[kColorSidebarButtonIconHighlighted] = {kColorToolbarButtonIcon};
+    mixer[kColorSidebarButtonIconHovered] = {kColorSidebarButtonIconHighlighted};
+    mixer[kColorSidebarButtonIconDisabled] = {kColorOmniboxActionIconInactive};
+    mixer[kColorOmniboxActionIcon] = {kColorSidebarButtonIcon};
+    mixer[kColorBraveOmniboxActionIconHighlighted] = {
+        kColorSidebarButtonIconHighlighted};
+    mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxActionIcon};
+    mixer[kColorLocationBarBackground] = {kColorToolbar};
+    mixer[kColorLocationBarBackgroundHovered] = {kColorOmniboxResultsBackground};
+  }
+#endif
+
   mixer[kColorBraveOmniboxResultViewSeparator] = {
       kColorToolbarContentAreaSeparator};
   mixer[kColorOmniboxResultsUrl] = {nala::kColorTextInteractive};
-  // We use a shadow for the Omnibox hover effect, rather than a color change.
-  mixer[kColorLocationBarBackgroundHovered] = {kColorLocationBarBackground};
   mixer[kColorOmniboxIconHover] = {
       ui::SetAlpha(kColorOmniboxText, std::ceil(0.10f * 255.0f))};
 

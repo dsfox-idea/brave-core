@@ -16,6 +16,7 @@
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/omnibox/clipboard_utils.h"
@@ -58,6 +59,20 @@ BraveOmniboxViewViews::BraveOmniboxViewViews(bool popup_window_mode,
 
 BraveOmniboxViewViews::~BraveOmniboxViewViews() = default;
 
+void BraveOmniboxViewViews::OnFocus() {
+  OmniboxViewViews::OnFocus();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
+void BraveOmniboxViewViews::OnBlur() {
+  OmniboxViewViews::OnBlur();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
@@ -66,13 +81,16 @@ void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
     return;
   }
 
-  // Use one foreground color for normal URL and input text in this palette.
   // Chromium applies certificate warning styling separately.
-  const SkColor preferred_color =
-      color_provider->GetColor(kColorBraveOmniboxAddressText);
+  const auto* model = controller()->edit_model();
+  const bool editing =
+      HasFocus() || model->has_focus() || model->user_input_in_progress();
   const SkColor color =
-      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
-          .color;
+      editing ? color_provider->GetColor(kColorOmniboxText)
+              : color_utils::BlendForMinContrast(
+                    color_provider->GetColor(kColorBraveOmniboxAddressText),
+                    GetBackgroundColor())
+                    .color;
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {
