@@ -19,7 +19,7 @@ index 31b1f2b2b066498293da5e3e2d59acfa7710a580..2b2c1ffbb0e52cc80286c1783f01c7aa
    return network::mojom::CTPolicy::New(std::move(excluded),
                                         std::move(excluded_spkis));
  }
-@@ -1349,5 +1350,11 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
+@@ -1349,6 +1350,12 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
    g_browser_process->system_network_context_manager()
        ->ConfigureDefaultNetworkContextParams(network_context_params);
  
@@ -31,3 +31,4 @@ index 31b1f2b2b066498293da5e3e2d59acfa7710a580..2b2c1ffbb0e52cc80286c1783f01c7aa
 +
    network_context_params->accept_language = ComputeAcceptLanguage();
    network_context_params->enable_referrers = enable_referrers_.GetValue();
+ 
