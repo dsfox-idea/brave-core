@@ -142,6 +142,9 @@ class BraveLocationBarView : public LocationBarView {
   std::unique_ptr<PromotionButtonController> promotion_controller_;
   raw_ptr<PromotionButtonView> promotion_button_ = nullptr;
   std::unique_ptr<BraveShieldsPageInfoController> shields_page_info_controller_;
+  class BubbleAnchorObserver;
+  std::unique_ptr<BubbleAnchorObserver> bubble_anchor_observer_;
+  base::WeakPtrFactory<BraveLocationBarView> controls_weak_factory_{this};
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_LOCATION_BAR_BRAVE_LOCATION_BAR_VIEW_H_
