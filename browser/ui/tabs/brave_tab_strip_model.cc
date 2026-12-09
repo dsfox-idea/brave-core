@@ -15,7 +15,6 @@
 #include "base/containers/span.h"
 #include "base/functional/bind.h"
 #include "brave/browser/ui/brave_browser_window.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tree_tab_strip_collection_delegate.h"
@@ -160,8 +159,8 @@ void BraveTabStripModel::SplitWithActiveTab(int target_index) {
   auto* active = GetActiveTab();
   auto* clicked = GetTabAtIndex(target_index);
   if (!browser || !CanSplitTabInWindow(browser, active) ||
-      !CanSplitTabInWindow(browser, clicked) ||
-      active->IsPinned() != clicked->IsPinned()) {
+      !CanSplitTabInWindow(browser, clicked) || active->IsPinned() ||
+      clicked->IsPinned()) {
     return;
   }
 
@@ -184,8 +183,8 @@ void BraveTabStripModel::SplitWithActiveTab(int target_index) {
         auto* clicked = clicked_handle.Get();
         if (model->closing_all() || model->GetActiveTab() != active ||
             !CanSplitTabInWindow(browser.get(), active) ||
-            !CanSplitTabInWindow(browser.get(), clicked) ||
-            active->IsPinned() != clicked->IsPinned()) {
+            !CanSplitTabInWindow(browser.get(), clicked) || active->IsPinned() ||
+            clicked->IsPinned()) {
           return;
         }
 
@@ -201,7 +200,6 @@ void BraveTabStripModel::SplitWithActiveTab(int target_index) {
           }
           model->MarkTabGroupsForClosing(std::move(groups_to_close));
         }
-        sidebar::ReopenDiscardedSidebarPin(clicked);
         clicked->LoadIfNeeded();
         // AddToNewSplit uses the active tab as its pivot and sorts the pair by
         // model index for pane order.

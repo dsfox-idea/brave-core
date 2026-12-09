@@ -277,7 +277,7 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
       }
     }
     if (next_index < 0) {
-      if (auto* partner = GetMixedSplitPartner(browser.get(), active);
+      if (auto* partner = GetPinSplitPartner(browser.get(), active);
           partner && partner->GetBrowserWindowInterface() == browser.get() &&
           can_activate(partner)) {
         next_index = model->GetIndexOfTab(partner);
@@ -310,6 +310,8 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
     // view no longer hosts the page that is about to be discarded.
     if (auto split = tab->GetSplit()) {
       model->RemoveSplit(*split);
+    } else {
+      SeparatePinSplitForTab(browser.get(), tab);
     }
     auto* contents = tab->GetContents();
     RememberPinnedTabHomeURL(browser.get(), contents);
@@ -540,8 +542,9 @@ bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
     return false;
   }
   auto* model = browser->GetTabStripModel();
-  if (active_tab == model->GetActiveTab() && active_tab->IsSplit() &&
-      model->selection_model().size() == 2) {
+  if (active_tab == model->GetActiveTab() &&
+      ((active_tab->IsSplit() && model->selection_model().size() == 2) ||
+       IsOnlyActivePinSplitSelected(browser))) {
     // Close Tab targets only the active pane in this selection.
     return true;
   }
@@ -555,13 +558,25 @@ bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
 
 bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
                           tabs::TabInterface* tab) {
-  if (!ShouldDiscardSidebarPinOnClose(browser, tab) || !tab->IsSplit()) {
+  if (!ShouldDiscardSidebarPinOnClose(browser, tab) ||
+      (!tab->IsSplit() && !GetPinSplitPartner(browser, tab))) {
     return false;
   }
   browser->GetTabStripModel()->CloseWebContents(
       tab->GetContents(), TabCloseTypes::CLOSE_USER_GESTURE |
                               TabCloseTypes::CLOSE_CREATE_HISTORICAL_TAB);
   return true;
+}
+
+bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser) {
+  auto* model = browser->GetTabStripModel();
+  auto* active = model->GetActiveTab();
+  const auto& selection = model->selection_model();
+  if (!active || selection.size() != 2 || !selection.IsSelected(active)) {
+    return false;
+  }
+  auto* partner = GetPinSplitPartner(browser, active);
+  return partner && selection.IsSelected(partner);
 }
 
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,

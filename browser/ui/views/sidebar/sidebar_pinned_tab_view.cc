@@ -19,6 +19,7 @@
 #include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/compositor/layer.h"
 #include "ui/gfx/canvas.h"
+#include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rect_f.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/bubble/bubble_border.h"
@@ -36,6 +37,8 @@ namespace {
 constexpr int kOutlineIconPadding = 2;
 constexpr float kOutlineStrokeWidth = 1.0f;
 constexpr float kOutlineCornerRadius = 5.0f;
+constexpr int kHoverPopupMaxWidth = 280;
+constexpr int kHoverPopupShortcutSpacing = 12;
 
 }  // namespace
 
@@ -198,19 +201,24 @@ void SidebarPinnedTabView::ShowHoverPopup() {
   }
 
   auto contents = std::make_unique<views::View>();
-  contents->SetLayoutManager(std::make_unique<views::BoxLayout>(
-      views::BoxLayout::Orientation::kVertical));
+  auto* layout = contents->SetLayoutManager(std::make_unique<views::BoxLayout>(
+      views::BoxLayout::Orientation::kHorizontal, gfx::Insets(),
+      kHoverPopupShortcutSpacing));
+  layout->set_cross_axis_alignment(
+      views::BoxLayout::CrossAxisAlignment::kCenter);
   auto* title = contents->AddChildView(
       std::make_unique<views::Label>(GetViewAccessibility().GetCachedName()));
-  title->SetMaximumWidthSingleLine(280);
   title->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+  layout->SetFlexForView(title, 1);
 
-  const std::u16string shortcut = get_shortcut_text_.Run();
-  if (!shortcut.empty()) {
+  int max_title_width = kHoverPopupMaxWidth;
+  if (const auto shortcut = get_shortcut_text_.Run(); !shortcut.empty()) {
     auto* label = contents->AddChildView(std::make_unique<views::Label>(
         shortcut, views::style::CONTEXT_LABEL, views::style::STYLE_SECONDARY));
-    label->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+    max_title_width -=
+        label->GetPreferredSize().width() + kHoverPopupShortcutSpacing;
   }
+  title->SetMaximumWidthSingleLine(std::max(1, max_title_width));
 
   hover_popup_delegate_ = std::make_unique<views::BubbleDialogDelegate>(
       this, views::BubbleBorder::BOTTOM_LEFT);

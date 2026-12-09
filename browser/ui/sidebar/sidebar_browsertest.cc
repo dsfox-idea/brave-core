@@ -12,6 +12,7 @@
 
 #include "base/base64.h"  // Growser-gh61
 #include "base/check.h"
+#include "base/feature_list.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
@@ -88,6 +89,7 @@
 // Growser-gh61
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "brave/grit/brave_generated_resources.h"
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/browser_process.h"
@@ -145,6 +147,7 @@
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/browser/web_contents_delegate.h"
+#include "content/public/common/content_features.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
 #include "content/public/test/test_navigation_observer.h"  // Growser-gh61
@@ -155,6 +158,7 @@
 #include "testing/gmock/include/gmock/gmock-matchers.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "ui/base/l10n/l10n_util.h"
 #include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
@@ -3025,7 +3029,8 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   }
 
   void ExpectClosingSplitPinDiscardsOnlyIt(bool close_from_mini_toolbar,
-                                           bool pinned_partner) {
+                                           bool pinned_partner,
+                                           bool preselect_pair = false) {
     SetShowPinnedTabs(true);
     const int hosted_count = HostedBySidebar();
     ASSERT_GE(hosted_count, pinned_partner ? 2 : 1);
@@ -3059,6 +3064,11 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     const int clicked_index =
         close_from_mini_toolbar ? target_index : partner_index;
     tab_model()->ActivateTabAt(active_index);
+    if (preselect_pair) {
+      auto selection = tab_model()->selection_model();
+      selection.AddTabToSelection(partner.Get());
+      tab_model()->SetSelectionFromModel(std::move(selection));
+    }
     RunLayout();
     const int tab_count = tab_model()->count();
     if (pinned_partner || close_from_mini_toolbar) {
@@ -3067,13 +3077,12 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
       auto* strip = browser_view()->horizontal_tab_strip_for_testing();
       OptionClick(strip->tab_at(clicked_index));
     }
-    ASSERT_EQ(pinned_partner, target.Get()->GetSplit().has_value());
-    ASSERT_EQ(target.Get()->GetSplit(), partner.Get()->GetSplit());
-    if (pinned_partner) {
-      ExpectSplitOrder(tab_model()->GetWebContentsAt(0),
-                       tab_model()->GetWebContentsAt(1));
-    } else {
+    EXPECT_FALSE(target.Get()->IsSplit());
+    EXPECT_FALSE(partner.Get()->IsSplit());
+    if (target_index < partner_index) {
       ExpectSplitOrder(target_contents, partner_contents);
+    } else {
+      ExpectSplitOrder(partner_contents, target_contents);
     }
 
     if (close_from_mini_toolbar) {
@@ -3093,6 +3102,11 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
           MouseEventAt(ui::EventType::kMouseReleased, center));
     } else {
       ASSERT_EQ(target.Get(), tab_model()->GetActiveTab());
+      if (preselect_pair) {
+        ASSERT_EQ(2u, tab_model()->selection_model().selected_tabs().size());
+        ASSERT_TRUE(target.Get()->IsSelected());
+        ASSERT_TRUE(partner.Get()->IsSelected());
+      }
       chrome::CloseTab(browser());
     }
 
@@ -3109,6 +3123,9 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     EXPECT_FALSE(target.Get()->GetSplit().has_value());
     EXPECT_FALSE(partner.Get()->GetSplit().has_value());
     EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+    if (base::FeatureList::IsEnabled(::features::kWebContentsDiscard)) {
+      EXPECT_EQ(target_contents, target.Get()->GetContents());
+    }
     EXPECT_EQ(partner.Get(), tab_model()->GetActiveTab());
     ASSERT_EQ(partner_contents, partner.Get()->GetContents());
     EXPECT_FALSE(partner_contents->WasDiscarded());
@@ -4871,6 +4888,38 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       SplitViewHintAppearsOnlyWhenEditingExistingSidebarPin) {
+  SetShowPinnedTabs(true);
+  ASSERT_GT(HostedBySidebar(), 0);
+  const auto hint = l10n_util::GetStringUTF16(IDS_SIDEBAR_PIN_SPLIT_VIEW_HINT);
+  const auto has_visible_hint = [&](views::Widget& editor) {
+    const auto* label_field = editor.GetContentsView()->GetViewByID(
+        SidebarEditPinBubble::kLabelFieldId);
+    EXPECT_TRUE(label_field);
+    return label_field &&
+           std::ranges::any_of(label_field->parent()->children(),
+                               [&](const views::View* child) {
+                                 const auto* label =
+                                     views::AsViewClass<views::Label>(child);
+                                 return label && label->GetVisible() &&
+                                        label->GetText() == hint;
+                               });
+  };
+
+  auto* edit_pin = OpenPinEditorForEntry(0);
+  ASSERT_TRUE(edit_pin);
+  EXPECT_TRUE(has_visible_hint(*edit_pin));
+  edit_pin->CloseNow();
+
+  auto* add_pin = GetSidebarPinnedTabsView()->GetAddPinButtonForTesting();
+  ASSERT_TRUE(add_pin);
+  auto* create_pin =
+      ShowPinEditor([&] { add_pin->button_controller()->NotifyClick(); });
+  ASSERT_TRUE(create_pin);
+  EXPECT_FALSE(has_visible_hint(*create_pin));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        RemovingSidebarPinLeavesTheNormalTabOpen) {
   SetShowPinnedTabs(true);
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
@@ -5098,6 +5147,42 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_TRUE(pin.Get()->IsPinned());
   EXPECT_FALSE(regular.Get()->IsPinned());
   EXPECT_EQ(hosted_count, HostedBySidebar());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       OptionClickNonAdjacentPinsKeepsSidebarOrder) {
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kPinSplitTabButton,
+                                                  false);
+  SetShowPinnedTabs(true);
+  const int hosted_count = HostedBySidebar();
+  ASSERT_GT(hosted_count, 0);
+  const auto before = PinnedContents();
+  ASSERT_EQ(kPinnedTabCount, static_cast<int>(before.size()));
+  const int tab_count = tab_model()->count();
+  constexpr int third_pin_index = 2;
+
+  tab_model()->ActivateTabAt(third_pin_index);
+  RunLayout();
+  OptionClick(EntryAt(0));
+
+  ExpectSplitOrder(before[0], before[third_pin_index]);
+  ASSERT_EQ(before, PinnedContents());
+  EXPECT_EQ(before[third_pin_index], tab_model()->GetActiveWebContents());
+  EXPECT_FALSE(tab_model()->GetTabAtIndex(0)->IsSplit());
+  EXPECT_FALSE(tab_model()->GetTabAtIndex(third_pin_index)->IsSplit());
+
+  auto* split_button = GetSplitToolbarButton();
+  ASSERT_TRUE(split_button);
+  SelectSplitToolbarMenuItem(split_button, /*index=*/0);  // Swap views.
+  ExpectSplitOrder(before[third_pin_index], before[0]);
+  EXPECT_EQ(before, PinnedContents());
+
+  SelectSplitToolbarMenuItem(split_button, /*index=*/1);  // Separate views.
+  EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
+  EXPECT_EQ(before, PinnedContents());
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(hosted_count, HostedBySidebar());
+  EXPECT_EQ(before[third_pin_index], tab_model()->GetActiveWebContents());
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
@@ -5332,10 +5417,29 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                                       /*pinned_partner=*/true);
 }
 
+class InPlaceDiscardSidebarPinnedTabsBrowserTest
+    : public SidebarPinnedTabsBrowserTest {
+ private:
+  base::test::ScopedFeatureList feature_list_{::features::kWebContentsDiscard};
+};
+
+IN_PROC_BROWSER_TEST_F(InPlaceDiscardSidebarPinnedTabsBrowserTest,
+                       CloseSplitPinFromMiniToolbarDiscardsOnlyThatPin) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/true,
+                                      /*pinned_partner=*/true);
+}
+
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        CloseActiveSplitPinDiscardsOnlyThatPin) {
   ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false,
                                       /*pinned_partner=*/true);
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       CloseActiveSplitPinKeepsSelectedPartner) {
+  ExpectClosingSplitPinDiscardsOnlyIt(/*close_from_mini_toolbar=*/false,
+                                      /*pinned_partner=*/true,
+                                      /*preselect_pair=*/true);
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,

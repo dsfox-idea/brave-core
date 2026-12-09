@@ -27,7 +27,7 @@ using BraveSplitTabsToolbarButton = SplitTabsToolbarButton;
 
 namespace brave {
 
-// Implemented by BraveBrowserView, which owns mixed pinned/regular splits.
+// Implemented by BraveBrowserView, which owns view-only splits with pins.
 std::optional<int> GetPinSplitActiveIndex(BrowserWindowInterface* browser);
 void SwapPinSplitViews(BrowserWindowInterface* browser);
 void SeparatePinSplitViews(BrowserWindowInterface* browser);

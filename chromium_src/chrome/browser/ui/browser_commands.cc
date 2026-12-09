@@ -36,6 +36,7 @@ bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only);
 bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
                           tabs::TabInterface* tab);
+bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser);
 
 }  // namespace sidebar
 

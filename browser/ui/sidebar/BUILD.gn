@@ -186,6 +186,7 @@ source_set("browser_tests") {
     ":test_support",
     "//base",
     "//base/i18n:test_support",
+    "//brave/app:brave_generated_resources_grit",
     "//brave/app:command_ids",
     "//brave/browser/ui",
     "//brave/browser/ui:brave_tab_prefs",
@@ -239,6 +240,7 @@ source_set("browser_tests") {
     "//components/image_fetcher/core:test_support",  # Growser-gh61
     "//components/prefs",
     "//components/sessions",
+    "//content/public/common",
     "//content/test:test_support",
     "//net:test_support",
     "//ui/display:test_support",

@@ -945,7 +945,7 @@ bool BraveBrowserView::MaybeUpdateSplitView(
          !exclusive_access->fullscreen_controller()->IsTabFullscreen())) {
       return false;
     }
-    // A mixed pair is a temporary window layout. Entering tab fullscreen
+    // A pin split is a temporary window layout. Entering tab fullscreen
     // separates the panes while keeping both tabs in their original places.
     HideSplitView();
   }
@@ -1040,8 +1040,8 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
     HideSplitView();
     return true;
   }
-  if (active->IsPinned() == target.IsPinned()) {
-    // The native split will replace the mixed view once it is created.
+  if (!active->IsPinned() && !target.IsPinned()) {
+    // The native split will replace the pin split once it is created.
     return false;
   }
 
@@ -1087,7 +1087,7 @@ bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
   active = active_handle.Get();
   auto* clicked = target_handle.Get();
   if (IsInSplitView() || active != model->GetActiveTab() || !can_host(active) ||
-      !can_host(clicked) || active->IsPinned() == clicked->IsPinned()) {
+      !can_host(clicked) || (!active->IsPinned() && !clicked->IsPinned())) {
     return true;
   }
   auto* active_contents = active->GetContents();
@@ -1231,10 +1231,18 @@ void SeparatePinSplitViews(BrowserWindowInterface* browser) {
 
 namespace sidebar {
 
-tabs::TabInterface* GetMixedSplitPartner(BrowserWindowInterface* browser,
-                                         tabs::TabInterface* tab) {
+tabs::TabInterface* GetPinSplitPartner(BrowserWindowInterface* browser,
+                                      tabs::TabInterface* tab) {
   auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
   return view ? view->GetPinSplitPartner(tab) : nullptr;
+}
+
+void SeparatePinSplitForTab(BrowserWindowInterface* browser,
+                            tabs::TabInterface* tab) {
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
+      view && view->GetPinSplitPartner(tab)) {
+    view->ClosePinSplit();
+  }
 }
 
 }  // namespace sidebar

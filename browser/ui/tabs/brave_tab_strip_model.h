@@ -88,8 +88,8 @@ class BraveTabStripModel : public TabStripModel {
   // split tabs.
   bool IsOnlyActiveTabAndTreeDescendantsSelected();
 
-  // Creates a native side-by-side split between tabs of the same pinned state,
-  // placing the earlier tab on the left.
+  // Creates a native side-by-side split between unpinned tabs, placing the
+  // earlier tab on the left.
   void SplitWithActiveTab(int target_index);
 
   // TabStripModel:

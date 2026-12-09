@@ -50,9 +50,15 @@ bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
 bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
                           tabs::TabInterface* tab);
 
-// Returns the other tab in a mixed pinned and unpinned split in this window.
-tabs::TabInterface* GetMixedSplitPartner(BrowserWindowInterface* browser,
-                                         tabs::TabInterface* tab);
+// Returns true when the selection contains exactly the active view-only pair.
+bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser);
+
+// Returns the other tab in a view-only pin split in this window.
+tabs::TabInterface* GetPinSplitPartner(BrowserWindowInterface* browser,
+                                      tabs::TabInterface* tab);
+
+void SeparatePinSplitForTab(BrowserWindowInterface* browser,
+                            tabs::TabInterface* tab);
 
 // Returns true if closing the indicated tabs would leave only discarded pins.
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,

@@ -105,8 +105,8 @@ class BraveBrowserView : public BrowserView,
   static BraveBrowserView* GetBrowserViewForBrowser(
       const BrowserWindowInterface* browser);
 
-  // Mixed pinned and unpinned pairs share the split panes without joining a
-  // Chromium split collection, which would give both tabs one pinned state.
+  // Pairs with a pinned tab share the split panes without joining a Chromium
+  // split collection, which would move the tabs together or change pin state.
   bool MaybeOpenPinSplitForTab(tabs::TabInterface& target);
   bool ActivatePinSplitContents(content::WebContents* contents);
   bool ResizePinSplit(double ratio);
