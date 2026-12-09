@@ -549,46 +549,36 @@ void SidebarItemsContentsView::OnItemPressed(const views::View* item,
 ui::ImageModel SidebarItemsContentsView::GetImageForBuiltInItems(
     sidebar::SidebarItem::BuiltInItemType type,
     views::Button::ButtonState state) const {
-  const auto get_image_model = [](const gfx::VectorIcon& icon,
-                                  views::Button::ButtonState state) {
-    ui::ColorId color_id;
-    if (state == views::Button::STATE_DISABLED) {
-      color_id = kColorToolbarButtonIconInactive;
-    } else if (state == views::Button::STATE_PRESSED) {
-      color_id = kColorSidebarButtonPressed;
-    } else {
-      color_id = kColorSidebarButtonBase;
-    }
-    return ui::ImageModel::FromVectorIcon(
-        icon, color_id, SidebarButtonView::GetDefaultIconSize());
-  };
-
   switch (type) {
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
     case sidebar::SidebarItem::BuiltInItemType::kWallet:
-      return get_image_model(kLeoProductBraveWalletIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveWalletIcon,
+                                                state);
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_TALK)
     case sidebar::SidebarItem::BuiltInItemType::kBraveTalk:
-      return get_image_model(kLeoProductBraveTalkIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveTalkIcon, state);
 #endif
     case sidebar::SidebarItem::BuiltInItemType::kBookmarks:
-      return get_image_model(kLeoProductBookmarksIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBookmarksIcon,
+                                                state);
     case sidebar::SidebarItem::BuiltInItemType::kReadingList:
-      return get_image_model(kLeoReadingListIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoReadingListIcon, state);
     case sidebar::SidebarItem::BuiltInItemType::kHistory:
-      return get_image_model(kLeoHistoryIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoHistoryIcon, state);
 #if BUILDFLAG(ENABLE_PLAYLIST)
     case sidebar::SidebarItem::BuiltInItemType::kPlaylist:
-      return get_image_model(kLeoProductPlaylistIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductPlaylistIcon,
+                                                state);
 #endif
 #if BUILDFLAG(ENABLE_AI_CHAT)
     case sidebar::SidebarItem::BuiltInItemType::kChatUI:
-      return get_image_model(kLeoProductBraveLeoIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveLeoIcon, state);
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
     case sidebar::SidebarItem::BuiltInItemType::kBraveNews:
-      return get_image_model(kLeoProductBraveNewsIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveNewsIcon,
+                                                state);
 #endif
     default:
       break;

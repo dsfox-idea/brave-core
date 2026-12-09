@@ -1,8 +1,36 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_icon_view.cc b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a6d69944837689ca9a8182c82ba08c9d0f98cf55 100644
+index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a5cbf2885f4555ed4648ac7bb054659757090677 100644
 --- a/chrome/browser/ui/views/location_bar/location_icon_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-@@ -346,6 +346,7 @@ void LocationIconView::UpdateBackground() {
+@@ -330,7 +330,27 @@ void LocationIconView::UpdateIcon() {
+   }
+ #endif
+
++  std::optional<ui::ImageModel> highlighted_image;
++  std::optional<ui::ImageModel> inactive_image;
++  const auto* vector_icon =
++      icon.IsVectorIcon() ? icon.GetVectorIcon().vector_icon() : nullptr;
++  if (vector_icon &&
++      (vector_icon == &omnibox::kPageInfoCustomIcon ||
++       vector_icon == &omnibox::kSecurePageInfoChromeRefreshOldIcon) &&
++      GetSecurityLevel() != security_state::DANGEROUS &&
++      HasDarkChromeIconColors(GetColorProvider())) {
++    const int size = icon.Size().width();
++    icon = ui::ImageModel::FromVectorIcon(*vector_icon, kColorOmniboxActionIcon,
++                                         size);
++    highlighted_image = ui::ImageModel::FromVectorIcon(
++        *vector_icon, kColorBraveOmniboxActionIconHighlighted, size);
++    inactive_image = ui::ImageModel::FromVectorIcon(
++        *vector_icon, kColorOmniboxActionIconInactive, size);
++  }
+   SetImageModel(icon);
++  LabelButton::SetImageModel(STATE_HOVERED, highlighted_image);
++  LabelButton::SetImageModel(STATE_PRESSED, highlighted_image);
++  LabelButton::SetImageModel(STATE_DISABLED, inactive_image);
+ }
+
+ void LocationIconView::UpdateBackground() {
+@@ -346,6 +366,7 @@ void LocationIconView::UpdateBackground() {
  
    SetBackgroundColor(GetColorProvider()->GetColor(id));
  
@@ -10,3 +38,13 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a6d69944837689ca9a8182c82ba08c9d
    if (is_text_dangerous) {
      ConfigureInkDropForRefresh2023(this, kColorOmniboxSecurityChipInkDropHover,
                                     kColorOmniboxSecurityChipInkDropRipple);
+@@ -358,6 +379,9 @@ void LocationIconView::UpdateBackground() {
+ void LocationIconView::OnIconFetched(const gfx::Image& image) {
+   CHECK(!image.IsEmpty(), base::NotFatalUntil::M162);
+   SetImageModel(ui::ImageModel::FromImage(image));
++  LabelButton::SetImageModel(STATE_HOVERED, std::nullopt);
++  LabelButton::SetImageModel(STATE_PRESSED, std::nullopt);
++  LabelButton::SetImageModel(STATE_DISABLED, std::nullopt);
+ }
+
+ void LocationIconView::Update(bool suppress_animations,

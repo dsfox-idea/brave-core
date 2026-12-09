@@ -67,16 +67,7 @@ bool SidebarItemAddButton::IsBubbleVisible() const {
 }
 
 void SidebarItemAddButton::UpdateButtonImages() {
-  SetImageModel(STATE_NORMAL, ui::ImageModel::FromVectorIcon(
-                                  kLeoPlusAddIcon, kColorSidebarButtonBase,
-                                  GetDefaultIconSize()));
-  SetImageModel(STATE_PRESSED, ui::ImageModel::FromVectorIcon(
-                                   kLeoPlusAddIcon, kColorSidebarButtonPressed,
-                                   GetDefaultIconSize()));
-  SetImageModel(STATE_DISABLED,
-                ui::ImageModel::FromVectorIcon(kLeoPlusAddIcon,
-                                               kColorToolbarButtonIconInactive,
-                                               GetDefaultIconSize()));
+  SetThemedVectorIcon(kLeoPlusAddIcon);
 }
 
 BEGIN_METADATA(SidebarItemAddButton)

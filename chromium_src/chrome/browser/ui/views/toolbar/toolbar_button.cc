@@ -9,6 +9,7 @@
 
 #include "base/check.h"
 #include "brave/browser/ui/color/brave_color_id.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/browser/ui/view_ids.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/controls/highlight_path_generator.h"
@@ -68,6 +69,33 @@ void ToolbarButton::InkDropRippleAnimationEnded(views::InkDropState state) {
   OnInkDropStateChanged(state);
 }
 
+bool ToolbarButton::UsesDarkToolbarIconColors() const {
+  if (!HasDarkChromeIconColors(GetColorProvider())) {
+    return false;
+  }
+  for (const views::View* view = parent(); view; view = view->parent()) {
+    if (view->GetID() == VIEW_ID_TOOLBAR) {
+      return true;
+    }
+  }
+  return false;
+}
+
+SkColor ToolbarButton::GetForegroundColor(ButtonState state) const {
+  if (!UsesDarkToolbarIconColors() ||
+      GetProperty(user_education::kHasInProductHelpPromoKey)) {
+    return ToolbarButton_ChromiumImpl::GetForegroundColor(state);
+  }
+
+  ui::ColorId color_id = kColorOmniboxActionIcon;
+  if (state == STATE_DISABLED) {
+    color_id = kColorOmniboxActionIconInactive;
+  } else if (IsActivated() || state == STATE_HOVERED || state == STATE_PRESSED) {
+    color_id = kColorBraveOmniboxActionIconHighlighted;
+  }
+  return GetColorProvider()->GetColor(color_id);
+}
+
 void ToolbarButton::UpdateIcon() {
   if (UsesCompactToolbarIcon(GetID())) {
     // Growser-gh81: Keep the hit target and center the smaller glyph.
@@ -103,6 +131,11 @@ void ToolbarButton::OnInkDropStateChanged(views::InkDropState state) {
 
   // Use different color for icon when activated.
   activated_ = state == views::InkDropState::ACTIVATED;
+
+  if (UsesDarkToolbarIconColors()) {
+    UpdateIcon();
+    return;
+  }
 
   if (!activated_) {
     // Set upstream colors for deactivated state. When called from the button

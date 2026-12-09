@@ -48,15 +48,20 @@ void BraveBookmarkButton::UpdateImageAndText() {
   ToolbarButton::UpdateIcon();
   const gfx::VectorIcon& icon =
       active_ ? kLeoBookmarkAddedIcon : kLeoBrowserBookmarkNormalIcon;
-  // Match other toolbar buttons while the bookmark bubble is open.
-  const ui::ColorId color_id =
-      IsActivated() ? static_cast<ui::ColorId>(kColorToolbarButtonActivated)
-                    : static_cast<ui::ColorId>(kColorToolbarButtonIcon);
-  SetImageModel(views::Button::STATE_NORMAL,
-                ui::ImageModel::FromVectorIcon(icon, color_id, GetIconSize()));
-  SetImageModel(views::Button::STATE_DISABLED,
-                ui::ImageModel::FromVectorIcon(
-                    icon, kColorToolbarButtonIconInactive, GetIconSize()));
+  if (UsesDarkToolbarIconColors()) {
+    UpdateIconsWithStandardColors(icon);
+  } else {
+    const ui::ColorId color_id =
+        IsActivated() ? static_cast<ui::ColorId>(kColorToolbarButtonActivated)
+                      : static_cast<ui::ColorId>(kColorToolbarButtonIcon);
+    SetImageModel(views::Button::STATE_NORMAL,
+                  ui::ImageModel::FromVectorIcon(icon, color_id, GetIconSize()));
+    SetImageModel(views::Button::STATE_DISABLED,
+                  ui::ImageModel::FromVectorIcon(
+                      icon, kColorToolbarButtonIconInactive, GetIconSize()));
+    SetImageModel(views::Button::STATE_HOVERED, std::nullopt);
+    SetImageModel(views::Button::STATE_PRESSED, std::nullopt);
+  }
 
   int tooltip_id = active_ ? IDS_TOOLTIP_STARRED : IDS_TOOLTIP_STAR;
   SetTooltipText(l10n_util::GetStringUTF16(tooltip_id));

@@ -254,20 +254,7 @@ void SidebarControlView::UpdateItemAddButtonState() {
 
 void SidebarControlView::UpdateSettingsButtonState() {
   DCHECK(sidebar_settings_view_);
-  sidebar_settings_view_->SetImageModel(
-      views::Button::STATE_NORMAL,
-      ui::ImageModel::FromVectorIcon(kLeoSettingsIcon, kColorSidebarButtonBase,
-                                     SidebarButtonView::GetDefaultIconSize()));
-  sidebar_settings_view_->SetImageModel(
-      views::Button::STATE_PRESSED,
-      ui::ImageModel::FromVectorIcon(kLeoSettingsIcon,
-                                     kColorSidebarButtonPressed,
-                                     SidebarButtonView::GetDefaultIconSize()));
-  sidebar_settings_view_->SetImageModel(
-      views::Button::STATE_DISABLED,
-      ui::ImageModel::FromVectorIcon(kLeoSettingsIcon,
-                                     kColorToolbarButtonIconInactive,
-                                     SidebarButtonView::GetDefaultIconSize()));
+  sidebar_settings_view_->SetThemedVectorIcon(kLeoSettingsIcon);
 }
 
 bool SidebarControlView::IsItemReorderingInProgress() const {
