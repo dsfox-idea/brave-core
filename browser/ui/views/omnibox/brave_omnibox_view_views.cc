@@ -22,6 +22,7 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"  // Growser-gh78
@@ -53,6 +54,7 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
+#include "ui/gfx/range/range.h"
 #include "ui/gfx/text_elider.h"
 // Growser-gh78
 #include "ui/gfx/text_utils.h"
@@ -297,6 +299,22 @@ void BraveOmniboxViewViews::OnMouseEntered(const ui::MouseEvent& event) {
 void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
   OmniboxViewViews::OnMouseExited(event);
   SchedulePaint();
+}
+
+void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
+                                       const gfx::Range& range) {
+  const auto* color_provider = GetColorProvider();
+  if (!HasDarkChromeIconColors(color_provider)) {
+    OmniboxViewViews::SetEmphasis(emphasize, range);
+    return;
+  }
+
+  const SkColor color = color_provider->GetColor(kColorOmniboxActionIcon);
+  if (range.IsValid()) {
+    ApplyColor(color, range);
+  } else {
+    SetColor(color);
+  }
 }
 
 std::optional<GURL> BraveOmniboxViewViews::GetURLToCopy() {

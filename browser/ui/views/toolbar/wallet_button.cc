@@ -221,6 +221,12 @@ void WalletButton::UpdateImageAndText() {
                     : static_cast<ui::ColorId>(kColorToolbarButtonIcon);
 
   if (counter_ == 0) {
+    if (UsesDarkToolbarIconColors()) {
+      UpdateIconsWithStandardColors(kLeoProductBraveWalletIcon);
+      return;
+    }
+    SetImageModel(views::Button::STATE_HOVERED, std::nullopt);
+    SetImageModel(views::Button::STATE_PRESSED, std::nullopt);
     SetImageModel(views::Button::STATE_NORMAL,
                   ui::ImageModel::FromVectorIcon(
                       kLeoProductBraveWalletIcon,
@@ -256,6 +262,8 @@ void WalletButton::UpdateImageAndText() {
       brave::kBadgeNotificationBG));
   gfx::ImageSkia badge_image(std::move(image_source), preferred_size);
 
+  SetImageModel(views::Button::STATE_HOVERED, std::nullopt);
+  SetImageModel(views::Button::STATE_PRESSED, std::nullopt);
   SetImageModel(views::Button::STATE_NORMAL,
                 ui::ImageModel::FromImageSkia(badge_image));
   SetImageModel(views::Button::STATE_DISABLED,

@@ -51,6 +51,24 @@ SidebarButtonView::SidebarButtonView(const std::u16string& accessible_name) {
 
 SidebarButtonView::~SidebarButtonView() = default;
 
+// static
+ui::ImageModel SidebarButtonView::ThemedVectorIcon(const gfx::VectorIcon& icon,
+                                                 ButtonState state) {
+  ui::ColorId color = kColorSidebarButtonIcon;
+  if (state == STATE_DISABLED) {
+    color = kColorSidebarButtonIconDisabled;
+  } else if (state == STATE_HOVERED || state == STATE_PRESSED) {
+    color = kColorSidebarButtonIconHighlighted;
+  }
+  return ui::ImageModel::FromVectorIcon(icon, color, GetDefaultIconSize());
+}
+
+void SidebarButtonView::SetThemedVectorIcon(const gfx::VectorIcon& icon) {
+  for (const auto state : kButtonStates) {
+    SetImageModel(state, ThemedVectorIcon(icon, state));
+  }
+}
+
 void SidebarButtonView::OnThemeChanged() {
   LabelButton::OnThemeChanged();
 

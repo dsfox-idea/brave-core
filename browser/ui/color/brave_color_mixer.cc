@@ -14,6 +14,7 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/ui/color/brave_ref_color_mixer.h"
 #include "brave/ui/color/nala/nala_color_id.h"
+#include "build/build_config.h"
 #include "chrome/browser/themes/theme_properties.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_provider_utils.h"
@@ -310,6 +311,9 @@ void AddBraveColorMixerForAllThemes(ui::ColorProvider* provider,
   // color by their color mixers.
   mixer[kColorToolbarButtonActivated] = {SkColorSetRGB(0x2A, 0xB7, 0x70)};
   mixer[kColorSidebarButtonPressed] = {kColorToolbarButtonActivated};
+  mixer[kColorSidebarButtonIcon] = {kColorSidebarButtonBase};
+  mixer[kColorSidebarButtonIconHighlighted] = {kColorSidebarButtonPressed};
+  mixer[kColorSidebarButtonIconDisabled] = {kColorToolbarButtonIconInactive};
 
   // growser (#32): the omnibox focus ring is the Growser brand green
   // (#1EA362), not the default Nala primary (#5b67e8, Brave blue-violet). It
@@ -710,12 +714,38 @@ void AddBraveOmniboxPrivateThemeColorMixer(ui::ColorProvider* provider,
   mixer[kColorOmniboxSecurityChipText] = {kColorOmniboxSecurityChipDangerous};
 }
 
+bool HasDarkChromeIconColors(const ui::ColorProvider* provider) {
+  if (!provider) {
+    return false;
+  }
+  const SkColor color =
+      provider->GetColor(kColorBraveOmniboxActionIconHighlighted);
+  return color != SK_ColorTRANSPARENT && color != gfx::kPlaceholderColor;
+}
+
 void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
                                const ui::ColorProviderKey& key) {
   ui::ColorMixer& mixer = provider->AddMixer();
 
   const bool use_accent_tinted_omnibox = ShouldUseAccentTintedPalette(key);
   const bool is_dark = key.color_mode == ui::ColorProviderKey::ColorMode::kDark;
+
+  // Transparent indicates that controls should keep their original images.
+  mixer[kColorBraveOmniboxActionIconHighlighted] = {SK_ColorTRANSPARENT};
+#if BUILDFLAG(IS_MAC)
+  if (is_dark && !key.custom_theme && !ShouldApplyHighContrastColors(key) &&
+      key.scheme_variant != ui::ColorProviderKey::SchemeVariant::kDarker) {
+    // Reuse the old inactive sidebar tint for available icons, made opaque
+    // against the toolbar so it matches on both surfaces.
+    mixer[kColorSidebarButtonIcon] = ui::GetResultingPaintColor(
+        kColorToolbarButtonIconInactive, kColorToolbar);
+    mixer[kColorSidebarButtonIconHighlighted] = {kColorToolbarButtonIcon};
+    mixer[kColorSidebarButtonIconDisabled] = {kColorOmniboxActionIconInactive};
+    mixer[kColorOmniboxActionIcon] = {kColorSidebarButtonIcon};
+    mixer[kColorBraveOmniboxActionIconHighlighted] = {
+        kColorSidebarButtonIconHighlighted};
+  }
+#endif
 
   if (!key.custom_theme) {
     mixer[kColorToolbarContentAreaSeparator] = {nala::kColorDividerSubtle};
@@ -750,6 +780,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
           nala::kColorDesktopbrowserOmnibarBackgroundSelectedItem};
     }
   }
+
   mixer[kColorBraveOmniboxResultViewSeparator] = {
       kColorToolbarContentAreaSeparator};
   mixer[kColorOmniboxResultsUrl] = {nala::kColorTextInteractive};

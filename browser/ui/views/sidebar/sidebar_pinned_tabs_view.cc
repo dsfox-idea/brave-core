@@ -155,10 +155,7 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
   const auto add_label = l10n_util::GetStringUTF16(IDS_SIDEBAR_NEW_PIN_TITLE);
   owned_add_pin_button_ = std::make_unique<SidebarButtonView>(add_label);
   add_pin_button_ = owned_add_pin_button_.get();
-  add_pin_button_->SetImageModel(
-      views::Button::STATE_NORMAL,
-      ui::ImageModel::FromVectorIcon(kLeoPlusAddIcon, kColorSidebarButtonBase,
-                                     SidebarButtonView::GetDefaultIconSize()));
+  add_pin_button_->SetThemedVectorIcon(kLeoPlusAddIcon);
   add_pin_button_->SetTooltipText(add_label);
   add_pin_button_->SetCallback(base::BindRepeating(
       &SidebarPinnedTabsView::ShowNewPinBubble, base::Unretained(this)));
