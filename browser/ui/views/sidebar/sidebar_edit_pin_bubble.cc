@@ -45,6 +45,7 @@
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/layout/box_layout.h"
+#include "ui/views/style/typography.h"
 #include "ui/views/view.h"
 #include "ui/views/view_tracker.h"  // Growser-gh15
 #include "ui/views/widget/widget.h"
@@ -291,6 +292,12 @@ SidebarEditPinBubble::SidebarEditPinBubble(
 #endif
 
   if (remove_) {
+    auto* split_hint = form->AddChildView(std::make_unique<views::Label>(
+        l10n_util::GetStringUTF16(IDS_SIDEBAR_PIN_SPLIT_VIEW_HINT),
+        views::style::CONTEXT_LABEL, views::style::STYLE_SECONDARY));
+    split_hint->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+    split_hint->SetMultiLine(true);
+
     auto* remove_button =
         form->AddChildView(std::make_unique<views::MdTextButton>(
             base::BindRepeating(&SidebarEditPinBubble::Remove,

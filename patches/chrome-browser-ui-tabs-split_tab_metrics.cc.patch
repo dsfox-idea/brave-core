@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/tabs/split_tab_metrics.cc b/chrome/browser/ui/tabs/split_tab_metrics.cc
+index d2d3a1db11a77e8ce2f071e6681b86cc25f4f698..a2f8debbc004f3a8294b15c1027a41c16880c8dc 100644
+--- a/chrome/browser/ui/tabs/split_tab_metrics.cc
++++ b/chrome/browser/ui/tabs/split_tab_metrics.cc
+@@ -54,5 +54,7 @@
+       return "LinkClick";
+     case SplitTabCreatedSource::kMacMenuBar:
+       return "MacMenuBar";
++    case SplitTabCreatedSource::kOptionClick:
++      return "OptionClick";
+   }
+ }

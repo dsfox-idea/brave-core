@@ -19,6 +19,7 @@ class BraveMultiContentsViewDelegateImpl
   // MultiContentsViewDelegateImpl:
   void WebContentsFocused(content::WebContents* contents) override;
   void ResizeWebContents(double ratio, bool done_resizing) override;
+  void ReverseWebContents() override;
 
  private:
   const raw_ref<BrowserWindowInterface> bwi_;

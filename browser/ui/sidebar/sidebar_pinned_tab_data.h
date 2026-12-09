@@ -46,6 +46,20 @@ void UpdateSidebarPinsForShowPreference(
 bool CanCloseSidebarPinWithShortcut(BrowserWindowInterface* browser,
                                     tabs::TabInterface* active_tab);
 
+// Closes one sidebar pin's page and keeps the pin when it belongs to a split.
+bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
+                          tabs::TabInterface* tab);
+
+// Returns true when the selection contains exactly the active view-only pair.
+bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser);
+
+// Returns the other tab in a view-only pin split in this window.
+tabs::TabInterface* GetPinSplitPartner(BrowserWindowInterface* browser,
+                                      tabs::TabInterface* tab);
+
+void SeparatePinSplitForTab(BrowserWindowInterface* browser,
+                            tabs::TabInterface* tab);
+
 // Returns true if closing the indicated tabs would leave only discarded pins.
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only);
