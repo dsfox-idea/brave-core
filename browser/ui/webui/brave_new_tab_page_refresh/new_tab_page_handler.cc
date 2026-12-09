@@ -292,35 +292,6 @@ void NewTabPageHandler::SetShowSearchBox(bool show_search_box,
   std::move(callback).Run();
 }
 
-void NewTabPageHandler::GetCookieEncryptionState(
-    GetCookieEncryptionStateCallback callback) {
-#if BUILDFLAG(IS_MAC)
-  std::move(callback).Run(
-      pref_service_->GetBoolean(kGrowserCookieEncryptionEnabled),
-      pref_service_->GetBoolean(kGrowserCookieEncryptionPromoDismissed));
-#else
-  // Cookie encryption is a macOS keychain feature (the promo speaks of "this
-  // Mac" and the keychain "Always Allow" prompt). Elsewhere cookies are already
-  // encrypted at the OS layer - DPAPI on Windows - so report it as on and never
-  // show the opt-in promo.
-  std::move(callback).Run(/*enabled=*/true, /*dismissed=*/false);
-#endif
-}
-
-void NewTabPageHandler::SetCookieEncryptionEnabled(
-    bool enabled,
-    SetCookieEncryptionEnabledCallback callback) {
-  pref_service_->SetBoolean(kGrowserCookieEncryptionEnabled, enabled);
-  std::move(callback).Run();
-}
-
-void NewTabPageHandler::SetCookieEncryptionPromoDismissed(
-    bool dismissed,
-    SetCookieEncryptionPromoDismissedCallback callback) {
-  pref_service_->SetBoolean(kGrowserCookieEncryptionPromoDismissed, dismissed);
-  std::move(callback).Run();
-}
-
 void NewTabPageHandler::GetShowChatInput(GetShowChatInputCallback callback) {
   std::move(callback).Run(pref_service_->GetBoolean(
       brave_search_conversion::prefs::kShowNTPChatInput));

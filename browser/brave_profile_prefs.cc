@@ -459,12 +459,6 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
   // width. The setting stays where it was, so anyone who prefers the narrow one
   // turns it off.
   registry->RegisterBooleanPref(kLocationBarIsWide, true);
-  // growser: cookie encryption is opt-in on macOS only, so navigation never
-  // blocks on the login keychain (see kGrowserCookieEncryptionEnabled).
-  // Elsewhere it costs nothing and is on, as upstream has it. Growser-451
-  registry->RegisterBooleanPref(kGrowserCookieEncryptionEnabled,
-                                !BUILDFLAG(IS_MAC));
-  registry->RegisterBooleanPref(kGrowserCookieEncryptionPromoDismissed, false);
   registry->RegisterBooleanPref(kTabMuteIndicatorNotClickable, false);
 
   brave_sync::Prefs::RegisterProfilePrefs(registry);
