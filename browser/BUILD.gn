@@ -134,15 +134,12 @@ group("browser") {
 source_set("unit_tests") {
   testonly = true
 
-  sources = [ "growser_cookie_encryption_prefs_unittest.cc" ]
+  sources = []
   deps = [
     "//base",
     "//brave/components/constants",
     "//brave/components/webharvester",  # Growser-212
-    "//chrome/test:test_support",  # Growser-451
-    "//components/prefs",  # Growser-451
     "//components/sync_preferences",
-    "//content/test:test_support",  # Growser-451
     "//testing/gtest",
   ]
 

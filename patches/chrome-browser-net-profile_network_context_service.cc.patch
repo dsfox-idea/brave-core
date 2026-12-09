@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/net/profile_network_context_service.cc b/chrome/browser/net/profile_network_context_service.cc
-index 31b1f2b2b066498293da5e3e2d59acfa7710a580..b434fb72c788e363a450abb96eb68b1e9a467329 100644
+index 31b1f2b2b066498293da5e3e2d59acfa7710a580..2b2c1ffbb0e52cc80286c1783f01c7aaea76b81f 100644
 --- a/chrome/browser/net/profile_network_context_service.cc
 +++ b/chrome/browser/net/profile_network_context_service.cc
 @@ -652,7 +652,7 @@ void ProfileNetworkContextService::RegisterProfilePrefs(
@@ -19,7 +19,7 @@ index 31b1f2b2b066498293da5e3e2d59acfa7710a580..b434fb72c788e363a450abb96eb68b1e
    return network::mojom::CTPolicy::New(std::move(excluded),
                                         std::move(excluded_spkis));
  }
-@@ -1349,6 +1350,12 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
+@@ -1349,5 +1350,11 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
    g_browser_process->system_network_context_manager()
        ->ConfigureDefaultNetworkContextParams(network_context_params);
  
@@ -31,16 +31,3 @@ index 31b1f2b2b066498293da5e3e2d59acfa7710a580..b434fb72c788e363a450abb96eb68b1e
 +
    network_context_params->accept_language = ComputeAcceptLanguage();
    network_context_params->enable_referrers = enable_referrers_.GetValue();
- 
-@@ -1414,9 +1421,8 @@ void ProfileNetworkContextService::ConfigureNetworkContextParamsInternal(
-     network_context_params->file_paths->cookie_database_name =
-         base::FilePath(chrome::kCookieFilename);
- 
--    g_browser_process->system_network_context_manager()
--        ->AddCookieEncryptionManagerToNetworkContextParams(
--            network_context_params);
-+    BRAVE_ADD_COOKIE_ENCRYPTION_MANAGER_TO_NETWORK_CONTEXT_PARAMS(
-+        network_context_params);
- 
- #if BUILDFLAG(ENTERPRISE_CACHE_ENCRYPTION)
-     if (enterprise_encryption::ShouldEncryptHttpCache(profile_->GetPrefs())) {
