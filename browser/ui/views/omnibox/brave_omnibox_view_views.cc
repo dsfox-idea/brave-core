@@ -134,6 +134,8 @@ bool CanShowPageTitle(std::u16string_view title) {
     }
   }
   return true;
+}
+
 // Growser-gh97
 SkColor GetAddressTextColor(const ui::ColorProvider& colors,
                             SkColor background) {
