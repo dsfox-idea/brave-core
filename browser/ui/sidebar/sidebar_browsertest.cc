@@ -597,8 +597,7 @@ class SidebarBrowserWithSplitViewTest
 };
 
 IN_PROC_BROWSER_TEST_P(SidebarBrowserWithSplitViewTest,
-// Growser-gh77: the sidebar is always shown; there is no mouse-over reveal.
-                       DISABLED_ShowSidebarOnMouseOverTest) {
+                       ShowSidebarOnMouseOverTest) {
   auto scoped_mode = gfx::AnimationTestApi::SetRichAnimationRenderMode(
       gfx::Animation::RichAnimationRenderMode::FORCE_DISABLED);
 
@@ -812,9 +811,8 @@ class SidebarBrowserTestWithVerticalTabs : public SidebarBrowserTest {
 };
 
 IN_PROC_BROWSER_TEST_F(
-// Growser-gh77: the sidebar is always shown; there is no hot corner.
     SidebarBrowserTestWithVerticalTabs,
-    DISABLED_HotCornerExcludesVerticalTabStripOnSameSideTest) {
+    HotCornerExcludesVerticalTabStripOnSameSideTest) {
   // Rounded contents move the strip's inner edge past the width the layout
   // insets the contents by, so the hot corner has to follow the rendered edge.
   for (const bool rounded_corners : {false, true}) {
@@ -840,8 +838,7 @@ IN_PROC_BROWSER_TEST_F(
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithVerticalTabs,
-// Growser-gh77: the sidebar is always shown; there is no hot corner.
-                       DISABLED_HotCornerKeepsWindowEdgeOnOppositeSideTest) {
+                       HotCornerKeepsWindowEdgeOnOppositeSideTest) {
   SetVerticalTabOnRight(false);
   SetSidebarOnRight(true);
 
@@ -1118,8 +1115,7 @@ INSTANTIATE_TEST_SUITE_P(
     SidebarBrowserWithWebPanelTest,
     ::testing::Bool());
 
-// Growser-gh77: the sidebar is always shown; nothing hides it any more.
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_HideSidebarUITest) {
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, HideSidebarUITest) {
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* sidebar_container = GetSidebarContainerView();
 
@@ -2587,8 +2583,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelRoundedOutline) {
       << "no rounded corners: no top gap reserved for an outline";
 }
 
-// Growser-gh77: the sidebar is always shown; it is never re-shown.
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, DISABLED_SidebarItemHighlightState) {
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, SidebarItemHighlightState) {
   auto* panel_ui = SidePanelUI::From(browser());
   auto* side_panel = browser_view()->side_panel();
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
@@ -2843,7 +2838,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
 
 // Focus Mode must not reveal a sidebar the user has chosen to never show.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
-                       DISABLED_NeverShownSidebarStaysHiddenInFocusMode) {
+                       NeverShownSidebarStaysHiddenInFocusMode) {
   SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
 
   auto* sidebar_container = GetSidebarContainerView();
@@ -2923,7 +2918,6 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return views::ScrollView::GetScrollViewForContents(
         GetSidebarPinnedTabsView());
   }
-// Growser-gh77: there is no "never show" option; the sidebar is always shown.
 
   // Growser-gh77: whether the pinned block is taller than what shows of it.
   bool PinnedTabsScroll() {

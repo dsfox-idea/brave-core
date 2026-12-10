@@ -509,9 +509,7 @@ SidebarService::GetCurrentlyPresentBuiltInTypes() const {
 }
 
 SidebarService::ShowSidebarOption SidebarService::GetSidebarShowOption() const {
-  // Growser-gh77: the sidebar is always shown - pins live only in it - so a
-  // stored "on hover" or "never" (an old profile, sync, a test) is ignored.
-  return ShowSidebarOption::kShowAlways;
+  return static_cast<ShowSidebarOption>(prefs_->GetInteger(kSidebarShowOption));
 }
 
 std::optional<SidebarItem> SidebarService::GetDefaultPanelItem() const {
