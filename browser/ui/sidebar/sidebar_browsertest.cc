@@ -1298,8 +1298,8 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, IncognitoHasASidebar) {
   auto* toolbar = static_cast<BraveToolbarView*>(private_view->toolbar());
   ASSERT_TRUE(toolbar);
   ASSERT_TRUE(toolbar->side_panel_button());
-  EXPECT_FALSE(toolbar->side_panel_button()->GetVisible())
-      << "the sidebar is always shown, so its toolbar button stays hidden";
+  // Growser-gh88: the toolbar button toggles the sidebar, Incognito included.
+  EXPECT_TRUE(toolbar->side_panel_button()->GetVisible());
   EXPECT_TRUE(chrome::IsCommandEnabled(private_browser, IDC_TOGGLE_SIDEBAR));
 
   const int regular_pins = tab_model()->IndexOfFirstNonPinnedTab();
@@ -2105,6 +2105,8 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
 
   const int r = views::LayoutProvider::Get()->GetCornerRadiusMetric(
       kRoundedCornersBorderRadius);
+  const int rw = views::LayoutProvider::Get()->GetCornerRadiusMetric(
+      kRoundedCornersBorderRadiusAtWindowCorner);
 
   // Open a panel with a Brave header, so the top corners are flat and only the
   // inner bottom corner varies with sidebar visibility.
@@ -2125,13 +2127,19 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
 
   // Sidebar visible: the inner bottom corner uses the regular radius regardless
   // of alignment.
-  // Growser-gh77: the window-corner radius is never used - the sidebar is
-  // always shown - so each alignment only has the regular one.
   const gfx::RoundedCornersF visible(0, 0, r, r);
+  struct Case {
+    bool right_aligned;
+    gfx::RoundedCornersF hidden;  // inner bottom corner is the window corner.
+  };
+  const Case cases[] = {
+      {true, gfx::RoundedCornersF(0, 0, rw, r)},   // right → lower-right.
+      {false, gfx::RoundedCornersF(0, 0, r, rw)},  // left  → lower-left.
+  };
 
-  for (const bool right_aligned : {true, false}) {
-    SCOPED_TRACE(right_aligned ? "right-aligned" : "left-aligned");
-    prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, right_aligned);
+  for (const auto& c : cases) {
+    SCOPED_TRACE(c.right_aligned ? "right-aligned" : "left-aligned");
+    prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, c.right_aligned);
 
     // Sidebar visible (kShowAlways): regular radius.
     service->SetSidebarShowOption(
@@ -2140,12 +2148,19 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
         [&]() { return browser_view()->IsSidebarVisible(); }));
     expect_corners(visible);
 
-    // Growser-gh77: "never" no longer hides the sidebar, so the inner bottom
-    // corner keeps the regular radius rather than the window-corner one.
+    // Hide the sidebar UI: the callback must drive UpdateBorder() so the inner
+    // bottom corner becomes the window-corner radius.
     service->SetSidebarShowOption(
         SidebarService::ShowSidebarOption::kShowNever);
-    RunScheduledLayouts();
-    ASSERT_TRUE(browser_view()->IsSidebarVisible());
+    ASSERT_TRUE(base::test::RunUntil(
+        [&]() { return !browser_view()->IsSidebarVisible(); }));
+    expect_corners(c.hidden);
+
+    // Show the sidebar UI again: back to the regular radius.
+    service->SetSidebarShowOption(
+        SidebarService::ShowSidebarOption::kShowAlways);
+    ASSERT_TRUE(base::test::RunUntil(
+        [&]() { return browser_view()->IsSidebarVisible(); }));
     expect_corners(visible);
   }
 }
@@ -2575,14 +2590,17 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelRoundedOutline) {
            "sidebar supplies the margin";
   }
 
-  // Growser-gh77: "never" no longer hides the sidebar, so it still supplies
-  // the outer margin and the panel keeps just the outline there.
+  // Hide the sidebar: the panel's outer edge now faces the window chrome
+  // directly, so it reserves the full margin to align with the main content.
   service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil(
+      [&]() { return !GetSidebarContainerView()->IsSidebarVisible(); }));
   RunScheduledLayouts();
-  ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
-  EXPECT_EQ(kRoundedCornersContentsOutlineThickness,
+  EXPECT_EQ(kRoundedCornersContentsViewMargin +
+                kRoundedCornersContentsOutlineThickness,
             side_panel->GetInsets().right())
-      << "sidebar still visible: outer-side gap is just the outline";
+      << "sidebar hidden: outer-side gap matches main content (margin + "
+         "outline thickness)";
 
   // Disabling rounded corners drops the extra top/inner gap again.
   prefs->SetBoolean(kWebViewRoundedCorners, false);
