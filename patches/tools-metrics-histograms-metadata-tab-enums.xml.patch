@@ -1,0 +1,10 @@
+diff --git a/tools/metrics/histograms/metadata/tab/enums.xml b/tools/metrics/histograms/metadata/tab/enums.xml
+index 516cb60831bc8b7d9d4266de43a216827bba7632..73eeb8d3aa6eb3a43b195be5a34cfa344c05091c 100644
+--- a/tools/metrics/histograms/metadata/tab/enums.xml
++++ b/tools/metrics/histograms/metadata/tab/enums.xml
+@@ -413,4 +413,5 @@
+   <int value="10" label="New tab button"/>
+   <int value="11" label="Link click shortcut"/>
+   <int value="12" label="Mac menu bar"/>
++  <int value="13" label="Option-click on a tab"/>
+ </enum>

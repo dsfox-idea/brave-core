@@ -1732,6 +1732,16 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
       <message name="IDS_BRAVE_HISTORY_EMBEDDINGS_DISCLAIMER" desc="Disclaimer shown on chrome://history and in the history search IPH promo, indicating that history semantic search runs entirely on-device.">
         Your searches and page contents are processed on this device. Nothing is sent to Growser or seen by human reviewers.
       </message>
+      <if expr="is_macosx">
+        <message name="IDS_SIDEBAR_PIN_SPLIT_VIEW_HINT" desc="Hint in the pinned tab editor for opening the pin alongside the current tab by clicking while holding the Mac Option key.">
+          Option-click to open Split View
+        </message>
+      </if>
+      <if expr="not is_macosx">
+        <message name="IDS_SIDEBAR_PIN_SPLIT_VIEW_HINT" desc="Hint in the pinned tab editor for opening the pin alongside the current tab by clicking while holding the Alt key.">
+          Alt-click to open Split View
+        </message>
+      </if>
       <!--Add new items to the appropriate sections above -->
     </messages>
   </release>

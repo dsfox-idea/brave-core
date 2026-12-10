@@ -16,6 +16,7 @@
 #include "base/check.h"
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
+#include "base/functional/callback_helpers.h"
 #include "base/task/sequenced_task_runner.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/translate/brave_translate_utils.h"
@@ -68,6 +69,7 @@
 #include "chrome/browser/ui/browser_element_identifiers.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/exclusive_access/exclusive_access_manager.h"
+#include "chrome/browser/ui/exclusive_access/fullscreen_controller.h"
 #include "chrome/browser/ui/frame/window_frame_util.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/frame/browser_frame_view.h"
@@ -85,14 +87,17 @@
 #include "chrome/browser/ui/views/tabs/shared/tab_strip_flat_edge_button.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
+#include "chrome/browser/ui/views/toolbar/split_tabs_button.h"
 #include "chrome/browser/ui/web_applications/app_browser_controller.h"
 #include "chrome/common/pref_names.h"
 #include "components/javascript_dialogs/tab_modal_dialog_manager.h"
 #include "components/omnibox/browser/location_bar_model.h"
 #include "components/permissions/permission_request_manager.h"
+#include "components/split_tabs/split_tab_visual_data.h"
 #include "components/tabs/public/tab_interface.h"
 #include "components/web_modal/web_contents_modal_dialog_manager.h"
 #include "content/public/browser/page_navigator.h"
+#include "content/public/browser/visibility.h"
 #include "content/public/browser/web_contents.h"
 #include "extensions/buildflags/buildflags.h"
 #include "third_party/blink/public/common/input/web_mouse_event.h"
@@ -914,7 +919,8 @@ bool BraveBrowserView::MaybeUpdateDevtools(content::WebContents* web_contents) {
   // split tab is active when MultiContentsView shows split view now.
   // But, it could not when web panel is active and split view is opened
   // together. Early return to avoid crash from that.
-  if (sidebar::IsWebPanelTab(browser_, web_contents) && IsInSplitView()) {
+  if ((pin_split_tabs_ || sidebar::IsWebPanelTab(browser_, web_contents)) &&
+      IsInSplitView()) {
     return DevtoolsUIController::From(browser_)->UpdateDevtools(web_contents,
                                                                 false);
   }
@@ -929,6 +935,18 @@ bool BraveBrowserView::MaybeUpdateDevtools(content::WebContents* web_contents) {
 
 bool BraveBrowserView::MaybeUpdateSplitView(
     content::WebContents* web_contents) {
+  if (pin_split_tabs_) {
+    auto* active = browser()->GetActiveTabInterface();
+    auto* exclusive_access = ExclusiveAccessManager::From(browser());
+    if (active && !active->IsSplit() &&
+        (!exclusive_access ||
+         !exclusive_access->fullscreen_controller()->IsTabFullscreen())) {
+      return false;
+    }
+    // A pin split is a temporary window layout. Entering tab fullscreen
+    // separates the panes while keeping both tabs in their original places.
+    HideSplitView();
+  }
   // Don't need to update split view state if |web_contents| is web panel.
   // In BrowserView::MaybeUpdateSplitView(), there is assumption that
   // split tab is active when MultiContentsView shows split view now.
@@ -968,15 +986,273 @@ void BraveBrowserView::OnWidgetWindowModalVisibilityChanged(
 }
 
 void BraveBrowserView::ShowSplitView(bool focus_active_view) {
+  if (pin_split_tabs_) {
+    HideSplitView();
+  }
   BrowserView::ShowSplitView(focus_active_view);
 
   UpdateRoundedCornersUI();
 }
 
+void BraveBrowserView::OnSplitTabChanged(const SplitTabChange& change) {
+  if (pin_split_tabs_ && std::ranges::any_of(*pin_split_tabs_, [](auto handle) {
+        auto* tab = handle.Get();
+        return !tab || tab->IsSplit();
+      })) {
+    HideSplitView();
+  }
+  BrowserView::OnSplitTabChanged(change);
+}
+
 void BraveBrowserView::HideSplitView() {
+  base::WeakPtr<content::WebContents> inactive;
+  const bool was_pin_split = pin_split_tabs_.has_value();
+  if (was_pin_split) {
+    if (auto* contents =
+            multi_contents_view_->GetInactiveContentsView()->web_contents()) {
+      inactive = contents->GetWeakPtr();
+    }
+    pin_split_tabs_.reset();
+    pin_split_subscriptions_.clear();
+  }
   BrowserView::HideSplitView();
+  if (inactive && inactive.get() != GetActiveWebContents()) {
+    inactive->UpdateWebContentsVisibility(content::Visibility::HIDDEN);
+  }
+  if (was_pin_split) {
+    UpdatePinSplitToolbarButton();
+  }
 
   UpdateRoundedCornersUI();
+}
+
+bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
+  auto* model = browser()->GetTabStripModel();
+  auto* active = model->GetActiveTab();
+  if (!active || active == &target || model->closing_all()) {
+    return false;
+  }
+  if (pin_split_tabs_ &&
+      std::ranges::find(*pin_split_tabs_, target.GetHandle()) !=
+          pin_split_tabs_->end()) {
+    HideSplitView();
+    return true;
+  }
+  if (!active->IsPinned() && !target.IsPinned()) {
+    // The native split will replace the pin split once it is created.
+    return false;
+  }
+
+  auto can_host = [this](tabs::TabInterface* tab) {
+    if (!tab || tab->IsSplit() ||
+        tab->GetBrowserWindowInterface() != browser()) {
+      return false;
+    }
+    auto* contents = tab->GetContents();
+    return brave_tabs::ResolveSharedPinnedTab(contents) == contents &&
+           !sidebar::IsWebPanelTab(browser(), contents);
+  };
+  if (browser()->GetType() != BrowserWindowInterface::TYPE_NORMAL ||
+      (IsInSplitView() && !pin_split_tabs_) || !can_host(active) ||
+      !can_host(&target) ||
+      multi_contents_view_->GetActiveContentsView()->web_contents() !=
+          active->GetContents()) {
+    return true;
+  }
+
+  const auto active_handle = active->GetHandle();
+  const auto target_handle = target.GetHandle();
+  const auto weak_view = weak_ptr_.GetWeakPtr();
+  if (pin_split_tabs_) {
+    HideSplitView();
+  }
+  if (!weak_view) {
+    return true;
+  }
+  if (auto* tab = target_handle.Get(); can_host(tab)) {
+    sidebar::ReopenDiscardedSidebarPin(tab);
+  }
+  if (!weak_view) {
+    return true;
+  }
+  if (auto* tab = target_handle.Get(); can_host(tab)) {
+    tab->LoadIfNeeded();
+  }
+  if (!weak_view) {
+    return true;
+  }
+
+  active = active_handle.Get();
+  auto* clicked = target_handle.Get();
+  if (IsInSplitView() || active != model->GetActiveTab() || !can_host(active) ||
+      !can_host(clicked) || (!active->IsPinned() && !clicked->IsPinned())) {
+    return true;
+  }
+  auto* active_contents = active->GetContents();
+  auto* target_contents = clicked->GetContents();
+  if (multi_contents_view_->GetActiveContentsView()->web_contents() !=
+      active_contents) {
+    return true;
+  }
+  const bool target_is_left =
+      model->GetIndexOfTab(clicked) < model->GetIndexOfTab(active);
+  const bool restore_focus =
+      multi_contents_view_->GetActiveContentsView()->HasFocus();
+  // MultiContentsView::CloseSplitView leaves the active page in pane 0.
+  if (target_is_left) {
+    // The active page has one native view. Detach it from the first pane
+    // before putting it on the right.
+    multi_contents_view_->SetWebContentsAtIndex(nullptr, 0);
+    multi_contents_view_->SetWebContentsAtIndex(target_contents, 0);
+    multi_contents_view_->SetWebContentsAtIndex(active_contents, 1);
+  } else {
+    multi_contents_view_->SetWebContentsAtIndex(target_contents, 1);
+  }
+  multi_contents_view_->SetActiveIndex(target_is_left ? 1 : 0);
+  multi_contents_view_->UpdateSplitVisualData(
+      split_tabs::SplitTabVisualData(split_tabs::SplitTabLayout::kSideBySide));
+
+  pin_split_tabs_ = std::array{active_handle, target_handle};
+  auto close = base::BindRepeating(&BraveBrowserView::HideSplitView,
+                                   base::Unretained(this));
+  for (auto* tab : {active, clicked}) {
+    pin_split_subscriptions_.push_back(tab->RegisterWillDetach(
+        base::IgnoreArgs<tabs::TabInterface*, tabs::TabInterface::DetachReason>(
+            close)));
+    pin_split_subscriptions_.push_back(tab->RegisterWillDiscardContents(
+        base::IgnoreArgs<tabs::TabInterface*, content::WebContents*,
+                         content::WebContents*>(close)));
+    pin_split_subscriptions_.push_back(tab->RegisterPinnedStateChanged(
+        base::IgnoreArgs<tabs::TabInterface*, bool>(close)));
+  }
+
+  ShowPinSplitContents();
+  UpdatePinSplitToolbarButton();
+  if (restore_focus) {
+    multi_contents_view_->GetActiveContentsView()->RequestFocus();
+  }
+  UpdateTabModalDialogHost();
+  UpdateRoundedCornersUI();
+  return true;
+}
+
+void BraveBrowserView::ShowPinSplitContents() {
+  if (GetWidget()->IsVisible()) {
+    if (auto* contents =
+            multi_contents_view_->GetInactiveContentsView()->web_contents()) {
+      contents->UpdateWebContentsVisibility(content::Visibility::VISIBLE);
+    }
+  }
+}
+
+bool BraveBrowserView::ActivatePinSplitContents(
+    content::WebContents* contents) {
+  if (!pin_split_tabs_) {
+    return false;
+  }
+  auto* model = browser()->GetTabStripModel();
+  const int index = model->GetIndexOfWebContents(contents);
+  if (model->ContainsIndex(index) && index != model->active_index() &&
+      multi_contents_view_->GetInactiveContentsView()->web_contents() ==
+          contents) {
+    model->ActivateTabAt(index);
+  }
+  return true;
+}
+
+bool BraveBrowserView::ResizePinSplit(double ratio) {
+  if (!pin_split_tabs_) {
+    return false;
+  }
+  if (ratio > 0.0 && ratio < 1.0) {
+    multi_contents_view_->UpdateSplitVisualData(split_tabs::SplitTabVisualData(
+        split_tabs::SplitTabLayout::kSideBySide, ratio));
+  }
+  return true;
+}
+
+bool BraveBrowserView::ReversePinSplit() {
+  if (!pin_split_tabs_) {
+    return false;
+  }
+  multi_contents_view_->SwapContentsInSplitView();
+  // Swapping updates the active index. Refresh the pane border and overlays.
+  multi_contents_view_->SetActiveIndex(multi_contents_view_->GetActiveIndex());
+  multi_contents_view_->InvalidateLayout();
+  UpdatePinSplitToolbarButton();
+  return true;
+}
+
+std::optional<int> BraveBrowserView::GetPinSplitActiveIndex() const {
+  return pin_split_tabs_ ? std::optional(multi_contents_view_->GetActiveIndex())
+                         : std::nullopt;
+}
+
+tabs::TabInterface* BraveBrowserView::GetPinSplitPartner(
+    tabs::TabInterface* tab) const {
+  if (!pin_split_tabs_) {
+    return nullptr;
+  }
+  const auto& [first, second] = *pin_split_tabs_;
+  if (first == tab->GetHandle()) {
+    return second.Get();
+  }
+  return second == tab->GetHandle() ? first.Get() : nullptr;
+}
+
+void BraveBrowserView::ClosePinSplit() {
+  if (pin_split_tabs_) {
+    HideSplitView();
+  }
+}
+
+namespace brave {
+
+std::optional<int> GetPinSplitActiveIndex(BrowserWindowInterface* browser) {
+  auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
+  return view ? view->GetPinSplitActiveIndex() : std::nullopt;
+}
+
+void SwapPinSplitViews(BrowserWindowInterface* browser) {
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser)) {
+    view->ReversePinSplit();
+  }
+}
+
+void SeparatePinSplitViews(BrowserWindowInterface* browser) {
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser)) {
+    view->ClosePinSplit();
+  }
+}
+
+}  // namespace brave
+
+namespace sidebar {
+
+tabs::TabInterface* GetPinSplitPartner(BrowserWindowInterface* browser,
+                                      tabs::TabInterface* tab) {
+  auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
+  return view ? view->GetPinSplitPartner(tab) : nullptr;
+}
+
+void SeparatePinSplitForTab(BrowserWindowInterface* browser,
+                            tabs::TabInterface* tab) {
+  if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(browser);
+      view && view->GetPinSplitPartner(tab)) {
+    view->ClosePinSplit();
+  }
+}
+
+}  // namespace sidebar
+
+void BraveBrowserView::UpdatePinSplitToolbarButton() {
+  if (auto* toolbar_view = toolbar()) {
+    auto* button = views::AsViewClass<SplitTabsToolbarButton>(
+        toolbar_view->GetViewByElementId(kToolbarSplitTabsToolbarButtonElementId));
+    if (button) {
+      button->UpdateButtonVisibility();
+    }
+  }
 }
 
 void BraveBrowserView::ReparentTopContainerForEndOfImmersive() {
@@ -1124,10 +1400,24 @@ void BraveBrowserView::OnActiveTabChanged(content::WebContents* old_contents,
                                           content::WebContents* new_contents,
                                           int index,
                                           int reason) {
-  bool tab_change_in_split_view =
+  const bool tab_change_in_split_view =
       IsTabChangeInSplitView(old_contents, new_contents);
 
+  if (pin_split_tabs_) {
+    if (tab_change_in_split_view) {
+      // The base handler must see the incoming page as mounted in the active
+      // pane so it doesn't look for a native split collection.
+      multi_contents_view_->SetActiveIndex(
+          1 - multi_contents_view_->GetActiveIndex());
+    } else {
+      HideSplitView();
+    }
+  }
   BrowserView::OnActiveTabChanged(old_contents, new_contents, index, reason);
+  if (pin_split_tabs_) {
+    ShowPinSplitContents();
+    UpdatePinSplitToolbarButton();
+  }
 
   ObserveBookmarkTabHelper(new_contents);
   active_tab_will_discard_contents_subscription_ = {};

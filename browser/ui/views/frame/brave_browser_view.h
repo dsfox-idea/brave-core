@@ -6,6 +6,7 @@
 #ifndef BRAVE_BROWSER_UI_VIEWS_FRAME_BRAVE_BROWSER_VIEW_H_
 #define BRAVE_BROWSER_UI_VIEWS_FRAME_BRAVE_BROWSER_VIEW_H_
 
+#include <array>
 #include <map>
 #include <memory>
 #include <optional>
@@ -103,6 +104,16 @@ class BraveBrowserView : public BrowserView,
   // overrides.
   static BraveBrowserView* GetBrowserViewForBrowser(
       const BrowserWindowInterface* browser);
+
+  // Pairs with a pinned tab share the split panes without joining a Chromium
+  // split collection, which would move the tabs together or change pin state.
+  bool MaybeOpenPinSplitForTab(tabs::TabInterface& target);
+  bool ActivatePinSplitContents(content::WebContents* contents);
+  bool ResizePinSplit(double ratio);
+  bool ReversePinSplit();
+  std::optional<int> GetPinSplitActiveIndex() const;
+  tabs::TabInterface* GetPinSplitPartner(tabs::TabInterface* tab) const;
+  void ClosePinSplit();
 
   // We use rounded corners even rounded corners setting is disabled.
   // Call this when we want to know
@@ -282,6 +293,7 @@ class BraveBrowserView : public BrowserView,
       TabStripModel* tab_strip_model,
       const TabStripModelChange& change,
       const TabStripSelectionChange& selection) override;
+  void OnSplitTabChanged(const SplitTabChange& change) override;
   views::CloseRequestResult OnWindowCloseRequested() override;
   void ConfirmBrowserCloseWithPendingDownloads(
       int download_count,
@@ -321,6 +333,8 @@ class BraveBrowserView : public BrowserView,
                                       content::WebContents* new_contents);
   void OnActiveTabWillDetach(tabs::TabInterface* tab,
                              tabs::TabInterface::DetachReason reason);
+  void ShowPinSplitContents();
+  void UpdatePinSplitToolbarButton();
 
   // FindBarHost is anchored to |find_bar_host_view_|; it must remain the last
   // child of BrowserView for correct z-order. Call when a child is added after
@@ -380,6 +394,8 @@ class BraveBrowserView : public BrowserView,
       bookmark_tab_helper_observation_{this};
   base::CallbackListSubscription active_tab_will_discard_contents_subscription_;
   base::CallbackListSubscription active_tab_will_detach_subscription_;
+  std::optional<std::array<tabs::TabHandle, 2>> pin_split_tabs_;
+  std::vector<base::CallbackListSubscription> pin_split_subscriptions_;
 
   base::WeakPtrFactory<BraveBrowserView> weak_ptr_{this};
 };

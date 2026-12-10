@@ -9,26 +9,50 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include "base/containers/span.h"
+#include "base/functional/bind.h"
 #include "brave/browser/ui/brave_browser_window.h"
+#include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tree_tab_strip_collection_delegate.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/tree_tab_model.h"
 #include "brave/components/tabs/public/brave_tab_strip_collection.h"
 #include "brave/components/tabs/public/tree_tab_node.h"
 #include "brave/components/tabs/public/tree_tab_node_tab_collection.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/tabs/features.h"
+#include "chrome/browser/ui/tabs/split_tab_metrics.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_service.h"
+#include "components/split_tabs/split_tab_visual_data.h"
 #include "components/tabs/public/tab_strip_collection.h"
 #include "components/tabs/public/unpinned_tab_collection.h"
 #include "content/public/browser/web_contents.h"
 #include "ui/base/models/list_selection_model.h"
+
+namespace {
+
+bool CanSplitTabInWindow(BrowserWindowInterface* browser,
+                         tabs::TabInterface* tab) {
+  if (!tab || tab->IsSplit() || tab->GetBrowserWindowInterface() != browser) {
+    return false;
+  }
+
+  auto* contents = tab->GetContents();
+  // A shared pin can be a placeholder for a page owned by another window.
+  // Native splits need both WebContents to belong to this window.
+  return brave_tabs::ResolveSharedPinnedTab(contents) == contents &&
+         !sidebar::IsWebPanelTab(browser, contents);
+}
+
+}  // namespace
 
 BraveTabStripModel::BraveTabStripModel(
     TabStripModelDelegate* delegate,
@@ -123,6 +147,76 @@ bool BraveTabStripModel::IsOnlyActiveTabAndTreeDescendantsSelected() {
 
   expected_indices.insert(active_index());
   return selected_indices == expected_indices;
+}
+
+void BraveTabStripModel::SplitWithActiveTab(int target_index) {
+  if (!delegate()->IsNormalWindow() || closing_all() ||
+      !ContainsIndex(target_index) || target_index == active_index()) {
+    return;
+  }
+
+  auto* browser = delegate()->GetBrowserWindowInterface();
+  auto* active = GetActiveTab();
+  auto* clicked = GetTabAtIndex(target_index);
+  if (!browser || !CanSplitTabInWindow(browser, active) ||
+      !CanSplitTabInWindow(browser, clicked) || active->IsPinned() ||
+      clicked->IsPinned()) {
+    return;
+  }
+
+  std::vector<tab_groups::TabGroupId> groups_to_delete;
+  if (active->GetGroup() != clicked->GetGroup()) {
+    groups_to_delete = GetGroupsDestroyedFromRemovingTabs({clicked});
+  }
+
+  // A saved group deletion confirmation can outlive either tab or the window.
+  auto create_split = base::BindOnce(
+      [](base::WeakPtr<BrowserWindowInterface> browser,
+         tabs::TabHandle active_handle, tabs::TabHandle clicked_handle,
+         const std::vector<tab_groups::TabGroupId>& approved_groups) {
+        if (!browser) {
+          return;
+        }
+        auto* model =
+            static_cast<BraveTabStripModel*>(browser->GetTabStripModel());
+        auto* active = active_handle.Get();
+        auto* clicked = clicked_handle.Get();
+        if (model->closing_all() || model->GetActiveTab() != active ||
+            !CanSplitTabInWindow(browser.get(), active) ||
+            !CanSplitTabInWindow(browser.get(), clicked) || active->IsPinned() ||
+            clicked->IsPinned()) {
+          return;
+        }
+
+        if (active->GetGroup() != clicked->GetGroup()) {
+          auto groups_to_close =
+              model->GetGroupsDestroyedFromRemovingTabs({clicked});
+          // A tab can move into a different group while confirmation is open.
+          if (!std::ranges::all_of(groups_to_close, [&](const auto& group) {
+                return std::ranges::find(approved_groups, group) !=
+                       approved_groups.end();
+              })) {
+            return;
+          }
+          model->MarkTabGroupsForClosing(std::move(groups_to_close));
+        }
+        clicked->LoadIfNeeded();
+        // AddToNewSplit uses the active tab as its pivot and sorts the pair by
+        // model index for pane order.
+        model->AddToNewSplit({model->GetIndexOfTab(clicked)},
+                             split_tabs::SplitTabVisualData(
+                                 split_tabs::SplitTabLayout::kSideBySide),
+                             split_tabs::SplitTabCreatedSource::kOptionClick);
+      },
+      browser->GetWeakPtr(), active->GetHandle(), clicked->GetHandle(),
+      groups_to_delete);
+
+  if (!groups_to_delete.empty()) {
+    delegate()->OnRemovingAllTabsFromGroups(groups_to_delete,
+                                            std::move(create_split));
+    return;
+  }
+  std::move(create_split).Run();
 }
 
 void BraveTabStripModel::CycleToNextMRUTab(TabStripUserGestureDetails detail) {

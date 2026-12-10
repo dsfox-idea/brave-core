@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/ui/views/toolbar/split_tabs_button.h b/chrome/browser/ui/views/toolbar/split_tabs_button.h
+index 18fa2791493f4eb35f5aa07faea108227b58762f..a7cfa72afb8eae1628896ebc3cf47cf11da45a83 100644
+--- a/chrome/browser/ui/views/toolbar/split_tabs_button.h
++++ b/chrome/browser/ui/views/toolbar/split_tabs_button.h
+@@ -53,6 +53,6 @@
+  private:
+   bool IsActiveTabInSplit();
+-  void ButtonPressed(const ui::Event& event);
+-  void UpdateButtonVisibility();
++  virtual void ButtonPressed(const ui::Event& event);
++  virtual void UpdateButtonVisibility();
+   void UpdateButtonIcon();
+   void UpdateStatusIndicator(bool show_status_indicator);

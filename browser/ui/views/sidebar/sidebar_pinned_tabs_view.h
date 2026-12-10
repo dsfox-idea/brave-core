@@ -40,6 +40,10 @@ class GURL;
 class SidebarButtonView;
 class Tab;
 
+namespace ui {
+class Event;
+}
+
 namespace favicon_base {
 struct FaviconImageResult;
 }
@@ -161,7 +165,7 @@ class SidebarPinnedTabsView : public views::View,
   void ApplyFallbackFavicon(const std::string& domain, const gfx::Image& image);
   void ShowNewPinBubble();
   std::u16string GetShortcutText(size_t entry_index) const;
-  void OnEntryPressed(size_t entry_index);
+  void OnEntryPressed(size_t entry_index, const ui::Event& event);
 
   // Tells the tab strip how many leading pinned tabs it must not draw.
   // Growser-195: how many entries fit right now, in one place - Layout and

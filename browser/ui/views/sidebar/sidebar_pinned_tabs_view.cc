@@ -22,6 +22,7 @@
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
+#include "brave/browser/ui/views/tabs/brave_tab.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
@@ -635,10 +636,16 @@ std::u16string SidebarPinnedTabsView::GetShortcutText(
              : std::u16string();
 }
 
-void SidebarPinnedTabsView::OnEntryPressed(size_t entry_index) {
+void SidebarPinnedTabsView::OnEntryPressed(size_t entry_index,
+                                           const ui::Event& event) {
   auto* model = browser_->GetTabStripModel();
   const int index = static_cast<int>(entry_index);
   if (index >= model->IndexOfFirstNonPinnedTab()) {
+    return;
+  }
+
+  if (BraveTab::IsSplitViewClick(event) &&
+      BraveTab::SplitWithActiveTabOnClick(*model->GetTabAtIndex(index))) {
     return;
   }
 
