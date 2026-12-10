@@ -7,6 +7,9 @@
 /* A button title shown on the menu that presents the Brave Leo AI feature. */
 "ActionTitles.leoAIChat" = "ИИ Чат";
 
+/* A button title shown on the menu that when tapped plays the video on the current page in Picture in Picture mode */
+"ActionTitles.pictureInPicture" = "Картинка в картинке";
+
 /* A button title shown on the menu that presents the Brave Playlist feature */
 "ActionTitles.playlist" = "Growser Плейлист";
 
@@ -63,6 +66,3 @@
 
 /* A title on a button that lets the user switch the active VPN's selected region. */
 "BrowserMenu.vpnButtonTitle" = "Growser VPN";
-
-/* growser#302: translations for keys this file is read for (scripts/ios-translations.py). */
-"ActionTitles.pictureInPicture" = "Картинка в картинке";
