@@ -11,7 +11,7 @@
 #include "brave/browser/ui/darker_theme/features.h"
 #include "brave/ui/color/nala/nala_color_id.h"
 #include "build/build_config.h"  // Growser-gh96
-#include "brave/ui/color/profile_color_presets.h"
+#include "brave/ui/color/profile_color_presets.h"  // Growser-gh101
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_mixers.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -40,6 +40,7 @@ class BraveColorMixersTest : public testing::Test {
 
   void SetDarkMode() {  // Growser-gh96
     color_provider_key_.color_mode = ui::ColorProviderKey::ColorMode::kDark;
+  // Growser-gh101
   }
 
   void SetNeutralScheme() {
@@ -129,6 +130,7 @@ TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),
             color_provider().GetColor(kColorSidebarButtonIconHighlighted));
 
+// Growser-gh101
 TEST_F(BraveColorMixersTest, BlackProfileColorUsesNeutralDarkSurfaces) {
   SetDarkMode();
   SetNeutralScheme();

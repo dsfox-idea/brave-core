@@ -5,7 +5,7 @@
 
 #include "brave/browser/ui/color/brave_color_mixer.h"
 
-#include "base/no_destructor.h"
+#include "base/no_destructor.h"  // Growser-gh101
 #include "base/numerics/safe_conversions.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/color_palette.h"
@@ -16,7 +16,7 @@
 #include "brave/ui/color/brave_ref_color_mixer.h"
 #include "brave/ui/color/nala/nala_color_id.h"
 #include "build/build_config.h"  // Growser-gh96
-#include "brave/ui/color/profile_color_presets.h"
+#include "brave/ui/color/profile_color_presets.h"  // Growser-gh101
 #include "chrome/browser/themes/theme_properties.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_provider_utils.h"
@@ -30,7 +30,7 @@
 #include "ui/color/color_provider_key.h"
 #include "ui/color/color_provider_manager.h"
 #include "ui/color/color_recipe.h"
-#include "ui/color/dynamic_color/palette_factory.h"
+#include "ui/color/dynamic_color/palette_factory.h"  // Growser-gh101
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/color_utils.h"
 #include "ui/native_theme/native_theme.h"
@@ -53,6 +53,7 @@ namespace {
 constexpr float kOmniboxOpacityHovered = 0.10f;
 constexpr float kOmniboxOpacitySelected = 0.16f;
 
+// Growser-gh101
 bool UsesBlackProfilePalette(const ui::ColorProviderKey& key) {
   using ColorMode = ui::ColorProviderKey::ColorMode;
   using Scheme = ui::ColorProviderKey::SchemeVariant;
@@ -835,6 +836,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
   mixer[kColorOmniboxSecurityChipDangerousBackground] = {SK_ColorTRANSPARENT};
   mixer[kColorOmniboxSecurityChipText] = {kColorOmniboxSecurityChipDangerous};
 
+  // Growser-gh101
   if (UsesBlackProfilePalette(key)) {
     // Use the same Black surfaces for the default dark theme and the swatch,
     // while leaving the profile's other color roles to the usual mixers.
@@ -927,6 +929,7 @@ void AddBravifiedTabStripColorMixer(ui::ColorProvider* provider,
   mixer[kColorTabBackgroundActiveFrameActive] = {kColorToolbar};
   mixer[kColorTabBackgroundActiveFrameInactive] = {
       kColorTabBackgroundActiveFrameActive};
+  // Growser-gh101
   if (UsesBlackProfilePalette(key)) {
     mixer[kColorTabBackgroundInactiveFrameActive] = {ui::kColorFrameActive};
     mixer[kColorTabBackgroundInactiveFrameInactive] = {ui::kColorFrameInactive};

@@ -1,12 +1,12 @@
 diff --git a/tools/metrics/histograms/metadata/chrome/enums.xml b/tools/metrics/histograms/metadata/chrome/enums.xml
-index 1d30ea2574563213dc1ab9a66876d090bd9b42f4..00fadcb01f0a866aedaaa4a794d8b6c0e71b8d35 100644
+index 1d30ea2574563213dc1ab9a66876d090bd9b42f4..42f1c0bfc6073790b86169fe0f9183b6be5cf905 100644
 --- a/tools/metrics/histograms/metadata/chrome/enums.xml
 +++ b/tools/metrics/histograms/metadata/chrome/enums.xml
 @@ -109,6 +109,7 @@ chromium-metrics-reviews@google.com.
    <int value="12" label="Pink"/>
    <int value="13" label="Fuchsia"/>
    <int value="14" label="Violet"/>
-+  <int value="15" label="Black"/>
++  <int value="15" label="Black"/>  <!-- Growser-gh101 -->
  </enum>
  
  <enum name="ExtensionPointEnableState">

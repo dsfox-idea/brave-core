@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h b/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
-index a35723a40c9b740b5022ba7e65891fabf961042f..670452c83623860bb13e3cc65343c8e24f59392f 100644
+index a35723a40c9b740b5022ba7e65891fabf961042f..7d43de5914d62f3b2c95c7cb0adb6614f3b4399c 100644
 --- a/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
 +++ b/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
 @@ -47,7 +47,7 @@ struct DynamicColorInfo {
@@ -7,7 +7,7 @@ index a35723a40c9b740b5022ba7e65891fabf961042f..670452c83623860bb13e3cc65343c8e2
  };
  
 -extern const std::array<DynamicColorInfo, 13> kDynamicCustomizeChromeColors;
-+extern const std::array<DynamicColorInfo, 14> kDynamicCustomizeChromeColors;
++extern const std::array<DynamicColorInfo, 14> kDynamicCustomizeChromeColors;  // Growser-gh101
  
  SkColor HueToSkColor(float hue);
  

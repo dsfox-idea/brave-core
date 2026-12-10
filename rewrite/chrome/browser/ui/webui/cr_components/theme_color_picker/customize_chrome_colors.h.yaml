@@ -7,4 +7,4 @@ substitutions:
   - description: Reserve a swatch for the Black profile preset.
     regex:
       pattern: 'std::array<DynamicColorInfo, 13> kDynamicCustomizeChromeColors;'
-      replace: 'std::array<DynamicColorInfo, 14> kDynamicCustomizeChromeColors;'
+      replace: 'std::array<DynamicColorInfo, 14> kDynamicCustomizeChromeColors;  // Growser-gh101'

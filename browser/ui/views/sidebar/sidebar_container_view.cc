@@ -13,7 +13,7 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/functional/bind.h"
-#include "base/i18n/rtl.h"
+#include "base/i18n/rtl.h"  // Growser-gh101
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
@@ -51,9 +51,9 @@
 #include "ui/events/event_observer.h"
 #include "ui/events/types/event_type.h"
 #include "ui/gfx/geometry/point.h"
-#include "ui/views/background.h"
+#include "ui/views/background.h"  // Growser-gh101
 #include "ui/views/border.h"
-#include "ui/views/controls/separator.h"
+#include "ui/views/controls/separator.h"  // Growser-gh101
 #include "ui/views/controls/webview/webview.h"
 #include "ui/views/event_monitor.h"
 #include "ui/views/view_class_properties.h"
@@ -140,7 +140,7 @@ void SidebarContainerView::SetSidebarOnLeft(bool sidebar_on_left) {
   }
 
   sidebar_on_left_ = sidebar_on_left;
-  InvalidateLayout();
+  InvalidateLayout();  // Growser-gh101
 }
 
 bool SidebarContainerView::IsSidebarVisible() const {
@@ -260,6 +260,7 @@ void SidebarContainerView::AddChildViews() {
   // later.
   sidebar_control_view_->SetVisible(false);
 
+  // Growser-gh101
   content_separator_ = AddChildView(std::make_unique<views::View>());
   content_separator_->SetBackground(views::CreateLayerBasedSolidBackground(
       kColorToolbarContentAreaSeparator));

@@ -8,4 +8,4 @@ substitutions:
     regex:
       re_pattern: '(<enum name="DynamicChromeColorsInfo">.*?<int value="14" label="Violet"/>\n)'
       re_flags: [DOTALL]
-      replace: '\1  <int value="15" label="Black"/>\n'
+      replace: '\1  <int value="15" label="Black"/>  <!-- Growser-gh101 -->\n'

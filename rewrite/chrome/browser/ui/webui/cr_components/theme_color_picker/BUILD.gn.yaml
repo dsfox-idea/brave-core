@@ -7,4 +7,4 @@ substitutions:
   - description: Make the shared profile color preset available to the picker.
     regex:
       re_pattern: '(source_set\("customize_chrome_colors_impl"\) \{[\s\S]*?  deps = \[\n)'
-      replace: '\1    "//brave/ui/color:profile_color_presets",\n'
+      replace: '\1    "//brave/ui/color:profile_color_presets",  # Growser-gh101\n'

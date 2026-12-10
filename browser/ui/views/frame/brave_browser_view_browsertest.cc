@@ -377,6 +377,7 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest,
   EXPECT_FALSE(HasBraveConfirmInfoBarView(infobar_container()));
 }
 
+// Growser-gh101
 IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest, SidebarContentDivider) {
   auto disable_rich_animation =
       gfx::AnimationTestApi::SetRichAnimationRenderMode(

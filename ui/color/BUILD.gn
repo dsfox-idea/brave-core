@@ -37,6 +37,7 @@ source_set("brave_color_mixers") {
   ]
 }
 
+# Growser-gh101
 source_set("profile_color_presets") {
   public = [ "profile_color_presets.h" ]
   public_deps = [ "//skia" ]

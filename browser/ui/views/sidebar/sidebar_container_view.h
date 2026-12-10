@@ -66,6 +66,7 @@ class SidebarContainerView : public sidebar::Sidebar,
 
   bool IsSidebarVisible() const;
 
+  // Growser-gh101
   views::View* content_separator_for_testing() const {
     return content_separator_;
   }
@@ -85,7 +86,7 @@ class SidebarContainerView : public sidebar::Sidebar,
 
   // views::View overrides:
   void ChildVisibilityChanged(views::View* child) override;
-  void Layout(PassKey) override;
+  void Layout(PassKey) override;  // Growser-gh101
   gfx::Size CalculatePreferredSize(
       const views::SizeBounds& available_size) const override;
   void OnMouseEntered(const ui::MouseEvent& event) override;
@@ -137,7 +138,7 @@ class SidebarContainerView : public sidebar::Sidebar,
 
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   raw_ptr<SidebarControlView> sidebar_control_view_ = nullptr;
-  raw_ptr<views::View> content_separator_ = nullptr;
+  raw_ptr<views::View> content_separator_ = nullptr;  // Growser-gh101
   bool sidebar_on_left_ = true;
   base::OneShotTimer sidebar_hide_timer_;
   sidebar::SidebarService::ShowSidebarOption show_sidebar_option_ =
