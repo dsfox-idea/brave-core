@@ -60,8 +60,7 @@
     E_CPONLY(kColorSidebarArrowDisabled)                      \
     E_CPONLY(kColorSidebarArrowNormal)                        \
     E_CPONLY(kColorSidebarButtonBase)                         \
-    // Growser-gh96
-    E_CPONLY(kColorSidebarButtonIcon)                         \
+    E_CPONLY(kColorSidebarButtonIcon) /* Growser-gh96 */      \
     E_CPONLY(kColorSidebarButtonIconHovered)                  \
     E_CPONLY(kColorSidebarButtonIconHighlighted)              \
     E_CPONLY(kColorSidebarButtonIconDisabled)                 \
@@ -152,8 +151,7 @@
     E_CPONLY(kColorBravePlaylistTextInteractive)
 
 #define BRAVE_OMNIBOX_COLOR_IDS \
-    // Growser-gh96
-    E_CPONLY(kColorBraveOmniboxActionIconHighlighted) \
+    E_CPONLY(kColorBraveOmniboxActionIconHighlighted) /* Growser-gh96 */ \
     E_CPONLY(kColorBraveOmniboxAddressText) \
     E_CPONLY(kColorBraveOmniboxResultViewSeparator)
 
