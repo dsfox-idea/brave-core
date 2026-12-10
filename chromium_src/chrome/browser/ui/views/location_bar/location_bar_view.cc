@@ -14,7 +14,7 @@
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "brave/browser/ui/omnibox/brave_omnibox_client_impl.h"
-#include "brave/browser/ui/toolbars_small_icons.h"
+#include "brave/browser/ui/toolbars_small_icons.h"  // Growser-gh88
 #include "brave/browser/ui/views/omnibox/brave_omnibox_popup_view_views.h"
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 // Growser-gh80
@@ -70,7 +70,7 @@ BEGIN_METADATA(OmniboxClearButton)
 END_METADATA
 
 
-// Growser: Keep legacy content-setting buttons as wide as before while their
+// Growser-gh88: Keep legacy content-setting buttons as wide as before while their
 // desktop glyphs use the 16-DIP omnibox size.
 class BraveContentSettingImageView : public ContentSettingImageView {
   METADATA_HEADER(BraveContentSettingImageView, ContentSettingImageView)

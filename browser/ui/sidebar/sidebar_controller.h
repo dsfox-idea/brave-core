@@ -83,11 +83,11 @@ class SidebarController : public SidebarService::Observer,
   // Toggles a session-only "pin" that forces the sidebar control view
   // visible regardless of the current show option. Pinned state is cleared
   // when the show option changes (via OnShowSidebarOptionChanged) and when
-  // the browser window closes. It is not persisted.
+  // the browser window closes. It is not persisted.  // Growser-gh88
   void ToggleSidebarPinning();
   bool sidebar_pinned() const { return sidebar_pinned_; }
 
-  // Growser: reveal the mouseover sidebar without pinning it.
+  // Growser-gh88: reveal the mouseover sidebar without pinning it.
   void ShowSidebarTemporarily();
 
   void SetSidePanelUIForTesting(SidePanelUI* side_panel_ui) {

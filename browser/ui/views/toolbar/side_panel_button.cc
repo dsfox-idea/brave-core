@@ -12,11 +12,12 @@
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
-#include "chrome/browser/ui/layout_constants.h"
+#include "chrome/browser/ui/layout_constants.h"  // Growser-gh88
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+// Growser-gh88
 #include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/menus/simple_menu_model.h"
@@ -78,6 +79,7 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
   UpdateToolbarButtonIcon();
   UpdateButtonVisibility();
+  // Growser-gh88
   UpdateButtonLabel();
   SetFocusBehavior(FocusBehavior::ALWAYS);
   set_context_menu_controller(this);
@@ -88,7 +90,7 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
 SidePanelButton::~SidePanelButton() = default;
 
-// Growser: use the same desktop glyph size as the address bar while keeping
+// Growser-gh88: use the same desktop glyph size as the address bar while keeping
 // the toolbar button's original hit target.
 void SidePanelButton::UpdateIcon() {
   SetLayoutInsetDelta(
@@ -96,6 +98,7 @@ void SidePanelButton::UpdateIcon() {
   ToolbarButton::UpdateIcon();
 }
 
+// Growser-gh88
 int SidePanelButton::GetIconSize() const {
   return ui::TouchUiController::Get()->touch_ui()
              ? ToolbarButton::GetIconSize()
@@ -104,13 +107,13 @@ int SidePanelButton::GetIconSize() const {
 
 void SidePanelButton::OnShowSidebarOptionChanged(
     sidebar::SidebarService::ShowSidebarOption option) {
-  UpdateButtonLabel();
+  UpdateButtonLabel();  // Growser-gh88
 }
 
 void SidePanelButton::ButtonPressed() {
   using ShowSidebarOption = sidebar::SidebarService::ShowSidebarOption;
   auto* service = sidebar_controller_->GetSidebarService();
-  // Growser: toggling Always and Never changes the setting, while a mouseover
+  // Growser-gh88: toggling Always and Never changes the setting, while a mouseover
   // reveal only affects this window.
   switch (service->GetSidebarShowOption()) {
     case ShowSidebarOption::kShowAlways:
@@ -132,9 +135,10 @@ void SidePanelButton::UpdateToolbarButtonIcon() {
 }
 
 void SidePanelButton::UpdateButtonVisibility() {
-  SetVisible(show_side_panel_button_.GetValue());
+  SetVisible(show_side_panel_button_.GetValue());  // Growser-gh88
 }
 
+// Growser-gh88
 void SidePanelButton::UpdateButtonLabel() {
   const bool always_visible =
       sidebar_controller_->GetSidebarService()->GetSidebarShowOption() ==

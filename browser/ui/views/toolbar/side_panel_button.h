@@ -34,6 +34,7 @@ class SidePanelButton : public ToolbarButton,
       sidebar::SidebarService::ShowSidebarOption option) override;
 
  private:
+  // Growser-gh88
   void UpdateIcon() override;
   int GetIconSize() const override;
 
@@ -45,7 +46,7 @@ class SidePanelButton : public ToolbarButton,
   // left side of the browser the flipped vector icon is used.
   void UpdateToolbarButtonIcon();
   void UpdateButtonVisibility();
-  void UpdateButtonLabel();
+  void UpdateButtonLabel();  // Growser-gh88
 
   const raw_ref<sidebar::SidebarController> sidebar_controller_;
 

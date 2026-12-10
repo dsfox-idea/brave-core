@@ -421,7 +421,7 @@ void UpdateSidebarPinsForShowPreference(
     return;
   }
 
-  // Growser: handle the transition once, even when several windows observe it.
+  // Growser-gh88: handle the transition once, even when several windows observe it.
   // A later window can contain ordinary pins added while Never is selected.
   if (prefs->GetBoolean(kSidebarPinsSuspendedForNever)) {
     return;

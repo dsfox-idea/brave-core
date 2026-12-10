@@ -178,7 +178,7 @@ void PromotionButtonView::AddChildViews() {
   target_provider_image_->SetPreferredSize(gfx::Size{kIconSize, kIconSize});
 
   AddChildView(std::make_unique<CustomImageView>(ui::ImageModel::FromVectorIcon(
-      kLeoCaratLastIcon, kColorSearchConversionButtonCaratRight, kIconSize)));
+      kLeoCaratLastIcon, kColorSearchConversionButtonCaratRight, kIconSize)));  // Growser-gh88
   AddChildView(std::make_unique<CustomImageView>(
       ui::ImageModel::FromImageSkia(*rb.GetImageSkiaNamed(
           IDR_BRAVE_SEARCH_CONVERSION_BUTTON_BRAVE_SEARCH_ICON))));

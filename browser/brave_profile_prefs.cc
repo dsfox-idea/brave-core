@@ -449,7 +449,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
   // appearance
   registry->RegisterBooleanPref(kShowBookmarksButton, true);
 
-  // Growser: expose the sidebar toggle on fresh profiles.
+  // Growser-gh88: expose the sidebar toggle on fresh profiles.
   registry->RegisterBooleanPref(kShowSidePanelButton, true);
   registry->RegisterBooleanPref(kShowScreenshotButton, false);
   // growser: the wide address bar is on by default. Brave centres the location

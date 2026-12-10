@@ -8,7 +8,7 @@ substitutions:
     regex:
       pattern: 'return kDefaultIconSizeChromeRefresh;'
       replace: |-
-        return touch_ui
+        return touch_ui  // Growser-gh88
                    ? GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)
                    : GetLayoutConstant(
                          LayoutConstant::kLocationBarLeadingIconSize);
@@ -16,7 +16,7 @@ substitutions:
     regex:
       re_pattern: '(gfx::Size ExtensionsToolbarButton::GetMinimumSize\(\) const \{\s*)const int icon_size = GetIconSize\(\);'
       replace: |-
-        \1const int icon_size =
+        \1const int icon_size =  // Growser-gh88
               ui::TouchUiController::Get()->touch_ui()
                   ? GetIconSize()
                   : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);

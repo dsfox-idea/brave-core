@@ -12,6 +12,7 @@
 #include <vector>       // Growser-gh61
 
 #include "base/command_line.h"      // Growser-gh61
+// Growser-gh88
 #include "base/functional/bind.h"
 #include "base/location.h"
 #include "base/task/sequenced_task_runner.h"
@@ -19,6 +20,7 @@
 #include "base/values.h"            // Growser-gh61
 #include "brave/browser/ui/startup/brave_startup_tab_provider_impl.h"
 #include "brave/components/containers/buildflags/buildflags.h"
+// Growser-gh88
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "chrome/browser/profiles/profile.h"
@@ -34,7 +36,7 @@
 #include "chrome/browser/ui/tabs/tab_enums.h"              // Growser-gh61
 #include "chrome/browser/ui/tabs/tab_strip_model.h"        // Growser-gh61
 #include "chrome/common/chrome_switches.h"                 // Growser-gh61
-#include "components/prefs/pref_service.h"
+#include "components/prefs/pref_service.h"  // Growser-gh88
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"
 #include "content/public/browser/navigation_entry_restore_context.h"  // Growser-gh61       // Growser-gh61
@@ -61,6 +63,7 @@ bool BraveIsScheduledForCleanup(const GURL& url, Profile* profile);
 // Growser-gh61
 namespace sidebar {
 
+// Growser-gh88
 std::optional<StartupTab> DecodeSuspendedSidebarPin(const base::Value& value);
 void UpdateSidebarPinsForShowPreference(
     base::WeakPtr<BrowserWindowInterface> browser);
@@ -184,7 +187,7 @@ void BraveNavigateStartupTab(const StartupTab& tab,
 // Growser-gh61
 namespace sidebar {
 
-// Growser: these rows represent pins that actually closed, so a currently
+// Growser-gh88: these rows represent pins that actually closed, so a currently
 // open pin with identical URL and metadata is still a distinct pin.
 void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser) {
   auto* profile = browser->GetProfile();
@@ -222,6 +225,7 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
                                bool restore_defaults) {
   auto* profile = browser->GetProfile();
   if (profile->IsOffTheRecord() ||
+      // Growser-gh88
       browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
     return;
   }

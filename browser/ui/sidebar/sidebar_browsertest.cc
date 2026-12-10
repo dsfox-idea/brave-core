@@ -144,7 +144,7 @@
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
-#include "content/public/browser/javascript_dialog_manager.h"
+#include "content/public/browser/javascript_dialog_manager.h"  // Growser-gh88
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
@@ -597,7 +597,7 @@ class SidebarBrowserWithSplitViewTest
 };
 
 IN_PROC_BROWSER_TEST_P(SidebarBrowserWithSplitViewTest,
-                       ShowSidebarOnMouseOverTest) {
+                       ShowSidebarOnMouseOverTest) {  // Growser-gh88
   auto scoped_mode = gfx::AnimationTestApi::SetRichAnimationRenderMode(
       gfx::Animation::RichAnimationRenderMode::FORCE_DISABLED);
 
@@ -812,7 +812,7 @@ class SidebarBrowserTestWithVerticalTabs : public SidebarBrowserTest {
 
 IN_PROC_BROWSER_TEST_F(
     SidebarBrowserTestWithVerticalTabs,
-    HotCornerExcludesVerticalTabStripOnSameSideTest) {
+    HotCornerExcludesVerticalTabStripOnSameSideTest) {  // Growser-gh88
   // Rounded contents move the strip's inner edge past the width the layout
   // insets the contents by, so the hot corner has to follow the rendered edge.
   for (const bool rounded_corners : {false, true}) {
@@ -838,7 +838,7 @@ IN_PROC_BROWSER_TEST_F(
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithVerticalTabs,
-                       HotCornerKeepsWindowEdgeOnOppositeSideTest) {
+                       HotCornerKeepsWindowEdgeOnOppositeSideTest) {  // Growser-gh88
   SetVerticalTabOnRight(false);
   SetSidebarOnRight(true);
 
@@ -1115,7 +1115,7 @@ INSTANTIATE_TEST_SUITE_P(
     SidebarBrowserWithWebPanelTest,
     ::testing::Bool());
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, HideSidebarUITest) {
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, HideSidebarUITest) {  // Growser-gh88
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* sidebar_container = GetSidebarContainerView();
 
@@ -2433,7 +2433,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelItemTogglesSidePanel) {
   controller()->OnItemPressed(*reading_list_index);
 }
 
-// Growser: Always/Never is a profile choice; a hover reveal belongs to the
+// Growser-gh88: Always/Never is a profile choice; a hover reveal belongs to the
 // current window.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
   using ShowSidebarOption = SidebarService::ShowSidebarOption;
@@ -2442,6 +2442,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
   auto* sidebar_container = GetSidebarContainerView();
   auto* button = GetSidePanelToolbarButton();
   ASSERT_TRUE(button);
+  // Growser-gh88
   ASSERT_TRUE(button->GetVisible());
   ASSERT_TRUE(sidebar_container->IsSidebarVisible());
   ASSERT_EQ(ShowSidebarOption::kShowAlways, service->GetSidebarShowOption());
@@ -2452,6 +2453,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
   ASSERT_TRUE(button->GetVisible());
   EXPECT_FALSE(controller()->sidebar_pinned());
 
+  // Growser-gh88
   button->button_controller()->NotifyClick();
   EXPECT_EQ(ShowSidebarOption::kShowAlways, service->GetSidebarShowOption());
   EXPECT_TRUE(sidebar_container->IsSidebarVisible());
@@ -2466,12 +2468,14 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
       browser_view->GetNativeWindow());
   event_generator.MoveMouseTo(
       browser_view->toolbar()->GetBoundsInScreen().CenterPoint());
+  // Growser-gh88
   ASSERT_FALSE(sidebar_container->IsMouseHovered());
   service->SetSidebarShowOption(ShowSidebarOption::kShowOnMouseOver);
   ASSERT_FALSE(sidebar_container->IsSidebarVisible());
   ASSERT_TRUE(button->GetVisible());
 
   button->button_controller()->NotifyClick();
+  // Growser-gh88
   EXPECT_TRUE(sidebar_container->IsSidebarVisible());
   EXPECT_FALSE(controller()->sidebar_pinned());
   EXPECT_EQ(ShowSidebarOption::kShowOnMouseOver,
@@ -2481,20 +2485,23 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, ToolbarButtonControlsSidebar) {
   EXPECT_EQ(ShowSidebarOption::kShowOnMouseOver,
             service->GetSidebarShowOption());
 
+  // Growser-gh88
   profile->GetPrefs()->SetBoolean(kShowSidePanelButton, false);
   EXPECT_FALSE(button->GetVisible());
   service->SetSidebarShowOption(ShowSidebarOption::kShowAlways);
   EXPECT_FALSE(button->GetVisible());
 }
 
-// Growser: the sidebar setting never applies a persistent button highlight.
+// Growser-gh88: the sidebar setting never applies a persistent button highlight.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
+                       // Growser-gh88
                        ToolbarButtonHasNoPersistentHighlight) {
   using ShowOption = SidebarService::ShowSidebarOption;
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
   auto* button = GetSidePanelToolbarButton();
   ASSERT_TRUE(button);
   ASSERT_TRUE(button->GetVisible());
+  // Growser-gh88
   auto* browser_view = BrowserView::GetBrowserViewForBrowser(browser());
   ui::test::EventGenerator event_generator(
       views::GetRootWindow(browser_view->GetWidget()),
@@ -2503,6 +2510,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
       browser_view->toolbar()->GetBoundsInScreen().CenterPoint());
   ASSERT_FALSE(button->IsMouseHovered());
 
+  // Growser-gh88
   for (auto next : {ShowOption::kShowNever, ShowOption::kShowAlways}) {
     button->button_controller()->NotifyClick();
     ASSERT_EQ(next, service->GetSidebarShowOption());
@@ -2583,7 +2591,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, PanelRoundedOutline) {
       << "no rounded corners: no top gap reserved for an outline";
 }
 
-IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, SidebarItemHighlightState) {
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, SidebarItemHighlightState) {  // Growser-gh88
   auto* panel_ui = SidePanelUI::From(browser());
   auto* side_panel = browser_view()->side_panel();
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
@@ -2838,7 +2846,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
 
 // Focus Mode must not reveal a sidebar the user has chosen to never show.
 IN_PROC_BROWSER_TEST_F(SidebarBrowserTestWithFocusMode,
-                       NeverShownSidebarStaysHiddenInFocusMode) {
+                       NeverShownSidebarStaysHiddenInFocusMode) {  // Growser-gh88
   SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
 
   auto* sidebar_container = GetSidebarContainerView();
@@ -3467,7 +3475,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
   EXPECT_TRUE(second->GetController().CanGoBack());
 }
 
-// Growser: a disabled sidebar keeps its pins out of session restore until the
+// Growser-gh88: a disabled sidebar keeps its pins out of session restore until the
 // user enables the sidebar again.
 class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
  public:
@@ -3737,7 +3745,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
             icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
 }
 
-// Growser: an enabled startup can find pins that were saved before a stopped
+// Growser-gh88: an enabled startup can find pins that were saved before a stopped
 // re-enable operation finished. Use the real codec to build that saved state.
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
                        PRE_EnabledStartupRestoresSuspendedPins) {
@@ -3778,7 +3786,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
   EXPECT_EQ(GURL("about:blank#pending-restore"), *restored);
 }
 
-// Growser: older profiles could keep live pins while Never was selected.
+// Growser-gh88: older profiles could keep live pins while Never was selected.
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
                        PRE_StartupKeepsLegacyNeverPins) {
   using ShowOption = SidebarService::ShowSidebarOption;
@@ -3855,6 +3863,7 @@ IN_PROC_BROWSER_TEST_P(SidebarPinStartupBrowserTest,
   SkBitmap custom_icon;
   custom_icon.allocN32Pixels(16, 16);
   custom_icon.eraseColor(SK_ColorMAGENTA);
+  // Growser-gh88
   const auto encoded_icon =
       gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
   ASSERT_TRUE(encoded_icon);
@@ -4348,7 +4357,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Growser: enabling hover restores the pins so the sidebar can host them.
+// Growser-gh88: enabling hover restores the pins so the sidebar can host them.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        SwitchingFromNeverToHoverRestoresPins) {
   using ShowOption = SidebarService::ShowSidebarOption;
@@ -4379,7 +4388,7 @@ class SharedSidebarPinnedTabsBrowserTest : public SidebarPinnedTabsBrowserTest {
   base::test::ScopedFeatureList shared_pins_{tabs::kBraveSharedPinnedTabs};
 };
 
-// Growser: close the shared pins in every window and save each pin once.
+// Growser-gh88: close the shared pins in every window and save each pin once.
 IN_PROC_BROWSER_TEST_F(SharedSidebarPinnedTabsBrowserTest,
                        DisablingSidebarSuspendsSharedPinsInBothWindows) {
   auto* profile = browser()->GetProfile();
@@ -4409,7 +4418,7 @@ IN_PROC_BROWSER_TEST_F(SharedSidebarPinnedTabsBrowserTest,
             profile->GetPrefs()->GetList(kSidebarSuspendedPins).size());
 }
 
-// Growser: temporarily showing the viewport keeps the saved pins suspended.
+// Growser-gh88: temporarily showing the viewport keeps the saved pins suspended.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        ManuallyOpenedSidebarKeepsPinsSuspended) {
   using ShowOption = SidebarService::ShowSidebarOption;
@@ -4437,7 +4446,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Growser: a newly pinned copy of a suspended page represents another tab.
+// Growser-gh88: a newly pinned copy of a suspended page represents another tab.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        RestoringSuspendedPinsKeepsNewIdenticalPin) {
   using ShowOption = SidebarService::ShowSidebarOption;

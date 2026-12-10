@@ -46,7 +46,7 @@ class ToolbarButton : public ToolbarButton_ChromiumImpl,
   // Growser-gh96
   SkColor GetForegroundColor(ButtonState state) const override;
   bool UsesDarkToolbarIconColors() const;
-  int GetIconSize() const override;
+  int GetIconSize() const override;  // Growser-gh88
 
   // True while the ink drop is ACTIVATED (e.g. an anchored menu or bubble is
   // open). Buttons that build their own images use this to apply

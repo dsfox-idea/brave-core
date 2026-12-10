@@ -28,6 +28,7 @@ std::optional<gfx::Insets> GetBraveLayoutInsets(LayoutInset inset) {
     case LOCATION_BAR_PAGE_INFO_ICON_PADDING:
       return gfx::Insets::VH(compact ? 4 : 6, 6);
     case LOCATION_BAR_PAGE_ACTION_ICON_PADDING: {
+      // Growser-gh88
       // Keep the chip 28 DIP wide and 26 DIP tall in compact mode (28
       // otherwise), independently of the trailing glyph size.
       const int icon_size =
@@ -108,7 +109,7 @@ std::optional<int> GetBraveLayoutConstant(LayoutConstant constant) {
       }
       break;
     case LayoutConstant::kLocationBarTrailingIconSize:
-      // Growser: Match the leading omnibox glyphs on desktop.
+      // Growser-gh88: Match the leading omnibox glyphs on desktop.
       if (!touch) {
         return GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize);
       }

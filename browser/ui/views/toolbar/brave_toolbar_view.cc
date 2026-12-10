@@ -383,7 +383,7 @@ void BraveToolbarView::Init() {
   if (auto* controller = sidebar::SidebarController::From(browser())) {
     side_panel_ = AddChildViewAt(
         std::make_unique<SidePanelButton>(controller, profile->GetPrefs()),
-        GetIndexOf(back_).value_or(0));
+        GetIndexOf(back_).value_or(0));  // Growser-gh88
     SetBraveButtonFlexBehavior(side_panel_);
   }
 

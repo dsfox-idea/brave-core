@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
-index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..c2b92d5a7306f05dfc6a36736ccf2c48e46f7c30 100644
+index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..db7e2b37b7cfe718fcce1efa1eed43b59b61aa6c 100644
 --- a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
 +++ b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
 @@ -91,7 +91,10 @@ gfx::Size ExtensionsToolbarButton::CalculatePreferredSize(
@@ -7,7 +7,7 @@ index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..c2b92d5a7306f05dfc6a36736ccf2c48
  
  gfx::Size ExtensionsToolbarButton::GetMinimumSize() const {
 -  const int icon_size = GetIconSize();
-+  const int icon_size =
++  const int icon_size =  // Growser-gh88
 +      ui::TouchUiController::Get()->touch_ui()
 +          ? GetIconSize()
 +          : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
@@ -19,7 +19,7 @@ index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..c2b92d5a7306f05dfc6a36736ccf2c48
    }
  
 -  return kDefaultIconSizeChromeRefresh;
-+  return touch_ui
++  return touch_ui  // Growser-gh88
 +           ? GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)
 +           : GetLayoutConstant(
 +                 LayoutConstant::kLocationBarLeadingIconSize);

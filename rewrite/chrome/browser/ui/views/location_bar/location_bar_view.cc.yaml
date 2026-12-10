@@ -17,7 +17,7 @@ substitutions:
   - description: 'Preserve the click target of smaller content-setting icons.'
     regex:
       pattern: 'std::make_unique<ContentSettingImageView>'
-      replace: 'std::make_unique<BraveContentSettingImageView>'
+      replace: 'std::make_unique<BraveContentSettingImageView>  /* Growser-gh88 */'
 
   - description: 'Create the Brave omnibox view.'
     regex:

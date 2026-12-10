@@ -12,7 +12,7 @@
 // Growser-gh96
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/browser/ui/view_ids.h"
-#include "ui/gfx/geometry/insets.h"
+#include "ui/gfx/geometry/insets.h"  // Growser-gh88
 #include "ui/views/controls/highlight_path_generator.h"
 
 #define ToolbarButton ToolbarButton_ChromiumImpl
@@ -118,6 +118,7 @@ void ToolbarButton::UpdateIcon() {
   ToolbarButton_ChromiumImpl::UpdateIcon();
 }
 
+// Growser-gh88
 int ToolbarButton::GetIconSize() const {
   if (UsesCompactToolbarIcon(GetID()) &&
       !ui::TouchUiController::Get()->touch_ui()) {

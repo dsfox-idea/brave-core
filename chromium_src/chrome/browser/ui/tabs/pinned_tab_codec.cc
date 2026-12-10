@@ -5,7 +5,7 @@
 
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 
-#include <optional>
+#include <optional>  // Growser-gh88
 #include <string>   // Growser-gh61
 #include <utility>  // Growser-gh61
 
@@ -97,7 +97,7 @@ void BraveModifyDecodedPinnedTab(const base::Value& value, StartupTab& tab) {
 
 namespace sidebar {
 
-// Growser: use the same schema as live pins, including their Container
+// Growser-gh88: use the same schema as live pins, including their Container
 // assignment and custom appearance.
 std::optional<base::Value> EncodeSuspendedSidebarPin(
     content::WebContents* contents) {

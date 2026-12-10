@@ -74,7 +74,7 @@ class SidebarContainerView : public sidebar::Sidebar,
       sidebar::SidebarService::ShowSidebarOption show_option) override;
   void UpdateSidebarItemsState() override;
   void UpdateSidebarVisibility() override;
-  void ShowSidebarTemporarily() override;
+  void ShowSidebarTemporarily() override;  // Growser-gh88
 
   // SidebarControlView::Delegate overrides:
   void MenuClosed() override;
@@ -108,7 +108,7 @@ class SidebarContainerView : public sidebar::Sidebar,
   bool ShouldShowOnHover() const;
 
   void ShowSidebar(AnimationStyle animation = AnimationStyle::kAnimated);
-  void ScheduleSidebarHide();
+  void ScheduleSidebarHide();  // Growser-gh88
   void HideSidebar();
 
   bool ShouldForceShowSidebar() const;
