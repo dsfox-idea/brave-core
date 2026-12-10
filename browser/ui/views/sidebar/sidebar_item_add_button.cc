@@ -67,7 +67,7 @@ bool SidebarItemAddButton::IsBubbleVisible() const {
 }
 
 void SidebarItemAddButton::UpdateButtonImages() {
-  SetThemedVectorIcon(kLeoPlusAddIcon);
+  SetThemedVectorIcon(kLeoPlusAddIcon);  // Growser-gh96
 }
 
 BEGIN_METADATA(SidebarItemAddButton)

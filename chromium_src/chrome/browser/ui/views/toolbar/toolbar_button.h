@@ -43,6 +43,7 @@ class ToolbarButton : public ToolbarButton_ChromiumImpl,
   virtual void OnInkDropStateChanged(views::InkDropState state);
 
  protected:
+  // Growser-gh96
   SkColor GetForegroundColor(ButtonState state) const override;
   bool UsesDarkToolbarIconColors() const;
 

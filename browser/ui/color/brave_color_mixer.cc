@@ -14,7 +14,7 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/ui/color/brave_ref_color_mixer.h"
 #include "brave/ui/color/nala/nala_color_id.h"
-#include "build/build_config.h"
+#include "build/build_config.h"  // Growser-gh96
 #include "chrome/browser/themes/theme_properties.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_provider_utils.h"
@@ -311,6 +311,7 @@ void AddBraveColorMixerForAllThemes(ui::ColorProvider* provider,
   // color by their color mixers.
   mixer[kColorToolbarButtonActivated] = {SkColorSetRGB(0x2A, 0xB7, 0x70)};
   mixer[kColorSidebarButtonPressed] = {kColorToolbarButtonActivated};
+  // Growser-gh96
   mixer[kColorSidebarButtonIcon] = {kColorSidebarButtonBase};
   mixer[kColorSidebarButtonIconHovered] = {kColorSidebarButtonBase};
   mixer[kColorSidebarButtonIconHighlighted] = {kColorSidebarButtonPressed};
@@ -715,6 +716,7 @@ void AddBraveOmniboxPrivateThemeColorMixer(ui::ColorProvider* provider,
   mixer[kColorOmniboxSecurityChipText] = {kColorOmniboxSecurityChipDangerous};
 }
 
+// Growser-gh96
 bool HasDarkChromeIconColors(const ui::ColorProvider* provider) {
   if (!provider) {
     return false;
@@ -731,6 +733,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
   const bool use_accent_tinted_omnibox = ShouldUseAccentTintedPalette(key);
   const bool is_dark = key.color_mode == ui::ColorProviderKey::ColorMode::kDark;
 
+  // Growser-gh96
   // Transparent indicates that controls should keep their original images.
   mixer[kColorBraveOmniboxActionIconHighlighted] = {SK_ColorTRANSPARENT};
   mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxText};

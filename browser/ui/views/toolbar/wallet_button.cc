@@ -221,6 +221,7 @@ void WalletButton::UpdateImageAndText() {
                     : static_cast<ui::ColorId>(kColorToolbarButtonIcon);
 
   if (counter_ == 0) {
+    // Growser-gh96
     if (UsesDarkToolbarIconColors()) {
       UpdateIconsWithStandardColors(kLeoProductBraveWalletIcon);
       return;
@@ -239,11 +240,12 @@ void WalletButton::UpdateImageAndText() {
     return;
   }
 
+  // Growser-gh96
   const SkColor icon_color = UsesDarkToolbarIconColors()
                                  ? GetForegroundColor(STATE_NORMAL)
                                  : color_provider->GetColor(color_id);
   auto icon = gfx::CreateVectorIcon(kLeoProductBraveWalletIcon, GetIconSize(),
-                                    icon_color);
+                                    icon_color);  // Growser-gh96
 
   size_t icon_size = std::max(icon.width(), icon.height());
   auto badge_size = brave::BraveIconWithBadgeImageSource::GetMaxBadgeSize();
@@ -265,6 +267,7 @@ void WalletButton::UpdateImageAndText() {
       brave::kBadgeNotificationBG));
   gfx::ImageSkia badge_image(std::move(image_source), preferred_size);
 
+  // Growser-gh96
   SetImageModel(views::Button::STATE_HOVERED, std::nullopt);
   SetImageModel(views::Button::STATE_PRESSED, std::nullopt);
   SetImageModel(views::Button::STATE_NORMAL,

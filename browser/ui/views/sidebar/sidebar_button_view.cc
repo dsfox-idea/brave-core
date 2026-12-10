@@ -51,6 +51,7 @@ SidebarButtonView::SidebarButtonView(const std::u16string& accessible_name) {
 
 SidebarButtonView::~SidebarButtonView() = default;
 
+// Growser-gh96
 // static
 ui::ImageModel SidebarButtonView::ThemedVectorIcon(const gfx::VectorIcon& icon,
                                                   ButtonState state) {

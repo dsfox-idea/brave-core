@@ -9,6 +9,7 @@
 
 #include "base/check.h"
 #include "brave/browser/ui/color/brave_color_id.h"
+// Growser-gh96
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/browser/ui/view_ids.h"
 #include "ui/views/controls/highlight_path_generator.h"
@@ -56,6 +57,7 @@ void ToolbarButton::InkDropRippleAnimationEnded(views::InkDropState state) {
   OnInkDropStateChanged(state);
 }
 
+// Growser-gh96
 bool ToolbarButton::UsesDarkToolbarIconColors() const {
   if (!HasDarkChromeIconColors(GetColorProvider())) {
     return false;
@@ -105,6 +107,7 @@ void ToolbarButton::OnInkDropStateChanged(views::InkDropState state) {
   // Use different color for icon when activated.
   activated_ = state == views::InkDropState::ACTIVATED;
 
+  // Growser-gh96
   if (UsesDarkToolbarIconColors()) {
     UpdateIcon();
     return;

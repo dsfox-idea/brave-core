@@ -1,11 +1,12 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_icon_view.cc b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a5cbf2885f4555ed4648ac7bb054659757090677 100644
+index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..8923ea9fc47883d48193fd401a2f414bb1fa59e6 100644
 --- a/chrome/browser/ui/views/location_bar/location_icon_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-@@ -330,7 +330,27 @@ void LocationIconView::UpdateIcon() {
+@@ -330,7 +330,29 @@ void LocationIconView::UpdateIcon() {
    }
  #endif
-
+ 
++  // Growser-gh96
 +  std::optional<ui::ImageModel> highlighted_image;
 +  std::optional<ui::ImageModel> inactive_image;
 +  const auto* vector_icon =
@@ -24,13 +25,14 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a5cbf2885f4555ed4648ac7bb0546597
 +        *vector_icon, kColorOmniboxActionIconInactive, size);
 +  }
    SetImageModel(icon);
++  // Growser-gh96
 +  LabelButton::SetImageModel(STATE_HOVERED, highlighted_image);
 +  LabelButton::SetImageModel(STATE_PRESSED, highlighted_image);
 +  LabelButton::SetImageModel(STATE_DISABLED, inactive_image);
  }
-
+ 
  void LocationIconView::UpdateBackground() {
-@@ -346,6 +366,7 @@ void LocationIconView::UpdateBackground() {
+@@ -346,6 +368,7 @@ void LocationIconView::UpdateBackground() {
  
    SetBackgroundColor(GetColorProvider()->GetColor(id));
  
@@ -38,13 +40,14 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..a5cbf2885f4555ed4648ac7bb0546597
    if (is_text_dangerous) {
      ConfigureInkDropForRefresh2023(this, kColorOmniboxSecurityChipInkDropHover,
                                     kColorOmniboxSecurityChipInkDropRipple);
-@@ -358,6 +379,9 @@ void LocationIconView::UpdateBackground() {
+@@ -358,6 +381,10 @@ void LocationIconView::UpdateBackground() {
  void LocationIconView::OnIconFetched(const gfx::Image& image) {
    CHECK(!image.IsEmpty(), base::NotFatalUntil::M162);
    SetImageModel(ui::ImageModel::FromImage(image));
++  // Growser-gh96
 +  LabelButton::SetImageModel(STATE_HOVERED, std::nullopt);
 +  LabelButton::SetImageModel(STATE_PRESSED, std::nullopt);
 +  LabelButton::SetImageModel(STATE_DISABLED, std::nullopt);
  }
-
+ 
  void LocationIconView::Update(bool suppress_animations,

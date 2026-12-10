@@ -5,6 +5,7 @@
 
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 
+// Growser-gh96
 #include <utility>
 
 #include "base/callback_list.h"
@@ -14,6 +15,7 @@
 #include "brave/browser/ui/omnibox/brave_omnibox_client_impl.h"
 #include "brave/browser/ui/views/omnibox/brave_omnibox_popup_view_views.h"
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
+// Growser-gh96
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/controls/button/image_button_factory.h"

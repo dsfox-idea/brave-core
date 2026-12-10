@@ -117,6 +117,7 @@ void BraveBrowserAppMenuButton::UpdateIcon() {
     // Match other toolbar buttons while the app menu is open, unless a
     // severity color is showing. The branded logo is never tinted.
     const bool use_activated_color =
+        // Growser-gh96
         IsActivated() && !UsesDarkToolbarIconColors() &&
         !GetColorForSeverity().has_value();
     for (auto state : kButtonStates) {

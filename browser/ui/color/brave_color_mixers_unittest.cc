@@ -7,10 +7,10 @@
 
 #include "base/test/scoped_feature_list.h"
 #include "brave/browser/ui/color/brave_color_id.h"
-#include "brave/browser/ui/color/brave_color_mixer.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"  // Growser-gh96
 #include "brave/browser/ui/darker_theme/features.h"
 #include "brave/ui/color/nala/nala_color_id.h"
-#include "build/build_config.h"
+#include "build/build_config.h"  // Growser-gh96
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_mixers.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -37,8 +37,9 @@ class BraveColorMixersTest : public testing::Test {
     AddColorMixers();
   }
 
-  void SetDarkMode() {
+  void SetDarkMode() {  // Growser-gh96
     color_provider_key_.color_mode = ui::ColorProviderKey::ColorMode::kDark;
+  // Growser-gh96
   }
 
   void SetDarkerScheme() {
@@ -70,6 +71,7 @@ class BraveColorMixersTest : public testing::Test {
   ui::ColorProviderKey color_provider_key_;
 };
 
+// Growser-gh96
 #if BUILDFLAG(IS_MAC)
 TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
   SetDarkMode();

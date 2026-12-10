@@ -22,6 +22,7 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/ui/browser_commands.h"
+// Growser-gh96
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
 #include "chrome/app/chrome_command_ids.h"
@@ -55,6 +56,7 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
+// Growser-gh96
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/range/range.h"
 #include "ui/gfx/text_elider.h"
@@ -303,6 +305,7 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
   SchedulePaint();
 }
 
+// Growser-gh96
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();

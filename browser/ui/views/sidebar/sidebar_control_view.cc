@@ -286,7 +286,7 @@ void SidebarControlView::UpdateItemAddButtonState() {
 
 void SidebarControlView::UpdateSettingsButtonState() {
   DCHECK(sidebar_settings_view_);
-  sidebar_settings_view_->SetThemedVectorIcon(kLeoSettingsIcon);
+  sidebar_settings_view_->SetThemedVectorIcon(kLeoSettingsIcon);  // Growser-gh96
 }
 
 bool SidebarControlView::IsItemReorderingInProgress() const {

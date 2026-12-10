@@ -552,31 +552,35 @@ ui::ImageModel SidebarItemsContentsView::GetImageForBuiltInItems(
   switch (type) {
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
     case sidebar::SidebarItem::BuiltInItemType::kWallet:
+      // Growser-gh96
       return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveWalletIcon,
                                                 state);
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_TALK)
     case sidebar::SidebarItem::BuiltInItemType::kBraveTalk:
-      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveTalkIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveTalkIcon, state);  // Growser-gh96
 #endif
     case sidebar::SidebarItem::BuiltInItemType::kBookmarks:
+      // Growser-gh96
       return SidebarButtonView::ThemedVectorIcon(kLeoProductBookmarksIcon,
                                                 state);
     case sidebar::SidebarItem::BuiltInItemType::kReadingList:
-      return SidebarButtonView::ThemedVectorIcon(kLeoReadingListIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoReadingListIcon, state);  // Growser-gh96
     case sidebar::SidebarItem::BuiltInItemType::kHistory:
-      return SidebarButtonView::ThemedVectorIcon(kLeoHistoryIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoHistoryIcon, state);  // Growser-gh96
 #if BUILDFLAG(ENABLE_PLAYLIST)
     case sidebar::SidebarItem::BuiltInItemType::kPlaylist:
+      // Growser-gh96
       return SidebarButtonView::ThemedVectorIcon(kLeoProductPlaylistIcon,
                                                 state);
 #endif
 #if BUILDFLAG(ENABLE_AI_CHAT)
     case sidebar::SidebarItem::BuiltInItemType::kChatUI:
-      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveLeoIcon, state);
+      return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveLeoIcon, state);  // Growser-gh96
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
     case sidebar::SidebarItem::BuiltInItemType::kBraveNews:
+      // Growser-gh96
       return SidebarButtonView::ThemedVectorIcon(kLeoProductBraveNewsIcon,
                                                 state);
 #endif

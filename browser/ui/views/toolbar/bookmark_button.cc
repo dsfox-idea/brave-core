@@ -45,6 +45,7 @@ void BraveBookmarkButton::SetToggled(bool on) {
 void BraveBookmarkButton::UpdateImageAndText() {
   const gfx::VectorIcon& icon =
       active_ ? kLeoBookmarkAddedIcon : kLeoBrowserBookmarkNormalIcon;
+  // Growser-gh96
   if (UsesDarkToolbarIconColors()) {
     UpdateIconsWithStandardColors(icon);
   } else {

@@ -22,7 +22,7 @@ void AddPrivateThemeColorMixer(ui::ColorProvider* provider,
                                const ui::ColorProviderKey& key);
 void AddTorThemeColorMixer(ui::ColorProvider* provider,
                            const ui::ColorProviderKey& key);
-bool HasDarkChromeIconColors(const ui::ColorProvider* provider);
+bool HasDarkChromeIconColors(const ui::ColorProvider* provider);  // Growser-gh96
 void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
                                const ui::ColorProviderKey& key);
 void AddBraveOmniboxPrivateThemeColorMixer(ui::ColorProvider* provider,
