@@ -1539,7 +1539,7 @@ bool BraveBrowserView::UpdateToolbarSecurityState() {
   bool state_changed = BrowserView::UpdateToolbarSecurityState();
   if (state_changed) {
     UpdateFocusModeState();
-    RepaintOmniboxAddress();
+    RepaintOmniboxAddress();  // Growser-gh78
   }
   return state_changed;
 }

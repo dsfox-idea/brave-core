@@ -5,13 +5,15 @@
 
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
+// Growser-gh78
 #include <algorithm>
 #include <memory>
 #include <optional>
-#include <string_view>
+#include <string_view>  // Growser-gh78
 #include <utility>
 
 #include "base/functional/callback.h"
+// Growser-gh78
 #include "base/i18n/break_iterator.h"
 #include "base/i18n/rtl.h"
 #include "base/no_destructor.h"
@@ -22,7 +24,7 @@
 #include "brave/browser/ui/browser_commands.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
-#include "chrome/browser/ui/color/chrome_color_id.h"
+#include "chrome/browser/ui/color/chrome_color_id.h"  // Growser-gh78
 #include "chrome/browser/ui/navigator/browser_navigator.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/omnibox/clipboard_utils.h"
@@ -31,9 +33,10 @@
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/omnibox/browser/autocomplete_match.h"
-#include "components/omnibox/browser/location_bar_model.h"
+#include "components/omnibox/browser/location_bar_model.h"  // Growser-gh78
 #include "components/omnibox/browser/omnibox_client.h"
 #include "components/search_engines/template_url_service.h"
+// Growser-gh78
 #include "components/security_state/core/security_state.h"
 #include "components/url_formatter/elide_url.h"
 #include "content/public/browser/navigation_controller.h"
@@ -45,16 +48,19 @@
 #include "ui/base/clipboard/clipboard.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+// Growser-gh78
 #include "ui/color/color_provider.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/render_text.h"
 #include "ui/gfx/text_elider.h"
+// Growser-gh78
 #include "ui/gfx/text_utils.h"
 #include "url/origin.h"
 
 namespace {
 
+// Growser-gh78
 bool HasMultipleWords(std::u16string_view text) {
   base::i18n::BreakIterator words(text, base::i18n::BreakIterator::BREAK_WORD);
   if (!words.Init()) {
@@ -140,10 +146,11 @@ BraveOmniboxViewViews::BraveOmniboxViewViews(bool popup_window_mode,
                        controller,
                        location_bar_view,
                        font_list),
-      location_bar_(location_bar_view) {}
+      location_bar_(location_bar_view) {}  // Growser-gh78
 
 BraveOmniboxViewViews::~BraveOmniboxViewViews() = default;
 
+// Growser-gh78
 std::optional<BraveOmniboxViewViews::RestingAddress>
 BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
   if (!location_bar_ || GetReadOnly() || HasFocus() || hovered ||

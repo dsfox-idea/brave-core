@@ -6,10 +6,10 @@
 #include "brave/browser/ui/views/omnibox/brave_omnibox_view_views.h"
 
 #include <memory>
-#include <string_view>
+#include <string_view>  // Growser-gh78
 
 #include "base/strings/utf_string_conversions.h"
-#include "base/test/run_until.h"
+#include "base/test/run_until.h"  // Growser-gh78
 #include "base/test/test_future.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/url_sanitizer/url_sanitizer_service_factory.h"
@@ -20,7 +20,7 @@
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
-#include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"  // Growser-gh78
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
@@ -30,10 +30,11 @@
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
-#include "content/public/browser/navigation_controller.h"
+#include "content/public/browser/navigation_controller.h"  // Growser-gh78
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
 #include "content/public/test/test_navigation_observer.h"
+// Growser-gh78
 #include "net/dns/mock_host_resolver.h"
 #include "net/http/http_status_code.h"
 #include "net/test/embedded_test_server/controllable_http_response.h"
@@ -42,10 +43,12 @@
 #include "ui/base/clipboard/scoped_clipboard_writer.h"
 #include "ui/base/clipboard/test/clipboard_test_util.h"
 #include "ui/base/clipboard/test/test_clipboard.h"  // Growser-156
+// Growser-gh78
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/skia_util.h"
 #include "ui/strings/grit/ui_strings.h"
 #include "ui/views/controls/textfield/textfield.h"
+// Growser-gh78
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_test_api.h"
 #include "url/gurl.h"
@@ -74,6 +77,7 @@ class BraveOmniboxViewViewsTest : public InProcessBrowserTest {
  public:
   void SetUpOnMainThread() override {
     InProcessBrowserTest::SetUpOnMainThread();
+    // Growser-gh78
     host_resolver()->AddRule("www.example.com", "127.0.0.1");
     host_resolver()->AddRule("www.com", "127.0.0.1");
     // Use an isolated test clipboard instead of the real OS clipboard so
