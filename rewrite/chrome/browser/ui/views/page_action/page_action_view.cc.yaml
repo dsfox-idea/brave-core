@@ -128,3 +128,48 @@ substitutions:
             (!background || background->color() != GetBackgroundColor())) {
           UpdateBackground();
         }
+
+  - description: |
+      Growser-gh96: in the macOS dark palette a foreground page action icon
+      turns to the highlighted color on hover and press, like the toolbar.
+    regex:
+      pattern: |2-
+          // If image does not have a vector icon, set it directly.
+          if (icon_image.IsVectorIcon()) {
+      replace: |2-
+          // If image does not have a vector icon, set it directly.
+          std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
+          if (icon_image.IsVectorIcon()) {
+
+  - description: 'Growser-gh96: choose the highlighted icon for the dark palette.'
+    regex:
+      pattern: |2-
+                                                         drawing_icon_size));
+            std::optional<ui::ImageModel> disabled_image;
+      replace: |2-
+                                                         drawing_icon_size));
+            // Growser-gh96
+            const auto* model = observation_.GetSource();
+            if (model->GetColorSource() == PageActionColorSource::kForeground &&
+                !PaintedOnSolidBackground() && !model->GetOverrideForegroundColor() &&
+                !model->GetOverrideForegroundColorId() &&
+                HasDarkChromeIconColors(GetColorProvider())) {
+              highlighted_image = ui::ImageModel::FromVectorIcon(
+                  vector_icon, kColorBraveOmniboxActionIconHighlighted,
+                  drawing_icon_size);
+            }
+            std::optional<ui::ImageModel> disabled_image;
+
+  - description: 'Growser-gh96: apply the highlighted icon to hover and press.'
+    regex:
+      pattern: |2-
+            SetCrossfadeImage(ui::ImageModel());
+          }
+        }
+      replace: |2-
+            SetCrossfadeImage(ui::ImageModel());
+          }
+          // Growser-gh96
+          SetImageModel(STATE_HOVERED, highlighted_image);
+          SetImageModel(STATE_PRESSED, highlighted_image);
+        }

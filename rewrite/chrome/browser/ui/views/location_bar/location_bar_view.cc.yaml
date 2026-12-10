@@ -117,3 +117,39 @@ substitutions:
     regex:
       re_pattern: '(GetLayoutConstant\(LayoutConstant::kLocationBarKeywordInputIconIndent\));'
       replace: '\1 - 7;  // Growser-32'
+
+  - description: |
+      Growser-gh96: the clear-all button is an OmniboxClearButton (defined in
+      the chromium_src override) so it can show the dark palette's hover color.
+    regex:
+      pattern: |2-
+          auto clear_all_button = views::CreateVectorImageButton(base::BindRepeating(
+              static_cast<void (OmniboxView::*)(const std::u16string&)>(
+                  &OmniboxView::SetUserText),
+              base::Unretained(omnibox_view_), std::u16string()));
+      replace: |2-
+          auto clear_all_button = std::make_unique<OmniboxClearButton>(  // Growser-gh96
+              base::BindRepeating(
+                  static_cast<void (OmniboxView::*)(const std::u16string&)>(
+                      &OmniboxView::SetUserText),
+                  base::Unretained(omnibox_view_), std::u16string()));
+
+  - description: 'Growser-gh96: color the clear-all icon from the dark palette.'
+    regex:
+      pattern: |2-
+          SetImageFromVectorIconWithColor(
+              clear_all_button_, icon,
+              {kColorLocationBarClearAllButtonIcon,
+               kColorLocationBarClearAllButtonIconDisabled});
+      replace: |2-
+          if (HasDarkChromeIconColors(GetColorProvider())) {  // Growser-gh96
+            SetImageFromVectorIconWithColor(
+                clear_all_button_, icon,
+                {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,
+                 kColorBraveOmniboxActionIconHighlighted});
+          } else {
+            SetImageFromVectorIconWithColor(
+                clear_all_button_, icon,
+                {kColorLocationBarClearAllButtonIcon,
+                 kColorLocationBarClearAllButtonIconDisabled});
+          }

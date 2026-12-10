@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/page_action/page_action_view.cc b/chrome/browser/ui/views/page_action/page_action_view.cc
-index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa753a7ac3 100644
+index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..d05642c7cd3d7e4cafba01fa6015332d9ae04e9c 100644
 --- a/chrome/browser/ui/views/page_action/page_action_view.cc
 +++ b/chrome/browser/ui/views/page_action/page_action_view.cc
 @@ -85,7 +85,7 @@ PageActionView::PageActionView(actions::ActionItem* action_item,
@@ -83,16 +83,17 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa
    action_item_->InvokeAction(std::move(builder).Build());
  }
  
-@@ -426,11 +450,21 @@ void PageActionView::UpdateIconImage() {
+@@ -426,11 +450,22 @@ void PageActionView::UpdateIconImage() {
        icon_image.IsVectorIcon() ? icon_size_ : icon_image.Size().width();
-
+ 
    // If image does not have a vector icon, set it directly.
-+  std::optional<ui::ImageModel> highlighted_image;
++  std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
    if (icon_image.IsVectorIcon()) {
      const gfx::VectorIcon& vector_icon =
          *icon_image.GetVectorIcon().vector_icon();
      SetImageModel(ui::ImageModel::FromVectorIcon(vector_icon, icon_color,
                                                   drawing_icon_size));
++    // Growser-gh96
 +    const auto* model = observation_.GetSource();
 +    if (model->GetColorSource() == PageActionColorSource::kForeground &&
 +        !PaintedOnSolidBackground() && !model->GetOverrideForegroundColor() &&
@@ -105,16 +106,17 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa
      std::optional<ui::ImageModel> disabled_image;
      if (const std::optional<ui::ColorVariant> disabled_color =
              GetDisabledForegroundColor()) {
-@@ -469,6 +503,8 @@ void PageActionView::UpdateIconImage() {
+@@ -469,6 +504,9 @@ void PageActionView::UpdateIconImage() {
    } else {
      SetCrossfadeImage(ui::ImageModel());
    }
++  // Growser-gh96
 +  SetImageModel(STATE_HOVERED, highlighted_image);
 +  SetImageModel(STATE_PRESSED, highlighted_image);
  }
-
+ 
  void PageActionView::AnimateImage(
-@@ -520,6 +556,7 @@ void PageActionView::SetModel(PageActionModelInterface* model) {
+@@ -520,6 +558,7 @@ void PageActionView::SetModel(PageActionModelInterface* model) {
  }
  
  gfx::Size PageActionView::GetMinimumSize() const {
@@ -122,7 +124,7 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa
    gfx::Size icon_preferred_size = image_container_view()->GetPreferredSize();
    if (observation_.IsObserving() &&
        !observation_.GetSource()->GetImage().IsVectorIcon()) {
-@@ -530,6 +567,15 @@ gfx::Size PageActionView::GetMinimumSize() const {
+@@ -530,6 +569,15 @@ gfx::Size PageActionView::GetMinimumSize() const {
    }
  
    return icon_preferred_size;
@@ -138,7 +140,7 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa
  }
  
  bool PageActionView::IsBubbleShowing() const {
-@@ -754,6 +800,9 @@ void PageActionView::MaybeRecordCollapsedMetrics(int label_width) {
+@@ -754,6 +802,9 @@ void PageActionView::MaybeRecordCollapsedMetrics(int label_width) {
  }
  
  SkColor PageActionView::GetBackgroundColor() const {
@@ -148,7 +150,7 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e6ca93d014efa879e8a1616777eab4aa
    if (observation_.IsObserving() &&
        observation_.GetSource()->GetOverrideBackgroundColorId().has_value() &&
        GetColorProvider()) {
-@@ -764,6 +813,9 @@ SkColor PageActionView::GetBackgroundColor() const {
+@@ -764,6 +815,9 @@ SkColor PageActionView::GetBackgroundColor() const {
  }
  
  SkColor PageActionView::GetForegroundColor() const {
