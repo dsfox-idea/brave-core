@@ -6,7 +6,7 @@
 #ifndef BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_TOOLBAR_SPLIT_TABS_BUTTON_H_
 #define BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_TOOLBAR_SPLIT_TABS_BUTTON_H_
 
-#include "ui/menus/simple_menu_model.h"
+#include "ui/menus/simple_menu_model.h"  // Growser-gh92
 
 class SplitTabsToolbarButton;
 
@@ -25,6 +25,7 @@ using BraveSplitTabsToolbarButton = SplitTabsToolbarButton;
 
 #undef GetIconsForTesting
 
+// Growser-gh92
 namespace brave {
 
 // Implemented by BraveBrowserView, which owns view-only splits with pins.
@@ -42,6 +43,7 @@ class SplitTabsToolbarButton : public SplitTabsToolbarButton_ChromiumImpl,
   explicit SplitTabsToolbarButton(BrowserWindowInterface* browser);
   ~SplitTabsToolbarButton() override;
 
+  // Growser-gh92
   void UpdateIcon() override;
   void UpdateButtonVisibility() override;
 

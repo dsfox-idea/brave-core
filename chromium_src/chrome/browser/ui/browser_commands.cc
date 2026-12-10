@@ -34,6 +34,7 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
                                bool restore_defaults);
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only);
+// Growser-gh92
 bool CloseSplitSidebarPin(BrowserWindowInterface* browser,
                           tabs::TabInterface* tab);
 bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser);

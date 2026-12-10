@@ -9,34 +9,35 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
-#include <utility>
+#include <utility>  // Growser-gh92
 #include <vector>
 
 #include "base/containers/span.h"
-#include "base/functional/bind.h"
+#include "base/functional/bind.h"  // Growser-gh92
 #include "brave/browser/ui/brave_browser_window.h"
-#include "brave/browser/ui/sidebar/sidebar_utils.h"
+#include "brave/browser/ui/sidebar/sidebar_utils.h"  // Growser-gh92
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tree_tab_strip_collection_delegate.h"
-#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
+#include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"  // Growser-gh92
 #include "brave/browser/ui/tabs/tree_tab_model.h"
 #include "brave/components/tabs/public/brave_tab_strip_collection.h"
 #include "brave/components/tabs/public/tree_tab_node.h"
 #include "brave/components/tabs/public/tree_tab_node_tab_collection.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window.h"
-#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"  // Growser-gh92
 #include "chrome/browser/ui/tabs/features.h"
-#include "chrome/browser/ui/tabs/split_tab_metrics.h"
+#include "chrome/browser/ui/tabs/split_tab_metrics.h"  // Growser-gh92
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_service.h"
-#include "components/split_tabs/split_tab_visual_data.h"
+#include "components/split_tabs/split_tab_visual_data.h"  // Growser-gh92
 #include "components/tabs/public/tab_strip_collection.h"
 #include "components/tabs/public/unpinned_tab_collection.h"
 #include "content/public/browser/web_contents.h"
 #include "ui/base/models/list_selection_model.h"
 
+// Growser-gh92
 namespace {
 
 bool CanSplitTabInWindow(BrowserWindowInterface* browser,
@@ -149,6 +150,7 @@ bool BraveTabStripModel::IsOnlyActiveTabAndTreeDescendantsSelected() {
   return selected_indices == expected_indices;
 }
 
+// Growser-gh92
 void BraveTabStripModel::SplitWithActiveTab(int target_index) {
   if (!delegate()->IsNormalWindow() || closing_all() ||
       !ContainsIndex(target_index) || target_index == active_index()) {

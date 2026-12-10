@@ -139,7 +139,7 @@
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
-#include "chrome/browser/ui/views/toolbar/toolbar_view.h"
+#include "chrome/browser/ui/views/toolbar/toolbar_view.h"  // Growser-gh92
 #include "chrome/common/chrome_switches.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/test/base/in_process_browser_test.h"
@@ -3049,10 +3049,12 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   // Growser-gh61: rather than test the harness, these drive the
   // handlers directly and assert separately, with EventHandlerAt(), that a
   // real click at that point would be delivered to the entry.
+  // Growser-gh92
   ui::MouseEvent MouseEventAt(ui::EventType type,
                               const gfx::Point& p,
                               int modifiers = 0) {
     return ui::MouseEvent(type, p, p, ui::EventTimeForNow(),
+                          // Growser-gh92
                           ui::EF_LEFT_MOUSE_BUTTON | modifiers,
                           ui::EF_LEFT_MOUSE_BUTTON);
   }
@@ -4455,6 +4457,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 }
 
 // Growser-gh61
+// Growser-gh92
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
                        SplitViewHintAppearsOnlyWhenEditingExistingSidebarPin) {
   SetShowPinnedTabs(true);
@@ -4627,9 +4630,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 // this is the thing it can break without breaking anything else.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, AClickIsStillAClick) {
   SetShowPinnedTabs(true);
-  ASSERT_GT(HostedBySidebar(), 1);
+  ASSERT_GT(HostedBySidebar(), 1);  // Growser-gh92
 
   const std::vector<content::WebContents*> before = PinnedContents();
+  // Growser-gh92
   const int regular_index = tab_model()->IndexOfFirstNonPinnedTab();
   ASSERT_TRUE(tab_model()->ContainsIndex(regular_index));
   tab_model()->ActivateTabAt(regular_index);
@@ -4639,15 +4643,16 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, AClickIsStillAClick) {
   // That a real click would land here, rather than on something covering the
   // entry, is the half this test cannot drive itself.
   const gfx::Point center_in_screen =
-      EntryAt(clicked_index)->GetBoundsInScreen().CenterPoint();
+      EntryAt(clicked_index)->GetBoundsInScreen().CenterPoint();  // Growser-gh92
   views::View* handler = EventHandlerAt(center_in_screen);
-  ASSERT_EQ(EntryAt(clicked_index), handler)
+  ASSERT_EQ(EntryAt(clicked_index), handler)  // Growser-gh92
       << "a click on the entry would go to "
       << (handler ? handler->GetClassName() : "nothing");
 
-  views::View* entry = EntryAt(clicked_index);
+  views::View* entry = EntryAt(clicked_index);  // Growser-gh92
   const gfx::Point center = entry->GetLocalBounds().CenterPoint();
   entry->OnMousePressed(MouseEventAt(ui::EventType::kMousePressed, center));
+  // Growser-gh92
   EXPECT_EQ(
       views::Button::STATE_PRESSED,
       GetSidebarPinnedTabsView()->GetEntryForTesting(clicked_index)->GetState())
@@ -4655,8 +4660,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, AClickIsStillAClick) {
   entry->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
   RunLayout();
 
-  EXPECT_EQ(clicked_index, tab_model()->active_index());
+  EXPECT_EQ(clicked_index, tab_model()->active_index());  // Growser-gh92
   EXPECT_EQ(before, PinnedContents()) << "a click must not reorder anything";
+  // Growser-gh92
   EXPECT_FALSE(GetBraveMultiContentsView()->IsInSplitView());
 }
 

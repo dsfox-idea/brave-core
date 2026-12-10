@@ -11,6 +11,7 @@
 
 #undef SplitTabsToolbarButton
 
+// Growser-gh92
 namespace {
 
 constexpr int kSwapViews = 1;
@@ -29,6 +30,7 @@ SplitTabsToolbarButton::SplitTabsToolbarButton(BrowserWindowInterface* browser)
   split_tab_menu_ = CreateBraveSplitTabMenuModel(
       browser_->tab_strip_model(),
       SplitTabMenuModel::MenuSource::kToolbarButton);
+  // Growser-gh92
   pin_split_menu_.AddItemWithStringId(kSwapViews, IDS_SPLIT_TAB_REVERSE_VIEWS);
   pin_split_menu_.AddItemWithStringId(kSeparateViews,
                                       IDS_SPLIT_TAB_SEPARATE_VIEWS);
@@ -62,6 +64,7 @@ void SplitTabsToolbarButton::UpdateIcon() {
                         GetForegroundColor(ButtonState::STATE_DISABLED));
 }
 
+// Growser-gh92
 void SplitTabsToolbarButton::UpdateButtonVisibility() {
   const auto active_index = brave::GetPinSplitActiveIndex(browser_);
   if (!active_index) {

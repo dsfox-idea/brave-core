@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "brave/browser/ui/browser_commands.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh92
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
@@ -114,9 +114,11 @@ void BraveBrowserTabStripController::ExecuteContextMenuCommand(
   // We can add other specific situations when user want to.
   const auto split_id = model_->GetSplitForTab(index);
   if (command_id == TabStripModel::CommandCloseTab && split_id.has_value()) {
+    // Growser-gh92
     // Close only the clicked pane if there is a single selection or if the
     // active split supplies the two selected tabs.
     const tabs::TabInterface* active_tab = model_->GetActiveTab();
+    // Growser-gh92
     const auto selection_size = model_->selection_model().size();
     if (selection_size == 1 ||
         (active_tab && active_tab->IsSplit() && selection_size == 2)) {

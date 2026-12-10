@@ -6,5 +6,5 @@ index 516cb60831bc8b7d9d4266de43a216827bba7632..73eeb8d3aa6eb3a43b195be5a34cfa34
    <int value="10" label="New tab button"/>
    <int value="11" label="Link click shortcut"/>
    <int value="12" label="Mac menu bar"/>
-+  <int value="13" label="Option-click on a tab"/>
++  <int value="13" label="Option-click on a tab"/>  <!-- Growser-gh92 -->
  </enum>

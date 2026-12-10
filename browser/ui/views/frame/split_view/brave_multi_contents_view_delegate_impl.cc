@@ -8,7 +8,7 @@
 #include "base/types/to_address.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
-#include "brave/browser/ui/views/frame/brave_browser_view.h"
+#include "brave/browser/ui/views/frame/brave_browser_view.h"  // Growser-gh92
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "components/tabs/public/tab_interface.h"
@@ -33,6 +33,7 @@ void BraveMultiContentsViewDelegateImpl::WebContentsFocused(
     return;
   }
 
+  // Growser-gh92
   if (auto* view = BraveBrowserView::GetBrowserViewForBrowser(&*bwi_);
       view && view->ActivatePinSplitContents(contents)) {
     return;
@@ -63,6 +64,7 @@ void BraveMultiContentsViewDelegateImpl::WebContentsFocused(
 
 void BraveMultiContentsViewDelegateImpl::ResizeWebContents(double ratio,
                                                            bool done_resizing) {
+  // Growser-gh92
   auto* model = bwi_->GetTabStripModel();
   if (model->closing_all()) {
     return;
@@ -76,13 +78,14 @@ void BraveMultiContentsViewDelegateImpl::ResizeWebContents(double ratio,
   // TODO(https://github.com/brave/brave-browser/issues/33533):
   // Need to handle split view resize when web panel is active.
   // If not skip, crash happened now due to above reason.
-  if (!model->GetActiveTab() || !model->GetActiveTab()->IsSplit()) {
+  if (!model->GetActiveTab() || !model->GetActiveTab()->IsSplit()) {  // Growser-gh92
     return;
   }
 
   MultiContentsViewDelegateImpl::ResizeWebContents(ratio, done_resizing);
 }
 
+// Growser-gh92
 void BraveMultiContentsViewDelegateImpl::ReverseWebContents() {
   auto* model = bwi_->GetTabStripModel();
   if (model->closing_all()) {

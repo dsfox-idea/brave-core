@@ -230,15 +230,15 @@ if (!is_android) {
     ]
 
     deps = [
-      ":tabs_public",
+      ":tabs_public",  # Growser-gh92
       "//brave/browser/ui:brave_browser_window_header",
       "//brave/browser/ui:brave_tab_prefs",
-      "//brave/browser/ui/sidebar",
+      "//brave/browser/ui/sidebar",  # Growser-gh92
       "//brave/components/tabs",
       "//chrome/browser/ui:browser_window_header",
       "//chrome/browser/ui/tabs:features",
       "//chrome/browser/ui/tabs:tab_strip",
-      "//components/split_tabs",
+      "//components/split_tabs",  # Growser-gh92
     ]
 
     public_deps = [ ":tree_tab" ]

@@ -7,7 +7,7 @@ index 75fff65d3da77dc4e961b3e606cae5fa569fe888..791bc11ff54c45ac8528a84ae5e2fd95
  </action>
 -
 +
-+<action name="SplitViewCreated_OptionClick">
++<action name="SplitViewCreated_OptionClick">  <!-- Growser-gh92 -->
 +  <owner>support@growser.org</owner>
 +  <description>
 +    Recorded when the user creates a Split View by clicking a tab while

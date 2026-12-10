@@ -16,7 +16,7 @@
 #include "base/check.h"
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
-#include "base/functional/callback_helpers.h"
+#include "base/functional/callback_helpers.h"  // Growser-gh92
 #include "base/task/sequenced_task_runner.h"
 #include "brave/browser/brave_browser_features.h"
 #include "brave/browser/translate/brave_translate_utils.h"
@@ -69,7 +69,7 @@
 #include "chrome/browser/ui/browser_element_identifiers.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/exclusive_access/exclusive_access_manager.h"
-#include "chrome/browser/ui/exclusive_access/fullscreen_controller.h"
+#include "chrome/browser/ui/exclusive_access/fullscreen_controller.h"  // Growser-gh92
 #include "chrome/browser/ui/frame/window_frame_util.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/frame/browser_frame_view.h"
@@ -87,17 +87,17 @@
 #include "chrome/browser/ui/views/tabs/shared/tab_strip_flat_edge_button.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
-#include "chrome/browser/ui/views/toolbar/split_tabs_button.h"
+#include "chrome/browser/ui/views/toolbar/split_tabs_button.h"  // Growser-gh92
 #include "chrome/browser/ui/web_applications/app_browser_controller.h"
 #include "chrome/common/pref_names.h"
 #include "components/javascript_dialogs/tab_modal_dialog_manager.h"
 #include "components/omnibox/browser/location_bar_model.h"
 #include "components/permissions/permission_request_manager.h"
-#include "components/split_tabs/split_tab_visual_data.h"
+#include "components/split_tabs/split_tab_visual_data.h"  // Growser-gh92
 #include "components/tabs/public/tab_interface.h"
 #include "components/web_modal/web_contents_modal_dialog_manager.h"
 #include "content/public/browser/page_navigator.h"
-#include "content/public/browser/visibility.h"
+#include "content/public/browser/visibility.h"  // Growser-gh92
 #include "content/public/browser/web_contents.h"
 #include "extensions/buildflags/buildflags.h"
 #include "third_party/blink/public/common/input/web_mouse_event.h"
@@ -919,6 +919,7 @@ bool BraveBrowserView::MaybeUpdateDevtools(content::WebContents* web_contents) {
   // split tab is active when MultiContentsView shows split view now.
   // But, it could not when web panel is active and split view is opened
   // together. Early return to avoid crash from that.
+  // Growser-gh92
   if ((pin_split_tabs_ || sidebar::IsWebPanelTab(browser_, web_contents)) &&
       IsInSplitView()) {
     return DevtoolsUIController::From(browser_)->UpdateDevtools(web_contents,
@@ -935,6 +936,7 @@ bool BraveBrowserView::MaybeUpdateDevtools(content::WebContents* web_contents) {
 
 bool BraveBrowserView::MaybeUpdateSplitView(
     content::WebContents* web_contents) {
+  // Growser-gh92
   if (pin_split_tabs_) {
     auto* active = browser()->GetActiveTabInterface();
     auto* exclusive_access = ExclusiveAccessManager::From(browser());
@@ -986,6 +988,7 @@ void BraveBrowserView::OnWidgetWindowModalVisibilityChanged(
 }
 
 void BraveBrowserView::ShowSplitView(bool focus_active_view) {
+  // Growser-gh92
   if (pin_split_tabs_) {
     HideSplitView();
   }
@@ -994,6 +997,7 @@ void BraveBrowserView::ShowSplitView(bool focus_active_view) {
   UpdateRoundedCornersUI();
 }
 
+// Growser-gh92
 void BraveBrowserView::OnSplitTabChanged(const SplitTabChange& change) {
   if (pin_split_tabs_ && std::ranges::any_of(*pin_split_tabs_, [](auto handle) {
         auto* tab = handle.Get();
@@ -1005,6 +1009,7 @@ void BraveBrowserView::OnSplitTabChanged(const SplitTabChange& change) {
 }
 
 void BraveBrowserView::HideSplitView() {
+  // Growser-gh92
   base::WeakPtr<content::WebContents> inactive;
   const bool was_pin_split = pin_split_tabs_.has_value();
   if (was_pin_split) {
@@ -1016,6 +1021,7 @@ void BraveBrowserView::HideSplitView() {
     pin_split_subscriptions_.clear();
   }
   BrowserView::HideSplitView();
+  // Growser-gh92
   if (inactive && inactive.get() != GetActiveWebContents()) {
     inactive->UpdateWebContentsVisibility(content::Visibility::HIDDEN);
   }
@@ -1026,6 +1032,7 @@ void BraveBrowserView::HideSplitView() {
   UpdateRoundedCornersUI();
 }
 
+// Growser-gh92
 bool BraveBrowserView::MaybeOpenPinSplitForTab(tabs::TabInterface& target) {
   auto* model = browser()->GetTabStripModel();
   auto* active = model->GetActiveTab();
@@ -1400,9 +1407,10 @@ void BraveBrowserView::OnActiveTabChanged(content::WebContents* old_contents,
                                           content::WebContents* new_contents,
                                           int index,
                                           int reason) {
-  const bool tab_change_in_split_view =
+  const bool tab_change_in_split_view =  // Growser-gh92
       IsTabChangeInSplitView(old_contents, new_contents);
 
+  // Growser-gh92
   if (pin_split_tabs_) {
     if (tab_change_in_split_view) {
       // The base handler must see the incoming page as mounted in the active
@@ -1414,6 +1422,7 @@ void BraveBrowserView::OnActiveTabChanged(content::WebContents* old_contents,
     }
   }
   BrowserView::OnActiveTabChanged(old_contents, new_contents, index, reason);
+  // Growser-gh92
   if (pin_split_tabs_) {
     ShowPinSplitContents();
     UpdatePinSplitToolbarButton();

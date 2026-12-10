@@ -1230,7 +1230,7 @@ source_set("ui") {
     deps += [
       "//brave/browser/ui/views/brave_tooltips",
       "//brave/browser/ui/views/page_info",
-      "//components/split_tabs",
+      "//components/split_tabs",  # Growser-gh92
       "//ui/views/controls/webview",
     ]
   }

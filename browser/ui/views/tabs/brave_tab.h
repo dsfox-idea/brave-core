@@ -6,7 +6,7 @@
 #ifndef BRAVE_BROWSER_UI_VIEWS_TABS_BRAVE_TAB_H_
 #define BRAVE_BROWSER_UI_VIEWS_TABS_BRAVE_TAB_H_
 
-#include <memory>
+#include <memory>  // Growser-gh92
 #include <optional>
 #include <string>
 
@@ -29,7 +29,7 @@ class ImageButton;
 }  // namespace views
 
 namespace tabs {
-class TabInterface;
+class TabInterface;  // Growser-gh92
 class TreeTabNode;
 }  // namespace tabs
 
@@ -56,6 +56,7 @@ class BraveTab : public Tab
                                    int min_width,
                                    int standard_width);
 
+  // Growser-gh92
   static bool IsSplitViewClick(const ui::Event& event);
   static bool SplitWithActiveTabOnClick(tabs::TabInterface& target);
 
@@ -99,6 +100,7 @@ class BraveTab : public Tab
   void AddedToWidget() override;
   void RemovedFromWidget() override;
   bool IsHovering() const override;
+  // Growser-gh92
   bool OnMousePressed(const ui::MouseEvent& event) override;
   bool OnMouseDragged(const ui::MouseEvent& event) override;
   void OnMouseReleased(const ui::MouseEvent& event) override;
@@ -234,7 +236,7 @@ class BraveTab : public Tab
 
   raw_ptr<SmallAccentIconView> small_accent_icon_view_ = nullptr;  // not owned
 
-  std::unique_ptr<ui::MouseEvent> split_click_press_;
+  std::unique_ptr<ui::MouseEvent> split_click_press_;  // Growser-gh92
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
   base::ScopedObservation<containers::ContainersService,

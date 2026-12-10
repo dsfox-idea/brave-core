@@ -11,12 +11,13 @@
 
 #include "base/check.h"
 #include "base/feature_list.h"
-#include "base/functional/bind.h"
+#include "base/functional/bind.h"  // Growser-gh92
 #include "base/strings/utf_string_conversions.h"
-#include "base/task/sequenced_task_runner.h"
+#include "base/task/sequenced_task_runner.h"  // Growser-gh92
 #include "brave/browser/ui/containers/container_model.h"
-#include "brave/browser/ui/sidebar/sidebar_utils.h"
+#include "brave/browser/ui/sidebar/sidebar_utils.h"  // Growser-gh92
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+// Growser-gh92
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
@@ -28,7 +29,7 @@
 #include "brave/grit/brave_generated_resources.h"
 #include "cc/paint/paint_flags.h"
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"  // Growser-gh92
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/tabs/alert/tab_alert_controller.h"
 #include "chrome/browser/ui/tabs/features.h"
@@ -36,13 +37,13 @@
 #include "chrome/browser/ui/views/tabs/tab/alert_indicator_button.h"
 #include "chrome/browser/ui/views/tabs/tab/tab_close_button.h"
 #include "chrome/browser/ui/views/tabs/tab_slot_controller.h"
-#include "components/tabs/public/tab_interface.h"
+#include "components/tabs/public/tab_interface.h"  // Growser-gh92
 #include "components/vector_icons/vector_icons.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
 #include "ui/compositor/compositor.h"
 #include "ui/compositor/layer.h"
-#include "ui/events/event.h"
+#include "ui/events/event.h"  // Growser-gh92
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/favicon_size.h"
@@ -66,6 +67,7 @@ namespace {
 
 constexpr int kSmallAccentSize = 16;
 
+// Growser-gh92
 bool CanSplitWithActiveTab(tabs::TabInterface& target) {
   auto* browser = target.GetBrowserWindowInterface();
   if (!browser || browser->GetType() != BrowserWindowInterface::TYPE_NORMAL) {
@@ -145,6 +147,7 @@ std::u16string GetContainerNameForTab(const BraveTab& tab) {
 
 }  // namespace
 
+// Growser-gh92
 // static
 bool BraveTab::IsSplitViewClick(const ui::Event& event) {
   return event.IsMouseEvent() &&

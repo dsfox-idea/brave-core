@@ -7,7 +7,7 @@ index 18fa2791493f4eb35f5aa07faea108227b58762f..a7cfa72afb8eae1628896ebc3cf47cf1
    bool IsActiveTabInSplit();
 -  void ButtonPressed(const ui::Event& event);
 -  void UpdateButtonVisibility();
-+  virtual void ButtonPressed(const ui::Event& event);
-+  virtual void UpdateButtonVisibility();
++  virtual void ButtonPressed(const ui::Event& event);  // Growser-gh92
++  virtual void UpdateButtonVisibility();  // Growser-gh92
    void UpdateButtonIcon();
    void UpdateStatusIndicator(bool show_status_indicator);

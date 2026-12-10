@@ -88,6 +88,7 @@ class BraveTabStripModel : public TabStripModel {
   // split tabs.
   bool IsOnlyActiveTabAndTreeDescendantsSelected();
 
+  // Growser-gh92
   // Creates a native side-by-side split between unpinned tabs, placing the
   // earlier tab on the left.
   void SplitWithActiveTab(int target_index);

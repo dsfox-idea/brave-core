@@ -7,7 +7,7 @@ index 73121885defb993818a682baae571247ebe7bbba..d36161a4792295b8c3a9fe285e61a85f
    kLinkClick = 11,
    kMacMenuBar = 12,
 -  kMaxValue = kMacMenuBar
-+  kOptionClick = 13,
-+  kMaxValue = kOptionClick
++  kOptionClick = 13,  // Growser-gh92
++  kMaxValue = kOptionClick  // Growser-gh92
  };
  // LINT.ThenChange(//tools/metrics/histograms/metadata/tab/enums.xml:SplitTabCreatedSource)

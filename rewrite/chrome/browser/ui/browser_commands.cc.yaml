@@ -113,7 +113,7 @@ substitutions:
         // Growser-gh61
           const bool active_tab_only =
               only_active_split_tab_selected ||
-              sidebar::IsOnlyActivePinSplitSelected(browser) ||
+              sidebar::IsOnlyActivePinSplitSelected(browser) ||  // Growser-gh92
               static_cast<BraveTabStripModel*>(browser->GetTabStripModel())
                   ->IsOnlyActiveTabAndTreeDescendantsSelected();
           if (sidebar::ShouldCloseWindowForSidebarPins(browser, active_tab_only)) {
@@ -127,7 +127,7 @@ substitutions:
           }
           if (active_tab_only) {
             RecordTabCloseCount(1);
-            if (!sidebar::CloseSplitSidebarPin(browser, active_tab)) {
+            if (!sidebar::CloseSplitSidebarPin(browser, active_tab)) {  // Growser-gh92
               active_tab->GetContents()->Close();
             }
 
