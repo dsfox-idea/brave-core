@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/page_action/page_action_view.h b/chrome/browser/ui/views/page_action/page_action_view.h
-index 23f2f81454d9e93c843c0f3271a17e9855147239..584ae68c3e5ecdaffd5e5d8234f26198e278b231 100644
+index 23f2f81454d9e93c843c0f3271a17e9855147239..f9824111625827264c4d073e1921567ca3c70166 100644
 --- a/chrome/browser/ui/views/page_action/page_action_view.h
 +++ b/chrome/browser/ui/views/page_action/page_action_view.h
 @@ -157,6 +157,22 @@ class PageActionView : public IconLabelBubbleView,
@@ -20,7 +20,7 @@ index 23f2f81454d9e93c843c0f3271a17e9855147239..584ae68c3e5ecdaffd5e5d8234f26198
 +  std::optional<int> GetOverrideHeight() const;
 +  void OnPageActionModelVisualRefresh(PageActionModelInterface* model);
 +  bool ShouldAlwaysShowLabel() const override;
-+  void SetHiddenForOmniboxHover(bool hidden);
++  void SetHiddenForOmniboxHover(bool hidden);  // Growser-gh98
 +
   protected:
    static PageActionPassKey PassKey() { return PageActionPassKey(); }
@@ -29,8 +29,8 @@ index 23f2f81454d9e93c843c0f3271a17e9855147239..584ae68c3e5ecdaffd5e5d8234f26198
    bool chip_shown_metric_recorded_ = false;
    // Logical visibility. GetVisible() can be overridden by layouts/animations.
    bool declared_visible_ = false;
-+  bool hidden_for_omnibox_hover_ = false;
-+  void UpdateVisibility(const PageActionModelInterface& model);
++  bool hidden_for_omnibox_hover_ = false;  // Growser-gh98
++  void UpdateVisibility(const PageActionModelInterface& model);  // Growser-gh98
  
    // Used to record click event histogram. It's initialized to base::DoNothing()
    // for testing purpose.

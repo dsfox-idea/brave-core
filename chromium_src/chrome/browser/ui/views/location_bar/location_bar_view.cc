@@ -115,6 +115,7 @@ END_METADATA
 
 #include <chrome/browser/ui/views/location_bar/location_bar_view.cc>
 
+// Growser-gh98
 views::View* LocationBarView::GetLeadingLocationDecoration(
     bool /*allow_site_favicon*/) {
   return location_icon_view();

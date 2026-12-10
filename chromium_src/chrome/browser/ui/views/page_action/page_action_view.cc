@@ -54,6 +54,7 @@ std::optional<SkColor> GetBraveForegroundColor(
 
 namespace page_actions {
 
+// Growser-gh98
 void PageActionView::SetHiddenForOmniboxHover(bool hidden) {
   if (hidden_for_omnibox_hover_ == hidden) {
     return;

@@ -22,16 +22,17 @@
 #include "chrome/browser/history/history_service_factory.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
-#include "chrome/browser/ui/actions/chrome_action_id.h"
+#include "chrome/browser/ui/actions/chrome_action_id.h"  // Growser-gh98
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_view.h"
-#include "chrome/browser/ui/page_action/page_action_controller.h"
+#include "chrome/browser/ui/page_action/page_action_controller.h"  // Growser-gh98
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/view_ids.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
-#include "chrome/browser/ui/views/location_bar/location_icon_view.h"
+#include "chrome/browser/ui/views/location_bar/location_icon_view.h"  // Growser-gh98
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
+// Growser-gh98
 #include "chrome/browser/ui/views/page_action/page_action_container_view.h"
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/browser/ui/views/page_info/page_info_bubble_view_base.h"
@@ -39,7 +40,7 @@
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/interactive_test_utils.h"
 #include "chrome/test/base/search_test_utils.h"
-#include "chrome/test/base/ui_test_utils.h"
+#include "chrome/test/base/ui_test_utils.h"  // Growser-gh98
 #include "components/favicon/core/favicon_service.h"
 #include "components/favicon_base/favicon_types.h"
 #include "components/history/core/browser/history_service.h"
@@ -48,23 +49,25 @@
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_data_util.h"
 #include "components/search_engines/template_url_service.h"
-#include "components/tabs/public/tab_interface.h"
+#include "components/tabs/public/tab_interface.h"  // Growser-gh98
 #include "components/vector_icons/vector_icons.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
-#include "net/test/embedded_test_server/embedded_test_server.h"
+#include "net/test/embedded_test_server/embedded_test_server.h"  // Growser-gh98
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/ui_base_features.h"
-#include "ui/events/event.h"
+#include "ui/events/event.h"  // Growser-gh98
 #include "ui/gfx/image/image.h"
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/gfx/vector_icon_types.h"
+// Growser-gh98
 #include "ui/views/controls/button/label_button.h"
 #include "ui/views/controls/image_view.h"
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_observer.h"
+// Growser-gh98
 #include "ui/views/view_utils.h"
 #include "ui/views/widget/widget.h"
 
@@ -170,6 +173,7 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
       TemplateURLPrepopulateData::brave_search);
   TemplateURL brave_template_url(*brave_search_data);
 
+  // Growser-gh98
   ui::MouseEvent entered(ui::EventType::kMouseEntered, gfx::PointF(),
                          gfx::PointF(), {}, {}, {});
   location_bar()->OnMouseEntered(entered);
@@ -301,6 +305,7 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
             icon.GetVectorIcon().vector_icon());
 }
 
+// Growser-gh98
 IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
                        SiteFaviconAndControlsUseSeparateSlots) {
   net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);

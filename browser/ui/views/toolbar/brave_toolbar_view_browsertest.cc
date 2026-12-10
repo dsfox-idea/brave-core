@@ -566,6 +566,7 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, ExtensionsGlyphKeepsButtonSize) {
             button->GetMinimumSize());
 }
 
+// Growser-gh98
 // Narrow toolbars collapse the optional sidebar button before squeezing the
 // location bar. The bookmark button stays inside the location bar.
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
@@ -581,6 +582,7 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
   toolbar_bounds.set_width(location_bar_min + 150);
   toolbar_view_->SetBoundsRect(toolbar_bounds);
 
+  // Growser-gh98
   auto* bookmark = toolbar_view_->bookmark_button();
   ASSERT_TRUE(bookmark);
   EXPECT_EQ(bookmark->parent(), location_bar);

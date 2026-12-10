@@ -370,6 +370,7 @@ void BraveToolbarView::Init() {
     CreateWorkspaceButtonIfNeeded();
   }
 
+  // Growser-gh98
   bookmark_ = static_cast<BraveLocationBarView*>(location_bar_view_)
                   ->AddBookmarkButton(std::make_unique<BraveBookmarkButton>(
                       base::BindRepeating(callback, browser_,

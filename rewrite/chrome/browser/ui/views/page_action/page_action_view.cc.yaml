@@ -10,7 +10,7 @@ substitutions:
       re_flags: [DOTALL]
       replace: |
         \1
-          UpdateVisibility(model);
+          UpdateVisibility(model);  // Growser-gh98
 
   - description: |
       Also show the page action label when it must always be shown.
@@ -143,8 +143,8 @@ substitutions:
         (void PageActionView::UpdateIconImage\(\) \{.*?// If image does not have a vector icon, set it directly\.\n)(.*?drawing_icon_size\)\);\n)(.*?SetCrossfadeImage\(ui::ImageModel\(\)\);\n  }\n)(})
       re_flags: [DOTALL]
       replace: |-
-        \1  std::optional<ui::ImageModel> highlighted_image;
-        \2    const auto* model = observation_.GetSource();
+        \1  std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
+        \2    const auto* model = observation_.GetSource();  // Growser-gh96
             if (model->GetColorSource() == PageActionColorSource::kForeground &&
                 !PaintedOnSolidBackground() && !model->GetOverrideForegroundColor() &&
                 !model->GetOverrideForegroundColorId() &&
@@ -153,6 +153,6 @@ substitutions:
                   vector_icon, kColorBraveOmniboxActionIconHighlighted,
                   drawing_icon_size);
             }
-        \3  SetImageModel(STATE_HOVERED, highlighted_image);
+        \3  SetImageModel(STATE_HOVERED, highlighted_image);  // Growser-gh96
           SetImageModel(STATE_PRESSED, highlighted_image);
         \4

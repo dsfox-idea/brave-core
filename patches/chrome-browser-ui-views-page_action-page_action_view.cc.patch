@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/page_action/page_action_view.cc b/chrome/browser/ui/views/page_action/page_action_view.cc
-index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e3cc0c4555b0638f5175d13fe8bd7db68f9bf99f 100644
+index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..da14a8da40630d945f2b22335a4c907b0fa30e8a 100644
 --- a/chrome/browser/ui/views/page_action/page_action_view.cc
 +++ b/chrome/browser/ui/views/page_action/page_action_view.cc
 @@ -85,7 +85,7 @@ PageActionView::PageActionView(actions::ActionItem* action_item,
@@ -39,7 +39,7 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e3cc0c4555b0638f5175d13fe8bd7db6
 -  if (declared_changed) {
 -    visibility_changed_callbacks_.Notify(this);
 -  }
-+  UpdateVisibility(model);
++  UpdateVisibility(model);  // Growser-gh98
  
    if (visible) {
      SetLabel(model.GetText(), model.GetAccessibleName());
@@ -97,13 +97,13 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e3cc0c4555b0638f5175d13fe8bd7db6
        icon_image.IsVectorIcon() ? icon_size_ : icon_image.Size().width();
  
    // If image does not have a vector icon, set it directly.
-+  std::optional<ui::ImageModel> highlighted_image;
++  std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
    if (icon_image.IsVectorIcon()) {
      const gfx::VectorIcon& vector_icon =
          *icon_image.GetVectorIcon().vector_icon();
      SetImageModel(ui::ImageModel::FromVectorIcon(vector_icon, icon_color,
                                                   drawing_icon_size));
-+    const auto* model = observation_.GetSource();
++    const auto* model = observation_.GetSource();  // Growser-gh96
 +    if (model->GetColorSource() == PageActionColorSource::kForeground &&
 +        !PaintedOnSolidBackground() && !model->GetOverrideForegroundColor() &&
 +        !model->GetOverrideForegroundColorId() &&
@@ -119,7 +119,7 @@ index c34fb8acb36fb5a11c1b14541ff1e07ac6c6a8d9..e3cc0c4555b0638f5175d13fe8bd7db6
    } else {
      SetCrossfadeImage(ui::ImageModel());
    }
-+  SetImageModel(STATE_HOVERED, highlighted_image);
++  SetImageModel(STATE_HOVERED, highlighted_image);  // Growser-gh96
 +  SetImageModel(STATE_PRESSED, highlighted_image);
  }
  

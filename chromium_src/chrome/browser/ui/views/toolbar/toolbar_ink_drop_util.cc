@@ -5,7 +5,7 @@
 
 #include "chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h"
 
-#include "chrome/browser/ui/view_ids.h"
+#include "chrome/browser/ui/view_ids.h"  // Growser-gh98
 
 #define ConfigureInkDrop ConfigureInkDrop_UnUsed
 
@@ -16,6 +16,7 @@
 void ConfigureInkDrop(
     views::Button* host,
     std::unique_ptr<views::HighlightPathGenerator> highlight_generator) {
+  // Growser-gh98
   host->SetHasInkDropActionOnClick(true);
   views::InkDrop::Get(host)->SetMode(views::InkDropHost::InkDropMode::ON);
 

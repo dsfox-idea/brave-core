@@ -87,7 +87,7 @@ substitutions:
     regex:
       re_pattern: '(\n)(  )(const bool show_overriding_permission_chip =\n)'
       replace: |-
-        \1\2const bool show_keyword = ShouldShowKeywordBubble();
+        \1\2const bool show_keyword = ShouldShowKeywordBubble();  // Growser-gh98
         \2auto* promotion_button = GetSearchPromotionButton();
         \2const bool show_promotion = promotion_button && promotion_button->GetVisible();
         \2const bool show_location_icon_label = location_icon_view_->GetShowText();
@@ -96,7 +96,7 @@ substitutions:
         \2    !show_keyword && !show_promotion && !show_location_icon_label &&
         \2    show_location_icon);
 
-        \2constexpr int kSiteFaviconLeadingPadding = 4;
+        \2constexpr int kSiteFaviconLeadingPadding = 4;  // Growser-gh98
         \2constexpr int kSiteFaviconTextPadding = 6;
         \2const bool has_site_favicon = leading_location != location_icon_view_.get();
         \2LocationBarLayout leading_decorations(
@@ -108,24 +108,24 @@ substitutions:
   - description: 'Reuse the keyword state used to select the leading decoration.'
     regex:
       re_pattern: 'if \(ShouldShowKeywordBubble\(\)\)( \{\n    location_icon_view_->SetVisible\(false\);)'
-      replace: 'if (show_keyword)\1'
+      replace: 'if (show_keyword) /* Growser-gh98 */\1'
 
   - description: 'Lay out the search promotion button as a leading decoration.'
     regex:
       re_pattern: '\} else if \(location_icon_view_->GetShowText\(\) &&\s*!ShouldChipOverrideLocationIcon\(\)\) \{'
       replace: |-
-        } else if (show_promotion) {
+        } else if (show_promotion) {  // Growser-gh98
             leading_decorations.AddDecoration(
                 vertical_padding, location_height, false,
                 kLeadingDecorationMaxFraction, /*intra_item_padding=*/0, 0,
                 promotion_button);
-          } else if (show_location_icon_label && show_location_icon) {
+          } else if (show_location_icon_label && show_location_icon) {  // Growser-gh98
 
   - description: 'Let the Brave favicon layout control the moved site information button.'
     regex:
       re_pattern: '\} else if \(!ShouldChipOverrideLocationIcon\(\)\) \{\s*location_icon_view_->SetVisible\(true\);\s*leading_decorations.AddDecoration\(vertical_padding, location_height, false,\s*0, /\*intra_item_padding=\*/0, icon_left,\s*location_icon_view_\);'
       replace: |-
-        } else if (show_location_icon) {
+        } else if (show_location_icon) {  // Growser-gh98
             if (!has_site_favicon) {
               location_icon_view_->SetVisible(true);
             }
@@ -151,7 +151,7 @@ substitutions:
     regex:
       re_pattern: '(  std::unique_ptr<PageInfoBubbleSpecification> specification =\n      PageInfoBubbleSpecification::Builder\()views::BubbleAnchor\(this\),'
       replace: |2-
-          views::View* anchor = this;
+          views::View* anchor = this;  // Growser-gh98
           if (location_icon_view_->GetVisible()) {
             anchor = location_icon_view_;
           }
@@ -199,7 +199,7 @@ substitutions:
       re_pattern: |-
         (auto clear_all_button = )views::CreateVectorImageButton\(base::BindRepeating\(\n      static_cast<void \(OmniboxView::\*\)\(const std::u16string&\)>\(\n          &OmniboxView::SetUserText\),\n      base::Unretained\(omnibox_view_\), std::u16string\(\)\)\);
       replace: |-
-        \1std::make_unique<OmniboxClearButton>(
+        \1std::make_unique<OmniboxClearButton>(  // Growser-gh96
               base::BindRepeating(
                   static_cast<void (OmniboxView::*)(const std::u16string&)>(
                       &OmniboxView::SetUserText),
@@ -210,7 +210,7 @@ substitutions:
       re_pattern: |-
         SetImageFromVectorIconWithColor\(\n      clear_all_button_, icon,\n      \{kColorLocationBarClearAllButtonIcon,\n       kColorLocationBarClearAllButtonIconDisabled\}\);
       replace: |-
-        if (HasDarkChromeIconColors(GetColorProvider())) {
+        if (HasDarkChromeIconColors(GetColorProvider())) {  // Growser-gh96
             SetImageFromVectorIconWithColor(
                 clear_all_button_, icon,
                 {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,

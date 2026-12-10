@@ -10,6 +10,7 @@
 
 #include "base/check.h"
 #include "base/feature_list.h"
+// Growser-gh98
 #include "base/functional/bind.h"
 #include "base/scoped_multi_source_observation.h"
 #include "base/task/bind_post_task.h"
@@ -21,44 +22,49 @@
 // Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
 #include "brave/browser/ui/views/brave_actions/brave_actions_container.h"
-#include "brave/browser/ui/views/brave_actions/brave_shields_action_view.h"
+#include "brave/browser/ui/views/brave_actions/brave_shields_action_view.h"  // Growser-gh98
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_controller.h"
 #include "brave/browser/ui/views/location_bar/brave_search_conversion/promotion_button_view.h"
 #include "brave/browser/ui/views/location_bar/brave_shields_page_info_controller.h"
-#include "brave/browser/ui/views/toolbar/bookmark_button.h"
+#include "brave/browser/ui/views/toolbar/bookmark_button.h"  // Growser-gh98
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/components/commander/common/buildflags/buildflags.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/grit/brave_theme_resources.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/themes/theme_service_factory.h"
+// Growser-gh98
 #include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_theme.h"
+// Growser-gh98
 #include "chrome/browser/ui/page_action/page_action_properties_provider.h"
 #include "chrome/browser/ui/tab_ui_helper.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
-#include "chrome/browser/ui/views/location_bar/location_icon_view.h"
+#include "chrome/browser/ui/views/location_bar/location_icon_view.h"  // Growser-gh98
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
+// Growser-gh98
 #include "chrome/browser/ui/views/page_action/page_action_container_view.h"
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/grit/branded_strings.h"
-#include "components/favicon/content/content_favicon_driver.h"
+#include "components/favicon/content/content_favicon_driver.h"  // Growser-gh98
 #include "components/grit/brave_components_strings.h"
+// Growser-gh98
 #include "components/omnibox/browser/location_bar_model.h"
 #include "components/security_state/core/security_state.h"
 #include "components/tabs/public/tab_interface.h"
 #include "components/vector_icons/vector_icons.h"
 #include "components/version_info/channel.h"
 #include "content/public/browser/navigation_entry.h"
-#include "content/public/browser/web_contents.h"
+#include "content/public/browser/web_contents.h"  // Growser-gh98
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+// Growser-gh98
 #include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/resource/resource_bundle.h"
@@ -66,12 +72,13 @@
 #include "ui/gfx/geometry/rounded_corners_f.h"
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/skia_conversions.h"
-#include "ui/gfx/image/image.h"
+#include "ui/gfx/image/image.h"  // Growser-gh98
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/paint_vector_icon.h"
 #include "ui/views/controls/focus_ring.h"  // Growser-gh97
 #include "ui/views/accessibility/view_accessibility.h"  // Growser-gh98
 #include "ui/views/controls/highlight_path_generator.h"
+// Growser-gh98
 #include "ui/views/controls/image_view.h"
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_class_properties.h"
@@ -92,7 +99,7 @@
 
 namespace {
 
-constexpr int kOmniboxFaviconSize = 16;
+constexpr int kOmniboxFaviconSize = 16;  // Growser-gh98
 
 class BraveLocationBarViewFocusRingHighlightPathGenerator
     : public views::HighlightPathGenerator {
@@ -121,6 +128,7 @@ std::optional<BraveColorIds> GetFocusRingColor(Profile* profile) {
 
 }  // namespace
 
+// Growser-gh98
 class BraveLocationBarView::BubbleAnchorObserver : public views::ViewObserver {
  public:
   explicit BubbleAnchorObserver(base::RepeatingClosure on_changed)
@@ -188,6 +196,7 @@ void BraveLocationBarView::Init() {
   brave_actions_ = AddChildView(
       std::make_unique<BraveActionsContainer>(browser_, GetProfile()));
   brave_actions_->Init();
+  // Growser-gh98
   if (!is_popup_mode_ && browser_ &&
       browser_->GetType() == BrowserWindowInterface::TYPE_NORMAL) {
     site_favicon_ = AddChildView(std::make_unique<views::ImageView>());
@@ -255,10 +264,11 @@ void BraveLocationBarView::Update(content::WebContents* contents) {
     shields_page_info_controller_->UpdateWebContents(contents);
   }
 
-  UpdateSiteFavicon();
+  UpdateSiteFavicon();  // Growser-gh98
   LocationBarView::Update(contents);
 }
 
+// Growser-gh98
 BraveBookmarkButton* BraveLocationBarView::AddBookmarkButton(
     std::unique_ptr<BraveBookmarkButton> button) {
   bookmark_button_ = AddChildView(std::move(button));
@@ -355,6 +365,7 @@ void BraveLocationBarView::OnVisibleBoundsChanged() {
 }
 
 void BraveLocationBarView::OnChangedImpl(bool suppress_animations) {
+  // Growser-gh98
   UpdateOptionalButtons();
 
   // Invalidates the layout, so it picks up the visibility changes above.
@@ -426,12 +437,12 @@ void BraveLocationBarView::UpdateOptionalControlsVisibility() {
 void BraveLocationBarView::UpdateOptionalButtons() {
   const bool hide_controls = !ShouldShowOptionalControls();
   if (brave_actions_) {
-    brave_actions_->SetShouldHide(hide_controls || ShouldHidePageActionIcons());
+    brave_actions_->SetShouldHide(hide_controls || ShouldHidePageActionIcons());  // Growser-gh98
   }
 
   if (promotion_controller_) {
     const bool show_button =
-        !hide_controls &&
+        !hide_controls &&  // Growser-gh98
         promotion_controller_->ShouldShowSearchPromotionButton() &&
         !ShouldChipOverrideLocationIcon() && !ShouldShowKeywordBubble();
     promotion_controller_->Show(show_button);
@@ -443,6 +454,7 @@ std::vector<views::View*> BraveLocationBarView::GetRightMostTrailingViews() {
   if (brave_actions_) {
     views.push_back(brave_actions_);
   }
+  // Growser-gh98
   if (site_favicon_ && site_favicon_->GetVisible()) {
     views.push_back(location_icon_view());
   }
@@ -476,6 +488,7 @@ int BraveLocationBarView::GetMinimumTrailingWidth() const {
   if (brave_actions_ && brave_actions_->GetVisible()) {
     trailing_width += brave_actions_->GetMinimumSize().width() + elem_pad;
   }
+  // Growser-gh98
   if (bookmark_button_ && bookmark_button_->GetVisible()) {
     trailing_width += bookmark_button_->GetPreferredSize().width() + elem_pad;
   }
@@ -540,12 +553,13 @@ void BraveLocationBarView::OnThemeChanged() {
 }
 
 void BraveLocationBarView::AddedToWidget() {
-  LocationBarView::AddedToWidget();
+  LocationBarView::AddedToWidget();  // Growser-gh98
   SetupShadow();
 }
 
 void BraveLocationBarView::ChildVisibilityChanged(views::View* child) {
   LocationBarView::ChildVisibilityChanged(child);
+  // Growser-gh98
   // Layout determines the location icon's visibility along with its position.
   if (child == location_icon_view()) {
     return;

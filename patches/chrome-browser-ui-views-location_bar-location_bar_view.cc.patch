@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778688457a2 100644
+index a6921243f52866a61e1a2a66009f26ecb7bb8a95..548cb79ac40ee54cdb9aed82cfa0c6599480c797 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
 @@ -342,7 +342,7 @@ void LocationBarView::Init() {
@@ -49,7 +49,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
 -      static_cast<void (OmniboxView::*)(const std::u16string&)>(
 -          &OmniboxView::SetUserText),
 -      base::Unretained(omnibox_view_), std::u16string()));
-+  auto clear_all_button = std::make_unique<OmniboxClearButton>(
++  auto clear_all_button = std::make_unique<OmniboxClearButton>(  // Growser-gh96
 +      base::BindRepeating(
 +          static_cast<void (OmniboxView::*)(const std::u16string&)>(
 +              &OmniboxView::SetUserText),
@@ -93,7 +93,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
    // label/chip.
    const double kLeadingDecorationMaxFraction = 0.5;
  
-+  const bool show_keyword = ShouldShowKeywordBubble();
++  const bool show_keyword = ShouldShowKeywordBubble();  // Growser-gh98
 +  auto* promotion_button = GetSearchPromotionButton();
 +  const bool show_promotion = promotion_button && promotion_button->GetVisible();
 +  const bool show_location_icon_label = location_icon_view_->GetShowText();
@@ -102,7 +102,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
 +      !show_keyword && !show_promotion && !show_location_icon_label &&
 +      show_location_icon);
 +
-+  constexpr int kSiteFaviconLeadingPadding = 4;
++  constexpr int kSiteFaviconLeadingPadding = 4;  // Growser-gh98
 +  constexpr int kSiteFaviconTextPadding = 6;
 +  const bool has_site_favicon = leading_location != location_icon_view_.get();
 +  LocationBarLayout leading_decorations(
@@ -117,7 +117,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
    }
  
 -  if (ShouldShowKeywordBubble()) {
-+  if (show_keyword) {
++  if (show_keyword) /* Growser-gh98 */ {
      location_icon_view_->SetVisible(false);
      leading_decorations.AddDecoration(
          vertical_padding, location_height, false, kLeadingDecorationMaxFraction,
@@ -125,12 +125,12 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
      selected_keyword_view_->SetKeyword(keyword);
 -  } else if (location_icon_view_->GetShowText() &&
 -             !ShouldChipOverrideLocationIcon()) {
-+  } else if (show_promotion) {
++  } else if (show_promotion) {  // Growser-gh98
 +    leading_decorations.AddDecoration(
 +        vertical_padding, location_height, false,
 +        kLeadingDecorationMaxFraction, /*intra_item_padding=*/0, 0,
 +        promotion_button);
-+  } else if (show_location_icon_label && show_location_icon) {
++  } else if (show_location_icon_label && show_location_icon) {  // Growser-gh98
      location_icon_view_->SetVisible(true);
      leading_decorations.AddDecoration(
          vertical_padding, location_height, false, kLeadingDecorationMaxFraction,
@@ -140,7 +140,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
 -    leading_decorations.AddDecoration(vertical_padding, location_height, false,
 -                                      0, /*intra_item_padding=*/0, icon_left,
 -                                      location_icon_view_);
-+  } else if (show_location_icon) {
++  } else if (show_location_icon) {  // Growser-gh98
 +    if (!has_site_favicon) {
 +      location_icon_view_->SetVisible(true);
 +    }
@@ -213,7 +213,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
 -      clear_all_button_, icon,
 -      {kColorLocationBarClearAllButtonIcon,
 -       kColorLocationBarClearAllButtonIconDisabled});
-+  if (HasDarkChromeIconColors(GetColorProvider())) {
++  if (HasDarkChromeIconColors(GetColorProvider())) {  // Growser-gh96
 +    SetImageFromVectorIconWithColor(
 +        clear_all_button_, icon,
 +        {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,
@@ -231,7 +231,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..decab007711a0e4f2d957ad2d0c66778
  
    DCHECK(GetWidget());
  
-+  views::View* anchor = this;
++  views::View* anchor = this;  // Growser-gh98
 +  if (location_icon_view_->GetVisible()) {
 +    anchor = location_icon_view_;
 +  }

@@ -1,11 +1,12 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_icon_view.cc b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a409505e5bdebf 100644
+index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..fbbeeb52512124c918370c82d8c64b0c24d4a9e5 100644
 --- a/chrome/browser/ui/views/location_bar/location_icon_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_icon_view.cc
-@@ -217,6 +217,13 @@ void LocationIconView::MaybeAnimateIcon(bool open) {
+@@ -217,6 +217,14 @@ void LocationIconView::MaybeAnimateIcon(bool open) {
      views::SingleAnimatedImageContainer::AnimationDefinition definition;
      definition.resource_id = IDR_PAGE_INFO_LOTTIE;
      definition.color = GetForegroundColor();
++    // Growser-gh98
 +    const auto& button_icon =
 +        GetImageModel(open || GetState() == STATE_HOVERED ? STATE_HOVERED
 +                                                         : STATE_NORMAL);
@@ -13,10 +14,10 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a40950
 +      definition.color = button_icon->GetVectorIcon().color().ResolveToSkColor(
 +          GetColorProvider());
 +    }
-
+ 
      views::SingleAnimatedImageContainer::AnimationConfig config;
      config.tween = gfx::Tween::FAST_OUT_SLOW_IN_3;
-@@ -330,7 +337,46 @@ void LocationIconView::UpdateIcon() {
+@@ -330,7 +338,48 @@ void LocationIconView::UpdateIcon() {
    }
  #endif
  
@@ -25,7 +26,7 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a40950
 +  std::optional<ui::ImageModel> inactive_image;
 +  const auto* vector_icon =
 +      icon.IsVectorIcon() ? icon.GetVectorIcon().vector_icon() : nullptr;
-+  const auto* provider = GetColorProvider();
++  const auto* provider = GetColorProvider();  // Growser-gh98
 +  if (provider && vector_icon &&
 +      (vector_icon == &kLeoTuneSmallIcon ||
 +       vector_icon == &omnibox::kPageInfoCustomIcon ||
@@ -43,7 +44,7 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a40950
 +          *vector_icon, kColorBraveOmniboxActionIconHighlighted, size);
 +      inactive_image = ui::ImageModel::FromVectorIcon(
 +          *vector_icon, kColorOmniboxActionIconInactive, size);
-+    } else {
++    } else {  // Growser-gh98
 +      icon = ui::ImageModel::FromVectorIcon(*vector_icon, kColorToolbarButtonIcon,
 +                                           size);
 +      const SkColor hover = provider->GetColor(kColorToolbarButtonIconHovered);
@@ -65,7 +66,7 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a40950
  }
  
  void LocationIconView::UpdateBackground() {
-@@ -346,6 +392,7 @@ void LocationIconView::UpdateBackground() {
+@@ -346,6 +395,7 @@ void LocationIconView::UpdateBackground() {
  
    SetBackgroundColor(GetColorProvider()->GetColor(id));
  
@@ -73,7 +74,7 @@ index 035e8b5c14254c62a168f8d8309fa164d0b3e59f..100e4d7c91612df5188533ca80a40950
    if (is_text_dangerous) {
      ConfigureInkDropForRefresh2023(this, kColorOmniboxSecurityChipInkDropHover,
                                     kColorOmniboxSecurityChipInkDropRipple);
-@@ -358,6 +405,9 @@ void LocationIconView::UpdateBackground() {
+@@ -358,6 +408,10 @@ void LocationIconView::UpdateBackground() {
  void LocationIconView::OnIconFetched(const gfx::Image& image) {
    CHECK(!image.IsEmpty(), base::NotFatalUntil::M162);
    SetImageModel(ui::ImageModel::FromImage(image));

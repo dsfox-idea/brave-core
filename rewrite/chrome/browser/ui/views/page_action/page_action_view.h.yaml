@@ -30,12 +30,12 @@ substitutions:
         std::optional<int> GetOverrideHeight() const;
         void OnPageActionModelVisualRefresh(PageActionModelInterface* model);
         bool ShouldAlwaysShowLabel() const override;
-        void SetHiddenForOmniboxHover(bool hidden);
+        void SetHiddenForOmniboxHover(bool hidden);  // Growser-gh98
 
   - description: Store and apply the hover visibility constraint per view.
     regex:
       pattern: 'bool declared_visible_ = false;'
       replace: |-
         bool declared_visible_ = false;
-          bool hidden_for_omnibox_hover_ = false;
-          void UpdateVisibility(const PageActionModelInterface& model);
+          bool hidden_for_omnibox_hover_ = false;  // Growser-gh98
+          void UpdateVisibility(const PageActionModelInterface& model);  // Growser-gh98
