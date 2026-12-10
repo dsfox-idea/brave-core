@@ -1526,7 +1526,7 @@
 "PrivateTabSearch" = "Приватная вкладка";
 
 /* Accessibility title for a quick search button that performs Ask Leo with the input value */
-"quickSearchAskLeoAccessibility" = "Задайте вопрос Leo";
+"quickSearchAskLeoAccessibility" = "Спросить Leo";
 
 /* Accessibility title for button that opens edit screens for quick search engines. */
 "quickSearchEditAccessibility" = "Изменить быстрый поиск";
@@ -3027,3 +3027,7 @@
 "playlistFolders.subtitleItemCountFormat" = "Элементов: %lld";
 
 "tabGrid.tabsCountFormat" = "Вкладок: %lld";
+
+/* growser#302: translations for keys this file is read for (scripts/ios-translations.py). */
+"tabs.settings.enableToolbarGesturesDescription" = "Быстро переключайтесь между вкладками, смахивая влево или вправо по нижней панели инструментов";
+"tabs.settings.enableToolbarGesturesTitle" = "Включить жесты панели инструментов";
