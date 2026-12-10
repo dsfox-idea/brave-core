@@ -1,0 +1,10 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Make the shared profile color preset available to the picker.
+    regex:
+      re_pattern: '(source_set\("customize_chrome_colors_impl"\) \{[\s\S]*?  deps = \[\n)'
+      replace: '\1    "//brave/ui/color:profile_color_presets",\n'

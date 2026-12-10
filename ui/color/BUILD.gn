@@ -36,3 +36,8 @@ source_set("brave_color_mixers") {
     "//ui/color/dynamic_color",
   ]
 }
+
+source_set("profile_color_presets") {
+  public = [ "profile_color_presets.h" ]
+  public_deps = [ "//skia" ]
+}

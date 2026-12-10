@@ -12,6 +12,7 @@ source_set("unit_tests") {
     "//base/test:test_support",
     "//brave/browser/ui/darker_theme",
     "//brave/ui/color:nala_color_id",
+    "//brave/ui/color:profile_color_presets",
     "//chrome/browser/ui/color:color_headers",
     "//chrome/browser/ui/color:mixers",
     "//skia",

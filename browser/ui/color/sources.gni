@@ -27,8 +27,10 @@ if (!is_android) {
     "//brave/components/playlist/core/common/buildflags",
     "//brave/components/speedreader/common/buildflags",
     "//brave/ui/color:brave_color_mixers",
+    "//brave/ui/color:profile_color_presets",
     "//skia",
     "//ui/color",
+    "//ui/color/dynamic_color",
     "//ui/gfx",
     "//ui/native_theme",
   ]
