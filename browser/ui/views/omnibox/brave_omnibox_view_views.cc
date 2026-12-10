@@ -12,7 +12,7 @@
 #include <string_view>  // Growser-gh78
 #include <utility>
 
-#include "base/auto_reset.h"
+#include "base/auto_reset.h"  // Growser-gh97
 #include "base/functional/callback.h"
 // Growser-gh78
 #include "base/i18n/break_iterator.h"
@@ -35,12 +35,12 @@
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
-#include "chrome/browser/ui/views/omnibox/omnibox_placeholder_util.h"
+#include "chrome/browser/ui/views/omnibox/omnibox_placeholder_util.h"  // Growser-gh97
 #include "chrome/grit/generated_resources.h"
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/location_bar_model.h"  // Growser-gh78
 #include "components/omnibox/browser/omnibox_client.h"
-#include "components/omnibox/browser/page_classification_functions.h"
+#include "components/omnibox/browser/page_classification_functions.h"  // Growser-gh97
 #include "components/search_engines/template_url_service.h"
 // Growser-gh78
 #include "components/security_state/core/security_state.h"
@@ -62,7 +62,7 @@
 // Growser-gh96
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/range/range.h"
-#include "ui/gfx/scoped_canvas.h"
+#include "ui/gfx/scoped_canvas.h"  // Growser-gh97
 #include "ui/gfx/text_elider.h"
 // Growser-gh78
 #include "ui/gfx/text_utils.h"
@@ -134,6 +134,7 @@ bool CanShowPageTitle(std::u16string_view title) {
     }
   }
   return true;
+// Growser-gh97
 SkColor GetAddressTextColor(const ui::ColorProvider& colors,
                             SkColor background) {
   return color_utils::BlendForMinContrast(
@@ -320,6 +321,7 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 }
 
 // Growser-gh96
+// Growser-gh97
 bool BraveOmniboxViewViews::PaintRestingNtpPlaceholder(gfx::Canvas* canvas) {
   const auto* colors = GetColorProvider();
   const auto* model = controller()->edit_model();
@@ -379,6 +381,7 @@ void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
   }
 
   // Chromium applies certificate warning styling separately.
+  // Growser-gh97
   const auto* model = controller()->edit_model();
   const bool editing =
       HasFocus() || model->has_focus() || model->user_input_in_progress();

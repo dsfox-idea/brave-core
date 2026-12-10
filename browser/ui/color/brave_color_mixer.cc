@@ -737,7 +737,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
   // Transparent indicates that controls should keep their original images.
   mixer[kColorBraveOmniboxActionIconHighlighted] = {SK_ColorTRANSPARENT};
   mixer[kColorBraveOmniboxAddressText] = {kColorOmniboxText};
-  mixer[kColorLocationBarBackgroundHovered] = {kColorLocationBarBackground};
+  mixer[kColorLocationBarBackgroundHovered] = {kColorLocationBarBackground};  // Growser-gh97
 
   if (!key.custom_theme) {
     mixer[kColorToolbarContentAreaSeparator] = {nala::kColorDividerSubtle};
@@ -773,6 +773,7 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
     }
   }
 
+// Growser-gh97
 #if BUILDFLAG(IS_MAC)
   if (is_dark && !key.custom_theme && !ShouldApplyHighContrastColors(key) &&
       key.scheme_variant != ui::ColorProviderKey::SchemeVariant::kDarker) {

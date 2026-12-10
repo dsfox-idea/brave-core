@@ -49,7 +49,7 @@ substitutions:
       re_flags: [MULTILINE]
       replace: |-
         \1// correctly enable subpixel AA.
-        \1const bool update_text_contrast =
+        \1const bool update_text_contrast =  // Growser-gh97
         \1    !omnibox_view_->HasFocus() &&
         \1    !GetOmniboxController()->edit_model()->has_focus() && !input_in_progress &&
         \1    HasDarkChromeIconColors(color_provider) &&

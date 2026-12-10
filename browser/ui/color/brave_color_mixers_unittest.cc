@@ -95,6 +95,7 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
             unavailable);
   EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText),
             available);
+  // Growser-gh97
   EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
             color_provider().GetColor(kColorOmniboxResultsBackground));
   EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackground),
@@ -115,6 +116,7 @@ TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
 TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
   AddUiAndChromeColorMixers();
   EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
+  // Growser-gh97
   EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
             color_provider().GetColor(kColorLocationBarBackground));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonBase),

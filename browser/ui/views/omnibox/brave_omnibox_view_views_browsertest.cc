@@ -8,12 +8,12 @@
 #include <memory>
 #include <string_view>  // Growser-gh78
 
-#include "base/command_line.h"
+#include "base/command_line.h"  // Growser-gh97
 #include "base/strings/utf_string_conversions.h"
 #include "base/test/run_until.h"  // Growser-gh78
 #include "base/test/test_future.h"
 #include "brave/browser/brave_browser_features.h"
-#include "brave/browser/ui/color/brave_color_mixer.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"  // Growser-gh97
 #include "brave/browser/url_sanitizer/url_sanitizer_service_factory.h"
 #include "brave/components/brave_component_updater/browser/local_data_files_service.h"  // Growser-400
 #include "brave/components/url_sanitizer/core/browser/url_sanitizer_service.h"
@@ -53,7 +53,7 @@
 #include "ui/color/color_provider.h"  // Growser-gh97
 #include "ui/gfx/render_text_test_api.h"  // Growser-gh97
 #include "ui/strings/grit/ui_strings.h"
-#include "ui/views/controls/focus_ring.h"
+#include "ui/views/controls/focus_ring.h"  // Growser-gh97
 #include "ui/views/controls/textfield/textfield.h"
 // Growser-gh78
 #include "ui/views/focus/focus_manager.h"
@@ -129,6 +129,7 @@ class BraveOmniboxViewViewsTest : public InProcessBrowserTest {
   std::unique_ptr<content::BrowserTestClipboardScope> clipboard_scope_;
 };
 
+// Growser-gh97
 #if BUILDFLAG(IS_MAC)
 class BraveDarkOmniboxViewViewsTest : public BraveOmniboxViewViewsTest {
  public:

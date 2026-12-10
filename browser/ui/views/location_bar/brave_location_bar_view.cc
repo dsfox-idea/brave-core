@@ -13,7 +13,7 @@
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/themes/brave_theme_service.h"
 #include "brave/browser/ui/color/brave_color_id.h"
-#include "brave/browser/ui/color/brave_color_mixer.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"  // Growser-gh97
 #include "brave/browser/ui/page_info/features.h"
 // Growser-gh12
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
@@ -48,7 +48,7 @@
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/image/image_skia.h"
 #include "ui/gfx/paint_vector_icon.h"
-#include "ui/views/controls/focus_ring.h"
+#include "ui/views/controls/focus_ring.h"  // Growser-gh97
 #include "ui/views/controls/highlight_path_generator.h"
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
@@ -297,6 +297,7 @@ gfx::Size BraveLocationBarView::GetMinimumSize() const {
 void BraveLocationBarView::OnThemeChanged() {
   LocationBarView::OnThemeChanged();
 
+  // Growser-gh97
   if (auto* focus_ring = views::FocusRing::Get(this)) {
     focus_ring->SetHaloThickness(
         HasDarkChromeIconColors(GetColorProvider())

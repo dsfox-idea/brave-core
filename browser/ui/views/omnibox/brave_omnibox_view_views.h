@@ -58,6 +58,7 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   void UpdateContextMenu(ui::SimpleMenuModel* menu_contents) override;
 
  private:
+  // Growser-gh97
   bool PaintRestingNtpPlaceholder(gfx::Canvas* canvas);
   bool ShouldShowPlaceholderText() const override;
   void OnFocus() override;
@@ -87,7 +88,7 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
                                                  int event_flags,
                                                  std::u16string clipboard_text);
 
-  bool suppress_native_ntp_placeholder_ = false;
+  bool suppress_native_ntp_placeholder_ = false;  // Growser-gh97
   base::WeakPtrFactory<BraveOmniboxViewViews> weak_factory_{this};
 };
 

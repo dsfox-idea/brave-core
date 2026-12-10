@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
-index a6921243f52866a61e1a2a66009f26ecb7bb8a95..7573b630b8f080cacf12375614eefff7b7293ed1 100644
+index a6921243f52866a61e1a2a66009f26ecb7bb8a95..4f9a5d06c217d6eff8abbf762b693de7f4fa8cb3 100644
 --- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
 +++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
 @@ -342,7 +342,7 @@ void LocationBarView::Init() {
@@ -137,7 +137,7 @@ index a6921243f52866a61e1a2a66009f26ecb7bb8a95..7573b630b8f080cacf12375614eefff7
  
    // Keep the views::Textfield in sync. It needs an opaque background to
    // correctly enable subpixel AA.
-+  const bool update_text_contrast =
++  const bool update_text_contrast =  // Growser-gh97
 +      !omnibox_view_->HasFocus() &&
 +      !GetOmniboxController()->edit_model()->has_focus() && !input_in_progress &&
 +      HasDarkChromeIconColors(color_provider) &&
