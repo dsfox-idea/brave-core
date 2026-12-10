@@ -59,6 +59,8 @@ bool UsesBlackProfilePalette(const ui::ColorProviderKey& key) {
   using Source = ui::ColorProviderKey::UserColorSource;
 
   if (key.color_mode != ColorMode::kDark || key.custom_theme ||
+      key.system_theme != ui::SystemTheme::kDefault ||
+      key.forced_colors != ui::ColorProviderKey::ForcedColors::kNone ||
       ShouldApplyHighContrastColors(key) ||
       key.scheme_variant == Scheme::kDarker) {
     return false;
