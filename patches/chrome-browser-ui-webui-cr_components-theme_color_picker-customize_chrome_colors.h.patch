@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h b/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
+index a35723a40c9b740b5022ba7e65891fabf961042f..670452c83623860bb13e3cc65343c8e24f59392f 100644
+--- a/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
++++ b/chrome/browser/ui/webui/cr_components/theme_color_picker/customize_chrome_colors.h
+@@ -47,7 +47,7 @@ struct DynamicColorInfo {
+   ui::mojom::BrowserColorVariant variant;
+ };
+ 
+-extern const std::array<DynamicColorInfo, 13> kDynamicCustomizeChromeColors;
++extern const std::array<DynamicColorInfo, 14> kDynamicCustomizeChromeColors;
+ 
+ SkColor HueToSkColor(float hue);
+ 

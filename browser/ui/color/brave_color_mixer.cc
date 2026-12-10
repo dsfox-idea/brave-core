@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/color/brave_color_mixer.h"
 
+#include "base/no_destructor.h"
 #include "base/numerics/safe_conversions.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/color_palette.h"
@@ -14,6 +15,7 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/ui/color/brave_ref_color_mixer.h"
 #include "brave/ui/color/nala/nala_color_id.h"
+#include "brave/ui/color/profile_color_presets.h"
 #include "build/build_config.h"
 #include "chrome/browser/themes/theme_properties.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
@@ -28,6 +30,7 @@
 #include "ui/color/color_provider_key.h"
 #include "ui/color/color_provider_manager.h"
 #include "ui/color/color_recipe.h"
+#include "ui/color/dynamic_color/palette_factory.h"
 #include "ui/gfx/color_palette.h"
 #include "ui/gfx/color_utils.h"
 #include "ui/native_theme/native_theme.h"
@@ -49,6 +52,32 @@ namespace {
 // Can't include //chrome/browser/ui/omnibox in here due to circular deps.
 constexpr float kOmniboxOpacityHovered = 0.10f;
 constexpr float kOmniboxOpacitySelected = 0.16f;
+
+bool UsesBlackProfilePalette(const ui::ColorProviderKey& key) {
+  using ColorMode = ui::ColorProviderKey::ColorMode;
+  using Scheme = ui::ColorProviderKey::SchemeVariant;
+  using Source = ui::ColorProviderKey::UserColorSource;
+
+  if (key.color_mode != ColorMode::kDark || key.custom_theme ||
+      ShouldApplyHighContrastColors(key) ||
+      key.scheme_variant == Scheme::kDarker) {
+    return false;
+  }
+
+  return key.user_color_source == Source::kBaseline ||
+         (key.user_color_source == Source::kAccent &&
+          key.scheme_variant == Scheme::kNeutral &&
+          key.user_color == brave::kBlackProfileColorSeed);
+}
+
+SkColor GetBlackProfileTone(int tone) {
+  static const base::NoDestructor<std::unique_ptr<ui::Palette>> palette(
+      ui::GeneratePalette(brave::kBlackProfileColorSeed,
+                          ui::ColorProviderKey::SchemeVariant::kNeutral));
+  constexpr color_utils::HSL kRemoveSaturation = {-1.0, 0.0, -1.0};
+  return color_utils::HSLShift((*palette)->neutral().get(tone),
+                               kRemoveSaturation);
+}
 
 SkColor PickColorContrastingToToolbar(const ui::ColorProviderKey& key,
                                       const ui::ColorMixer& mixer,
@@ -800,6 +829,20 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
   mixer[kColorOmniboxSecurityChipDangerousBackground] = {SK_ColorTRANSPARENT};
   mixer[kColorOmniboxSecurityChipText] = {kColorOmniboxSecurityChipDangerous};
 
+  if (UsesBlackProfilePalette(key)) {
+    // Use the same Black surfaces for the default dark theme and the swatch,
+    // while leaving the profile's other color roles to the usual mixers.
+    mixer[ui::kColorFrameActive] = {GetBlackProfileTone(8)};
+    mixer[ui::kColorFrameInactive] = {ui::kColorFrameActive};
+    mixer[kColorToolbar] = {GetBlackProfileTone(12)};
+    mixer[kColorLocationBarBackground] = {kColorToolbar};
+    mixer[kColorOmniboxResultsBackground] = {GetBlackProfileTone(17)};
+    mixer[kColorLocationBarBackgroundHovered] = {kColorOmniboxResultsBackground};
+    mixer[kColorOmniboxResultsBackgroundHovered] = {GetBlackProfileTone(22)};
+    mixer[kColorOmniboxResultsBackgroundSelected] = {GetBlackProfileTone(24)};
+    mixer[kColorToolbarContentAreaSeparator] = {GetBlackProfileTone(20)};
+  }
+
 #if defined(TOOLKIT_VIEWS)
   if (!base::FeatureList::IsEnabled(
           darker_theme::features::kBraveDarkerTheme) ||
@@ -853,11 +896,6 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
     mixer[kColorSidebarButtonPressed] = {
         postprocessing_mixer.GetResultColor(kColorToolbarButtonActivated)};
   }
-
-  if (!key.custom_theme) {
-    mixer[kColorToolbarContentAreaSeparator] = {
-        postprocessing_mixer.GetResultColor(kColorToolbar)};
-  }
 #endif  // defined(TOOLKIT_VIEWS)
 }
 
@@ -883,6 +921,10 @@ void AddBravifiedTabStripColorMixer(ui::ColorProvider* provider,
   mixer[kColorTabBackgroundActiveFrameActive] = {kColorToolbar};
   mixer[kColorTabBackgroundActiveFrameInactive] = {
       kColorTabBackgroundActiveFrameActive};
+  if (UsesBlackProfilePalette(key)) {
+    mixer[kColorTabBackgroundInactiveFrameActive] = {ui::kColorFrameActive};
+    mixer[kColorTabBackgroundInactiveFrameInactive] = {ui::kColorFrameInactive};
+  }
   mixer[kColorTabDividerFrameActive] =
       ui::AlphaBlend({nala::kColorDividerStrong},
                      {kColorTabBackgroundInactiveFrameActive}, 0.75 * 0xff);

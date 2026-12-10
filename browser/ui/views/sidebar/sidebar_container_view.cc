@@ -13,6 +13,7 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/functional/bind.h"
+#include "base/i18n/rtl.h"
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
@@ -50,7 +51,9 @@
 #include "ui/events/event_observer.h"
 #include "ui/events/types/event_type.h"
 #include "ui/gfx/geometry/point.h"
+#include "ui/views/background.h"
 #include "ui/views/border.h"
+#include "ui/views/controls/separator.h"
 #include "ui/views/controls/webview/webview.h"
 #include "ui/views/event_monitor.h"
 #include "ui/views/view_class_properties.h"
@@ -137,6 +140,7 @@ void SidebarContainerView::SetSidebarOnLeft(bool sidebar_on_left) {
   }
 
   sidebar_on_left_ = sidebar_on_left;
+  InvalidateLayout();
 }
 
 bool SidebarContainerView::IsSidebarVisible() const {
@@ -261,6 +265,25 @@ void SidebarContainerView::AddChildViews() {
   // Hide by default. Visibility will be controlled by show options callback
   // later.
   sidebar_control_view_->SetVisible(false);
+
+  content_separator_ = AddChildView(std::make_unique<views::View>());
+  content_separator_->SetBackground(views::CreateLayerBasedSolidBackground(
+      kColorToolbarContentAreaSeparator));
+  content_separator_->SetProperty(views::kViewIgnoredByLayoutKey, true);
+  content_separator_->SetCanProcessEventsWithinSubtree(false);
+}
+
+void SidebarContainerView::Layout(PassKey) {
+  LayoutSuperclass<views::View>(this);
+  constexpr int kThickness = views::Separator::kThickness;
+  if (!IsSidebarVisible() || width() < kThickness) {
+    content_separator_->SetBoundsRect(gfx::Rect());
+    return;
+  }
+
+  const bool sidebar_leading = sidebar_on_left_ != base::i18n::IsRTL();
+  const int x = sidebar_leading ? width() - kThickness : 0;
+  content_separator_->SetBounds(x, 0, kThickness, height());
 }
 
 gfx::Size SidebarContainerView::CalculatePreferredSize(
