@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/navigator/browser_navigator_params.h b/chrome/browser/ui/navigator/browser_navigator_params.h
-index 232348782982569a8c826cf8e700bc19c69560c2..11e970f15031d2cd1e2987d5c5ade7d9c4851973 100644
+index 232348782982569a8c826cf8e700bc19c69560c2..6edb1f960fdfb51db92ff26f8754229f47b15527 100644
 --- a/chrome/browser/ui/navigator/browser_navigator_params.h
 +++ b/chrome/browser/ui/navigator/browser_navigator_params.h
 @@ -71,6 +71,9 @@ struct OpenURLParams;
@@ -12,3 +12,13 @@ index 232348782982569a8c826cf8e700bc19c69560c2..11e970f15031d2cd1e2987d5c5ade7d9
  #if BUILDFLAG(IS_ANDROID)
    explicit NavigateParams(
        std::unique_ptr<content::WebContents> contents_to_insert);
+@@ -221,6 +224,9 @@ struct NavigateParams {
+   // Whether this navigation was initiated by the renderer process.
+   bool is_renderer_initiated = false;
+
++  // Preserve form-action checks when a form navigation moves to another tab.
++  bool is_form_submission = false;
++
+   // The index the caller would like the tab to be positioned at in the
+   // TabStrip. The actual index will be determined by the TabHandler in
+   // accordance with |add_types|. The default allows the TabHandler to decide.
