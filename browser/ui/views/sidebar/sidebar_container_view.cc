@@ -222,6 +222,12 @@ void SidebarContainerView::UpdateSidebarVisibility() {
   }
 }
 
+// Growser-gh88
+void SidebarContainerView::ShowSidebarTemporarily() {
+  ShowSidebar(AnimationStyle::kImmediate);
+  ScheduleSidebarHide();
+}
+
 void SidebarContainerView::MenuClosed() {
   DVLOG(1) << __func__;
 
@@ -297,13 +303,14 @@ void SidebarContainerView::OnMouseEntered(const ui::MouseEvent& event) {
 }
 
 void SidebarContainerView::OnMouseExited(const ui::MouseEvent& event) {
-  if (!ShouldShowOnHover()) {
-    return;
-  }
+  // Growser-gh88
+  ScheduleSidebarHide();
+}
 
-  // When context menu is shown, this view can get this exited callback.
-  // In that case, ignore this callback because mouse is still in this view.
-  if (IsMouseHovered()) {
+// Growser-gh88
+void SidebarContainerView::ScheduleSidebarHide() {
+  // A context menu can dispatch an exit while the mouse is still inside.
+  if (!ShouldShowOnHover() || IsMouseHovered()) {
     return;
   }
 
@@ -344,8 +351,13 @@ void SidebarContainerView::ApplyShowOption() {
     return;
   }
 
+  // Growser-gh88
+  sidebar_hide_timer_.Stop();
+  StopBrowserWindowEventMonitoring();
   if (show_sidebar_option_ == ShowSidebarOption::kShowAlways) {
-    if (!IsSidebarVisible()) {
+    // Growser-gh88
+    if (!IsSidebarVisible() ||
+        (width_animation_.is_animating() && width_animation_.IsClosing())) {
       ShowSidebar(AnimationStyle::kImmediate);
     }
     return;

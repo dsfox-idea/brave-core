@@ -17,10 +17,12 @@ TEST(BraveLayoutConstantsTest, BraveValueTest) {
   EXPECT_FALSE(controller.touch_ui());
 
   EXPECT_EQ(gfx::Insets(4), GetLayoutInsets(TOOLBAR_BUTTON));
-  EXPECT_EQ(gfx::Insets::VH(4, 4),
+  EXPECT_EQ(gfx::Insets(6),  // Growser-gh88
             GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
   EXPECT_EQ(20, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
-  EXPECT_EQ(20,
+  // Growser-gh88
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize));
+  EXPECT_EQ(16,
             GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
   EXPECT_EQ(8, GetLayoutConstant(LayoutConstant::kToolbarCornerRadius));
   EXPECT_EQ(28, GetLayoutConstant(LayoutConstant::kToolbarButtonHeight));
@@ -44,10 +46,10 @@ TEST(BraveLayoutConstantsTest, ToolbarsSmallIconsTest) {
 
   // Buttons keep their size: icon + insets still adds up to 28.
   EXPECT_EQ(gfx::Insets(5), GetLayoutInsets(TOOLBAR_BUTTON));
-  EXPECT_EQ(gfx::Insets::VH(5, 5),
+  EXPECT_EQ(gfx::Insets(6),  // Growser-gh88
             GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
   EXPECT_EQ(18, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
-  EXPECT_EQ(18,
+  EXPECT_EQ(16,  // Growser-gh88
             GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
   EXPECT_EQ(28, GetLayoutConstant(LayoutConstant::kToolbarButtonHeight));
   EXPECT_EQ(18,

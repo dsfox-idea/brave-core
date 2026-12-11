@@ -12,10 +12,14 @@
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/functional/bind.h"
+// Growser-gh88
+#include "base/location.h"
+#include "base/task/sequenced_task_runner.h"
 #include "brave/browser/misc_metrics/profile_misc_metrics_service.h"
 #include "brave/browser/misc_metrics/profile_misc_metrics_service_factory.h"
 #include "brave/browser/ui/sidebar/sidebar.h"
 #include "brave/browser/ui/sidebar/sidebar_model.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh88
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_web_panel_controller.h"
@@ -212,6 +216,11 @@ void SidebarController::ToggleSidebarPinning() {
   sidebar_->UpdateSidebarVisibility();
 }
 
+// Growser-gh88
+void SidebarController::ShowSidebarTemporarily() {
+  sidebar_->ShowSidebarTemporarily();
+}
+
 bool SidebarController::ActiveTabFromOtherBrowsersForHost(const GURL& url) {
   bool found = false;
   ProfileBrowserCollection::GetForProfile(profile_)->ForEach(
@@ -281,7 +290,20 @@ void SidebarController::OnShowSidebarOptionChanged(
     SidebarService::ShowSidebarOption option) {
   CHECK(sidebar_);
   sidebar_pinned_ = false;
+  if (option == SidebarService::ShowSidebarOption::kShowNever) {
+    // Growser-gh88: close the pins before hiding the view gives them back to the
+    // horizontal tab strip.
+    UpdateSidebarPinsForShowPreference(browser_->GetWeakPtr());
+    sidebar_->SetSidebarShowOption(option);
+    return;
+  }
+  browser_->GetProfile()->GetPrefs()->ClearPref(kSidebarPinsSuspendedForNever);
   sidebar_->SetSidebarShowOption(option);
+  // Growser-gh88
+  // Lay out restored pins only after every window has the new display option.
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE, base::BindOnce(&UpdateSidebarPinsForShowPreference,
+                                browser_->GetWeakPtr()));
 }
 
 void SidebarController::OnTabStripModelChanged(

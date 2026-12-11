@@ -14,6 +14,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/test/run_until.h"
 #include "base/test/scoped_feature_list.h"
+#include "brave/browser/ui/sidebar/sidebar_service_factory.h"  // Growser-gh88
 #include "brave/browser/ui/tabs/brave_split_tab_menu_model.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
 #include "brave/browser/ui/views/frame/brave_browser_view.h"
@@ -30,6 +31,7 @@
 #include "brave/components/constants/webui_url_constants.h"
 #include "brave/components/skus/common/features.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/sidebar_service.h"  // Growser-gh88
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
@@ -48,6 +50,7 @@
 #include "chrome/browser/ui/side_panel/side_panel_entry_key.h"
 #include "chrome/browser/ui/tabs/split_tab_menu_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/views/extensions/extensions_toolbar_button.h"  // Growser-gh88
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/frame/custom_corners_background.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
@@ -55,6 +58,7 @@
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
 #include "chrome/browser/ui/views/side_panel/side_panel_coordinator.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
+#include "chrome/browser/ui/views/toolbar/reload_button.h"  // Growser-gh88
 #include "chrome/browser/ui/views/toolbar/split_tabs_button.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/common/pref_names.h"
@@ -71,6 +75,10 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
+// Growser-gh88
+#include "ui/base/pointer/touch_ui_controller.h"
+#include "ui/views/animation/ink_drop.h"
+#include "ui/views/controls/button/button_controller.h"
 #include "ui/views/view.h"
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
@@ -462,6 +470,101 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest_AIChatDisabled,
   EXPECT_FALSE(is_ai_chat_button_shown(browser()));
 }
 #endif
+
+// Growser-gh80
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
+  auto* sidebar = toolbar_view_->side_panel_button();
+  auto* back = toolbar_button_provider_->GetBackButton();
+  ASSERT_TRUE(sidebar);
+  ASSERT_TRUE(back);
+  auto sidebar_index = toolbar_view_->GetIndexOf(sidebar);
+  ASSERT_TRUE(sidebar_index.has_value());
+  EXPECT_EQ(*sidebar_index + 1, toolbar_view_->GetIndexOf(back));
+  EXPECT_TRUE(toolbar_view_->location_bar_view()->GetVisible());
+
+  using ShowOption = sidebar::SidebarService::ShowSidebarOption;
+  auto* service = sidebar::SidebarServiceFactory::GetForProfile(
+      browser()->GetProfile());
+  service->SetSidebarShowOption(ShowOption::kShowAlways);
+  ASSERT_TRUE(sidebar->GetVisible());
+  EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
+
+  auto* model = browser()->GetTabStripModel();
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(
+      browser(), GURL("about:blank#sidebar-toggle-pin")));
+  model->SetTabPinned(model->active_index(), true);
+  const auto pin = model->GetActiveTab()->GetHandle();
+  const int pinned_count = model->IndexOfFirstNonPinnedTab();
+  ASSERT_GT(pinned_count, 0);
+
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return model->IndexOfFirstNonPinnedTab() == 0; }));
+  EXPECT_FALSE(pin.Get());
+
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
+  ASSERT_TRUE(base::test::RunUntil(
+      [&] { return model->IndexOfFirstNonPinnedTab() == pinned_count; }));
+  EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
+  service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
+  sidebar->button_controller()->NotifyClick();
+  EXPECT_EQ(ShowOption::kShowOnMouseOver, service->GetSidebarShowOption());
+  EXPECT_TRUE(toolbar_view_->location_bar_view()->GetVisible());
+}
+
+// Growser-gh81
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize));
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
+  EXPECT_EQ(gfx::Insets(6),
+            GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
+  auto* back = toolbar_button_provider_->GetBackButton();
+  auto* forward = toolbar_view_->forward_button();
+  auto* reload = toolbar_view_->reload_button();
+  ASSERT_TRUE(back);
+  ASSERT_TRUE(forward);
+  ASSERT_TRUE(reload);
+  const auto verify = [](ToolbarButton* button) {
+    for (auto state : {views::Button::STATE_NORMAL,
+                       views::Button::STATE_DISABLED}) {
+      const auto& image = button->GetImageModel(state);
+      ASSERT_TRUE(image && image->IsVectorIcon());
+      EXPECT_EQ(16, image->GetVectorIcon().icon_size());
+    }
+    EXPECT_EQ(28, button->GetPreferredSize().height());
+  };
+  verify(back);
+  verify(forward);
+  verify(reload);
+  auto* sidebar = toolbar_view_->side_panel_button();
+  ASSERT_TRUE(sidebar);
+  verify(sidebar);
+  auto* bookmark = toolbar_view_->bookmark_button();
+  ASSERT_TRUE(bookmark);
+  verify(bookmark);
+  bookmark->SetToggled(true);
+  verify(bookmark);
+  reload->ChangeMode(ReloadControl::Mode::kStop, /*force=*/true);
+  verify(reload);
+}
+
+// Growser-gh88: the Extensions glyph uses the same desktop size as navigation.
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, ExtensionsGlyphKeepsButtonSize) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  auto* button = toolbar_view_->GetExtensionsButton();
+  ASSERT_TRUE(button);
+  const auto& image = button->GetImageModel(views::Button::STATE_NORMAL);
+  ASSERT_TRUE(image && image->IsVectorIcon());
+  EXPECT_EQ(16, image->GetVectorIcon().icon_size());
+  EXPECT_EQ(gfx::Size(28, 28), button->GetPreferredSize());
+  const int original_minimum =
+      GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
+  EXPECT_EQ(gfx::Size(original_minimum, original_minimum),
+            button->GetMinimumSize());
+}
 
 // When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)
 // must collapse to zero width before the location bar is forced below its

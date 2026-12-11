@@ -29,14 +29,15 @@ class SidePanelButton : public ToolbarButton,
   SidePanelButton& operator=(const SidePanelButton&) = delete;
   ~SidePanelButton() override;
 
-  // ToolbarButton:
-  void OnThemeChanged() override;
-
   // SidebarService::Observer:
   void OnShowSidebarOptionChanged(
       sidebar::SidebarService::ShowSidebarOption option) override;
 
  private:
+  // Growser-gh88
+  void UpdateIcon() override;
+  int GetIconSize() const override;
+
   void ButtonPressed();
 
   // Updates the vector icon used when the PrefChangeRegistrar listens to a
@@ -45,7 +46,7 @@ class SidePanelButton : public ToolbarButton,
   // left side of the browser the flipped vector icon is used.
   void UpdateToolbarButtonIcon();
   void UpdateButtonVisibility();
-  void UpdateButtonHighlight();
+  void UpdateButtonLabel();  // Growser-gh88
 
   const raw_ref<sidebar::SidebarController> sidebar_controller_;
 

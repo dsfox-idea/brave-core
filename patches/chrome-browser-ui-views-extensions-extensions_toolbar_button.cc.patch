@@ -1,13 +1,28 @@
 diff --git a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
-index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..ea162b02a46ff93c194690159eca2551c0269eec 100644
+index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..db7e2b37b7cfe718fcce1efa1eed43b59b61aa6c 100644
 --- a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
 +++ b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
-@@ -192,7 +192,7 @@ int ExtensionsToolbarButton::GetIconSize() const {
+@@ -91,7 +91,10 @@ gfx::Size ExtensionsToolbarButton::CalculatePreferredSize(
+ }
+ 
+ gfx::Size ExtensionsToolbarButton::GetMinimumSize() const {
+-  const int icon_size = GetIconSize();
++  const int icon_size =  // Growser-gh88
++      ui::TouchUiController::Get()->touch_ui()
++          ? GetIconSize()
++          : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
+   gfx::Size min_size(icon_size, icon_size);
+   min_size.SetToMin(GetPreferredSize());
+   return min_size;
+@@ -192,7 +195,10 @@ int ExtensionsToolbarButton::GetIconSize() const {
      return kDefaultTouchableIconSize;
    }
  
 -  return kDefaultIconSizeChromeRefresh;
-+  return GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
++  return touch_ui  // Growser-gh88
++           ? GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)
++           : GetLayoutConstant(
++                 LayoutConstant::kLocationBarLeadingIconSize);
  }
  
  void ExtensionsToolbarButton::UpdateCachedTooltipText(

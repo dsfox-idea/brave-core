@@ -5,6 +5,7 @@
 
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 
+#include <optional>  // Growser-gh88
 #include <string>   // Growser-gh61
 #include <utility>  // Growser-gh61
 
@@ -93,3 +94,35 @@ void BraveModifyDecodedPinnedTab(const base::Value& value, StartupTab& tab) {
 }  // namespace
 
 #include <chrome/browser/ui/tabs/pinned_tab_codec.cc>
+
+namespace sidebar {
+
+// Growser-gh88: use the same schema as live pins, including their Container
+// assignment and custom appearance.
+std::optional<base::Value> EncodeSuspendedSidebarPin(
+    content::WebContents* contents) {
+  const auto* entry = contents->GetController().GetLastCommittedEntry();
+  const GURL& url = entry ? entry->GetURL() : contents->GetVisibleURL();
+  const auto* home = GetPinnedTabHomeURL(contents);
+  if (!(home ? home->is_valid() : url.is_valid())) {
+    return std::nullopt;
+  }
+
+  base::Value encoded(EncodeTab(url));
+  BraveModifyEncodedPinnedTab(contents, encoded, kURL);
+  return encoded;
+}
+
+std::optional<StartupTab> DecodeSuspendedSidebarPin(const base::Value& value) {
+  if (!value.is_dict()) {
+    return std::nullopt;
+  }
+
+  auto tab = DecodeTab(value.GetDict());
+  if (tab) {
+    BraveModifyDecodedPinnedTab(value, *tab);
+  }
+  return tab;
+}
+
+}  // namespace sidebar

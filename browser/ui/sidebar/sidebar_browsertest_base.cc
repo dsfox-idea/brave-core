@@ -29,8 +29,6 @@
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/browser/ui/views/toolbar/side_panel_button.h"
-#include "brave/components/brave_origin/buildflags/buildflags.h"
-#include "brave/components/constants/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_item.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "chrome/browser/profiles/profile.h"
@@ -66,13 +64,6 @@ void SidebarBrowserTest::SetUpOnMainThread() {
     SidebarServiceFactory::GetForProfile(browser()->GetProfile())
         ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
   }
-
-  // Start test with visible toolbar button.
-  // It's hidden by default in origin build.
-#if BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
-  auto* prefs = browser()->GetProfile()->GetPrefs();
-  prefs->SetBoolean(kShowSidePanelButton, true);
-#endif
 }
 
 bool SidebarBrowserTest::ShouldForceShowAlwaysOption() const {

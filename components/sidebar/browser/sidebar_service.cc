@@ -116,6 +116,9 @@ void SidebarService::RegisterProfilePrefs(
       static_cast<int>(SidebarItem::BuiltInItemType::kNone));
   // Growser-140
   registry->RegisterBooleanPref(kSidebarShowPinnedTabs, true);  // Growser-gh61
+  registry->RegisterListPref(kSidebarSuspendedPins);  // Growser-gh88
+  registry->RegisterBooleanPref(kSidebarPinsSuspendedForNever,  // Growser-gh88
+                                false);
   registry->RegisterBooleanPref(kSidebarSettingChangeInitialP3AReport, false);
 }
 
@@ -507,9 +510,7 @@ SidebarService::GetCurrentlyPresentBuiltInTypes() const {
 }
 
 SidebarService::ShowSidebarOption SidebarService::GetSidebarShowOption() const {
-  // Growser-gh77: the sidebar is always shown - pins live only in it - so a
-  // stored "on hover" or "never" (an old profile, sync, a test) is ignored.
-  return ShowSidebarOption::kShowAlways;
+  return static_cast<ShowSidebarOption>(prefs_->GetInteger(kSidebarShowOption));  // Growser-gh88
 }
 
 std::optional<SidebarItem> SidebarService::GetDefaultPanelItem() const {
