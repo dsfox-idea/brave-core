@@ -85,7 +85,9 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
 
   const SkColor available = SkColorSetRGB(0x83, 0x83, 0x85);
   const SkColor highlighted = SkColorSetRGB(0xF1, 0xF3, 0xF4);
-  const SkColor unavailable = SkColorSetRGB(0x67, 0x67, 0x68);
+  // Growser-gh101: the Black default dark palette lifts the inactive icon
+  // color from #96's #676768; the owner accepted the result.
+  const SkColor unavailable = SkColorSetRGB(0x79, 0x79, 0x7B);
   EXPECT_TRUE(HasDarkChromeIconColors(&color_provider()));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIcon), available);
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconHovered),
