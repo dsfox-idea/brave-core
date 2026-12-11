@@ -129,6 +129,7 @@ TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
             color_provider().GetColor(kColorSidebarButtonIconHovered));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),
             color_provider().GetColor(kColorSidebarButtonIconHighlighted));
+}
 
 // Growser-gh101
 TEST_F(BraveColorMixersTest, BlackProfileColorUsesNeutralDarkSurfaces) {
