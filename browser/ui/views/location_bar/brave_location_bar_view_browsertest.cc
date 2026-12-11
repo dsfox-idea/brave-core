@@ -23,6 +23,7 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/ui/actions/chrome_action_id.h"  // Growser-gh98
+#include "chrome/browser/ui/browser_actions.h"  // Growser-gh98
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/omnibox/omnibox_view.h"
@@ -68,6 +69,7 @@
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_observer.h"
 // Growser-gh98
+#include "ui/actions/actions.h"  // Growser-gh98
 #include "ui/views/view_utils.h"
 #include "ui/views/widget/widget.h"
 
@@ -334,6 +336,13 @@ IN_PROC_BROWSER_TEST_F(BraveLocationBarViewBrowserTest,
   auto* page_action_controller = page_actions::PageActionController::From(
       tabs::TabInterface::GetFromContents(web_contents()));
   ASSERT_TRUE(page_action_controller);
+  // Growser-gh98: like upstream's page action tests, enable the action first -
+  // Translate's action item is off on a page with nothing to translate.
+  auto* translate_item = actions::ActionManager::Get().FindAction(
+      kActionShowTranslate, BrowserActions::From(browser())->root_action_item());
+  ASSERT_TRUE(translate_item);
+  translate_item->SetEnabled(true);
+  translate_item->SetVisible(true);
   page_action_controller->Show(kActionShowTranslate);
   auto* translate =
       location_bar()->page_action_container()->GetPageActionView(
