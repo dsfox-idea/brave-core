@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <memory>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -19,11 +20,13 @@
 #include "base/json/json_reader.h"
 #include "base/json/json_writer.h"
 #include "base/location.h"
+#include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/supports_user_data.h"
 #include "base/task/sequenced_task_runner.h"
+#include "base/time/time.h"
 #include "base/unguessable_token.h"
 #include "base/values.h"
 #include "brave/browser/sessions/brave_session_keys.h"
@@ -34,33 +37,51 @@
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
+#include "chrome/browser/content_settings/host_content_settings_map_factory.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
 #include "chrome/browser/tab_list/tab_list_interface.h"
+#include "chrome/browser/ui/blocked_content/chrome_popup_navigation_delegate.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
+#include "chrome/browser/ui/navigator/browser_navigator.h"
+#include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
+#include "components/blocked_content/popup_blocker.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
 #include "components/sessions/content/session_tab_helper.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/navigation_handle.h"
+#include "content/public/browser/navigation_throttle.h"
+#include "content/public/browser/navigation_throttle_registry.h"
+#include "content/public/browser/page_navigator.h"
+#include "content/public/browser/reload_type.h"
+#include "content/public/browser/render_frame_host.h"
+#include "content/public/browser/restore_type.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "content/public/common/referrer.h"
+#include "net/base/registry_controlled_domains/registry_controlled_domain.h"
+#include "net/http/http_request_headers.h"
+#include "services/network/public/cpp/resource_request_body.h"
+#include "third_party/blink/public/mojom/window_features/window_features.mojom.h"
 #include "third_party/skia/include/core/SkBitmap.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/image/image_skia.h"
 #include "url/gurl.h"
+#include "url/origin.h"
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -91,6 +112,7 @@ void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser);
 namespace {
 
 const char kRestoreFallbackTabKey = 0;
+const char kSidebarPinHomeNavigationKey = 0;
 constexpr size_t kMaxPinLabelLength = 256;
 constexpr size_t kMaxEncodedIconSize = 16 * 1024;
 constexpr uint32_t kMaxIconDimension = 64;
@@ -140,6 +162,7 @@ class SidebarPinnedTabData
   std::string encoded_icon;
   gfx::ImageSkia icon;
   bool reopen_at_home = false;
+  std::optional<base::TimeTicks> last_routed_interaction;
 
  private:
   friend class content::WebContentsUserData<SidebarPinnedTabData>;
@@ -331,6 +354,206 @@ bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) 
   return index >= 0 && index < controller->pinned_tab_count_hosted_by_sidebar();
 }
 
+bool IsSameWebDomain(const GURL& site, const GURL& url) {
+  return site.SchemeIsHTTPOrHTTPS() &&
+         net::registry_controlled_domains::SameDomainOrHost(
+             site, url,
+             net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
+}
+
+bool ShouldOpenOutsideSidebarPin(tabs::TabInterface* tab, const GURL& url) {
+  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  if (!browser || !url.SchemeIsHTTPOrHTTPS() ||
+      !ShouldHostSidebarPinnedTabs(browser) ||
+      !IsShownInSidebar(browser, tab) ||
+      IsWebPanelTab(browser, tab->GetContents())) {
+    return false;
+  }
+
+  const auto* home = GetPinnedTabHomeURL(tab->GetContents());
+  const auto& committed = tab->GetContents()->GetLastCommittedURL();
+  return ((home && home->SchemeIsHTTPOrHTTPS()) ||
+          committed.SchemeIsHTTPOrHTTPS()) &&
+         !(home && IsSameWebDomain(*home, url)) &&
+         !IsSameWebDomain(committed, url);
+}
+
+void LoadSidebarPinHomeURL(content::WebContents& contents, const GURL& home) {
+  auto navigation = contents.GetController().LoadURL(
+      home, content::Referrer(), ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
+  if (navigation) {
+    navigation->SetUserData(&kSidebarPinHomeNavigationKey,
+                            std::make_unique<base::SupportsUserData::Data>());
+  }
+}
+
+void RouteToRegularTab(NavigateParams& params, tabs::TabInterface& source) {
+  params.source_contents = source.GetContents();
+  const bool foreground =
+      source.IsActivated() &&
+      (!params.is_renderer_initiated || params.user_gesture);
+  params.disposition =
+      foreground ? ui::mojom::WindowOpenDisposition::kNewForegroundTab
+                 : ui::mojom::WindowOpenDisposition::kNewBackgroundTab;
+  params.tabstrip_add_types &= ~AddTabTypes::ADD_PINNED;
+  if (!params.web_app_navigation_data) {
+    params.web_app_navigation_data.emplace();
+  }
+  params.web_app_navigation_data->SetNavigationCapturingForceOff(true);
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  // Browser-initiated navigations may omit a source SiteInstance.
+  if (!params.source_site_instance && !params.storage_partition_config &&
+      base::FeatureList::IsEnabled(containers::features::kContainers)) {
+    const auto& config = source.GetContents()
+                             ->GetSiteInstance()
+                             ->GetSecurityPrincipal()
+                             .GetStoragePartitionConfig();
+    if (containers::IsContainersStoragePartition(config)) {
+      params.storage_partition_config = config;
+    }
+  }
+#endif
+}
+
+void OpenOutsideSidebarPin(base::WeakPtr<content::WebContents> contents,
+                           const content::OpenURLParams& open_params,
+                           bool is_form_submission) {
+  auto* tab = contents
+                  ? tabs::TabInterface::MaybeGetFromContents(contents.get())
+                  : nullptr;
+  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  if (!browser || browser->IsDeleteScheduled() ||
+      browser->GetTabStripModel()->closing_all()) {
+    return;
+  }
+
+  NavigateParams params(browser, open_params.url, open_params.transition);
+  params.FillNavigateParamsFromOpenURLParams(open_params);
+  params.is_form_submission = is_form_submission;
+  RouteToRegularTab(params, *tab);
+  if (!params.is_renderer_initiated) {
+    Navigate(&params);
+    return;
+  }
+
+  auto popup_params = open_params;
+  popup_params.disposition = params.disposition;
+  const auto& initiator = open_params.initiator_origin;
+  const GURL opener_url =
+      initiator && !initiator->opaque() ? initiator->GetURL() : GURL();
+  auto delegate = blocked_content::MaybeBlockPopup(
+      contents.get(), &opener_url,
+      std::make_unique<ChromePopupNavigationDelegate>(std::move(params)),
+      &popup_params, blink::mojom::WindowFeatures(),
+      HostContentSettingsMapFactory::GetForProfile(
+          contents->GetBrowserContext()));
+  if (delegate) {
+    Navigate(static_cast<ChromePopupNavigationDelegate*>(delegate.get())
+                 ->nav_params());
+  }
+}
+
+bool IsInitialSidebarPinHomeRedirect(content::NavigationHandle& handle) {
+  auto* contents = handle.GetWebContents();
+  if (!handle.WasServerRedirect() ||
+      contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS()) {
+    return false;
+  }
+  // A freshly pinned tab may already be loading the assigned home when the
+  // sidebar saves its metadata.
+  const auto* home = GetPinnedTabHomeURL(contents);
+  const auto& chain = handle.GetRedirectChain();
+  return home && !chain.empty() && chain.front() == *home;
+}
+
+class SidebarPinNavigationThrottle : public content::NavigationThrottle {
+ public:
+  explicit SidebarPinNavigationThrottle(
+      content::NavigationThrottleRegistry& registry)
+      : NavigationThrottle(registry) {}
+
+  const char* GetNameForLogging() override {
+    return "SidebarPinNavigationThrottle";
+  }
+
+  ThrottleCheckResult WillStartRequest() override {
+    auto* handle = navigation_handle();
+    if (handle->IsRendererInitiated() && handle->HasUserGesture()) {
+      initiating_interaction_ =
+          handle->GetWebContents()->GetLastInteractionTimeTicks();
+    }
+    return MaybeRoute();
+  }
+  ThrottleCheckResult WillRedirectRequest() override { return MaybeRoute(); }
+
+ private:
+  ThrottleCheckResult MaybeRoute() {
+    auto* handle = navigation_handle();
+    auto* contents = handle->GetWebContents();
+    // Back, reload and session restore keep the existing tab's history and
+    // must be able to finish landing, including through authentication.
+    if (handle->IsHistory() ||
+        handle->GetReloadType() != content::ReloadType::NONE ||
+        handle->GetRestoreType() == content::RestoreType::kRestored ||
+        handle->GetUserData(&kSidebarPinHomeNavigationKey) ||
+        IsInitialSidebarPinHomeRedirect(*handle) ||
+        !ShouldOpenOutsideSidebarPin(
+            tabs::TabInterface::MaybeGetFromContents(contents),
+            handle->GetURL())) {
+      return PROCEED;
+    }
+
+    auto params = content::OpenURLParams::FromNavigationHandle(handle);
+    params.frame_tree_node_id = content::FrameTreeNodeId();
+    const auto initiator_process = handle->GetInitiatorProcessId();
+    if (initiator_process && handle->GetInitiatorFrameToken()) {
+      params.initiator_frame_token = handle->GetInitiatorFrameToken();
+      params.initiator_process_id = initiator_process.value();
+    }
+    if (params.is_renderer_initiated) {
+      auto* pin = SidebarPinnedTabData::FromWebContents(contents);
+      params.user_gesture =
+          pin && initiating_interaction_ &&
+          (!pin->last_routed_interaction ||
+           *initiating_interaction_ > *pin->last_routed_interaction);
+      if (params.user_gesture) {
+        // Keep the initiating click across network redirects, but do not let
+        // the still-open pin reuse it to create another tab.
+        pin->last_routed_interaction = initiating_interaction_;
+        if (params.initiator_frame_token &&
+            *initiating_interaction_ ==
+                contents->GetLastInteractionTimeTicks()) {
+          if (auto* frame = content::RenderFrameHost::FromFrameToken(
+                  {initiator_process, *params.initiator_frame_token})) {
+            std::ignore = frame->ConsumeTransientUserActivation();
+          }
+        }
+      }
+    }
+    if (handle->IsPost()) {
+      params.post_data = handle->GetPostData();
+      if (!params.post_data) {
+        params.post_data = base::MakeRefCounted<network::ResourceRequestBody>();
+      }
+      if (auto type = handle->GetRequestHeaders().GetHeader(
+              net::HttpRequestHeaders::kContentType)) {
+        net::HttpRequestHeaders headers;
+        headers.SetHeader(net::HttpRequestHeaders::kContentType, *type);
+        params.extra_headers = headers.ToString();
+      }
+    }
+
+    // Let Chromium cancel the original navigation before creating a tab.
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE,
+        base::BindOnce(&OpenOutsideSidebarPin, contents->GetWeakPtr(),
+                       std::move(params), handle->IsFormSubmission()));
+    return CANCEL_AND_IGNORE;
+  }
+
+  std::optional<base::TimeTicks> initiating_interaction_;
+};
+
 bool ShouldDiscardSidebarPinOnClose(BrowserWindowInterface* browser,
                                     tabs::TabInterface* tab) {
   return browser && tab && IsShownInSidebar(browser, tab) &&
@@ -383,6 +606,41 @@ void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
 }
 
 }  // namespace
+
+void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params) {
+  if (!params.browser || params.is_renderer_initiated ||
+      params.disposition != ui::mojom::WindowOpenDisposition::kCurrentTab ||
+      params.reload_type != content::ReloadType::NONE ||
+      (ui::PageTransitionGetQualifier(params.transition) &
+       ui::PAGE_TRANSITION_FORWARD_BACK) ||
+      !params.frame_tree_node_id.is_null() || params.contents_to_insert) {
+    return;
+  }
+
+  auto* contents =
+      params.source_contents
+          ? params.source_contents.get()
+          : params.browser->GetTabStripModel()->GetActiveWebContents();
+  auto* tab =
+      contents ? tabs::TabInterface::MaybeGetFromContents(contents) : nullptr;
+  if (tab && tab->GetBrowserWindowInterface() == params.browser &&
+      ShouldOpenOutsideSidebarPin(tab, params.url)) {
+    RouteToRegularTab(params, *tab);
+  }
+}
+
+void MaybeAddSidebarPinNavigationThrottle(
+    content::NavigationThrottleRegistry& registry) {
+  auto& handle = registry.GetNavigationHandle();
+  if (!handle.IsInPrimaryMainFrame()) {
+    return;
+  }
+  auto* tab = tabs::TabInterface::MaybeGetFromContents(handle.GetWebContents());
+  if (tab && tab->IsPinned()) {
+    registry.AddThrottle(
+        std::make_unique<SidebarPinNavigationThrottle>(registry));
+  }
+}
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
   if (!browser || !CanUseSidebar(browser)) {
@@ -818,8 +1076,7 @@ void EditSidebarPin(BrowserWindowInterface* browser,
     const auto* pending_entry = controller.GetPendingEntry();
     // Creating a pin can already have started navigation to its home.
     if (!pending_entry || pending_entry->GetVirtualURL() != data->url) {
-      controller.LoadURL(data->url, content::Referrer(),
-                         ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
+      LoadSidebarPinHomeURL(*contents, data->url);
     }
   }
 }
@@ -1014,8 +1271,7 @@ void ReopenDiscardedSidebarPin(tabs::TabInterface* tab) {
 
   // Explicit navigation clears Chromium's pending discard reload of the URL
   // the user was on when they closed the tab.
-  contents->GetController().LoadURL(data->url, content::Referrer(),
-                                    ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
+  LoadSidebarPinHomeURL(*contents, data->url);
 }
 
 }  // namespace sidebar

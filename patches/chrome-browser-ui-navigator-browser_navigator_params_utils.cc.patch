@@ -1,8 +1,16 @@
 diff --git a/chrome/browser/ui/navigator/browser_navigator_params_utils.cc b/chrome/browser/ui/navigator/browser_navigator_params_utils.cc
-index f734eef4aa5980f4179ed44f7e6aaf150ddb1cc2..7a3c7eaabe260f8656cced4c90016682951fa99b 100644
+index f734eef4aa5980f4179ed44f7e6aaf150ddb1cc2..62b77ae0bc6df877ce20af586b99321fbdfe2935 100644
 --- a/chrome/browser/ui/navigator/browser_navigator_params_utils.cc
 +++ b/chrome/browser/ui/navigator/browser_navigator_params_utils.cc
-@@ -79,7 +79,6 @@ content::NavigationController::LoadURLParams LoadURLParamsFromNavigateParams(
+@@ -52,6 +52,7 @@ content::NavigationController::LoadURLParams LoadURLParamsFromNavigateParams(
+   load_url_params.should_replace_current_entry =
+       params->should_replace_current_entry;
+   load_url_params.is_renderer_initiated = params->is_renderer_initiated;
++  load_url_params.is_form_submission = params->is_form_submission;
+   load_url_params.started_from_context_menu = params->started_from_context_menu;
+   load_url_params.has_user_gesture = params->user_gesture;
+   load_url_params.blob_url_loader_factory = params->blob_url_loader_factory;
+@@ -79,7 +80,6 @@ content::NavigationController::LoadURLParams LoadURLParamsFromNavigateParams(
    // |frame_tree_node_id| is invalid for main frame navigations.
    if (params->frame_tree_node_id.is_null() && target_contents) {
      bool force_no_https_upgrade =

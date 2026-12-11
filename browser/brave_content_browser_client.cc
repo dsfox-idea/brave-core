@@ -272,6 +272,10 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #include "brave/components/traffic_control/core/mojom/traffic_control.mojom.h"
 #endif
 
+#if defined(TOOLKIT_VIEWS)
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#endif
+
 #if !BUILDFLAG(IS_ANDROID)
 #include "brave/browser/ui/split_view/split_view_link_navigation_throttle.h"
 #include "brave/browser/ui/webui/brave_account/brave_account_ui_desktop.h"
@@ -1640,6 +1644,10 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
       navigation_handle.GetWebContents()->GetBrowserContext();
 
   BraveAccountNavigationThrottle::MaybeCreateAndAdd(registry);
+
+#if defined(TOOLKIT_VIEWS)
+  sidebar::MaybeAddSidebarPinNavigationThrottle(registry);
+#endif
 
 #if !BUILDFLAG(IS_ANDROID)
   NewTabShowsNavigationThrottle::MaybeCreateAndAdd(registry);
