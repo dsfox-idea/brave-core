@@ -35,6 +35,7 @@ public class GrowserUpdatesTest {
     private static final String NEWER = "999.0.0.0";
     private static final String APK = "https://growser.org/android/Growser.apk";
     private static final String UPDATE_TYPE_SWITCH = "force-update-menu-type";
+    private static final String MARKET_URL_SWITCH = "market-url-for-testing";
 
     /** Counts what the setting asks of Omaha; a check keeps what it found, as Omaha's does. */
     private static final class FakeOmaha implements GrowserUpdates.Omaha {
@@ -219,6 +220,8 @@ public class GrowserUpdatesTest {
     @Test
     public void recheckTellsObserversTheStatusAgain() {
         CommandLine.getInstance().appendSwitchWithValue(UPDATE_TYPE_SWITCH, "update_available");
+        // Given here, the URL is not looked up in variations, which need native code.
+        CommandLine.getInstance().appendSwitchWithValue(MARKET_URL_SWITCH, APK);
         List<Integer> states = new ArrayList<>();
         Callback<UpdateStatusProvider.UpdateStatus> observer =
                 status -> states.add(status.updateState);
