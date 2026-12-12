@@ -16,11 +16,14 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.annotation.Config;
 
+import org.chromium.base.Callback;
+import org.chromium.base.CommandLine;
 import org.chromium.base.ThreadUtils;
 import org.chromium.base.test.BaseRobolectricTestRunner;
 import org.chromium.base.test.RobolectricUtil;
 import org.chromium.chrome.browser.omaha.OmahaBase.UpdateStatus;
 import org.chromium.chrome.browser.omaha.OmahaBase.VersionConfig;
+import org.chromium.chrome.browser.omaha.UpdateStatusProvider.UpdateState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +34,9 @@ import java.util.List;
 public class GrowserUpdatesTest {
     private static final String NEWER = "999.0.0.0";
     private static final String APK = "https://growser.org/android/Growser.apk";
+    private static final String UPDATE_TYPE_SWITCH = "force-update-menu-type";
 
-    /** Counts what the setting asks of Omaha. */
+    /** Counts what the setting asks of Omaha; a check keeps what it found, as Omaha's does. */
     private static final class FakeOmaha implements GrowserUpdates.Omaha {
         int mChecks;
         int mResumes;
@@ -41,6 +45,10 @@ public class GrowserUpdatesTest {
         @Override
         public int checkForUpdates() {
             mChecks++;
+            prefs().edit()
+                    .putString(OmahaPrefUtils.PREF_LATEST_VERSION, NEWER)
+                    .putString(OmahaPrefUtils.PREF_MARKET_URL, APK)
+                    .commit();
             return UpdateStatus.OUTDATED;
         }
 
@@ -192,5 +200,37 @@ public class GrowserUpdatesTest {
         assertFalse(OmahaBase.isDisabled());
         assertEquals(1, mOmaha.mResumes);
         assertEquals(1, mOmaha.mChecks);
+    }
+
+    @Test
+    public void anUpdateFoundAfterUpdatesWentOffAgainIsNotOffered() {
+        GrowserUpdates.setEnabled(false);
+        GrowserUpdates.setEnabled(true);
+
+        // Off again while the check that turning on started is still running.
+        GrowserUpdates.setEnabled(false);
+        RobolectricUtil.runAllBackgroundAndUi();
+
+        assertEquals(1, mOmaha.mChecks);
+        assertEquals("", prefs().getString(OmahaPrefUtils.PREF_LATEST_VERSION, NEWER));
+        assertEquals("", prefs().getString(OmahaPrefUtils.PREF_MARKET_URL, APK));
+    }
+
+    @Test
+    public void recheckTellsObserversTheStatusAgain() {
+        CommandLine.getInstance().appendSwitchWithValue(UPDATE_TYPE_SWITCH, "update_available");
+        List<Integer> states = new ArrayList<>();
+        Callback<UpdateStatusProvider.UpdateStatus> observer =
+                status -> states.add(status.updateState);
+        UpdateStatusProvider provider = UpdateStatusProvider.getInstance();
+        provider.addObserver(observer);
+        RobolectricUtil.runAllBackgroundAndUi();
+
+        CommandLine.getInstance().appendSwitchWithValue(UPDATE_TYPE_SWITCH, "none");
+        provider.recheck();
+        RobolectricUtil.runAllBackgroundAndUi();
+        provider.removeObserver(observer);
+
+        assertEquals(List.of(UpdateState.UPDATE_AVAILABLE, UpdateState.NONE), states);
     }
 }

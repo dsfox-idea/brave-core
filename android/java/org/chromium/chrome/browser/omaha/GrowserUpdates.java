@@ -71,17 +71,28 @@ public final class GrowserUpdates {
      * on resumes the schedule and checks once.
      */
     public static void setEnabled(boolean enabled) {
-        SharedPreferences.Editor editor = OmahaPrefUtils.getSharedPreferences().edit();
-        editor.putBoolean(OmahaBase.PREF_GROWSER_UPDATES_ENABLED, enabled);
-        if (!enabled) OmahaBase.setVersionConfig(editor, null);
-        editor.apply();
-
-        if (enabled) {
-            sOmaha.resumeSchedule();
-            checkNow(status -> {});
-        } else {
-            sOmaha.refreshUpdateOffer();
+        OmahaPrefUtils.getSharedPreferences()
+                .edit()
+                .putBoolean(OmahaBase.PREF_GROWSER_UPDATES_ENABLED, enabled)
+                .apply();
+        if (!enabled) {
+            forgetFoundUpdate();
+            return;
         }
+        sOmaha.resumeSchedule();
+        // The check can outlive the setting: if updates went off again while it ran, what it
+        // stored is not an offer.
+        checkNow(
+                status -> {
+                    if (!isEnabled()) forgetFoundUpdate();
+                });
+    }
+
+    private static void forgetFoundUpdate() {
+        SharedPreferences.Editor editor = OmahaPrefUtils.getSharedPreferences().edit();
+        OmahaBase.setVersionConfig(editor, null);
+        editor.apply();
+        sOmaha.refreshUpdateOffer();
     }
 
     /** Runs one check and reports its {@link UpdateStatus} on the UI thread. */

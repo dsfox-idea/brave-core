@@ -44,6 +44,7 @@ public class GrowserUpdatesPreferenceController {
     private final ChromeSwitchPreference mSwitch;
     private final Preference mCheckNow;
     private final Confirmation mConfirmation;
+    private final UpdateStatusProvider mUpdateStatus;
     private final Callback<UpdateStatusProvider.UpdateStatus> mStatusObserver = this::onStatus;
     private boolean mUpdateAvailable;
     private @Nullable String mLastCheckResult;
@@ -55,29 +56,35 @@ public class GrowserUpdatesPreferenceController {
         if (updates == null || checkNow == null) return null;
         Context context = fragment.requireContext();
         return new GrowserUpdatesPreferenceController(
-                context, updates, checkNow, onConfirmed -> confirm(context, onConfirmed));
+                context,
+                updates,
+                checkNow,
+                onConfirmed -> confirm(context, onConfirmed),
+                UpdateStatusProvider.getInstance());
     }
 
     GrowserUpdatesPreferenceController(
             Context context,
             ChromeSwitchPreference updates,
             Preference checkNow,
-            Confirmation confirmation) {
+            Confirmation confirmation,
+            UpdateStatusProvider updateStatus) {
         mContext = context;
         mSwitch = updates;
         mCheckNow = checkNow;
         mConfirmation = confirmation;
+        mUpdateStatus = updateStatus;
 
         mSwitch.setChecked(GrowserUpdates.isEnabled());
         mSwitch.setOnPreferenceChangeListener(
                 (preference, newValue) -> onSwitchChanged((boolean) newValue));
         mCheckNow.setOnPreferenceClickListener(preference -> onCheckNowClicked());
-        UpdateStatusProvider.getInstance().addObserver(mStatusObserver);
+        mUpdateStatus.addObserver(mStatusObserver);
         render();
     }
 
     public void destroy() {
-        UpdateStatusProvider.getInstance().removeObserver(mStatusObserver);
+        mUpdateStatus.removeObserver(mStatusObserver);
     }
 
     private boolean onSwitchChanged(boolean enabled) {
@@ -99,7 +106,7 @@ public class GrowserUpdatesPreferenceController {
 
     private boolean onCheckNowClicked() {
         if (mUpdateAvailable) {
-            UpdateStatusProvider.getInstance().startIntentUpdate(mContext, false);
+            mUpdateStatus.startIntentUpdate(mContext, false);
             return true;
         }
         mCheckNow.setEnabled(false);

@@ -9,6 +9,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import android.content.Context;
 import android.text.Spanned;
@@ -20,13 +22,17 @@ import androidx.test.core.app.ApplicationProvider;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
 import org.robolectric.annotation.Config;
 
+import org.chromium.base.Callback;
 import org.chromium.base.test.BaseRobolectricTestRunner;
 import org.chromium.base.test.RobolectricUtil;
 import org.chromium.chrome.R;
 import org.chromium.chrome.browser.omaha.GrowserUpdates;
 import org.chromium.chrome.browser.omaha.OmahaBase.UpdateStatus;
+import org.chromium.chrome.browser.omaha.UpdateStatusProvider;
+import org.chromium.chrome.browser.omaha.UpdateStatusProvider.UpdateState;
 import org.chromium.components.browser_ui.settings.ChromeSwitchPreference;
 
 import java.util.ArrayList;
@@ -55,6 +61,7 @@ public class GrowserUpdatesPreferenceControllerTest {
 
     private final FakeOmaha mOmaha = new FakeOmaha();
     private final List<Runnable> mAsked = new ArrayList<>();
+    private final UpdateStatusProvider mUpdateStatus = mock(UpdateStatusProvider.class);
     private Context mContext;
     private ChromeSwitchPreference mUpdates;
     private Preference mCheckNow;
@@ -71,7 +78,19 @@ public class GrowserUpdatesPreferenceControllerTest {
     }
 
     private void createController() {
-        new GrowserUpdatesPreferenceController(mContext, mUpdates, mCheckNow, mAsked::add);
+        new GrowserUpdatesPreferenceController(
+                mContext, mUpdates, mCheckNow, mAsked::add, mUpdateStatus);
+    }
+
+    /** What the update status tells its observers, as the app menu hears it. */
+    @SuppressWarnings("unchecked")
+    private void announce(@UpdateState int state) {
+        ArgumentCaptor<Callback<UpdateStatusProvider.UpdateStatus>> observer =
+                ArgumentCaptor.forClass(Callback.class);
+        verify(mUpdateStatus).addObserver(observer.capture());
+        UpdateStatusProvider.UpdateStatus status = new UpdateStatusProvider.UpdateStatus();
+        status.updateState = state;
+        observer.getValue().onResult(status);
     }
 
     private boolean isRed(CharSequence text) {
@@ -146,5 +165,34 @@ public class GrowserUpdatesPreferenceControllerTest {
                 String.valueOf(mCheckNow.getSummary()));
         assertFalse(GrowserUpdates.isEnabled());
         assertFalse(mUpdates.isChecked());
+    }
+
+    @Test
+    public void aNewerVersionTurnsCheckNowIntoTheMenusUpdate() {
+        GrowserUpdates.setEnabled(false);
+        createController();
+
+        announce(UpdateState.UPDATE_AVAILABLE);
+        mCheckNow.getOnPreferenceClickListener().onPreferenceClick(mCheckNow);
+        RobolectricUtil.runAllBackgroundAndUi();
+
+        assertEquals(
+                mContext.getString(R.string.menu_update), String.valueOf(mCheckNow.getTitle()));
+        verify(mUpdateStatus).startIntentUpdate(mContext, false);
+        assertEquals(0, mOmaha.mChecks);
+        assertFalse(GrowserUpdates.isEnabled());
+    }
+
+    @Test
+    public void anOfferThatGoesAwayGivesCheckNowBack() {
+        GrowserUpdates.setEnabled(false);
+        createController();
+
+        announce(UpdateState.UPDATE_AVAILABLE);
+        announce(UpdateState.NONE);
+
+        assertEquals(
+                mContext.getString(R.string.growser_updates_check_now),
+                String.valueOf(mCheckNow.getTitle()));
     }
 }
