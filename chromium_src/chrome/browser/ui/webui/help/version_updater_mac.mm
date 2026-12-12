@@ -24,6 +24,7 @@
 #include "chrome/browser/obsolete_system/obsolete_system.h"
 #include "chrome/grit/branded_strings.h"
 #include "chrome/grit/generated_resources.h"
+#include "components/version_info/version_info.h"  // Growser-gh115
 #include "ui/base/l10n/l10n_util.h"
 
 #if BUILDFLAG(ENABLE_SPARKLE)
@@ -100,6 +101,9 @@ void SparkleVersionUpdater::CheckForUpdate(StatusCallback status_callback,
       // If registration failed, no other operations make sense, so just go
       // straight to the error.
       UpdateStatus([[sparkle_glue recentNotification] userInfo]);
+    } else if (![sparkle_glue automaticUpdatesEnabled]) {
+      // Growser-gh115: with updates off, opening About checks nothing.
+      ReportUpdatesOff();
     } else {
       // Launch a new update check, even if one was already completed, because
       // a new update may be available or a new update may have been installed
@@ -126,6 +130,16 @@ void SparkleVersionUpdater::PromoteUpdater() {
   NOTIMPLEMENTED();
 }
 
+// Growser-gh115: FAILED is the status the About page shows with its message
+// and the error icon; the message names the version the user stays on.
+void SparkleVersionUpdater::ReportUpdatesOff() {
+  status_callback_.Run(
+      FAILED, 0, false, false, std::string(), 0,
+      l10n_util::GetStringFUTF16(
+          IDS_SETTINGS_GROWSER_UPDATES_OFF_STATUS,
+          base::UTF8ToUTF16(version_info::GetVersionNumber())));
+}
+
 void SparkleVersionUpdater::UpdateStatus(NSDictionary* dictionary) {
   AutoupdateStatus sparkle_status =
       static_cast<AutoupdateStatus>([base::apple::ObjCCastStrict<NSNumber>(
@@ -147,6 +161,11 @@ void SparkleVersionUpdater::UpdateStatus(NSDictionary* dictionary) {
       // Go straight into an update check. Return immediately, this routine
       // will be re-entered shortly with kAutoupdateChecking.
 #if BUILDFLAG(ENABLE_SPARKLE)
+      // Growser-gh115: unless the user turned updates off.
+      if (![[SparkleGlue sharedSparkleGlue] automaticUpdatesEnabled]) {
+        ReportUpdatesOff();
+        return;
+      }
       [[SparkleGlue sharedSparkleGlue] checkForUpdates];
 #endif
       return;

@@ -497,16 +497,19 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
   const int pinned_count = model->IndexOfFirstNonPinnedTab();
   ASSERT_GT(pinned_count, 0);
 
+  // Growser-gh114: hiding the sidebar keeps the pin as the same live tab.
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return model->IndexOfFirstNonPinnedTab() == 0; }));
-  EXPECT_FALSE(pin.Get());
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(pinned_count, model->IndexOfFirstNonPinnedTab());
+  ASSERT_TRUE(pin.Get());
+  EXPECT_TRUE(pin.Get()->IsPinned());
 
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return model->IndexOfFirstNonPinnedTab() == pinned_count; }));
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(pinned_count, model->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(pin.Get());
   EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
   service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
   sidebar->button_controller()->NotifyClick();

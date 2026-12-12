@@ -654,6 +654,10 @@ source_set("ui") {
       sources += [
         "webui/settings/brave_relaunch_handler_mac.h",
         "webui/settings/brave_relaunch_handler_mac.mm",
+
+        # Growser-gh115
+        "webui/settings/growser_updates_handler.h",
+        "webui/settings/growser_updates_handler.mm",
       ]
       deps += [ "//brave/browser/updater:buildflags" ]
       if (enable_omaha4) {
@@ -1767,7 +1771,10 @@ source_set("browser_tests") {
     ]
 
     if (enable_sparkle) {
-      sources += [ "relaunch_to_update_sparkle_browsertest.mm" ]
+      sources += [
+        "relaunch_to_update_sparkle_browsertest.mm",
+        "webui/settings/growser_updates_browsertest.mm",  # Growser-gh115
+      ]
       deps += [ "//brave/browser/mac:test_support" ]
     }
 

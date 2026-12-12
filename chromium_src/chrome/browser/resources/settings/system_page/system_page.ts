@@ -5,6 +5,8 @@
 
 import { isMac } from '//resources/js/platform.js'
 
+import '../growser_updates_row/growser_updates_row.js'  // Growser-gh115
+
 import { loadTimeData } from '../i18n_setup.js'
 import { routes } from '../route.js'
 import { Router } from '../router.js'
@@ -21,6 +23,7 @@ declare module './system_page-chromium.js' {
     shortcutsSupported_: boolean
     isMac_: boolean
     warnBeforeQuittingLabel_: string
+    showUpdatesRow_: boolean  // Growser-gh115
     onShortcutsClick_(): void
   }
 }
@@ -39,8 +42,15 @@ class SettingsSystemPageElement extends SettingsSystemPageElementChromium {
       shortcutsSupported_: { type: Boolean },
       isMac_: { type: Boolean },
       warnBeforeQuittingLabel_: { type: String },
+      showUpdatesRow_: { type: Boolean },  // Growser-gh115
     }
   }
+
+  // Growser-gh115: only builds whose updater can be turned off (Sparkle)
+  // register the flag at all.
+  override accessor showUpdatesRow_: boolean =
+      loadTimeData.valueExists('growserUpdatesRowVisible') &&
+      loadTimeData.getBoolean('growserUpdatesRowVisible')
 
   override accessor shortcutsSupported_: boolean =
       loadTimeData.getBoolean('areShortcutsSupported')

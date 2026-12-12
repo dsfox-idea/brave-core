@@ -117,8 +117,6 @@ void SidebarService::RegisterProfilePrefs(
   // Growser-140
   registry->RegisterBooleanPref(kSidebarShowPinnedTabs, true);  // Growser-gh61
   registry->RegisterListPref(kSidebarSuspendedPins);  // Growser-gh88
-  registry->RegisterBooleanPref(kSidebarPinsSuspendedForNever,  // Growser-gh88
-                                false);
   registry->RegisterBooleanPref(kSidebarSettingChangeInitialP3AReport, false);
 }
 
