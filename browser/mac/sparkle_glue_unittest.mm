@@ -108,6 +108,8 @@ TEST_F(SparkleGlueTest, TurningBackOnBeforeTheDeferredAbortKeepsTheUpdate) {
 
   task_environment_.RunUntilIdle();
   EXPECT_EQ(0, updater_.driver.abortCount);
+  EXPECT_TRUE(base::test::RunUntil(
+      [&] { return [glue_ recentStatus] == kAutoupdateInstalled; }));
   EXPECT_TRUE([glue_ relaunch]);
 }
 

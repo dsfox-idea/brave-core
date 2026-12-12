@@ -519,6 +519,8 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
         FROM_HERE, base::BindOnce(^{
           if (!self->_automaticUpdatesEnabled) {
             [self abortPendingInstall];
+          } else {
+            [self determineUpdateStatusAsync];
           }
         }));
     return;
