@@ -17,13 +17,25 @@
 @property(readonly) BOOL lastShowUI;
 - (void)installWithToolAndRelaunch:(BOOL)relaunch
            displayingUserInterface:(BOOL)showUI;
+// Growser-gh115
+@property(readonly) int abortCount;
+- (void)abortUpdate;
 @end
 
 // Stands in for Sparkle's `SUUpdater`; Sparkle is loaded at runtime, so its
 // classes can't be subclassed in tests.
 @interface FakeSUUpdater : NSObject
 @property(strong) FakeSUUpdateDriver* driver;
+// Growser-gh115: what the glue asked Sparkle to do.
+@property(readonly) int checkCount;
+@property(readonly) BOOL automaticallyChecks;
+@property(readonly) int automaticallyChecksCalls;
+- (void)checkForUpdatesInBackgroundWithoutUi;
+- (void)setAutomaticallyChecksForUpdates:(BOOL)enable;
 @end
+
+// Growser-gh115: delivers the callback for a check that found nothing.
+void SimulateSparkleDidNotFindUpdate(SparkleGlue* glue, FakeSUUpdater* updater);
 
 // Makes `glue` use `updater` and delivers Sparkle's callback for a downloaded
 // update that will be installed when the browser quits.

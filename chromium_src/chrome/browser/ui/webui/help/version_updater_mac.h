@@ -43,6 +43,9 @@ class SparkleVersionUpdater : public VersionUpdater {
 #endif
 
  private:
+  // Growser-gh115: tells About that the user turned updates off.
+  void ReportUpdatesOff();
+
   // Update the visibility state of promote button.
   void UpdateShowPromoteButton();
 
