@@ -58,6 +58,11 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   void UpdateContextMenu(ui::SimpleMenuModel* menu_contents) override;
 
  private:
+  // Growser-gh97
+  bool PaintRestingNtpPlaceholder(gfx::Canvas* canvas);
+  bool ShouldShowPlaceholderText() const override;
+  void OnFocus() override;
+  void OnBlur() override;
   void SetEmphasis(bool emphasize, const gfx::Range& range) override;  // Growser-gh96
 
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest, PasteAndSearchTest);
@@ -83,6 +88,7 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
                                                  int event_flags,
                                                  std::u16string clipboard_text);
 
+  bool suppress_native_ntp_placeholder_ = false;  // Growser-gh97
   base::WeakPtrFactory<BraveOmniboxViewViews> weak_factory_{this};
 };
 

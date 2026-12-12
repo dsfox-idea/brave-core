@@ -8,10 +8,12 @@
 #include <memory>
 #include <string_view>  // Growser-gh78
 
+#include "base/command_line.h"  // Growser-gh97
 #include "base/strings/utf_string_conversions.h"
 #include "base/test/run_until.h"  // Growser-gh78
 #include "base/test/test_future.h"
 #include "brave/browser/brave_browser_features.h"
+#include "brave/browser/ui/color/brave_color_mixer.h"  // Growser-gh97
 #include "brave/browser/url_sanitizer/url_sanitizer_service_factory.h"
 #include "brave/components/brave_component_updater/browser/local_data_files_service.h"  // Growser-400
 #include "brave/components/url_sanitizer/core/browser/url_sanitizer_service.h"
@@ -21,6 +23,7 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"  // Growser-gh78
+#include "chrome/browser/ui/color/chrome_color_id.h"  // Growser-gh97
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_view_views.h"
@@ -46,11 +49,16 @@
 // Growser-gh78
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/skia_util.h"
+#include "ui/base/ui_base_switches.h"  // Growser-gh97
+#include "ui/color/color_provider.h"  // Growser-gh97
+#include "ui/gfx/render_text_test_api.h"  // Growser-gh97
 #include "ui/strings/grit/ui_strings.h"
+#include "ui/views/controls/focus_ring.h"  // Growser-gh97
 #include "ui/views/controls/textfield/textfield.h"
 // Growser-gh78
 #include "ui/views/focus/focus_manager.h"
 #include "ui/views/view_test_api.h"
+#include "ui/views/controls/textfield/textfield_test_api.h"  // Growser-gh97
 #include "url/gurl.h"
 
 namespace {
@@ -120,6 +128,69 @@ class BraveOmniboxViewViewsTest : public InProcessBrowserTest {
  private:
   std::unique_ptr<content::BrowserTestClipboardScope> clipboard_scope_;
 };
+
+// Growser-gh97
+#if BUILDFLAG(IS_MAC)
+class BraveDarkOmniboxViewViewsTest : public BraveOmniboxViewViewsTest {
+ public:
+  void SetUpCommandLine(base::CommandLine* command_line) override {
+    BraveOmniboxViewViewsTest::SetUpCommandLine(command_line);
+    command_line->AppendSwitch(switches::kForceDarkMode);
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(BraveDarkOmniboxViewViewsTest,
+                       UsesThemeTextColorWhenFocusedOrEditing) {
+  net::EmbeddedTestServer https_server(net::EmbeddedTestServer::TYPE_HTTPS);
+  https_server.ServeFilesFromSourceDirectory("chrome/test/data");
+  ASSERT_TRUE(https_server.Start());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                          https_server.GetURL("/title1.html")));
+
+  auto* view = omnibox_view();
+  ASSERT_TRUE(HasDarkChromeIconColors(view->GetColorProvider()));
+  view->GetFocusManager()->ClearFocus();
+  ASSERT_FALSE(view->GetText().empty());
+  views::TextfieldTestApi field(view);
+  gfx::test::RenderTextTestApi render_text(field.GetRenderText());
+  const auto editing_color =
+      view->GetColorProvider()->GetColor(kColorOmniboxText);
+  EXPECT_NE(render_text.colors().GetBreak(0)->second, editing_color);
+
+  view->RequestFocus();
+  ASSERT_TRUE(base::test::RunUntil([&] { return view->HasFocus(); }));
+  ASSERT_FALSE(view->GetText().empty());
+  EXPECT_EQ(render_text.colors().GetBreak(0)->second, editing_color);
+  EXPECT_EQ(render_text.colors().GetBreak(view->GetText().size() - 1)->second,
+            editing_color);
+  auto* focus_ring = views::FocusRing::Get(location_bar_view());
+  ASSERT_TRUE(focus_ring);
+  EXPECT_FLOAT_EQ(focus_ring->GetHaloThickness(), 1.0f);
+
+  view->SetUserText(u"unfinished omnibox input", /*update_popup=*/false);
+  view->GetFocusManager()->ClearFocus();
+  EXPECT_EQ(view->GetText(), u"unfinished omnibox input");
+  EXPECT_EQ(render_text.colors().GetBreak(0)->second, editing_color);
+}
+
+class BraveHighContrastOmniboxViewViewsTest
+    : public BraveDarkOmniboxViewViewsTest {
+ public:
+  void SetUpCommandLine(base::CommandLine* command_line) override {
+    BraveDarkOmniboxViewViewsTest::SetUpCommandLine(command_line);
+    command_line->AppendSwitch(switches::kForceHighContrast);
+  }
+};
+
+IN_PROC_BROWSER_TEST_F(BraveHighContrastOmniboxViewViewsTest,
+                       KeepsDefaultFocusRingThickness) {
+  EXPECT_FALSE(HasDarkChromeIconColors(omnibox_view()->GetColorProvider()));
+  auto* focus_ring = views::FocusRing::Get(location_bar_view());
+  ASSERT_TRUE(focus_ring);
+  EXPECT_FLOAT_EQ(focus_ring->GetHaloThickness(),
+                  views::FocusRing::kDefaultHaloThickness);
+}
+#endif
 
 class BraveOmniboxViewViewsEnabledFeatureTest
     : public BraveOmniboxViewViewsTest {

@@ -14,6 +14,7 @@ substitutions:
       class_name: LocationBarView
       code: |-
         virtual views::View* GetSearchPromotionButton() const;
+        virtual views::View* GetLeadingLocationDecoration(bool allow_site_favicon);  // Growser-gh98
         virtual std::vector<views::View*> GetRightMostTrailingViews();
         virtual std::vector<views::View*> GetLeftMostTrailingViews();
 

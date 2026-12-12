@@ -42,6 +42,7 @@
 #include "chrome/browser/ui/views/infobars/confirm_infobar.h"
 #include "chrome/browser/ui/views/infobars/infobar_view.h"
 #include "chrome/browser/ui/views/location_bar/icon_label_bubble_view.h"
+#include "chrome/browser/ui/views/location_bar/location_bar_view.h"  // Growser-gh98
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/test/base/chrome_test_utils.h"
 #include "chrome/test/base/platform_browser_test.h"
@@ -782,6 +783,13 @@ class PsstTabWebContentsObserverBrowserTest : public PlatformBrowserTest {
     ASSERT_FALSE(psst_view->GetVisible());
 
     ASSERT_TRUE(content::NavigateToURL(web_contents(), url));
+    // Growser-gh98: optional page actions stay hidden at rest until the
+    // pointer is over the address bar.
+    BrowserView::GetBrowserViewForBrowser(browser())
+        ->GetLocationBarView()
+        ->OnMouseEntered(ui::MouseEvent(ui::EventType::kMouseEntered,
+                                        gfx::PointF(), gfx::PointF(),
+                                        ui::EventTimeForNow(), 0, 0));
 
     // The icon appears once the PSST user script detects a matching rule.
     ASSERT_TRUE(base::test::RunUntil([&]() {
