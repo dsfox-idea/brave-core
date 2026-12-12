@@ -112,7 +112,6 @@ void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser);
 namespace {
 
 const char kRestoreFallbackTabKey = 0;
-const char kSidebarPinHomeNavigationKey = 0;
 constexpr size_t kMaxPinLabelLength = 256;
 constexpr size_t kMaxEncodedIconSize = 16 * 1024;
 constexpr uint32_t kMaxIconDimension = 64;
@@ -162,7 +161,6 @@ class SidebarPinnedTabData
   std::string encoded_icon;
   gfx::ImageSkia icon;
   bool reopen_at_home = false;
-  std::optional<base::TimeTicks> last_routed_interaction;
 
  private:
   friend class content::WebContentsUserData<SidebarPinnedTabData>;
@@ -377,15 +375,6 @@ bool ShouldOpenOutsideSidebarPin(tabs::TabInterface* tab, const GURL& url) {
          !IsSameWebDomain(committed, url);
 }
 
-void LoadSidebarPinHomeURL(content::WebContents& contents, const GURL& home) {
-  auto navigation = contents.GetController().LoadURL(
-      home, content::Referrer(), ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
-  if (navigation) {
-    navigation->SetUserData(&kSidebarPinHomeNavigationKey,
-                            std::make_unique<base::SupportsUserData::Data>());
-  }
-}
-
 void RouteToRegularTab(NavigateParams& params, tabs::TabInterface& source) {
   params.source_contents = source.GetContents();
   const bool foreground =
@@ -430,10 +419,6 @@ void OpenOutsideSidebarPin(base::WeakPtr<content::WebContents> contents,
   params.FillNavigateParamsFromOpenURLParams(open_params);
   params.is_form_submission = is_form_submission;
   RouteToRegularTab(params, *tab);
-  if (!params.is_renderer_initiated) {
-    Navigate(&params);
-    return;
-  }
 
   auto popup_params = open_params;
   popup_params.disposition = params.disposition;
@@ -452,19 +437,6 @@ void OpenOutsideSidebarPin(base::WeakPtr<content::WebContents> contents,
   }
 }
 
-bool IsInitialSidebarPinHomeRedirect(content::NavigationHandle& handle) {
-  auto* contents = handle.GetWebContents();
-  if (!handle.WasServerRedirect() ||
-      contents->GetLastCommittedURL().SchemeIsHTTPOrHTTPS()) {
-    return false;
-  }
-  // A freshly pinned tab may already be loading the assigned home when the
-  // sidebar saves its metadata.
-  const auto* home = GetPinnedTabHomeURL(contents);
-  const auto& chain = handle.GetRedirectChain();
-  return home && !chain.empty() && chain.front() == *home;
-}
-
 class SidebarPinNavigationThrottle : public content::NavigationThrottle {
  public:
   explicit SidebarPinNavigationThrottle(
@@ -475,27 +447,19 @@ class SidebarPinNavigationThrottle : public content::NavigationThrottle {
     return "SidebarPinNavigationThrottle";
   }
 
+  // Decided once, at the start: a page navigation the user started with a
+  // gesture leaves the pin, and its redirects go with it. Everything else
+  // stays in the pin - redirects of a navigation that started on the pin's
+  // site (sign-in flows), navigations without a gesture (auto-submitted
+  // forms), programmatic loads, back, reload and session restore.
+  // Navigations the browser starts from its own UI are routed in Navigate().
   ThrottleCheckResult WillStartRequest() override {
     auto* handle = navigation_handle();
-    if (handle->IsRendererInitiated() && handle->HasUserGesture()) {
-      initiating_interaction_ =
-          handle->GetWebContents()->GetLastInteractionTimeTicks();
-    }
-    return MaybeRoute();
-  }
-  ThrottleCheckResult WillRedirectRequest() override { return MaybeRoute(); }
-
- private:
-  ThrottleCheckResult MaybeRoute() {
-    auto* handle = navigation_handle();
     auto* contents = handle->GetWebContents();
-    // Back, reload and session restore keep the existing tab's history and
-    // must be able to finish landing, including through authentication.
-    if (handle->IsHistory() ||
+    if (!handle->IsRendererInitiated() || !handle->HasUserGesture() ||
+        handle->IsHistory() ||
         handle->GetReloadType() != content::ReloadType::NONE ||
         handle->GetRestoreType() == content::RestoreType::kRestored ||
-        handle->GetUserData(&kSidebarPinHomeNavigationKey) ||
-        IsInitialSidebarPinHomeRedirect(*handle) ||
         !ShouldOpenOutsideSidebarPin(
             tabs::TabInterface::MaybeGetFromContents(contents),
             handle->GetURL())) {
@@ -504,29 +468,16 @@ class SidebarPinNavigationThrottle : public content::NavigationThrottle {
 
     auto params = content::OpenURLParams::FromNavigationHandle(handle);
     params.frame_tree_node_id = content::FrameTreeNodeId();
+    params.user_gesture = true;
     const auto initiator_process = handle->GetInitiatorProcessId();
     if (initiator_process && handle->GetInitiatorFrameToken()) {
       params.initiator_frame_token = handle->GetInitiatorFrameToken();
       params.initiator_process_id = initiator_process.value();
-    }
-    if (params.is_renderer_initiated) {
-      auto* pin = SidebarPinnedTabData::FromWebContents(contents);
-      params.user_gesture =
-          pin && initiating_interaction_ &&
-          (!pin->last_routed_interaction ||
-           *initiating_interaction_ > *pin->last_routed_interaction);
-      if (params.user_gesture) {
-        // Keep the initiating click across network redirects, but do not let
-        // the still-open pin reuse it to create another tab.
-        pin->last_routed_interaction = initiating_interaction_;
-        if (params.initiator_frame_token &&
-            *initiating_interaction_ ==
-                contents->GetLastInteractionTimeTicks()) {
-          if (auto* frame = content::RenderFrameHost::FromFrameToken(
-                  {initiator_process, *params.initiator_frame_token})) {
-            std::ignore = frame->ConsumeTransientUserActivation();
-          }
-        }
+      // One activation opens one tab: the pin stays open, so the same click
+      // must not route a second navigation.
+      if (auto* frame = content::RenderFrameHost::FromFrameToken(
+              {initiator_process.value(), *params.initiator_frame_token})) {
+        std::ignore = frame->ConsumeTransientUserActivation();
       }
     }
     if (handle->IsPost()) {
@@ -549,8 +500,6 @@ class SidebarPinNavigationThrottle : public content::NavigationThrottle {
                        std::move(params), handle->IsFormSubmission()));
     return CANCEL_AND_IGNORE;
   }
-
-  std::optional<base::TimeTicks> initiating_interaction_;
 };
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -1042,7 +991,8 @@ void EditSidebarPin(BrowserWindowInterface* browser,
     const auto* pending_entry = controller.GetPendingEntry();
     // Creating a pin can already have started navigation to its home.
     if (!pending_entry || pending_entry->GetVirtualURL() != data->url) {
-      LoadSidebarPinHomeURL(*contents, data->url);
+      controller.LoadURL(data->url, content::Referrer(),
+                         ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
     }
   }
 }
@@ -1240,7 +1190,8 @@ void ReopenDiscardedSidebarPin(tabs::TabInterface* tab) {
 
   // Explicit navigation clears Chromium's pending discard reload of the URL
   // the user was on when they closed the tab.
-  LoadSidebarPinHomeURL(*contents, data->url);
+  contents->GetController().LoadURL(data->url, content::Referrer(),
+                                    ui::PAGE_TRANSITION_AUTO_BOOKMARK, {});
 }
 
 }  // namespace sidebar
