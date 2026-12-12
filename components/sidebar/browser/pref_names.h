@@ -18,10 +18,9 @@ inline constexpr char kSidebarShowOption[] =
 // vertical tabs are on.
 inline constexpr char kSidebarShowPinnedTabs[] =
     "brave.sidebar.show_pinned_tabs";
-// Growser-gh88: sidebar pins put aside by the Never display setting.
+// Growser-gh88, Growser-gh114: sidebar pins that a build before #114 put
+// aside for the Never display setting; restored once at startup.
 inline constexpr char kSidebarSuspendedPins[] = "brave.sidebar.suspended_pins";
-inline constexpr char kSidebarPinsSuspendedForNever[] =
-    "brave.sidebar.pins_suspended_for_never";
 inline constexpr char kSidebarItemAddedFeedbackBubbleShowCount[] =
     "brave.sidebar.item_added_feedback_bubble_shown_count";
 inline constexpr char kSidePanelWidth[] = "brave.sidebar.side_panel_width";

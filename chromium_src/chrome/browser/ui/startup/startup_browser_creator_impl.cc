@@ -22,7 +22,6 @@
 #include "brave/components/containers/buildflags/buildflags.h"
 // Growser-gh88
 #include "brave/components/sidebar/browser/pref_names.h"
-#include "brave/components/sidebar/browser/sidebar_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_tabstrip.h"  // Growser-gh61
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
@@ -65,8 +64,6 @@ namespace sidebar {
 
 // Growser-gh88
 std::optional<StartupTab> DecodeSuspendedSidebarPin(const base::Value& value);
-void UpdateSidebarPinsForShowPreference(
-    base::WeakPtr<BrowserWindowInterface> browser);
 void SetPinnedTabHomeURL(content::WebContents* contents, const GURL& url);
 void RestorePinnedTabAppearance(content::WebContents* contents,
                                 std::string_view appearance);
@@ -230,15 +227,17 @@ void RestoreStartupSidebarPins(BrowserWindowInterface* browser,
     return;
   }
 
-  // Restore suspended pins after window initialization when the sidebar is
-  // enabled. Live pins in an existing Never profile stay in the tab strip
-  // until the user explicitly changes the setting.
-  if (profile->GetPrefs()->GetInteger(kSidebarShowOption) !=
-      static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
-    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-        FROM_HERE, base::BindOnce(&UpdateSidebarPinsForShowPreference,
-                                  browser->GetWeakPtr()));
-  }
+  // Growser-gh114: Never no longer suspends pins. Rows an earlier build saved
+  // come back once, after window initialization, whatever the option is.
+  base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+      FROM_HERE, base::BindOnce(
+                     [](base::WeakPtr<BrowserWindowInterface> window) {
+                       if (window && !window->IsDeleteScheduled() &&
+                           !window->GetTabStripModel()->closing_all()) {
+                         RestoreSuspendedSidebarPins(window.get());
+                       }
+                     },
+                     browser->GetWeakPtr()));
   if (browser->GetTabStripModel()->IndexOfFirstNonPinnedTab() > 0) {
     return;
   }
