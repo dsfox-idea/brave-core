@@ -68,9 +68,7 @@ class SidebarItemsArrowView : public views::ImageButton {
 
   gfx::Size CalculatePreferredSize(
       const views::SizeBounds& available_size) const override {
-    return {
-        SidebarButtonView::kSidebarButtonSize + SidebarButtonView::kMargin * 2,
-        kArrowHeight};
+    return {SidebarButtonView::kSidebarWidth, kArrowHeight};
   }
 
   void OnThemeChanged() override {
@@ -79,11 +77,12 @@ class SidebarItemsArrowView : public views::ImageButton {
     // Apply toolbar button's ink drop config, like sidebar items do. Ink drop
     // config is reset per theme.
     constexpr int kInset = 2;
-    ConfigureInkDrop(this,
-                     std::make_unique<views::RoundRectHighlightPathGenerator>(
-                         gfx::Insets::VH(kInset, SidebarButtonView::kMargin),
-                         ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
-                             views::Emphasis::kMaximum, {})));
+    ConfigureInkDrop(
+        this, std::make_unique<views::RoundRectHighlightPathGenerator>(
+                  gfx::Insets::VH(
+                      kInset, SidebarButtonView::kHighlightHorizontalPadding),
+                  ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+                      views::Emphasis::kMaximum, {})));
     // Draw over the opaque background painted in OnPaintBackground().
     views::InkDrop::Get(this)->SetLayerRegion(views::LayerRegion::kAbove);
   }

@@ -8,8 +8,10 @@
 #include <memory>
 
 #include "base/check_deref.h"
+#include "base/i18n/rtl.h"
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/ui/layout_constants.h"  // Growser-gh88
@@ -24,6 +26,7 @@
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/context_menu_controller.h"
 #include "ui/views/controls/button/button_controller.h"
+#include "ui/views/view_class_properties.h"
 
 namespace {
 
@@ -90,9 +93,24 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
 SidePanelButton::~SidePanelButton() = default;
 
-// Growser-gh88: use the same desktop glyph size as the address bar while keeping
-// the toolbar button's original hit target.
+// Growser-gh88: keep the desktop glyph at the address bar icon size.
 void SidePanelButton::UpdateIcon() {
+  if (!ui::TouchUiController::Get()->touch_ui() &&
+      sidebar_alignment_.GetValue() == base::i18n::IsRTL()) {
+    // The toolbar collapses this margin with its own leading inset.
+    // Keep it while the rail is hidden so hover reveals don't move the toolbar.
+    const int leading_margin =
+        (SidebarButtonView::kSidebarWidth -
+         GetLayoutConstant(LayoutConstant::kToolbarButtonHeight)) /
+        2;
+    SetProperty(views::kMarginsKey,
+                gfx::Insets::TLBR(
+                    0, leading_margin, 0,
+                    GetLayoutConstant(LayoutConstant::kToolbarElementPadding)));
+  } else {
+    ClearProperty(views::kMarginsKey);
+  }
+  InvalidateLayout();
   SetLayoutInsetDelta(
       gfx::Insets((ToolbarButton::GetIconSize() - GetIconSize()) / 2));
   ToolbarButton::UpdateIcon();

@@ -17,13 +17,12 @@
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/view_class_properties.h"
 
-// The highlight path is inset by kMargin horizontally and the focus ring paints
-// it outset by `halo_thickness / 2 + kFocusRingOutset` plus half the stroke --
-// i.e. halo_thickness + kFocusRingOutset, both 2. SidebarControlView and
-// SidebarItemsScrollView clip to their layer bounds, so kMargin is what keeps
-// the ring inside them, currently with no slack at all. kFocusRingOutset is
+// The highlight path is inset by kHighlightHorizontalPadding and the ring
+// paints it outset by `halo_thickness / 2 + kFocusRingOutset` plus half the
+// stroke -- i.e. halo_thickness + kFocusRingOutset, both 2. SidebarControlView
+// and SidebarItemsScrollView clip to their layer bounds. kFocusRingOutset is
 // private to focus_ring.cc, so assert against the thickness it equals.
-static_assert(SidebarButtonView::kMargin >=
+static_assert(SidebarButtonView::kHighlightHorizontalPadding >=
                   2 * views::FocusRing::kDefaultHaloThickness,
               "Sidebar button padding must fit the focus ring outset");
 
@@ -81,7 +80,7 @@ void SidebarButtonView::OnThemeChanged() {
       views::Emphasis::kMaximum, {});
   ConfigureInkDrop(this);
   views::InstallRoundRectHighlightPathGenerator(
-      this, gfx::Insets::VH(0, kMargin), radii);
+      this, gfx::Insets::VH(0, kHighlightHorizontalPadding), radii);
 }
 
 // static
@@ -91,7 +90,7 @@ int SidebarButtonView::GetDefaultIconSize() {
 
 gfx::Size SidebarButtonView::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
-  return {kSidebarButtonSize + kMargin * 2, kSidebarButtonSize};
+  return {kSidebarWidth, kSidebarButtonSize};
 }
 
 BEGIN_METADATA(SidebarButtonView)

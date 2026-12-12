@@ -13,18 +13,17 @@
 class SidebarButtonView : public views::LabelButton {
   METADATA_HEADER(SidebarButtonView, views::LabelButton)
  public:
-  // Matches the non-touch kToolbarButtonHeight in layout_constants.cc. The
-  // sidebar width is derived from this.
+  // Matches the non-touch kToolbarButtonHeight in layout_constants.cc.
   static constexpr int kSidebarButtonSize = 28;
+  static constexpr int kSidebarWidth = 44;
+  // Keep the highlight inside the rail with room for the focus ring.
+  static constexpr int kHighlightHorizontalPadding = 4;
   // Ought to follow kToolbarButtonIconSize in layout_constants.cc (20, or 18
   // with #toolbars-small-icons).
   static int GetDefaultIconSize();
   // External, meaning favicons for bookmarked pages
   static constexpr int kExternalIconSize = 18;
-  // Vertical space between sidebar buttons. Horizontally it is padding inside
-  // the button instead: the highlight path is inset by it, so it is also what
-  // gives the focus ring room to draw without being clipped by the sidebar's
-  // mask-to-bounds layers (see the static_assert in the .cc).
+  // Vertical space between sidebar buttons.
   static constexpr int kMargin = 4;
 
   // Growser-gh96
