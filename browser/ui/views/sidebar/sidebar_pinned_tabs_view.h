@@ -20,6 +20,7 @@
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
+#include "components/prefs/pref_member.h"
 #include "ui/base/metadata/metadata_header_macros.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/image/image_skia.h"
@@ -172,6 +173,9 @@ class SidebarPinnedTabsView : public views::View,
   // VisibilityChanged must not answer this differently.
   int HostedCapacity() const;
   void PublishHostedCount(int count);
+  // #113: the hover sidebar keeps hosting every pin while it is retracted.
+  bool IsSidebarRetractingOrAutoHidden() const;
+  void OnSidebarShowOptionChanged();
 
   // Growser-165: the drag, while the pointer is still in the sidebar.
   // The gap the entry would drop into, counted in visible entries, so 0 is
@@ -193,6 +197,10 @@ class SidebarPinnedTabsView : public views::View,
   // Where the button was pressed, in this view's coordinates.
   gfx::Point press_point_;
   bool dragging_ = false;
+
+  // Switching between Never and On mouse over can leave this view hidden, so
+  // no visibility change republishes the count.
+  IntegerPrefMember sidebar_show_option_;
 
 
   // An empty entry represents a pending lookup or an unavailable favicon.

@@ -12,6 +12,9 @@
 
 - (void)installWithToolAndRelaunch:(BOOL)relaunch displayingUserInterface
                                   :(BOOL)showUI;
+// Growser-gh115: drops a downloaded update that waits to install on quit.
+// Exported by the Sparkle 1.x driver the browser bundles.
+- (void)abortUpdate;
 
 @end
 
