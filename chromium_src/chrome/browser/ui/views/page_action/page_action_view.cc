@@ -54,6 +54,32 @@ std::optional<SkColor> GetBraveForegroundColor(
 
 namespace page_actions {
 
+// Growser-gh98
+void PageActionView::SetHiddenForOmniboxHover(bool hidden) {
+  if (hidden_for_omnibox_hover_ == hidden) {
+    return;
+  }
+
+  hidden_for_omnibox_hover_ = hidden;
+  if (const auto* model = observation_.GetSource()) {
+    UpdateVisibility(*model);
+  }
+}
+
+void PageActionView::UpdateVisibility(const PageActionModelInterface& model) {
+  // A dialog needs its anchor even when the pointer leaves the address bar.
+  const bool visible = model.GetVisible() &&
+                       (!hidden_for_omnibox_hover_ || IsBubbleShowing() ||
+                        model.ShouldShowAnchoredMessage());
+  const bool changed = declared_visible_ != visible;
+  declared_visible_ = visible;
+  SetEnabled(visible);
+  SetVisible(visible);
+  if (changed) {
+    visibility_changed_callbacks_.Notify(this);
+  }
+}
+
 views::ProposedLayout PageActionView::CalculateProposedLayout(
     const views::SizeBounds& size_bounds) const {
   const PageActionModelInterface* source = observation_.GetSource();

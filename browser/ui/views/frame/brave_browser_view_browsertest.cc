@@ -377,6 +377,51 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest,
   EXPECT_FALSE(HasBraveConfirmInfoBarView(infobar_container()));
 }
 
+// Growser-gh101
+IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest, SidebarContentDivider) {
+  auto disable_rich_animation =
+      gfx::AnimationTestApi::SetRichAnimationRenderMode(
+          gfx::Animation::RichAnimationRenderMode::FORCE_DISABLED);
+  auto* profile = browser()->GetProfile();
+  auto* prefs = profile->GetPrefs();
+  auto* sidebar_service = sidebar::SidebarServiceFactory::GetForProfile(profile);
+  auto* sidebar = brave_browser_view()->sidebar_container_view();
+  auto* horizontal = brave_browser_view()->top_container_separator_for_testing();
+  ASSERT_TRUE(sidebar);
+  ASSERT_TRUE(horizontal);
+  auto* vertical = sidebar->content_separator_for_testing();
+  ASSERT_TRUE(vertical);
+
+  prefs->SetBoolean(kWebViewRoundedCorners, false);
+  sidebar_service->SetSidebarShowOption(
+      sidebar::SidebarService::ShowSidebarOption::kShowNever);
+  RunScheduledLayouts();
+  ASSERT_TRUE(horizontal->GetVisible());
+  const gfx::Rect full_separator = horizontal->GetBoundsInScreen();
+  EXPECT_TRUE(vertical->bounds().IsEmpty());
+
+  sidebar_service->SetSidebarShowOption(
+      sidebar::SidebarService::ShowSidebarOption::kShowAlways);
+  for (const bool sidebar_on_left : {true, false}) {
+    prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, !sidebar_on_left);
+    RunScheduledLayouts();
+
+    ASSERT_TRUE(sidebar->IsSidebarVisible());
+    const gfx::Rect sidebar_bounds = sidebar->GetBoundsInScreen();
+    const gfx::Rect divider_bounds = vertical->GetBoundsInScreen();
+    ASSERT_FALSE(divider_bounds.IsEmpty());
+    EXPECT_EQ(divider_bounds.width(), full_separator.height());
+    EXPECT_EQ(divider_bounds.y(), sidebar_bounds.y());
+    EXPECT_EQ(divider_bounds.bottom(), sidebar_bounds.bottom());
+    if (sidebar_on_left) {
+      EXPECT_EQ(divider_bounds.right(), sidebar_bounds.right());
+    } else {
+      EXPECT_EQ(divider_bounds.x(), sidebar_bounds.x());
+    }
+    EXPECT_EQ(horizontal->GetBoundsInScreen(), full_separator);
+  }
+}
+
 IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest, TopSeparatorWithPanelTest) {
   auto disable_rich_animation =
       gfx::AnimationTestApi::SetRichAnimationRenderMode(

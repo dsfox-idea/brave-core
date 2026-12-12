@@ -4,6 +4,14 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
+  - description: Apply the hover constraint without suppressing the model.
+    regex:
+      re_pattern: '(  const bool visible = model.GetVisible\(\);)\n  const bool declared_changed = .*?\n  }\n'
+      re_flags: [DOTALL]
+      replace: |
+        \1
+          UpdateVisibility(model);  // Growser-gh98
+
   - description: |
       Also show the page action label when it must always be shown.
 
@@ -129,27 +137,14 @@ substitutions:
           UpdateBackground();
         }
 
-  - description: |
-      Growser-gh96: in the macOS dark palette a foreground page action icon
-      turns to the highlighted color on hover and press, like the toolbar.
+  - description: Preserve the Growser hover and pressed colors for page action icons.
     regex:
-      pattern: |2-
-          // If image does not have a vector icon, set it directly.
-          if (icon_image.IsVectorIcon()) {
-      replace: |2-
-          // If image does not have a vector icon, set it directly.
-          std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
-          if (icon_image.IsVectorIcon()) {
-
-  - description: 'Growser-gh96: choose the highlighted icon for the dark palette.'
-    regex:
-      pattern: |2-
-                                                         drawing_icon_size));
-            std::optional<ui::ImageModel> disabled_image;
-      replace: |2-
-                                                         drawing_icon_size));
-            // Growser-gh96
-            const auto* model = observation_.GetSource();
+      re_pattern: |-
+        (void PageActionView::UpdateIconImage\(\) \{.*?// If image does not have a vector icon, set it directly\.\n)(.*?drawing_icon_size\)\);\n)(.*?SetCrossfadeImage\(ui::ImageModel\(\)\);\n  }\n)(})
+      re_flags: [DOTALL]
+      replace: |-
+        \1  std::optional<ui::ImageModel> highlighted_image;  // Growser-gh96
+        \2    const auto* model = observation_.GetSource();  // Growser-gh96
             if (model->GetColorSource() == PageActionColorSource::kForeground &&
                 !PaintedOnSolidBackground() && !model->GetOverrideForegroundColor() &&
                 !model->GetOverrideForegroundColorId() &&
@@ -158,18 +153,6 @@ substitutions:
                   vector_icon, kColorBraveOmniboxActionIconHighlighted,
                   drawing_icon_size);
             }
-            std::optional<ui::ImageModel> disabled_image;
-
-  - description: 'Growser-gh96: apply the highlighted icon to hover and press.'
-    regex:
-      pattern: |2-
-            SetCrossfadeImage(ui::ImageModel());
-          }
-        }
-      replace: |2-
-            SetCrossfadeImage(ui::ImageModel());
-          }
-          // Growser-gh96
-          SetImageModel(STATE_HOVERED, highlighted_image);
+        \3  SetImageModel(STATE_HOVERED, highlighted_image);  // Growser-gh96
           SetImageModel(STATE_PRESSED, highlighted_image);
-        }
+        \4

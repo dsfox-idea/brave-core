@@ -9,7 +9,9 @@
 #include <memory>
 #include <vector>
 
+#include "base/callback_list.h"  // Growser-gh98
 #include "base/gtest_prod_util.h"
+#include "base/memory/weak_ptr.h"  // Growser-gh98
 #include "base/types/pass_key.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/browser/ui/views/view_shadow.h"
@@ -23,12 +25,22 @@
 
 class BraveActionsContainer;
 class BraveActionsContainerTest;
+class BraveBookmarkButton;  // Growser-gh98
 class BraveShieldsPageInfoController;
 class BrowserWindowInterface;
 class PromotionButtonController;
 class PromotionButtonView;
 class RewardsBrowserTest;
 class SkPath;
+
+// Growser-gh98
+namespace tabs {
+class TabInterface;
+}
+
+namespace views {
+class ImageView;
+}
 
 namespace policy {
 FORWARD_DECLARE_TEST(BraveRewardsPolicyTest, RewardsIconIsHidden);
@@ -51,6 +63,10 @@ class BraveLocationBarView : public LocationBarView {
 
   void Init() override;
   void Update(content::WebContents* contents) override;
+  // Growser-gh98
+  BraveBookmarkButton* AddBookmarkButton(
+      std::unique_ptr<BraveBookmarkButton> button);
+  views::View* GetLeadingLocationDecoration(bool allow_site_favicon) override;
   BraveActionsContainer* GetBraveActionsContainer() { return brave_actions_; }
 
   // LocationBarView:
@@ -95,23 +111,46 @@ class BraveLocationBarView : public LocationBarView {
   FRIEND_TEST_ALL_PREFIXES(policy::BraveRewardsPolicyTest, RewardsIconIsHidden);
   FRIEND_TEST_ALL_PREFIXES(BraveLocationBarViewBrowserTest,
                            SearchConversionButtonTest);
+  // Growser-gh98
+  FRIEND_TEST_ALL_PREFIXES(BraveLocationBarViewBrowserTest,
+                           SiteFaviconAndControlsUseSeparateSlots);
   friend class ::BraveActionsContainerTest;
   friend class ::RewardsBrowserTest;
 
   // LocationBarView:
   void OnChangedImpl(bool suppress_animations) override;
+  // Growser-gh98
+  void OnDidChangeFocus(views::View* before, views::View* now) override;
+  void OnMouseEntered(const ui::MouseEvent& event) override;
+  void OnMouseExited(const ui::MouseEvent& event) override;
+
+  bool ShouldShowOptionalControls() const;
+  void UpdateOptionalControlsVisibility();
+  void UpdateOptionalButtons();
 
   void SetupShadow();
+  void UpdateSiteFavicon();  // Growser-gh98
 
   // Prevent layout with invalid rect.
   // It also could make omnibox popup have wrong position.
   // See the comments of BraveToolbarView::Layout().
   bool ignore_layout_ = false;
+  bool pointer_over_location_bar_ = false;  // Growser-gh98
   std::unique_ptr<ViewShadow> shadow_;
   raw_ptr<BraveActionsContainer> brave_actions_ = nullptr;
+  // Growser-gh98
+  raw_ptr<BraveBookmarkButton> bookmark_button_ = nullptr;
+  raw_ptr<views::ImageView> site_favicon_ = nullptr;
+  base::WeakPtr<tabs::TabInterface> favicon_tab_;
+  base::CallbackListSubscription favicon_subscription_;
+  base::CallbackListSubscription touch_ui_subscription_;
   std::unique_ptr<PromotionButtonController> promotion_controller_;
   raw_ptr<PromotionButtonView> promotion_button_ = nullptr;
   std::unique_ptr<BraveShieldsPageInfoController> shields_page_info_controller_;
+  // Growser-gh98
+  class BubbleAnchorObserver;
+  std::unique_ptr<BubbleAnchorObserver> bubble_anchor_observer_;
+  base::WeakPtrFactory<BraveLocationBarView> controls_weak_factory_{this};
 };
 
 #endif  // BRAVE_BROWSER_UI_VIEWS_LOCATION_BAR_BRAVE_LOCATION_BAR_VIEW_H_
