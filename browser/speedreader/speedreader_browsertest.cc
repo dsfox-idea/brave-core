@@ -50,6 +50,7 @@
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/ui_features.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
+#include "chrome/browser/ui/views/location_bar/location_bar_view.h"  // Growser-gh98
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/browser/ui/views/page_action/test_support/page_action_test_accessor.h"
 #include "chrome/common/chrome_isolated_world_ids.h"
@@ -189,6 +190,13 @@ class SpeedReaderBrowserTest : public InProcessBrowserTest {
   }
 
   page_actions::PageActionTestAccessor GetReaderButton() {
+    // Growser-gh98: optional page actions stay hidden at rest until the
+    // pointer is over the address bar.
+    BrowserView::GetBrowserViewForBrowser(browser())
+        ->GetLocationBarView()
+        ->OnMouseEntered(ui::MouseEvent(ui::EventType::kMouseEntered,
+                                        gfx::PointF(), gfx::PointF(),
+                                        ui::EventTimeForNow(), 0, 0));
     return page_actions::PageActionTestAccessor(browser(),
                                                 kActionShowSpeedreader);
   }
