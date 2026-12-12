@@ -140,6 +140,8 @@ public class GrowserUpdatesPreferenceController {
 
     private void render() {
         String title = mContext.getString(R.string.growser_updates_title);
+        // Preference.setTitle compares text only and would drop a change of colour alone.
+        mSwitch.setTitle(null);
         if (GrowserUpdates.isEnabled()) {
             mSwitch.setTitle(title);
             mSwitch.setSummary(null);
