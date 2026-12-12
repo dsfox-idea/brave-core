@@ -143,14 +143,17 @@
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
+#include "components/blocked_content/popup_blocker_tab_helper.h"  // Growser-gh104
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/javascript_dialog_manager.h"  // Growser-gh88
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/page_navigator.h"  // Growser-gh104
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/browser/web_contents_delegate.h"  // Growser-gh92
 #include "content/public/common/content_features.h"  // Growser-gh92
+#include "content/public/common/referrer.h"  // Growser-gh104
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
 #include "content/public/test/test_navigation_observer.h"  // Growser-gh61
@@ -165,6 +168,7 @@
 #include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/base/page_transition_types.h"  // Growser-gh104
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
 #include "ui/display/screen.h"
@@ -3264,6 +3268,333 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return contents;
   }
 };
+
+// Growser-gh104: pins send navigations to other sites to regular tabs.
+class SidebarPinnedTabNavigationBrowserTest
+    : public SidebarPinnedTabsBrowserTest {
+ protected:
+  void SetUpOnMainThread() override {
+    SidebarPinnedTabsBrowserTest::SetUpOnMainThread();
+    host_resolver()->AddRule("*", "127.0.0.1");
+    ASSERT_TRUE(embedded_test_server()->Start());
+    SetShowPinnedTabs(true);
+
+    const auto home =
+        embedded_test_server()->GetURL("app.test", "/title1.html");
+    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+        browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+    pin_ = tab_model()->GetActiveTab()->GetHandle();
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+    tab_model()->ActivateTabAt(tab_model()->IndexOfFirstNonPinnedTab());
+    RunLayout();
+
+    const int pin_index = tab_model()->GetIndexOfTab(pin_.Get());
+    ASSERT_GE(pin_index, 0);
+    ASSERT_LT(pin_index, HostedBySidebar());
+    auto* entry = EntryAt(pin_index);
+    const auto center = entry->GetLocalBounds().CenterPoint();
+    ASSERT_TRUE(entry->OnMousePressed(
+        MouseEventAt(ui::EventType::kMousePressed, center)));
+    entry->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
+    ASSERT_EQ(pin_.Get(), tab_model()->GetActiveTab());
+  }
+
+  content::WebContents* pinned_contents() { return pin_.Get()->GetContents(); }
+
+  void OpenFromBrowser(const GURL& url, ui::PageTransition transition) {
+    browser()->OpenURL(
+        content::OpenURLParams::CreateBrowserInitiated(
+            url, ui::mojom::WindowOpenDisposition::kCurrentTab, transition),
+        /*navigation_handle_callback=*/{});
+  }
+
+  void ExpectRegularTabForNavigation(const GURL& destination,
+                                     base::FunctionRef<void()> navigate) {
+    ASSERT_TRUE(pin_.Get());
+    tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(pin_.Get()));
+    auto* original_contents = pinned_contents();
+    const auto original_url = original_contents->GetLastCommittedURL();
+    const auto& controller = original_contents->GetController();
+    const auto original_entry_id =
+        controller.GetLastCommittedEntry()->GetUniqueID();
+    const int original_count = tab_model()->count();
+
+    content::TestNavigationObserver observer(destination);
+    observer.WatchExistingWebContents();
+    observer.StartWatchingNewWebContents();
+    navigate();
+    observer.Wait();
+
+    EXPECT_TRUE(observer.last_navigation_succeeded());
+    EXPECT_EQ(original_count + 1, tab_model()->count());
+    EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+    EXPECT_EQ(destination,
+              tab_model()->GetActiveWebContents()->GetLastCommittedURL());
+    ASSERT_TRUE(pin_.Get());
+    EXPECT_TRUE(pin_.Get()->IsPinned());
+    ASSERT_EQ(original_contents, pinned_contents());
+    EXPECT_EQ(original_url, pinned_contents()->GetLastCommittedURL());
+    EXPECT_EQ(original_entry_id,
+              controller.GetLastCommittedEntry()->GetUniqueID());
+  }
+
+  void ExpectNavigationStaysInPin(const GURL& destination,
+                                  base::FunctionRef<void()> navigate) {
+    ASSERT_TRUE(pin_.Get());
+    tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(pin_.Get()));
+    auto* pin = pinned_contents();
+    auto* popup_blocker =
+        blocked_content::PopupBlockerTabHelper::FromWebContents(pin);
+    ASSERT_TRUE(popup_blocker);
+    const auto blocked = popup_blocker->GetBlockedPopupsCount();
+    const int tab_count = tab_model()->count();
+
+    content::TestNavigationObserver observer(pin);
+    navigate();
+    observer.Wait();
+
+    EXPECT_TRUE(observer.last_navigation_succeeded());
+    EXPECT_EQ(destination, pin->GetLastCommittedURL());
+    EXPECT_EQ(tab_count, tab_model()->count());
+    EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+    EXPECT_EQ(blocked, popup_blocker->GetBlockedPopupsCount());
+  }
+
+ private:
+  tabs::TabHandle pin_;
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsSameSiteNavigationAndCrossSiteSubframesInPin) {
+  auto* pin = pinned_contents();
+  const int tab_count = tab_model()->count();
+  const auto same_site =
+      embedded_test_server()->GetURL("cdn.app.test", "/title2.html");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, same_site));
+  EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(same_site, pin->GetLastCommittedURL());
+
+  ASSERT_TRUE(content::ExecJs(pin, R"(
+    const frame = document.createElement('iframe');
+    frame.id = 'other-site';
+    document.body.appendChild(frame);
+  )"));
+  const auto outside =
+      embedded_test_server()->GetURL("outside.test", "/title3.html");
+  ASSERT_TRUE(content::NavigateIframeToURL(pin, "other-site", outside));
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(same_site, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsExistingCrossSiteHistoryInPin) {
+  const auto previous =
+      embedded_test_server()->GetURL("outside.test", "/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), previous, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto home = embedded_test_server()->GetURL("app.test", "/title2.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), home));
+  auto* history_pin = tab_model()->GetActiveWebContents();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int count = tab_model()->count();
+
+  content::TestNavigationObserver observer(history_pin);
+  history_pin->GetController().GoBack();
+  observer.Wait();
+
+  EXPECT_TRUE(observer.last_navigation_succeeded());
+  EXPECT_EQ(previous, history_pin->GetLastCommittedURL());
+  EXPECT_EQ(history_pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(count, tab_model()->count());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteScriptNavigationWithGestureInRegularTab) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectRegularTabForNavigation(destination, [&] {
+    EXPECT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", destination)));
+  });
+}
+
+// Auto-submitted sign-in forms and scripted redirects have no gesture; they
+// must finish in the pin instead of turning into blocked popups.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsCrossSiteNavigationWithoutGestureInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectNavigationStaysInPin(destination, [&] {
+    ASSERT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", destination),
+        content::EXECUTE_SCRIPT_NO_USER_GESTURE));
+  });
+}
+
+// A session that expired sends the click through the identity provider; the
+// sign-in has to land back in the pin.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsRedirectOfSameSiteNavigationInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  const auto redirect = embedded_test_server()->GetURL(
+      "app.test", "/server-redirect?" + destination.spec());
+  ExpectNavigationStaysInPin(destination, [&] {
+    ASSERT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", redirect)));
+  });
+}
+
+// Loads that code starts on the tab (extensions' tabs.update, browser
+// features) are not the user leaving the pin.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsProgrammaticLoadInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectNavigationStaysInPin(destination, [&] {
+    pinned_contents()->GetController().LoadURL(
+        destination, content::Referrer(), ui::PAGE_TRANSITION_LINK, {});
+  });
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteGestureNavigationFromPrivatePin) {
+  auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
+  auto* private_tabs = private_browser->GetTabStripModel();
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(
+      private_browser,
+      embedded_test_server()->GetURL("app.test", "/title1.html")));
+  private_tabs->SetTabPinned(0, true);
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      private_browser, GURL(url::kAboutBlankURL),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  auto* private_view = BrowserView::GetBrowserViewForBrowser(private_browser);
+  views::test::RunScheduledLayout(private_view);
+  private_view->DeprecatedLayoutImmediately();
+  auto* pin = private_tabs->GetWebContentsAt(0);
+  private_tabs->ActivateTabAt(0);
+  const int tab_count = private_tabs->count();
+
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  content::TestNavigationObserver observer(destination);
+  observer.StartWatchingNewWebContents();
+  ASSERT_TRUE(content::ExecJs(
+      pin, content::JsReplace("location.assign($1)", destination)));
+  observer.Wait();
+
+  EXPECT_EQ(tab_count + 1, private_tabs->count());
+  EXPECT_EQ(destination, private_tabs->GetActiveWebContents()->GetURL());
+  EXPECT_NE(destination, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteBrowserNavigationInRegularTab) {
+  const auto typed_url =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectRegularTabForNavigation(typed_url, [&] {
+    OpenFromBrowser(typed_url, ui::PAGE_TRANSITION_TYPED);
+  });
+  const auto bookmark =
+      embedded_test_server()->GetURL("outside.test", "/title3.html");
+  ExpectRegularTabForNavigation(bookmark, [&] {
+    OpenFromBrowser(bookmark, ui::PAGE_TRANSITION_AUTO_BOOKMARK);
+  });
+}
+
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsNewPinHomeAndItsRedirectInPin) {
+  const int tab_count = tab_model()->count();
+  const auto landing =
+      embedded_test_server()->GetURL("canonical.test", "/title2.html");
+  const auto home = embedded_test_server()->GetURL(
+      "alias.test", "/server-redirect?" + landing.spec());
+
+  content::TestNavigationObserver observer(landing);
+  observer.WatchExistingWebContents();
+  observer.StartWatchingNewWebContents();
+  auto* pin =
+      chrome::AddAndReturnTabAt(browser(), home, -1,
+                                /*foreground=*/true,
+                                /*group=*/std::nullopt, /*pinned=*/true);
+  ASSERT_TRUE(pin);
+  EditSidebarPin(browser(), pin, u"New pin", home, {});
+  observer.Wait();
+
+  ASSERT_TRUE(observer.last_navigation_succeeded());
+  EXPECT_EQ(tab_count + 1, tab_model()->count());
+  ASSERT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_TRUE(tab_model()->GetActiveTab()->IsPinned());
+  EXPECT_EQ(landing, pin->GetLastCommittedURL());
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(home, *GetPinnedTabHomeURL(pin));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsEditedHomeAndItsRedirectInPin) {
+  auto* pin = pinned_contents();
+  const int tab_count = tab_model()->count();
+  const auto landing =
+      embedded_test_server()->GetURL("canonical.test", "/title2.html");
+  const auto edited_home = embedded_test_server()->GetURL(
+      "alias.test", "/server-redirect?" + landing.spec());
+
+  content::TestNavigationObserver observer(landing);
+  observer.WatchExistingWebContents();
+  observer.StartWatchingNewWebContents();
+  EditSidebarPin(browser(), pin, u"Edited pin", edited_home, {});
+  observer.Wait();
+
+  ASSERT_TRUE(observer.last_navigation_succeeded());
+  ASSERT_EQ(tab_count, tab_model()->count());
+  ASSERT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_TRUE(tab_model()->GetActiveTab()->IsPinned());
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(edited_home, *GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(landing, pin->GetLastCommittedURL());
+
+  const auto related =
+      embedded_test_server()->GetURL("cdn.canonical.test", "/title3.html");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, related));
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(related, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       PreservesCrossSiteFormPostInRegularTab) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/echo");
+  const auto submit_form = content::JsReplace(R"(
+    const form = document.createElement('form');
+    form.action = $1;
+    form.method = 'post';
+    const input = document.createElement('input');
+    input.name = 'sent';
+    input.value = 'from-pin';
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+  )",
+                                              destination);
+  ExpectRegularTabForNavigation(destination, [&] {
+    EXPECT_TRUE(content::ExecJs(pinned_contents(), submit_form));
+  });
+
+  auto* target = tab_model()->GetActiveWebContents();
+  EXPECT_TRUE(
+      target->GetController().GetLastCommittedEntry()->GetHasPostData());
+  EXPECT_EQ("sent=from-pin",
+            content::EvalJs(target, "document.body.textContent"));
+}
 
 // Growser-gh61, Growser-gh77: pins appear in the sidebar by default and stay
 // there - the old "show pinned tabs" setting no longer sends them back to the
