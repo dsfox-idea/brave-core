@@ -23,6 +23,7 @@
 #include "brave/browser/ui/browser_commands.h"
 #include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/color/brave_color_mixer.h"
+#include "brave/components/omnibox/browser/growser_secondary_search.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
@@ -34,9 +35,11 @@
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
 #include "chrome/browser/ui/views/omnibox/omnibox_placeholder_util.h"
 #include "chrome/grit/generated_resources.h"
+#include "components/omnibox/browser/autocomplete_controller.h"
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/location_bar_model.h"
 #include "components/omnibox/browser/omnibox_client.h"
+#include "components/omnibox/browser/omnibox_popup_selection.h"
 #include "components/omnibox/browser/page_classification_functions.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/security_state/core/security_state.h"
@@ -51,6 +54,8 @@
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/color/color_provider.h"
+#include "ui/events/event.h"
+#include "ui/events/keycodes/keyboard_codes.h"
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/geometry/insets.h"
@@ -157,9 +162,37 @@ BraveOmniboxViewViews::BraveOmniboxViewViews(bool popup_window_mode,
                        controller,
                        location_bar_view,
                        font_list),
-      location_bar_(location_bar_view) {}
+      location_bar_(location_bar_view) {
+  if (!popup_window_mode && !IsFullWebUIOmnibox()) {
+    controller->autocomplete_controller()->EnableGrowserSecondarySearch();
+  }
+}
 
 BraveOmniboxViewViews::~BraveOmniboxViewViews() = default;
+
+bool BraveOmniboxViewViews::HandleKeyEvent(views::Textfield* sender,
+                                          const ui::KeyEvent& event) {
+  if (event.type() == ui::EventType::kKeyPressed &&
+      event.key_code() == ui::VKEY_RETURN && event.IsShiftDown() &&
+      !event.IsControlDown() && !event.IsCommandDown() && !event.IsAltDown() &&
+      !event.IsAltGrDown() && !IsIMEComposing() && controller()->IsPopupOpen() &&
+      controller()->edit_model()->user_input_in_progress()) {
+    const auto& result = controller()->autocomplete_controller()->result();
+    constexpr size_t kSecondaryLine = 1;
+    const auto selection = controller()->edit_model()->GetPopupSelection();
+    if (selection.state == OmniboxPopupSelection::LineState::kNormal &&
+        (selection.line <= kSecondaryLine ||
+         selection.line == OmniboxPopupSelection::kNoMatch) &&
+        result.size() > kSecondaryLine &&
+        brave::IsGrowserSecondarySearchMatch(result.match_at(kSecondaryLine))) {
+      controller()->edit_model()->OpenSelection(
+          OmniboxPopupSelection(kSecondaryLine), event.time_stamp(),
+          ui::mojom::WindowOpenDisposition::kCurrentTab, /*via_keyboard=*/true);
+      return true;
+    }
+  }
+  return OmniboxViewViews::HandleKeyEvent(sender, event);
+}
 
 std::optional<BraveOmniboxViewViews::RestingAddress>
 BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {

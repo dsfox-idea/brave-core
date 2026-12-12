@@ -11,6 +11,7 @@
 #include "base/feature_list.h"
 #include "brave/components/commander/common/buildflags/buildflags.h"
 #include "brave/components/omnibox/browser/brave_search_provider.h"
+#include "brave/components/omnibox/browser/growser_secondary_search.h"
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "components/omnibox/browser/autocomplete_classifier.h"
 #include "components/vector_icons/vector_icons.h"
@@ -21,6 +22,20 @@
 #endif
 
 namespace {
+
+bool GrowserCanOpenSecondarySearchMatch(
+    const AutocompleteMatch& match,
+    const std::u16string& user_text,
+    const PrefService* prefs,
+    const TemplateURLService* template_urls) {
+  if (!brave::IsGrowserSecondarySearchMatch(match)) {
+    return true;
+  }
+  const auto search =
+      brave::ResolveGrowserSecondarySearch(prefs, template_urls, user_text);
+  return search && match.fill_into_edit == user_text &&
+         search->destination == match.destination_url;
+}
 
 // Whether `text` is a Brave Commander command, which must never be treated as a
 // paste-and-go navigation.

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the marker for a secondary search match.
+    add_after_line:
+      line: '#include "components/omnibox/browser/autocomplete_match_type.h"'
+      code: '#include "brave/components/omnibox/browser/growser_secondary_search.h"'
+
+  - description: Announce the secondary engine and its shortcut with the query.
+    preempt_function_impl:
+      function_name: GetAccessibilityBaseLabel
+      code: |-
+        if (brave::IsGrowserSecondarySearchMatch(match)) {
+          return base::StrCat({match_text, u", ", match.description});
+        }

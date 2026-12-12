@@ -12,6 +12,7 @@
 
 #include "base/check.h"
 #include "base/memory/scoped_refptr.h"
+#include "base/strings/string_util.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_search_conversion/utils.h"
 #include "brave/components/commander/common/buildflags/buildflags.h"
@@ -23,17 +24,22 @@
 #include "brave/components/omnibox/browser/brave_on_device_head_provider.h"
 #include "brave/components/omnibox/browser/brave_search_provider.h"
 #include "brave/components/omnibox/browser/brave_shortcuts_provider.h"
+#include "brave/components/omnibox/browser/growser_secondary_search.h"
 #include "brave/components/omnibox/browser/promotion_provider.h"
 #include "brave/components/omnibox/browser/promotion_utils.h"
+#include "build/build_config.h"
+#include "components/grit/brave_components_strings.h"
 #include "components/omnibox/browser/autocomplete_input.h"
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/calculator_provider.h"
 #include "components/omnibox/browser/clipboard_provider.h"
 #include "components/omnibox/browser/history_cluster_provider.h"
 #include "components/omnibox/browser/history_fuzzy_provider.h"
+#include "components/omnibox/browser/page_classification_functions.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_service.h"
 #include "components/search_engines/template_url_starter_pack_data.h"
+#include "ui/base/l10n/l10n_util.h"
 
 #if BUILDFLAG(ENABLE_LOCAL_AI)
 #include "brave/components/omnibox/browser/brave_history_embeddings_provider.h"
@@ -55,6 +61,68 @@
 using brave_search_conversion::IsBraveSearchConversionFeatureEnabled;
 
 namespace {
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
+void AddSecondarySearchMatch(AutocompleteResult& result,
+                             const AutocompleteInput& input,
+                             AutocompleteProviderClient& client,
+                             const TemplateURLService* template_urls) {
+  if (!template_urls || client.IsOffTheRecord() || input.IsZeroSuggest() ||
+      input.omit_asynchronous_matches() || input.in_keyword_mode() ||
+      base::TrimWhitespace(input.text(), base::TRIM_ALL).empty() ||
+      input.type() == metrics::OmniboxInputType::URL ||
+      omnibox::IsWebUISearchbox(input.current_page_classification()) ||
+      omnibox::IsComposebox(input.current_page_classification())) {
+    return;
+  }
+
+  const auto* primary_match = result.default_match();
+  const auto* primary_engine = template_urls->GetDefaultSearchProvider();
+  if (!primary_match || !primary_match->provider || !primary_engine ||
+      !AutocompleteMatch::IsSearchType(primary_match->type) ||
+      primary_match->keyword != primary_engine->keyword()) {
+    return;
+  }
+
+  auto search = brave::ResolveGrowserSecondarySearch(
+      client.GetPrefs(), template_urls, input.text());
+  if (!search) {
+    return;
+  }
+
+  const auto& destination = search->destination;
+  const size_t max_matches = AutocompleteResult::GetDynamicMaxMatches();
+  if (!destination.is_valid() || destination == primary_match->destination_url ||
+      max_matches < 2) {
+    return;
+  }
+
+  AutocompleteMatch match(primary_match->provider, primary_match->relevance - 1,
+                          /*deletable=*/false,
+                          omnibox::AutocompleteMatchType::kSearchOtherEngine);
+  match.destination_url = destination;
+  match.fill_into_edit = input.text();
+  match.contents = input.text();
+  match.contents_class = {{0, ACMatchClassification::NONE}};
+  match.description = l10n_util::GetStringFUTF16(
+      IDS_GROWSER_OMNIBOX_SECONDARY_SEARCH_WITH, search->engine_name);
+  match.description_class = {{0, ACMatchClassification::DIM}};
+  match.transition = ui::PAGE_TRANSITION_GENERATED;
+  match.suggestion_group_id = primary_match->suggestion_group_id;
+  brave::MarkGrowserSecondarySearchMatch(match);
+
+  result.EraseMatchesWhere([&](const AutocompleteMatch& existing) {
+    return existing.destination_url == destination;
+  });
+  if (result.size() >= max_matches) {
+    const auto* last = &*(result.end() - 1);
+    result.EraseMatchesWhere(
+        [last](const AutocompleteMatch& existing) { return &existing == last; });
+  }
+  result.AppendMatches({std::move(match)});
+  std::rotate(result.begin() + 1, result.end() - 1, result.end());
+}
+#endif
+
 // If this input has triggered the commander then only show commander results.
 void MaybeShowCommands(AutocompleteResult* result,
                        const AutocompleteInput& input) {
@@ -171,8 +239,19 @@ void MaybeShowLeoMatch(AutocompleteResult* result) {
   SortBraveSearchPromotionMatch(&internal_result_);                            \
   MaybeShowCommands(&internal_result_, input_);
 
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
+#define GROWSER_AUTOCOMPLETE_ADD_SECONDARY_SEARCH                         \
+  if (growser_secondary_search_enabled_) {                               \
+    AddSecondarySearchMatch(published_result_, input_, *provider_client_, \
+                            template_url_service_);                     \
+  }
+#else
+#define GROWSER_AUTOCOMPLETE_ADD_SECONDARY_SEARCH
+#endif
+
 #include <components/omnibox/browser/autocomplete_controller.cc>
 
+#undef GROWSER_AUTOCOMPLETE_ADD_SECONDARY_SEARCH
 #undef BRAVE_AUTOCOMPLETE_CONTROLLER_UPDATE_RESULT
 #undef BRAVE_AUTOCOMPLETE_CONTROLLER_AUTOCOMPLETE_CONTROLLER
 #undef OnDeviceHeadProvider

@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/webui/settings/brave_search_engines_handler.h"
 
+#include <algorithm>
 #include <memory>
 #include <string>
 
@@ -16,10 +17,13 @@
 #include "base/strings/utf_string_conversions.h"
 #include "base/values.h"
 #include "brave/components/safebrowsing/buildflags.h"
+#include "brave/components/search_engines/secondary_search_engine.h"
 #include "chrome/browser/regional_capabilities/regional_capabilities_service_factory.h"
 #include "chrome/browser/search_engines/template_url_service_factory.h"
+#include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/testing_browser_process.h"
 #include "chrome/test/base/testing_profile_manager.h"
+#include "components/prefs/pref_service.h"
 #include "components/regional_capabilities/regional_capabilities_switches.h"
 #include "components/search_engines/search_engines_pref_names.h"
 #include "components/search_engines/template_url.h"
@@ -133,6 +137,12 @@ class BraveSearchEnginesHandlerTest : public testing::Test {
   TemplateURLService* template_url_service() { return template_url_service_; }
   base::DictValue CreateDictionaryForEngine(TemplateURL* template_url) {
     return handler_->CreateDictionaryForEngine(template_url);
+  }
+  base::DictValue GetSecondarySearchEngines() {
+    return handler_->GetSecondarySearchEngines();
+  }
+  base::DictValue GetSearchEnginesList() {
+    return handler_->GetSearchEnginesList();
   }
 
  protected:
@@ -252,6 +262,114 @@ TEST_F(BraveSearchEnginesHandlerTest, SetDefaultPrivateEngineUnknownIdIsNoop) {
 
   EXPECT_EQ(initial_guid, profile()->GetPrefs()->GetString(
                               prefs::kSyncedDefaultPrivateSearchProviderGUID));
+}
+
+TEST_F(BraveSearchEnginesHandlerTest, SecondarySearchEngineSelection) {
+  auto set_secondary = [&](const std::string& guid) {
+    base::ListValue args;
+    args.Append("callback_id");
+    args.Append(guid);
+    web_ui()->ClearTrackedCalls();
+    web_ui()->HandleReceivedMessage("setSecondarySearchEngine", args);
+
+    EXPECT_FALSE(web_ui()->call_data().empty());
+    if (web_ui()->call_data().empty()) {
+      return std::string();
+    }
+    const base::Value* result = web_ui()->call_data().back()->arg3();
+    const std::string* selected_id =
+        result && result->is_dict()
+            ? result->GetDict().FindString("selectedId")
+            : nullptr;
+    EXPECT_TRUE(selected_id);
+    return selected_id ? *selected_id : std::string();
+  };
+
+  const TemplateURL* custom_engine =
+      AddUserDefinedEngine(template_url_service(), "secondary-engine");
+  ASSERT_TRUE(custom_engine);
+  const std::string guid = custom_engine->sync_guid();
+  PrefService* prefs = profile()->GetPrefs();
+  EXPECT_EQ(set_secondary(guid), guid);
+  EXPECT_EQ(prefs->GetString(prefs::kGrowserSecondarySearchEngine), guid);
+
+  const TemplateURL* primary_engine =
+      template_url_service()->GetDefaultSearchProvider();
+  ASSERT_TRUE(primary_engine);
+  EXPECT_EQ(set_secondary(primary_engine->sync_guid()), guid);
+
+  TemplateURLData duplicate;
+  duplicate.SetShortName(u"Copy of primary");
+  duplicate.SetKeyword(u"copy-of-primary");
+  duplicate.SetURL(primary_engine->url());
+  duplicate.search_url_post_params = primary_engine->search_url_post_params();
+  duplicate.is_active = TemplateURLData::ActiveStatus::kTrue;
+  const auto* duplicate_engine =
+      template_url_service()->Add(std::make_unique<TemplateURL>(duplicate));
+  ASSERT_TRUE(duplicate_engine);
+  EXPECT_EQ(set_secondary(duplicate_engine->sync_guid()), guid);
+  EXPECT_EQ(set_secondary("missing-engine"), guid);
+  EXPECT_EQ(prefs->GetString(prefs::kGrowserSecondarySearchEngine), guid);
+
+  EXPECT_EQ(set_secondary(""), "");
+  EXPECT_TRUE(prefs->GetString(prefs::kGrowserSecondarySearchEngine).empty());
+}
+
+TEST_F(BraveSearchEnginesHandlerTest, MissingSecondarySearchEngineIsDisabled) {
+  profile()->GetPrefs()->SetString(prefs::kGrowserSecondarySearchEngine,
+                                   "missing-engine");
+  const base::DictValue engines = GetSecondarySearchEngines();
+  const std::string* selected_id = engines.FindString("selectedId");
+  ASSERT_TRUE(selected_id);
+  EXPECT_TRUE(selected_id->empty());
+}
+
+TEST_F(BraveSearchEnginesHandlerTest, PerplexityDefaultsWithoutOverridingNone) {
+  search_test_utils::WaitForTemplateURLServiceToLoad(template_url_service());
+  const auto selected = [&] {
+    const auto state = GetSecondarySearchEngines();
+    const auto* id = state.FindString("selectedId");
+    return id ? *id : std::string();
+  };
+  EXPECT_EQ(selected(), brave::GetDefaultSecondarySearchEngineGUID());
+
+  base::ListValue args;
+  args.Append("callback_id");
+  args.Append("");
+  web_ui()->HandleReceivedMessage("setSecondarySearchEngine", args);
+  EXPECT_TRUE(selected().empty());
+  EXPECT_TRUE(profile()
+                  ->GetPrefs()
+                  ->GetUserPrefValue(prefs::kGrowserSecondarySearchEngine));
+}
+
+TEST_F(BraveSearchEnginesHandlerTest, PerplexityIsListedAsARegularSearchEngine) {
+  search_test_utils::WaitForTemplateURLServiceToLoad(template_url_service());
+  const auto* engine = template_url_service()->GetTemplateURLForGUID(
+      brave::GetDefaultSecondarySearchEngineGUID());
+  ASSERT_TRUE(engine);
+  EXPECT_EQ(engine->short_name(), u"Perplexity");
+  EXPECT_EQ(engine->url_ref().ReplaceSearchTerms(
+                TemplateURLRef::SearchTermsArgs(u"two words"),
+                template_url_service()->search_terms_data()),
+            "https://www.perplexity.ai/search?q=two+words");
+  EXPECT_NE(engine, template_url_service()->GetDefaultSearchProvider());
+
+  const auto state = GetSearchEnginesList();
+  const auto* defaults = state.FindList("defaults");
+  ASSERT_TRUE(defaults);
+  EXPECT_TRUE(std::ranges::any_of(*defaults, [](const auto& value) {
+    const auto* name = value.GetDict().FindString("name");
+    return name && *name == "Perplexity";
+  }));
+
+  const auto secondary_state = GetSecondarySearchEngines();
+  const auto* secondary = secondary_state.FindList("engines");
+  ASSERT_TRUE(secondary);
+  EXPECT_FALSE(std::ranges::any_of(*secondary, [](const auto& value) {
+    const auto* name = value.GetDict().FindString("name");
+    return name && *name == "Claude";
+  }));
 }
 
 // Verify that http(s) favicon URLs are routed through the favicon proxy

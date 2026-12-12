@@ -63,6 +63,8 @@ class BraveOmniboxViewViews : public OmniboxViewViews {
   bool PaintRestingNtpPlaceholder(gfx::Canvas* canvas);
   bool ShouldShowPlaceholderText() const override;
   void SetEmphasis(bool emphasize, const gfx::Range& range) override;
+  bool HandleKeyEvent(views::Textfield* sender,
+                      const ui::KeyEvent& event) override;
 
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest, PasteAndSearchTest);
   FRIEND_TEST_ALL_PREFIXES(BraveOmniboxViewViewsTest,

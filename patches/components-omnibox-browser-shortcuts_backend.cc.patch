@@ -1,0 +1,22 @@
+diff --git a/components/omnibox/browser/shortcuts_backend.cc b/components/omnibox/browser/shortcuts_backend.cc
+index 5e9ee6225fa4cd50f2776dec3c86ce361011a2a8..67f56c7865efbbc9233d0f86d928b48bc556a8ea 100644
+--- a/components/omnibox/browser/shortcuts_backend.cc
++++ b/components/omnibox/browser/shortcuts_backend.cc
+@@ -3,6 +3,7 @@
+ // found in the LICENSE file.
+ 
+ #include "components/omnibox/browser/shortcuts_backend.h"
++#include "brave/components/omnibox/browser/growser_secondary_search.h"
+ 
+ #include <stddef.h>
+ 
+@@ -317,6 +318,9 @@ void ShortcutsBackend::RemoveObserver(ShortcutsBackendObserver* obs) {
+ 
+ void ShortcutsBackend::AddOrUpdateShortcut(const std::u16string& text,
+                                            const AutocompleteMatch& match) {
++  if (brave::IsGrowserSecondarySearchMatch(match)) {
++    return;
++  }
+ #if DCHECK_IS_ON()
+   match.Validate();
+ #endif  // DCHECK_IS_ON()

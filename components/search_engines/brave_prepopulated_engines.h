@@ -32,7 +32,8 @@ namespace TemplateURLPrepopulateData {
 // change of their own, and a profile that had already stored our 35 would
 // never re-merge it. Growser-345: upstream went 34 -> 35 for the Yahoo! JAPAN
 // fr=crmas fix, and our profiles already hold 36, so 37 makes them re-merge.
-inline constexpr int kBraveCurrentDataVersion = 37;
+// Add Perplexity to the regular engine list in existing profiles.
+inline constexpr int kBraveCurrentDataVersion = 38;
 
 // DO NOT CHANGE THIS ONE. Used for backfilling kBraveDefaultSearchVersion.
 inline constexpr int kBraveFirstTrackedDataVersion = 6;
@@ -58,6 +59,7 @@ enum BravePrepopulatedEngineID : unsigned int {
   PREPOPULATED_ENGINE_ID_NAVER = 67,
   PREPOPULATED_ENGINE_ID_DAUM = 68,
   PREPOPULATED_ENGINE_ID_ECOSIA = 101,
+  PREPOPULATED_ENGINE_ID_PERPLEXITY = 117,
   // These engine IDs are not defined in Chromium
   // When adding a new engine, also add it to kBraveAddedEngines in
   // chromium_src/components/search_engines/
@@ -146,6 +148,7 @@ extern const PrepopulatedEngine brave_search_tor;
 extern const PrepopulatedEngine brave_bing;
 extern const PrepopulatedEngine brave_yahoo_jp;
 extern const PrepopulatedEngine brave_google;
+extern const PrepopulatedEngine brave_perplexity;
 
 // Maps BravePrepopulatedEngineID to Chromium's PrepopulatedEngine.
 // LINT.IfChange
@@ -163,6 +166,7 @@ inline constexpr auto kBraveEngines =
         {PREPOPULATED_ENGINE_ID_QWANT, &qwant},
         {PREPOPULATED_ENGINE_ID_STARTPAGE, &brave_startpage},
         {PREPOPULATED_ENGINE_ID_ECOSIA, &brave_ecosia},
+        {PREPOPULATED_ENGINE_ID_PERPLEXITY, &brave_perplexity},
         {PREPOPULATED_ENGINE_ID_BRAVE, &brave_search},
         {PREPOPULATED_ENGINE_ID_YAHOO_JP, &brave_yahoo_jp},
     });

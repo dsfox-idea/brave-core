@@ -1,0 +1,23 @@
+diff --git a/components/omnibox/browser/autocomplete_controller.h b/components/omnibox/browser/autocomplete_controller.h
+index 6ea0ffb091ebe63d53d6b6f89dbd9a5643e23c97..1ff3c7ca35524526dd2e734d41a0bc08a3a80c8d 100644
+--- a/components/omnibox/browser/autocomplete_controller.h
++++ b/components/omnibox/browser/autocomplete_controller.h
+@@ -336,6 +336,10 @@ class AutocompleteController : public AutocompleteProviderListener,
+       metrics::OmniboxEventProto::OmniboxPosition position);
+ #endif
+ 
++  void EnableGrowserSecondarySearch() {
++    growser_secondary_search_enabled_ = true;
++  }
++
+  private:
+   friend class FakeAutocompleteController;
+   friend class AutocompleteProviderTest;
+@@ -652,6 +656,7 @@ class AutocompleteController : public AutocompleteProviderListener,
+   //   removing `OmniboxFieldTrial::GetDisabledProviderTypes()` &
+   //   `SetStartStopTimerDurationForTesting()`.
+   AutocompleteControllerConfig config_;
++  bool growser_secondary_search_enabled_ = false;
+ };
+ 
+ #endif  // COMPONENTS_OMNIBOX_BROWSER_AUTOCOMPLETE_CONTROLLER_H_

@@ -5,6 +5,7 @@
 
 #include "brave/browser/ui/webui/settings/brave_search_engines_handler.h"
 
+#include <algorithm>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -19,9 +20,11 @@
 #include "base/values.h"
 #include "brave/browser/search_engines/search_engine_provider_util.h"
 #include "brave/components/search_engines/brave_prepopulated_engines.h"
+#include "brave/components/search_engines/secondary_search_engine.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/search_engines/ui_thread_search_terms_data.h"
 #include "chrome/browser/ui/search_engines/template_url_table_model.h"
 #include "components/country_codes/country_codes.h"
@@ -30,6 +33,7 @@
 #include "components/search_engines/search_engines_pref_names.h"
 #include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_id.h"
+#include "components/search_engines/template_url_service.h"
 #include "url/url_constants.h"
 
 namespace settings {
@@ -121,6 +125,31 @@ void BraveSearchEnginesHandler::RegisterMessages() {
       base::BindRepeating(
           &BraveSearchEnginesHandler::HandleSetDefaultPrivateSearchEngine,
           base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "getSecondarySearchEngines",
+      base::BindRepeating(
+          &BraveSearchEnginesHandler::HandleGetSecondarySearchEngines,
+          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "setSecondarySearchEngine",
+      base::BindRepeating(
+          &BraveSearchEnginesHandler::HandleSetSecondarySearchEngine,
+          base::Unretained(this)));
+}
+
+void BraveSearchEnginesHandler::OnJavascriptAllowed() {
+  SearchEnginesHandler::OnJavascriptAllowed();
+  secondary_search_pref_registrar_.Init(profile_->GetPrefs());
+  secondary_search_pref_registrar_.Add(
+      prefs::kGrowserSecondarySearchEngine,
+      base::BindRepeating(
+          &BraveSearchEnginesHandler::OnSecondarySearchEnginesChanged,
+          base::Unretained(this)));
+}
+
+void BraveSearchEnginesHandler::OnJavascriptDisallowed() {
+  secondary_search_pref_registrar_.RemoveAll();
+  SearchEnginesHandler::OnJavascriptDisallowed();
 }
 
 void BraveSearchEnginesHandler::OnTemplateURLServiceChanged() {
@@ -132,6 +161,61 @@ void BraveSearchEnginesHandler::OnTemplateURLServiceChanged() {
   // for using same list on both.
   FireWebUIListener("private-search-engines-changed",
                     GetPrivateSearchEnginesList());
+  OnSecondarySearchEnginesChanged();
+}
+
+base::DictValue BraveSearchEnginesHandler::GetSecondarySearchEngines() {
+  base::ListValue engines;
+  std::string selected_id;
+  if (!profile_->IsOffTheRecord()) {
+    const auto& saved_id =
+        profile_->GetPrefs()->GetString(prefs::kGrowserSecondarySearchEngine);
+    auto* service = TemplateURLServiceFactory::GetForProfile(profile_);
+    for (const TemplateURL* engine : service->GetTemplateURLs()) {
+      if (!brave::IsEligibleSecondarySearchEngine(*engine, *service)) {
+        continue;
+      }
+      const std::string& id = engine->sync_guid();
+      engines.Append(base::DictValue()
+                         .Set("id", id)
+                         .Set("name", engine->short_name()));
+      if (id == saved_id) {
+        selected_id = id;
+      }
+    }
+  }
+  return base::DictValue()
+      .Set("engines", std::move(engines))
+      .Set("selectedId", std::move(selected_id));
+}
+
+void BraveSearchEnginesHandler::HandleGetSecondarySearchEngines(
+    const base::ListValue& args) {
+  CHECK_EQ(1U, args.size());
+  AllowJavascript();
+  ResolveJavascriptCallback(args[0], GetSecondarySearchEngines());
+}
+
+void BraveSearchEnginesHandler::HandleSetSecondarySearchEngine(
+    const base::ListValue& args) {
+  CHECK_EQ(2U, args.size());
+  AllowJavascript();
+  if (!profile_->IsOffTheRecord()) {
+    const std::string& id = args[1].GetString();
+    auto* service = TemplateURLServiceFactory::GetForProfile(profile_);
+    const auto* engine =
+        id.empty() ? nullptr : service->GetTemplateURLForGUID(id);
+    if (id.empty() ||
+        (engine && brave::IsEligibleSecondarySearchEngine(*engine, *service))) {
+      profile_->GetPrefs()->SetString(prefs::kGrowserSecondarySearchEngine, id);
+    }
+  }
+  ResolveJavascriptCallback(args[0], GetSecondarySearchEngines());
+}
+
+void BraveSearchEnginesHandler::OnSecondarySearchEnginesChanged() {
+  FireWebUIListener("secondary-search-engines-changed",
+                    GetSecondarySearchEngines());
 }
 
 void BraveSearchEnginesHandler::HandleGetPrivateSearchEnginesList(

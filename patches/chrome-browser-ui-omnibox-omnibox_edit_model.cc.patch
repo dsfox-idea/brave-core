@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/omnibox/omnibox_edit_model.cc b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
-index 6750f2a78fa59ce669716e7b13e7df14b05b7a6e..f0d65db885921558b2c15e3850b0f72c85eaa17e 100644
+index 6750f2a78fa59ce669716e7b13e7df14b05b7a6e..97a5b0e9a142164c2d97fe9f5f6c965c9fc67c9f 100644
 --- a/chrome/browser/ui/omnibox/omnibox_edit_model.cc
 +++ b/chrome/browser/ui/omnibox/omnibox_edit_model.cc
 @@ -548,6 +548,10 @@ bool OmniboxEditModel::ShouldShowCurrentPageIcon() const {
@@ -32,7 +32,19 @@ index 6750f2a78fa59ce669716e7b13e7df14b05b7a6e..f0d65db885921558b2c15e3850b0f72c
    return searchbox::CanPasteAndGo(controller_->client(), text);
  }
  
-@@ -1932,7 +1941,8 @@ void OmniboxEditModel::GetInfoForCurrentText(AutocompleteMatch* match,
+@@ -1027,6 +1036,11 @@ void OmniboxEditModel::OpenSelection(
+   }
+ 
+   const AutocompleteMatch& match = result.match_at(selection.line);
++  if (!GrowserCanOpenSecondarySearchMatch(
++          match, input_.text(), controller_->client()->GetPrefs(),
++          controller_->client()->GetTemplateURLService())) {
++    return;
++  }
+ 
+   const AutocompleteInput& input = snapshot ? snapshot->input : input_;
+ 
+@@ -1932,7 +1946,8 @@ void OmniboxEditModel::GetInfoForCurrentText(AutocompleteMatch* match,
        *match = *autocomplete_controller()->result().default_match();
        found_match_for_text = true;
      } else if (controller_->IsPopupOpen() &&
@@ -42,7 +54,7 @@ index 6750f2a78fa59ce669716e7b13e7df14b05b7a6e..f0d65db885921558b2c15e3850b0f72c
        const OmniboxPopupSelection selection = GetPopupSelection();
        *match = autocomplete_controller()->result().match_at(selection.line);
        found_match_for_text = true;
-@@ -2278,6 +2288,9 @@ std::u16string OmniboxEditModel::GetPopupAccessibilityLabelForCurrentSelection(
+@@ -2278,6 +2293,9 @@ std::u16string OmniboxEditModel::GetPopupAccessibilityLabelForCurrentSelection(
      const std::u16string& match_text,
      bool include_positional_info,
      int* label_prefix_length) {

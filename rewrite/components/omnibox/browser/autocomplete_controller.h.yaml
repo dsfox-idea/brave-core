@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Let only the native Growser address bar request a secondary search row.
+    add_to_public:
+      class_name: AutocompleteController
+      code: |-
+        void EnableGrowserSecondarySearch() {
+          growser_secondary_search_enabled_ = true;
+        }
+
+  - description: Keep the secondary row disabled for other autocomplete consumers.
+    add_after_line:
+      line: 'AutocompleteControllerConfig config_;'
+      code: '  bool growser_secondary_search_enabled_ = false;'

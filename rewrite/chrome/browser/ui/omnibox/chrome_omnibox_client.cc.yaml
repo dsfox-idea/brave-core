@@ -1,0 +1,27 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the marker for a secondary search match.
+    add_after_line:
+      line: '#include "chrome/browser/ui/omnibox/chrome_omnibox_client.h"'
+      code: '#include "brave/components/omnibox/browser/growser_secondary_search.h"'
+
+  - description: Prevent speculative search requests for the secondary row.
+    preempt_function_impl:
+      function_name: ChromeOmniboxClient::OnNavigationLikely
+      code: |-
+        if (brave::IsGrowserSecondarySearchMatch(match)) {
+          return;
+        }
+
+  - description: Suppress speculative connections when the secondary row is highlighted.
+    preempt_function_impl:
+      function_name: ChromeOmniboxClient::OnTextChanged
+      code: |-
+        if (brave::IsGrowserSecondarySearchMatch(current_match)) {
+          location_bar_->OnChanged();
+          return;
+        }

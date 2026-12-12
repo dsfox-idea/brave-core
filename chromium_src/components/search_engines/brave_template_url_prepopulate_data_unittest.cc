@@ -76,6 +76,7 @@ constexpr ModifiedUpstreamEngine kModifiedUpstreamEngines[] = {
     {country_codes::CountryId("US"), &brave_bing, &bing},
     {country_codes::CountryId("US"), &brave_startpage, &startpage},
     {country_codes::CountryId("US"), &brave_ecosia, &ecosia},
+    {country_codes::CountryId("US"), &brave_perplexity, &perplexity},
     {country_codes::CountryId("JP"), &brave_yahoo_jp, &yahoo_jp},
     {country_codes::CountryId("RU"), &brave_yandex, &yandex_com},
 };

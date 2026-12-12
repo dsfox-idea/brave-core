@@ -112,6 +112,8 @@ brave_settings_ts_files = [
   "brave_privacy_page/brave_privacy_page_browser_proxy.ts",
   "brave_routes.ts",
   "brave_search_engines_page/brave_search_engines_page_browser_proxy.ts",
+  "brave_search_engines_page/secondary_search_engine.html.ts",
+  "brave_search_engines_page/secondary_search_engine.ts",
   "brave_sync_page/brave_sync_browser_proxy.ts",
   "brave_window.ts",
   "default_brave_shields_page/brave_adblock_browser_proxy.ts",

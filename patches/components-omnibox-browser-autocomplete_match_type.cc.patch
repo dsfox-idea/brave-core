@@ -1,0 +1,22 @@
+diff --git a/components/omnibox/browser/autocomplete_match_type.cc b/components/omnibox/browser/autocomplete_match_type.cc
+index 365d1419b0fd02938561cc9c5bdb2d60d590e1e5..9c44b3d48b7dc6b7ae98cacd01ea691eefa240db 100644
+--- a/components/omnibox/browser/autocomplete_match_type.cc
++++ b/components/omnibox/browser/autocomplete_match_type.cc
+@@ -3,6 +3,7 @@
+ // found in the LICENSE file.
+ 
+ #include "components/omnibox/browser/autocomplete_match_type.h"
++#include "brave/components/omnibox/browser/growser_secondary_search.h"
+ 
+ #include <array>
+ #include <optional>
+@@ -132,6 +133,9 @@ static std::u16string GetDescriptionForAccessibility(
+ std::u16string GetAccessibilityBaseLabel(const AutocompleteMatch& match,
+                                          const std::u16string& match_text,
+                                          int* label_prefix_length) {
++  if (brave::IsGrowserSecondarySearchMatch(match)) {
++    return base::StrCat({match_text, u", ", match.description});
++  }
+   // Types with a message ID of zero get |text| returned as-is.
+   static constexpr auto message_ids = std::to_array<int>({
+       0,                             // URL_WHAT_YOU_TYPED

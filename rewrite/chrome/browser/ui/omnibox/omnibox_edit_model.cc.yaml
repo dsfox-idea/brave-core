@@ -4,6 +4,16 @@
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
 substitutions:
+  - description: Reject a secondary search row if its query or engine has since changed.
+    add_after_line:
+      line: 'const AutocompleteMatch& match = result.match_at(selection.line);'
+      code: |2-
+          if (!GrowserCanOpenSecondarySearchMatch(
+                  match, input_.text(), controller_->client()->GetPrefs(),
+                  controller_->client()->GetTemplateURLService())) {
+            return;
+          }
+
   - description: |
       Block paste-and-go for Brave Commander commands
 

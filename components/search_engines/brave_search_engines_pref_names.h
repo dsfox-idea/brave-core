@@ -13,6 +13,9 @@ namespace prefs {
 inline constexpr char kAddOpenSearchEngines[] =
     "brave.other_search_engines_enabled";
 
+inline constexpr char kGrowserSecondarySearchEngine[] =
+    "growser.secondary_search_engine";
+
 }  // namespace prefs
 
 #endif  // BRAVE_COMPONENTS_SEARCH_ENGINES_BRAVE_SEARCH_ENGINES_PREF_NAMES_H_

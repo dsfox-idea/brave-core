@@ -33,6 +33,12 @@ substitutions:
         ||\n       '
 
   - description: |
+      Add the local secondary search choice to the visible results only.
+    add_after_line:
+      line: 'internal_result_.CopyMatchesFrom(published_result_);'
+      code: '  GROWSER_AUTOCOMPLETE_ADD_SECONDARY_SEARCH'
+
+  - description: |
       Run Brave's semantic history search only in the @history scope.
     preempt_function_impl:
       function_name: AutocompleteController::ShouldRunProvider

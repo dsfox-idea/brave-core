@@ -267,6 +267,20 @@ const PrepopulatedEngine brave_bing = ModifyEngineParams(
     PREPOPULATED_ENGINE_ID_BING);
 // LINT.ThenChange(//brave/components/search_engines/brave_prepopulated_engines.h:kBraveCurrentDataVersion)
 
+// Use Chromium's built-in identifier and icon, with the plain search URL
+// across regions.
+// LINT.IfChange
+const PrepopulatedEngine brave_perplexity = ModifyEngineParams(
+    perplexity,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    PREPOPULATED_ENGINE_ID_PERPLEXITY,
+    base::span<const RegulatoryExtension>());
+// LINT.ThenChange(//brave/components/search_engines/brave_prepopulated_engines.h:kBraveCurrentDataVersion)
+
 // LINT.IfChange
 const PrepopulatedEngine brave_yahoo_jp = ModifyEngineParams(
     yahoo_jp,

@@ -9,6 +9,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/values.h"
 #include "chrome/browser/ui/webui/settings/search_engines_handler.h"
+#include "components/prefs/pref_change_registrar.h"
 #include "components/regional_capabilities/regional_capabilities_service.h"
 
 namespace settings {
@@ -29,6 +30,8 @@ class BraveSearchEnginesHandler : public SearchEnginesHandler {
 
   // SearchEnginesHandler overrides:
   void RegisterMessages() override;
+  void OnJavascriptAllowed() override;
+  void OnJavascriptDisallowed() override;
   void OnTemplateURLServiceChanged() override;
   base::DictValue GetSearchEnginesList() override;
   base::DictValue CreateDictionaryForEngine(TemplateURL* template_url) override;
@@ -38,6 +41,12 @@ class BraveSearchEnginesHandler : public SearchEnginesHandler {
 
   void HandleSetDefaultPrivateSearchEngine(const base::ListValue& args);
 
+  base::DictValue GetSecondarySearchEngines();
+  void HandleGetSecondarySearchEngines(const base::ListValue& args);
+  void HandleSetSecondarySearchEngine(const base::ListValue& args);
+  void OnSecondarySearchEnginesChanged();
+
+  PrefChangeRegistrar secondary_search_pref_registrar_;
   raw_ptr<regional_capabilities::RegionalCapabilitiesService>
       regional_capabilities_ = nullptr;
 };

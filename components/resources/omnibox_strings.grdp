@@ -1,5 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <grit-part>
+  <message name="IDS_GROWSER_OMNIBOX_SECONDARY_SEARCH_WITH" desc="Omnibox suggestion label for searching with the optional secondary search engine. Shift + Enter is a keyboard shortcut shown using key names.">
+    Search with <ph name="ENGINE">$1<ex>DuckDuckGo</ex></ph> (Shift + Enter)
+  </message>
   <message name="IDS_OMNIBOX_OPEN_HERE_HINT"
     desc="The button text contents to say that this suggestion will open the link in this tab, rather than switching to an existing one.">
     Open here

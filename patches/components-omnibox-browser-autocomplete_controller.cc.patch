@@ -1,5 +1,5 @@
 diff --git a/components/omnibox/browser/autocomplete_controller.cc b/components/omnibox/browser/autocomplete_controller.cc
-index 60fd8cd4ddbc8c71ebe2959ec1da1eb04d9678d5..3268fd8c3608003dae1e3bc7e521075d8f7ae06b 100644
+index 60fd8cd4ddbc8c71ebe2959ec1da1eb04d9678d5..283215e2edc676c3de4d57a69ec1f0bda136a186 100644
 --- a/components/omnibox/browser/autocomplete_controller.cc
 +++ b/components/omnibox/browser/autocomplete_controller.cc
 @@ -894,7 +894,8 @@ void AutocompleteController::OnProviderUpdate(
@@ -39,3 +39,11 @@ index 60fd8cd4ddbc8c71ebe2959ec1da1eb04d9678d5..3268fd8c3608003dae1e3bc7e521075d
    PostProcessMatches();
    // TODO (crbug.com/555355466): Refactor or remove this logic when we remove
    // OB simplification code paths.
+@@ -2354,6 +2361,7 @@ void AutocompleteController::NotifyChanged() {
+   // lost if `internal_result_` simply copied matches from `internal_result_`.
+   published_result_.SwapMatchesWith(&internal_result_);
+   internal_result_.CopyMatchesFrom(published_result_);
++  GROWSER_AUTOCOMPLETE_ADD_SECONDARY_SEARCH
+ 
+   last_result_for_logging_ = internal_result_.GetMatchDedupComparators();
+ 

@@ -3,6 +3,8 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import '../brave_search_engines_page/secondary_search_engine.js'
+
 import { routes } from '../route.js'
 import type { Route } from '../router.js'
 import {

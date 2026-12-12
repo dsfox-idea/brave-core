@@ -1349,6 +1349,18 @@
   <message name="IDS_SETTINGS_NORMAL_PROFILE_SEARCH_ENGINE_HEADING" desc="Heading for the search engine setting for normal profiles.">
     Normal Window
   </message>
+  <message name="IDS_SETTINGS_SECONDARY_SEARCH_ENGINE_LABEL" desc="Label for the search engine used as a secondary search option in the address bar.">
+    Secondary search engine
+  </message>
+  <message name="IDS_SETTINGS_SECONDARY_SEARCH_ENGINE_DESCRIPTION" desc="Help text for the secondary search engine setting. Shift + Enter is a keyboard shortcut.">
+    Show a second search option in the address bar. Press Shift + Enter to use it.
+  </message>
+  <message name="IDS_SETTINGS_SECONDARY_SEARCH_ENGINE_NONE" desc="Dropdown option that disables the secondary search engine.">
+    None
+  </message>
+  <message name="IDS_SETTINGS_SECONDARY_SEARCH_ENGINE_ERROR" desc="Error shown when the browser could not load or save the secondary search engine setting.">
+    Couldn’t update the secondary search engine setting.
+  </message>
   <message name="IDS_SETTINGS_PRIVATE_PROFILE_SEARCH_ENGINE_HEADING" desc="Heading for the search engine setting for private profiles.">
     Private Window
   </message>

@@ -56,6 +56,7 @@
 #include "brave/components/query_filter/common/pref_names.h"
 #include "brave/components/request_otr/common/buildflags/buildflags.h"
 #include "brave/components/search_engines/brave_prepopulated_engines.h"
+#include "brave/components/search_engines/secondary_search_engine.h"
 #include "brave/components/serp_metrics/pref_names.h"
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
@@ -437,6 +438,9 @@ void RegisterProfilePrefsForMigration(
 }
 
 void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
+  registry->RegisterStringPref(prefs::kGrowserSecondarySearchEngine,
+                               brave::GetDefaultSecondarySearchEngineGUID());
+
   brave_shields::BraveShieldsWebContentsObserver::RegisterProfilePrefs(
       registry);
 

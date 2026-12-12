@@ -6,9 +6,16 @@
 import {sendWithPromise} from 'chrome://resources/js/cr.js'
 import type {SearchEngine} from '../search_page/search_engines_browser_proxy.js'
 
+export interface SecondarySearchEngines {
+  engines: Array<{id: string, name: string}>
+  selectedId: string
+}
+
 export interface BraveSearchEnginesPageBrowserProxy {
   getPrivateSearchEnginesList(): Promise<SearchEngine[]>
   setDefaultPrivateSearchEngine(id: string): void
+  getSecondarySearchEngines(): Promise<SecondarySearchEngines>
+  setSecondarySearchEngine(id: string): Promise<SecondarySearchEngines>
 }
 
 export class BraveSearchEnginesPageBrowserProxyImpl implements BraveSearchEnginesPageBrowserProxy {
@@ -17,6 +24,12 @@ export class BraveSearchEnginesPageBrowserProxyImpl implements BraveSearchEngine
   }
   setDefaultPrivateSearchEngine(id: string) {
     chrome.send('setDefaultPrivateSearchEngine', [id])
+  }
+  getSecondarySearchEngines() {
+    return sendWithPromise<SecondarySearchEngines>('getSecondarySearchEngines')
+  }
+  setSecondarySearchEngine(id: string) {
+    return sendWithPromise<SecondarySearchEngines>('setSecondarySearchEngine', id)
   }
   static getInstance() {
     return instance || (instance = new BraveSearchEnginesPageBrowserProxyImpl())

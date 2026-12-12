@@ -233,6 +233,10 @@ GetBravePrepopulatedEnginesForCountryID(country_codes::CountryId country_id) {
         engine_ids.begin(),
         TemplateURLPrepopulateData::PREPOPULATED_ENGINE_ID_YANDEX);
   }
+  // Make Perplexity selectable in every region without changing the first
+  // engine, which controls the primary search default.
+  engine_ids.push_back(
+      TemplateURLPrepopulateData::PREPOPULATED_ENGINE_ID_PERPLEXITY);
 
   // Build a vector PrepopulatedEngines from
   // TemplateURLPrepopulateData::BravePrepopulatedEngineIDs.
