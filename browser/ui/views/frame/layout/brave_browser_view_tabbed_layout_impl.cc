@@ -610,6 +610,27 @@ void BraveBrowserViewTabbedLayoutImpl::CalculateSideBarLayout(
       sidebar_leading, sidebar_width, outer_left, outer_right,
       contents_bounds.y(), contents_bounds.height());
 
+  // Keep the toolbar and its matching sidebar background visually joined.
+  // The separator's bounds are local to the top container.
+  if (sidebar_width > 0) {
+    auto* top_layout = layout.GetLayoutFor(views().top_container);
+    auto* separator =
+        top_layout ? top_layout->GetLayoutFor(views().top_container_separator)
+                   : nullptr;
+    if (separator && !separator->bounds.IsEmpty()) {
+      auto& bounds = separator->bounds;
+      const int inner_edge =
+          (sidebar_leading ? sidebar_bounds.right() : sidebar_bounds.x()) -
+          top_layout->bounds.x();
+      const int edge = std::clamp(inner_edge, bounds.x(), bounds.right());
+      if (sidebar_leading) {
+        bounds.SetHorizontalBounds(edge, bounds.right());
+      } else {
+        bounds.SetHorizontalBounds(bounds.x(), edge);
+      }
+    }
+  }
+
   // Shift upstream side panels inward so they sit between the contents and the
   // sidebar control.
   auto adjust_panel = [&](SidePanel* panel) {
