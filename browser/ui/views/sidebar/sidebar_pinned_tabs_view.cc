@@ -20,11 +20,13 @@
 #include "brave/browser/ui/sidebar/sidebar_pinned_tabs_layout.h"
 #include "brave/browser/ui/tabs/shared_pinned_tab_service.h"  // Growser-gh15
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
+#include "brave/browser/ui/views/sidebar/sidebar_container_view.h"
 #include "brave/browser/ui/views/sidebar/sidebar_edit_pin_bubble.h"
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"
 #include "brave/browser/ui/views/tabs/brave_tab.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/containers/buildflags/buildflags.h"
+#include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/vector_icons/vector_icons.h"
@@ -160,6 +162,11 @@ SidebarPinnedTabsView::SidebarPinnedTabsView(BrowserWindowInterface* browser)
   add_pin_button_->SetCallback(base::BindRepeating(
       &SidebarPinnedTabsView::ShowNewPinBubble, base::Unretained(this)));
 
+  sidebar_show_option_.Init(
+      sidebar::kSidebarShowOption, browser_->GetProfile()->GetPrefs(),
+      base::BindRepeating(&SidebarPinnedTabsView::OnSidebarShowOptionChanged,
+                          base::Unretained(this)));
+
   browser_->GetTabStripModel()->AddObserver(this);
 #if BUILDFLAG(ENABLE_CONTAINERS)
   if (auto* service =
@@ -190,11 +197,29 @@ void SidebarPinnedTabsView::Layout(PassKey) {
 // Layout and from VisibilityChanged, because those are the two moments the
 // answer can change without the other noticing.
 int SidebarPinnedTabsView::HostedCapacity() const {
-  if (!IsDrawn() || !IsHostingEnabled()) {
+  // Growser-gh113: a retracted hover sidebar still owns its pins; otherwise
+  // they would move to the strip and back on every reveal.
+  if (!IsHostingEnabled() ||
+      (!IsDrawn() && !IsSidebarRetractingOrAutoHidden())) {
     return 0;
   }
   // Growser-gh77: every pin; the block scrolls when they do not fit.
   return static_cast<int>(entries_.size());
+}
+
+bool SidebarPinnedTabsView::IsSidebarRetractingOrAutoHidden() const {
+  for (const views::View* ancestor = parent(); ancestor;
+       ancestor = ancestor->parent()) {
+    if (const auto* sidebar =
+            views::AsViewClass<SidebarContainerView>(ancestor)) {
+      return sidebar->IsSidebarRetractingOrAutoHidden();
+    }
+  }
+  return false;
+}
+
+void SidebarPinnedTabsView::OnSidebarShowOptionChanged() {
+  PublishHostedCount(HostedCapacity());
 }
 
 // Growser-150: the light for the tab the user is looking at - a 2px bar at the
@@ -392,6 +417,11 @@ void SidebarPinnedTabsView::RebuildEntries() {
     UpdateEntry(static_cast<size_t>(i));
   }
 
+  // A retracted hover sidebar lays nothing out, so a pin added or closed
+  // meanwhile would leave the strip's count stale.
+  if (!IsDrawn()) {
+    PublishHostedCount(HostedCapacity());
+  }
   PreferredSizeChanged();
 }
 
@@ -809,9 +839,11 @@ std::unique_ptr<SidebarButtonView> SidebarPinnedTabsView::TakeAddPinButton() {
 void SidebarPinnedTabsView::VisibilityChanged(views::View* starting_from,
                                               bool is_visible) {
   // The sidebar hides in fullscreen, and a hidden sidebar hosts nothing: every
-  // pinned tab belongs to the tab strip again.
+  // pinned tab belongs to the tab strip again. A retracted hover sidebar is
+  // the exception (#113).
   if (!is_visible) {
-    PublishHostedCount(0);
+    PublishHostedCount(IsSidebarRetractingOrAutoHidden() ? HostedCapacity()
+                                                         : 0);
     return;
   }
 

@@ -4360,6 +4360,40 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-gh113: a retracted hover sidebar still owns its pins. Before the fix
+// they were drawn in the strip while it was retracted and moved back on every
+// reveal.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       RetractedHoverSidebarKeepsPins) {
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+
+  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+  service->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  auto* sidebar_container = GetSidebarContainerView();
+  WaitUntil(base::BindLambdaForTesting(
+      [&]() { return sidebar_container->width() == 0; }));
+  ASSERT_FALSE(sidebar_container->IsSidebarVisible());
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+
+  // A pin added while retracted goes to the sidebar too.
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  tab_model()->SetTabPinned(tab_model()->count() - 1, true);
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+
+  ShowSidebar();
+  WaitUntil(base::BindLambdaForTesting(
+      [&]() { return sidebar_container->IsSidebarVisible(); }));
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  ExpectNoTabLostOrDoubled();
+}
+
 // Growser-gh77: pins live only in the sidebar, with vertical tabs too - the
 // sidebar keeps hosting them and the vertical strip draws none.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,

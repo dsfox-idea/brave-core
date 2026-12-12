@@ -65,6 +65,7 @@ class SidebarContainerView : public sidebar::Sidebar,
   void SetSidebarOnLeft(bool sidebar_on_left);
 
   bool IsSidebarVisible() const;
+  bool IsSidebarRetractingOrAutoHidden() const;  // Growser-gh113
 
   // Growser-gh101
   views::View* content_separator_for_testing() const {
