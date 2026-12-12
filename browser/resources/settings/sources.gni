@@ -116,10 +116,17 @@ brave_settings_ts_files = [
   "brave_window.ts",
   "default_brave_shields_page/brave_adblock_browser_proxy.ts",
   "default_brave_shields_page/default_brave_shields_browser_proxy.ts",
+
+  # Growser-gh115
+  "growser_updates_row/growser_updates_row.html.ts",
+  "growser_updates_row/growser_updates_row.ts",
   "shortcuts_page/shortcuts_page.ts",
 ]
 
-brave_settings_local_css_files = [ "brave_origin_page/brave_origin_page.css" ]
+brave_settings_local_css_files = [
+  "brave_origin_page/brave_origin_page.css",
+  "growser_updates_row/growser_updates_row.css",  # Growser-gh115
+]
 
 # Shared with the Brave Account UI, so these are preprocessed by
 # :preprocess_brave_account out of //brave/components/brave_account/resources,

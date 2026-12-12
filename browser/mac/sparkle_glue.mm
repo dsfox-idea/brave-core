@@ -71,6 +71,10 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 
   BOOL _registered;
   BOOL _updateWillBeInstalledOnQuit;
+  // Growser-gh115: the "Update the browser" setting, and whether the check in
+  // flight is one the user asked for.
+  BOOL _automaticUpdatesEnabled;
+  BOOL _userCheck;
 
   NSString* __strong _appPath;
   NSString* __strong _new_version;
@@ -102,12 +106,14 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 
 - (void)setUpdaterForTesting:(id)updater {
   _su_updater = updater;
+  _registered = true;  // Growser-gh115: lets tests run checks.
 }
 
 - (instancetype)init {
   if (self = [super init]) {
     _registered = false;
     _su_updater = nil;
+    _automaticUpdatesEnabled = YES;  // Growser-gh115
     return self;
   } else {
     return nil;
@@ -174,7 +180,8 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
   // The following makes _su_updater call this method for us because
   // we setAutomaticallyDownloadUpdates:YES above.
   if ([_su_updater automaticallyDownloadsUpdates]) {
-    [_su_updater setAutomaticallyChecksForUpdates:YES];
+    // Growser-gh115: and only while the user lets the browser update.
+    [_su_updater setAutomaticallyChecksForUpdates:_automaticUpdatesEnabled];
   }
 
   // growser (#168): check once shortly after launch. Sparkle's scheduled
@@ -196,7 +203,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
       dispatch_get_main_queue(), ^{
         SparkleGlue* strongSelf = weakSelf;
         if (strongSelf) {
-          [strongSelf checkForUpdatesInBackground];
+          [strongSelf runStartupCheck];  // Growser-gh115
         }
       });
 
@@ -252,6 +259,51 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)checkForUpdatesInBackground {
   DCHECK(_registered);
   [_su_updater checkForUpdatesInBackgroundWithoutUi];
+}
+
+// Growser-gh115
+- (void)runStartupCheck {
+  if (_automaticUpdatesEnabled) {
+    [self checkForUpdatesInBackground];
+  }
+}
+
+- (BOOL)automaticUpdatesEnabled {
+  return _automaticUpdatesEnabled;
+}
+
+- (void)setAutomaticUpdatesEnabled:(BOOL)enabled {
+  if (_automaticUpdatesEnabled == enabled) {
+    return;
+  }
+  _automaticUpdatesEnabled = enabled;
+  [_su_updater setAutomaticallyChecksForUpdates:enabled];
+  if (!enabled) {
+    [self abortPendingInstall];
+    return;
+  }
+  _userCheck = NO;
+  if (_registered) {
+    [self checkForUpdatesInBackground];
+  }
+}
+
+- (void)checkForUpdatesNow {
+  _userCheck = YES;
+  [self checkForUpdates];
+}
+
+// An update downloaded while the user let the browser update installs on
+// quit; turning updates off must keep the running version, so drop it.
+- (void)abortPendingInstall {
+  if (!_updateWillBeInstalledOnQuit) {
+    return;
+  }
+  VLOG(0) << "brave update: updates are off, dropping the pending install";
+  [_su_updater.driver abortUpdate];
+  _updateWillBeInstalledOnQuit = NO;
+  _new_version = nil;
+  [self determineUpdateStatusAsync];
 }
 
 - (void)updateStatus:(AutoupdateStatus)status
@@ -393,6 +445,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)updaterDidNotFindUpdate:(id)updater {
   VLOG(0) << "brave update: did not find update";
 
+  _userCheck = NO;  // Growser-gh115
   [self determineUpdateStatusAsync];
 }
 
@@ -439,6 +492,12 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
              GetDescriptionFromAppcastItem(item);
 
   _updateWillBeInstalledOnQuit = YES;
+  // Growser-gh115: a check that was already running when the user turned
+  // updates off must not install; the user's own "Check now" may.
+  if (!_automaticUpdatesEnabled && !_userCheck) {
+    [self abortPendingInstall];
+    return;
+  }
 
   [self determineUpdateStatusAsync];
 }
@@ -446,6 +505,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)updater:(id)updater didAbortWithError:(NSError *)error {
   VLOG(0) << "brave update: did abort with error: " +
              base::SysNSStringToUTF8([error localizedDescription]);
+  _userCheck = NO;  // Growser-gh115
   /* Error code. See SUErrors.h
     // Appcast phase errors.
     SUAppcastParseError = 1000,

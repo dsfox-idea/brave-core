@@ -24,6 +24,20 @@
 
 - (BOOL)relaunch;
 
+// Growser-gh115: whether Sparkle checks for updates on its own. Off stops
+// the schedule and the startup check and drops an update waiting to install
+// on quit; turning it back on checks once right away.
+- (void)setAutomaticUpdatesEnabled:(BOOL)enabled;
+- (BOOL)automaticUpdatesEnabled;
+
+// Growser-gh115: one check the user asked for. What it downloads installs on
+// quit as usual, even while automatic updates are off.
+- (void)checkForUpdatesNow;
+
+// The delayed check after launch; it does nothing while automatic updates
+// are off.
+- (void)runStartupCheck;
+
 - (AutoupdateStatus)recentStatus;
 
 - (NSNotification*)recentNotification;  // NOLINT - not sure how to fix this

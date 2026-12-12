@@ -12,8 +12,11 @@
 #include "brave/browser/ui/commands/accelerator_menu_coordinator_mac.h"
 #include "brave/browser/updater/buildflags.h"
 #include "brave/browser/upgrade_when_idle/upgrade_when_idle.h"
+#include "base/functional/bind.h"  // Growser-gh115
+#include "brave/common/pref_names.h"  // Growser-gh115
 #include "brave/components/commands/common/features.h"
 #include "chrome/browser/browser_process.h"
+#include "components/prefs/pref_service.h"  // Growser-gh115
 #include "chrome/common/channel_info.h"
 #include "components/version_info/channel.h"
 
@@ -53,6 +56,22 @@ void BraveBrowserMainPartsMac::PreCreateMainMessageLoop() {
 
 #if BUILDFLAG(ENABLE_SPARKLE)
   if (!UsesOmaha4()) {
+    // Growser-gh115: the setting is read before Sparkle registers, so a
+    // browser with updates off never schedules a check, and every later
+    // change applies without a restart. Local state is loaded by now
+    // (PreEarlyInitialization).
+    PrefService* local_state = g_browser_process->local_state();
+    auto apply_updates_pref = [](PrefService* local_state) {
+      [[SparkleGlue sharedSparkleGlue]
+          setAutomaticUpdatesEnabled:local_state->GetBoolean(
+                                         kGrowserUpdatesEnabled)];
+    };
+    apply_updates_pref(local_state);
+    updates_pref_registrar_ = std::make_unique<PrefChangeRegistrar>();
+    updates_pref_registrar_->Init(local_state);
+    updates_pref_registrar_->Add(
+        kGrowserUpdatesEnabled,
+        base::BindRepeating(apply_updates_pref, local_state));
     // It would be a no-op if updates are disabled.
     [[SparkleGlue sharedSparkleGlue] registerWithSparkle];
   }
@@ -114,5 +133,6 @@ void BraveBrowserMainPartsMac::PostMainMessageLoopRun() {
   // needed. We therefore reset it here to avoid a potential use-after-free.
   upgrade_when_idle_.reset();
   accelerator_menu_coordinator_.reset();
+  updates_pref_registrar_.reset();  // Growser-gh115
   ChromeBrowserMainPartsMac::PostMainMessageLoopRun();
 }

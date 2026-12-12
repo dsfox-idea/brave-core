@@ -5,9 +5,11 @@
 
 #include "brave/browser/extensions/api/settings_private/brave_prefs_util.h"
 
+#include "brave/common/pref_names.h"
 #include "brave/components/ntp_background_images/common/pref_names.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/webharvester/webharvester.h"
+#include "build/build_config.h"
 #include "chrome/test/base/testing_profile.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -46,5 +48,14 @@ TEST_F(BravePrefsUtilTest, WebharvesterConsentRowIsReachableFromSettings) {
   EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
       webharvester::kConsentPref));
 }
+
+#if BUILDFLAG(IS_MAC)
+// brave-core#115: the System page's "Update the browser" row.
+TEST_F(BravePrefsUtilTest, UpdatesRowIsReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(
+      prefs_util.GetAllowlistedKeys().contains(kGrowserUpdatesEnabled));
+}
+#endif
 
 }  // namespace extensions

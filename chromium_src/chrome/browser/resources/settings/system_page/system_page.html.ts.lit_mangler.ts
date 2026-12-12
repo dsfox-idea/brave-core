@@ -65,5 +65,11 @@ mangle((root) => {
      <div class="hr"></div>
      <settings-toggle-button pref-key="brave.show_fullscreen_reminder"
          label="$i18n{braveShowFullscreenReminder}">
-     </settings-toggle-button>`)
+     </settings-toggle-button>
+     \${this.showUpdatesRow_ ? html\`
+       <div class="hr"></div>
+       <growser-updates-row></growser-updates-row>
+     \` : ''}`)
+  // Growser-gh115: "Update the browser" exists only where the browser runs
+  // its own updater (Sparkle), so it is gated at runtime like the mac row.
 })

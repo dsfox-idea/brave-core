@@ -654,6 +654,11 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
        IDS_SETTINGS_DISABLE_CLICKABLE_MUTE_INDICATORS},
       {"braveShowFullscreenReminder",
        IDS_SETTINGS_SHOW_FULLSCREEN_REMINDER_OPTION_LABEL},
+      // Growser-gh115: the System page's updates row (macOS).
+      {"growserUpdatesLabel", IDS_SETTINGS_GROWSER_UPDATES_LABEL},
+      {"growserUpdatesConfirmBody", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_BODY},
+      {"growserUpdatesTurnOff", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_TURN_OFF},
+      {"growserUpdatesCheckNow", IDS_SETTINGS_GROWSER_UPDATES_CHECK_NOW},
 
       // Referenced by the settings menu template in every build, thus added
       // outside of the BUILDFLAG(ENABLE_AI_CHAT)

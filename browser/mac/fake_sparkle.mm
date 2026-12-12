@@ -12,6 +12,7 @@
 - (void)updater:(id)updater
             willInstallUpdateOnQuit:(id)item
     immediateInstallationInvocation:(NSInvocation*)invocation;
+- (void)updaterDidNotFindUpdate:(id)updater;  // Growser-gh115
 @end
 
 // Stands in for Sparkle's `SUAppcastItem`.
@@ -40,11 +41,34 @@
   _lastRelaunch = relaunch;
   _lastShowUI = showUI;
 }
+
+// Growser-gh115
+@synthesize abortCount = _abortCount;
+- (void)abortUpdate {
+  ++_abortCount;
+}
 @end
 
 @implementation FakeSUUpdater
 @synthesize driver = _driver;
+
+// Growser-gh115
+@synthesize checkCount = _checkCount;
+@synthesize automaticallyChecks = _automaticallyChecks;
+@synthesize automaticallyChecksCalls = _automaticallyChecksCalls;
+- (void)checkForUpdatesInBackgroundWithoutUi {
+  ++_checkCount;
+}
+- (void)setAutomaticallyChecksForUpdates:(BOOL)enable {
+  _automaticallyChecks = enable;
+  ++_automaticallyChecksCalls;
+}
 @end
+
+void SimulateSparkleDidNotFindUpdate(SparkleGlue* glue,
+                                     FakeSUUpdater* updater) {
+  [glue updaterDidNotFindUpdate:updater];
+}
 
 void SimulateSparkleUpdateWillBeInstalledOnQuit(SparkleGlue* glue,
                                                 FakeSUUpdater* updater) {
