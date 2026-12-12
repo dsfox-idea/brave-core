@@ -20,8 +20,10 @@ class WeakPtr;
 
 class BrowserWindowInterface;
 class GURL;
+struct NavigateParams;
 
 namespace content {
+class NavigationThrottleRegistry;
 class WebContents;
 }
 
@@ -36,6 +38,10 @@ class TabInterface;
 namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
+
+void MaybeAddSidebarPinNavigationThrottle(
+    content::NavigationThrottleRegistry& registry);
+void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params);
 
 // Closes one sidebar pin's page and keeps the pin when it belongs to a split.
 bool CloseSplitSidebarPin(BrowserWindowInterface* browser,

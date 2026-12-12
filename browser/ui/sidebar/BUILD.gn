@@ -75,6 +75,7 @@ source_set("sidebar_impl") {
     "//brave/components/containers/buildflags",  # Growser-gh61
     "//brave/components/sidebar/common",
     "//chrome/browser:browser_process",
+    "//chrome/browser/content_settings:content_settings_factory",
     "//chrome/browser/favicon",
     "//chrome/browser/first_run",
     "//chrome/browser/history",
@@ -88,6 +89,7 @@ source_set("sidebar_impl") {
     "//chrome/browser/ui:browser_window_header",
     "//chrome/browser/ui:singleton_tabs",
     "//chrome/browser/ui:ui_features",
+    "//chrome/browser/ui/blocked_content",
     "//chrome/browser/ui/browser_window",
     "//chrome/browser/ui/navigator",
     "//chrome/browser/ui/side_panel",
@@ -98,6 +100,7 @@ source_set("sidebar_impl") {
     "//chrome/browser/ui/tabs:tab_strip",
     "//chrome/browser/ui/views/frame:browser_view_header",
     "//chrome/browser/ui/views/side_panel",
+    "//components/blocked_content",
     "//components/image_fetcher/core",
     "//components/pref_registry",
     "//components/prefs",
@@ -105,6 +108,8 @@ source_set("sidebar_impl") {
     "//components/tabs:public",
     "//components/user_prefs",
     "//content/public/browser",  # Growser-gh61
+    "//net",
+    "//services/network/public/cpp",
     "//skia",  # Growser-gh61
     "//ui/base",
     "//ui/gfx",  # Growser-gh61
@@ -236,6 +241,7 @@ source_set("browser_tests") {
     "//chrome/common:constants",
     "//chrome/test:test_support",
     "//chrome/test:test_support_ui",
+    "//components/blocked_content",
     "//components/image_fetcher/core",  # Growser-gh61
     "//components/image_fetcher/core:test_support",  # Growser-gh61
     "//components/prefs",
