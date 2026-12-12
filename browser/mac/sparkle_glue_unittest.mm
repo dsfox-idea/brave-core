@@ -5,6 +5,7 @@
 
 #import "brave/browser/mac/sparkle_glue.h"
 
+#include "base/test/run_until.h"  // Growser-gh115
 #include "base/test/task_environment.h"
 #import "brave/browser/mac/fake_sparkle.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -53,7 +54,7 @@ TEST_F(SparkleGlueTest, RelaunchWithoutDriverLeavesItToChromium) {
   EXPECT_EQ(0, driver.installCount);
 }
 
-// brave-core#115: the "Update the browser" setting.
+// Growser-gh115: the "Update the browser" setting.
 
 TEST_F(SparkleGlueTest, AutomaticUpdatesAreOnByDefault) {
   EXPECT_TRUE([glue_ automaticUpdatesEnabled]);
@@ -84,14 +85,45 @@ TEST_F(SparkleGlueTest, TurningUpdatesOffDropsThePendingInstall) {
   EXPECT_EQ(0, updater_.driver.installCount);
 }
 
-// A check already running when the user turned updates off.
+// A check already running when the user turned updates off. The abort comes
+// after Sparkle's callback returns: Sparkle arms its one-week "ready to
+// install" alert after the callback, and an abort inside it misses the timer.
 TEST_F(SparkleGlueTest, AnAutomaticDownloadFinishingWhileOffIsDropped) {
   [glue_ setUpdaterForTesting:updater_];
   [glue_ setAutomaticUpdatesEnabled:NO];
   SimulateSparkleUpdateWillBeInstalledOnQuit(glue_, updater_);
+  EXPECT_EQ(0, updater_.driver.abortCount);
 
+  task_environment_.RunUntilIdle();
   EXPECT_EQ(1, updater_.driver.abortCount);
   EXPECT_FALSE([glue_ relaunch]);
+}
+
+// Turned back on before the deferred abort ran: the update stays.
+TEST_F(SparkleGlueTest, TurningBackOnBeforeTheDeferredAbortKeepsTheUpdate) {
+  [glue_ setUpdaterForTesting:updater_];
+  [glue_ setAutomaticUpdatesEnabled:NO];
+  SimulateSparkleUpdateWillBeInstalledOnQuit(glue_, updater_);
+  [glue_ setAutomaticUpdatesEnabled:YES];
+
+  task_environment_.RunUntilIdle();
+  EXPECT_EQ(0, updater_.driver.abortCount);
+  EXPECT_TRUE([glue_ relaunch]);
+}
+
+// Sparkle ignores a check while an update waits for quit and never calls
+// back, so the glue must not ask, nor leave the status at "checking".
+TEST_F(SparkleGlueTest, CheckWhileAnUpdateWaitsKeepsItsStatus) {
+  SimulateSparkleUpdateWillBeInstalledOnQuit(glue_, updater_);
+  task_environment_.RunUntilIdle();
+  ASSERT_EQ(kAutoupdateInstalled, [glue_ recentStatus]);
+  const int checks = updater_.checkCount;
+
+  [glue_ checkForUpdatesNow];
+  EXPECT_EQ(checks, updater_.checkCount);
+  EXPECT_TRUE(base::test::RunUntil(
+      [&] { return [glue_ recentStatus] == kAutoupdateInstalled; }));
+  EXPECT_TRUE([glue_ relaunch]);
 }
 
 TEST_F(SparkleGlueTest, CheckNowWhileOffInstallsWhatItFinds) {
@@ -113,6 +145,7 @@ TEST_F(SparkleGlueTest, CheckNowCoversOnlyItsOwnCheck) {
   SimulateSparkleDidNotFindUpdate(glue_, updater_);
 
   SimulateSparkleUpdateWillBeInstalledOnQuit(glue_, updater_);
+  task_environment_.RunUntilIdle();
   EXPECT_EQ(1, updater_.driver.abortCount);
 }
 

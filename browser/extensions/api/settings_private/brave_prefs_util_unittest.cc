@@ -50,7 +50,7 @@ TEST_F(BravePrefsUtilTest, WebharvesterConsentRowIsReachableFromSettings) {
 }
 
 #if BUILDFLAG(IS_MAC)
-// brave-core#115: the System page's "Update the browser" row.
+// Growser-gh115: the System page's "Update the browser" row.
 TEST_F(BravePrefsUtilTest, UpdatesRowIsReachableFromSettings) {
   BravePrefsUtil prefs_util(&profile_);
   EXPECT_TRUE(

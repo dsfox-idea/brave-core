@@ -18,6 +18,7 @@
 #include "base/logging.h"
 #include "base/strings/sys_string_conversions.h"
 #include "base/system/sys_info.h"
+#include "base/task/sequenced_task_runner.h"  // Growser-gh115
 #include "base/task/thread_pool.h"
 #import "brave/browser/mac/su_updater.h"
 #include "brave/browser/update_util.h"
@@ -26,6 +27,8 @@
 #include "brave/components/brave_origin/buildflags/buildflags.h"
 #include "brave/components/constants/brave_switches.h"
 #include "brave/components/growser_backend/backend_route.h"  // Growser-347
+#include "chrome/browser/browser_process.h"  // Growser-gh115
+#include "chrome/browser/upgrade_detector/build_state.h"  // Growser-gh115
 #include "chrome/common/channel_info.h"
 #include "chrome/common/chrome_constants.h"
 
@@ -241,6 +244,14 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
     // Update check already in process; return without doing anything.
     return;
   }
+  // Growser-gh115: Sparkle ignores a check while an update waits for quit
+  // (SUUpdater checkForUpdatesWithDriver:) and never calls back, so the
+  // status would stay at "checking" until quit.
+  if (_updateWillBeInstalledOnQuit) {
+    _userCheck = NO;
+    [self determineUpdateStatusAsync];
+    return;
+  }
 
   [self updateStatus:kAutoupdateChecking version:nil error:nil];
 
@@ -303,6 +314,12 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
   [_su_updater.driver abortUpdate];
   _updateWillBeInstalledOnQuit = NO;
   _new_version = nil;
+  // The upgrade detector saw the pending version; without this its
+  // "relaunch to update" stays until the next poll, up to two hours.
+  if (g_browser_process) {
+    g_browser_process->GetBuildState()->SetUpdate(
+        BuildState::UpdateType::kNone, base::Version(), std::nullopt);
+  }
   [self determineUpdateStatusAsync];
 }
 
@@ -494,8 +511,16 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
   _updateWillBeInstalledOnQuit = YES;
   // Growser-gh115: a check that was already running when the user turned
   // updates off must not install; the user's own "Check now" may.
+  // The abort waits until this callback returns: Sparkle arms its one-week
+  // "ready to install" alert after it, and only a later abort finds that
+  // timer and cancels it.
   if (!_automaticUpdatesEnabled && !_userCheck) {
-    [self abortPendingInstall];
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(^{
+          if (!self->_automaticUpdatesEnabled) {
+            [self abortPendingInstall];
+          }
+        }));
     return;
   }
 

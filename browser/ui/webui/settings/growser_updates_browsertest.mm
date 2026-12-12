@@ -18,6 +18,7 @@
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/upgrade_detector/build_state.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
@@ -163,4 +164,25 @@ IN_PROC_BROWSER_TEST_F(GrowserUpdatesBrowserTest, SystemRowAsksBeforeTurningOff)
       [&] { return local_state()->GetBoolean(kGrowserUpdatesEnabled); }));
   ASSERT_TRUE(WaitForJs("!inRow('offStatus')"));
   EXPECT_TRUE(Js("!inRow('toggle').classList.contains('off')"));
+
+  // Off again: the last spell's check result is not shown.
+  ASSERT_TRUE(Js("inRow('toggle').click(); true"));
+  ASSERT_TRUE(WaitForJs("!!inRow('turnOff')"));
+  ASSERT_TRUE(Js("inRow('turnOff').click(); true"));
+  ASSERT_TRUE(WaitForJs("!!inRow('offStatus')"));
+  EXPECT_TRUE(Js("!inRow('checkStatus')"));
+}
+
+// The app menu's "relaunch to update" goes with the dropped update, not at
+// the upgrade detector's next poll two hours later.
+IN_PROC_BROWSER_TEST_F(GrowserUpdatesBrowserTest,
+                       TurningOffClearsThePendingUpgrade) {
+  SimulateSparkleUpdateWillBeInstalledOnQuit(glue_, updater_);
+  BuildState* build_state = g_browser_process->GetBuildState();
+  build_state->SetUpdate(BuildState::UpdateType::kNormalUpdate,
+                         base::Version("999.0.0.0"), std::nullopt);
+
+  local_state()->SetBoolean(kGrowserUpdatesEnabled, false);
+  EXPECT_EQ(1, updater_.driver.abortCount);
+  EXPECT_EQ(BuildState::UpdateType::kNone, build_state->update_type());
 }

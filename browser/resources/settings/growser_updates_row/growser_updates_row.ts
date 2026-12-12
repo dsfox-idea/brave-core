@@ -72,6 +72,11 @@ export class GrowserUpdatesRowElement extends GrowserUpdatesRowElementBase {
     super.connectedCallback()
     this.observerId_ = PrefService.getInstance().addObserver<boolean>(
         UPDATES_PREF, pref => {
+          // A status line belongs to the "off" spell it was shown in.
+          if (this.updatesOn_ !== pref.value) {
+            this.checkStatus_ = ''
+            this.showRelaunch_ = false
+          }
           this.updatesOn_ = pref.value
         })
     this.addWebUiListener(
