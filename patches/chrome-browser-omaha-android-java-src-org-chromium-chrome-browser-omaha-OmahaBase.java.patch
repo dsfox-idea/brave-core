@@ -1,8 +1,35 @@
 diff --git a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/OmahaBase.java b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/OmahaBase.java
-index 2207422db73049051cdd80f631345b4579157d85..6bfab86c17d947fdd150bc7aabcac617d4a97e08 100644
+index 2207422db73049051cdd80f631345b4579157d85..ec211957e6fe9190d434c61ae2d4effafa65f53e 100644
 --- a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/OmahaBase.java
 +++ b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/OmahaBase.java
-@@ -489,6 +489,8 @@ public class OmahaBase {
+@@ -148,8 +148,14 @@ public class OmahaBase {
+         ResettersForTesting.register(() -> sDisabledForTesting = false);
+     }
+ 
++    // Growser-gh115: the browser updates setting, stored with Omaha's own state.
++    static final String PREF_GROWSER_UPDATES_ENABLED = "growserUpdatesEnabled";
++
+     static boolean isDisabled() {
+-        return sDisabledForTesting;
++        return sDisabledForTesting
++                // Growser-gh115: with updates off nothing checks on its own.
++                || !OmahaPrefUtils.getSharedPreferences()
++                        .getBoolean(PREF_GROWSER_UPDATES_ENABLED, true);
+     }
+ 
+     /**
+@@ -198,6 +204,10 @@ public class OmahaBase {
+                     ? UpdateStatus.OFFLINE
+                     : UpdateStatus.FAILED;
+         }
++        // Growser-gh115: keep what this check found, so the update offer can read it.
++        SharedPreferences.Editor editor = OmahaPrefUtils.getSharedPreferences().edit();
++        setVersionConfig(editor, versionConfig);
++        editor.apply();
+         // If the version matches exactly, the Omaha server will return status="noupdate" without
+         // providing the latest version number.
+         if (versionConfig.updateStatus != null && versionConfig.updateStatus.equals("noupdate")) {
+@@ -489,6 +499,8 @@ public class OmahaBase {
                      (HttpURLConnection) ChromiumNetworkAdapter.openConnection(url, annotation);
              connection.setConnectTimeout(MS_CONNECTION_TIMEOUT);
              connection.setReadTimeout(MS_CONNECTION_TIMEOUT);

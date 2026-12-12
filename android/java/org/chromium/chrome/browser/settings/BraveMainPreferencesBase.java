@@ -111,6 +111,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
 
     private final HashMap<String, Preference> mRemovedPreferences = new HashMap<>();
     private @Nullable BraveAccountSectionController mAccountController;
+    private @Nullable GrowserUpdatesPreferenceController mUpdatesController; // Growser-gh115
     private boolean mNotificationClicked;
 
     // Observes the profile policy service so we can defer the policy-controlled feature rows
@@ -133,6 +134,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         CustomizeBraveMenu.propagateMenuItemExtras(findPreference(PREF_APPEARANCE), getArguments());
 
         mAccountController = BraveAccountSectionController.maybeCreate(this);
+        mUpdatesController = GrowserUpdatesPreferenceController.maybeCreate(this); // Growser-gh115
 
         overrideChromiumPreferences();
         initRateBrave();
@@ -189,6 +191,7 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
         super.onDestroy();
 
         removeFeaturePolicyServiceObserver();
+        if (mUpdatesController != null) mUpdatesController.destroy(); // Growser-gh115
     }
 
     private void showNotificationRationale() {
@@ -383,6 +386,9 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
             findPreference(MainSettings.PREF_DEVELOPER).setOrder(++aboutSectionOrder);
         }
         setPreferenceOrder(PREF_ABOUT_CHROME, ++aboutSectionOrder);
+        // Growser-gh115: browser updates, under About.
+        setPreferenceOrder(GrowserUpdatesPreferenceController.PREF_UPDATES, ++aboutSectionOrder);
+        setPreferenceOrder(GrowserUpdatesPreferenceController.PREF_CHECK_NOW, ++aboutSectionOrder);
 
         if (!shouldShowHomepagePreference()) {
             removePreferenceIfPresent(MainSettings.PREF_HOMEPAGE);
@@ -771,6 +777,11 @@ public abstract class BraveMainPreferencesBase extends BravePreferenceFragment
                     // navigate to from search results, so exclude them from the index.
                     indexData.removeEntry(getUniqueId(PREF_CLOSING_ALL_TABS_CLOSES_BRAVE));
                     indexData.removeEntry(getUniqueId(PREF_RATE_BRAVE));
+                    // Growser-gh115
+                    indexData.removeEntry(
+                            getUniqueId(GrowserUpdatesPreferenceController.PREF_UPDATES));
+                    indexData.removeEntry(
+                            getUniqueId(GrowserUpdatesPreferenceController.PREF_CHECK_NOW));
                     // Leaf prefs from brave_main_preferences.xml that are conditionally hidden.
                     if (!BraveSearchWidgetUtils.isRequestPinAppWidgetSupported()) {
                         indexData.removeEntry(getUniqueId(PREF_HOME_SCREEN_WIDGET));

@@ -106,4 +106,16 @@
         android:key="about_section"
         android:order="24"
         android:title="@string/prefs_about_section"/>
+    <!-- Growser-gh115: browser updates; the state lives with Omaha's, not here. -->
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:key="growser_updates"
+        android:order="25"
+        android:persistent="false"
+        android:title="@string/growser_updates_title"/>
+    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+        android:key="growser_updates_check_now"
+        android:order="26"
+        android:persistent="false"
+        android:title="@string/growser_updates_check_now"
+        app:isPreferenceVisible="false"/>
 </PreferenceScreen>
