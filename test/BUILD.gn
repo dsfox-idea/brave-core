@@ -1382,6 +1382,11 @@ test("brave_browser_tests") {
   }
 
   if (!is_android) {
+    # Growser-gh95: the main profile refuses the debugging port and
+    # command-line extensions.
+    sources += [
+      "//brave/browser/growser_default_profile_switches_browsertest.cc",
+    ]
     deps += [
       "//brave/browser/workspaces",
       "//chrome/browser/profile_resetter:profile_resetter_test_base",

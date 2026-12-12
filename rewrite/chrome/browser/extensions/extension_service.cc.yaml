@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include IsUsingDefaultDataDirectory().
+    regex:
+      re_pattern: '(#include "chrome/common/chrome_switches.h"\n)'
+      replace: |-
+        #include "chrome/common/chrome_paths_internal.h"  // Growser-gh95\n\1
+
+  - description: |
+      The default user data directory ignores --load-extension and
+      --disable-extensions-except on Windows, macOS and Linux, so a program
+      that can start the browser cannot add an extension to the main profile.
+      Any other --user-data-dir keeps both switches (brave-core#95).
+    regex:
+      re_pattern: '(  if \(!command_line_->HasSwitch\(switch_name\)\) \{\n    return;\n  \}\n)'
+      replace: |-
+        \1
+        #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+          // Growser-gh95: no extensions from the command line on the main profile.
+          if (chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+            LOG(WARNING) << "--" << switch_name
+                         << " is ignored on the default user data directory.";
+            return;
+          }
+        #endif\n
