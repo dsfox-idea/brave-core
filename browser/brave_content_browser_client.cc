@@ -274,7 +274,7 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #endif
 
 #if defined(TOOLKIT_VIEWS)
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh104
 #endif
 
 #if !BUILDFLAG(IS_ANDROID)
@@ -1661,7 +1661,7 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
   BraveAccountNavigationThrottle::MaybeCreateAndAdd(registry);
 
 #if defined(TOOLKIT_VIEWS)
-  sidebar::MaybeAddSidebarPinNavigationThrottle(registry);
+  sidebar::MaybeAddSidebarPinNavigationThrottle(registry);  // Growser-gh104
 #endif
 
 #if !BUILDFLAG(IS_ANDROID)

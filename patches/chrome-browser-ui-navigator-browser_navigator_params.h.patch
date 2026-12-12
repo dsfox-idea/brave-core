@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/navigator/browser_navigator_params.h b/chrome/browser/ui/navigator/browser_navigator_params.h
-index 232348782982569a8c826cf8e700bc19c69560c2..6edb1f960fdfb51db92ff26f8754229f47b15527 100644
+index 232348782982569a8c826cf8e700bc19c69560c2..ad6987ccb2e10a99990fc3f6c88d74339ec744b0 100644
 --- a/chrome/browser/ui/navigator/browser_navigator_params.h
 +++ b/chrome/browser/ui/navigator/browser_navigator_params.h
 @@ -71,6 +71,9 @@ struct OpenURLParams;
@@ -12,11 +12,12 @@ index 232348782982569a8c826cf8e700bc19c69560c2..6edb1f960fdfb51db92ff26f8754229f
  #if BUILDFLAG(IS_ANDROID)
    explicit NavigateParams(
        std::unique_ptr<content::WebContents> contents_to_insert);
-@@ -221,6 +224,9 @@ struct NavigateParams {
+@@ -221,6 +224,10 @@ struct NavigateParams {
    // Whether this navigation was initiated by the renderer process.
    bool is_renderer_initiated = false;
-
-+  // Preserve form-action checks when a form navigation moves to another tab.
+ 
++  // Growser-gh104: preserve form-action checks when a form navigation
++  // moves to another tab.
 +  bool is_form_submission = false;
 +
    // The index the caller would like the tab to be positioned at in the

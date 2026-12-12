@@ -143,12 +143,12 @@
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
-#include "components/blocked_content/popup_blocker_tab_helper.h"
+#include "components/blocked_content/popup_blocker_tab_helper.h"  // Growser-gh104
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/javascript_dialog_manager.h"  // Growser-gh88
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
-#include "content/public/browser/page_navigator.h"
+#include "content/public/browser/page_navigator.h"  // Growser-gh104
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/browser/web_contents_delegate.h"  // Growser-gh92
@@ -167,7 +167,7 @@
 #include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
-#include "ui/base/page_transition_types.h"
+#include "ui/base/page_transition_types.h"  // Growser-gh104
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
 #include "ui/display/screen.h"
@@ -3268,6 +3268,7 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
   }
 };
 
+// Growser-gh104: pins send navigations to other sites to regular tabs.
 class SidebarPinnedTabNavigationBrowserTest
     : public SidebarPinnedTabsBrowserTest {
  protected:
