@@ -28,6 +28,8 @@
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
+#else
+#include <sys/stat.h>
 #endif
 
 namespace growser {
@@ -43,7 +45,9 @@ const char* const kMainProfileSwitches[] = {
     // A debugging connection to the browser.
     switches::kRemoteDebuggingPort,
     switches::kRemoteDebuggingPipe,
+#if BUILDFLAG(IS_WIN)
     switches::kRemoteDebuggingIoPipes,
+#endif
     switches::kRemoteAllowOrigins,
     // Extensions and apps from the command line.
     extensions::switches::kLoadExtension,
