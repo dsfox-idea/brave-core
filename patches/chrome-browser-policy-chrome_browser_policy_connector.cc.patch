@@ -1,0 +1,16 @@
+diff --git a/chrome/browser/policy/chrome_browser_policy_connector.cc b/chrome/browser/policy/chrome_browser_policy_connector.cc
+index 539da5d78f16184f2e3e91afbe5e74f109f97c7e..51c493caf4f697386d824a02460f23b1929b9b94 100644
+--- a/chrome/browser/policy/chrome_browser_policy_connector.cc
++++ b/chrome/browser/policy/chrome_browser_policy_connector.cc
+@@ -254,6 +254,11 @@ void ChromeBrowserPolicyConnector::MaybeApplyLocalTestPolicies(
+       local_test_provider_for_testing_ ? static_cast<LocalTestPolicyProvider*>(
+                                              local_test_provider_for_testing_)
+                                        : local_test_provider_.get();
++  // Growser-gh129: no provider to apply them to; drop them.
++  if (!test_provider) {
++    local_state->ClearPref(policy_prefs::kLocalTestPoliciesForNextStartup);
++    return;
++  }
+   test_provider->set_active(true);
+   GetPolicyService()->UseLocalTestPolicyProvider(test_provider);
+   test_provider->LoadJsonPolicies(policies_to_apply);
