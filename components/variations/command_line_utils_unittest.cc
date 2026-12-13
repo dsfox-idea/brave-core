@@ -50,6 +50,25 @@ TEST(VariationsCommandLineUtils, OverrideVariationsServerUrl) {
                 variations::switches::kVariationsInsecureServerURL));
 }
 
+#if defined(OFFICIAL_BUILD)
+// Growser-gh123: a release build takes no unsigned seed - neither through
+// Brave's --variations-pr nor through Chromium's empty-signature switch.
+TEST(VariationsCommandLineUtils, OfficialBuildTakesNoUnsignedSeed) {
+  base::CommandLine command_line(base::CommandLine::NO_PROGRAM);
+  command_line.AppendSwitchASCII(variations::switches::kVariationsPR, "1234");
+  command_line.AppendSwitch(
+      variations::switches::kAcceptEmptySeedSignatureForTesting);
+  AppendBraveCommandLineOptions(command_line);
+
+  EXPECT_FALSE(command_line.HasSwitch(
+      variations::switches::kAcceptEmptySeedSignatureForTesting));
+  EXPECT_FALSE(command_line.HasSwitch(
+      variations::switches::kDisableVariationsSeedFetchThrottling));
+  EXPECT_EQ(command_line.GetSwitchValueASCII(
+                variations::switches::kVariationsServerURL),
+            BUILDFLAG(BRAVE_VARIATIONS_SERVER_URL));
+}
+#else
 TEST(VariationsCommandLineUtils, SetVariationsPrParameter) {
   base::CommandLine command_line(base::CommandLine::NO_PROGRAM);
   command_line.AppendSwitchASCII(variations::switches::kVariationsPR, "1234");
@@ -66,5 +85,6 @@ TEST(VariationsCommandLineUtils, SetVariationsPrParameter) {
   EXPECT_TRUE(command_line.HasSwitch(
       variations::switches::kDisableVariationsSeedFetchThrottling));
 }
+#endif  // defined(OFFICIAL_BUILD)
 
 }  // namespace variations

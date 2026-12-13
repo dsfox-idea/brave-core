@@ -1,0 +1,18 @@
+/* Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
+ * You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+package org.chromium.base;
+
+/**
+ * Build facts for Brave code compiled into base_java, which cannot see
+ * org.chromium.chrome.browser.BraveConfig (brave-core#123).
+ */
+public class BraveBaseBuildConfig {
+#if defined(_OFFICIAL_BUILD)
+  public static final boolean OFFICIAL_BUILD = true;
+#else
+  public static final boolean OFFICIAL_BUILD = false;
+#endif
+}

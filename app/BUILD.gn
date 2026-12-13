@@ -217,6 +217,7 @@ source_set("unit_tests") {
     "//pdf:buildflags",
     "//services/device/public/cpp:device_features",
     "//services/network/public/cpp",
+    "//services/preferences/tracked:features",  # Growser-gh125
     "//testing/gtest",
     "//ui/base",
   ]

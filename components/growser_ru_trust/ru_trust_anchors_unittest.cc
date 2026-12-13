@@ -142,6 +142,28 @@ TEST(GrowserRuTrustAnchorsTest, WithdrawnDomainsAreRemovedFromBothLists) {
   EXPECT_EQ(before.size() - 2, after.size());
 }
 
+// brave-core#127: an update may widen the list by domains only - a public
+// suffix, ICANN or private, would put a whole zone under the anchor.
+TEST(GrowserRuTrustAnchorsTest, UpdateCannotAddPublicSuffixes) {
+  base::ListValue fetched;
+  fetched.Append("com");
+  fetched.Append("co.uk");
+  fetched.Append("github.io");
+  fetched.Append("example.ru");
+
+  const std::vector<std::string> bundled =
+      GetPermittedDnsNames(GetTrustAnchorsPrefDefault());
+  const std::vector<std::string> updated =
+      GetPermittedDnsNames(GetTrustAnchorsPrefDefault(&fetched));
+
+  ASSERT_FALSE(std::ranges::contains(bundled, "example.ru"));
+  EXPECT_TRUE(std::ranges::contains(updated, "example.ru"));
+  EXPECT_FALSE(std::ranges::contains(updated, "com"));
+  EXPECT_FALSE(std::ranges::contains(updated, "co.uk"));
+  EXPECT_FALSE(std::ranges::contains(updated, "github.io"));
+  EXPECT_EQ(bundled.size() + 1, updated.size());
+}
+
 // An empty withdrawal list changes nothing.
 TEST(GrowserRuTrustAnchorsTest, EmptyWithdrawalChangesNothing) {
   base::ListValue withdrawn;

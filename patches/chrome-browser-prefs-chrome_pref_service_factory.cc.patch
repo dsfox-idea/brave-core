@@ -1,14 +1,17 @@
 diff --git a/chrome/browser/prefs/chrome_pref_service_factory.cc b/chrome/browser/prefs/chrome_pref_service_factory.cc
-index 404803c25932298d3d731776c95351aef00f7372..be8dc5807b5f2a81642d9b5e4c8a5800299e2c9a 100644
+index 404803c25932298d3d731776c95351aef00f7372..0357f7a78ee1994fc58fe277efa5c790b6a39ada 100644
 --- a/chrome/browser/prefs/chrome_pref_service_factory.cc
 +++ b/chrome/browser/prefs/chrome_pref_service_factory.cc
-@@ -220,6 +220,9 @@ const auto kTrackedPrefs = std::to_array<prefs::TrackedPreferenceMetadata>({
+@@ -220,6 +220,12 @@ const auto kTrackedPrefs = std::to_array<prefs::TrackedPreferenceMetadata>({
  
      // See note at top, new items added here also need to be added to
      // histograms.xml's TrackedPreference enum.
 +    {90, brave_shields::prefs::kAdBlockDeveloperMode,
 +     EnforcementLevel::ENFORCE_ON_LOAD, PrefTrackingStrategy::ATOMIC,
 +     ValueType::IMPERSONAL},
++    // Growser-gh124: the user's consent to run webharvester.
++    {91, webharvester::kConsentPref, EnforcementLevel::ENFORCE_ON_LOAD,
++     PrefTrackingStrategy::ATOMIC, ValueType::IMPERSONAL},
  });
  
  // One more than the last tracked preferences ID above.

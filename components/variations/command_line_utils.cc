@@ -15,6 +15,7 @@
 
 namespace variations {
 
+#if !defined(OFFICIAL_BUILD)  // Growser-gh123
 namespace {
 
 // A GitHub workflow in the brave/brave-variations repository generates the test
@@ -24,10 +25,18 @@ constexpr char kVariationsPrTestSeedUrlTemplate[] =
     "https://griffin.brave.com/pull/$1/seed";
 
 }  // namespace
+#endif  // !defined(OFFICIAL_BUILD)
 
 void AppendBraveCommandLineOptions(base::CommandLine& command_line) {
   std::string variations_server_url = BUILDFLAG(BRAVE_VARIATIONS_SERVER_URL);
 
+#if defined(OFFICIAL_BUILD)
+  // Growser-gh123: a release build takes no unsigned seed. Chromium honors
+  // the empty-signature switch in any build, so it goes too, whoever set it;
+  // this runs before the seed is loaded.
+  command_line.RemoveSwitch(
+      variations::switches::kAcceptEmptySeedSignatureForTesting);
+#else
   if (command_line.HasSwitch(switches::kVariationsPR)) {
     variations_server_url = base::ReplaceStringPlaceholders(
         kVariationsPrTestSeedUrlTemplate,
@@ -42,6 +51,7 @@ void AppendBraveCommandLineOptions(base::CommandLine& command_line) {
     command_line.AppendSwitch(
         variations::switches::kDisableVariationsSeedFetchThrottling);
   }
+#endif  // defined(OFFICIAL_BUILD)
 
   // growser: an empty BRAVE_VARIATIONS_SERVER_URL means "we run no variations
   // server". Leaving the switches out entirely is the correct off-state, not a

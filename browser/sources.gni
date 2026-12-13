@@ -459,6 +459,19 @@ if (is_win || is_mac || is_linux) {
     "//brave/browser/ui/geolocation",
     "//brave/browser/ui/geolocation:impl",
   ]
+
+  # Growser-gh122: switches the main profile refuses.
+  brave_chrome_browser_sources += [
+    "//brave/browser/growser_main_profile_switch_gate.cc",
+    "//brave/browser/growser_main_profile_switch_gate.h",
+  ]
+  brave_chrome_browser_deps += [
+    "//apps",
+    "//components/network_session_configurator/common",
+    "//sandbox/policy",
+    "//services/network/public/cpp",
+    "//third_party/blink/public/common",
+  ]
 }
 
 if (!is_android) {
@@ -952,6 +965,7 @@ brave_chrome_browser_prefs_impl_deps = [
   "//brave/components/brave_ads/buildflags",
   "//brave/components/brave_news/common/buildflags",
   "//brave/components/brave_wallet/common/buildflags",
+  "//brave/components/webharvester",  # Growser-gh124
 ]
 
 if (enable_brave_ads) {

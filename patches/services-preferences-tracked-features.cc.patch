@@ -1,0 +1,12 @@
+diff --git a/services/preferences/tracked/features.cc b/services/preferences/tracked/features.cc
+index 8e2eec574f223ab90be958255c9e9f457bf83a76..e36f5473a9acff4ec238b89437794c36d1f2c3b3 100644
+--- a/services/preferences/tracked/features.cc
++++ b/services/preferences/tracked/features.cc
+@@ -22,6 +22,6 @@ BASE_FEATURE(kRejectWeakCiphertext, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ // When enabled, disables the legacy HMAC fallback upgrade path during
+ // validation with os_crypt.
+-BASE_FEATURE(kDisallowLegacyPrefMacFallback, base::FEATURE_DISABLED_BY_DEFAULT);
++BASE_OVERRIDDEN_FEATURE(kDisallowLegacyPrefMacFallback, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ }  // namespace tracked

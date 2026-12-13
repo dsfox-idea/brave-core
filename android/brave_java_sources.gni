@@ -616,6 +616,9 @@ brave_java_base_sources = [
   "//brave/android/java/org/chromium/base/BraveUrlConstants.java",
 ]
 
+# Growser-gh123
+brave_java_base_srcjar_deps = [ "//brave/android:brave_base_build_config_java" ]
+
 brave_java_base_module_sources = [
   "//brave/android/java/org/chromium/chrome/browser/autofill/BraveAutofillService.java",
   "//brave/android/java/org/chromium/chrome/browser/base/SplitCompatAutofillService.java",

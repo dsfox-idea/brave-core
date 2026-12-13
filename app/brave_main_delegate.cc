@@ -42,6 +42,10 @@
 #include "google_apis/gaia/gaia_switches.h"
 #include "services/network/public/cpp/is_potentially_trustworthy.h"
 
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "brave/browser/growser_main_profile_switch_gate.h"  // Growser-gh122
+#endif
+
 #if BUILDFLAG(IS_LINUX)
 #include "base/linux_util.h"
 #endif
@@ -256,6 +260,15 @@ void BraveMainDelegate::PreSandboxStartup() {
   }
 #endif  // BUILDFLAG(IS_MAC)
   ChromeMainDelegate::PreSandboxStartup();
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+  // Growser-gh122: the base call has just set the user data directory, and
+  // nothing has read the switches the main profile refuses yet.
+  if (!base::CommandLine::ForCurrentProcess()->HasSwitch(  // Growser-gh122
+          switches::kProcessType)) {                      // Growser-gh122
+    growser::GuardMainProfileAtStartup(                   // Growser-gh122
+        *base::CommandLine::ForCurrentProcess());         // Growser-gh122
+  }                                                       // Growser-gh122
+#endif  // Growser-gh122
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
   // Setup NativeMessagingHosts to point to the default Chrome locations
   // because that's where native apps will create them

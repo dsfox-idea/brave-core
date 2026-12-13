@@ -1,5 +1,5 @@
 diff --git a/chrome/installer/linux/common/installer.py b/chrome/installer/linux/common/installer.py
-index 24e379aba76a0f79a0944ccec79c3716b1a4783e..ccef801b7661c938ab057951f8456e54ab492d46 100644
+index 24e379aba76a0f79a0944ccec79c3716b1a4783e..32bd60babcf3e477e57ba7199c0b8f07e2b2be2c 100644
 --- a/chrome/installer/linux/common/installer.py
 +++ b/chrome/installer/linux/common/installer.py
 @@ -218,6 +218,8 @@ def gen_changelog(
@@ -36,6 +36,15 @@ index 24e379aba76a0f79a0944ccec79c3716b1a4783e..ccef801b7661c938ab057951f8456e54
  
          icon_sizes = [16, 24, 32, 48, 64, 128, 256]
          logo_resources_png = []
+@@ -899,7 +905,7 @@ class InstallerConfig:
+             if self.channel not in ["beta", "unstable", "canary"]:
+                 self.uri_scheme = "x-scheme-handler/google-chrome;"
+         else:
+-            self.uri_scheme = "x-scheme-handler/chromium;"
++            self.uri_scheme = ""  # Growser-gh128: chromium:// is Chromium's
+ 
+         # apparmor profile
+         artifacts.append(
 @@ -1413,3 +1419,4 @@ def compute_repo_package_hash_for_presubmit(
              return hashlib.sha256(f.read()).hexdigest()
      finally:
