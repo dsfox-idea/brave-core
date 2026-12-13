@@ -470,7 +470,7 @@ if (is_win || is_mac || is_linux) {
     "//components/network_session_configurator/common",
     "//sandbox/policy",
     "//services/network/public/cpp",
-    "//third_party/blink/public/common:headers",
+    "//third_party/blink/public/common",
   ]
 }
 
