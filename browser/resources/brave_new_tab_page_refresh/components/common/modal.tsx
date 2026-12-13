@@ -11,6 +11,7 @@ import { style } from './modal.style'
 
 interface Props {
   isOpen: boolean
+  label?: string
   showClose?: boolean
   onClose: () => void
   children: React.ReactNode
@@ -46,6 +47,7 @@ export function Modal(props: Props) {
   return (
     <dialog
       ref={dialogRef}
+      aria-label={props.label}
       onClose={props.onClose}
       onMouseDown={maybeCloseOnBackdropEvent}
       data-css-scope={style.scope}

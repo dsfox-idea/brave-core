@@ -11,58 +11,7 @@ import { SearchBoxProxy } from './search_box_proxy'
 import { NewTabPageProxy } from './new_tab_page_proxy'
 import { debounce } from '$web-common/debounce'
 
-import {
-  SearchActions,
-  SearchEngineInfo,
-  defaultSearchStore,
-} from './search_store'
-
-const enabledSearchEnginesStorageKey = 'search-engines'
-
-// Previous versions of the NTP used different values for the Google search
-// engine host. If these values are found in local storage or preferences, they
-// must be normalized to the proper host value.
-const deprecatedGoogleSearchHosts = ['', 'google.com']
-const googleSearchHost = 'www.google.com'
-
-function loadEnabledSearchEngines(
-  availableEngines: SearchEngineInfo[],
-  defaultSearchEngine: string,
-) {
-  const set = new Set([defaultSearchEngine])
-  const data = localStorage.getItem(enabledSearchEnginesStorageKey)
-  if (!data) {
-    return set
-  }
-  let record: any = null
-  try {
-    record = JSON.parse(data)
-  } catch {}
-  if (!record || typeof record !== 'object') {
-    return set
-  }
-  if (deprecatedGoogleSearchHosts.some((key) => record[key])) {
-    record[googleSearchHost] = true
-  }
-  set.clear()
-  for (const engine of availableEngines) {
-    if (record[engine.host]) {
-      set.add(engine.host)
-    }
-  }
-  if (set.size === 0) {
-    set.add(defaultSearchEngine)
-  }
-  return set
-}
-
-function storeEnabledSearchEngines(engines: Set<string>) {
-  let record: Record<string, boolean> = {}
-  for (const engine of engines) {
-    record[engine] = true
-  }
-  localStorage.setItem(enabledSearchEnginesStorageKey, JSON.stringify(record))
-}
+import { SearchActions, defaultSearchStore } from './search_store'
 
 export function createSearchStore() {
   const store = defaultSearchStore()
@@ -72,60 +21,55 @@ export function createSearchStore() {
     return store
   }
 
-  const defaultSearchEngine = loadTimeData.getString('ntpSearchDefaultHost')
   const searchProxy = SearchBoxProxy.getInstance()
   const newTabProxy = NewTabPageProxy.getInstance()
 
-  store.update({
-    searchFeatureEnabled: true,
-    defaultSearchEngine,
-  })
+  store.update({ searchFeatureEnabled: true })
 
-  async function updateSearchEngines() {
-    const { searchEngines } =
-      await newTabProxy.handler.getAvailableSearchEngines()
+  let nextQueryId = 0
+  let activeQueryId: number | null = null
+  let latestEngineRequest = 0
 
-    store.update({
-      searchEngines,
-      enabledSearchEngines: loadEnabledSearchEngines(
-        searchEngines,
-        defaultSearchEngine,
-      ),
-    })
+  function stopAutocomplete() {
+    activeQueryId = null
+    searchProxy.handler.stopAutocomplete(true)
+    store.update({ searchMatches: [], searchResultSequenceId: 0 })
+  }
+
+  async function updateDefaultSearchEngine() {
+    const request = ++latestEngineRequest
+    stopAutocomplete()
+    const { searchEngine } = await newTabProxy.handler.getDefaultSearchEngine()
+    if (request === latestEngineRequest) {
+      store.update({ defaultSearchEngine: searchEngine ?? null })
+    }
   }
 
   async function updatePrefs() {
-    let [
+    const [
       { showSearchBox },
       { showChatInput },
       { enabled: searchSuggestionsEnabled },
       { dismissed: searchSuggestionsPromptDismissed },
-      { engine: lastUsedSearchEngine },
     ] = await Promise.all([
       newTabProxy.handler.getShowSearchBox(),
       newTabProxy.handler.getShowChatInput(),
       newTabProxy.handler.getSearchSuggestionsEnabled(),
       newTabProxy.handler.getSearchSuggestionsPromptDismissed(),
-      newTabProxy.handler.getLastUsedSearchEngine(),
     ])
-    if (deprecatedGoogleSearchHosts.includes(lastUsedSearchEngine)) {
-      lastUsedSearchEngine = googleSearchHost
-    }
     store.update({
       showSearchBox,
       showChatInput,
       searchSuggestionsEnabled,
       searchSuggestionsPromptDismissed,
-      lastUsedSearchEngine,
     })
-  }
-
-  function findSearchEngine(engine: string) {
-    return store.getState().searchEngines.find(({ host }) => host === engine)
   }
 
   searchProxy.addListeners({
     autocompleteResultChanged(result) {
+      if (result.queryId !== activeQueryId) {
+        return
+      }
       store.update({
         searchMatches: result.matches,
         searchResultSequenceId: result.sequenceId,
@@ -135,19 +79,16 @@ export function createSearchStore() {
 
   newTabProxy.addListeners({
     onSearchStateUpdated: debounce(updatePrefs, 10),
+    onDefaultSearchEngineChanged: updateDefaultSearchEngine,
   })
 
   async function loadData() {
-    await Promise.all([updateSearchEngines(), updatePrefs()])
+    await Promise.all([updateDefaultSearchEngine(), updatePrefs()])
 
     store.update({ initialized: true })
   }
 
   loadData()
-
-  // Tracks the latest query sent for autocompletion. Used to filter out stale
-  // results.
-  let activeQueryId = 0
 
   const actions: SearchActions = {
     setShowSearchBox(showSearchBox) {
@@ -174,44 +115,18 @@ export function createSearchStore() {
       newTabProxy.handler.setSearchSuggestionsPromptDismissed(dismissed)
     },
 
-    setSearchEngineEnabled(engine, enabled) {
-      store.update(({ enabledSearchEngines }) => {
-        // Copy the set to ensure component state is updated.
-        enabledSearchEngines = new Set(enabledSearchEngines)
-        if (enabled) {
-          enabledSearchEngines.add(engine)
-        } else if (enabledSearchEngines.size > 1) {
-          enabledSearchEngines.delete(engine)
-        }
-        storeEnabledSearchEngines(enabledSearchEngines)
-        return { enabledSearchEngines }
-      })
-    },
-
-    setLastUsedSearchEngine(engine) {
-      store.update({ lastUsedSearchEngine: engine })
-      newTabProxy.handler.setLastUsedSearchEngine(engine)
-    },
-
     setActiveSearchInputKey(key) {
       const { activeSearchInputKey } = store.getState()
       if (key !== activeSearchInputKey) {
-        searchProxy.handler.stopAutocomplete(true)
-        store.update({
-          activeSearchInputKey: key,
-          searchMatches: [],
-          searchResultSequenceId: 0,
-        })
+        stopAutocomplete()
+        store.update({ activeSearchInputKey: key })
       }
     },
 
-    queryAutocomplete(query, engine) {
-      const searchEngine = findSearchEngine(engine)
-      if (searchEngine && searchEngine.keyword) {
-        query = [searchEngine.keyword, query].join(' ')
-      }
+    queryAutocomplete(query) {
+      activeQueryId = nextQueryId++
       searchProxy.handler.queryAutocomplete(
-        activeQueryId++,
+        activeQueryId,
         null,
         query,
         false,
@@ -248,17 +163,15 @@ export function createSearchStore() {
       )
     },
 
-    stopAutocomplete() {
-      searchProxy.handler.stopAutocomplete(true)
-    },
+    stopAutocomplete,
 
     async getUrlFromSearchInput(query) {
       let { url } = await newTabProxy.handler.getUrlFromSearchInput(query)
       return url ?? null
     },
 
-    openSearch(query, engine, event) {
-      newTabProxy.handler.openSearch(query, engine, event)
+    openSearch(query, event) {
+      newTabProxy.handler.openSearch(query, event)
     },
 
     openUrlFromSearch(url, event) {
@@ -273,15 +186,15 @@ export function createSearchStore() {
       newTabProxy.handler.reportSearchBoxHidden()
     },
 
-    reportSearchEngineUsage(engine) {
-      const searchEngine = findSearchEngine(engine)
+    reportSearchEngineUsage() {
+      const { defaultSearchEngine: searchEngine } = store.getState()
       if (searchEngine) {
         newTabProxy.handler.reportSearchEngineUsage(searchEngine.prepopulateId)
       }
     },
 
-    reportSearchResultUsage(engine) {
-      const searchEngine = findSearchEngine(engine)
+    reportSearchResultUsage() {
+      const { defaultSearchEngine: searchEngine } = store.getState()
       if (searchEngine) {
         newTabProxy.handler.reportSearchResultUsage(searchEngine.prepopulateId)
       }

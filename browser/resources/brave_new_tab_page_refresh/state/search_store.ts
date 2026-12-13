@@ -12,7 +12,6 @@ export const braveSearchHost = 'search.brave.com'
 export interface SearchEngineInfo {
   prepopulateId: bigint
   name: string
-  keyword: string
   host: string
   faviconUrl: string
 }
@@ -22,18 +21,19 @@ export interface SearchEngineInfo {
 // require.
 export type AutocompleteMatch = Pick<
   mojom.AutocompleteMatch,
-  'allowedToBeDefaultMatch' | 'iconUrl' | 'suggestTemplate' | 'destinationUrl'
+  | 'allowedToBeDefaultMatch'
+  | 'iconUrl'
+  | 'suggestTemplate'
+  | 'destinationUrl'
+  | 'type'
 >
 
 export interface SearchState {
   initialized: boolean
-  defaultSearchEngine: string
+  defaultSearchEngine: SearchEngineInfo | null
   searchFeatureEnabled: boolean
   showSearchBox: boolean
   showChatInput: boolean
-  searchEngines: SearchEngineInfo[]
-  enabledSearchEngines: Set<string>
-  lastUsedSearchEngine: string
   searchSuggestionsEnabled: boolean
   searchSuggestionsPromptDismissed: boolean
   activeSearchInputKey: string
@@ -48,13 +48,10 @@ export type SearchStore = StateStore<SearchState>
 export function defaultSearchStore(): SearchStore {
   return createStateStore<SearchState>({
     initialized: false,
-    defaultSearchEngine: braveSearchHost,
+    defaultSearchEngine: null,
     searchFeatureEnabled: false,
     showSearchBox: false,
     showChatInput: false,
-    searchEngines: [],
-    enabledSearchEngines: new Set(),
-    lastUsedSearchEngine: '',
     searchSuggestionsEnabled: true,
     searchSuggestionsPromptDismissed: false,
     activeSearchInputKey: '',
@@ -67,21 +64,19 @@ export function defaultSearchStore(): SearchStore {
       setShowChatInput(showChatInput) {},
       setSearchSuggestionsEnabled(enabled) {},
       setSearchSuggestionsPromptDismissed(dismissed) {},
-      setSearchEngineEnabled(engine, enabled) {},
-      setLastUsedSearchEngine(engine) {},
       setActiveSearchInputKey(key) {},
-      queryAutocomplete(query, engine) {},
+      queryAutocomplete(query) {},
       openAutocompleteMatch(index, event) {},
       stopAutocomplete() {},
       async getUrlFromSearchInput() {
         return null
       },
-      openSearch(query, engine, event) {},
+      openSearch(query, event) {},
       openUrlFromSearch(url, event) {},
       setDefaultSearchEngineAsBraveSearch() {},
       reportSearchBoxHidden() {},
-      reportSearchEngineUsage(engine) {},
-      reportSearchResultUsage(engine) {},
+      reportSearchEngineUsage() {},
+      reportSearchResultUsage() {},
     },
   })
 }
@@ -100,17 +95,15 @@ export interface SearchActions {
   setShowChatInput: (showChatInput: boolean) => void
   setSearchSuggestionsEnabled: (enabled: boolean) => void
   setSearchSuggestionsPromptDismissed: (dismissed: boolean) => void
-  setLastUsedSearchEngine: (engine: string) => void
-  setSearchEngineEnabled: (engine: string, enabled: boolean) => void
   setActiveSearchInputKey: (key: string) => void
-  queryAutocomplete: (query: string, engine: string) => void
+  queryAutocomplete: (query: string) => void
   openAutocompleteMatch: (index: number, event: ClickEvent) => void
   stopAutocomplete: () => void
   getUrlFromSearchInput: (query: string) => Promise<string | null>
-  openSearch: (query: string, engine: string, event: ClickEvent) => void
+  openSearch: (query: string, event: ClickEvent) => void
   openUrlFromSearch: (url: string, event: ClickEvent) => void
   setDefaultSearchEngineAsBraveSearch: () => void
   reportSearchBoxHidden: () => void
-  reportSearchEngineUsage: (engine: string) => void
-  reportSearchResultUsage: (engine: string) => void
+  reportSearchEngineUsage: () => void
+  reportSearchResultUsage: () => void
 }

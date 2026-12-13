@@ -46,7 +46,6 @@ struct NewTabTakeoverBackground {
 struct SearchEngineInfo {
   int64 prepopulate_id;
   string name;
-  string keyword;
   string host;
   string favicon_url;
 };
@@ -90,6 +89,7 @@ struct ShieldsStats {
 interface NewTabPage {
   OnBackgroundsUpdated();
   OnSearchStateUpdated();
+  OnDefaultSearchEngineChanged();
   OnTopSitesUpdated();
   OnSponsoredSitesUpdated();
   OnClockStateUpdated();
@@ -173,15 +173,11 @@ interface NewTabPageHandler {
   GetSearchSuggestionsPromptDismissed() => (bool dismissed);
   SetSearchSuggestionsPromptDismissed(bool dismissed) => ();
 
-  // Gets or sets the last used search engine.
-  GetLastUsedSearchEngine() => (string engine);
-  SetLastUsedSearchEngine(string engine) => ();
+  // Returns the browser's current default search engine.
+  GetDefaultSearchEngine() => (SearchEngineInfo? search_engine);
 
-  // Returns the list of available search engines for use on the NTP search box.
-  GetAvailableSearchEngines() => (array<SearchEngineInfo> search_engines);
-
-  // Opens search for the specified query and engine.
-  OpenSearch(string query, string engine, EventDetails details) => ();
+  // Opens a URL typed into the search box or searches with the browser default.
+  OpenSearch(string query, EventDetails details) => ();
 
   // Opens a URL from the search box.
   OpenURLFromSearch(string url, EventDetails details) => ();

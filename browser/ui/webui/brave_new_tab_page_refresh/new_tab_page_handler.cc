@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "base/check.h"
+#include "base/containers/span.h"
 #include "base/command_line.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
@@ -54,11 +55,14 @@
 #include "components/search_engines/template_url_service.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/browser_context.h"
+#include "content/public/browser/page_navigator.h"
 #include "content/public/browser/storage_partition.h"
 #include "content/public/browser/web_contents.h"
 #include "net/http/http_response_headers.h"
+#include "net/http/http_request_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/resource_request.h"
+#include "services/network/public/cpp/resource_request_body.h"
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/mojom/fetch_api.mojom.h"
@@ -129,7 +133,6 @@ NewTabPageHandler::NewTabPageHandler(
       scheme_classifier_(std::move(scheme_classifier)),
       web_contents_(web_contents),
       pref_service_(pref_service),
-      template_url_service_(template_url_service),
       new_tab_metrics_(new_tab_metrics),
       was_restored_(was_restored) {
   CHECK(custom_image_chooser_);
@@ -138,6 +141,7 @@ NewTabPageHandler::NewTabPageHandler(
   CHECK(top_sites_facade_);
   CHECK(vpn_facade_);
   CHECK(scheme_classifier_);
+  template_url_service_observation_.Observe(&template_url_service);
 
   if (page_metrics) {
     brave_search_metrics_ = &page_metrics->brave_search_metrics();
@@ -331,144 +335,138 @@ void NewTabPageHandler::SetSearchSuggestionsPromptDismissed(
   std::move(callback).Run();
 }
 
-void NewTabPageHandler::GetLastUsedSearchEngine(
-    GetLastUsedSearchEngineCallback callback) {
-  std::move(callback).Run(pref_service_->GetString(
-      brave_search_conversion::prefs::kLastUsedNTPSearchEngine));
-}
-
-void NewTabPageHandler::SetLastUsedSearchEngine(
-    const std::string& engine_host,
-    SetLastUsedSearchEngineCallback callback) {
-  pref_service_->SetString(
-      brave_search_conversion::prefs::kLastUsedNTPSearchEngine, engine_host);
-  std::move(callback).Run();
-}
-
-std::vector<mojom::SearchEngineInfoPtr>
-NewTabPageHandler::BuildSearchEnginesList() {
-  std::vector<mojom::SearchEngineInfoPtr> search_engines;
-  for (auto template_url : template_url_service_->GetTemplateURLs()) {
-    if (template_url->GetBuiltinEngineType() !=
-        BuiltinEngineType::KEYWORD_MODE_PREPOPULATED_ENGINE) {
-      continue;
-    }
-    const GURL url(template_url->GenerateSearchURL(
-        template_url_service_->search_terms_data()));
-    if (!url.is_valid() || !url.has_host()) {
-      continue;
-    }
-    auto search_engine = mojom::SearchEngineInfo::New();
-    search_engine->prepopulate_id = template_url->prepopulate_id();
-    search_engine->host = url.host();
-    search_engine->name = base::UTF16ToUTF8(template_url->short_name());
-    search_engine->keyword = base::UTF16ToUTF8(template_url->keyword());
-    search_engine->favicon_url = template_url->favicon_url().spec();
-    search_engines.push_back(std::move(search_engine));
+mojom::SearchEngineInfoPtr NewTabPageHandler::BuildDefaultSearchEngineInfo() {
+  auto* service = template_url_service_observation_.GetSource();
+  const auto* engine = service ? service->GetDefaultSearchProvider() : nullptr;
+  if (!engine) {
+    return nullptr;
   }
-  return search_engines;
+  auto info = mojom::SearchEngineInfo::New();
+  info->prepopulate_id = engine->prepopulate_id();
+  info->host = engine->GenerateSearchURL(service->search_terms_data()).host();
+  info->name = base::UTF16ToUTF8(engine->short_name());
+  info->favicon_url = engine->favicon_url().spec();
+  return info;
 }
 
-void NewTabPageHandler::GetAvailableSearchEngines(
-    GetAvailableSearchEnginesCallback callback) {
-  // growser: on a fresh profile the first NTP can ask while the service is
-  // still loading, and iterating a not-yet-loaded service answered an empty
-  // list - the page showed no default engine and a generic placeholder
-  // until the next tab. Wait for the load and answer from the real list.
-  if (!template_url_service_->loaded()) {
-    template_url_service_->Load();
-    if (pending_search_engines_callbacks_.empty()) {
-      // TemplateURLService does NOT notify TemplateURLServiceObserver of the
-      // initial load (ChangeToLoadedState only fires on_loaded_callbacks_);
-      // this is the API that fires.
-      on_template_urls_loaded_ =
-          template_url_service_->RegisterOnLoadedCallback(base::BindOnce(
-              &NewTabPageHandler::OnTemplateURLServiceLoaded,
-              weak_factory_.GetWeakPtr()));
-    }
-    pending_search_engines_callbacks_.push_back(std::move(callback));
+void NewTabPageHandler::GetDefaultSearchEngine(
+    GetDefaultSearchEngineCallback callback) {
+  auto* service = template_url_service_observation_.GetSource();
+  if (!service || service->loaded()) {
+    std::move(callback).Run(BuildDefaultSearchEngineInfo());
     return;
   }
-  std::move(callback).Run(BuildSearchEnginesList());
+  pending_search_engines_callbacks_.push_back(std::move(callback));
+  if (pending_search_engines_callbacks_.size() == 1) {
+    on_template_urls_loaded_ = service->RegisterOnLoadedCallback(
+        base::BindOnce(&NewTabPageHandler::ReplyToPendingSearchEngineRequests,
+                       weak_factory_.GetWeakPtr()));
+    service->Load();
+  }
 }
 
-void NewTabPageHandler::OnTemplateURLServiceLoaded() {
-  auto callbacks = std::move(pending_search_engines_callbacks_);
-  pending_search_engines_callbacks_.clear();
-  auto engines = BuildSearchEnginesList();
+void NewTabPageHandler::ReplyToPendingSearchEngineRequests() {
+  auto callbacks = std::exchange(pending_search_engines_callbacks_, {});
+  auto engine = BuildDefaultSearchEngineInfo();
   for (auto& callback : callbacks) {
-    // The list is shared; the renderer consumes it for the picker.
-    std::vector<mojom::SearchEngineInfoPtr> engines_copy;
-    engines_copy.reserve(engines.size());
-    for (const auto& engine : engines) {
-      engines_copy.push_back(engine.Clone());
-    }
-    std::move(callback).Run(std::move(engines_copy));
+    std::move(callback).Run(engine.Clone());
   }
+}
+
+void NewTabPageHandler::OnTemplateURLServiceChanged() {
+  if (page_.is_bound()) {
+    page_->OnDefaultSearchEngineChanged();
+  }
+}
+
+void NewTabPageHandler::OnTemplateURLServiceShuttingDown() {
+  on_template_urls_loaded_ = {};
+  template_url_service_observation_.Reset();
+  ReplyToPendingSearchEngineRequests();
 }
 
 void NewTabPageHandler::OpenSearch(const std::string& query,
-                                   const std::string& engine,
                                    mojom::EventDetailsPtr details,
                                    OpenSearchCallback callback) {
-  // GetTemplateURLForHost can resolve the Brave Search host to a starter pack
-  // engine (@ask) because starter packs outrank other engines on host
-  // collisions, so look up the Brave engine by its unique keyword instead.
-  const bool is_brave = engine == kBraveSearchHost;
-  TemplateURL* template_url =
-      is_brave ? template_url_service_->GetTemplateURLForKeyword(
-                     TemplateURLPrepopulateData::brave_search.keyword)
-               : template_url_service_->GetTemplateURLForHost(engine);
-  if (!template_url) {
+  const auto disposition =
+      ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
+                               details->meta_key, details->shift_key);
+  if (const GURL url = GetNavigableURL(query); url.is_valid()) {
+    OpenURL(content::OpenURLParams::CreateBrowserInitiated(
+        url, disposition, ui::PAGE_TRANSITION_LINK));
     std::move(callback).Run();
     return;
   }
 
-  GURL search_url = template_url->GenerateSearchURL(
-      template_url_service_->search_terms_data(), base::UTF8ToUTF16(query));
+  auto* service = template_url_service_observation_.GetSource();
+  const auto* engine = service ? service->GetDefaultSearchProvider() : nullptr;
+  if (!engine) {
+    std::move(callback).Run();
+    return;
+  }
 
-  if (is_brave) {
+  TemplateURLRef::PostContent post_content;
+  GURL search_url(engine->url_ref().ReplaceSearchTerms(
+      TemplateURLRef::SearchTermsArgs(base::UTF8ToUTF16(query)),
+      service->search_terms_data(), &post_content));
+  if (engine->prepopulate_id() ==
+      TemplateURLPrepopulateData::PREPOPULATED_ENGINE_ID_BRAVE) {
     auto* local_state = g_browser_process->local_state();
     search_url = brave_search::OverrideWithNewTabSource(
         search_url, local_state, brave_stats::IsFirstRun(local_state));
   }
-
-  OpenGURL(search_url,
-           ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
-                                    details->meta_key, details->shift_key));
-
+  auto params = content::OpenURLParams::CreateBrowserInitiated(
+      search_url, disposition, ui::PAGE_TRANSITION_GENERATED);
+  if (!post_content.second.empty()) {
+    params.post_data = network::ResourceRequestBody::CreateFromCopyOfBytes(
+        base::as_byte_span(post_content.second));
+    params.extra_headers = base::StrCat(
+        {net::HttpRequestHeaders::kContentType, ": ", post_content.first, "\r\n"});
+  }
+  OpenURL(params);
   std::move(callback).Run();
 }
 
 void NewTabPageHandler::OpenURLFromSearch(const std::string& url,
                                           mojom::EventDetailsPtr details,
                                           OpenURLFromSearchCallback callback) {
-  OpenGURL(GURL(url),
-           ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
-                                    details->meta_key, details->shift_key));
+  OpenURL(content::OpenURLParams::CreateBrowserInitiated(
+      GURL(url),
+      ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
+                               details->meta_key, details->shift_key),
+      ui::PAGE_TRANSITION_LINK));
   std::move(callback).Run();
 }
 
 void NewTabPageHandler::GetUrlFromSearchInput(
     const std::string& input,
     GetUrlFromSearchInputCallback callback) {
+  const auto url = GetNavigableURL(input);
+  if (url.is_valid()) {
+    std::move(callback).Run(url.spec());
+  } else {
+    std::move(callback).Run(std::nullopt);
+  }
+}
+
+GURL NewTabPageHandler::GetNavigableURL(const std::string& input) const {
   AutocompleteInput autocomplete_input(
       base::UTF8ToUTF16(input), metrics::OmniboxEventProto::NTP_REALBOX,
       *scheme_classifier_,
       /*should_use_https_as_default_scheme=*/true);
-  if (autocomplete_input.type() != metrics::OmniboxInputType::URL ||
-      !autocomplete_input.canonicalized_url().is_valid()) {
-    std::move(callback).Run(std::nullopt);
-    return;
-  }
-  std::move(callback).Run(autocomplete_input.canonicalized_url().spec());
+  const GURL& url = autocomplete_input.canonicalized_url();
+  return autocomplete_input.type() == metrics::OmniboxInputType::URL &&
+                 url.SchemeIsHTTPOrHTTPS()
+             ? url
+             : GURL();
 }
 
 void NewTabPageHandler::SetDefaultSearchEngineAsBraveSearch(
     SetDefaultSearchEngineAsBraveSearchCallback callback) {
-  if (auto* template_url =
-          template_url_service_->GetTemplateURLForHost(kBraveSearchHost)) {
-    template_url_service_->SetUserSelectedDefaultSearchProvider(template_url);
+  if (auto* service = template_url_service_observation_.GetSource()) {
+    if (auto* engine = service->GetTemplateURLForHost(kBraveSearchHost)) {
+      service->SetUserSelectedDefaultSearchProvider(engine);
+    }
   }
   std::move(callback).Run();
 }
@@ -909,11 +907,13 @@ void NewTabPageHandler::OnSponsoredSitesUpdate() {
   }
 }
 
-void NewTabPageHandler::OpenGURL(const GURL& gurl,
-                                 ui::mojom::WindowOpenDisposition disposition) {
+void NewTabPageHandler::OpenURL(const content::OpenURLParams& params) {
+  if (!params.url.is_valid()) {
+    return;
+  }
   if (auto* tab = tabs::TabInterface::MaybeGetFromContents(
           base::to_address(web_contents_))) {
-    tab->GetBrowserWindowInterface()->OpenGURL(gurl, disposition);
+    tab->GetBrowserWindowInterface()->OpenURL(params, {});
   }
 }
 
