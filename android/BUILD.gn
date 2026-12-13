@@ -24,6 +24,15 @@ if (enable_brave_wallet) {
   }
 }
 
+# Growser-gh123: the same kind of facts for Brave code in base_java.
+java_cpp_template("brave_base_build_config_java") {
+  sources =
+      [ "//brave/build/android/java/templates/BraveBaseBuildConfig.template" ]
+  if (is_official_build) {
+    defines = [ "_OFFICIAL_BUILD" ]
+  }
+}
+
 java_cpp_template("brave_config_java") {
   sources = [ "//brave/build/android/java/templates/BraveConfig.template" ]
   defines = [

@@ -31,6 +31,12 @@ public abstract class BraveCommandLineInitUtil {
             "/data/local/tmp/brave-test-variations-server-url";
     private static final String TEST_DAY_ZERO_EXPT_FILE =
             "/data/local/tmp/brave-test-day-zero-expt";
+    // Growser-gh123
+    private static final String SWITCH_ACCEPT_EMPTY_SEED_SIGNATURE =
+            "accept-empty-variations-seed-signature";
+
+    // Growser-gh123: release builds ignore the test hooks below.
+    @VisibleForTesting static boolean sOfficialBuild = BraveBaseBuildConfig.OFFICIAL_BUILD;
 
     public static void initCommandLine(
             String fileName, @Nullable Supplier<Boolean> shouldUseDebugFlags) {
@@ -54,7 +60,7 @@ public abstract class BraveCommandLineInitUtil {
         // For testing we need custom variations server url prior to the first time run, so we try
         // to read it from the file.
         File variationsServerFile = new File(TEST_VARIATIONS_SERVER_URL_FILE);
-        if (variationsServerFile.exists()) {
+        if (!sOfficialBuild && variationsServerFile.exists()) { // Growser-gh123
             try (BufferedReader reader = new BufferedReader(new FileReader(variationsServerFile))) {
                 String testVariationsServerUrl = reader.readLine();
                 if (testVariationsServerUrl != null && !testVariationsServerUrl.isEmpty()) {
@@ -70,7 +76,7 @@ public abstract class BraveCommandLineInitUtil {
         }
 
         File dayZeroExptFile = new File(TEST_DAY_ZERO_EXPT_FILE);
-        if (dayZeroExptFile.exists()) {
+        if (!sOfficialBuild && dayZeroExptFile.exists()) { // Growser-gh123
             try (BufferedReader reader = new BufferedReader(new FileReader(dayZeroExptFile))) {
                 String testDayZeroExpt = reader.readLine();
                 if (testDayZeroExpt != null && !testDayZeroExpt.isEmpty()) {
@@ -99,8 +105,12 @@ public abstract class BraveCommandLineInitUtil {
         // If --variations-pr= is set, the PR test seed has no signature, so we must
         // add accept-empty-variations-seed-signature here — before any native code
         // touches the seed — otherwise signature verification wipes the stored seed.
-        if (CommandLine.getInstance().hasSwitch("variations-pr")) {
-            CommandLine.getInstance().appendSwitch("accept-empty-variations-seed-signature");
+        // Growser-gh123: a release build takes no unsigned seed, whoever asked
+        // for one - Chromium honors the switch in any build.
+        if (sOfficialBuild) {
+            CommandLine.getInstance().removeSwitch(SWITCH_ACCEPT_EMPTY_SEED_SIGNATURE);
+        } else if (CommandLine.getInstance().hasSwitch("variations-pr")) {
+            CommandLine.getInstance().appendSwitch(SWITCH_ACCEPT_EMPTY_SEED_SIGNATURE);
         }
     }
 }

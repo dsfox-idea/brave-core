@@ -10,6 +10,14 @@ substitutions:
       list_name: sources
       literal: brave_java_base_sources
 
+  - description: >-
+      Growser-gh123: generated build facts (the official-build flag) for
+      Brave code in base_java.
+    add_literal_to_list:
+      target: base_java
+      list_name: srcjar_deps
+      literal: brave_java_base_srcjar_deps
+
   - description: Add the Brave shared preferences java sources.
     add_literal_to_list:
       target: base_shared_preferences_java
