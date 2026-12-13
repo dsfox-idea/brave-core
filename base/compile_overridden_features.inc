@@ -74,6 +74,7 @@ X("DevToolsConsoleInsights")
 X("DevToolsNewPermissionDialog")
 X("DevToolsUseGcaApi")
 X("DigitalGoodsApi")
+X("DisallowLegacyPrefMacFallback")  // Growser-gh125
 X("DynamicPatching")
 X("EmailVerificationProtocol")
 X("EnableCompose")
