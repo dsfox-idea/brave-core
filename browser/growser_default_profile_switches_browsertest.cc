@@ -62,7 +62,7 @@ class GrowserDefaultProfileSwitchesTest
 
   bool HasTestExtension() {
     const auto& extensions =
-        extensions::ExtensionRegistry::Get(browser()->profile())
+        extensions::ExtensionRegistry::Get(browser()->GetProfile())
             ->enabled_extensions();
     for (const auto& extension : extensions) {
       if (extension->name() == kTestExtensionName) {
