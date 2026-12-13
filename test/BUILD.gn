@@ -586,6 +586,14 @@ test("brave_unit_tests") {
       ]
     }
 
+    # Growser-456: policy testing is off while external policy is compiled out.
+    sources += [ "//brave/chromium_src/components/policy/core/common/growser_policy_testing_unittest.cc" ]
+    deps += [
+      "//brave/components/growser_policy/buildflags",
+      "//components/policy/core/common",
+      "//components/version_info:channel",
+    ]
+
     # Growser-412: every crash upload tells GlitchTip its version and process.
     if (is_win || is_mac || is_linux) {
       sources += [ "//brave/chromium_src/third_party/crashpad/crashpad/handler/minidump_to_upload_parameters_unittest.cc" ]
@@ -857,7 +865,7 @@ if (!is_android) {
         "//chrome/install_static:install_static_util",
         "//chrome/install_static/test:test_support",
         "//chrome/installer/mini_installer:lib",
-        "//components/version_info",
+        "//components/version_info:channel",
         "//components/version_info:channel",
       ]
       public_deps = [
