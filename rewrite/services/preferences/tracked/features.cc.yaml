@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  # Growser-gh125: a tracked preference (extensions, homepage, startup pages,
+  # default search) is accepted on its OS-encrypted hash only (Keychain on
+  # macOS, DPAPI on Windows). The legacy MAC is keyed by an empty seed in a
+  # Chromium-branded build, so any program running as the user can compute it.
+  # Checked before shipping: existing macOS profiles already carry an encrypted
+  # hash beside every legacy MAC, so nothing is reset on upgrade. Linux has no
+  # encryptor at load time upstream and keeps the legacy path either way.
+  - description: 'Ship kDisallowLegacyPrefMacFallback enabled.'
+    set_feature_flag_default_state:
+      feature_name: kDisallowLegacyPrefMacFallback
+      value: base::FEATURE_ENABLED_BY_DEFAULT

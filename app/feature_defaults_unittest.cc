@@ -75,6 +75,7 @@
 #include "net/base/features.h"
 #include "pdf/buildflags.h"
 #include "services/network/public/cpp/features.h"
+#include "services/preferences/tracked/features.h"  // Growser-gh125
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/features.h"
 #include "ui/accessibility/accessibility_features.h"
@@ -365,6 +366,7 @@ TEST(FeatureDefaultsTest, EnabledFeatures) {
       &sharing_hub::kDesktopScreenshots,
 #endif
       &network::features::kLocalNetworkAccessChecksWebSockets,
+      &tracked::kDisallowLegacyPrefMacFallback,  // Growser-gh125
   };
 
   for (const auto* feature : enabled_features) {
