@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Local test policies saved in Local State for the next start need the
+      local test provider, and a build without external policy providers
+      (Growser-358) never creates one; neither does Chromium on its stable
+      channel. Without it the saved policies crashed every start, because the
+      pref is cleared only after they are applied. Drop them instead
+      (brave-core#129).
+    regex:
+      re_pattern: '(                                       : local_test_provider_\.get\(\);\n)'
+      replace: |-
+        \1  // Growser-gh129: no provider to apply them to; drop them.
+          if (!test_provider) {
+            local_state->ClearPref(policy_prefs::kLocalTestPoliciesForNextStartup);
+            return;
+          }\n
