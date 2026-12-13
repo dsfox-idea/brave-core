@@ -9,8 +9,8 @@
 #include <utility>
 
 #include "base/check.h"
-#include "base/containers/span.h"
 #include "base/command_line.h"
+#include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/functional/callback_helpers.h"
@@ -58,8 +58,8 @@
 #include "content/public/browser/page_navigator.h"
 #include "content/public/browser/storage_partition.h"
 #include "content/public/browser/web_contents.h"
-#include "net/http/http_response_headers.h"
 #include "net/http/http_request_headers.h"
+#include "net/http/http_response_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/resource_request_body.h"
@@ -142,6 +142,7 @@ NewTabPageHandler::NewTabPageHandler(
   CHECK(vpn_facade_);
   CHECK(scheme_classifier_);
   template_url_service_observation_.Observe(&template_url_service);
+  default_search_engine_snapshot_ = GetDefaultSearchEngineSnapshot();
 
   if (page_metrics) {
     brave_search_metrics_ = &page_metrics->brave_search_metrics();
@@ -335,25 +336,29 @@ void NewTabPageHandler::SetSearchSuggestionsPromptDismissed(
   std::move(callback).Run();
 }
 
-mojom::SearchEngineInfoPtr NewTabPageHandler::BuildDefaultSearchEngineInfo() {
+std::optional<NewTabPageHandler::DefaultSearchEngineSnapshot>
+NewTabPageHandler::GetDefaultSearchEngineSnapshot() const {
   auto* service = template_url_service_observation_.GetSource();
   const auto* engine = service ? service->GetDefaultSearchProvider() : nullptr;
   if (!engine) {
-    return nullptr;
+    return std::nullopt;
   }
   auto info = mojom::SearchEngineInfo::New();
   info->prepopulate_id = engine->prepopulate_id();
   info->host = engine->GenerateSearchURL(service->search_terms_data()).host();
   info->name = base::UTF16ToUTF8(engine->short_name());
   info->favicon_url = engine->favicon_url().spec();
-  return info;
+  return DefaultSearchEngineSnapshot{engine->sync_guid(), engine->url(),
+                                     engine->search_url_post_params(),
+                                     std::move(info)};
 }
 
 void NewTabPageHandler::GetDefaultSearchEngine(
     GetDefaultSearchEngineCallback callback) {
   auto* service = template_url_service_observation_.GetSource();
   if (!service || service->loaded()) {
-    std::move(callback).Run(BuildDefaultSearchEngineInfo());
+    auto snapshot = GetDefaultSearchEngineSnapshot();
+    std::move(callback).Run(snapshot ? std::move(snapshot->info) : nullptr);
     return;
   }
   pending_search_engines_callbacks_.push_back(std::move(callback));
@@ -367,13 +372,20 @@ void NewTabPageHandler::GetDefaultSearchEngine(
 
 void NewTabPageHandler::ReplyToPendingSearchEngineRequests() {
   auto callbacks = std::exchange(pending_search_engines_callbacks_, {});
-  auto engine = BuildDefaultSearchEngineInfo();
+  default_search_engine_snapshot_ = GetDefaultSearchEngineSnapshot();
   for (auto& callback : callbacks) {
-    std::move(callback).Run(engine.Clone());
+    std::move(callback).Run(default_search_engine_snapshot_
+                                ? default_search_engine_snapshot_->info.Clone()
+                                : nullptr);
   }
 }
 
 void NewTabPageHandler::OnTemplateURLServiceChanged() {
+  auto snapshot = GetDefaultSearchEngineSnapshot();
+  if (snapshot == default_search_engine_snapshot_) {
+    return;
+  }
+  default_search_engine_snapshot_ = std::move(snapshot);
   if (page_.is_bound()) {
     page_->OnDefaultSearchEngineChanged();
   }
@@ -391,13 +403,6 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
   const auto disposition =
       ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
                                details->meta_key, details->shift_key);
-  if (const GURL url = GetNavigableURL(query); url.is_valid()) {
-    OpenURL(content::OpenURLParams::CreateBrowserInitiated(
-        url, disposition, ui::PAGE_TRANSITION_LINK));
-    std::move(callback).Run();
-    return;
-  }
-
   auto* service = template_url_service_observation_.GetSource();
   const auto* engine = service ? service->GetDefaultSearchProvider() : nullptr;
   if (!engine) {
@@ -430,11 +435,14 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
 void NewTabPageHandler::OpenURLFromSearch(const std::string& url,
                                           mojom::EventDetailsPtr details,
                                           OpenURLFromSearchCallback callback) {
-  OpenURL(content::OpenURLParams::CreateBrowserInitiated(
-      GURL(url),
-      ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
-                               details->meta_key, details->shift_key),
-      ui::PAGE_TRANSITION_LINK));
+  const GURL destination(url);
+  if (destination.SchemeIsHTTPOrHTTPS()) {
+    OpenURL(content::OpenURLParams::CreateBrowserInitiated(
+        destination,
+        ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
+                                 details->meta_key, details->shift_key),
+        ui::PAGE_TRANSITION_LINK));
+  }
   std::move(callback).Run();
 }
 

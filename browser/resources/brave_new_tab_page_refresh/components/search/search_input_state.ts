@@ -21,6 +21,7 @@ export function useSearchInputState(inputKey: string) {
 
   const showSearchBox = useSearchState((s) => s.showSearchBox)
   const searchEngine = useSearchState((s) => s.defaultSearchEngine)
+  const isActiveInput = useSearchState((s) => s.activeSearchInputKey === inputKey)
   const prepopulateId = searchEngine?.prepopulateId
   const searchMatches = useSearchMatches(inputKey)
   const searchSuggestionsEnabled = useSearchState(
@@ -74,12 +75,15 @@ export function useSearchInputState(inputKey: string) {
   // Begin or cancel autocomplete queries when the query value or selected
   // search engine changes.
   React.useEffect(() => {
+    if (!isActiveInput) {
+      return
+    }
     if (query && searchEngine) {
       actions.queryAutocomplete(query)
     } else {
       actions.stopAutocomplete()
     }
-  }, [actions, query, searchEngine, searchSuggestionsEnabled])
+  }, [actions, isActiveInput, query, searchEngine, searchSuggestionsEnabled])
 
   // When the input query changes, determine whether it is a URL that the user
   // can navigate directly to.
@@ -100,8 +104,18 @@ export function useSearchInputState(inputKey: string) {
     }
   }, [actions, query])
 
-  function openSearch(event: ClickEvent) {
-    if (query) {
+  async function submitInput(event: ClickEvent) {
+    if (!query.trim()) {
+      return
+    }
+
+    // Enter can arrive before the URL suggestion has been resolved.
+    const url = searchInputUrl?.query === query
+      ? searchInputUrl.url
+      : await actions.getUrlFromSearchInput(query)
+    if (url) {
+      actions.openUrlFromSearch(url, event)
+    } else {
       actions.openSearch(query, event)
     }
   }
@@ -130,7 +144,7 @@ export function useSearchInputState(inputKey: string) {
       case 'match': {
         actions.reportSearchResultUsage()
         if (option.match.type === 'search-what-you-typed') {
-          openSearch(event)
+          actions.openSearch(query, event)
         } else {
           actions.openAutocompleteMatch(option.matchIndex, event)
         }
@@ -157,7 +171,7 @@ export function useSearchInputState(inputKey: string) {
       if (option) {
         openResultOption(option, clickEvent)
       } else {
-        openSearch(clickEvent)
+        void submitInput(clickEvent)
       }
       event.preventDefault()
     } else if (event.key === 'Escape') {
@@ -176,7 +190,7 @@ export function useSearchInputState(inputKey: string) {
     setQuery,
     setActiveInput,
     handleActionKeyDown,
-    openSearch,
+    openSearch: submitInput,
     resultOptions,
     selectedResultOption,
     openResultOption,

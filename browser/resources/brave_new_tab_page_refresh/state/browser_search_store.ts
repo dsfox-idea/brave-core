@@ -38,6 +38,7 @@ export function createSearchStore() {
 
   async function updateDefaultSearchEngine() {
     const request = ++latestEngineRequest
+    store.update({ defaultSearchEngine: null })
     stopAutocomplete()
     const { searchEngine } = await newTabProxy.handler.getDefaultSearchEngine()
     if (request === latestEngineRequest) {
