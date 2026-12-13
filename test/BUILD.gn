@@ -1386,6 +1386,9 @@ test("brave_browser_tests") {
     # command-line extensions.
     sources += [
       "//brave/browser/growser_default_profile_switches_browsertest.cc",
+
+      # Growser-gh129: saved local test policies must not crash the start.
+      "//brave/browser/policy/growser_local_test_policies_browsertest.cc",
     ]
     deps += [
       "//brave/browser/workspaces",
