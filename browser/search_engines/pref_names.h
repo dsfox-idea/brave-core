@@ -10,5 +10,11 @@
 inline constexpr char kEnableSearchSuggestionsByDefault[] =
     "brave.enable_search_suggestions_by_default";
 
+namespace prefs {
+
+inline constexpr char kGrowserDefaultSiteSearchShortcutsSeeded[] =
+    "growser.default_site_search_shortcuts_seeded";
+
+}  // namespace prefs
 
 #endif  // BRAVE_BROWSER_SEARCH_ENGINES_PREF_NAMES_H_

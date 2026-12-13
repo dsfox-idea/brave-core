@@ -1,0 +1,13 @@
+diff --git a/components/search_engines/template_url_service.h b/components/search_engines/template_url_service.h
+index 308b85d4f097b60d3878185946d616dce43cbae1..3fd1b7f435e0bd97fe9b5b13b0f235a2d7b14f3d 100644
+--- a/components/search_engines/template_url_service.h
++++ b/components/search_engines/template_url_service.h
+@@ -656,6 +656,8 @@ class TemplateURLService final : public WebDataServiceConsumer,
+   }
+ #endif
+ 
++  bool CanPersistKeywords() const { return loaded_ && web_data_service_; }
++
+  private:
+   FRIEND_TEST_ALL_PREFIXES(TemplateURLServiceTest, TestManagedDefaultSearch);
+   FRIEND_TEST_ALL_PREFIXES(TemplateURLServiceTest,

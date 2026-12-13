@@ -40,6 +40,7 @@
 #include "components/regional_capabilities/regional_capabilities_switches.h"
 #include "components/search_engines/search_engines_pref_names.h"
 #include "components/search_engines/search_engines_test_util.h"
+#include "components/search_engines/template_url.h"
 #include "components/search_engines/template_url_data_util.h"
 #include "components/search_engines/template_url_prepopulate_data.h"
 #include "components/search_engines/template_url_service.h"
@@ -96,6 +97,47 @@ std::string GetBraveSearchProviderSyncGUID(Profile* profile) {
 }
 
 }  // namespace
+
+IN_PROC_BROWSER_TEST_F(SearchEngineProviderServiceTest,
+                       PRE_DefaultSiteSearchShortcutsRespectUserChanges) {
+  auto* service =
+      TemplateURLServiceFactory::GetForProfile(browser()->GetProfile());
+  ASSERT_TRUE(VerifyTemplateURLServiceLoad(service));
+
+  auto* maps = service->GetTemplateURLForKeyword(u"maps");
+  auto* claude = service->GetTemplateURLForKeyword(u"claude.ai");
+  ASSERT_TRUE(maps);
+  ASSERT_TRUE(claude);
+  EXPECT_EQ(u"Google Maps", maps->short_name());
+  EXPECT_EQ(u"Claude", claude->short_name());
+  EXPECT_TRUE(service->ShowInActivesList(maps));
+  EXPECT_TRUE(service->ShowInActivesList(claude));
+  EXPECT_NE(service->GetDefaultSearchProvider(), maps);
+  EXPECT_NE(service->GetDefaultSearchProvider(), claude);
+
+  const TemplateURLRef::SearchTermsArgs terms(u"coffee shops");
+  EXPECT_EQ(
+      "https://www.google.com/maps/search/coffee%20shops",
+      maps->url_ref().ReplaceSearchTerms(terms, service->search_terms_data()));
+  EXPECT_EQ("https://claude.ai/new?q=coffee+shops",
+            claude->url_ref().ReplaceSearchTerms(terms,
+                                                 service->search_terms_data()));
+
+  service->Remove(maps);
+  service->SetIsActiveTemplateURL(claude, /*is_active=*/false);
+}
+
+IN_PROC_BROWSER_TEST_F(SearchEngineProviderServiceTest,
+                       DefaultSiteSearchShortcutsRespectUserChanges) {
+  auto* service =
+      TemplateURLServiceFactory::GetForProfile(browser()->GetProfile());
+  ASSERT_TRUE(VerifyTemplateURLServiceLoad(service));
+
+  EXPECT_FALSE(service->GetTemplateURLForKeyword(u"maps"));
+  const auto* claude = service->GetTemplateURLForKeyword(u"claude.ai");
+  ASSERT_TRUE(claude);
+  EXPECT_FALSE(service->ShowInActivesList(claude));
+}
 
 IN_PROC_BROWSER_TEST_F(SearchEngineProviderServiceTest,
                        PRE_InvalidPrivateSearchProviderRestoreTest) {
