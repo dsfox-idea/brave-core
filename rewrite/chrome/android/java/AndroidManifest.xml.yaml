@@ -172,3 +172,12 @@ substitutions:
       replace: |-
         \1{% include "//brave/android/java/AndroidManifest.xml" %}
         \1\2
+
+  - description: |
+      Growser-gh128: googlechrome:// links belong to Google Chrome; do not
+      offer to open them (brave-core#128).
+    regex:
+      pattern: |-
+        {% if channel in ['stable', 'default'] %}<data android:scheme="googlechrome" />{% endif %}
+      replace: |-
+        {# Growser-gh128: googlechrome:// belongs to Google Chrome. #}
