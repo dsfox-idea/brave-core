@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/extensions/external_registry_loader_win.cc b/chrome/browser/extensions/external_registry_loader_win.cc
+index 7ea42cc7c8da0a3a91c0ed93e8e5c6189812a16d..72ae9e1d0d774d6b82308ed37ca3cefecd528ac7 100644
+--- a/chrome/browser/extensions/external_registry_loader_win.cc
++++ b/chrome/browser/extensions/external_registry_loader_win.cc
+@@ -35,7 +35,8 @@ using content::BrowserThread;
+ namespace {
+ 
+ // The Registry subkey that contains information about external extensions.
+-const wchar_t kRegistryExtensions[] = L"Software\\Google\\Chrome\\Extensions";
++// Growser-gh126: our own key, not Google Chrome's.
++const wchar_t kRegistryExtensions[] = L"Software\\Growser\\Extensions";
+ 
+ // Registry value of the key that defines the installation parameter.
+ const wchar_t kRegistryExtensionInstallParam[] = L"install_parameter";
