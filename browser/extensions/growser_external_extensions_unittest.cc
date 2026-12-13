@@ -11,8 +11,10 @@
 #include <windows.h>
 
 #include <string>
+#include <string_view>
 
 #include "base/memory/ref_counted.h"
+#include "base/strings/utf_string_conversions.h"
 #include "base/test/test_reg_util_win.h"
 #include "base/values.h"
 #include "base/win/registry.h"
@@ -42,13 +44,13 @@ class RegistryReader : public ExternalRegistryLoader {
   ~RegistryReader() override = default;
 };
 
-void AddExternalExtension(const std::wstring& extensions_key, const char* id) {
+void AddExternalExtension(const std::wstring& extensions_key,
+                          std::string_view id) {
   base::win::RegKey key;
-  ASSERT_EQ(
-      ERROR_SUCCESS,
-      key.Create(HKEY_CURRENT_USER,
-                 (extensions_key + L"\\" + std::wstring(id, id + 32)).c_str(),
-                 KEY_WRITE));
+  ASSERT_EQ(ERROR_SUCCESS,
+            key.Create(HKEY_CURRENT_USER,
+                       (extensions_key + L"\\" + base::ASCIIToWide(id)).c_str(),
+                       KEY_WRITE));
   ASSERT_EQ(ERROR_SUCCESS,
             key.WriteValue(L"update_url", L"https://example.com/update"));
 }
