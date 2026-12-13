@@ -12,4 +12,4 @@ substitutions:
       pattern: 'const wchar_t kRegistryExtensions[] = L"Software\\Google\\Chrome\\Extensions";'
       replace: |-
         // Growser-gh126: our own key, not Google Chrome's.
-        const wchar_t kRegistryExtensions[] = L"Software\\Growser\\Extensions";
+        const wchar_t kRegistryExtensions[] = L"Software\\\\Growser\\\\Extensions";
