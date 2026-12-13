@@ -235,7 +235,16 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
 
   void OnTemplateURLServiceChanged() override;
   void OnTemplateURLServiceShuttingDown() override;
-  mojom::SearchEngineInfoPtr BuildDefaultSearchEngineInfo();
+  struct DefaultSearchEngineSnapshot {
+    std::string guid;
+    std::string url;
+    std::string post_parameters;
+    mojom::SearchEngineInfoPtr info;
+
+    bool operator==(const DefaultSearchEngineSnapshot&) const = default;
+  };
+  std::optional<DefaultSearchEngineSnapshot> GetDefaultSearchEngineSnapshot()
+      const;
   void ReplyToPendingSearchEngineRequests();
 
   mojo::Receiver<mojom::NewTabPageHandler> receiver_;
@@ -251,6 +260,7 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
   raw_ref<PrefService> pref_service_;
   base::ScopedObservation<TemplateURLService, TemplateURLServiceObserver>
       template_url_service_observation_{this};
+  std::optional<DefaultSearchEngineSnapshot> default_search_engine_snapshot_;
   // The observer does not receive a notification for the initial load.
   std::vector<GetDefaultSearchEngineCallback>
       pending_search_engines_callbacks_;

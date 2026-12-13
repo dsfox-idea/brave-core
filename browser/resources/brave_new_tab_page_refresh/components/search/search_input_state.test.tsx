@@ -20,8 +20,13 @@ const engine = {
 async function renderSearchInput() {
   const store = defaultSearchStore()
   const queryAutocomplete = jest.fn()
+  const stopAutocomplete = jest.fn()
+  const getUrlFromSearchInput = jest.fn(
+    async (_query: string): Promise<string | null> => null,
+  )
   const openAutocompleteMatch = jest.fn()
   const openSearch = jest.fn()
+  const openUrlFromSearch = jest.fn()
   await act(async () => {
     store.update({
       activeSearchInputKey: 'search-box',
@@ -30,8 +35,11 @@ async function renderSearchInput() {
       actions: {
         ...store.getState().actions,
         queryAutocomplete,
+        stopAutocomplete,
+        getUrlFromSearchInput,
         openAutocompleteMatch,
         openSearch,
+        openUrlFromSearch,
       },
     })
   })
@@ -40,7 +48,16 @@ async function renderSearchInput() {
       <SearchContext.Provider value={store}>{children}</SearchContext.Provider>
     ),
   })
-  return { store, result, queryAutocomplete, openAutocompleteMatch, openSearch }
+  return {
+    store,
+    result,
+    queryAutocomplete,
+    stopAutocomplete,
+    getUrlFromSearchInput,
+    openAutocompleteMatch,
+    openSearch,
+    openUrlFromSearch,
+  }
 }
 
 describe('New Tab search input', () => {
@@ -64,6 +81,20 @@ describe('New Tab search input', () => {
     ])
   })
 
+  it('does not start or stop autocomplete for another active input', async () => {
+    const { store, result, queryAutocomplete, stopAutocomplete } =
+      await renderSearchInput()
+    await act(async () =>
+      store.update({ activeSearchInputKey: 'rich-media-search-box' }),
+    )
+    stopAutocomplete.mockClear()
+
+    act(() => result.current.setQuery('coffee shops'))
+    act(() => result.current.setQuery(''))
+    expect(queryAutocomplete).not.toHaveBeenCalled()
+    expect(stopAutocomplete).not.toHaveBeenCalled()
+  })
+
   it('submits a verbatim match through the current browser default', async () => {
     const { store, result, openAutocompleteMatch, openSearch } =
       await renderSearchInput()
@@ -81,6 +112,12 @@ describe('New Tab search input', () => {
         ],
       }),
     )
+    const index = result.current.selectedResultOption
+    expect(index).toBe(0)
+    expect(result.current.resultOptions[index!]).toMatchObject({
+      kind: 'match',
+      match: { type: 'search-what-you-typed' },
+    })
 
     act(() =>
       result.current.handleActionKeyDown(
@@ -95,5 +132,33 @@ describe('New Tab search input', () => {
       shiftKey: false,
     })
     expect(openAutocompleteMatch).not.toHaveBeenCalled()
+  })
+
+  it('waits for URL classification when Enter precedes the suggestion', async () => {
+    const { result, getUrlFromSearchInput, openSearch, openUrlFromSearch } =
+      await renderSearchInput()
+    let resolveUrl!: (url: string) => void
+    getUrlFromSearchInput.mockReturnValue(
+      new Promise((resolve) => {
+        resolveUrl = resolve
+      }),
+    )
+    act(() => result.current.setQuery('example.test/path'))
+    expect(result.current.selectedResultOption).toBeNull()
+
+    act(() =>
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      ),
+    )
+    expect(openSearch).not.toHaveBeenCalled()
+    expect(openUrlFromSearch).not.toHaveBeenCalled()
+
+    await act(async () => resolveUrl('https://example.test/path'))
+    expect(openUrlFromSearch).toHaveBeenCalledWith(
+      'https://example.test/path',
+      expect.objectContaining({ button: 0 }),
+    )
+    expect(openSearch).not.toHaveBeenCalled()
   })
 })
