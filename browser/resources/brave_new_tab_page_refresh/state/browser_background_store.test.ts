@@ -83,6 +83,20 @@ describe('createBackgroundStore', () => {
     expect(store.getState().newTabTakeoversEnabled).toBe(true)
   })
 
+  // Growser-459: the switch lives in Settings, so an open page learns about
+  // it only through a backgrounds update.
+  it('should turn backgrounds off on a backgrounds update', async () => {
+    expect(store.getState().backgroundsEnabled).toBe(true)
+
+    newTabPageProxy.handler.getBackgroundsEnabled.mockResolvedValue({
+      enabled: false,
+    })
+    newTabPageProxy.listeners.onBackgroundsUpdated()
+    await jest.runOnlyPendingTimersAsync()
+
+    expect(store.getState().backgroundsEnabled).toBe(false)
+  })
+
   describe('new tab takeover disclosure', () => {
     beforeEach(async () => {
       newTabPageProxy.handler.getNewTabTakeoverBackground.mockResolvedValue({

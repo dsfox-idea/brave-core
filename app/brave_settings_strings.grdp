@@ -1765,6 +1765,19 @@
   <message name="IDS_SETTINGS_GROWSER_UPDATES_CHECK_NOW" desc="Button that runs one update check while automatic updates are off">
     Check now
   </message>
+  <!-- Growser-459: Settings > Get started > New tab page, the background. -->
+  <message name="IDS_SETTINGS_GROWSER_NEW_TAB_SHOW_BACKGROUND_IMAGE" desc="Label of the toggle that shows or hides the image behind the new tab page">
+    Show background image
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_NEW_TAB_OWN_IMAGE" desc="Label of the row where the user picks an image of their own for the new tab page background">
+    Your own image
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_NEW_TAB_UPLOAD_IMAGE" desc="Button that opens a file chooser to use an image from the device as the new tab page background">
+    Upload your image
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_NEW_TAB_RESET_IMAGE" desc="Button that replaces the user's own new tab background image with the images the browser ships">
+    Use standard image
+  </message>
 
   <!-- Settings / Leo Assistant -->
   <message name="IDS_SETTINGS_LEO_ASSISTANT" desc="Title for an item in the 'Leo Assistant' section of Growser Settings">

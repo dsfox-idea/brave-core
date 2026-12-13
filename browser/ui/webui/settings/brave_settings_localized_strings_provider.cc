@@ -871,8 +871,12 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"braveNewTab", IDS_SETTINGS_NEW_TAB},
       {"braveNewTabBraveRewards", IDS_SETTINGS_NEW_TAB_BRAVE_REWARDS},
       {"braveNewTabNewTabPageShows", IDS_SETTINGS_NEW_TAB_NEW_TAB_PAGE_SHOWS},
-      {"braveNewTabShowBackgroundImage",  // Growser-392
-       IDS_BRAVE_NEW_TAB_SHOW_BACKGROUND_IMAGE},
+      {"braveNewTabShowBackgroundImage",  // Growser-392, Growser-459
+       IDS_SETTINGS_GROWSER_NEW_TAB_SHOW_BACKGROUND_IMAGE},
+      // Growser-459
+      {"growserNewTabOwnImage", IDS_SETTINGS_GROWSER_NEW_TAB_OWN_IMAGE},
+      {"growserNewTabUploadImage", IDS_SETTINGS_GROWSER_NEW_TAB_UPLOAD_IMAGE},
+      {"growserNewTabResetImage", IDS_SETTINGS_GROWSER_NEW_TAB_RESET_IMAGE},
       {"braveNewTabNewTabCustomizeWidgets",
        IDS_SETTINGS_NEW_TAB_NEW_TAB_CUSTOMIZE_WIDGETS},
   // Pin shortcut page

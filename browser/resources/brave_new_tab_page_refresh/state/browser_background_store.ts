@@ -78,6 +78,9 @@ export function createBackgroundStore() {
   newTabProxy.addListeners({
     onBackgroundsUpdated: debounce(async () => {
       await Promise.all([
+        // Growser-459: the switch lives in Settings now (the page's own panel
+        // is gone, #136), so an open page has to re-read it too.
+        updateBackgroundsEnabled(),
         updateNewTabTakeoversEnabled(),
         updateCustomBackgrounds(),
         updateSelectedBackground(),

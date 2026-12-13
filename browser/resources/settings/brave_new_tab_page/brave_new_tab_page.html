@@ -18,10 +18,31 @@
   </div>
   <!-- Growser-392: the one look setting that stays - turned off, the page is
        a flat theme colour instead of a photo. -->
-  <settings-toggle-button class="hr"
-    pref="{{prefs.brave.new_tab_page.show_background_image}}"
-    label="$i18n{braveNewTabShowBackgroundImage}">
-  </settings-toggle-button>
+  <!-- Growser-459: only while the new tab shows the dashboard; a blank page
+       or a homepage has no background to switch. -->
+  <template is="dom-if" if="[[showNewTabDashboardSettings_]]" restamp>
+    <!-- Growser-459: bound by key - this page index passes no prefs, so the
+         old {{prefs...}} binding left the switch connected to nothing. -->
+    <settings-toggle-button id="showBackgroundImage" class="hr"
+      pref-key="brave.new_tab_page.show_background_image"
+      label="$i18n{braveNewTabShowBackgroundImage}">
+    </settings-toggle-button>
+    <!-- Growser-459: the user's own image, under the toggle it depends on. -->
+    <template is="dom-if" if="[[backgroundOn_]]" restamp>
+      <div id="ownImage" class="settings-box">
+        <div class="flex cr-padded-text">$i18n{growserNewTabOwnImage}</div>
+        <template is="dom-if" if="[[ownImageSelected_]]" restamp>
+          <cr-button id="resetImage" on-click="onResetImageClick_">
+            $i18n{growserNewTabResetImage}
+          </cr-button>
+        </template>
+        <cr-button id="uploadImage" class="action-button"
+            on-click="onUploadImageClick_">
+          $i18n{growserNewTabUploadImage}
+        </cr-button>
+      </div>
+    </template>
+  </template>
   <!-- growser (#136): the "customize the new tab page" row is gone. It opened
        chrome://newTab?openSettings=1, which is the way into the page's own
        settings modal - and those are no longer reachable, by design. What the

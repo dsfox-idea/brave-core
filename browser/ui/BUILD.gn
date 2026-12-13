@@ -1470,6 +1470,12 @@ source_set("ui") {
 
   if (enable_custom_background) {
     deps += [ "//brave/components/ntp_background_images/browser" ]
+
+    # Growser-459
+    sources += [
+      "webui/settings/growser_new_tab_background_handler.cc",
+      "webui/settings/growser_new_tab_background_handler.h",
+    ]
   }
 
   if (enable_brave_vpn && !is_android) {
@@ -1736,6 +1742,7 @@ source_set("browser_tests") {
     sources = [
       "brave_browser_browsertest.cc",
       "relaunch_to_update_browsertest.cc",
+      "webui/settings/growser_new_tab_settings_browsertest.cc",  # Growser-459
       "views/frame/brave_system_menu_model_builder_browsertest.cc",
       "window_closing_confirm_browsertest.cc",
     ]
@@ -1745,7 +1752,10 @@ source_set("browser_tests") {
       ":brave_tab_prefs",
       ":ui",
       "//brave/app:command_ids",
+      "//brave/browser/new_tab",  # Growser-459
+      "//brave/browser/ntp_background",  # Growser-459
       "//brave/browser/ui/window_closing_confirm",
+      "//brave/components/ntp_background_images/common",  # Growser-459
       "//brave/components/constants",
       "//chrome/browser",
       "//chrome/browser/devtools:test_support",
@@ -1768,6 +1778,7 @@ source_set("browser_tests") {
       "//components/prefs",
       "//content/test:test_support",
       "//ui/actions",
+      "//ui/shell_dialogs:test_support",  # Growser-459
     ]
 
     if (enable_sparkle) {

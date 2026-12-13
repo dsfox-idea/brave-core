@@ -55,7 +55,10 @@ export default function addBraveRoutes(r: Partial<SettingsRoutes>) {
 
     r.BRAVE_WALLET_NETWORKS = r.BRAVE_WEB3.createChild('/wallet/networks')
   }
-  r.BRAVE_NEW_TAB = r.BASIC.createSection('/newTab', 'newTab')
+  // Growser-459: no BRAVE_NEW_TAB route. Its section had no top-level view -
+  // the block lives inside Get started - so /newTab rendered an empty page,
+  // and nothing links to it. An unknown path now lands on the settings root,
+  // which shows that block.
 
   if (pageVisibility.leoAssistant) {
     r.BRAVE_LEO_ASSISTANT =

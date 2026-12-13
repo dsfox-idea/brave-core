@@ -120,6 +120,12 @@
 #include "brave/browser/ui/webui/settings/growser_updates_handler.h"
 #endif
 
+// Growser-459
+#include "brave/components/ntp_background_images/buildflags/buildflags.h"
+#if BUILDFLAG(ENABLE_CUSTOM_BACKGROUND)
+#include "brave/browser/ui/webui/settings/growser_new_tab_background_handler.h"
+#endif
+
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "brave/browser/ui/webui/settings/brave_extensions_manifest_v2_handler.h"
 #include "brave/browser/ui/webui/settings/brave_tor_snowflake_extension_handler.h"
@@ -189,6 +195,10 @@ BraveSettingsUI::BraveSettingsUI(content::WebUI* web_ui) : SettingsUI(web_ui) {
 #endif
 #if BUILDFLAG(ENABLE_SPARKLE)  // Growser-gh115
   web_ui->AddMessageHandler(std::make_unique<GrowserUpdatesHandler>());
+#endif
+#if BUILDFLAG(ENABLE_CUSTOM_BACKGROUND)  // Growser-459
+  web_ui->AddMessageHandler(
+      std::make_unique<GrowserNewTabBackgroundHandler>());
 #endif
 #if BUILDFLAG(ENABLE_EXTENSIONS)
   web_ui->AddMessageHandler(
