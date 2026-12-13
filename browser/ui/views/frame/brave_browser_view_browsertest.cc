@@ -418,7 +418,17 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserViewTest, SidebarContentDivider) {
     } else {
       EXPECT_EQ(divider_bounds.x(), sidebar_bounds.x());
     }
-    EXPECT_EQ(horizontal->GetBoundsInScreen(), full_separator);
+    // Growser-gh105: the toolbar separator stops at the rail's inner edge.
+    const gfx::Rect separator = horizontal->GetBoundsInScreen();
+    EXPECT_EQ(separator.y(), full_separator.y());
+    EXPECT_EQ(separator.height(), full_separator.height());
+    if (sidebar_on_left) {
+      EXPECT_EQ(separator.x(), sidebar_bounds.right());
+      EXPECT_EQ(separator.right(), full_separator.right());
+    } else {
+      EXPECT_EQ(separator.x(), full_separator.x());
+      EXPECT_EQ(separator.right(), sidebar_bounds.x());
+    }
   }
 }
 
