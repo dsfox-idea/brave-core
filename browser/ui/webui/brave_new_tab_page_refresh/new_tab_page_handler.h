@@ -16,6 +16,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
+#include "base/scoped_observation.h"
 #include "brave/browser/ui/webui/brave_new_tab_page_refresh/brave_new_tab_page.mojom.h"
 #include "brave/browser/ui/webui/brave_new_tab_page_refresh/update_observer.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
@@ -44,6 +45,7 @@ class PageMetrics;
 }  // namespace misc_metrics
 
 namespace content {
+struct OpenURLParams;
 class WebContents;
 }
 
@@ -58,7 +60,8 @@ class VPNFacade;
 // Handler for messages from the NTP front end application. Interface method
 // implementations should be fairly trivial. Any non-trivial operations should
 // be delegated to a helper class.
-class NewTabPageHandler : public mojom::NewTabPageHandler {
+class NewTabPageHandler : public mojom::NewTabPageHandler,
+                          public TemplateURLServiceObserver {
  public:
   NewTabPageHandler(
       mojo::PendingReceiver<mojom::NewTabPageHandler> receiver,
@@ -127,15 +130,8 @@ class NewTabPageHandler : public mojom::NewTabPageHandler {
   void SetSearchSuggestionsPromptDismissed(
       bool dismissed,
       SetSearchSuggestionsPromptDismissedCallback callback) override;
-  void GetLastUsedSearchEngine(
-      GetLastUsedSearchEngineCallback callback) override;
-  void SetLastUsedSearchEngine(
-      const std::string& engine_host,
-      SetLastUsedSearchEngineCallback callback) override;
-  void GetAvailableSearchEngines(
-      GetAvailableSearchEnginesCallback callback) override;
+  void GetDefaultSearchEngine(GetDefaultSearchEngineCallback callback) override;
   void OpenSearch(const std::string& query,
-                  const std::string& engine,
                   mojom::EventDetailsPtr details,
                   OpenSearchCallback callback) override;
   void OpenURLFromSearch(const std::string& url,
@@ -234,14 +230,13 @@ class NewTabPageHandler : public mojom::NewTabPageHandler {
 
   void OnUpdate(UpdateObserver::Source update_source);
   void OnSponsoredSitesUpdate();
-  void OpenGURL(const GURL& gurl, ui::mojom::WindowOpenDisposition disposition);
+  void OpenURL(const content::OpenURLParams& params);
+  GURL GetNavigableURL(const std::string& input) const;
 
-  // Builds the engine list from the (loaded) TemplateURLService; shared by
-  // the direct answer and the delayed one for a not-yet-loaded service.
-  std::vector<mojom::SearchEngineInfoPtr> BuildSearchEnginesList();
-  // growser: answers the parked engine-list callbacks once the service has
-  // finished loading (fresh profile, first NTP).
-  void OnTemplateURLServiceLoaded();
+  void OnTemplateURLServiceChanged() override;
+  void OnTemplateURLServiceShuttingDown() override;
+  mojom::SearchEngineInfoPtr BuildDefaultSearchEngineInfo();
+  void ReplyToPendingSearchEngineRequests();
 
   mojo::Receiver<mojom::NewTabPageHandler> receiver_;
   mojo::Remote<mojom::NewTabPage> page_;
@@ -254,12 +249,10 @@ class NewTabPageHandler : public mojom::NewTabPageHandler {
   std::unique_ptr<ChromeAutocompleteSchemeClassifier> scheme_classifier_;
   raw_ref<content::WebContents> web_contents_;
   raw_ref<PrefService> pref_service_;
-  raw_ref<TemplateURLService> template_url_service_;
-  // growser: engine-list answers parked while the service loads (fresh
-  // profile, first NTP), and the load-completion subscription that flushes
-  // them. TemplateURLServiceObserver is NOT notified of the initial load -
-  // RegisterOnLoadedCallback is the API for that.
-  std::vector<GetAvailableSearchEnginesCallback>
+  base::ScopedObservation<TemplateURLService, TemplateURLServiceObserver>
+      template_url_service_observation_{this};
+  // The observer does not receive a notification for the initial load.
+  std::vector<GetDefaultSearchEngineCallback>
       pending_search_engines_callbacks_;
   base::CallbackListSubscription on_template_urls_loaded_;
   raw_ref<misc_metrics::NewTabMetrics> new_tab_metrics_;

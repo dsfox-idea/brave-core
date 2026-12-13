@@ -197,6 +197,10 @@
     Search the web
   </message>
 
+  <message name="IDS_NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_WITH_ENGINE" desc="Placeholder text for the new tab page search box, with the name of the browser's default search engine" formatter_data="webui=BraveNewTabPage">
+    Search with <ph name="ENGINE">$1<ex>DuckDuckGo</ex></ph>
+  </message>
+
   <message name="IDS_NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_BRAVE" desc="Placeholder text for when Growser is the selected search engine" formatter_data="webui=BraveNewTabPage">
     Ask anything, find anything...
   </message>

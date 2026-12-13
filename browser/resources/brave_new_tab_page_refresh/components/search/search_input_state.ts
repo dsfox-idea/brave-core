@@ -5,11 +5,7 @@
 
 import * as React from 'react'
 
-import {
-  SearchEngineInfo,
-  AutocompleteMatch,
-  ClickEvent,
-} from '../../state/search_store'
+import { AutocompleteMatch, ClickEvent } from '../../state/search_store'
 
 import {
   useSearchState,
@@ -24,48 +20,30 @@ export function useSearchInputState(inputKey: string) {
   const actions = useSearchActions()
 
   const showSearchBox = useSearchState((s) => s.showSearchBox)
-  const searchEngines = useSearchState((s) => s.searchEngines)
-  const enabledSearchEngines = useSearchState((s) => s.enabledSearchEngines)
-  const defaultSearchEngine = useSearchState((s) => s.defaultSearchEngine)
-  const lastUsedSearchEngine = useSearchState((s) => s.lastUsedSearchEngine)
+  const searchEngine = useSearchState((s) => s.defaultSearchEngine)
+  const prepopulateId = searchEngine?.prepopulateId
   const searchMatches = useSearchMatches(inputKey)
   const searchSuggestionsEnabled = useSearchState(
     (s) => s.searchSuggestionsEnabled,
   )
 
   const [query, setQuery] = React.useState('')
-  const [searchInputUrl, setSearchInputUrl] = React.useState<string | null>(
-    null,
-  )
+  const [searchInputUrl, setSearchInputUrl] = React.useState<{
+    query: string
+    url: string
+  } | null>(null)
   const [selectedResultOption, setSelectedResultOption] = React.useState<
     number | null
   >(null)
-  const [currentEngine, setCurrentEngine] = React.useState(
-    lastUsedSearchEngine || defaultSearchEngine,
-  )
-
-  // If the enabled search engine list changes, and the current engine is no
-  // longer in the list, then choose the default search engine. If the default
-  // search engine is also not in the list, then choose the first engine in the
-  // list of enabled engines.
-  React.useEffect(() => {
-    if (!enabledSearchEngines.has(currentEngine)) {
-      if (
-        enabledSearchEngines.size === 0
-        || enabledSearchEngines.has(defaultSearchEngine)
-      ) {
-        setCurrentEngine(defaultSearchEngine)
-      } else {
-        const [firstEngine] = enabledSearchEngines.values()
-        setCurrentEngine(firstEngine)
-      }
-    }
-  }, [enabledSearchEngines, defaultSearchEngine])
-
   // Build the list of result options. The result options can contain a direct
   // URL (if the user has typed a URL) or a list of autocomplete options.
   const resultOptions = React.useMemo(
-    () => getResultOptions(query, searchInputUrl ?? '', searchMatches ?? []),
+    () =>
+      getResultOptions(
+        query,
+        searchInputUrl?.query === query ? searchInputUrl.url : '',
+        searchMatches ?? [],
+      ),
     [query, searchInputUrl, searchMatches],
   )
 
@@ -86,22 +64,22 @@ export function useSearchInputState(inputKey: string) {
 
   // Report usage metrics when the search box is shown or hidden.
   React.useEffect(() => {
-    if (showSearchBox && currentEngine) {
-      actions.reportSearchEngineUsage(currentEngine)
-    } else {
+    if (!showSearchBox) {
       actions.reportSearchBoxHidden()
+    } else if (prepopulateId !== undefined) {
+      actions.reportSearchEngineUsage()
     }
-  }, [showSearchBox, currentEngine])
+  }, [actions, showSearchBox, prepopulateId])
 
   // Begin or cancel autocomplete queries when the query value or selected
   // search engine changes.
   React.useEffect(() => {
-    if (query) {
-      actions.queryAutocomplete(query, currentEngine)
+    if (query && searchEngine) {
+      actions.queryAutocomplete(query)
     } else {
       actions.stopAutocomplete()
     }
-  }, [query, currentEngine, searchSuggestionsEnabled])
+  }, [actions, query, searchEngine, searchSuggestionsEnabled])
 
   // When the input query changes, determine whether it is a URL that the user
   // can navigate directly to.
@@ -109,7 +87,7 @@ export function useSearchInputState(inputKey: string) {
     let cancelled = false
     const callback = (url: string | null) => {
       if (!cancelled) {
-        setSearchInputUrl(url)
+        setSearchInputUrl(url ? { query, url } : null)
       }
     }
     if (urlFromInput(query)) {
@@ -120,29 +98,11 @@ export function useSearchInputState(inputKey: string) {
     return () => {
       cancelled = true
     }
-  }, [query])
-
-  const searchEngine = searchEngines.find(({ host }) => host === currentEngine)
-
-  const searchEngineOptions = searchEngines.filter((engine) => {
-    if (enabledSearchEngines.size === 0) {
-      return engine.host === defaultSearchEngine
-    }
-    return enabledSearchEngines.has(engine.host)
-  })
-
-  function selectSearchEngine(engine: SearchEngineInfo) {
-    setCurrentEngine(engine.host)
-    actions.setLastUsedSearchEngine(engine.host)
-    actions.stopAutocomplete()
-    if (query) {
-      actions.queryAutocomplete(query, engine.host)
-    }
-  }
+  }, [actions, query])
 
   function openSearch(event: ClickEvent) {
     if (query) {
-      actions.openSearch(query, currentEngine, event)
+      actions.openSearch(query, event)
     }
   }
 
@@ -168,8 +128,12 @@ export function useSearchInputState(inputKey: string) {
         break
       }
       case 'match': {
-        actions.reportSearchResultUsage(currentEngine)
-        actions.openAutocompleteMatch(option.matchIndex, event)
+        actions.reportSearchResultUsage()
+        if (option.match.type === 'search-what-you-typed') {
+          openSearch(event)
+        } else {
+          actions.openAutocompleteMatch(option.matchIndex, event)
+        }
         break
       }
     }
@@ -181,11 +145,19 @@ export function useSearchInputState(inputKey: string) {
 
   function handleActionKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter' && !event.isComposing) {
-      if (selectedResultOption !== null) {
-        const option = resultOptions[selectedResultOption]
-        openResultOption(option, { ...event, button: 0 })
-      } else if (query) {
-        actions.openSearch(query, currentEngine, { ...event, button: 0 })
+      const clickEvent: ClickEvent = {
+        button: 0,
+        altKey: event.altKey,
+        ctrlKey: event.ctrlKey,
+        metaKey: event.metaKey,
+        shiftKey: event.shiftKey,
+      }
+      const option = selectedResultOption === null
+        ? undefined : resultOptions[selectedResultOption]
+      if (option) {
+        openResultOption(option, clickEvent)
+      } else {
+        openSearch(clickEvent)
       }
       event.preventDefault()
     } else if (event.key === 'Escape') {
@@ -209,8 +181,6 @@ export function useSearchInputState(inputKey: string) {
     selectedResultOption,
     openResultOption,
     searchEngine,
-    searchEngineOptions,
-    selectSearchEngine,
   }
 }
 
