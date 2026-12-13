@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Read external extensions from Growser's own registry key. Google
+      Chrome's key took in every extension installed "for Chrome"
+      (brave-core#126).
+    regex:
+      pattern: 'const wchar_t kRegistryExtensions[] = L"Software\\Google\\Chrome\\Extensions";'
+      replace: |-
+        // Growser-gh126: our own key, not Google Chrome's.
+        const wchar_t kRegistryExtensions[] = L"Software\\Growser\\Extensions";

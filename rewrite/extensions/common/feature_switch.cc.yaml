@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Ask the user before an extension another program dropped into the
+      profile's External Extensions installs, on every OS. Chromium asks on
+      Windows and macOS only, so on Linux such an extension came in silently
+      and enabled (brave-core#126).
+    regex:
+      re_pattern: '(        prompt_for_external_extensions\(nullptr,\n)#if BUILDFLAG\(IS_WIN\) \|\| BUILDFLAG\(IS_MAC\)\n(                                       FeatureSwitch::DEFAULT_ENABLED\),\n)#else\n                                       FeatureSwitch::DEFAULT_DISABLED\),\n#endif\n'
+      replace: |-
+        \1                                       // Growser-gh126: on every OS.\n\2

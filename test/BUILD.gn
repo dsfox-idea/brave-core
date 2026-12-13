@@ -746,6 +746,9 @@ test("brave_unit_tests") {
       "//brave/browser/extensions/api/settings_private/brave_prefs_util_unittest.cc",
       "//brave/browser/extensions/chrome_content_verifier_delegate_unittest.cc",
       "//brave/browser/extensions/install_verifier_unittest.cc",
+
+      # Growser-gh126: external extensions ask first and come from our key.
+      "//brave/browser/extensions/growser_external_extensions_unittest.cc",
     ]
 
     deps += [
