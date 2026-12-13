@@ -1,0 +1,52 @@
+// Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this file,
+// You can obtain one at https://mozilla.org/MPL/2.0/.
+
+#ifndef BRAVE_BROWSER_GROWSER_MAIN_PROFILE_SWITCH_GATE_H_
+#define BRAVE_BROWSER_GROWSER_MAIN_PROFILE_SWITCH_GATE_H_
+
+#include <string>
+#include <vector>
+
+namespace base {
+class CommandLine;
+class FilePath;
+}  // namespace base
+
+// brave-core#122: switches that hand the main profile to whoever starts the
+// browser (a debugging port, extensions, a replaced DevTools front-end,
+// programs launched in place of the browser's own processes, ...) are
+// removed when the browser runs on the default user data directory - from
+// its own command line before anything reads them, and from a command line a
+// second launch relays to it. Any other --user-data-dir keeps them, which is
+// how tests and our tools run.
+namespace growser {
+
+// Whether |a| and |b| are one existing directory, however each is spelled:
+// letter case, short names, junctions and symbolic links all compare equal.
+bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b);
+
+// |default_dir| when |user_data_dir| is that directory spelled another way,
+// |user_data_dir| otherwise.
+base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
+                                const base::FilePath& default_dir);
+
+// Removes every gated switch from |command_line|; returns the names removed.
+std::vector<std::string> RemoveMainProfileSwitches(
+    base::CommandLine& command_line);
+
+// Browser process start-up, once DIR_USER_DATA is set: spells DIR_USER_DATA
+// the way the default directory is spelled when the two are one directory,
+// so chrome::IsUsingDefaultDataDirectory() answers for the directory, then
+// removes the gated switches from |command_line| when it is the default one.
+void GuardMainProfileAtStartup(base::CommandLine& command_line);
+
+// Removes the gated switches from |command_line| when this browser runs on
+// the default user data directory: its own command line at start-up, and a
+// command line a second launch relays to it.
+void GuardCommandLine(base::CommandLine& command_line);
+
+}  // namespace growser
+
+#endif  // BRAVE_BROWSER_GROWSER_MAIN_PROFILE_SWITCH_GATE_H_

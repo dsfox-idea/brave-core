@@ -15,6 +15,10 @@
 #include "chrome/browser/lifetime/application_lifetime.h"
 #include "chrome/browser/ui/startup/startup_browser_creator_impl.h"
 
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "brave/browser/growser_main_profile_switch_gate.h"  // Growser-gh122
+#endif
+
 #if BUILDFLAG(ENABLE_TOR)
 #include "brave/browser/tor/tor_profile_manager.h"
 #endif
@@ -216,6 +220,15 @@ void StartupBrowserCreator::ProcessCommandLineAlreadyRunning(
     return;
   }
 #endif  // BUILDFLAG(IS_BRAVE_ORIGIN_BRANDED)
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+  // Growser-gh122: a second launch must not hand this browser a switch its
+  // own command line could not carry.
+  base::CommandLine guarded = command_line;    // Growser-gh122
+  growser::GuardCommandLine(guarded);          // Growser-gh122
+  ProcessCommandLineAlreadyRunning_ChromiumImpl(guarded, cur_dir,  // Growser-gh122
+                                                profile_path_info);
+#else
   ProcessCommandLineAlreadyRunning_ChromiumImpl(command_line, cur_dir,
                                                 profile_path_info);
+#endif  // Growser-gh122
 }
