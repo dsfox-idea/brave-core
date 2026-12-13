@@ -146,11 +146,14 @@ describe('New Tab search input', () => {
     act(() => result.current.setQuery('example.test/path'))
     expect(result.current.selectedResultOption).toBeNull()
 
-    act(() =>
+    act(() => {
       result.current.handleActionKeyDown(
         new KeyboardEvent('keydown', { key: 'Enter' }),
-      ),
-    )
+      )
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      )
+    })
     expect(openSearch).not.toHaveBeenCalled()
     expect(openUrlFromSearch).not.toHaveBeenCalled()
 
@@ -159,6 +162,7 @@ describe('New Tab search input', () => {
       'https://example.test/path',
       expect.objectContaining({ button: 0 }),
     )
+    expect(openUrlFromSearch).toHaveBeenCalledTimes(1)
     expect(openSearch).not.toHaveBeenCalled()
   })
 })

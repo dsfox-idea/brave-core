@@ -231,7 +231,7 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
   void OnUpdate(UpdateObserver::Source update_source);
   void OnSponsoredSitesUpdate();
   void OpenURL(const content::OpenURLParams& params);
-  GURL GetNavigableURL(const std::string& input) const;
+  GURL GetInputURL(const std::string& input) const;
 
   void OnTemplateURLServiceChanged() override;
   void OnTemplateURLServiceShuttingDown() override;
