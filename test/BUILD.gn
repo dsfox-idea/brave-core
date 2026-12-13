@@ -865,7 +865,7 @@ if (!is_android) {
         "//chrome/install_static:install_static_util",
         "//chrome/install_static/test:test_support",
         "//chrome/installer/mini_installer:lib",
-        "//components/version_info:channel",
+        "//components/version_info",
         "//components/version_info:channel",
       ]
       public_deps = [
