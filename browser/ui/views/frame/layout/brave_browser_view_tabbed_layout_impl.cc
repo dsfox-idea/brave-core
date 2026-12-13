@@ -610,7 +610,8 @@ void BraveBrowserViewTabbedLayoutImpl::CalculateSideBarLayout(
       sidebar_leading, sidebar_width, outer_left, outer_right,
       contents_bounds.y(), contents_bounds.height());
 
-  // Keep the toolbar and its matching sidebar background visually joined.
+  // Growser-gh105: keep the toolbar and its matching sidebar background
+  // visually joined.
   // The separator's bounds are local to the top container.
   if (sidebar_width > 0) {
     auto* top_layout = layout.GetLayoutFor(views().top_container);

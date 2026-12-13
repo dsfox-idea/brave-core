@@ -292,11 +292,11 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
   // Growser-gh77: room for every entry; the sidebar scrolls this block.
   const int count = static_cast<int>(entries_.size());
   if (!count) {
-    return {SidebarButtonView::kSidebarWidth, 0};
+    return {SidebarButtonView::kSidebarWidth, 0};  // Growser-gh105
   }
   const int height = kOuterMargins + count * kEntryHeight +
                      (count - 1) * kSpacing;
-  return {SidebarButtonView::kSidebarWidth, height};
+  return {SidebarButtonView::kSidebarWidth, height};  // Growser-gh105
 }
 
 // Growser-gh77: one pin; the sidebar never squeezes the block below that.

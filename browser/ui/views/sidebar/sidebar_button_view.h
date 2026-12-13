@@ -15,8 +15,9 @@ class SidebarButtonView : public views::LabelButton {
  public:
   // Matches the non-touch kToolbarButtonHeight in layout_constants.cc.
   static constexpr int kSidebarButtonSize = 28;
-  static constexpr int kSidebarWidth = 44;
-  // Keep the highlight inside the rail with room for the focus ring.
+  static constexpr int kSidebarWidth = 44;  // Growser-gh105
+  // Growser-gh105: keep the highlight inside the rail with room for the focus
+  // ring.
   static constexpr int kHighlightHorizontalPadding = 4;
   // Ought to follow kToolbarButtonIconSize in layout_constants.cc (20, or 18
   // with #toolbars-small-icons).

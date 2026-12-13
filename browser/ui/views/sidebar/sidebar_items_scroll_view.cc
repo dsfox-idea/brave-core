@@ -68,7 +68,7 @@ class SidebarItemsArrowView : public views::ImageButton {
 
   gfx::Size CalculatePreferredSize(
       const views::SizeBounds& available_size) const override {
-    return {SidebarButtonView::kSidebarWidth, kArrowHeight};
+    return {SidebarButtonView::kSidebarWidth, kArrowHeight};  // Growser-gh105
   }
 
   void OnThemeChanged() override {
@@ -80,7 +80,8 @@ class SidebarItemsArrowView : public views::ImageButton {
     ConfigureInkDrop(
         this, std::make_unique<views::RoundRectHighlightPathGenerator>(
                   gfx::Insets::VH(
-                      kInset, SidebarButtonView::kHighlightHorizontalPadding),
+                      kInset,  // Growser-gh105
+                      SidebarButtonView::kHighlightHorizontalPadding),
                   ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
                       views::Emphasis::kMaximum, {})));
     // Draw over the opaque background painted in OnPaintBackground().

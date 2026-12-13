@@ -22,6 +22,7 @@
 // stroke -- i.e. halo_thickness + kFocusRingOutset, both 2. SidebarControlView
 // and SidebarItemsScrollView clip to their layer bounds. kFocusRingOutset is
 // private to focus_ring.cc, so assert against the thickness it equals.
+// Growser-gh105
 static_assert(SidebarButtonView::kHighlightHorizontalPadding >=
                   2 * views::FocusRing::kDefaultHaloThickness,
               "Sidebar button padding must fit the focus ring outset");
@@ -80,7 +81,8 @@ void SidebarButtonView::OnThemeChanged() {
       views::Emphasis::kMaximum, {});
   ConfigureInkDrop(this);
   views::InstallRoundRectHighlightPathGenerator(
-      this, gfx::Insets::VH(0, kHighlightHorizontalPadding), radii);
+      this, gfx::Insets::VH(0, kHighlightHorizontalPadding),  // Growser-gh105
+      radii);
 }
 
 // static
@@ -90,7 +92,7 @@ int SidebarButtonView::GetDefaultIconSize() {
 
 gfx::Size SidebarButtonView::CalculatePreferredSize(
     const views::SizeBounds& available_size) const {
-  return {kSidebarWidth, kSidebarButtonSize};
+  return {kSidebarWidth, kSidebarButtonSize};  // Growser-gh105
 }
 
 BEGIN_METADATA(SidebarButtonView)

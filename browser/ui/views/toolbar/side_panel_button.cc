@@ -8,10 +8,10 @@
 #include <memory>
 
 #include "base/check_deref.h"
-#include "base/i18n/rtl.h"
+#include "base/i18n/rtl.h"  // Growser-gh105
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
-#include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
+#include "brave/browser/ui/views/sidebar/sidebar_button_view.h"  // Growser-gh105
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/ui/layout_constants.h"  // Growser-gh88
@@ -26,7 +26,7 @@
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/context_menu_controller.h"
 #include "ui/views/controls/button/button_controller.h"
-#include "ui/views/view_class_properties.h"
+#include "ui/views/view_class_properties.h"  // Growser-gh105
 
 namespace {
 
@@ -97,7 +97,8 @@ SidePanelButton::~SidePanelButton() = default;
 void SidePanelButton::UpdateIcon() {
   if (!ui::TouchUiController::Get()->touch_ui() &&
       sidebar_alignment_.GetValue() == base::i18n::IsRTL()) {
-    // The toolbar collapses this margin with its own leading inset.
+    // Growser-gh105: the toolbar collapses this margin with its own leading
+    // inset.
     // Keep it while the rail is hidden so hover reveals don't move the toolbar.
     const int leading_margin =
         (SidebarButtonView::kSidebarWidth -
