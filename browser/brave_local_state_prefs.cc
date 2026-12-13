@@ -19,7 +19,9 @@
 #include "brave/browser/misc_metrics/process_misc_metrics.h"
 #include "brave/browser/misc_metrics/uptime_monitor_impl.h"
 #include "brave/browser/search_engines/search_engine_tracker.h"
+#include "brave/browser/sparkle_buildflags.h"  // Growser-gh115
 #include "brave/browser/updater/buildflags.h"
+#include "brave/common/pref_names.h"  // Growser-gh115
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_ads/buildflags/buildflags.h"
 #include "brave/components/brave_origin/brave_origin_prefs.h"
@@ -205,6 +207,9 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   // Turn off super annoying 'Hold to quit'
   registry->SetDefaultPrefValue(prefs::kConfirmToQuitEnabled,
                                 base::Value(false));
+#endif
+#if BUILDFLAG(ENABLE_SPARKLE)
+  registry->RegisterBooleanPref(kGrowserUpdatesEnabled, true);  // Growser-gh115
 #endif
 #if !BUILDFLAG(IS_ANDROID)
   // Growser-gh17: Memory Saver is on, in its Balanced mode (the upstream

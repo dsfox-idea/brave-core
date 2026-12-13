@@ -20,6 +20,14 @@ GetStoragePartitionConfigToInherit(const NavigateParams& params);
 }  // namespace containers
 #endif  // BUILDFLAG(ENABLE_CONTAINERS)
 
+#if defined(TOOLKIT_VIEWS)
+namespace sidebar {
+// Growser-gh104: implemented in
+// brave/browser/ui/sidebar/sidebar_pinned_tab_data.cc.
+void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params);
+}  // namespace sidebar
+#endif
+
 namespace {
 
 void UpdateBraveScheme(NavigateParams* params) {
@@ -40,6 +48,9 @@ void MaybeOverridePopupDisposition(NavigateParams* params) {
 void UpdateParams(NavigateParams* params) {
   UpdateBraveScheme(params);
   MaybeOverridePopupDisposition(params);
+#if defined(TOOLKIT_VIEWS)
+  sidebar::MaybeRouteSidebarPinBrowserNavigation(*params);  // Growser-gh104
+#endif
 }
 
 std::optional<content::StoragePartitionConfig>

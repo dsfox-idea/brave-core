@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <memory>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -19,47 +20,65 @@
 #include "base/json/json_reader.h"
 #include "base/json/json_writer.h"
 #include "base/location.h"
+#include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/supports_user_data.h"
 #include "base/task/sequenced_task_runner.h"
-#include "base/unguessable_token.h"
+#include "base/time/time.h"
 #include "base/values.h"
 #include "brave/browser/sessions/brave_session_keys.h"
+#include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_utils.h"
 #include "brave/browser/ui/tabs/public/shared_pinned_tab_utils.h"
-#include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
+#include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/sidebar/browser/sidebar_service.h"
+#include "chrome/browser/content_settings/host_content_settings_map_factory.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/session_service.h"
 #include "chrome/browser/sessions/session_service_factory.h"
 #include "chrome/browser/tab_list/tab_list_interface.h"
+#include "chrome/browser/ui/blocked_content/chrome_popup_navigation_delegate.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface_iterator.h"
+#include "chrome/browser/ui/browser_window/public/profile_browser_collection.h"
+#include "chrome/browser/ui/navigator/browser_navigator.h"
+#include "chrome/browser/ui/navigator/browser_navigator_params.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_delegate.h"
+#include "components/blocked_content/popup_blocker.h"
 #include "components/prefs/pref_service.h"
-#include "components/prefs/scoped_user_pref_update.h"
 #include "components/sessions/content/session_tab_helper.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/navigation_entry.h"
+#include "content/public/browser/navigation_handle.h"
+#include "content/public/browser/navigation_throttle.h"
+#include "content/public/browser/navigation_throttle_registry.h"
+#include "content/public/browser/page_navigator.h"
+#include "content/public/browser/reload_type.h"
+#include "content/public/browser/render_frame_host.h"
+#include "content/public/browser/restore_type.h"
 #include "content/public/browser/web_contents.h"
-#include "content/public/browser/web_contents_observer.h"
 #include "content/public/browser/web_contents_user_data.h"
 #include "content/public/common/referrer.h"
+#include "net/base/registry_controlled_domains/registry_controlled_domain.h"
+#include "net/http/http_request_headers.h"
+#include "services/network/public/cpp/resource_request_body.h"
+#include "third_party/blink/public/mojom/window_features/window_features.mojom.h"
 #include "third_party/skia/include/core/SkBitmap.h"
+#include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/page_transition_types.h"
 #include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/image/image_skia.h"
 #include "url/gurl.h"
+#include "url/origin.h"
 #include "url/url_constants.h"
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
@@ -82,10 +101,6 @@ content::WebContents* ResolveSharedPinnedTab(content::WebContents* contents);
 #endif
 
 namespace sidebar {
-
-std::optional<base::Value> EncodeSuspendedSidebarPin(
-    content::WebContents* contents);
-void RestoreSuspendedSidebarPins(BrowserWindowInterface* browser);
 
 namespace {
 
@@ -149,81 +164,6 @@ class SidebarPinnedTabData
 };
 
 WEB_CONTENTS_USER_DATA_KEY_IMPL(SidebarPinnedTabData);
-
-// Identifies the saved row for a pin whose standard close can show a dialog.
-// The ID is independent of the URL so cancelling one close preserves any
-// other pins that have the same appearance and starting URL.
-constexpr char kSuspendedPinCloseId[] = "sidebar_pin_close_id";
-
-class PendingSidebarPinClose
-    : public content::WebContentsObserver,
-      public content::WebContentsUserData<PendingSidebarPinClose> {
- public:
-  void BeforeUnloadFired(bool proceed) override {
-    if (proceed) {
-      return;
-    }
-
-    auto* contents = web_contents();
-    auto* profile = Profile::FromBrowserContext(contents->GetBrowserContext());
-    {
-      ScopedListPrefUpdate saved(profile->GetPrefs(), kSidebarSuspendedPins);
-      saved->EraseIf([this](const base::Value& row) {
-        const auto* dict = row.GetIfDict();
-        const auto* id =
-            dict ? dict->FindString(kSuspendedPinCloseId) : nullptr;
-        return id && *id == id_;
-      });
-    }
-    ResumeRestore();
-    contents->RemoveUserData(UserDataKey());
-  }
-
-  void WebContentsDestroyed() override { ResumeRestore(); }
-
- private:
-  friend class content::WebContentsUserData<PendingSidebarPinClose>;
-  WEB_CONTENTS_USER_DATA_KEY_DECL();
-
-  PendingSidebarPinClose(content::WebContents* contents,
-                         base::WeakPtr<BrowserWindowInterface> browser,
-                         std::string id)
-      : content::WebContentsObserver(contents),
-        content::WebContentsUserData<PendingSidebarPinClose>(*contents),
-        browser_(std::move(browser)),
-        id_(std::move(id)) {}
-
-  void ResumeRestore() {
-    if (browser_ &&
-        browser_->GetProfile()->GetPrefs()->GetInteger(kSidebarShowOption) !=
-            static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
-      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
-          FROM_HERE,
-          base::BindOnce(&UpdateSidebarPinsForShowPreference, browser_));
-    }
-  }
-
-  base::WeakPtr<BrowserWindowInterface> browser_;
-  std::string id_;
-};
-
-WEB_CONTENTS_USER_DATA_KEY_IMPL(PendingSidebarPinClose);
-
-bool HasPendingSidebarPinClose(Profile* profile) {
-  bool pending = false;
-  ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
-      [&](BrowserWindowInterface* window) {
-        if (window->GetProfile() == profile) {
-          pending = std::ranges::any_of(
-              *window->GetTabStripModel(), [](tabs::TabInterface* tab) {
-                return PendingSidebarPinClose::FromWebContents(
-                           tab->GetContents()) != nullptr;
-              });
-        }
-        return !pending;
-      });
-  return pending;
-}
 
 void SavePinSessionData(BrowserWindowInterface* browser,
                         content::WebContents* contents) {
@@ -319,6 +259,167 @@ void DiscardPins(base::WeakPtr<BrowserWindowInterface> browser,
   }
 }
 
+// The sidebar returns its pins to the tab strip when hidden.
+bool IsShownInSidebar(BrowserWindowInterface* browser, tabs::TabInterface* tab) {
+  auto* controller = SidebarController::From(browser);
+  if (!controller || !tab->IsPinned()) {
+    return false;
+  }
+  const int index = browser->GetTabStripModel()->GetIndexOfTab(tab);
+  return index >= 0 && index < controller->pinned_tab_count_hosted_by_sidebar();
+}
+
+bool IsSameWebDomain(const GURL& site, const GURL& url) {
+  return site.SchemeIsHTTPOrHTTPS() &&
+         net::registry_controlled_domains::SameDomainOrHost(
+             site, url,
+             net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
+}
+
+bool ShouldOpenOutsideSidebarPin(tabs::TabInterface* tab, const GURL& url) {
+  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  if (!browser || !url.SchemeIsHTTPOrHTTPS() ||
+      !ShouldHostSidebarPinnedTabs(browser) ||
+      !IsShownInSidebar(browser, tab) ||
+      IsWebPanelTab(browser, tab->GetContents())) {
+    return false;
+  }
+
+  const auto* home = GetPinnedTabHomeURL(tab->GetContents());
+  const auto& committed = tab->GetContents()->GetLastCommittedURL();
+  return ((home && home->SchemeIsHTTPOrHTTPS()) ||
+          committed.SchemeIsHTTPOrHTTPS()) &&
+         !(home && IsSameWebDomain(*home, url)) &&
+         !IsSameWebDomain(committed, url);
+}
+
+void RouteToRegularTab(NavigateParams& params, tabs::TabInterface& source) {
+  params.source_contents = source.GetContents();
+  const bool foreground =
+      source.IsActivated() &&
+      (!params.is_renderer_initiated || params.user_gesture);
+  params.disposition =
+      foreground ? ui::mojom::WindowOpenDisposition::kNewForegroundTab
+                 : ui::mojom::WindowOpenDisposition::kNewBackgroundTab;
+  params.tabstrip_add_types &= ~AddTabTypes::ADD_PINNED;
+  if (!params.web_app_navigation_data) {
+    params.web_app_navigation_data.emplace();
+  }
+  params.web_app_navigation_data->SetNavigationCapturingForceOff(true);
+#if BUILDFLAG(ENABLE_CONTAINERS)
+  // Browser-initiated navigations may omit a source SiteInstance.
+  if (!params.source_site_instance && !params.storage_partition_config &&
+      base::FeatureList::IsEnabled(containers::features::kContainers)) {
+    const auto& config = source.GetContents()
+                             ->GetSiteInstance()
+                             ->GetSecurityPrincipal()
+                             .GetStoragePartitionConfig();
+    if (containers::IsContainersStoragePartition(config)) {
+      params.storage_partition_config = config;
+    }
+  }
+#endif
+}
+
+void OpenOutsideSidebarPin(base::WeakPtr<content::WebContents> contents,
+                           const content::OpenURLParams& open_params,
+                           bool is_form_submission) {
+  auto* tab = contents
+                  ? tabs::TabInterface::MaybeGetFromContents(contents.get())
+                  : nullptr;
+  auto* browser = tab ? tab->GetBrowserWindowInterface() : nullptr;
+  if (!browser || browser->IsDeleteScheduled() ||
+      browser->GetTabStripModel()->closing_all()) {
+    return;
+  }
+
+  NavigateParams params(browser, open_params.url, open_params.transition);
+  params.FillNavigateParamsFromOpenURLParams(open_params);
+  params.is_form_submission = is_form_submission;
+  RouteToRegularTab(params, *tab);
+
+  auto popup_params = open_params;
+  popup_params.disposition = params.disposition;
+  const auto& initiator = open_params.initiator_origin;
+  const GURL opener_url =
+      initiator && !initiator->opaque() ? initiator->GetURL() : GURL();
+  auto delegate = blocked_content::MaybeBlockPopup(
+      contents.get(), &opener_url,
+      std::make_unique<ChromePopupNavigationDelegate>(std::move(params)),
+      &popup_params, blink::mojom::WindowFeatures(),
+      HostContentSettingsMapFactory::GetForProfile(
+          contents->GetBrowserContext()));
+  if (delegate) {
+    Navigate(static_cast<ChromePopupNavigationDelegate*>(delegate.get())
+                 ->nav_params());
+  }
+}
+
+class SidebarPinNavigationThrottle : public content::NavigationThrottle {
+ public:
+  explicit SidebarPinNavigationThrottle(
+      content::NavigationThrottleRegistry& registry)
+      : NavigationThrottle(registry) {}
+
+  const char* GetNameForLogging() override {
+    return "SidebarPinNavigationThrottle";
+  }
+
+  // Decided once, at the start: a page navigation the user started with a
+  // gesture leaves the pin, and its redirects go with it. Everything else
+  // stays in the pin - redirects of a navigation that started on the pin's
+  // site (sign-in flows), navigations without a gesture (auto-submitted
+  // forms), programmatic loads, back, reload and session restore.
+  // Navigations the browser starts from its own UI are routed in Navigate().
+  ThrottleCheckResult WillStartRequest() override {
+    auto* handle = navigation_handle();
+    auto* contents = handle->GetWebContents();
+    if (!handle->IsRendererInitiated() || !handle->HasUserGesture() ||
+        handle->IsHistory() ||
+        handle->GetReloadType() != content::ReloadType::NONE ||
+        handle->GetRestoreType() == content::RestoreType::kRestored ||
+        !ShouldOpenOutsideSidebarPin(
+            tabs::TabInterface::MaybeGetFromContents(contents),
+            handle->GetURL())) {
+      return PROCEED;
+    }
+
+    auto params = content::OpenURLParams::FromNavigationHandle(handle);
+    params.frame_tree_node_id = content::FrameTreeNodeId();
+    params.user_gesture = true;
+    const auto initiator_process = handle->GetInitiatorProcessId();
+    if (initiator_process && handle->GetInitiatorFrameToken()) {
+      params.initiator_frame_token = handle->GetInitiatorFrameToken();
+      params.initiator_process_id = initiator_process.value();
+      // One activation opens one tab: the pin stays open, so the same click
+      // must not route a second navigation.
+      if (auto* frame = content::RenderFrameHost::FromFrameToken(
+              {initiator_process.value(), *params.initiator_frame_token})) {
+        std::ignore = frame->ConsumeTransientUserActivation();
+      }
+    }
+    if (handle->IsPost()) {
+      params.post_data = handle->GetPostData();
+      if (!params.post_data) {
+        params.post_data = base::MakeRefCounted<network::ResourceRequestBody>();
+      }
+      if (auto type = handle->GetRequestHeaders().GetHeader(
+              net::HttpRequestHeaders::kContentType)) {
+        net::HttpRequestHeaders headers;
+        headers.SetHeader(net::HttpRequestHeaders::kContentType, *type);
+        params.extra_headers = headers.ToString();
+      }
+    }
+
+    // Let Chromium cancel the original navigation before creating a tab.
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE,
+        base::BindOnce(&OpenOutsideSidebarPin, contents->GetWeakPtr(),
+                       std::move(params), handle->IsFormSubmission()));
+    return CANCEL_AND_IGNORE;
+  }
+};
+
 #if BUILDFLAG(ENABLE_CONTAINERS)
 // Growser-gh15: a shared pin can live in another window of this profile.
 tabs::TabInterface* GetContainerEditablePin(BrowserWindowInterface* browser,
@@ -365,6 +466,41 @@ void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
 
 }  // namespace
 
+void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params) {
+  if (!params.browser || params.is_renderer_initiated ||
+      params.disposition != ui::mojom::WindowOpenDisposition::kCurrentTab ||
+      params.reload_type != content::ReloadType::NONE ||
+      (ui::PageTransitionGetQualifier(params.transition) &
+       ui::PAGE_TRANSITION_FORWARD_BACK) ||
+      !params.frame_tree_node_id.is_null() || params.contents_to_insert) {
+    return;
+  }
+
+  auto* contents =
+      params.source_contents
+          ? params.source_contents.get()
+          : params.browser->GetTabStripModel()->GetActiveWebContents();
+  auto* tab =
+      contents ? tabs::TabInterface::MaybeGetFromContents(contents) : nullptr;
+  if (tab && tab->GetBrowserWindowInterface() == params.browser &&
+      ShouldOpenOutsideSidebarPin(tab, params.url)) {
+    RouteToRegularTab(params, *tab);
+  }
+}
+
+void MaybeAddSidebarPinNavigationThrottle(
+    content::NavigationThrottleRegistry& registry) {
+  auto& handle = registry.GetNavigationHandle();
+  if (!handle.IsInPrimaryMainFrame()) {
+    return;
+  }
+  auto* tab = tabs::TabInterface::MaybeGetFromContents(handle.GetWebContents());
+  if (tab && tab->IsPinned()) {
+    registry.AddThrottle(
+        std::make_unique<SidebarPinNavigationThrottle>(registry));
+  }
+}
+
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser) {
   // Growser-gh77: pins live only in the sidebar - with vertical tabs too, and
   // with no setting to send them back to the strip.
@@ -395,145 +531,6 @@ bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser) {
   }
   auto* partner = GetPinSplitPartner(browser, active);
   return partner && selection.IsSelected(partner);
-}
-
-void UpdateSidebarPinsForShowPreference(
-    base::WeakPtr<BrowserWindowInterface> browser) {
-  if (!browser || !CanUseSidebar(browser.get()) ||
-      browser->IsDeleteScheduled() ||
-      browser->GetTabStripModel()->closing_all()) {
-    return;
-  }
-  auto* profile = browser->GetProfile();
-  if (profile->IsOffTheRecord() || profile->ShutdownStarted()) {
-    return;
-  }
-
-  auto* prefs = profile->GetPrefs();
-  if (prefs->GetInteger(kSidebarShowOption) !=
-      static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
-    prefs->ClearPref(kSidebarPinsSuspendedForNever);
-    // Let pending closes settle before restoring the ordered snapshot. If a
-    // close is cancelled, the original tab keeps its pin.
-    if (!HasPendingSidebarPinClose(profile)) {
-      RestoreSuspendedSidebarPins(browser.get());
-    }
-    return;
-  }
-
-  // Growser-gh88: handle the transition once, even when several windows observe it.
-  // A later window can contain ordinary pins added while Never is selected.
-  if (prefs->GetBoolean(kSidebarPinsSuspendedForNever)) {
-    return;
-  }
-
-  std::vector<tabs::TabHandle> pins;
-  base::flat_set<content::WebContents*> seen;
-  std::vector<base::WeakPtr<BrowserWindowInterface>> pin_only_windows;
-  ForEachCurrentBrowserWindowInterfaceOrderedByActivation(
-      [&](BrowserWindowInterface* window) {
-        if (window->GetProfile() != profile ||
-            !ShouldHostSidebarPinnedTabs(window) ||
-            window->IsDeleteScheduled()) {
-          return true;
-        }
-        auto* model = window->GetTabStripModel();
-        if (model->closing_all()) {
-          return true;
-        }
-
-        int closable_pins = 0;
-        for (auto* tab : *model) {
-          if (!tab->IsPinned()) {
-            break;
-          }
-          if (IsWebPanelTab(window, tab->GetContents()) ||
-              !model->IsTabClosable(tab)) {
-            continue;
-          }
-          auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
-          if (!contents || PendingSidebarPinClose::FromWebContents(contents)) {
-            continue;
-          }
-          ++closable_pins;
-          if (seen.insert(contents).second) {
-            // Close the live page so any beforeunload handler gets the
-            // standard browser close flow before the shared pin is removed.
-            auto* owner_tab =
-                tabs::TabInterface::MaybeGetFromContents(contents);
-            pins.push_back((owner_tab ? owner_tab : tab)->GetHandle());
-          }
-        }
-        if (closable_pins > 0 && closable_pins == model->count()) {
-          pin_only_windows.push_back(window->GetWeakPtr());
-        }
-        return true;
-      });
-
-  if (pins.empty()) {
-    prefs->SetBoolean(kSidebarPinsSuspendedForNever, true);
-    prefs->CommitPendingWrite();
-    return;
-  }
-
-  // Closing a shared pin also removes the matching rows in other windows.
-  for (const auto& window : pin_only_windows) {
-    if (window) {
-      chrome::AddTabAt(window.get(), GURL(), -1, /*foreground=*/true);
-    }
-  }
-
-  auto saved = prefs->GetList(kSidebarSuspendedPins).Clone();
-  std::vector<tabs::TabHandle> pins_to_close;
-  for (const auto& handle : pins) {
-    auto* tab = handle.Get();
-    if (!tab || !tab->IsPinned()) {
-      continue;
-    }
-    auto* window = tab->GetBrowserWindowInterface();
-    if (!window || window->IsDeleteScheduled()) {
-      continue;
-    }
-    auto* model = window->GetTabStripModel();
-    auto* contents = brave_tabs::ResolveSharedPinnedTab(tab->GetContents());
-    if (!contents || !model->IsTabClosable(tab)) {
-      continue;
-    }
-    auto entry = EncodeSuspendedSidebarPin(contents);
-    if (!entry || model->count() <= 1) {
-      continue;
-    }
-
-    if (contents == tab->GetContents() && contents->NeedToFireBeforeUnload()) {
-      std::string id = base::UnguessableToken::Create().ToString();
-      entry->GetDict().Set(kSuspendedPinCloseId, id);
-      PendingSidebarPinClose::CreateForWebContents(
-          contents, window->GetWeakPtr(), std::move(id));
-    }
-    saved.Append(std::move(*entry));
-    pins_to_close.push_back(handle);
-  }
-
-  // Save the configuration in pin order before any close can run unload
-  // handlers or notify another window. Whether the page closes immediately
-  // has no bearing on whether its pin should be restored.
-  prefs->SetList(kSidebarSuspendedPins, std::move(saved));
-  prefs->SetBoolean(kSidebarPinsSuspendedForNever, true);
-  for (const auto& handle : pins_to_close) {
-    auto* tab = handle.Get();
-    if (!tab || !tab->IsPinned()) {
-      continue;
-    }
-    auto* window = tab->GetBrowserWindowInterface();
-    if (!window || window->IsDeleteScheduled()) {
-      continue;
-    }
-    auto* model = window->GetTabStripModel();
-    model->CloseWebContentsAt(model->GetIndexOfTab(tab),
-                              TabCloseTypes::CLOSE_NONE);
-  }
-  PinnedTabCodec::WritePinnedTabs(profile);
-  prefs->CommitPendingWrite();
 }
 
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
@@ -933,8 +930,12 @@ void SchedulePinnedTabDiscards(
     BrowserWindowInterface* browser,
     uint32_t close_types,
     std::vector<content::WebContents*>& closing_contents) {
+  // Growser-gh114: with the sidebar set to Never, pins are ordinary pinned
+  // tabs in the strip, and closing one closes it.
   if (!(close_types & TabCloseTypes::CLOSE_USER_GESTURE) ||
-      !ShouldHostSidebarPinnedTabs(browser)) {
+      !ShouldHostSidebarPinnedTabs(browser) ||
+      browser->GetProfile()->GetPrefs()->GetInteger(kSidebarShowOption) ==
+          static_cast<int>(SidebarService::ShowSidebarOption::kShowNever)) {
     return;
   }
 

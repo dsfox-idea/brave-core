@@ -80,7 +80,6 @@ class BraveToolbarView : public ToolbarView,
   FRIEND_TEST_ALL_PREFIXES(BraveToolbarViewTest, ToolbarDividerNotShownTest);
 
   void ResetLocationBarBounds();
-  void ResetBookmarkButtonBounds();
   void UpdateBookmarkVisibility();
   void UpdateVerticalTabToggleVisibility();
   void UpdateVerticalTabTogglePlacement();

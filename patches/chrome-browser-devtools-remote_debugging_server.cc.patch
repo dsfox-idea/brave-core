@@ -1,0 +1,20 @@
+diff --git a/chrome/browser/devtools/remote_debugging_server.cc b/chrome/browser/devtools/remote_debugging_server.cc
+index 084c1427a65384a4cf8bb55c52a816cdaa9e9750..c99bad0eb238d4091c176020ca24f3e98d1d140a 100644
+--- a/chrome/browser/devtools/remote_debugging_server.cc
++++ b/chrome/browser/devtools/remote_debugging_server.cc
+@@ -166,12 +166,10 @@ IsRemoteDebuggingAllowed(const std::optional<bool>& is_default_user_data_dir,
+         RemoteDebuggingServer::NotStartedReason::kDisabledByPolicy);
+   }
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+-#if BUILDFLAG(GOOGLE_CHROME_BRANDING)
++  // Growser-gh95: the main profile refuses the debugging port and pipe
++  // in every build, as in Google Chrome; another --user-data-dir keeps
++  // them.
+   constexpr bool default_user_data_dir_check_enabled = true;
+-#else
+-  const bool default_user_data_dir_check_enabled =
+-      g_enable_default_user_data_dir_check_for_chromium_branding_for_testing;
+-#endif
+ 
+   if (default_user_data_dir_check_enabled &&
+       is_default_user_data_dir.value_or(true)) {

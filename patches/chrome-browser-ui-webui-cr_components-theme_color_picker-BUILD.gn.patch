@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/webui/cr_components/theme_color_picker/BUILD.gn b/chrome/browser/ui/webui/cr_components/theme_color_picker/BUILD.gn
+index cf1afaa9b03d58fcba6e808fca22782e8409215f..d1a719b6eb2a17c798b1e0b3be4e5b5530cc7622 100644
+--- a/chrome/browser/ui/webui/cr_components/theme_color_picker/BUILD.gn
++++ b/chrome/browser/ui/webui/cr_components/theme_color_picker/BUILD.gn
+@@ -21,6 +21,7 @@ source_set("customize_chrome_colors_impl") {
+     "customize_chrome_colors.h",
+   ]
+   deps = [
++    "//brave/ui/color:profile_color_presets",  # Growser-gh101
+     "//chrome/browser/new_tab_page/chrome_colors:generate_chrome_colors_info",
+     "//chrome/browser/new_tab_page/chrome_colors:selected_colors_info",
+     "//ui/base/mojom",

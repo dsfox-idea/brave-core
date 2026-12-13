@@ -184,6 +184,7 @@ if (is_android) {
       "src/org/chromium/chrome/browser/settings/BraveSearchEngineUtilsTest.java",
       "src/org/chromium/chrome/browser/settings/BraveSettingsActivityTest.java",
       "src/org/chromium/chrome/browser/settings/BraveSettingsLauncherImplTest.java",
+      "src/org/chromium/chrome/browser/settings/GrowserUpdatesPreferenceControllerTest.java",
       "src/org/chromium/components/browser_ui/settings/BraveSettingsIconTintUtilsTest.java",
     ]
 
@@ -196,6 +197,7 @@ if (is_android) {
       "//chrome/android:chrome_java",
       "//chrome/android/junit:chrome_junit_tests_helper",
       "//chrome/browser/flags:java",
+      "//chrome/browser/omaha/android:java",  # Growser-gh115
       "//chrome/browser/preferences:java",
       "//chrome/browser/profiles/android:java",  # Growser-327
       "//chrome/browser/safe_browsing/android:java",
@@ -327,9 +329,16 @@ if (is_android) {
 
   # Growser-378: the Android beta's update check.
   robolectric_library("brave_junit_tests_org.chromium.chrome.browser.omaha") {
-    sources = [ "src/org/chromium/chrome/browser/omaha/GrowserRequestGeneratorTest.java" ]
+    sources = [
+      "src/org/chromium/chrome/browser/omaha/GrowserRequestGeneratorTest.java",
+      # Growser-gh115: the browser updates setting.
+      "src/org/chromium/chrome/browser/omaha/GrowserUpdatesTest.java",
+    ]
 
     deps = [
+      "//base:base_java",
+      "//base:base_junit_test_support",
+      "//chrome/android:chrome_java",
       "//chrome/android/junit:chrome_junit_tests_helper",
       "//chrome/browser/omaha/android:java",
     ]

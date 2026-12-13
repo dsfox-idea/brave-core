@@ -143,14 +143,17 @@
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
+#include "components/blocked_content/popup_blocker_tab_helper.h"  // Growser-gh104
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/javascript_dialog_manager.h"  // Growser-gh88
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
 #include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/page_navigator.h"  // Growser-gh104
 #include "content/public/browser/render_frame_host.h"   // Growser-gh15
 #include "content/public/browser/web_contents.h"           // Growser-gh61
 #include "content/public/browser/web_contents_delegate.h"  // Growser-gh92
 #include "content/public/common/content_features.h"  // Growser-gh92
+#include "content/public/common/referrer.h"  // Growser-gh104
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"  // Growser-gh61
 #include "content/public/test/test_navigation_observer.h"  // Growser-gh61
@@ -165,6 +168,7 @@
 #include "ui/base/models/combobox_model.h"  // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/base/page_transition_types.h"  // Growser-gh104
 #include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
@@ -3334,6 +3338,333 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
             toggle->GetBoundsInScreen().CenterPoint().x());
 }
 
+// Growser-gh104: pins send navigations to other sites to regular tabs.
+class SidebarPinnedTabNavigationBrowserTest
+    : public SidebarPinnedTabsBrowserTest {
+ protected:
+  void SetUpOnMainThread() override {
+    SidebarPinnedTabsBrowserTest::SetUpOnMainThread();
+    host_resolver()->AddRule("*", "127.0.0.1");
+    ASSERT_TRUE(embedded_test_server()->Start());
+    SetShowPinnedTabs(true);
+
+    const auto home =
+        embedded_test_server()->GetURL("app.test", "/title1.html");
+    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+        browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+    pin_ = tab_model()->GetActiveTab()->GetHandle();
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+    tab_model()->ActivateTabAt(tab_model()->IndexOfFirstNonPinnedTab());
+    RunLayout();
+
+    const int pin_index = tab_model()->GetIndexOfTab(pin_.Get());
+    ASSERT_GE(pin_index, 0);
+    ASSERT_LT(pin_index, HostedBySidebar());
+    auto* entry = EntryAt(pin_index);
+    const auto center = entry->GetLocalBounds().CenterPoint();
+    ASSERT_TRUE(entry->OnMousePressed(
+        MouseEventAt(ui::EventType::kMousePressed, center)));
+    entry->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
+    ASSERT_EQ(pin_.Get(), tab_model()->GetActiveTab());
+  }
+
+  content::WebContents* pinned_contents() { return pin_.Get()->GetContents(); }
+
+  void OpenFromBrowser(const GURL& url, ui::PageTransition transition) {
+    browser()->OpenURL(
+        content::OpenURLParams::CreateBrowserInitiated(
+            url, ui::mojom::WindowOpenDisposition::kCurrentTab, transition),
+        /*navigation_handle_callback=*/{});
+  }
+
+  void ExpectRegularTabForNavigation(const GURL& destination,
+                                     base::FunctionRef<void()> navigate) {
+    ASSERT_TRUE(pin_.Get());
+    tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(pin_.Get()));
+    auto* original_contents = pinned_contents();
+    const auto original_url = original_contents->GetLastCommittedURL();
+    const auto& controller = original_contents->GetController();
+    const auto original_entry_id =
+        controller.GetLastCommittedEntry()->GetUniqueID();
+    const int original_count = tab_model()->count();
+
+    content::TestNavigationObserver observer(destination);
+    observer.WatchExistingWebContents();
+    observer.StartWatchingNewWebContents();
+    navigate();
+    observer.Wait();
+
+    EXPECT_TRUE(observer.last_navigation_succeeded());
+    EXPECT_EQ(original_count + 1, tab_model()->count());
+    EXPECT_FALSE(tab_model()->GetActiveTab()->IsPinned());
+    EXPECT_EQ(destination,
+              tab_model()->GetActiveWebContents()->GetLastCommittedURL());
+    ASSERT_TRUE(pin_.Get());
+    EXPECT_TRUE(pin_.Get()->IsPinned());
+    ASSERT_EQ(original_contents, pinned_contents());
+    EXPECT_EQ(original_url, pinned_contents()->GetLastCommittedURL());
+    EXPECT_EQ(original_entry_id,
+              controller.GetLastCommittedEntry()->GetUniqueID());
+  }
+
+  void ExpectNavigationStaysInPin(const GURL& destination,
+                                  base::FunctionRef<void()> navigate) {
+    ASSERT_TRUE(pin_.Get());
+    tab_model()->ActivateTabAt(tab_model()->GetIndexOfTab(pin_.Get()));
+    auto* pin = pinned_contents();
+    auto* popup_blocker =
+        blocked_content::PopupBlockerTabHelper::FromWebContents(pin);
+    ASSERT_TRUE(popup_blocker);
+    const auto blocked = popup_blocker->GetBlockedPopupsCount();
+    const int tab_count = tab_model()->count();
+
+    content::TestNavigationObserver observer(pin);
+    navigate();
+    observer.Wait();
+
+    EXPECT_TRUE(observer.last_navigation_succeeded());
+    EXPECT_EQ(destination, pin->GetLastCommittedURL());
+    EXPECT_EQ(tab_count, tab_model()->count());
+    EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+    EXPECT_EQ(blocked, popup_blocker->GetBlockedPopupsCount());
+  }
+
+ private:
+  tabs::TabHandle pin_;
+};
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsSameSiteNavigationAndCrossSiteSubframesInPin) {
+  auto* pin = pinned_contents();
+  const int tab_count = tab_model()->count();
+  const auto same_site =
+      embedded_test_server()->GetURL("cdn.app.test", "/title2.html");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, same_site));
+  EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(same_site, pin->GetLastCommittedURL());
+
+  ASSERT_TRUE(content::ExecJs(pin, R"(
+    const frame = document.createElement('iframe');
+    frame.id = 'other-site';
+    document.body.appendChild(frame);
+  )"));
+  const auto outside =
+      embedded_test_server()->GetURL("outside.test", "/title3.html");
+  ASSERT_TRUE(content::NavigateIframeToURL(pin, "other-site", outside));
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(same_site, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsExistingCrossSiteHistoryInPin) {
+  const auto previous =
+      embedded_test_server()->GetURL("outside.test", "/title1.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      browser(), previous, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  const auto home = embedded_test_server()->GetURL("app.test", "/title2.html");
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), home));
+  auto* history_pin = tab_model()->GetActiveWebContents();
+  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  RunLayout();
+  const int count = tab_model()->count();
+
+  content::TestNavigationObserver observer(history_pin);
+  history_pin->GetController().GoBack();
+  observer.Wait();
+
+  EXPECT_TRUE(observer.last_navigation_succeeded());
+  EXPECT_EQ(previous, history_pin->GetLastCommittedURL());
+  EXPECT_EQ(history_pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(count, tab_model()->count());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteScriptNavigationWithGestureInRegularTab) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectRegularTabForNavigation(destination, [&] {
+    EXPECT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", destination)));
+  });
+}
+
+// Auto-submitted sign-in forms and scripted redirects have no gesture; they
+// must finish in the pin instead of turning into blocked popups.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsCrossSiteNavigationWithoutGestureInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectNavigationStaysInPin(destination, [&] {
+    ASSERT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", destination),
+        content::EXECUTE_SCRIPT_NO_USER_GESTURE));
+  });
+}
+
+// A session that expired sends the click through the identity provider; the
+// sign-in has to land back in the pin.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsRedirectOfSameSiteNavigationInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  const auto redirect = embedded_test_server()->GetURL(
+      "app.test", "/server-redirect?" + destination.spec());
+  ExpectNavigationStaysInPin(destination, [&] {
+    ASSERT_TRUE(content::ExecJs(
+        pinned_contents(),
+        content::JsReplace("location.assign($1)", redirect)));
+  });
+}
+
+// Loads that code starts on the tab (extensions' tabs.update, browser
+// features) are not the user leaving the pin.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsProgrammaticLoadInPin) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectNavigationStaysInPin(destination, [&] {
+    pinned_contents()->GetController().LoadURL(
+        destination, content::Referrer(), ui::PAGE_TRANSITION_LINK, {});
+  });
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteGestureNavigationFromPrivatePin) {
+  auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
+  auto* private_tabs = private_browser->GetTabStripModel();
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(
+      private_browser,
+      embedded_test_server()->GetURL("app.test", "/title1.html")));
+  private_tabs->SetTabPinned(0, true);
+  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+      private_browser, GURL(url::kAboutBlankURL),
+      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+  auto* private_view = BrowserView::GetBrowserViewForBrowser(private_browser);
+  views::test::RunScheduledLayout(private_view);
+  private_view->DeprecatedLayoutImmediately();
+  auto* pin = private_tabs->GetWebContentsAt(0);
+  private_tabs->ActivateTabAt(0);
+  const int tab_count = private_tabs->count();
+
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  content::TestNavigationObserver observer(destination);
+  observer.StartWatchingNewWebContents();
+  ASSERT_TRUE(content::ExecJs(
+      pin, content::JsReplace("location.assign($1)", destination)));
+  observer.Wait();
+
+  EXPECT_EQ(tab_count + 1, private_tabs->count());
+  EXPECT_EQ(destination, private_tabs->GetActiveWebContents()->GetURL());
+  EXPECT_NE(destination, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       OpensCrossSiteBrowserNavigationInRegularTab) {
+  const auto typed_url =
+      embedded_test_server()->GetURL("outside.test", "/title2.html");
+  ExpectRegularTabForNavigation(typed_url, [&] {
+    OpenFromBrowser(typed_url, ui::PAGE_TRANSITION_TYPED);
+  });
+  const auto bookmark =
+      embedded_test_server()->GetURL("outside.test", "/title3.html");
+  ExpectRegularTabForNavigation(bookmark, [&] {
+    OpenFromBrowser(bookmark, ui::PAGE_TRANSITION_AUTO_BOOKMARK);
+  });
+}
+
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsNewPinHomeAndItsRedirectInPin) {
+  const int tab_count = tab_model()->count();
+  const auto landing =
+      embedded_test_server()->GetURL("canonical.test", "/title2.html");
+  const auto home = embedded_test_server()->GetURL(
+      "alias.test", "/server-redirect?" + landing.spec());
+
+  content::TestNavigationObserver observer(landing);
+  observer.WatchExistingWebContents();
+  observer.StartWatchingNewWebContents();
+  auto* pin =
+      chrome::AddAndReturnTabAt(browser(), home, -1,
+                                /*foreground=*/true,
+                                /*group=*/std::nullopt, /*pinned=*/true);
+  ASSERT_TRUE(pin);
+  EditSidebarPin(browser(), pin, u"New pin", home, {});
+  observer.Wait();
+
+  ASSERT_TRUE(observer.last_navigation_succeeded());
+  EXPECT_EQ(tab_count + 1, tab_model()->count());
+  ASSERT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_TRUE(tab_model()->GetActiveTab()->IsPinned());
+  EXPECT_EQ(landing, pin->GetLastCommittedURL());
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(home, *GetPinnedTabHomeURL(pin));
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       KeepsEditedHomeAndItsRedirectInPin) {
+  auto* pin = pinned_contents();
+  const int tab_count = tab_model()->count();
+  const auto landing =
+      embedded_test_server()->GetURL("canonical.test", "/title2.html");
+  const auto edited_home = embedded_test_server()->GetURL(
+      "alias.test", "/server-redirect?" + landing.spec());
+
+  content::TestNavigationObserver observer(landing);
+  observer.WatchExistingWebContents();
+  observer.StartWatchingNewWebContents();
+  EditSidebarPin(browser(), pin, u"Edited pin", edited_home, {});
+  observer.Wait();
+
+  ASSERT_TRUE(observer.last_navigation_succeeded());
+  ASSERT_EQ(tab_count, tab_model()->count());
+  ASSERT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_TRUE(tab_model()->GetActiveTab()->IsPinned());
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(edited_home, *GetPinnedTabHomeURL(pin));
+  EXPECT_EQ(landing, pin->GetLastCommittedURL());
+
+  const auto related =
+      embedded_test_server()->GetURL("cdn.canonical.test", "/title3.html");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, related));
+  EXPECT_EQ(tab_count, tab_model()->count());
+  EXPECT_EQ(pin, tab_model()->GetActiveWebContents());
+  EXPECT_EQ(related, pin->GetLastCommittedURL());
+}
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       PreservesCrossSiteFormPostInRegularTab) {
+  const auto destination =
+      embedded_test_server()->GetURL("outside.test", "/echo");
+  const auto submit_form = content::JsReplace(R"(
+    const form = document.createElement('form');
+    form.action = $1;
+    form.method = 'post';
+    const input = document.createElement('input');
+    input.name = 'sent';
+    input.value = 'from-pin';
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+  )",
+                                              destination);
+  ExpectRegularTabForNavigation(destination, [&] {
+    EXPECT_TRUE(content::ExecJs(pinned_contents(), submit_form));
+  });
+
+  auto* target = tab_model()->GetActiveWebContents();
+  EXPECT_TRUE(
+      target->GetController().GetLastCommittedEntry()->GetHasPostData());
+  EXPECT_EQ("sent=from-pin",
+            content::EvalJs(target, "document.body.textContent"));
+}
+
 // Growser-gh61, Growser-gh77: pins appear in the sidebar by default and stay
 // there - the old "show pinned tabs" setting no longer sends them back to the
 // tab strip.
@@ -3562,8 +3893,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSessionRestoreBrowserTest,
   EXPECT_TRUE(second->GetController().CanGoBack());
 }
 
-// Growser-gh88: a disabled sidebar keeps its pins out of session restore until the
-// user enables the sidebar again.
+// Growser-gh88, Growser-gh114: startup with the show option the profile saved.
 class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
  public:
   SidebarPinSuspensionBrowserTest() {
@@ -3574,273 +3904,16 @@ class SidebarPinSuspensionBrowserTest : public SidebarBrowserTest {
   bool ShouldForceShowAlwaysOption() const override { return false; }
 };
 
+// Growser-gh114: a profile from a build that suspended pins under Never gets
+// them back once at startup, as pinned tabs, even while Never is still set.
+// Use the real codec to build that saved state.
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       ToolbarHideSuspendsPinWithBeforeUnloadHandler) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  auto* profile = browser()->GetProfile();
-  auto* prefs = profile->GetPrefs();
-  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
-  prefs->SetBoolean(kShowSidePanelButton, true);
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
-
-  ASSERT_TRUE(embedded_test_server()->Start());
-  const GURL home = embedded_test_server()->GetURL("/title1.html");
-  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-  const auto handle = tab_model()->GetActiveTab()->GetHandle();
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
-  auto* contents = handle.Get()->GetContents();
-
-  // Registering a beforeunload handler does not itself cancel the close.
-  ASSERT_TRUE(content::ExecJs(
-      contents, "window.addEventListener('beforeunload', () => {});"));
-  ASSERT_TRUE(
-      base::test::RunUntil([&] { return contents->NeedToFireBeforeUnload(); }));
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return controller()->pinned_tab_count_hosted_by_sidebar() == 1; }));
-
-  auto* button = GetSidePanelToolbarButton();
-  ASSERT_TRUE(button);
-  ASSERT_TRUE(button->GetVisible());
-  button->button_controller()->NotifyClick();
-  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
-  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
-  ASSERT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
-
-  button->button_controller()->NotifyClick();
-  EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
-           prefs->GetList(kSidebarSuspendedPins).empty();
-  }));
-  auto* restored_home = GetPinnedTabHomeURL(tab_model()->GetWebContentsAt(0));
-  ASSERT_TRUE(restored_home);
-  EXPECT_EQ(home, *restored_home);
-}
-
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       ToolbarHideKeepsPinWhenBeforeUnloadIsCancelled) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  auto* profile = browser()->GetProfile();
-  auto* prefs = profile->GetPrefs();
-  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
-  prefs->SetBoolean(kShowSidePanelButton, true);
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
-
-  ASSERT_TRUE(embedded_test_server()->Start());
-  const GURL home = embedded_test_server()->GetURL("/title1.html");
-  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-  const auto handle = tab_model()->GetActiveTab()->GetHandle();
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
-  auto* contents = handle.Get()->GetContents();
-  ASSERT_TRUE(content::ExecJs(contents, R"(
-    window.onbeforeunload = event => {
-      event.preventDefault();
-      event.returnValue = 'unsaved';
-    };
-  )"));
-  content::PrepContentsForBeforeUnloadTest(contents);
-  ASSERT_TRUE(
-      base::test::RunUntil([&] { return contents->NeedToFireBeforeUnload(); }));
-  auto* dialog_manager =
-      contents->GetDelegate()->GetJavaScriptDialogManager(contents);
-  ASSERT_TRUE(dialog_manager);
-
-  auto* button = GetSidePanelToolbarButton();
-  ASSERT_TRUE(button);
-  button->button_controller()->NotifyClick();
-  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(ui_test_utils::WaitForAppModalDialog());
-  ASSERT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
-  ASSERT_TRUE(dialog_manager->HandleJavaScriptDialog(
-      contents, /*accept=*/false, /*prompt_override=*/nullptr));
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return prefs->GetList(kSidebarSuspendedPins).empty(); }));
-  ASSERT_TRUE(handle.Get());
-  ASSERT_EQ(contents, handle.Get()->GetContents());
-  EXPECT_TRUE(handle.Get()->IsPinned());
-  ASSERT_TRUE(content::ExecJs(contents, "window.onbeforeunload = null;"));
-
-  button->button_controller()->NotifyClick();
-  ASSERT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
-  base::RunLoop().RunUntilIdle();
-  EXPECT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
-  EXPECT_EQ(contents, tab_model()->GetWebContentsAt(0));
-}
-
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       RapidToolbarToggleSuspendsLivePinAgain) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  auto* profile = browser()->GetProfile();
-  auto* prefs = profile->GetPrefs();
-  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
-  prefs->SetBoolean(kShowSidePanelButton, true);
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
-
-  auto* button = GetSidePanelToolbarButton();
-  ASSERT_TRUE(button);
-  button->button_controller()->NotifyClick();
-  ASSERT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(prefs->GetBoolean(kSidebarPinsSuspendedForNever));
-
-  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), GURL("about:blank#rapid-toggle-pin"),
-      ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-  const auto handle = tab_model()->GetActiveTab()->GetHandle();
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
-
-  // The second click arrives before the posted restore from the first click.
-  button->button_controller()->NotifyClick();
-  ASSERT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
-  button->button_controller()->NotifyClick();
-  ASSERT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
-  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
-  EXPECT_EQ(1u, prefs->GetList(kSidebarSuspendedPins).size());
-}
-
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       DeferredClosePreservesSidebarPin) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  auto* profile = browser()->GetProfile();
-  auto* profile_prefs = profile->GetPrefs();
-  profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
-
-  ASSERT_TRUE(embedded_test_server()->Start());
-  const GURL home = embedded_test_server()->GetURL("/title1.html");
-  ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-      browser(), home, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-      ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-  auto* contents = tab_model()->GetActiveWebContents();
-  const auto handle = tab_model()->GetActiveTab()->GetHandle();
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
-  EditSidebarPin(browser(), contents, u"Deferred pin", home, {});
-
-  // A pagehide listener defers close without asking the user for confirmation.
-  ASSERT_TRUE(content::ExecJs(
-      contents, "window.addEventListener('pagehide', () => {});"));
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return contents->NeedToFireBeforeUnloadOrUnloadEvents(); }));
-  ASSERT_FALSE(contents->NeedToFireBeforeUnload());
-
-  service->SetSidebarShowOption(ShowOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil([&] { return !handle.Get(); }));
-  EXPECT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
-  ASSERT_EQ(1u, profile_prefs->GetList(kSidebarSuspendedPins).size());
-
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
-           profile_prefs->GetList(kSidebarSuspendedPins).empty();
-  }));
-  EXPECT_EQ(2, tab_model()->count());
-  auto* restored = tab_model()->GetWebContentsAt(0);
-  const auto* restored_home = GetPinnedTabHomeURL(restored);
-  const auto* restored_label = GetPinnedTabLabel(restored);
-  ASSERT_TRUE(restored_home);
-  ASSERT_TRUE(restored_label);
-  EXPECT_EQ(home, *restored_home);
-  EXPECT_EQ(u"Deferred pin", *restored_label);
-}
-
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       PRE_ReenablingSidebarAfterRestartRestoresPins) {
-  auto* profile = browser()->GetProfile();
-  profile->GetPrefs()->SetBoolean(kSidebarShowPinnedTabs, true);
-  SessionStartupPref::SetStartupPref(
-      profile, SessionStartupPref(SessionStartupPref::LAST));
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
-                                         GURL("about:blank#ordinary-tab")));
-
-  const GURL first_url("about:blank#first-suspended-pin");
-  const GURL second_url("about:blank#second-suspended-pin");
-  for (const GURL& url : {first_url, second_url}) {
-    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
-        browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
-    tab_model()->SetTabPinned(tab_model()->active_index(), true);
-  }
-
-  SkBitmap custom_icon;
-  custom_icon.allocN32Pixels(16, 16);
-  custom_icon.eraseColor(SK_ColorMAGENTA);
-  const auto encoded_icon =
-      gfx::PNGCodec::EncodeBGRASkBitmap(custom_icon, false);
-  ASSERT_TRUE(encoded_icon);
-  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(0), u"First pin",
-                 first_url, {});
-  EditSidebarPin(browser(), tab_model()->GetWebContentsAt(1), u"Second pin",
-                 second_url, base::Base64Encode(*encoded_icon));
-  base::RunLoop().RunUntilIdle();
-  ASSERT_EQ(2u, profile->GetPrefs()->GetList(prefs::kPinnedTabs).size());
-
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == 0 &&
-           profile->GetPrefs()->GetList(kSidebarSuspendedPins).size() == 2;
-  }));
-  ASSERT_EQ(1, tab_model()->count());
-  EXPECT_EQ(GURL("about:blank#ordinary-tab"),
-            tab_model()->GetActiveWebContents()->GetVisibleURL());
-}
-
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       ReenablingSidebarAfterRestartRestoresPins) {
-  auto* profile = browser()->GetProfile();
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowNever,
-            service->GetSidebarShowOption());
-  ASSERT_EQ(0, tab_model()->IndexOfFirstNonPinnedTab());
-  ASSERT_EQ(2u, profile->GetPrefs()->GetList(kSidebarSuspendedPins).size());
-
-  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == 2 &&
-           profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty();
-  }));
-  auto* first = tab_model()->GetWebContentsAt(0);
-  auto* second = tab_model()->GetWebContentsAt(1);
-  ASSERT_TRUE(GetPinnedTabHomeURL(first));
-  ASSERT_TRUE(GetPinnedTabHomeURL(second));
-  ASSERT_TRUE(GetPinnedTabLabel(first));
-  ASSERT_TRUE(GetPinnedTabLabel(second));
-  EXPECT_EQ(GURL("about:blank#first-suspended-pin"),
-            *GetPinnedTabHomeURL(first));
-  EXPECT_EQ(GURL("about:blank#second-suspended-pin"),
-            *GetPinnedTabHomeURL(second));
-  EXPECT_EQ(u"First pin", *GetPinnedTabLabel(first));
-  EXPECT_EQ(u"Second pin", *GetPinnedTabLabel(second));
-  const auto icon = GetPinnedTabCustomIcon(second);
-  ASSERT_FALSE(icon.isNull());
-  EXPECT_EQ(SK_ColorMAGENTA,
-            icon.GetRepresentation(1.0f).GetBitmap().getColor(0, 0));
-}
-
-// Growser-gh88: an enabled startup can find pins that were saved before a stopped
-// re-enable operation finished. Use the real codec to build that saved state.
-IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       PRE_EnabledStartupRestoresSuspendedPins) {
+                       PRE_StartupRestoresSuspendedPinsUnderNever) {
   auto* profile = browser()->GetProfile();
   auto* profile_prefs = profile->GetPrefs();
   profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
   SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
-      SidebarService::ShowSidebarOption::kShowAlways);
+      SidebarService::ShowSidebarOption::kShowNever);
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
                                          GURL("about:blank#pending-restore")));
   const int index = tab_model()->active_index();
@@ -3859,10 +3932,10 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       EnabledStartupRestoresSuspendedPins) {
+                       StartupRestoresSuspendedPinsUnderNever) {
   auto* profile = browser()->GetProfile();
   auto* service = SidebarServiceFactory::GetForProfile(profile);
-  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowAlways,
+  ASSERT_EQ(SidebarService::ShowSidebarOption::kShowNever,
             service->GetSidebarShowOption());
   ASSERT_TRUE(base::test::RunUntil([&] {
     return tab_model()->IndexOfFirstNonPinnedTab() == 1 &&
@@ -3873,47 +3946,34 @@ IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
   EXPECT_EQ(GURL("about:blank#pending-restore"), *restored);
 }
 
-// Growser-gh88: older profiles could keep live pins while Never was selected.
+// Growser-gh114: pins kept as tabs under Never survive a restart, once each.
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       PRE_StartupKeepsLegacyNeverPins) {
-  using ShowOption = SidebarService::ShowSidebarOption;
+                       PRE_NeverKeepsPinsAcrossRestart) {
   auto* profile = browser()->GetProfile();
-  auto* profile_prefs = profile->GetPrefs();
-  profile_prefs->SetBoolean(kSidebarShowPinnedTabs, true);
-  SessionStartupPref::SetStartupPref(
-      profile, SessionStartupPref(SessionStartupPref::LAST));
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  service->SetSidebarShowOption(ShowOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return profile_prefs->GetBoolean(kSidebarPinsSuspendedForNever);
-  }));
-
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
-                                         GURL("about:blank#legacy-never-pin")));
-  tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowNever);
+  for (const char* ref : {"#a", "#b"}) {
+    ASSERT_TRUE(ui_test_utils::NavigateToURLWithDisposition(
+        browser(), GURL(std::string("about:blank") + ref),
+        ui::mojom::WindowOpenDisposition::kNewForegroundTab,
+        ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP));
+    tab_model()->SetTabPinned(tab_model()->active_index(), true);
+  }
   base::RunLoop().RunUntilIdle();
-  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
-  ASSERT_EQ(1u, profile_prefs->GetList(prefs::kPinnedTabs).size());
-  ASSERT_TRUE(profile_prefs->GetList(kSidebarSuspendedPins).empty());
-
-  profile_prefs->ClearPref(kSidebarPinsSuspendedForNever);
-  profile_prefs->CommitPendingWrite();
+  ASSERT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
+  PinnedTabCodec::WritePinnedTabs(profile);
+  profile->GetPrefs()->CommitPendingWrite();
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinSuspensionBrowserTest,
-                       StartupKeepsLegacyNeverPins) {
+                       NeverKeepsPinsAcrossRestart) {
   auto* profile = browser()->GetProfile();
-  auto* profile_prefs = profile->GetPrefs();
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
   ASSERT_EQ(SidebarService::ShowSidebarOption::kShowNever,
-            service->GetSidebarShowOption());
+            SidebarServiceFactory::GetForProfile(profile)
+                ->GetSidebarShowOption());
   base::RunLoop().RunUntilIdle();
-  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
-  EXPECT_EQ(GURL("about:blank#legacy-never-pin"),
-            tab_model()->GetWebContentsAt(0)->GetVisibleURL());
-  EXPECT_EQ(1u, profile_prefs->GetList(prefs::kPinnedTabs).size());
-  EXPECT_TRUE(profile_prefs->GetList(kSidebarSuspendedPins).empty());
+  EXPECT_EQ(2, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(profile->GetPrefs()->GetList(kSidebarSuspendedPins).empty());
 }
 
 // Growser-gh61
@@ -4429,6 +4489,58 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, HiddenAndBackAgain) {
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-gh113: a retracted hover sidebar still owns its pins. Before the fix
+// they were drawn in the strip while it was retracted and moved back on every
+// reveal.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       RetractedHoverSidebarKeepsPins) {
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+
+  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+  service->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  auto* sidebar_container = GetSidebarContainerView();
+  WaitUntil(base::BindLambdaForTesting(
+      [&]() { return sidebar_container->width() == 0; }));
+  ASSERT_FALSE(sidebar_container->IsSidebarVisible());
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+
+  // A pin added while retracted goes to the sidebar too.
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  tab_model()->SetTabPinned(tab_model()->count() - 1, true);
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  EXPECT_EQ(0, DrawnByTabStrip());
+
+  ShowSidebar();
+  WaitUntil(base::BindLambdaForTesting(
+      [&]() { return sidebar_container->IsSidebarVisible(); }));
+  RunLayout();
+  EXPECT_EQ(kPinnedTabCount + 1, HostedBySidebar());
+  ExpectNoTabLostOrDoubled();
+}
+
+// Growser-gh113: switching from Never to On mouse over leaves the sidebar
+// hidden, with no visibility change; the pins still return to it.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       SwitchingFromNeverToHoverHostsPins) {
+  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  RunLayout();
+  ASSERT_EQ(0, HostedBySidebar());
+  ASSERT_EQ(kPinnedTabCount, DrawnByTabStrip());
+
+  service->SetSidebarShowOption(
+      SidebarService::ShowSidebarOption::kShowOnMouseOver);
+  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
+  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
+  RunLayout();
+  EXPECT_EQ(0, DrawnByTabStrip());
+}
+
 // Growser-gh77: pins live only in the sidebar, with vertical tabs too - the
 // sidebar keeps hosting them and the vertical strip draws none.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
@@ -4444,137 +4556,47 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(0, DrawnByTabStrip());
 }
 
-// Growser-gh88: enabling hover restores the pins so the sidebar can host them.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       SwitchingFromNeverToHoverRestoresPins) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  SetShowPinnedTabs(true);
+// Growser-gh114: Never hands the pins to the strip as the same live tabs -
+// the page the user moved to stays - and showing the sidebar takes them back.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, NeverKeepsPinsLive) {
+  RunLayout();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  const GURL moved("about:blank#moved");
+  auto* first = tab_model()->GetWebContentsAt(0);
+  ASSERT_TRUE(content::NavigateToURL(first, moved));
+
   auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  service->SetSidebarShowOption(ShowOption::kShowNever);
-  HideSidebar();
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
-  EXPECT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(0, DrawnByTabStrip());
-
-  service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
-  }));
-  ShowSidebar();
-  ASSERT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  base::RunLoop().RunUntilIdle();
   RunLayout();
+  ASSERT_EQ(kPinnedTabCount, tab_model()->IndexOfFirstNonPinnedTab());
+  EXPECT_EQ(first, tab_model()->GetWebContentsAt(0));
+  EXPECT_FALSE(first->WasDiscarded());
+  EXPECT_EQ(moved, first->GetLastCommittedURL());
+  EXPECT_EQ(0, HostedBySidebar());
+  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+
+  service->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
+  base::RunLoop().RunUntilIdle();
+  RunLayout();
+  EXPECT_EQ(first, tab_model()->GetWebContentsAt(0));
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
-  EXPECT_EQ(0, DrawnByTabStrip());
+  ExpectNoTabLostOrDoubled();
 }
 
-class SharedSidebarPinnedTabsBrowserTest : public SidebarPinnedTabsBrowserTest {
- private:
-  base::test::ScopedFeatureList shared_pins_{tabs::kBraveSharedPinnedTabs};
-};
+// Growser-gh114: under Never a pin is an ordinary pinned tab, so Close Tab
+// closes it rather than discarding it to keep a sidebar entry.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, NeverCloseTabClosesPin) {
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  base::RunLoop().RunUntilIdle();
+  const int count = tab_model()->count();
+  ASSERT_EQ(kPinnedTabCount, tab_model()->IndexOfFirstNonPinnedTab());
 
-// Growser-gh88: close the shared pins in every window and save each pin once.
-IN_PROC_BROWSER_TEST_F(SharedSidebarPinnedTabsBrowserTest,
-                       DisablingSidebarSuspendsSharedPinsInBothWindows) {
-  auto* profile = browser()->GetProfile();
-  profile->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab, true);
-  SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-  auto* second = chrome::OpenEmptyWindow(
-      profile, /*should_trigger_session_restore=*/false);
-  ASSERT_TRUE(second);
-  auto* second_model = second->GetTabStripModel();
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return second_model->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
-  }));
-
-  SidebarServiceFactory::GetForProfile(profile)->SetSidebarShowOption(
-      SidebarService::ShowSidebarOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == 0 &&
-           second_model->IndexOfFirstNonPinnedTab() == 0;
-  }));
-  EXPECT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
-  RunLayout();
-
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(0, DrawnByTabStrip());
-  EXPECT_EQ(static_cast<size_t>(kPinnedTabCount),
-            profile->GetPrefs()->GetList(kSidebarSuspendedPins).size());
-}
-
-// Growser-gh88: temporarily showing the viewport keeps the saved pins suspended.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       ManuallyOpenedSidebarKeepsPinsSuspended) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  SetShowPinnedTabs(true);
-  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-  auto* service = SidebarServiceFactory::GetForProfile(browser()->GetProfile());
-  service->SetSidebarShowOption(ShowOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
-  ASSERT_FALSE(GetSidebarContainerView()->IsSidebarVisible());
-
-  controller()->ToggleSidebarPinning();
-  RunLayout();
-  EXPECT_TRUE(GetSidebarContainerView()->IsSidebarVisible());
-  EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  EXPECT_EQ(0, HostedBySidebar());
-  EXPECT_EQ(0, DrawnByTabStrip());
-
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount;
-  }));
-  RunLayout();
-  EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
-  EXPECT_EQ(0, DrawnByTabStrip());
-}
-
-// Growser-gh88: a newly pinned copy of a suspended page represents another tab.
-IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       RestoringSuspendedPinsKeepsNewIdenticalPin) {
-  using ShowOption = SidebarService::ShowSidebarOption;
-  auto* profile = browser()->GetProfile();
-  profile->GetPrefs()->SetBoolean(brave_tabs::kSharedPinnedTab, false);
-  SetShowPinnedTabs(true);
-  const GURL url("about:blank#identical-pin");
-  auto add_identical_pin = [&] {
-    if (!ui_test_utils::NavigateToURLWithDisposition(
-            browser(), url, ui::mojom::WindowOpenDisposition::kNewForegroundTab,
-            ui_test_utils::BROWSER_TEST_WAIT_FOR_LOAD_STOP)) {
-      return false;
-    }
-    tab_model()->SetTabPinned(tab_model()->active_index(), true);
-    return true;
-  };
-
-  ASSERT_TRUE(add_identical_pin());
-  auto* service = SidebarServiceFactory::GetForProfile(profile);
-  service->SetSidebarShowOption(ShowOption::kShowNever);
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return tab_model()->IndexOfFirstNonPinnedTab() == 0; }));
-
-  ASSERT_TRUE(add_identical_pin());
-  const auto new_pin = tab_model()->GetActiveTab()->GetHandle();
-  ASSERT_EQ(1, tab_model()->IndexOfFirstNonPinnedTab());
-  service->SetSidebarShowOption(ShowOption::kShowAlways);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return tab_model()->IndexOfFirstNonPinnedTab() == kPinnedTabCount + 2;
-  }));
-
-  ASSERT_TRUE(new_pin.Get());
-  EXPECT_TRUE(new_pin.Get()->IsPinned());
-  int matches = 0;
-  for (int i = 0; i < tab_model()->IndexOfFirstNonPinnedTab(); ++i) {
-    auto* home = GetPinnedTabHomeURL(tab_model()->GetWebContentsAt(i));
-    if (home && *home == url) {
-      ++matches;
-    }
-  }
-  EXPECT_EQ(2, matches);
+  tab_model()->CloseWebContentsAt(0, TabCloseTypes::CLOSE_USER_GESTURE);
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(count - 1, tab_model()->count());
+  EXPECT_EQ(kPinnedTabCount - 1, tab_model()->IndexOfFirstNonPinnedTab());
 }
 
 // Growser-gh61: sidebar entries mirror the pinned tabs in tab strip order.

@@ -1,0 +1,27 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser profile preset seed.
+    regex:
+      pattern: '#include "chrome/browser/new_tab_page/chrome_colors/generated_colors_info.h"'
+      replace: |-
+        #include "brave/ui/color/profile_color_presets.h"  // Growser-gh101
+        #include "chrome/browser/new_tab_page/chrome_colors/generated_colors_info.h"
+
+  - description: Add the Black preset to the shared profile color swatches.
+    regex:
+      pattern: 'std::array<DynamicColorInfo, 13>{'
+      replace: 'std::array<DynamicColorInfo, 14>{  // Growser-gh101'
+
+  - description: Use the shared Black seed with the neutral color scheme.
+    regex:
+      re_pattern: '(IDS_NTP_COLORS_VIOLET,\n\s*ui::mojom::BrowserColorVariant::kTonalSpot\),)\n'
+      replace: |
+        \1
+                DynamicColorInfo(/*id=*/15,  // Growser-gh101
+                                 brave::kBlackProfileColorSeed,
+                                 IDS_NTP_COLORS_BLACK,
+                                 ui::mojom::BrowserColorVariant::kNeutral),

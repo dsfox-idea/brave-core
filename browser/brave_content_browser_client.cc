@@ -88,6 +88,7 @@
 #include "brave/components/password_strength_meter/password_strength_meter.mojom.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/components/psst/buildflags/buildflags.h"
+#include "brave/components/query_filter/browser/query_filter_throttle.h"
 #include "brave/components/request_otr/common/buildflags/buildflags.h"
 #include "brave/components/skus/buildflags/buildflags.h"
 #include "brave/components/skus/common/skus_utils.h"
@@ -270,6 +271,10 @@ using extensions::ChromeContentBrowserClientExtensionsPart;
 #include "brave/browser/traffic_control/traffic_control_service_factory.h"
 #include "brave/components/traffic_control/core/common/features.h"
 #include "brave/components/traffic_control/core/mojom/traffic_control.mojom.h"
+#endif
+
+#if defined(TOOLKIT_VIEWS)
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-gh104
 #endif
 
 #if !BUILDFLAG(IS_ANDROID)
@@ -1226,6 +1231,20 @@ BraveContentBrowserClient::CreateURLLoaderThrottles(
       request, browser_context, wc_getter, navigation_ui_data,
       frame_tree_node_id, navigation_id);
 
+  // Intercept navigations only. We don't yet have a renderer side throttler for
+  // the same, which would encompass a wider array for n/w requests like
+  // sub-resources, fetch etc. Currently, those requests are handled via
+  // brave_site_hacks_network_delegate_helper.
+  // TODO(https://github.com/brave/brave-browser/issues/61817): Add a renderer
+  // side throttler.
+  Profile* profile = Profile::FromBrowserContext(browser_context);
+  if (auto query_filter_throttle =
+          query_filter::QueryFilterThrottle::MaybeCreateThrottle(
+              BraveShieldsSettingsServiceFactory::GetForProfile(profile),
+              request)) {
+    result.push_back(std::move(query_filter_throttle));
+  }
+
 #if BUILDFLAG(ENABLE_LOCAL_AI)
   // Not in the `contents` check: worker scripts load with no WebContents.
   if (auto throttle = local_ai::NoNetworkConnectionAllowlistThrottle::
@@ -1640,6 +1659,10 @@ void BraveContentBrowserClient::CreateThrottlesForNavigation(
       navigation_handle.GetWebContents()->GetBrowserContext();
 
   BraveAccountNavigationThrottle::MaybeCreateAndAdd(registry);
+
+#if defined(TOOLKIT_VIEWS)
+  sidebar::MaybeAddSidebarPinNavigationThrottle(registry);  // Growser-gh104
+#endif
 
 #if !BUILDFLAG(IS_ANDROID)
   NewTabShowsNavigationThrottle::MaybeCreateAndAdd(registry);

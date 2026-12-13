@@ -18,6 +18,7 @@
 #include "base/logging.h"
 #include "base/strings/sys_string_conversions.h"
 #include "base/system/sys_info.h"
+#include "base/task/sequenced_task_runner.h"  // Growser-gh115
 #include "base/task/thread_pool.h"
 #import "brave/browser/mac/su_updater.h"
 #include "brave/browser/update_util.h"
@@ -26,6 +27,8 @@
 #include "brave/components/brave_origin/buildflags/buildflags.h"
 #include "brave/components/constants/brave_switches.h"
 #include "brave/components/growser_backend/backend_route.h"  // Growser-347
+#include "chrome/browser/browser_process.h"  // Growser-gh115
+#include "chrome/browser/upgrade_detector/build_state.h"  // Growser-gh115
 #include "chrome/common/channel_info.h"
 #include "chrome/common/chrome_constants.h"
 
@@ -71,6 +74,10 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 
   BOOL _registered;
   BOOL _updateWillBeInstalledOnQuit;
+  // Growser-gh115: the "Update the browser" setting, and whether the check in
+  // flight is one the user asked for.
+  BOOL _automaticUpdatesEnabled;
+  BOOL _userCheck;
 
   NSString* __strong _appPath;
   NSString* __strong _new_version;
@@ -102,12 +109,14 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 
 - (void)setUpdaterForTesting:(id)updater {
   _su_updater = updater;
+  _registered = true;  // Growser-gh115: lets tests run checks.
 }
 
 - (instancetype)init {
   if (self = [super init]) {
     _registered = false;
     _su_updater = nil;
+    _automaticUpdatesEnabled = YES;  // Growser-gh115
     return self;
   } else {
     return nil;
@@ -174,7 +183,8 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
   // The following makes _su_updater call this method for us because
   // we setAutomaticallyDownloadUpdates:YES above.
   if ([_su_updater automaticallyDownloadsUpdates]) {
-    [_su_updater setAutomaticallyChecksForUpdates:YES];
+    // Growser-gh115: and only while the user lets the browser update.
+    [_su_updater setAutomaticallyChecksForUpdates:_automaticUpdatesEnabled];
   }
 
   // growser (#168): check once shortly after launch. Sparkle's scheduled
@@ -196,7 +206,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
       dispatch_get_main_queue(), ^{
         SparkleGlue* strongSelf = weakSelf;
         if (strongSelf) {
-          [strongSelf checkForUpdatesInBackground];
+          [strongSelf runStartupCheck];  // Growser-gh115
         }
       });
 
@@ -234,6 +244,14 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
     // Update check already in process; return without doing anything.
     return;
   }
+  // Growser-gh115: Sparkle ignores a check while an update waits for quit
+  // (SUUpdater checkForUpdatesWithDriver:) and never calls back, so the
+  // status would stay at "checking" until quit.
+  if (_updateWillBeInstalledOnQuit) {
+    _userCheck = NO;
+    [self determineUpdateStatusAsync];
+    return;
+  }
 
   [self updateStatus:kAutoupdateChecking version:nil error:nil];
 
@@ -252,6 +270,57 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)checkForUpdatesInBackground {
   DCHECK(_registered);
   [_su_updater checkForUpdatesInBackgroundWithoutUi];
+}
+
+// Growser-gh115
+- (void)runStartupCheck {
+  if (_automaticUpdatesEnabled) {
+    [self checkForUpdatesInBackground];
+  }
+}
+
+- (BOOL)automaticUpdatesEnabled {
+  return _automaticUpdatesEnabled;
+}
+
+- (void)setAutomaticUpdatesEnabled:(BOOL)enabled {
+  if (_automaticUpdatesEnabled == enabled) {
+    return;
+  }
+  _automaticUpdatesEnabled = enabled;
+  [_su_updater setAutomaticallyChecksForUpdates:enabled];
+  if (!enabled) {
+    [self abortPendingInstall];
+    return;
+  }
+  _userCheck = NO;
+  if (_registered) {
+    [self checkForUpdatesInBackground];
+  }
+}
+
+- (void)checkForUpdatesNow {
+  _userCheck = YES;
+  [self checkForUpdates];
+}
+
+// An update downloaded while the user let the browser update installs on
+// quit; turning updates off must keep the running version, so drop it.
+- (void)abortPendingInstall {
+  if (!_updateWillBeInstalledOnQuit) {
+    return;
+  }
+  VLOG(0) << "brave update: updates are off, dropping the pending install";
+  [_su_updater.driver abortUpdate];
+  _updateWillBeInstalledOnQuit = NO;
+  _new_version = nil;
+  // The upgrade detector saw the pending version; without this its
+  // "relaunch to update" stays until the next poll, up to two hours.
+  if (g_browser_process) {
+    g_browser_process->GetBuildState()->SetUpdate(
+        BuildState::UpdateType::kNone, base::Version(), std::nullopt);
+  }
+  [self determineUpdateStatusAsync];
 }
 
 - (void)updateStatus:(AutoupdateStatus)status
@@ -393,6 +462,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)updaterDidNotFindUpdate:(id)updater {
   VLOG(0) << "brave update: did not find update";
 
+  _userCheck = NO;  // Growser-gh115
   [self determineUpdateStatusAsync];
 }
 
@@ -439,6 +509,22 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
              GetDescriptionFromAppcastItem(item);
 
   _updateWillBeInstalledOnQuit = YES;
+  // Growser-gh115: a check that was already running when the user turned
+  // updates off must not install; the user's own "Check now" may.
+  // The abort waits until this callback returns: Sparkle arms its one-week
+  // "ready to install" alert after it, and only a later abort finds that
+  // timer and cancels it.
+  if (!_automaticUpdatesEnabled && !_userCheck) {
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE, base::BindOnce(^{
+          if (!self->_automaticUpdatesEnabled) {
+            [self abortPendingInstall];
+          } else {
+            [self determineUpdateStatusAsync];
+          }
+        }));
+    return;
+  }
 
   [self determineUpdateStatusAsync];
 }
@@ -446,6 +532,7 @@ SparkleGlue* __strong g_shared_sparkle_glue = nil;
 - (void)updater:(id)updater didAbortWithError:(NSError *)error {
   VLOG(0) << "brave update: did abort with error: " +
              base::SysNSStringToUTF8([error localizedDescription]);
+  _userCheck = NO;  // Growser-gh115
   /* Error code. See SUErrors.h
     // Appcast phase errors.
     SUAppcastParseError = 1000,

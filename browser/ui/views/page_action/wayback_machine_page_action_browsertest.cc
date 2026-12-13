@@ -27,6 +27,8 @@
 #include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/browser/ui/views/frame/browser_view.h"  // Growser-gh98
+#include "chrome/browser/ui/views/location_bar/location_bar_view.h"  // Growser-gh98
 #include "chrome/browser/ui/views/page_action/page_action_view.h"
 #include "chrome/browser/ui/views/page_action/test_support/page_action_test_accessor.h"
 #include "chrome/test/base/in_process_browser_test.h"
@@ -191,6 +193,13 @@ IN_PROC_BROWSER_TEST_F(WaybackMachinePageActionBrowserTest,
       lifecycle_unit->DiscardTab(::mojom::LifecycleUnitDiscardReason::URGENT));
 
   tab_strip_model->ActivateTabAt(0);
+  // Growser-gh98: switching tabs moves focus out of the address bar, which
+  // hides optional page actions until the pointer is over it.
+  BrowserView::GetBrowserViewForBrowser(browser())
+      ->GetLocationBarView()
+      ->OnMouseEntered(ui::MouseEvent(ui::EventType::kMouseEntered,
+                                      gfx::PointF(), gfx::PointF(),
+                                      ui::EventTimeForNow(), 0, 0));
   EXPECT_EQ(GetTabHelper(), tab_helper);
   EXPECT_EQ(tab_helper->wayback_state(), WaybackState::kInitial);
   EXPECT_FALSE(GetIcon().GetVisible());

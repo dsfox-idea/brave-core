@@ -11,6 +11,7 @@
 #include "base/feature_list.h"
 #include "brave/browser/upgrade_when_idle/upgrade_when_idle.h"
 #include "chrome/browser/chrome_browser_main_mac.h"
+#include "components/prefs/pref_change_registrar.h"  // Growser-gh115
 
 namespace brave {
 BASE_DECLARE_FEATURE(kUpgradeWhenIdle);
@@ -33,6 +34,8 @@ class BraveBrowserMainPartsMac : public ChromeBrowserMainPartsMac {
   void PostMainMessageLoopRun() override;
 
   std::unique_ptr<brave::UpgradeWhenIdle> upgrade_when_idle_;
+  // Growser-gh115: follows the "Update the browser" setting in local state.
+  std::unique_ptr<PrefChangeRegistrar> updates_pref_registrar_;
   std::unique_ptr<commands::AcceleratorMenuCoordinatorMac>
       accelerator_menu_coordinator_;
 };

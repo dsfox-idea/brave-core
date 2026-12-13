@@ -11,6 +11,7 @@
 #include "brave/browser/ui/darker_theme/features.h"
 #include "brave/ui/color/nala/nala_color_id.h"
 #include "build/build_config.h"  // Growser-gh96
+#include "brave/ui/color/profile_color_presets.h"  // Growser-gh101
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/color/chrome_color_mixers.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -39,7 +40,12 @@ class BraveColorMixersTest : public testing::Test {
 
   void SetDarkMode() {  // Growser-gh96
     color_provider_key_.color_mode = ui::ColorProviderKey::ColorMode::kDark;
-  // Growser-gh96
+  // Growser-gh101
+  }
+
+  void SetNeutralScheme() {
+    color_provider_key_.scheme_variant =
+        ui::ColorProviderKey::SchemeVariant::kNeutral;
   }
 
   void SetDarkerScheme() {
@@ -79,7 +85,9 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
 
   const SkColor available = SkColorSetRGB(0x83, 0x83, 0x85);
   const SkColor highlighted = SkColorSetRGB(0xF1, 0xF3, 0xF4);
-  const SkColor unavailable = SkColorSetRGB(0x67, 0x67, 0x68);
+  // Growser-gh97: the resting location bar takes the toolbar color, which
+  // lifts the inactive icon color from #96's #676768; the owner accepted it.
+  const SkColor unavailable = SkColorSetRGB(0x79, 0x79, 0x7B);
   EXPECT_TRUE(HasDarkChromeIconColors(&color_provider()));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIcon), available);
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonIconHovered),
@@ -95,6 +103,13 @@ TEST_F(BraveColorMixersTest, DarkOmniboxAndSidebarIconStates) {
             unavailable);
   EXPECT_EQ(color_provider().GetColor(kColorBraveOmniboxAddressText),
             available);
+  // Growser-gh97
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
+            color_provider().GetColor(kColorOmniboxResultsBackground));
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackground),
+            color_provider().GetColor(kColorToolbar));
+  EXPECT_NE(color_provider().GetColor(kColorLocationBarBackground),
+            color_provider().GetColor(kColorLocationBarBackgroundHovered));
 }
 
 TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
@@ -109,10 +124,73 @@ TEST_F(BraveColorMixersTest, DarkerThemeKeepsItsOwnIconColors) {
 TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
   AddUiAndChromeColorMixers();
   EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
+  // Growser-gh97
+  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
+            color_provider().GetColor(kColorLocationBarBackground));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonBase),
             color_provider().GetColor(kColorSidebarButtonIconHovered));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),
             color_provider().GetColor(kColorSidebarButtonIconHighlighted));
+}
+
+// Growser-gh101
+TEST_F(BraveColorMixersTest, BlackProfileColorUsesNeutralDarkSurfaces) {
+  SetDarkMode();
+  SetNeutralScheme();
+  SetAccentUserColor(brave::kBlackProfileColorSeed);
+  AddUiAndChromeColorMixers();
+
+  auto& provider = color_provider();
+  const SkColor frame = provider.GetColor(ui::kColorFrameActive);
+  const SkColor toolbar = provider.GetColor(kColorToolbar);
+  EXPECT_EQ(SkColorGetR(frame), SkColorGetG(frame));
+  EXPECT_EQ(SkColorGetG(frame), SkColorGetB(frame));
+  EXPECT_LT(SkColorGetR(frame), SkColorGetR(toolbar));
+  EXPECT_EQ(provider.GetColor(ui::kColorFrameInactive), frame);
+  EXPECT_EQ(provider.GetColor(kColorTabBackgroundInactiveFrameActive), frame);
+  EXPECT_EQ(provider.GetColor(kColorTabBackgroundInactiveFrameInactive), frame);
+  EXPECT_EQ(provider.GetColor(kColorTabBackgroundActiveFrameActive), toolbar);
+  EXPECT_EQ(provider.GetColor(kColorTabBackgroundActiveFrameInactive), toolbar);
+  EXPECT_EQ(provider.GetColor(kColorLocationBarBackground), toolbar);
+  EXPECT_NE(provider.GetColor(kColorLocationBarBackgroundHovered), toolbar);
+}
+
+TEST_F(BraveColorMixersTest, DefaultDarkUsesBlackProfileSurfaces) {
+  ui::ColorProviderKey key;
+  key.color_mode = ui::ColorProviderKey::ColorMode::kDark;
+  key.user_color_source = ui::ColorProviderKey::UserColorSource::kBaseline;
+  ui::ColorProvider baseline;
+  ui::AddColorMixers(&baseline, key);
+  AddChromeColorMixers(&baseline, key);
+
+  key.user_color_source = ui::ColorProviderKey::UserColorSource::kAccent;
+  key.user_color = brave::kBlackProfileColorSeed;
+  key.scheme_variant = ui::ColorProviderKey::SchemeVariant::kNeutral;
+  ui::ColorProvider black;
+  ui::AddColorMixers(&black, key);
+  AddChromeColorMixers(&black, key);
+
+  constexpr ui::ColorId kSurfaceColors[] = {
+      ui::kColorFrameActive,
+      ui::kColorFrameInactive,
+      kColorToolbar,
+      kColorLocationBarBackground,
+      kColorLocationBarBackgroundHovered,
+      kColorTabBackgroundInactiveFrameInactive,
+      kColorToolbarContentAreaSeparator,
+  };
+  for (const auto color_id : kSurfaceColors) {
+    EXPECT_EQ(baseline.GetColor(color_id), black.GetColor(color_id));
+  }
+}
+
+TEST_F(BraveColorMixersTest, DarkerThemeKeepsDividerVisible) {
+  base::test::ScopedFeatureList feature_list(
+      darker_theme::features::kBraveDarkerTheme);
+  SetDarkerScheme();
+  AddUiAndChromeColorMixers();
+  EXPECT_NE(color_provider().GetColor(kColorToolbarContentAreaSeparator),
+            color_provider().GetColor(kColorToolbar));
 }
 
 TEST_F(BraveColorMixersTest, ColorOverrideTest) {

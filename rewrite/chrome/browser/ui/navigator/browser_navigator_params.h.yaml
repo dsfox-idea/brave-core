@@ -12,3 +12,13 @@ substitutions:
         \1#if BUILDFLAG(ENABLE_CONTAINERS)
           std::optional<content::StoragePartitionConfig> storage_partition_config;
         #endif\n
+  - description: |
+      Carry the form-submission bit, so a form navigation moved out of a
+      sidebar pin into a regular tab keeps its form-action checks.
+    regex:
+      re_pattern: '(  bool is_renderer_initiated = false;\n)'
+      replace: |-
+        \1
+          // Growser-gh104: preserve form-action checks when a form navigation
+          // moves to another tab.
+          bool is_form_submission = false;\n

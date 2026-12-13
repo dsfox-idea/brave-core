@@ -4013,6 +4013,22 @@ If you don't accept this request, VPN will not reconnect and your internet conne
     <message name="IDS_PERMISSIONS_GEOLOCATION_APPROXIMATE" desc="Radio button label for approximate location in the permission prompt.">
       Approximate
     </message>
+    <!-- Growser-gh115: the browser updates setting; the same text as the desktop. -->
+    <message name="IDS_GROWSER_UPDATES_TITLE" desc="Label of the switch that turns automatic browser version updates on or off">
+      Update the browser
+    </message>
+    <message name="IDS_GROWSER_UPDATES_OFF_STATUS" desc="Warning shown in red under the updates switch while browser updates are turned off">
+      Updates are off. You stay on version <ph name="VERSION">%1$s<ex>159.26.1212.0</ex></ph> and get no security fixes.
+    </message>
+    <message name="IDS_GROWSER_UPDATES_CONFIRM_BODY" desc="Confirmation shown when the user turns browser updates off">
+      Are you sure? With updates off, you stay on this version of the browser and get no security fixes until you turn them back on.
+    </message>
+    <message name="IDS_GROWSER_UPDATES_CONFIRM_TURN_OFF" desc="Button in the confirmation that turns browser updates off">
+      Turn off
+    </message>
+    <message name="IDS_GROWSER_UPDATES_CHECK_NOW" desc="Row that runs one update check while automatic updates are off">
+      Check now
+    </message>
   </messages>
   </release>
 </grit>

@@ -497,16 +497,19 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, SidebarButtonPrecedesBack) {
   const int pinned_count = model->IndexOfFirstNonPinnedTab();
   ASSERT_GT(pinned_count, 0);
 
+  // Growser-gh114: hiding the sidebar keeps the pin as the same live tab.
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowNever, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return model->IndexOfFirstNonPinnedTab() == 0; }));
-  EXPECT_FALSE(pin.Get());
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(pinned_count, model->IndexOfFirstNonPinnedTab());
+  ASSERT_TRUE(pin.Get());
+  EXPECT_TRUE(pin.Get()->IsPinned());
 
   sidebar->button_controller()->NotifyClick();
   EXPECT_EQ(ShowOption::kShowAlways, service->GetSidebarShowOption());
-  ASSERT_TRUE(base::test::RunUntil(
-      [&] { return model->IndexOfFirstNonPinnedTab() == pinned_count; }));
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(pinned_count, model->IndexOfFirstNonPinnedTab());
+  EXPECT_TRUE(pin.Get());
   EXPECT_FALSE(views::InkDrop::Get(sidebar)->GetHighlighted());
   service->SetSidebarShowOption(ShowOption::kShowOnMouseOver);
   sidebar->button_controller()->NotifyClick();
@@ -566,10 +569,9 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, ExtensionsGlyphKeepsButtonSize) {
             button->GetMinimumSize());
 }
 
-// When the toolbar is narrowed, Brave optional buttons (bookmark, side panel)
-// must collapse to zero width before the location bar is forced below its
-// minimum size. This exercises SetBraveButtonFlexBehavior() and the additive
-// GetMinimumSize() in BraveLocationBarView.
+// Growser-gh98
+// Narrow toolbars collapse the optional sidebar button before squeezing the
+// location bar. The bookmark button stays inside the location bar.
 IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
                        BraveButtonsCollapseBeforeLocationBarShrinks) {
   auto* location_bar =
@@ -583,7 +585,12 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
   toolbar_bounds.set_width(location_bar_min + 150);
   toolbar_view_->SetBoundsRect(toolbar_bounds);
 
-  EXPECT_FALSE(toolbar_view_->bookmark_button()->GetVisible());
+  // Growser-gh98
+  auto* bookmark = toolbar_view_->bookmark_button();
+  ASSERT_TRUE(bookmark);
+  EXPECT_EQ(bookmark->parent(), location_bar);
+  EXPECT_TRUE(bookmark->GetVisible());
+  EXPECT_TRUE(location_bar->GetLocalBounds().Contains(bookmark->bounds()));
   EXPECT_FALSE(toolbar_view_->side_panel_button()->GetVisible());
   EXPECT_GE(location_bar->width(), location_bar_min)
       << "location bar width: " << location_bar->width()

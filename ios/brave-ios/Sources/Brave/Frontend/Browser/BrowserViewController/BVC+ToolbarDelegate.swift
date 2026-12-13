@@ -1135,6 +1135,7 @@ extension BrowserViewController: ToolbarDelegate {
     _ tabToolbar: ToolbarProtocol,
     direction: UISwipeGestureRecognizer.Direction
   ) {
+    if !Preferences.General.toolbarGesturesEnabled.value { return }
     let tabs = tabManager.tabsForCurrentMode
     guard let selectedTab = tabManager.selectedTab,
       let index = tabs.firstIndex(where: { $0 === selectedTab })

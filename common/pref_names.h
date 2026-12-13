@@ -17,4 +17,9 @@ inline constexpr char kWebViewRoundedCorners[] =
 // (outline-only) Brave logo instead of the full color logo.
 inline constexpr char kBraveSubtleAppMenuLogo[] = "brave.subtle_app_menu_logo";
 
+// Growser-gh115: local-state boolean. When false, the browser's own updater
+// (Sparkle on macOS) makes no automatic version checks; the user can still
+// run one from Settings > System.
+inline constexpr char kGrowserUpdatesEnabled[] = "growser.updates_enabled";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

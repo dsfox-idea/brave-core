@@ -312,6 +312,46 @@
         ]
     },
     {
+        "uuid": "86D0622A-FD1C-44F9-B896-7AC87148A080",
+        "title": "Cookie notice supplemental resources",
+        "desc": "EasyList Cookie Resource Replacements",
+        "langs": [],
+        "platforms": ["ANDROID", "LINUX", "MAC", "WINDOWS"],
+        "default_enabled": true,
+        "permission_mask": 1,
+        "list_text_component": {
+            "component_id": "kngnhekncocklpapdojnmkldddmkfkcb",
+            "base64_public_key": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAry7QYnWtLM/q7/lpqRM3e4Yj6AJgbqFAq/9VihFntI+JDlHL+XHE3/f8VIt7PxYtcuDAQ7e5tZwYD9FHSEJbQRx36b/wBs5VeuFdh8gO5WsdLEoYgugmh5MGOeP3nv522S39X1i4Vym3zD7F1ZSsGtWiRR7zo/VHj5htSXjlzd3VYSLYWDvTRkwtTeFUqfXjU21/+caMM7gW+mYhH6zqOqpU2IN6aoFGvpjg9xGZpBTFYU26jJJb4nVKntYTh+Sz85ob46/1SZL1R7hszLjFncsRSDBtlRXHzfETblxfVtvx86FTqs4SHHNv90fb3VMOwYH53Wdc5yJcKw3e85nB824Cs8GsFeYCJwHjPIImdXwj9gbRS/VjncBQxSCpfvfGygK2rIabmYR2kkWOULpH6RjSz1sM+TYPe7a7LNfuiA+ZaB8ANprV70Phu4B0FYBbhKiohfgoZxk6QBLJ5rzR1nBNOM8Qjel1udc/sZ3dkCZJQummTG2s677SZPrCiW4+jJ3D1lmK4O3Nek4ZnYEVMKPCps/ce+4ZraZRtpn+O+V8HxNSUYbZY9m4aE4mgThvRX6spUhmVvRXbRpJgjd7FlfMWRoxhQL3qJ58Ww6mF324hFL5ja6GPpSXtOgwwOCGGGCwhlAcaYnRaKEzcz8eBgKqwqGdeEvDWFcVdfRhrS8CAwEAAQ=="
+        },
+        "sources": [
+            {
+                "url": "https://raw.githubusercontent.com/brave/adblock-lists/refs/heads/master/brave-lists/brave-elc-resources.txt",
+                "title": "EasyList-Cookie",
+                "format": "Standard",
+                "support_url": "https://forums.lanik.us/"
+            }
+        ]
+    },
+    {
+        "uuid": "9683A6F7-009D-46D9-AD66-E9CBCBDF06FB",
+        "title": "Brave cookie notice blocker exceptions",
+        "desc": "Default filters that enable cookie consent screens in limited cases",
+        "langs": [],
+        "permission_mask": 1,
+        "default_enabled": true,
+        "list_text_component": {
+            "component_id": "bbdbpabdgchlfdnodilcdnfhlkmggbaj",
+            "base64_public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1Pxr957A+F0DSdY0EyhHNk00i5KFzTATOQ+E79PZHAG1kRLgcVe8Ti4cUjSbs4dCVrJWwoet5tRl59f7K7SY0uiOHYuuRg8S1GMsCeMglNdqf2YEVroVfGLIxj9kkT1/5vr5XFSrIppPoZvr4/xzO8XhEgR2Hiy9emh8TJA9OOztnE8BxEwkHazBScEu/nj89CmzkzQ8dIJEROJoM1UqXBkApBK/BdUOl41yTs3sVhbj99rrHKhdYn+yd9bODuXy3IH1EoS1e8lHt1vnRgO/P55kTEXhQW8E6g5NK2ZNcrvX/pZb1DSjbxIRjfKyeqNyKsk8bff8G7jl+rBtMlvnewIDAQAB"
+        },
+        "sources": [
+            {
+                "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-cookie-notice-blocker-exceptions.txt",
+                "format": "Standard",
+                "support_url": "https://github.com/brave/adblock-lists"
+            }
+        ]
+    },
+    {
         "uuid": "67E792D4-AE03-4D1A-9EDE-80E01C81F9B8",
         "title": "Annoying distractions blocker",
         "desc": "Fanboy's Annoyances + uBO Annoyances",
@@ -596,23 +636,6 @@
                 "url": "https://raw.githubusercontent.com/easylist/easylist/master/fanboy-addon/fanboy_chatapps_third-party.txt",
                 "format": "Standard",
                 "support_url": "https://forums.lanik.us/"
-            }
-        ]
-    },
-    {
-        "uuid": "78672887-A098-4D2C-B0CB-A3DEC4834DA7",
-        "title": "Paywall blocker",
-        "desc": "Bypass Paywalls Clean Filters",
-        "langs": [],
-        "list_text_component": {
-            "component_id": "mjhbdghipcamfoojbeikdojibeelbmil",
-            "base64_public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4p2Fx/w0R4RVscwM1bobz4jcc40AkE+Ccp9azcUreKZWa3I75hv4G9MQOp9xHvxXVxcIVqRiGDdSyyDHCe+YMbYMQJhGdTEItPx5c3IZ/Lq35gJXLBb5+dqW+g5lp9I8+19YN5GLnkVU2snMosJ+ie6rkQaE2zoFOiPf7Uiode5FroCsgDh+OZpOeXkbbOWUBgNY3zaAZ9PY00k4R327Qk01LUfhokfgZxcvxOofIuIR992q5xxPreMHat2ZBDbEuLAuNda6/cJqhn6M4cCyHJh4+bv9GjcBGtd/QGiXD/s48fPfm453wYjd+DAtmLwBjQOsw4gcPmt5gTui6eAkOQIDAQAB"
-        },
-        "sources": [
-            {
-                "url": "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt",
-                "format": "Standard",
-                "support_url": "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters"
             }
         ]
     },

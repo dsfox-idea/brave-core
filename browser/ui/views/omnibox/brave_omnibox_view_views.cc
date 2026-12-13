@@ -12,6 +12,7 @@
 #include <string_view>  // Growser-gh78
 #include <utility>
 
+#include "base/auto_reset.h"  // Growser-gh97
 #include "base/functional/callback.h"
 // Growser-gh78
 #include "base/i18n/break_iterator.h"
@@ -34,10 +35,12 @@
 #include "chrome/browser/ui/omnibox/omnibox_controller.h"
 #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
 #include "chrome/browser/ui/views/location_bar/location_bar_view.h"
+#include "chrome/browser/ui/views/omnibox/omnibox_placeholder_util.h"  // Growser-gh97
 #include "chrome/grit/generated_resources.h"
 #include "components/omnibox/browser/autocomplete_match.h"
 #include "components/omnibox/browser/location_bar_model.h"  // Growser-gh78
 #include "components/omnibox/browser/omnibox_client.h"
+#include "components/omnibox/browser/page_classification_functions.h"  // Growser-gh97
 #include "components/search_engines/template_url_service.h"
 // Growser-gh78
 #include "components/security_state/core/security_state.h"
@@ -59,6 +62,7 @@
 // Growser-gh96
 #include "ui/gfx/color_utils.h"
 #include "ui/gfx/range/range.h"
+#include "ui/gfx/scoped_canvas.h"  // Growser-gh97
 #include "ui/gfx/text_elider.h"
 // Growser-gh78
 #include "ui/gfx/text_utils.h"
@@ -130,6 +134,14 @@ bool CanShowPageTitle(std::u16string_view title) {
     }
   }
   return true;
+}
+
+// Growser-gh97
+SkColor GetAddressTextColor(const ui::ColorProvider& colors,
+                            SkColor background) {
+  return color_utils::BlendForMinContrast(
+             colors.GetColor(kColorBraveOmniboxAddressText), background)
+      .color;
 }
 
 void BraveUpdateContextMenu(ui::SimpleMenuModel* menu_contents, GURL url) {
@@ -231,6 +243,11 @@ BraveOmniboxViewViews::GetRestingAddress(bool hovered) const {
 }
 
 void BraveOmniboxViewViews::OnPaint(gfx::Canvas* canvas) {
+  // Growser-gh97: the New Tab Page hint and the resting address never apply
+  // together - the address needs an http(s) page.
+  if (PaintRestingNtpPlaceholder(canvas)) {
+    return;
+  }
   const auto address = GetRestingAddress(IsMouseHovered());
   if (!address || !PaintRestingAddress(canvas, *address)) {
     OmniboxViewViews::OnPaint(canvas);
@@ -306,6 +323,57 @@ void BraveOmniboxViewViews::OnMouseExited(const ui::MouseEvent& event) {
 }
 
 // Growser-gh96
+// Growser-gh97
+bool BraveOmniboxViewViews::PaintRestingNtpPlaceholder(gfx::Canvas* canvas) {
+  const auto* colors = GetColorProvider();
+  const auto* model = controller()->edit_model();
+  if (!HasDarkChromeIconColors(colors) || IsFullWebUIOmnibox() || HasFocus() ||
+      model->has_focus() || model->user_input_in_progress() ||
+      !ShouldShowPlaceholderText() ||
+      !omnibox::IsNTPPage(model->GetPageClassification()) ||
+      omnibox::ShouldUseDimPlaceholderColor(*controller())) {
+    return false;
+  }
+
+  {
+    base::AutoReset<bool> suppress_placeholder(&suppress_native_ntp_placeholder_,
+                                               true);
+    OmniboxViewViews::OnPaint(canvas);
+  }
+
+  const auto bounds = GetRenderText()->display_rect();
+  gfx::ScopedCanvas scoped_canvas(canvas);
+  canvas->ClipRect(bounds);
+  const SkColor background = GetBackgroundColor();
+  int flags = placeholder_text_draw_flags();
+  if (SkColorGetA(background) != SK_AlphaOPAQUE) {
+    flags |= gfx::Canvas::NO_SUBPIXEL_RENDERING;
+  }
+  canvas->DrawStringRectWithFlags(
+      GetPlaceholderText(), GetFontList(),
+      GetAddressTextColor(*colors, background), bounds, flags);
+  return true;
+}
+
+bool BraveOmniboxViewViews::ShouldShowPlaceholderText() const {
+  return !suppress_native_ntp_placeholder_ &&
+         OmniboxViewViews::ShouldShowPlaceholderText();
+}
+
+void BraveOmniboxViewViews::OnFocus() {
+  OmniboxViewViews::OnFocus();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
+void BraveOmniboxViewViews::OnBlur() {
+  OmniboxViewViews::OnBlur();
+  if (HasDarkChromeIconColors(GetColorProvider())) {
+    EmphasizeURLComponents();
+  }
+}
+
 void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
                                        const gfx::Range& range) {
   const auto* color_provider = GetColorProvider();
@@ -314,13 +382,15 @@ void BraveOmniboxViewViews::SetEmphasis(bool emphasize,
     return;
   }
 
-  // Use one foreground color for normal URL and input text in this palette.
   // Chromium applies certificate warning styling separately.
-  const SkColor preferred_color =
-      color_provider->GetColor(kColorBraveOmniboxAddressText);
-  const SkColor color =
-      color_utils::BlendForMinContrast(preferred_color, GetBackgroundColor())
-          .color;
+  // Growser-gh97
+  const auto* model = controller()->edit_model();
+  const bool editing =
+      HasFocus() || model->has_focus() || model->user_input_in_progress();
+  const SkColor color = editing
+                            ? color_provider->GetColor(kColorOmniboxText)
+                            : GetAddressTextColor(*color_provider,
+                                                  GetBackgroundColor());
   if (range.IsValid()) {
     ApplyColor(color, range);
   } else {

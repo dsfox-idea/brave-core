@@ -196,6 +196,9 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
 #if BUILDFLAG(IS_MAC)
   (*s_brave_allowlist)[prefs::kShowFullscreenToolbar] =
       settings_api::PrefType::kBoolean;
+  // Growser-gh115: the Settings > System updates row (local state).
+  (*s_brave_allowlist)[kGrowserUpdatesEnabled] =
+      settings_api::PrefType::kBoolean;
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   (*s_brave_allowlist)[brave_vpn::prefs::kBraveVPNShowButton] =
