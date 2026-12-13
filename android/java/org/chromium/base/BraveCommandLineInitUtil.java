@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 import org.chromium.build.annotations.NullMarked;
-import org.chromium.chrome.browser.BraveConfig; // Growser-gh123
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -37,7 +36,7 @@ public abstract class BraveCommandLineInitUtil {
             "accept-empty-variations-seed-signature";
 
     // Growser-gh123: release builds ignore the test hooks below.
-    @VisibleForTesting static boolean sOfficialBuild = BraveConfig.OFFICIAL_BUILD;
+    @VisibleForTesting static boolean sOfficialBuild = BraveBaseBuildConfig.OFFICIAL_BUILD;
 
     public static void initCommandLine(
             String fileName, @Nullable Supplier<Boolean> shouldUseDebugFlags) {

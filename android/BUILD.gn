@@ -24,6 +24,15 @@ if (enable_brave_wallet) {
   }
 }
 
+# Growser-gh123: the same kind of facts for Brave code in base_java.
+java_cpp_template("brave_base_build_config_java") {
+  sources =
+      [ "//brave/build/android/java/templates/BraveBaseBuildConfig.template" ]
+  if (is_official_build) {
+    defines = [ "_OFFICIAL_BUILD" ]
+  }
+}
+
 java_cpp_template("brave_config_java") {
   sources = [ "//brave/build/android/java/templates/BraveConfig.template" ]
   defines = [
@@ -31,7 +40,6 @@ java_cpp_template("brave_config_java") {
     "BRAVE_ANDROID_WEBCOMPAT_REPORT_ENDPOINT=\"$webcompat_report_api_endpoint\"",
     "BRAVE_ANDROID_WEB_DISCOVERY_ENABLED=$enable_web_discovery_native",
     "BRAVE_ANDROID_ENABLE_EMAIL_ALIASES=$enable_email_aliases",
-    "BRAVE_ANDROID_OFFICIAL_BUILD=$is_official_build",  # Growser-gh123
   ]
 }
 
