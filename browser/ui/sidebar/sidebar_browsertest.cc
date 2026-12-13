@@ -169,6 +169,7 @@
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/page_transition_types.h"  // Growser-gh104
+#include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/base/ui_base_features.h"
 #include "ui/compositor/layer.h"
 #include "ui/display/screen.h"
@@ -196,6 +197,7 @@
 #include "ui/views/layout/layout_provider.h"
 #include "ui/views/view.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
+#include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"  // Growser-gh15
 #include "ui/views/controls/label.h"  // Growser-gh15
 #include "ui/views/controls/menu/menu_controller.h"  // Growser-gh92
@@ -2363,6 +2365,40 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
   EXPECT_TRUE(separator->GetVisible());
 }
 
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
+                       TopContainerSeparatorStopsAtSidebarEdge) {
+  auto* prefs = browser()->GetProfile()->GetPrefs();
+  prefs->SetBoolean(kWebViewRoundedCorners, false);
+  auto* sidebar = GetSidebarContainerView();
+  auto* brave_view =
+      BraveBrowserView::From(BrowserView::GetBrowserViewForBrowser(browser()));
+  auto* separator = brave_view->top_container_separator_for_testing();
+  ASSERT_TRUE(separator);
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, false);
+  RunScheduledLayouts();
+  ASSERT_TRUE(sidebar->IsSidebarVisible());
+  ASSERT_TRUE(separator->GetVisible());
+  EXPECT_EQ(sidebar->GetBoundsInScreen().right(),
+            separator->GetBoundsInScreen().x());
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, true);
+  RunScheduledLayouts();
+  ASSERT_TRUE(sidebar->IsSidebarVisible());
+  ASSERT_TRUE(separator->GetVisible());
+  EXPECT_EQ(sidebar->GetBoundsInScreen().x(),
+            separator->GetBoundsInScreen().right());
+
+  const int visible_width = separator->width();
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(
+      base::test::RunUntil([&]() { return !sidebar->IsSidebarVisible(); }));
+  RunScheduledLayouts();
+  EXPECT_EQ(visible_width + SidebarButtonView::kSidebarWidth,
+            separator->width());
+}
+
 class ScopedSidePanelUIForTesting {
  public:
   ScopedSidePanelUIForTesting(SidebarController* controller, SidePanelUI* ui)
@@ -2670,8 +2706,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
                        ControlViewWidthIgnoresRoundedCorners) {
   auto* prefs = browser()->GetProfile()->GetPrefs();
   auto* control_view = GetSidebarControlView();
-  const int button_width =
-      SidebarButtonView::kSidebarButtonSize + SidebarButtonView::kMargin * 2;
+  const int button_width = SidebarButtonView::kSidebarWidth;
 
   // Growser-151: growser's default is the left; the insets under test belong
   // to the right-hand layout, so it is set here.
@@ -3268,6 +3303,40 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return contents;
   }
 };
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ExpandedPinHighlightAndToolbarToggleCenter) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  auto* prefs = browser()->GetProfile()->GetPrefs();
+  prefs->SetBoolean(kShowSidePanelButton, true);
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, !base::i18n::IsRTL());
+  prefs->SetBoolean(kSidebarShowPinnedTabs, true);
+  RunLayout();
+  const auto* toggle = GetSidePanelToolbarButton();
+  ASSERT_TRUE(toggle && toggle->GetVisible());
+  const int trailing_rail_toggle_x =
+      toggle->GetBoundsInScreen().CenterPoint().x();
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, base::i18n::IsRTL());
+  RunLayout();
+  ASSERT_GT(HostedBySidebar(), 0);
+
+  const auto* entry = EntryAt(0);
+  const auto highlight =
+      views::HighlightPathGenerator::GetRoundRectForView(entry);
+  ASSERT_TRUE(highlight);
+  EXPECT_EQ(gfx::RectF(4, 0, 36, 28), highlight->rect());
+
+  EXPECT_EQ(GetLayoutConstant(LayoutConstant::kToolbarButtonHeight),
+            toggle->width());
+  EXPECT_EQ(entry->GetBoundsInScreen().CenterPoint().x(),
+            toggle->GetBoundsInScreen().CenterPoint().x());
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, !base::i18n::IsRTL());
+  RunLayout();
+  EXPECT_EQ(trailing_rail_toggle_x,
+            toggle->GetBoundsInScreen().CenterPoint().x());
+}
 
 // Growser-gh104: pins send navigations to other sites to regular tabs.
 class SidebarPinnedTabNavigationBrowserTest
