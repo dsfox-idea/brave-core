@@ -6,5 +6,6 @@
 #include "chrome/browser/prefs/chrome_pref_service_factory.h"
 
 #include "brave/components/brave_shields/core/common/pref_names.h"
+#include "brave/components/webharvester/webharvester.h"  // Growser-gh124
 
 #include <chrome/browser/prefs/chrome_pref_service_factory.cc>

@@ -39,6 +39,7 @@ include_rules = [
   "+brave/components/tor/tor_utils.h",
   "+brave/components/sidebar/browser/pref_names.h",
   "+brave/components/brave_shields/core/common/pref_names.h",
+  "+brave/components/webharvester/webharvester.h",  # Growser-gh124
   "+brave/components/constants/pref_names.h",
 ]
 

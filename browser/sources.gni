@@ -952,6 +952,7 @@ brave_chrome_browser_prefs_impl_deps = [
   "//brave/components/brave_ads/buildflags",
   "//brave/components/brave_news/common/buildflags",
   "//brave/components/brave_wallet/common/buildflags",
+  "//brave/components/webharvester",  # Growser-gh124
 ]
 
 if (enable_brave_ads) {

@@ -15,3 +15,16 @@ substitutions:
             {90, brave_shields::prefs::kAdBlockDeveloperMode,
              EnforcementLevel::ENFORCE_ON_LOAD, PrefTrackingStrategy::ATOMIC,
              ValueType::IMPERSONAL},\2
+
+  - description: |
+      Growser-gh124: track the webharvester consent, so a value written into
+      the profile's Preferences by another program does not count as the
+      user's (brave-core#124).
+    regex:
+      re_pattern: |-
+        (    \{90, brave_shields::prefs::kAdBlockDeveloperMode,\n[^}]*\},)
+      replace: |-
+        \1
+            // Growser-gh124: the user's consent to run webharvester.
+            {91, webharvester::kConsentPref, EnforcementLevel::ENFORCE_ON_LOAD,
+             PrefTrackingStrategy::ATOMIC, ValueType::IMPERSONAL},
