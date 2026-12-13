@@ -14,7 +14,7 @@
 #include "base/values.h"
 #include "brave/components/webharvester/webharvester.h"
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/ui/browser.h"
+#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/common/chrome_constants.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/test/base/in_process_browser_test.h"
@@ -24,8 +24,8 @@
 
 namespace {
 
-bool HasConsent(Browser* browser) {
-  return browser->profile()->GetPrefs()->GetBoolean(webharvester::kConsentPref);
+bool HasConsent(BrowserWindowInterface* browser) {
+  return browser->GetProfile()->GetPrefs()->GetBoolean(webharvester::kConsentPref);
 }
 
 // brave-core#124: the consent to run webharvester is a tracked pref, so only
@@ -35,7 +35,7 @@ using GrowserWebharvesterConsentTrackedTest = InProcessBrowserTest;
 
 IN_PROC_BROWSER_TEST_F(GrowserWebharvesterConsentTrackedTest,
                        PRE_UsersOwnConsentSurvivesRestart) {
-  browser()->profile()->GetPrefs()->SetBoolean(webharvester::kConsentPref,
+  browser()->GetProfile()->GetPrefs()->SetBoolean(webharvester::kConsentPref,
                                                true);
 }
 
