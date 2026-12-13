@@ -33,7 +33,9 @@ namespace {
 constexpr const char* kRefusedOnMainProfile[] = {
     "remote-debugging-port",
     "remote-debugging-pipe",
+#if BUILDFLAG(IS_WIN)
     "remote-debugging-io-pipes",
+#endif
     "remote-allow-origins",
     "load-extension",
     "disable-extensions-except",
