@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
-index 6d273b9b186de07160e24ef825379a35e12e093e..9931b06b16d00b0ab8332c4a82bdfd50f5d97b1a 100644
+index 6d273b9b186de07160e24ef825379a35e12e093e..fe0cb479f732138e47a6dab03244680a68a0552a 100644
 --- a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
 +++ b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
 @@ -22,7 +22,6 @@ import org.chromium.base.ApkInfo;
@@ -10,7 +10,33 @@ index 6d273b9b186de07160e24ef825379a35e12e093e..9931b06b16d00b0ab8332c4a82bdfd50
  import org.chromium.base.ThreadUtils;
  import org.chromium.base.task.AsyncTask;
  import org.chromium.base.task.AsyncTask.Status;
-@@ -192,8 +191,8 @@ public class UpdateStatusProvider {
+@@ -111,7 +110,7 @@ public class UpdateStatusProvider {
+ 
+     private final ObserverList<Callback<UpdateStatus>> mObservers = new ObserverList<>();
+ 
+-    private final UpdateQuery mOmahaQuery;
++    private UpdateQuery mOmahaQuery; // Growser-gh115: recheck() replaces it.
+     private final UpdateSuccessMetrics mMetrics;
+     private @Nullable UpdateStatus mStatus;
+ 
+@@ -157,6 +156,16 @@ public class UpdateStatusProvider {
+         mObservers.removeObserver(observer);
+     }
+ 
++    // Growser-gh115: the updates setting and "Check now" change what Omaha last
++    // told us; read it again and notify the observers. A query that has not
++    // started yet reads the new state anyway.
++    public void recheck() {
++        if (mOmahaQuery.getStatus() == Status.PENDING) return;
++        mStatus = null;
++        mOmahaQuery = new UpdateQuery(this::resolveStatus);
++        mOmahaQuery.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
++    }
++
+     /**
+      * Notes that the user is aware that this version of Chrome is no longer supported and
+      * potentially updates the update state accordingly.
+@@ -192,8 +201,8 @@ public class UpdateStatusProvider {
              mMetrics.startUpdate();
  
              Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(mStatus.updateUrl));
@@ -21,7 +47,7 @@ index 6d273b9b186de07160e24ef825379a35e12e093e..9931b06b16d00b0ab8332c4a82bdfd50
              if (newTask) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
              context.startActivity(intent);
          } catch (ActivityNotFoundException e) {
-@@ -300,8 +299,11 @@ public class UpdateStatusProvider {
+@@ -300,8 +309,11 @@ public class UpdateStatusProvider {
                          checkForSufficientStorage()
                                  // Disable the version update check for automotive. See b/297925838.
                                  && !DeviceInfo.isAutomotive()
