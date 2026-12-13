@@ -1392,6 +1392,13 @@ test("brave_browser_tests") {
     sources += [
       "//brave/browser/growser_default_profile_switches_browsertest.cc",
     ]
+
+    # Growser-gh124: the webharvester consent is a tracked pref, which only
+    # Windows and macOS enforce.
+    if (is_win || is_mac) {
+      sources += [ "//brave/browser/webharvester/webharvester_consent_tracked_browsertest.cc" ]
+      deps += [ "//brave/components/webharvester" ]
+    }
     deps += [
       "//brave/browser/workspaces",
       "//chrome/browser/profile_resetter:profile_resetter_test_base",
