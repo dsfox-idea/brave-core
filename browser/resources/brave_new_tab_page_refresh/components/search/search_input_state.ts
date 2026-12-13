@@ -29,6 +29,8 @@ export function useSearchInputState(inputKey: string) {
   )
 
   const [query, setQuery] = React.useState('')
+  const resolvingSubmission = React.useRef(false)
+  const reportedEngine = React.useRef<typeof prepopulateId>(undefined)
   const [searchInputUrl, setSearchInputUrl] = React.useState<{
     query: string
     url: string
@@ -66,8 +68,12 @@ export function useSearchInputState(inputKey: string) {
   // Report usage metrics when the search box is shown or hidden.
   React.useEffect(() => {
     if (!showSearchBox) {
+      reportedEngine.current = undefined
       actions.reportSearchBoxHidden()
-    } else if (prepopulateId !== undefined) {
+    } else if (
+      prepopulateId !== undefined && prepopulateId !== reportedEngine.current
+    ) {
+      reportedEngine.current = prepopulateId
       actions.reportSearchEngineUsage()
     }
   }, [actions, showSearchBox, prepopulateId])
@@ -105,18 +111,28 @@ export function useSearchInputState(inputKey: string) {
   }, [actions, query])
 
   async function submitInput(event: ClickEvent) {
-    if (!query.trim()) {
+    if (!query.trim() || resolvingSubmission.current) {
       return
     }
 
-    // Enter can arrive before the URL suggestion has been resolved.
-    const url = searchInputUrl?.query === query
-      ? searchInputUrl.url
-      : await actions.getUrlFromSearchInput(query)
-    if (url) {
-      actions.openUrlFromSearch(url, event)
-    } else {
+    if (!urlFromInput(query)) {
       actions.openSearch(query, event)
+      return
+    }
+
+    resolvingSubmission.current = true
+    try {
+      // Enter can arrive before the URL suggestion has been resolved.
+      const url = searchInputUrl?.query === query
+        ? searchInputUrl.url
+        : await actions.getUrlFromSearchInput(query)
+      if (url) {
+        actions.openUrlFromSearch(url, event)
+      } else {
+        actions.openSearch(query, event)
+      }
+    } finally {
+      resolvingSubmission.current = false
     }
   }
 

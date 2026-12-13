@@ -357,8 +357,10 @@ void NewTabPageHandler::GetDefaultSearchEngine(
     GetDefaultSearchEngineCallback callback) {
   auto* service = template_url_service_observation_.GetSource();
   if (!service || service->loaded()) {
-    auto snapshot = GetDefaultSearchEngineSnapshot();
-    std::move(callback).Run(snapshot ? std::move(snapshot->info) : nullptr);
+    default_search_engine_snapshot_ = GetDefaultSearchEngineSnapshot();
+    std::move(callback).Run(default_search_engine_snapshot_
+                                ? default_search_engine_snapshot_->info.Clone()
+                                : nullptr);
     return;
   }
   pending_search_engines_callbacks_.push_back(std::move(callback));
@@ -400,6 +402,14 @@ void NewTabPageHandler::OnTemplateURLServiceShuttingDown() {
 void NewTabPageHandler::OpenSearch(const std::string& query,
                                    mojom::EventDetailsPtr details,
                                    OpenSearchCallback callback) {
+  // URL classification and navigation permission are separate. Never send a
+  // blocked URL (such as a local file path) to the search provider.
+  if (const GURL url = GetInputURL(query);
+      url.is_valid() && !url.SchemeIsHTTPOrHTTPS()) {
+    std::move(callback).Run();
+    return;
+  }
+
   const auto disposition =
       ui::DispositionFromClick(false, details->alt_key, details->ctrl_key,
                                details->meta_key, details->shift_key);
@@ -449,30 +459,29 @@ void NewTabPageHandler::OpenURLFromSearch(const std::string& url,
 void NewTabPageHandler::GetUrlFromSearchInput(
     const std::string& input,
     GetUrlFromSearchInputCallback callback) {
-  const auto url = GetNavigableURL(input);
-  if (url.is_valid()) {
+  const auto url = GetInputURL(input);
+  if (url.SchemeIsHTTPOrHTTPS()) {
     std::move(callback).Run(url.spec());
   } else {
     std::move(callback).Run(std::nullopt);
   }
 }
 
-GURL NewTabPageHandler::GetNavigableURL(const std::string& input) const {
+GURL NewTabPageHandler::GetInputURL(const std::string& input) const {
   AutocompleteInput autocomplete_input(
       base::UTF8ToUTF16(input), metrics::OmniboxEventProto::NTP_REALBOX,
       *scheme_classifier_,
       /*should_use_https_as_default_scheme=*/true);
-  const GURL& url = autocomplete_input.canonicalized_url();
-  return autocomplete_input.type() == metrics::OmniboxInputType::URL &&
-                 url.SchemeIsHTTPOrHTTPS()
-             ? url
+  return autocomplete_input.type() == metrics::OmniboxInputType::URL
+             ? autocomplete_input.canonicalized_url()
              : GURL();
 }
 
 void NewTabPageHandler::SetDefaultSearchEngineAsBraveSearch(
     SetDefaultSearchEngineAsBraveSearchCallback callback) {
   if (auto* service = template_url_service_observation_.GetSource()) {
-    if (auto* engine = service->GetTemplateURLForHost(kBraveSearchHost)) {
+    if (auto* engine = service->GetTemplateURLForKeyword(
+            TemplateURLPrepopulateData::brave_search.keyword)) {
       service->SetUserSelectedDefaultSearchProvider(engine);
     }
   }
