@@ -11,6 +11,8 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "base/logging.h"
+#include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 
 namespace growser_ru_trust {
 
@@ -39,9 +41,20 @@ base::ListValue GetTrustAnchorsPrefDefault(
   // Union, not replacement - see the header.
   if (extra_domains) {
     for (const base::Value& value : *extra_domains) {
-      if (value.is_string() && !value.GetString().empty()) {
-        names.insert(value.GetString());
+      if (!value.is_string() || value.GetString().empty()) {
+        continue;
       }
+      // brave-core#127: a public suffix ("com", "co.uk", "github.io") would
+      // extend the anchor to a whole zone; an update may name domains only.
+      if (!net::registry_controlled_domains::HostHasRegistryControlledDomain(
+              value.GetString(),
+              net::registry_controlled_domains::INCLUDE_UNKNOWN_REGISTRIES,
+              net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES)) {
+        LOG(WARNING) << "ru-trust: update names a public suffix, dropped: "
+                     << value.GetString();
+        continue;
+      }
+      names.insert(value.GetString());
     }
   }
   // growser#452: a withdrawal is named and signed, and applies to both halves.
