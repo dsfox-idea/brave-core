@@ -31,6 +31,7 @@ java_cpp_template("brave_config_java") {
     "BRAVE_ANDROID_WEBCOMPAT_REPORT_ENDPOINT=\"$webcompat_report_api_endpoint\"",
     "BRAVE_ANDROID_WEB_DISCOVERY_ENABLED=$enable_web_discovery_native",
     "BRAVE_ANDROID_ENABLE_EMAIL_ALIASES=$enable_email_aliases",
+    "BRAVE_ANDROID_OFFICIAL_BUILD=$is_official_build",  # Growser-gh123
   ]
 }
 

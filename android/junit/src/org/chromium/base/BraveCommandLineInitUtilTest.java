@@ -25,16 +25,41 @@ public class BraveCommandLineInitUtilTest {
     private static final String SWITCH_ACCEPT_EMPTY_SIGNATURE =
             "accept-empty-variations-seed-signature";
 
+    private boolean mOfficialBuild;
+
     @Before
     public void setUp() {
         // Reset CommandLine to a clean empty state so each test starts fresh.
         CommandLine.resetForTesting(/* initialize= */ true);
         clearQaPref();
+        // Growser-gh123: the test hooks below exist in developer builds only.
+        mOfficialBuild = BraveCommandLineInitUtil.sOfficialBuild;
+        BraveCommandLineInitUtil.sOfficialBuild = false;
     }
 
     @After
     public void tearDown() {
         clearQaPref();
+        BraveCommandLineInitUtil.sOfficialBuild = mOfficialBuild; // Growser-gh123
+    }
+
+    // Growser-gh123: a release build takes no unsigned seed, whether asked for
+    // through --variations-pr or through the empty-signature switch itself.
+    @Test
+    public void testOfficialBuildTakesNoUnsignedSeed() {
+        BraveCommandLineInitUtil.sOfficialBuild = true;
+        ContextUtils.getAppSharedPreferences()
+                .edit()
+                .putString(
+                        PREF_QA_COMMAND_LINE,
+                        "--" + SWITCH_VARIATIONS_PR + "=1739 --" + SWITCH_ACCEPT_EMPTY_SIGNATURE)
+                .apply();
+
+        BraveCommandLineInitUtil.appendBraveSwitchesAndArguments();
+
+        assertFalse(
+                "a release build must not accept an unsigned variations seed",
+                CommandLine.getInstance().hasSwitch(SWITCH_ACCEPT_EMPTY_SIGNATURE));
     }
 
     @Test
