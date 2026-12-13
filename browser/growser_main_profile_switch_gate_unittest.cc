@@ -120,14 +120,16 @@ class GrowserMainProfileSwitchGateTest : public testing::Test {
 #if BUILDFLAG(IS_WIN)
     return base::FilePath(base::ToUpperASCII(default_dir_.value()));
 #else
-    const base::FilePath link = temp_dir_.GetPath().Append("link");
+    const base::FilePath link =
+        temp_dir_.GetPath().Append(FILE_PATH_LITERAL("link"));
     CHECK(base::CreateSymbolicLink(default_dir_, link));
     return link;
 #endif
   }
 
   base::FilePath OtherDir() {
-    const base::FilePath other = temp_dir_.GetPath().Append("other");
+    const base::FilePath other =
+        temp_dir_.GetPath().Append(FILE_PATH_LITERAL("other"));
     CHECK(base::CreateDirectory(other));
     return other;
   }
@@ -149,8 +151,9 @@ TEST_F(GrowserMainProfileSwitchGateTest, SameDirectoryHoweverSpelled) {
   EXPECT_TRUE(IsSameDirectory(default_dir_, default_dir_));
   EXPECT_TRUE(IsSameDirectory(DefaultDirSpelledAnotherWay(), default_dir_));
   EXPECT_FALSE(IsSameDirectory(OtherDir(), default_dir_));
-  EXPECT_FALSE(IsSameDirectory(temp_dir_.GetPath().Append("missing"),
-                               temp_dir_.GetPath().Append("missing")));
+  EXPECT_FALSE(IsSameDirectory(
+      temp_dir_.GetPath().Append(FILE_PATH_LITERAL("missing")),
+      temp_dir_.GetPath().Append(FILE_PATH_LITERAL("missing"))));
 }
 
 TEST_F(GrowserMainProfileSwitchGateTest, DefaultDirectoryRefusesSwitches) {
