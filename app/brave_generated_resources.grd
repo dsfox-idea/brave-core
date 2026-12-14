@@ -952,6 +952,12 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         <message name="IDS_SIDEBAR_EDIT_PIN_SET_CURRENT_URL" desc="Link that saves the URL currently open in the sidebar pin as its starting URL">
           Set to current URL
         </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_URL_SAVED" desc="Confirmation that the sidebar pin's starting URL was saved">
+          URL saved
+        </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_CURRENT_URL_UNAVAILABLE" desc="Status shown when the current tab URL cannot be saved as the sidebar pin's starting URL">
+          Current URL unavailable
+        </message>
         <!-- Growser-gh6: asking for consent to run Webharvester -->
         <message name="IDS_WEBHARVESTER_CONSENT_TITLE" desc="Title of the dialog that asks the user to allow Webharvester. 'Webharvester' is a product name and should not be translated.">
           Allow Webharvester to control Growser?

@@ -55,6 +55,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   static constexpr int kResetIconButtonId = 5;
   static constexpr int kContainerSelectorId = 6;  // Growser-gh15
   static constexpr int kSetCurrentURLLinkId = 7;
+  static constexpr int kCurrentURLStatusId = 8;
 
   static views::Widget* Show(views::View* anchor,
                              std::u16string label,
@@ -113,6 +114,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   std::unique_ptr<CloseOnDeactivatePin> chooser_pin_;
   raw_ptr<views::Textfield> label_ = nullptr;
   raw_ptr<views::Textfield> url_ = nullptr;
+  raw_ptr<views::Label> current_url_status_ = nullptr;
   raw_ptr<views::ImageButton> icon_ = nullptr;
   raw_ptr<views::MdTextButton> reset_icon_ = nullptr;
   raw_ptr<views::Label> error_ = nullptr;

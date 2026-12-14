@@ -185,6 +185,7 @@ views::Widget* SidebarEditPinBubble::Show(
             delegate.chooser_pin_.reset();
             delegate.label_ = nullptr;
             delegate.url_ = nullptr;
+            delegate.current_url_status_ = nullptr;
             delegate.icon_ = nullptr;
             delegate.reset_icon_ = nullptr;
             delegate.error_ = nullptr;
@@ -292,6 +293,13 @@ SidebarEditPinBubble::SidebarEditPinBubble(
   icon_->SetTooltipText(
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON));
 
+  current_url_status_ = form->AddChildView(std::make_unique<views::Label>(
+      std::u16string(), views::style::CONTEXT_LABEL,
+      views::style::STYLE_SECONDARY));
+  current_url_status_->SetID(kCurrentURLStatusId);
+  current_url_status_->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+  current_url_status_->SetVisible(false);
+
   error_ = form->AddChildView(std::make_unique<views::Label>());
   error_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
   error_->SetVisible(false);
@@ -341,6 +349,10 @@ views::View* SidebarEditPinBubble::GetInitiallyFocusedView() {
 
 void SidebarEditPinBubble::ContentsChanged(views::Textfield* sender,
                                            const std::u16string& new_contents) {
+  if (sender == url_ && current_url_status_->GetVisible()) {
+    current_url_status_->SetVisible(false);
+    SizeToContents();
+  }
   UpdateButtonStates();
 }
 
@@ -385,10 +397,20 @@ void SidebarEditPinBubble::SetToCurrentURL(
     const SaveCurrentURLCallback& save_current_url) {
   const auto widget = GetWidget()->GetWeakPtr();
   const GURL home = save_current_url.Run();
-  if (home.is_valid() && widget && !widget->IsClosed()) {
+  if (!widget || widget->IsClosed()) {
+    return;
+  }
+  if (home.is_valid()) {
     url_->SetText(base::UTF8ToUTF16(home.spec()));
     UpdateButtonStates();
   }
+  const auto status = l10n_util::GetStringUTF16(
+      home.is_valid() ? IDS_SIDEBAR_EDIT_PIN_URL_SAVED
+                      : IDS_SIDEBAR_EDIT_PIN_CURRENT_URL_UNAVAILABLE);
+  current_url_status_->SetText(status);
+  current_url_status_->SetVisible(true);
+  current_url_status_->GetViewAccessibility().AnnouncePolitely(status);
+  SizeToContents();
 }
 
 void SidebarEditPinBubble::ChooseIcon() {
