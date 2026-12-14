@@ -13,6 +13,11 @@
   authorizes this App ID and keychain-access-groups <team>.*. Signed without
   the profile the kernel kills the app at launch (152.26.905.0), so
   entitlements.gni and build/mac/BUILD.gn add the two under one condition.
+
+  growser#461: .safe-storage holds the cookie and password encryption key in
+  the Data Protection Keychain (chromium_src/components/os_crypt/common/
+  keychain_password_mac.mm), where no "Always Allow" prompt can hand it to
+  another program.
 -->
 <plist version="1.0">
 <dict>
@@ -22,6 +27,7 @@
 	<array>
 		<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}.webauthn</string>
 		<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}.secure-payment-confirmation</string>
+		<string>${CHROMIUM_TEAM_ID}.${CHROMIUM_BUNDLE_ID}.safe-storage</string>
 	</array>
 </dict>
 </plist>

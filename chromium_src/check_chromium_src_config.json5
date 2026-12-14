@@ -53,6 +53,9 @@
     // item to Growser and carry the pre-rebrand value across; its caller is
     // an .mm, which is why nothing in the .cc/.h sweep points at it either.
     'components/os_crypt/common/growser_keychain_migration.h',
+    // Growser-461: ours - the Safe Storage key in the Data Protection
+    // Keychain, implemented in the keychain_password_mac.mm override.
+    'components/os_crypt/common/growser_safe_storage.h',
     // Growser-456: ours, a test of the policy testing gate, not an override.
     'components/policy/core/common/growser_policy_testing_unittest.cc',
     'components/search_engines/brave_template_url_prepopulate_data_unittest.cc',

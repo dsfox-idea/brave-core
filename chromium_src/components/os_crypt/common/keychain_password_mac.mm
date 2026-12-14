@@ -14,9 +14,15 @@
 #include "base/apple/foundation_util.h"
 #include "base/apple/osstatus_logging.h"
 #include "base/apple/scoped_cftyperef.h"
+#include "base/base64.h"
 #include "base/command_line.h"
+#include "base/logging.h"
+#include "base/no_destructor.h"
+#include "base/rand_util.h"
 #include "base/strings/sys_string_conversions.h"
+#include "base/types/expected.h"
 #include "components/os_crypt/common/growser_keychain_migration.h"
+#include "components/os_crypt/common/growser_safe_storage.h"
 
 namespace {
 
@@ -99,6 +105,11 @@ bool AddKeychainItemWithValue(const std::string& service,
   return status == errSecSuccess;
 }
 
+namespace {
+// growser#461, defined below.
+bool ProtectedKeyMayExist();
+}  // namespace
+
 bool MigrateKeychainItemForTest(const std::string& legacy_service,
                                 const std::string& legacy_account,
                                 const std::string& service,
@@ -121,20 +132,224 @@ void MigrateLegacyBraveKeychainItem() {
     // a Brave code signature); after it no Brave identity remains anywhere
     // in the keychain. Every failure simply leaves the base behavior in
     // place: it mints a fresh random key under the Growser name.
-    MigrateKeychainItemForTest("Brave Safe Storage", "Brave",
-                               "Growser Safe Storage", "Growser");
+    // growser#461: once the key is in the protected keychain there is no
+    // legacy Growser item to fill, and refilling it would bring back the
+    // exposure that move closed.
+    if (!ProtectedKeyMayExist()) {
+      MigrateKeychainItemForTest("Brave Safe Storage", "Brave",
+                                 "Growser Safe Storage", "Growser");
+    }
     return true;
   }();
   (void)migrated;
+}
+
+// growser#461 -----------------------------------------------------------------
+
+namespace {
+
+constexpr char kGrowserService[] = "Growser Safe Storage";
+constexpr char kGrowserAccount[] = "Growser";
+constexpr char kAccessGroupSuffix[] = ".safe-storage";
+
+// A generic-password item; `access_group` empty means the legacy keychain,
+// otherwise the Data Protection Keychain under that group.
+class SecItemKeychain : public SafeStorageKeychain {
+ public:
+  SecItemKeychain(std::string service,
+                  std::string account,
+                  std::string access_group)
+      : service_(std::move(service)),
+        account_(std::move(account)),
+        access_group_(std::move(access_group)) {}
+
+  base::expected<std::string, OSStatus> Find() override {
+    base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query = Query();
+    CFDictionaryAddValue(query.get(), kSecReturnData, kCFBooleanTrue);
+    CFDictionaryAddValue(query.get(), kSecMatchLimit, kSecMatchLimitOne);
+    base::apple::ScopedCFTypeRef<CFTypeRef> result;
+    OSStatus status = SecItemCopyMatching(query.get(), result.InitializeInto());
+    if (status != errSecSuccess) {
+      return base::unexpected(status);
+    }
+    CFDataRef data = base::apple::CFCast<CFDataRef>(result.get());
+    if (!data) {
+      return base::unexpected(errSecDecode);
+    }
+    return std::string(reinterpret_cast<const char*>(CFDataGetBytePtr(data)),
+                       CFDataGetLength(data));
+  }
+
+  OSStatus Add(const std::string& value) override {
+    base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> item = Query();
+    base::apple::ScopedCFTypeRef<CFDataRef> data(CFDataCreate(
+        kCFAllocatorDefault, reinterpret_cast<const UInt8*>(value.data()),
+        value.size()));
+    CFDictionaryAddValue(item.get(), kSecValueData, data.get());
+    if (!access_group_.empty()) {
+      // Readable after the first unlock, as the login keychain item was: a
+      // browser started while the screen is locked still finds its key.
+      CFDictionaryAddValue(item.get(), kSecAttrAccessible,
+                           kSecAttrAccessibleAfterFirstUnlock);
+    }
+    return SecItemAdd(item.get(), nullptr);
+  }
+
+  OSStatus Delete() override { return SecItemDelete(Query().get()); }
+
+ private:
+  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> Query() const {
+    base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query(
+        BaseItemQuery(service_, account_));
+    if (!access_group_.empty()) {
+      CFDictionaryAddValue(query.get(), kSecUseDataProtectionKeychain,
+                           kCFBooleanTrue);
+      base::apple::ScopedCFTypeRef<CFStringRef> group(
+          base::SysUTF8ToCFStringRef(access_group_));
+      CFDictionaryAddValue(query.get(), kSecAttrAccessGroup, group.get());
+    }
+    return query;
+  }
+
+  const std::string service_;
+  const std::string account_;
+  const std::string access_group_;
+};
+
+const std::string& AccessGroup() {
+  static const base::NoDestructor<std::string> group(SafeStorageAccessGroup());
+  return *group;
+}
+
+// True unless the protected keychain says for certain it has no key: an
+// unreadable item may still be there.
+bool ProtectedKeyMayExist() {
+  if (AccessGroup().empty()) {
+    return false;
+  }
+  SecItemKeychain keychain(kGrowserService, kGrowserAccount, AccessGroup());
+  base::expected<std::string, OSStatus> key = keychain.Find();
+  return key.has_value() || key.error() != errSecItemNotFound;
+}
+
+}  // namespace
+
+SafeStorage::SafeStorage(SafeStorageKeychain& legacy,
+                         SafeStorageKeychain& protected_keychain)
+    : legacy_(legacy), protected_(protected_keychain) {}
+
+SafeStorage::~SafeStorage() = default;
+
+std::optional<std::string> SafeStorage::GetPassword() {
+  base::expected<std::string, OSStatus> key = protected_->Find();
+  if (key.has_value()) {
+    // A legacy copy left by an earlier start whose delete failed.
+    legacy_->Delete();
+    return *key;
+  }
+  if (key.error() != errSecItemNotFound) {
+    // The item may exist and be unreadable for now; a new key here would
+    // orphan every cookie and password encrypted with it.
+    LOG(ERROR) << "growser#461: protected keychain read failed: "
+               << key.error();
+    return std::string();
+  }
+  base::expected<std::string, OSStatus> legacy = legacy_->Find();
+  if (legacy.has_value()) {
+    return Migrate(*legacy);
+  }
+  if (legacy.error() != errSecItemNotFound) {
+    LOG(ERROR) << "growser#461: legacy keychain read failed: "
+               << legacy.error();
+    return std::nullopt;
+  }
+  return Create();
+}
+
+std::optional<std::string> SafeStorage::Migrate(
+    const std::string& legacy_value) {
+  if (!StoreVerified(legacy_value)) {
+    // The legacy item stays the key; the next start tries again.
+    return legacy_value;
+  }
+  OSStatus status = legacy_->Delete();
+  if (status != errSecSuccess) {
+    LOG(WARNING) << "growser#461: legacy item not deleted: " << status;
+  }
+  return legacy_value;
+}
+
+std::optional<std::string> SafeStorage::Create() {
+  // The recipe of upstream's AddRandomPasswordToKeychain: 128 random bits.
+  std::string key = base::Base64Encode(base::RandBytesAsVector(128 / 8));
+  if (!StoreVerified(key)) {
+    return std::nullopt;
+  }
+  return key;
+}
+
+bool SafeStorage::StoreVerified(const std::string& value) {
+  OSStatus status = protected_->Add(value);
+  if (status != errSecSuccess) {
+    LOG(WARNING) << "growser#461: protected keychain add failed: " << status;
+    return false;
+  }
+  base::expected<std::string, OSStatus> stored = protected_->Find();
+  if (stored.has_value() && *stored == value) {
+    return true;
+  }
+  LOG(WARNING) << "growser#461: protected keychain item did not read back";
+  protected_->Delete();
+  return false;
+}
+
+std::string SafeStorageAccessGroup() {
+  base::apple::ScopedCFTypeRef<SecTaskRef> task(SecTaskCreateFromSelf(nullptr));
+  if (!task) {
+    return std::string();
+  }
+  base::apple::ScopedCFTypeRef<CFTypeRef> groups(SecTaskCopyValueForEntitlement(
+      task.get(), CFSTR("keychain-access-groups"), nullptr));
+  NSArray* list = base::apple::CFToNSPtrCast(
+      base::apple::CFCast<CFArrayRef>(groups.get()));
+  for (id group in list) {
+    NSString* name = base::apple::ObjCCast<NSString>(group);
+    if ([name hasSuffix:@(kAccessGroupSuffix)]) {
+      return base::SysNSStringToUTF8(name);
+    }
+  }
+  return std::string();
+}
+
+std::optional<std::string> GetSafeStoragePassword(const std::string& service,
+                                                  const std::string& account) {
+  if (service != kGrowserService || account != kGrowserAccount) {
+    return std::nullopt;
+  }
+  if (AccessGroup().empty()) {
+    return std::nullopt;
+  }
+  SecItemKeychain legacy(service, account, std::string());
+  SecItemKeychain protected_keychain(service, account, AccessGroup());
+  return SafeStorage(legacy, protected_keychain).GetPassword();
 }
 
 }  // namespace growser::os_crypt
 
 #define BRAVE_GET_SERVICE_NAME return GetBraveServiceName();
 #define BRAVE_GET_ACCOUNT_NAME return GetBraveAccountName();
+// growser#461: Growser's own key comes from the Data Protection Keychain.
+#define GROWSER_GET_PASSWORD                         \
+  if (std::optional<std::string> growser_key =       \
+          growser::os_crypt::GetSafeStoragePassword( \
+              std::string(GetServiceName()),         \
+              std::string(GetAccountName()))) {      \
+    return *growser_key;                             \
+  }
 #include <components/os_crypt/common/keychain_password_mac.mm>
 #undef BRAVE_GET_SERVICE_NAME
 #undef BRAVE_GET_ACCOUNT_NAME
+#undef GROWSER_GET_PASSWORD
 
 namespace {
 
