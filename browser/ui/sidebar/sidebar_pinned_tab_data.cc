@@ -1088,10 +1088,16 @@ GURL SetSidebarPinHomeToCurrentURL(tabs::TabInterface* tab) {
   }
   auto* contents = tab->GetContents();
   auto* data = SidebarPinnedTabData::FromWebContents(contents);
-  const GURL current = contents->GetLastCommittedURL();
+  GURL current = contents->GetLastCommittedURL();
   if (!data || !current.is_valid() ||
       (!current.SchemeIsHTTPOrHTTPS() && !current.IsAboutBlank())) {
     return GURL();
+  }
+  if (current.has_username() || current.has_password()) {
+    GURL::Replacements credentials;
+    credentials.ClearUsername();
+    credentials.ClearPassword();
+    current = current.ReplaceComponents(credentials);
   }
   if (data->url != current) {
     data->url = current;

@@ -3337,9 +3337,13 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
       form->GetViewByID(SidebarEditPinBubble::kURLFieldId));
   auto* link = views::AsViewClass<views::Link>(
       form->GetViewByID(SidebarEditPinBubble::kSetCurrentURLLinkId));
+  auto* status = views::AsViewClass<views::Label>(
+      form->GetViewByID(SidebarEditPinBubble::kCurrentURLStatusId));
   ASSERT_TRUE(name);
   ASSERT_TRUE(url_field);
   ASSERT_TRUE(link);
+  ASSERT_TRUE(status);
+  EXPECT_FALSE(status->GetVisible());
   name->SetText(u"Unsaved name");
   const auto center = link->GetLocalBounds().CenterPoint();
   ASSERT_TRUE(
@@ -3347,6 +3351,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   link->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
 
   ASSERT_FALSE(editor->IsClosed());
+  EXPECT_TRUE(status->GetVisible());
+  EXPECT_EQ(l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_URL_SAVED),
+            status->GetText());
   EXPECT_EQ(base::UTF8ToUTF16(current.spec()), url_field->GetText());
   EXPECT_EQ(u"Unsaved name", name->GetText());
   EXPECT_FALSE(GetPinnedTabLabel(pin));
@@ -3356,6 +3363,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
   EXPECT_NE(pin, tab_model()->GetActiveWebContents());
 
+  editor->CloseWithReason(views::Widget::ClosedReason::kEscKeyPressed);
   base::RunLoop().RunUntilIdle();
   const auto saved = PinnedTabCodec::ReadPinnedTabs(browser()->GetProfile());
   EXPECT_TRUE(std::ranges::any_of(
