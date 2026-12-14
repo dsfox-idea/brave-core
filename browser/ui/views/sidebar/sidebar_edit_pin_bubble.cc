@@ -396,7 +396,8 @@ void SidebarEditPinBubble::Remove() {
 void SidebarEditPinBubble::SetToCurrentURL(
     const SaveCurrentURLCallback& save_current_url) {
   const auto widget = GetWidget()->GetWeakPtr();
-  const GURL home = save_current_url.Run();
+  const auto save = save_current_url;
+  const GURL home = save.Run();
   if (!widget || widget->IsClosed()) {
     return;
   }
