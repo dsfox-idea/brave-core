@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/devtools/remote_debugging_server.cc b/chrome/browser/devtools/remote_debugging_server.cc
+index 084c1427a65384a4cf8bb55c52a816cdaa9e9750..518a8693e27f3206f2da2076185f86b70aed36a2 100644
+--- a/chrome/browser/devtools/remote_debugging_server.cc
++++ b/chrome/browser/devtools/remote_debugging_server.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/devtools/remote_debugging_server.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <memory>
+ #include <optional>
+ #include <string_view>
+@@ -335,6 +337,10 @@ void RemoteDebuggingServer::StopPipeHandler() {
+ base::expected<std::unique_ptr<RemoteDebuggingServer>,
+                RemoteDebuggingServer::NotStartedReason>
+ RemoteDebuggingServer::GetInstance(PrefService* local_state) {
++  // Growser-gh120: no way in over the DevTools protocol.
++  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
++    return base::unexpected(NotStartedReason::kNotRequested);
++  }
+   if (!local_state->GetBoolean(prefs::kDevToolsRemoteDebuggingAllowed)) {
+     return base::unexpected(NotStartedReason::kDisabledByPolicy);
+   }

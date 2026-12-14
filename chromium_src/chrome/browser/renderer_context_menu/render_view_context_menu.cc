@@ -29,6 +29,7 @@
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_shields/core/common/features.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/components/vector_icons/vector_icons.h"
@@ -747,6 +748,14 @@ void RenderViewContextMenu::AppendReadAnythingItem() {
 
 void RenderViewContextMenu::AppendDeveloperItems() {
   RenderViewContextMenu_Chromium::AppendDeveloperItems();
+
+  // Growser-gh120: a build without DevTools has nothing to inspect with.
+  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    if (const auto index = menu_model_.GetIndexOfCommandId(
+            IDC_CONTENT_CONTEXT_INSPECTELEMENT)) {
+      menu_model_.RemoveItemAt(*index);
+    }
+  }
 
   auto* shields_tab_helper = brave_shields::BraveShieldsTabHelper::From(
       tabs::TabInterface::MaybeGetFromContents(source_web_contents_));

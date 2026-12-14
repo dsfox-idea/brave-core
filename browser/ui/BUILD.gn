@@ -403,6 +403,7 @@ source_set("ui") {
   }
 
   deps += [ "//brave/browser/ui/brave_origin" ]
+  deps += [ "//brave/components/growser_devtools/buildflags" ]  # Growser-gh120
 
   if (!is_android) {
     sources += [
@@ -1757,6 +1758,7 @@ source_set("browser_tests") {
       "//brave/browser/ui/window_closing_confirm",
       "//brave/components/ntp_background_images/common",  # Growser-459
       "//brave/components/constants",
+      "//brave/components/growser_devtools/buildflags",  # Growser-gh120
       "//chrome/browser",
       "//chrome/browser/devtools:test_support",
       "//chrome/browser/first_run:test_support",

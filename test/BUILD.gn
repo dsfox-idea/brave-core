@@ -1405,7 +1405,12 @@ test("brave_browser_tests") {
 
       # Growser-gh129: saved local test policies must not crash the start.
       "//brave/browser/policy/growser_local_test_policies_browsertest.cc",
+
+      # Growser-gh120: the release build has no DevTools and no way in over
+      # the DevTools protocol.
+      "//brave/browser/growser_no_devtools_browsertest.cc",
     ]
+    deps += [ "//brave/components/growser_devtools/buildflags" ]
 
     # Growser-gh124: the webharvester consent is a tracked pref, which only
     # Windows and macOS enforce.

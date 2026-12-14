@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/policy/developer_tools_policy_handler.cc b/chrome/browser/policy/developer_tools_policy_handler.cc
+index 359b2083c5bb0a7ceed10619035d33dd6a1cd45c..5ec856178da02bb7d87c6f4161ae9c3efb932804 100644
+--- a/chrome/browser/policy/developer_tools_policy_handler.cc
++++ b/chrome/browser/policy/developer_tools_policy_handler.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/policy/developer_tools_policy_handler.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <optional>
+ 
+ #include "base/check.h"
+@@ -295,6 +297,10 @@ void DeveloperToolsPolicyHandler::ApplyPolicySettings(const PolicyMap& policies,
+ 
+ policy::DeveloperToolsAvailability
+ DeveloperToolsPolicyHandler::GetEffectiveAvailability(Profile* profile) {
++  // Growser-gh120: no DevTools window in this build.
++  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
++    return DeveloperToolsAvailability::kDisallowed;
++  }
+ #if BUILDFLAG(IS_CHROMEOS)
+   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
+   if (command_line->HasSwitch(ash::switches::kForceDevToolsAvailable)) {

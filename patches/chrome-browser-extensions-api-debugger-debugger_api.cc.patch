@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/extensions/api/debugger/debugger_api.cc b/chrome/browser/extensions/api/debugger/debugger_api.cc
+index 206fc6d9e21444bc54051a214b3ed94a5edb59b4..342da2d3ab344f43cbd91b3a2d3bf4682cb9b8c7 100644
+--- a/chrome/browser/extensions/api/debugger/debugger_api.cc
++++ b/chrome/browser/extensions/api/debugger/debugger_api.cc
+@@ -6,6 +6,8 @@
+ 
+ #include "chrome/browser/extensions/api/debugger/debugger_api.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <algorithm>
+ #include <map>
+ #include <memory>
+@@ -1378,6 +1380,10 @@ DebuggerAttachFunction::DebuggerAttachFunction() = default;
+ DebuggerAttachFunction::~DebuggerAttachFunction() = default;
+ 
+ ExtensionFunction::ResponseAction DebuggerAttachFunction::Run() {
++  // Growser-gh120: no way in over the DevTools protocol.
++  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
++    return RespondNow(Error("The debugger is not available in this build."));
++  }
+   std::optional<Attach::Params> params = Attach::Params::Create(args());
+   EXTENSION_FUNCTION_VALIDATE(params);
+ 

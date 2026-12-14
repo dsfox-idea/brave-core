@@ -8,6 +8,7 @@
 #include "brave/browser/ui/brave_browser_window.h"
 #include "brave/browser/ui/browser_commands.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "chrome/browser/devtools/devtools_window_testing.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/search/search.h"
@@ -114,6 +115,10 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserBrowserTest, DisabledFeatureURLLoadTest) {
 }
 
 IN_PROC_BROWSER_TEST_F(BraveBrowserBrowserTest, OpenNewTabWhenTabStripIsEmpty) {
+  // Growser-gh120: the test needs a DevTools window.
+  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    GTEST_SKIP() << "this build has no DevTools";
+  }
   ASSERT_TRUE(embedded_test_server()->Start());
   BrowserWindowInterface* new_browser = OpenNewBrowser(browser()->GetProfile());
   ASSERT_TRUE(new_browser);

@@ -19,6 +19,7 @@
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/constants/url_constants.h"
 #include "brave/components/global_privacy_control/pref_names.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/ios/browser/api/profile/profile_bridge_impl.h"
 #include "brave/ios/browser/api/web_view/brave_web_view_internal.h"
@@ -254,6 +255,11 @@ bool BraveWebClient::EnableLongPressUIContextMenu() const {
 
 bool BraveWebClient::EnableWebInspector(
     web::BrowserState* browser_state) const {
+  // Growser-gh120: no Web Inspector in a build without DevTools, so Safari on
+  // a connected Mac cannot read or drive a tab.
+  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    return false;
+  }
   return CWVWebView.webInspectorEnabled;
 }
 

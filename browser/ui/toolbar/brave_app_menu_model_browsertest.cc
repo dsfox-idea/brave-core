@@ -20,6 +20,7 @@
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "brave/components/skus/common/features.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "chrome/app/chrome_command_ids.h"
@@ -243,6 +244,11 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
     CheckMoreToolsCommandsAreDisabledInMenuModel(browser(),
                                                  {IDC_SHOW_BRAVE_SYNC});
   }
+  // Growser-gh120: a build without DevTools has no DevTools item.
+  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    std::erase(more_tools_in_order, IDC_DEV_TOOLS);
+    CheckMoreToolsCommandsAreDisabledInMenuModel(browser(), {IDC_DEV_TOOLS});
+  }
 
   CheckMoreToolsCommandsAreInOrderInMenuModel(browser(), more_tools_in_order);
 
@@ -338,6 +344,12 @@ IN_PROC_BROWSER_TEST_F(BraveAppMenuModelBrowserTest, MenuOrderTest) {
       IDC_DEV_TOOLS,
       IDC_TASK_MANAGER_APP_MENU,
   };
+  // Growser-gh120: a build without DevTools has no DevTools item.
+  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    std::erase(more_tools_in_order_for_guest_profile, IDC_DEV_TOOLS);
+    CheckMoreToolsCommandsAreDisabledInMenuModel(guest_browser,
+                                                 {IDC_DEV_TOOLS});
+  }
   CheckMoreToolsCommandsAreInOrderInMenuModel(
       guest_browser, more_tools_in_order_for_guest_profile);
 

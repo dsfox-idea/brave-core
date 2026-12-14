@@ -23,6 +23,7 @@
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/brave_wayback_machine/buildflags/buildflags.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "brave/components/commands/browser/accelerator_pref_manager.h"
 #include "brave/components/commands/common/accelerator_parsing.h"
 #include "brave/components/commands/common/commands.mojom-forward.h"
@@ -507,6 +508,17 @@ bool AcceleratorService::IsCommandDisabledByPolicy(int command_id) const {
     // compiled out, which no other case here covers.
     case IDC_SHOW_BRAVE_WEBCOMPAT_REPORTER:
       return true;
+    // Growser-gh120: a build without DevTools offers no shortcut for them.
+    case IDC_DEV_TOOLS:
+    case IDC_DEV_TOOLS_CONSOLE:
+    case IDC_DEV_TOOLS_DEVICES:
+    case IDC_DEV_TOOLS_INSPECT:
+    case IDC_DEV_TOOLS_TOGGLE:
+#if BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)
+      return false;
+#else
+      return true;  // DevTools not in this build, always disabled
+#endif
     case IDC_SHOW_BRAVE_REWARDS:
     case IDC_OFFERS_AND_REWARDS_FOR_PAGE:
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)

@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser DevTools build flag.
+    regex:
+      pattern: '#include "chrome/browser/ui/browser_command_controller.h"'
+      replace: |-
+        #include "chrome/browser/ui/browser_command_controller.h"
+
+        #include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
+
+  - description: |
+      A build without DevTools enables no command that opens them, so F12 and
+      the other shortcuts do nothing and the command palette does not offer
+      them (brave-core#120). An #if, which scripts/check-command-surface.py
+      reads.
+    regex:
+      re_pattern: '(  command_updater_->UpdateCommandEnabled\(IDC_OPEN_FILE, CanOpenFile\(browser_\)\);\n\n)(  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_CONSOLE, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_DEVICES, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_INSPECT, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_TOGGLE, true\);\n)'
+      replace: |-
+        \1#if BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)  // Growser-gh120
+        \2#endif  // BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)\n

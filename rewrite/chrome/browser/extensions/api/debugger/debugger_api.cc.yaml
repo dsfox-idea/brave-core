@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser DevTools build flag.
+    regex:
+      pattern: '#include "chrome/browser/extensions/api/debugger/debugger_api.h"'
+      replace: |-
+        #include "chrome/browser/extensions/api/debugger/debugger_api.h"
+
+        #include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
+
+  - description: |
+      A build without DevTools lets no extension attach the debugger: an
+      attached extension speaks the raw DevTools protocol to the page
+      (brave-core#120).
+    regex:
+      pattern: |-
+        ExtensionFunction::ResponseAction DebuggerAttachFunction::Run() {
+      replace: |-
+        ExtensionFunction::ResponseAction DebuggerAttachFunction::Run() {
+          // Growser-gh120: no way in over the DevTools protocol.
+          if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+            return RespondNow(Error("The debugger is not available in this build."));
+          }

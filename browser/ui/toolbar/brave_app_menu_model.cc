@@ -17,6 +17,7 @@
 #include "brave/browser/ui/toolbar/app_menu_icons.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/commander/common/buildflags/buildflags.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/profiles/profile.h"
@@ -287,10 +288,13 @@ void BraveAppMenuModel::BuildMoreToolsSubMenu() {
   }
 #endif
 
-  if (auto index = more_tools_menu_model->GetIndexOfCommandId(
-          IDC_TASK_MANAGER_APP_MENU)) {
-    more_tools_menu_model->InsertItemWithStringIdAt(*index, IDC_DEV_TOOLS,
-                                                    IDS_DEV_TOOLS);
+  // Growser-gh120: a build without DevTools does not put the item back.
+  if constexpr (BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+    if (auto index = more_tools_menu_model->GetIndexOfCommandId(
+            IDC_TASK_MANAGER_APP_MENU)) {
+      more_tools_menu_model->InsertItemWithStringIdAt(*index, IDC_DEV_TOOLS,
+                                                      IDS_DEV_TOOLS);
+    }
   }
 }
 

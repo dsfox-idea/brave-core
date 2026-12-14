@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser DevTools build flag.
+    regex:
+      pattern: '#include "chrome/browser/android/devtools_server.h"'
+      replace: |-
+        #include "chrome/browser/android/devtools_server.h"
+
+        #include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
+
+  - description: |
+      A build without DevTools never opens the DevTools socket, which anything
+      reaching the device over adb could otherwise use to drive every tab
+      (brave-core#120).
+    regex:
+      pattern: |-
+        void DevToolsServer::Start(bool allow_debug_permission) {
+      replace: |-
+        void DevToolsServer::Start(bool allow_debug_permission) {
+          // Growser-gh120: no way in over the DevTools protocol.
+          if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+            return;
+          }

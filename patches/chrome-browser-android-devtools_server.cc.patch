@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/android/devtools_server.cc b/chrome/browser/android/devtools_server.cc
+index 0eaf1f6c2090fb3eb7441a6cee11a2649fef9e09..949e4afe71cfe5ac7e19df98f07c5ba6f3eaec64 100644
+--- a/chrome/browser/android/devtools_server.cc
++++ b/chrome/browser/android/devtools_server.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/android/devtools_server.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <pwd.h>
+ #include <cstring>
+ #include <utility>
+@@ -141,6 +143,10 @@ DevToolsServer::~DevToolsServer() {
+ }
+ 
+ void DevToolsServer::Start(bool allow_debug_permission) {
++  // Growser-gh120: no way in over the DevTools protocol.
++  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
++    return;
++  }
+   if (is_started_)
+     return;
+ 

@@ -1,0 +1,27 @@
+diff --git a/chrome/browser/ui/browser_command_controller.cc b/chrome/browser/ui/browser_command_controller.cc
+index 9c46985bfe3665eca7790d4a3113e947ddeb2e66..bb28f197506c97ff71dd9d6ce05293cd0f2fad73 100644
+--- a/chrome/browser/ui/browser_command_controller.cc
++++ b/chrome/browser/ui/browser_command_controller.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/ui/browser_command_controller.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <stddef.h>
+ 
+ #include <algorithm>
+@@ -1913,11 +1915,13 @@ void BrowserCommandController::InitCommandState() {
+ 
+   command_updater_->UpdateCommandEnabled(IDC_OPEN_FILE, CanOpenFile(browser_));
+ 
++#if BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)  // Growser-gh120
+   command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS, true);
+   command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_CONSOLE, true);
+   command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_DEVICES, true);
+   command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_INSPECT, true);
+   command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_TOGGLE, true);
++#endif  // BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)
+   command_updater_->UpdateCommandEnabled(IDC_VIEW_SOURCE, true);
+ #if BUILDFLAG(IS_MAC)
+   command_updater_->UpdateCommandEnabled(IDC_TOGGLE_JAVASCRIPT_APPLE_EVENTS,

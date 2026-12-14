@@ -31,3 +31,14 @@ declare_args() {
   # Brave's own browser-level provider stays: Brave keeps settings on it.
   growser_enable_external_policy = false
 }
+
+declare_args() {
+  # growser (brave-core#120): whether anything outside the browser may drive
+  # it over the DevTools protocol, and whether the DevTools window exists. Off,
+  # the remote debugging server (port, pipe, chrome://inspect approval mode),
+  # chrome.debugger, the Android DevTools socket, the iOS Web Inspector and the
+  # DevTools window are gone; the browser's own internal use of the protocol
+  # stays. The build people install has it off; every developer build keeps
+  # DevTools for debugging and tests.
+  growser_enable_devtools = !growser_public_release
+}

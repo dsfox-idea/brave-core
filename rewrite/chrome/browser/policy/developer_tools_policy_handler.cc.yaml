@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser DevTools build flag.
+    regex:
+      pattern: '#include "chrome/browser/policy/developer_tools_policy_handler.h"'
+      replace: |-
+        #include "chrome/browser/policy/developer_tools_policy_handler.h"
+
+        #include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
+
+  - description: |
+      A build without DevTools answers every question about DevTools the way
+      an administrator's DeveloperToolsAvailability=2 would, so every path that
+      opens the DevTools window refuses (brave-core#120).
+    regex:
+      pattern: |-
+        DeveloperToolsPolicyHandler::GetEffectiveAvailability(Profile* profile) {
+      replace: |-
+        DeveloperToolsPolicyHandler::GetEffectiveAvailability(Profile* profile) {
+          // Growser-gh120: no DevTools window in this build.
+          if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
+            return DeveloperToolsAvailability::kDisallowed;
+          }

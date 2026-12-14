@@ -13,3 +13,6 @@ substitutions:
         # Growser-360: the crash reporter decides on the user's consent alone
         # unless this build lets external policy manage the browser.
         - //brave/components/growser_policy/buildflags
+        # Growser-gh120: the release build has no DevTools and no way in over
+        # the DevTools protocol.
+        - //brave/components/growser_devtools/buildflags
