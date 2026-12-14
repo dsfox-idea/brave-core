@@ -533,6 +533,25 @@ bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser) {
   return partner && selection.IsSelected(partner);
 }
 
+int CountTabStripTabs(BrowserWindowInterface* browser) {
+  auto* model = browser->GetTabStripModel();
+  const auto* sidebar = SidebarController::From(browser);
+  if (!sidebar) {
+    return model->count();
+  }
+  // The sidebar hosts a prefix of the pinned tabs. During a layout update
+  // its previous count can outlive a pin that just left the model.
+  const int hosted = std::clamp(sidebar->pinned_tab_count_hosted_by_sidebar(),
+                                0, model->IndexOfFirstNonPinnedTab());
+  int count = 0;
+  for (int i = hosted; i < model->count(); ++i) {
+    if (!sidebar->IsWebPanelTab(model->GetWebContentsAt(i))) {
+      ++count;
+    }
+  }
+  return count;
+}
+
 bool ShouldCloseWindowForSidebarPins(BrowserWindowInterface* browser,
                                      bool active_tab_only) {
   if (!ShouldHostSidebarPinnedTabs(browser)) {

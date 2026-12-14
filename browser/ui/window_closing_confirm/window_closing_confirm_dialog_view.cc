@@ -13,13 +13,13 @@
 #include "base/functional/callback.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_number_conversions.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "build/build_config.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/grit/branded_strings.h"
 #include "components/constrained_window/constrained_window_views.h"
@@ -140,7 +140,7 @@ WindowClosingConfirmDialogView::WindowClosingConfirmDialogView(
       header_font));
   header_label->SetHorizontalAlignment(gfx::ALIGN_LEFT);
 
-  const int tab_count = browser_->GetTabStripModel()->count();
+  const int tab_count = sidebar::CountTabStripTabs(browser_);
   const std::u16string tab_count_part = l10n_util::GetStringFUTF16Int(
       IDS_WINDOW_CLOSING_CONFIRM_DLG_CONTENTS_LABEL_TAB_NUM_PART, tab_count);
   size_t offset;
