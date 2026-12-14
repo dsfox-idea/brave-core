@@ -767,6 +767,20 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
             },
             browser_->GetWeakPtr(), tab->GetHandle())});
   }
+  SidebarEditPinBubble::SaveCurrentURLCallback save_current_url;
+  const auto& current_url = contents->GetLastCommittedURL();
+  if (current_url.is_valid() &&
+      (current_url.SchemeIsHTTPOrHTTPS() || current_url.IsAboutBlank())) {
+    save_current_url = base::BindRepeating(
+        [](base::WeakPtr<BrowserWindowInterface> browser,
+           tabs::TabHandle handle) {
+          if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
+            return sidebar::SetSidebarPinHomeToCurrentURL(pin);
+          }
+          return GURL();
+        },
+        browser_->GetWeakPtr(), tab->GetHandle());
+  }
   pin_bubble_ =
       SidebarEditPinBubble::Show(
           source, label ? *label : contents->GetTitle(), *home, page_icon,
@@ -784,6 +798,7 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
                 }
               },
               browser_->GetWeakPtr(), tab->GetHandle()),
+          std::move(save_current_url),
           base::BindOnce(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle) {
