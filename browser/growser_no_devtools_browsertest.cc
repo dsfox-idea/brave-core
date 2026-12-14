@@ -10,6 +10,7 @@
 #include "base/strings/stringprintf.h"
 #include "brave/components/growser_devtools/buildflags/buildflags.h"
 #include "chrome/app/chrome_command_ids.h"
+#include "chrome/browser/devtools/devtools_availability_checker.h"
 #include "chrome/browser/devtools/devtools_window.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/devtools/devtools_window_testing.h"
@@ -83,6 +84,15 @@ IN_PROC_BROWSER_TEST_F(GrowserNoDevToolsTest, ContextMenuOffersInspect) {
   menu.Init();
   EXPECT_EQ(kDevTools,
             menu.IsItemPresent(IDC_CONTENT_CONTEXT_INSPECTELEMENT));
+}
+
+// The window is closed by its own check, not by the availability policy,
+// which would also hide every page from the debugging port that our release
+// checks drive on a throwaway profile.
+IN_PROC_BROWSER_TEST_F(GrowserNoDevToolsTest, ProtocolStillSeesPages) {
+  EXPECT_TRUE(IsInspectionAllowed(profile(), web_contents()));
+  EXPECT_EQ(kDevTools,
+            DevToolsWindow::AllowDevToolsFor(profile(), web_contents()));
 }
 
 // chrome://inspect's approval mode is the one way in on the main profile.

@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/devtools/devtools_window.cc b/chrome/browser/devtools/devtools_window.cc
+index 998985a64a21124ea2c54fc31266fe8a0c4eadf0..a7274d1f5c5a43fbae0bf8ac98f4836b4f69e79e 100644
+--- a/chrome/browser/devtools/devtools_window.cc
++++ b/chrome/browser/devtools/devtools_window.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/devtools/devtools_window.h"
+ 
++#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
++
+ #include <algorithm>
+ #include <memory>
+ #include <set>
+@@ -1416,6 +1418,10 @@ namespace {
+ // Returns why the DevTools UI is unavailable for |profile| regardless of what
+ // is being inspected, or DevToolsBlockReason::kNotBlocked.
+ DevToolsBlockReason GetProfileBlockReason(Profile* profile) {
++  // Growser-gh120: no DevTools window in this build.
++  if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
++    return DevToolsBlockReason::kPolicyDisallowed;
++  }
+   // Don't allow DevTools UI in kiosk mode, because the DevTools UI would be
+   // broken there. See https://crbug.com/41191065 for context.
+   if (base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kKioskMode)) {
