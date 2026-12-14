@@ -39,6 +39,10 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
+// Counts tabs in the tab strip, including pinned tabs that the sidebar
+// does not host.
+int CountTabStripTabs(BrowserWindowInterface* browser);
+
 void MaybeAddSidebarPinNavigationThrottle(
     content::NavigationThrottleRegistry& registry);
 void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params);

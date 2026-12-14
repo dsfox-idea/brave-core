@@ -3560,6 +3560,20 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, MovesPinnedTabsAndBack) {
   ExpectNoTabLostOrDoubled();
 }
 
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       WindowCloseCountFollowsTheTabStrip) {
+  SetShowPinnedTabs(true);
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  EXPECT_EQ(1, CountTabStripTabs(browser()));
+
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  EXPECT_EQ(2, CountTabStripTabs(browser()));
+
+  SetShowPinnedTabs(false);
+  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
+  EXPECT_EQ(kPinnedTabCount + 2, CountTabStripTabs(browser()));
+}
+
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest, UnpinReturnsTheTab) {
   SetShowPinnedTabs(true);
