@@ -949,6 +949,9 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
         <message name="IDS_SIDEBAR_EDIT_PIN_URL" desc="Label for the sidebar pin starting URL field">
           URL
         </message>
+        <message name="IDS_SIDEBAR_EDIT_PIN_SET_CURRENT_URL" desc="Link that saves the URL currently open in the sidebar pin as its starting URL">
+          Set to current URL
+        </message>
         <message name="IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON" desc="Button to choose a custom icon to represent the sidebar pin">
           Choose icon
         </message>

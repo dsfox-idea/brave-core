@@ -43,6 +43,7 @@
 #include "ui/views/controls/button/md_text_button.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
 #include "ui/views/controls/label.h"
+#include "ui/views/controls/link.h"
 #include "ui/views/controls/textfield/textfield.h"
 #include "ui/views/layout/box_layout.h"
 #include "ui/views/style/typography.h"
@@ -155,6 +156,7 @@ views::Widget* SidebarEditPinBubble::Show(
     const gfx::ImageSkia& current_icon,
     std::string custom_icon,
     SaveCallback save,
+    SaveCurrentURLCallback save_current_url,
     base::OnceClosure remove,
     std::optional<ContainerControl> container_control) {
   struct BubbleOwner {
@@ -164,8 +166,8 @@ views::Widget* SidebarEditPinBubble::Show(
   auto owner = std::make_unique<BubbleOwner>();
   owner->delegate.reset(new SidebarEditPinBubble(
       anchor, std::move(label), home, page_icon, current_icon,
-      std::move(custom_icon), std::move(save), std::move(remove),
-      std::move(container_control)));
+      std::move(custom_icon), std::move(save), std::move(save_current_url),
+      std::move(remove), std::move(container_control)));
   auto* owner_ptr = owner.get();
   owner_ptr->widget = views::BubbleDialogDelegate::CreateBubble(
       owner_ptr->delegate.get(),
@@ -202,7 +204,7 @@ views::Widget* SidebarEditPinBubble::Show(
 views::Widget* SidebarEditPinBubble::ShowNew(views::View* anchor,
                                              SaveCallback add) {
   return Show(anchor, {}, GURL(), gfx::ImageSkia(), gfx::ImageSkia(), {},
-              std::move(add), base::OnceClosure(), std::nullopt);
+              std::move(add), {}, base::OnceClosure(), std::nullopt);
 }
 
 SidebarEditPinBubble::SidebarEditPinBubble(
@@ -213,6 +215,7 @@ SidebarEditPinBubble::SidebarEditPinBubble(
     const gfx::ImageSkia& current_icon,
     std::string custom_icon,
     SaveCallback save,
+    SaveCurrentURLCallback save_current_url,
     base::OnceClosure remove,
     std::optional<ContainerControl> container_control)
     : BubbleDialogDelegate(anchor, ArrowForAnchor(anchor)),
@@ -246,7 +249,22 @@ SidebarEditPinBubble::SidebarEditPinBubble(
   label_->SetText(std::move(label));
   label_->SelectAll(false);
 
-  AddFieldLabel(form, IDS_SIDEBAR_EDIT_PIN_URL);
+  auto* url_heading = form->AddChildView(std::make_unique<views::View>());
+  auto* heading_layout =
+      url_heading->SetLayoutManager(std::make_unique<views::BoxLayout>(
+          views::BoxLayout::Orientation::kHorizontal, gfx::Insets(), 8));
+  heading_layout->set_cross_axis_alignment(
+      views::BoxLayout::CrossAxisAlignment::kCenter);
+  heading_layout->SetFlexForView(
+      AddFieldLabel(url_heading, IDS_SIDEBAR_EDIT_PIN_URL), 1);
+  if (save_current_url) {
+    auto* link = url_heading->AddChildView(std::make_unique<views::Link>(
+        l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_SET_CURRENT_URL)));
+    link->SetID(kSetCurrentURLLinkId);
+    link->SetCallback(base::BindRepeating(
+        &SidebarEditPinBubble::SetToCurrentURL, base::Unretained(this),
+        std::move(save_current_url)));
+  }
   auto* url_row = form->AddChildView(std::make_unique<views::View>());
   auto* row_layout =
       url_row->SetLayoutManager(std::make_unique<views::BoxLayout>(
@@ -361,6 +379,16 @@ void SidebarEditPinBubble::Remove() {
   base::SequencedTaskRunner::GetCurrentDefault()->PostTask(FROM_HERE,
                                                            std::move(remove_));
   GetWidget()->Close();
+}
+
+void SidebarEditPinBubble::SetToCurrentURL(
+    const SaveCurrentURLCallback& save_current_url) {
+  const auto widget = GetWidget()->GetWeakPtr();
+  const GURL home = save_current_url.Run();
+  if (home.is_valid() && widget && !widget->IsClosed()) {
+    url_->SetText(base::UTF8ToUTF16(home.spec()));
+    UpdateButtonStates();
+  }
 }
 
 void SidebarEditPinBubble::ChooseIcon() {
