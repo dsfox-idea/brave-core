@@ -15,10 +15,16 @@ substitutions:
   - description: |
       A build without DevTools enables no command that opens them, so F12 and
       the other shortcuts do nothing and the command palette does not offer
-      them (brave-core#120). An #if, which scripts/check-command-surface.py
-      reads.
+      them (brave-core#120). Set to the flag rather than skipped: the
+      browser actions behind these commands start enabled, so only an
+      explicit false turns them off. One line per command, the form
+      scripts/check-command-surface.py reads.
     regex:
-      re_pattern: '(  command_updater_->UpdateCommandEnabled\(IDC_OPEN_FILE, CanOpenFile\(browser_\)\);\n\n)(  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_CONSOLE, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_DEVICES, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_INSPECT, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_TOGGLE, true\);\n)'
+      re_pattern: '(  command_updater_->UpdateCommandEnabled\(IDC_OPEN_FILE, CanOpenFile\(browser_\)\);\n\n)  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_CONSOLE, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_DEVICES, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_INSPECT, true\);\n  command_updater_->UpdateCommandEnabled\(IDC_DEV_TOOLS_TOGGLE, true\);\n'
       replace: |-
-        \1#if BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)  // Growser-gh120
-        \2#endif  // BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)\n
+        \1  // Growser-gh120: on only in a build with DevTools.
+          command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS, BUILDFLAG(GROWSER_ENABLE_DEVTOOLS));
+          command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_CONSOLE, BUILDFLAG(GROWSER_ENABLE_DEVTOOLS));
+          command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_DEVICES, BUILDFLAG(GROWSER_ENABLE_DEVTOOLS));
+          command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_INSPECT, BUILDFLAG(GROWSER_ENABLE_DEVTOOLS));
+          command_updater_->UpdateCommandEnabled(IDC_DEV_TOOLS_TOGGLE, BUILDFLAG(GROWSER_ENABLE_DEVTOOLS));\n

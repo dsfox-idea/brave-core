@@ -11,7 +11,9 @@
 #include "brave/components/growser_devtools/buildflags/buildflags.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/devtools/devtools_window.h"
+#include "chrome/browser/browser_process.h"
 #include "chrome/browser/devtools/devtools_window_testing.h"
+#include "chrome/browser/devtools/remote_debugging_server.h"
 #include "chrome/browser/extensions/api/debugger/debugger_api.h"
 #include "chrome/browser/extensions/extension_browsertest.h"
 #include "chrome/browser/extensions/extension_tab_util.h"
@@ -28,7 +30,9 @@
 #include "extensions/test/test_extension_dir.h"
 
 // brave-core#120: the build people install has no DevTools window and no way
-// in over the DevTools protocol; every developer build keeps both. Each test
+// in over the DevTools protocol but the debugging port or pipe on another
+// --user-data-dir (#95 keeps those off the main profile); every developer
+// build keeps all of it. Each test
 // asserts what the build it runs in must do, so the release gate checks the
 // closed doors and a developer build checks that the tests can see them open.
 
@@ -79,6 +83,15 @@ IN_PROC_BROWSER_TEST_F(GrowserNoDevToolsTest, ContextMenuOffersInspect) {
   menu.Init();
   EXPECT_EQ(kDevTools,
             menu.IsItemPresent(IDC_CONTENT_CONTEXT_INSPECTELEMENT));
+}
+
+// chrome://inspect's approval mode is the one way in on the main profile.
+// With no --remote-debugging-port or pipe, a server exists only for it; it
+// listens only once the user switches it on, which this does not do.
+IN_PROC_BROWSER_TEST_F(GrowserNoDevToolsTest, ApprovalModeOnlyWithDevTools) {
+  const auto server =
+      RemoteDebuggingServer::GetInstance(g_browser_process->local_state());
+  EXPECT_EQ(kDevTools, server.has_value());
 }
 
 IN_PROC_BROWSER_TEST_F(GrowserNoDevToolsTest, ExtensionAttachesTheDebugger) {

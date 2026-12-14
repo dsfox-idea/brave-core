@@ -508,6 +508,10 @@ bool AcceleratorService::IsCommandDisabledByPolicy(int command_id) const {
     // compiled out, which no other case here covers.
     case IDC_SHOW_BRAVE_WEBCOMPAT_REPORTER:
       return true;
+    // Growser-gh120: only ChromeOS ever enables it (browser_command_controller
+    // .cc), so on the desktop the shortcut would do nothing.
+    case IDC_TAKE_SCREENSHOT:
+      return true;
     // Growser-gh120: a build without DevTools offers no shortcut for them.
     case IDC_DEV_TOOLS:
     case IDC_DEV_TOOLS_CONSOLE:

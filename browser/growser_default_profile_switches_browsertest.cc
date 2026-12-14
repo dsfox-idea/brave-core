@@ -12,7 +12,6 @@
 #include "base/path_service.h"
 #include "base/test/run_until.h"
 #include "base/threading/thread_restrictions.h"
-#include "brave/components/growser_devtools/buildflags/buildflags.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/common/chrome_paths.h"
@@ -147,10 +146,7 @@ class GrowserRemoteDebuggingPortSwitchTest
 
 IN_PROC_BROWSER_TEST_P(GrowserRemoteDebuggingPortSwitchTest,
                        ListensOnlyOffTheDefaultDirectory) {
-  // Growser-gh120: a build without DevTools listens on no directory.
-  const bool expect_listening =
-      !OnDefaultDirectory() && BUILDFLAG(GROWSER_ENABLE_DEVTOOLS);
-  if (expect_listening) {
+  if (!OnDefaultDirectory()) {
     EXPECT_TRUE(base::test::RunUntil([&] { return HasActivePortFile(); }));
   } else {
     content::RunAllTasksUntilIdle();

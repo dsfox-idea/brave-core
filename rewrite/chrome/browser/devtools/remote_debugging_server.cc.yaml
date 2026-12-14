@@ -13,15 +13,13 @@ substitutions:
         #include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 
   - description: |
-      A build without DevTools starts no remote debugging server: no port, no
-      pipe, no chrome://inspect approval mode. It reports "not requested", so
-      nothing tells the user an administrator disabled it (brave-core#120).
+      A build without DevTools has no chrome://inspect approval mode, the one
+      way to reach the main profile over the DevTools protocol. The debugging
+      port and pipe stay for another --user-data-dir, where our own release
+      checks drive the browser (brave-core#120).
     regex:
-      pattern: |-
-        RemoteDebuggingServer::GetInstance(PrefService* local_state) {
+      re_pattern: '#if !BUILDFLAG\(IS_ANDROID\)\n(  if \(!debugging_server_started &&\n)'
       replace: |-
-        RemoteDebuggingServer::GetInstance(PrefService* local_state) {
-          // Growser-gh120: no way in over the DevTools protocol.
-          if constexpr (!BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)) {
-            return base::unexpected(NotStartedReason::kNotRequested);
-          }
+        // Growser-gh120: no approval mode in a build without DevTools.
+        #if !BUILDFLAG(IS_ANDROID) && BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)
+        \1
