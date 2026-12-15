@@ -1,0 +1,35 @@
+diff --git a/components/os_crypt/async/browser/keychain_key_provider.mm b/components/os_crypt/async/browser/keychain_key_provider.mm
+--- a/components/os_crypt/async/browser/keychain_key_provider.mm
++++ b/components/os_crypt/async/browser/keychain_key_provider.mm
+@@ -18,6 +18,10 @@
+ #include "base/task/thread_pool.h"
+ #include "base/types/expected.h"
+ #include "components/os_crypt/async/common/algorithm.mojom.h"
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "components/os_crypt/common/growser_keychain_migration.h"
++#endif
+ #include "components/os_crypt/common/keychain_password_mac.h"
+ #include "components/os_crypt/common/os_crypt_switches.h"
+ #include "crypto/apple/fake_keychain_v2.h"
+@@ -55,7 +59,19 @@
+   }
+ 
+   KeychainPassword keychain_password(*keychain_to_use);
+-  std::string password = keychain_password.GetPassword();
++  std::string password;
++#if BUILDFLAG(IS_MAC)
++  // Importers use source-browser service names. Tests supply their own store.
++  const bool importing =
++      base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII("type") ==
++          "utility" && KeychainPassword::GetServiceName() != "Growser Safe Storage";
++  if (!keychain_for_testing && !scoped_fake_keychain && !importing) {
++    password = growser::os_crypt::GetProtectedPassword(*keychain_to_use);
++  } else
++#endif
++  {
++    password = keychain_password.GetPassword();
++  }
+ 
+   // `password` can be an empty string if keychain access is denied by the user
+   // or some other error occurs.

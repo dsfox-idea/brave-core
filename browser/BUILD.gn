@@ -153,10 +153,12 @@ source_set("unit_tests") {
   }
 
   if (is_mac) {
-    # The keychain migration test exercises the pre-rebrand item copy
-    # (growser#128 session: brave-safe-storage -> growser-safe-storage).
+    # Exercise Safe Storage migration with an in-memory Keychain.
     sources += [ "growser_keychain_migration_unittest.mm" ]
 
-    deps += [ "//components/os_crypt/common:keychain_password_mac" ]
+    deps += [
+      "//components/os_crypt/common:keychain_password_mac",
+      "//crypto",
+    ]
   }
 }

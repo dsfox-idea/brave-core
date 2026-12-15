@@ -5,18 +5,14 @@
 
 #include "components/os_crypt/common/keychain_password_mac.h"
 
-#include <Security/Security.h>
-
-#include <optional>
-#include <string>
-#include <utility>
-
-#include "base/apple/foundation_util.h"
-#include "base/apple/osstatus_logging.h"
-#include "base/apple/scoped_cftyperef.h"
 #include "base/command_line.h"
-#include "base/strings/sys_string_conversions.h"
+#include "build/build_config.h"
+
+#if BUILDFLAG(IS_MAC)
+#include "base/apple/bridging.h"
+#include "base/apple/foundation_util.h"
 #include "components/os_crypt/common/growser_keychain_migration.h"
+#endif
 
 namespace {
 
@@ -24,111 +20,6 @@ KeychainPassword::KeychainNameType& GetBraveServiceName();
 KeychainPassword::KeychainNameType& GetBraveAccountName();
 
 }  // namespace
-
-namespace growser::os_crypt {
-
-namespace {
-
-// Raw Sec query helpers. KeychainV2 (used by the included base file) does not
-// expose "add this exact value", which is what migrating the pre-rebrand key
-// needs, so these go straight to the SecItem API.
-
-CFMutableDictionaryRef BaseItemQuery(const std::string& service,
-                                     const std::string& account) {
-  CFMutableDictionaryRef query = CFDictionaryCreateMutable(
-      kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks,
-      &kCFTypeDictionaryValueCallBacks);
-  CFDictionaryAddValue(query, kSecClass, kSecClassGenericPassword);
-  base::apple::ScopedCFTypeRef<CFStringRef> service_ref(
-      base::SysUTF8ToCFStringRef(service));
-  base::apple::ScopedCFTypeRef<CFStringRef> account_ref(
-      base::SysUTF8ToCFStringRef(account));
-  CFDictionaryAddValue(query, kSecAttrService, service_ref.get());
-  CFDictionaryAddValue(query, kSecAttrAccount, account_ref.get());
-  return query;
-}
-
-}  // namespace
-
-bool HasKeychainItem(const std::string& service, const std::string& account) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query(
-      BaseItemQuery(service, account));
-  CFDictionaryAddValue(query.get(), kSecMatchLimit, kSecMatchLimitOne);
-  base::apple::ScopedCFTypeRef<CFTypeRef> result;
-  OSStatus status = SecItemCopyMatching(query.get(), result.InitializeInto());
-  return status == errSecSuccess;
-}
-
-std::optional<std::string> FindKeychainItemValue(
-    const std::string& service, const std::string& account) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query(
-      BaseItemQuery(service, account));
-  CFDictionaryAddValue(query.get(), kSecReturnData, kCFBooleanTrue);
-  CFDictionaryAddValue(query.get(), kSecMatchLimit, kSecMatchLimitOne);
-  // SecItemCopyMatching hands the value back as a CFTypeRef. CFCast is a
-  // NON-retaining cast (base/apple/foundation_util.h): `result` stays the
-  // owner, and wrapping the cast pointer in a ScopedCFTypeRef would
-  // double-release it - the crash the first built binary took at startup.
-  base::apple::ScopedCFTypeRef<CFTypeRef> result;
-  OSStatus status = SecItemCopyMatching(query.get(), result.InitializeInto());
-  if (status != errSecSuccess) {
-    return std::nullopt;
-  }
-  CFDataRef data = base::apple::CFCast<CFDataRef>(result.get());
-  if (!data) {
-    return std::nullopt;
-  }
-  return std::string(
-      reinterpret_cast<const char*>(CFDataGetBytePtr(data)),
-      CFDataGetLength(data));
-}
-
-bool AddKeychainItemWithValue(const std::string& service,
-                              const std::string& account,
-                              const std::string& value) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> item(
-      BaseItemQuery(service, account));
-  base::apple::ScopedCFTypeRef<CFDataRef> value_ref(CFDataCreate(
-      kCFAllocatorDefault,
-      reinterpret_cast<const UInt8*>(value.data()), value.size()));
-  CFDictionaryAddValue(item.get(), kSecValueData, value_ref.get());
-  OSStatus status = SecItemAdd(item.get(), nullptr);
-  if (status != errSecSuccess) {
-    OSSTATUS_LOG(ERROR, status) << "growser keychain migration add failed";
-  }
-  return status == errSecSuccess;
-}
-
-bool MigrateKeychainItemForTest(const std::string& legacy_service,
-                                const std::string& legacy_account,
-                                const std::string& service,
-                                const std::string& account) {
-  if (HasKeychainItem(service, account)) {
-    return false;
-  }
-  auto legacy = FindKeychainItemValue(legacy_service, legacy_account);
-  if (!legacy) {
-    return false;
-  }
-  return AddKeychainItemWithValue(service, account, *legacy);
-}
-
-void MigrateLegacyBraveKeychainItem() {
-  // C++11 magic statics: exactly once per process, lazily, thread-safe.
-  static const bool migrated = [] {
-    // The pre-rebrand item names. The migration read of the legacy item is
-    // the ONE macOS access prompt a user may see (the item was created under
-    // a Brave code signature); after it no Brave identity remains anywhere
-    // in the keychain. Every failure simply leaves the base behavior in
-    // place: it mints a fresh random key under the Growser name.
-    MigrateKeychainItemForTest("Brave Safe Storage", "Brave",
-                               "Growser Safe Storage", "Growser");
-    return true;
-  }();
-  (void)migrated;
-}
-
-}  // namespace growser::os_crypt
 
 #define BRAVE_GET_SERVICE_NAME return GetBraveServiceName();
 #define BRAVE_GET_ACCOUNT_NAME return GetBraveAccountName();
@@ -166,12 +57,6 @@ KeychainPassword::KeychainNameType& GetBraveServiceName() {
     static KeychainNameContainerType kOperaServiceName("Opera Safe Storage");
     return *kOperaServiceName;
   } else {
-    // growser: our own keychain item, created by our code signature, so the
-    // first access never has to ask the user to let a Brave-signed item go.
-    // The pre-rebrand item migrates into this name once (see
-    // MigrateLegacyBraveKeychainItem), keeping every value encrypted with
-    // the old key readable.
-    growser::os_crypt::MigrateLegacyBraveKeychainItem();
     static KeychainNameContainerType kGrowserDefaultServiceName(
         "Growser Safe Storage");
     return *kGrowserDefaultServiceName;
@@ -209,3 +94,133 @@ KeychainPassword::KeychainNameType& GetBraveAccountName() {
 }
 
 }  // namespace
+
+#if BUILDFLAG(IS_MAC)
+namespace growser::os_crypt {
+namespace {
+
+using base::apple::CFToNSPtrCast;
+using base::apple::NSToCFPtrCast;
+
+OSStatus ReadItem(KeychainV2& keychain,
+                  NSDictionary* query,
+                  NSDictionary** item) {
+  NSMutableDictionary* lookup = [query mutableCopy];
+  lookup[CFToNSPtrCast(kSecReturnData)] = @YES;
+  lookup[CFToNSPtrCast(kSecReturnAttributes)] = @YES;
+  lookup[CFToNSPtrCast(kSecMatchLimit)] = CFToNSPtrCast(kSecMatchLimitOne);
+  base::apple::ScopedCFTypeRef<CFTypeRef> result;
+  OSStatus status = keychain.ItemCopyMatching(NSToCFPtrCast(lookup),
+                                              result.InitializeInto());
+  if (status != errSecSuccess) {
+    return status;
+  }
+  *item = CFToNSPtrCast(base::apple::CFCast<CFDictionaryRef>(result.get()));
+  NSData* data = (*item)[CFToNSPtrCast(kSecValueData)];
+  return [data isKindOfClass:NSData.class] && data.length ? errSecSuccess
+                                                          : errSecDecode;
+}
+
+}  // namespace
+
+std::string GetProtectedPassword(KeychainV2& keychain) {
+  base::apple::ScopedCFTypeRef<SecTaskRef> task(SecTaskCreateFromSelf(nullptr));
+  if (!task) {
+    return {};
+  }
+  auto entitlement = keychain.TaskCopyValueForEntitlement(
+      task.get(), CFSTR("com.apple.application-identifier"), nullptr);
+  NSString* group =
+      CFToNSPtrCast(base::apple::CFCast<CFStringRef>(entitlement.get()));
+  if (!group.length) {
+    return {};
+  }
+
+  // Specify the signed application identifier explicitly. The first group in
+  // the app's entitlement array belongs to the WebAuthn authenticator.
+  NSDictionary* query = @{
+    CFToNSPtrCast(kSecClass) : CFToNSPtrCast(kSecClassGenericPassword),
+    CFToNSPtrCast(kSecAttrService) : @"Growser Safe Storage",
+    CFToNSPtrCast(kSecAttrAccount) : @"Growser",
+    CFToNSPtrCast(kSecUseDataProtectionKeychain) : @YES,
+    CFToNSPtrCast(kSecAttrSynchronizable) : @NO,
+    CFToNSPtrCast(kSecAttrAccessGroup) : group,
+  };
+  NSDictionary* item = nil;
+  OSStatus status = ReadItem(keychain, query, &item);
+  if (status == errSecItemNotFound) {
+    NSDictionary* legacy_query = @{
+      CFToNSPtrCast(kSecClass) : CFToNSPtrCast(kSecClassGenericPassword),
+      CFToNSPtrCast(kSecAttrService) : @"Growser Safe Storage",
+      CFToNSPtrCast(kSecAttrAccount) : @"Growser",
+      CFToNSPtrCast(kSecUseDataProtectionKeychain) : @NO,
+      CFToNSPtrCast(kSecReturnPersistentRef) : @YES,
+    };
+    NSDictionary* legacy = nil;
+    status = ReadItem(keychain, legacy_query, &legacy);
+    NSMutableDictionary* add = [query mutableCopy];
+    add[CFToNSPtrCast(kSecAttrAccessible)] =
+        CFToNSPtrCast(kSecAttrAccessibleWhenUnlockedThisDeviceOnly);
+    if (status == errSecSuccess) {
+      NSData* ref = legacy[CFToNSPtrCast(kSecValuePersistentRef)];
+      if (![ref isKindOfClass:NSData.class] || !ref.length) {
+        return {};
+      }
+      // Retain the exact source reference until cleanup completes. This also
+      // lets a launch interrupted after SecItemAdd resume safely.
+      add[CFToNSPtrCast(kSecAttrGeneric)] = ref;
+      add[CFToNSPtrCast(kSecValueData)] = legacy[CFToNSPtrCast(kSecValueData)];
+    } else if (status == errSecItemNotFound) {
+      const auto random = base::Base64Encode(base::RandBytesAsVector(16));
+      add[CFToNSPtrCast(kSecValueData)] =
+          [NSData dataWithBytes:random.data() length:random.size()];
+    } else {
+      return {};
+    }
+    status = keychain.ItemAdd(NSToCFPtrCast(add), nullptr);
+    if (status != errSecSuccess && status != errSecDuplicateItem) {
+      return {};
+    }
+    const bool created = status == errSecSuccess;
+    status = ReadItem(keychain, query, &item);
+    if (status != errSecSuccess ||
+        (created && ![item[CFToNSPtrCast(kSecValueData)]
+                         isEqual:add[CFToNSPtrCast(kSecValueData)]])) {
+      return {};
+    }
+  } else if (status != errSecSuccess) {
+    return {};
+  }
+
+  NSData* secret = item[CFToNSPtrCast(kSecValueData)];
+  NSData* ref = item[CFToNSPtrCast(kSecAttrGeneric)];
+  if (ref && ![ref isKindOfClass:NSData.class]) {
+    return {};
+  }
+  if (ref.length) {
+    NSDictionary* source = @{
+      CFToNSPtrCast(kSecValuePersistentRef) : ref,
+      CFToNSPtrCast(kSecUseDataProtectionKeychain) : @NO,
+    };
+    NSDictionary* previous = nil;
+    status = ReadItem(keychain, source, &previous);
+    if (status == errSecSuccess &&
+        [secret isEqual:previous[CFToNSPtrCast(kSecValueData)]]) {
+      status = keychain.ItemDelete(NSToCFPtrCast(source));
+    } else if (status == errSecSuccess) {
+      return {};
+    }
+    if (status != errSecSuccess && status != errSecItemNotFound) {
+      return {};
+    }
+    NSDictionary* clear = @{CFToNSPtrCast(kSecAttrGeneric) : [NSData data]};
+    if (keychain.ItemUpdate(NSToCFPtrCast(query), NSToCFPtrCast(clear)) !=
+        errSecSuccess) {
+      return {};
+    }
+  }
+  return std::string(static_cast<const char*>(secret.bytes), secret.length);
+}
+
+}  // namespace growser::os_crypt
+#endif  // BUILDFLAG(IS_MAC)
