@@ -5,7 +5,9 @@
 
 #include "components/os_crypt/common/keychain_password_mac.h"
 
+#include "base/base64.h"
 #include "base/command_line.h"
+#include "base/rand_util.h"
 #include "build/build_config.h"
 
 #if BUILDFLAG(IS_MAC)
@@ -133,6 +135,7 @@ std::string GetProtectedPassword(KeychainV2& keychain) {
   NSString* group =
       CFToNSPtrCast(base::apple::CFCast<CFStringRef>(entitlement.get()));
   if (!group.length) {
+    OSSTATUS_LOG(ERROR, errSecMissingEntitlement) << "Missing Safe Storage app ID";
     return {};
   }
 
@@ -175,10 +178,12 @@ std::string GetProtectedPassword(KeychainV2& keychain) {
       add[CFToNSPtrCast(kSecValueData)] =
           [NSData dataWithBytes:random.data() length:random.size()];
     } else {
+      OSSTATUS_LOG(ERROR, status) << "Legacy Safe Storage lookup failed";
       return {};
     }
     status = keychain.ItemAdd(NSToCFPtrCast(add), nullptr);
     if (status != errSecSuccess && status != errSecDuplicateItem) {
+      OSSTATUS_LOG(ERROR, status) << "Protected Safe Storage creation failed";
       return {};
     }
     const bool created = status == errSecSuccess;
@@ -189,15 +194,15 @@ std::string GetProtectedPassword(KeychainV2& keychain) {
       return {};
     }
   } else if (status != errSecSuccess) {
+    OSSTATUS_LOG(ERROR, status) << "Protected Safe Storage lookup failed";
     return {};
   }
 
   NSData* secret = item[CFToNSPtrCast(kSecValueData)];
   NSData* ref = item[CFToNSPtrCast(kSecAttrGeneric)];
-  if (ref && ![ref isKindOfClass:NSData.class]) {
-    return {};
-  }
-  if (ref.length) {
+  // Once verified, the protected secret is authoritative. A denied cleanup
+  // must not lock the profile out. Retain the marker to retry on next launch.
+  if ([ref isKindOfClass:NSData.class] && ref.length) {
     NSDictionary* source = @{
       CFToNSPtrCast(kSecValuePersistentRef) : ref,
       CFToNSPtrCast(kSecUseDataProtectionKeychain) : @NO,
@@ -207,16 +212,15 @@ std::string GetProtectedPassword(KeychainV2& keychain) {
     if (status == errSecSuccess &&
         [secret isEqual:previous[CFToNSPtrCast(kSecValueData)]]) {
       status = keychain.ItemDelete(NSToCFPtrCast(source));
-    } else if (status == errSecSuccess) {
-      return {};
     }
-    if (status != errSecSuccess && status != errSecItemNotFound) {
-      return {};
+    // A replacement with a different value belongs to another writer.
+    // Forget its reference without deleting it.
+    if (status == errSecSuccess || status == errSecItemNotFound) {
+      NSDictionary* clear = @{CFToNSPtrCast(kSecAttrGeneric) : [NSData data]};
+      status = keychain.ItemUpdate(NSToCFPtrCast(query), NSToCFPtrCast(clear));
     }
-    NSDictionary* clear = @{CFToNSPtrCast(kSecAttrGeneric) : [NSData data]};
-    if (keychain.ItemUpdate(NSToCFPtrCast(query), NSToCFPtrCast(clear)) !=
-        errSecSuccess) {
-      return {};
+    if (status != errSecSuccess) {
+      OSSTATUS_LOG(WARNING, status) << "Safe Storage cleanup pending";
     }
   }
   return std::string(static_cast<const char*>(secret.bytes), secret.length);

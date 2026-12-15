@@ -14,7 +14,7 @@ diff --git a/components/os_crypt/async/browser/keychain_key_provider.mm b/compon
  #include "crypto/apple/fake_keychain_v2.h"
 @@ -55,7 +59,19 @@
    }
- 
+
    KeychainPassword keychain_password(*keychain_to_use);
 -  std::string password = keychain_password.GetPassword();
 +  std::string password;
@@ -30,6 +30,6 @@ diff --git a/components/os_crypt/async/browser/keychain_key_provider.mm b/compon
 +  {
 +    password = keychain_password.GetPassword();
 +  }
- 
+
    // `password` can be an empty string if keychain access is denied by the user
    // or some other error occurs.

@@ -22,6 +22,9 @@ class TestStore final : public crypto::apple::KeychainV2 {
   base::apple::ScopedCFTypeRef<CFTypeRef> TaskCopyValueForEntitlement(
       SecTaskRef, CFStringRef name, CFErrorRef*) override {
     EXPECT_TRUE(CFEqual(name, CFSTR("com.apple.application-identifier")));
+    if (!entitled) {
+      return {};
+    }
     return base::apple::ScopedCFTypeRef<CFTypeRef>(
         CFSTR("TEAM.org.growser.Browser"), base::scoped_policy::RETAIN);
   }
@@ -94,6 +97,7 @@ class TestStore final : public crypto::apple::KeychainV2 {
   OSStatus verification_error = 0;
   OSStatus legacy_error = 0;
   OSStatus delete_error = 0;
+  bool entitled = true;
   int legacy_reads = 0;
 };
 
@@ -117,6 +121,9 @@ TEST(GrowserKeychainMigrationTest, FreshInstallUsesOnlyProtectedStorage) {
 
 TEST(GrowserKeychainMigrationTest, NoFallbackOnAccessFailure) {
   TestStore store;
+  store.entitled = false;
+  EXPECT_TRUE(GetProtectedPassword(store).empty());
+  store.entitled = true;
   store.read_error = errSecMissingEntitlement;
   EXPECT_TRUE(GetProtectedPassword(store).empty());
   EXPECT_EQ(0, store.legacy_reads);
@@ -133,7 +140,7 @@ TEST(GrowserKeychainMigrationTest, RetryAfterVerificationAndDeletionFailure) {
   EXPECT_TRUE(store.legacy);
   store.read_error = 0;
   store.delete_error = errSecAuthFailed;
-  EXPECT_TRUE(GetProtectedPassword(store).empty());
+  EXPECT_EQ("synthetic", GetProtectedPassword(store));
   EXPECT_TRUE(store.legacy);
   store.delete_error = 0;
   EXPECT_EQ("synthetic", GetProtectedPassword(store));
@@ -150,10 +157,10 @@ TEST(GrowserKeychainMigrationTest, ConcurrentCreationUsesWinningKey) {
 TEST(GrowserKeychainMigrationTest, ChangedSourceIsNeverDeleted) {
   TestStore store;
   store.delete_error = errSecAuthFailed;
-  EXPECT_TRUE(GetProtectedPassword(store).empty());
+  EXPECT_EQ("synthetic", GetProtectedPassword(store));
   store.delete_error = 0;
   store.legacy = [@"different" dataUsingEncoding:NSUTF8StringEncoding];
-  EXPECT_TRUE(GetProtectedPassword(store).empty());
+  EXPECT_EQ("synthetic", GetProtectedPassword(store));
   EXPECT_TRUE(store.legacy);
 }
 
