@@ -23,7 +23,7 @@ class TestStore final : public crypto::apple::KeychainV2 {
       SecTaskRef, CFStringRef name, CFErrorRef*) override {
     EXPECT_TRUE(CFEqual(name, CFSTR("com.apple.application-identifier")));
     if (!entitled) {
-      return {};
+      return base::apple::ScopedCFTypeRef<CFTypeRef>();
     }
     return base::apple::ScopedCFTypeRef<CFTypeRef>(
         CFSTR("TEAM.org.growser.Browser"), base::scoped_policy::RETAIN);
