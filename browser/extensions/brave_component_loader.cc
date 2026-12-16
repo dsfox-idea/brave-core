@@ -10,7 +10,6 @@
 
 #include "base/check.h"
 #include "base/check_op.h"
-#include "base/command_line.h"
 #include "base/files/file_path.h"
 #include "base/functional/bind.h"
 #include "base/json/json_reader.h"
@@ -43,13 +42,8 @@ void BraveComponentLoader::AddDefaultComponentExtensions(
   UpdateWebharvesterExtension();
 }
 
-// Growser-212: webharvester travels with the browser but does not run until
-// somebody says so. The pref is the durable answer; the switch is for an agent
-// that launches the browser itself and wants the grant to end with the session.
 bool BraveComponentLoader::WebharvesterEnabled() const {
-  return base::CommandLine::ForCurrentProcess()->HasSwitch(
-             webharvester::kEnableSwitch) ||
-         profile_prefs_->GetBoolean(webharvester::kEnabledPref);
+  return profile_prefs_->GetBoolean(webharvester::kEnabledPref);
 }
 
 void BraveComponentLoader::UpdateWebharvesterExtension() {

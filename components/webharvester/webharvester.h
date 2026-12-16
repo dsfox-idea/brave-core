@@ -38,11 +38,6 @@ inline constexpr char kEnabledPref[] = "growser.webharvester_enabled";
 // but this comment ties the two together.
 inline constexpr char kExtensionRoot[] = "webharvester";
 
-// Turns it on for one launch without touching the pref, for an agent that
-// starts the browser itself. Deliberately does not persist: a session-scoped
-// grant is easier to reason about than one that outlives the reason for it.
-inline constexpr char kEnableSwitch[] = "enable-webharvester";
-
 }  // namespace webharvester
 
 #endif  // BRAVE_COMPONENTS_WEBHARVESTER_WEBHARVESTER_H_

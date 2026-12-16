@@ -13,6 +13,7 @@
 
 #include "base/command_line.h"
 #include "base/feature_list.h"
+#include "base/strings/escape.h"
 #include "base/strings/string_util.h"
 
 namespace growser::launch_security {
@@ -72,6 +73,18 @@ inline bool UnsafeFeature(std::string_view feature, bool enable) {
          name == "KeychainKeyProviderUserDataDirProtection";
 }
 
+inline bool IsExtensionPackage(std::string_view arg) {
+  const auto ends_in_crx = [](std::string_view path) {
+    return base::EndsWith(path, ".crx", base::CompareCase::INSENSITIVE_ASCII);
+  };
+  // Local filenames can contain literal query and fragment delimiters.
+  if (arg.find("://") == arg.npos && ends_in_crx(arg)) {
+    return true;
+  }
+  return ends_in_crx(base::UnescapeBinaryURLComponent(
+      arg.substr(0, arg.find_first_of("?#"))));
+}
+
 inline bool UnsafeSwitch(std::string_view name, std::string_view value) {
   if (name == "enable-features" || name == "disable-features") {
     for (auto feature : base::FeatureList::SplitFeatureListString(value)) {
@@ -108,6 +121,7 @@ inline bool UnsafeSwitch(std::string_view name, std::string_view value) {
       "unsafely-treat-insecure-origin-as-secure",
       "allow-insecure-localhost",
       "ignore-certificate-errors",
+      "test-crs-constraints",
       "ignore-certificate-errors-spki-list",
       "gpu-sandbox-allow-sysv-shm",
       "use-mock-cert-verifier-for-testing",
@@ -147,8 +161,22 @@ inline bool UnsafeSwitch(std::string_view name, std::string_view value) {
       "remote-debugging-port",
       "remote-debugging-pipe",
       "load-extension",
+      "load-apps",
+      "load-and-launch-app",
+      "install-chrome-app",
+      "load-signin-profile-test-extension",
+      "load-guest-mode-test-extension",
+      "enable-hangout-services-extension-for-testing",
+      "allow-unpacked-perfetto-extension",
+      "enable-webharvester",
+      "apps-gallery-url",
+      "apps-gallery-download-url",
+      "apps-gallery-update-url",
+      "extensions-install-verification",
+      "extensions-not-webstore",
       "disable-extensions-except"};
-  return std::ranges::find(blocked, name) != std::end(blocked) ||
+  return (name == "app" && IsExtensionPackage(value)) ||
+         std::ranges::find(blocked, name) != std::end(blocked) ||
          (name.starts_with("disable-") && name.ends_with("-sandbox")) ||
          name.starts_with("net-log-") || (name == "v" && value != "0") ||
          (name == "log-level" && value.starts_with("-"));
@@ -157,13 +185,18 @@ inline bool UnsafeSwitch(std::string_view name, std::string_view value) {
 // Inspect every occurrence, including duplicate switches. Chromium has already
 // normalized argv. Arguments after the switch terminator are ordinary data.
 inline bool Reject(const base::CommandLine& command_line) {
+  bool parse_switches = true;
   const auto& argv = command_line.argv();
   for (size_t i = 1; i < argv.size(); ++i) {
     std::string_view arg = argv[i];
-    if (arg == "--") {
-      break;
+    if (parse_switches && arg == "--") {
+      parse_switches = false;
+      continue;
     }
-    if (!arg.starts_with('-')) {
+    if (!parse_switches || !arg.starts_with('-')) {
+      if (IsExtensionPackage(arg)) {
+        return true;
+      }
       continue;
     }
     arg.remove_prefix(arg.starts_with("--") ? 2 : 1);

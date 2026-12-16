@@ -154,11 +154,18 @@ source_set("unit_tests") {
 
   if (is_mac) {
     # Exercise Safe Storage migration with an in-memory Keychain.
-    sources += [ "growser_keychain_migration_unittest.mm" ]
+    sources += [
+      "extensions/install_auth/install_auth_unittest.mm",
+      "growser_keychain_migration_unittest.mm",
+    ]
+    frameworks = [ "LocalAuthentication.framework" ]
 
     deps += [
+      "//brave/browser/extensions/install_auth",
       "//components/os_crypt/common:keychain_password_mac",
       "//crypto",
+      "//extensions:test_support",
+      "//extensions/common",
     ]
   }
 }

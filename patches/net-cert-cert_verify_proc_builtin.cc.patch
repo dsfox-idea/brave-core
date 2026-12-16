@@ -1,0 +1,90 @@
+diff --git a/net/cert/cert_verify_proc_builtin.cc b/net/cert/cert_verify_proc_builtin.cc
+--- a/net/cert/cert_verify_proc_builtin.cc
++++ b/net/cert/cert_verify_proc_builtin.cc
+@@ -341,7 +341,7 @@
+
+ // CertVerifyProcTrustStore wraps a SystemTrustStore with additional trust
+ // anchors and TestRootCerts.
+-class CertVerifyProcTrustStore {
++class CertVerifyProcTrustStore : public bssl::TrustStoreCollection {
+  public:
+   // |system_trust_store| must outlive this object.
+   explicit CertVerifyProcTrustStore(
+@@ -349,20 +349,39 @@
+       bssl::TrustStoreInMemory* additional_trust_store)
+       : system_trust_store_(system_trust_store),
+         additional_trust_store_(additional_trust_store) {
+-    trust_store_.AddTrustStore(additional_trust_store_);
+-    trust_store_.AddTrustStore(system_trust_store_->GetTrustStore());
++    AddTrustStore(additional_trust_store_);
++    AddTrustStore(system_trust_store_->GetTrustStore());
+     // When running in test mode, also layer in the test-only root certificates.
+     //
+     // Note that this integration requires TestRootCerts::HasInstance() to be
+     // true by the time CertVerifyProcTrustStore is created - a limitation which
+     // is acceptable for the test-only code that consumes this.
+     if (TestRootCerts::HasInstance()) {
+-      trust_store_.AddTrustStore(
+-          TestRootCerts::GetInstance()->test_trust_store());
+-    }
+-  }
+-
+-  bssl::TrustStore* trust_store() { return &trust_store_; }
++      AddTrustStore(TestRootCerts::GetInstance()->test_trust_store());
++    }
++  }
++
++#if BUILDFLAG(IS_MAC)
++  // Keep all issuer sources and explicit distrust. Only the Chrome Root Store
++  // may terminate a TLS chain, even when a local intermediate is marked trusted.
++  bssl::CertificateTrust GetTrust(const bssl::ParsedCertificate* cert) override {
++    auto trust = bssl::TrustStoreCollection::GetTrust(cert);
++    auto* roots = system_trust_store_->GetPublicRootStore();
++    if (trust.IsDistrusted() || trust.HasUnspecifiedTrust()) {
++      return trust;
++    }
++    return roots ? roots->GetTrust(cert)
++                 : bssl::CertificateTrust::ForUnspecified();
++  }
++
++  std::shared_ptr<const bssl::MTCAnchor> GetTrustedMTCIssuerOf(
++      const bssl::ParsedCertificate* cert) override {
++    if (auto* roots = system_trust_store_->GetPublicRootStore()) {
++      return roots->GetTrustedMTCIssuerOf(cert);
++    }
++    return nullptr;
++  }
++#endif
+
+   bool IsKnownRoot(const bssl::ParsedCertificate* trust_anchor) const {
+     if (TestRootCerts::HasInstance() &&
+@@ -418,6 +437,12 @@
+
+   bool IsNonChromeRootStoreTrustAnchor(
+       const bssl::ParsedCertificate* trust_anchor) const {
++#if BUILDFLAG(IS_MAC)
++    // A local copy of a public root cannot waive Chrome's root constraints.
++    if (system_trust_store_->GetPublicRootStore()) {
++      return false;
++    }
++#endif
+     return additional_trust_store_->GetTrust(trust_anchor).IsTrustAnchor() ||
+            system_trust_store_->IsLocallyTrustedRoot(trust_anchor);
+   }
+@@ -439,7 +464,6 @@
+  private:
+   raw_ptr<SystemTrustStore> system_trust_store_;
+   raw_ptr<bssl::TrustStoreInMemory> additional_trust_store_;
+-  bssl::TrustStoreCollection trust_store_;
+ };
+
+ // Enum for whether path building is attempting to verify a certificate as EV or
+@@ -1589,7 +1613,7 @@
+
+   // Initialize the path builder.
+   bssl::CertPathBuilder path_builder(
+-      target, trust_store->trust_store(), &path_builder_delegate,
++      target, trust_store, &path_builder_delegate,
+       der_verification_time, bssl::KeyPurpose::SERVER_AUTH,
+       bssl::InitialExplicitPolicy::kFalse, user_initial_policy_set,
+       bssl::InitialPolicyMappingInhibit::kFalse,

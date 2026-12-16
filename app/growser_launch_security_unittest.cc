@@ -18,6 +18,7 @@ TEST(GrowserLaunchSecurity, RejectsUnsafeBrowserArguments) {
         "--disable-site-isolation-trials",
         "--disable-site-isolation-for-policy",
         "--ignore-certificate-errors",
+        "--test-crs-constraints=test",
         "--ignore-certificate-errors-spki-list=x",
         "--allow-insecure-localhost",
         "--disable-web-security=false",
@@ -37,6 +38,37 @@ TEST(GrowserLaunchSecurity, RejectsUnsafeBrowserArguments) {
         "--disable-features=UseKeychainKeyProvider"}) {
     EXPECT_TRUE(Reject(base::CommandLine({"Growser", arg}))) << arg;
   }
+}
+
+TEST(GrowserLaunchSecurity, BlocksExtensionLaunchesBeforeAndAfterForwarding) {
+  for (const char* arg : {
+           "--load-extension=/tmp/ext",
+           "-disable-extensions-except=/tmp/ext",
+           "--load-apps=a,b",
+           "--load-and-launch-app=app",
+           "--install-chrome-app=id",
+           "--load-signin-profile-test-extension=x",
+           "--load-guest-mode-test-extension=x",
+           "--enable-hangout-services-extension-for-testing",
+           "--allow-unpacked-perfetto-extension",
+           "--enable-webharvester",
+           "--apps-gallery-url=https://example.test/",
+           "--apps-gallery-download-url=x",
+           "--apps-gallery-update-url=x",
+           "--extensions-install-verification=none",
+           "--extensions-not-webstore=id",
+           "/tmp/test#1.crx",
+           "file:///tmp/test%2ECRX?download#fragment",
+           "--app=https://example.test/test.crx"}) {
+    const base::CommandLine command({"Growser", arg});
+    EXPECT_TRUE(RejectInitialLaunch(command, false)) << arg;
+    EXPECT_TRUE(Reject(command)) << arg;
+  }
+  EXPECT_TRUE(Reject(base::CommandLine({"Growser", "--", "test.crx"})));
+  EXPECT_FALSE(Reject(base::CommandLine(
+      {"Growser", "--disable-extensions", "--app-id=id",
+       "https://chromewebstore.google.com/detail/example",
+       "https://example.test/?query=test.crx"})));
 }
 
 TEST(GrowserLaunchSecurity, ParsesFeatureGroupsLikeChromium) {
