@@ -1,0 +1,43 @@
+diff --git a/components/policy/core/common/policy_loader_mac_unittest.cc b/components/policy/core/common/policy_loader_mac_unittest.cc
+--- a/components/policy/core/common/policy_loader_mac_unittest.cc
++++ b/components/policy/core/common/policy_loader_mac_unittest.cc
+@@ -286,4 +286,39 @@
+ }
+
++TEST_F(PolicyLoaderMacTest, RejectsUnforcedSecurityOverridesAtStartup) {
++  const PolicyNamespace chrome_ns(POLICY_DOMAIN_CHROME, std::string());
++  RegisterChromeSchema(chrome_ns);
++  auto prefs = std::make_unique<MockPreferences>();
++  prefs->AddTestItem(CFSTR("SitePerProcess"), kCFBooleanFalse, false, false);
++  prefs->AddTestItem(CFSTR("IsolateOrigins"), CFSTR(""), false, false);
++  prefs->AddTestItem(CFSTR("SSLErrorOverrideAllowed"), kCFBooleanTrue, false,
++                     false);
++  prefs->AddTestItem(CFSTR("HttpsUpgradesEnabled"), kCFBooleanTrue, false,
++                     false);
++  prefs->AddTestItem(CFSTR("AudioSandboxEnabled"), kCFBooleanFalse, true, true);
++  auto bundle = InitialLoad(std::move(prefs));
++  const PolicyMap& policies = bundle.Get(chrome_ns);
++  EXPECT_FALSE(GetRawPolicyEntry(policies, "SitePerProcess"));
++  EXPECT_FALSE(GetRawPolicyEntry(policies, "IsolateOrigins"));
++  EXPECT_FALSE(GetRawPolicyEntry(policies, "SSLErrorOverrideAllowed"));
++  EXPECT_TRUE(GetRawPolicyEntry(policies, "HttpsUpgradesEnabled"));
++  EXPECT_TRUE(GetRawPolicyEntry(policies, "AudioSandboxEnabled"));
++}
++
++TEST_F(PolicyLoaderMacTest, RejectsUnforcedExceptionsOnRefresh) {
++  const PolicyNamespace chrome_ns(POLICY_DOMAIN_CHROME, std::string());
++  RegisterChromeSchema(chrome_ns);
++  auto urls = ValueToProperty(base::Value(
++      base::ListValue().Append("https://example.test")));
++  prefs_->AddTestItem(CFSTR("HSTSPolicyBypassList"), urls.get(), false, false);
++  prefs_->AddTestItem(CFSTR("SSLErrorOverrideAllowed"), kCFBooleanFalse, false,
++                      false);
++  provider_->RefreshPolicies(PolicyFetchReason::kTest);
++  task_environment_.RunUntilIdle();
++  const PolicyMap& policies = provider_->policies().Get(chrome_ns);
++  EXPECT_FALSE(GetRawPolicyEntry(policies, "HSTSPolicyBypassList"));
++  EXPECT_TRUE(GetRawPolicyEntry(policies, "SSLErrorOverrideAllowed"));
++}
++
+ TEST_F(PolicyLoaderMacTest, LoadPrecedencePolicies) {
+   // Update the policy schema to the actual Chrome schema.

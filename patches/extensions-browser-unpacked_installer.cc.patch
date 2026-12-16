@@ -1,0 +1,30 @@
+diff --git a/extensions/browser/unpacked_installer.cc b/extensions/browser/unpacked_installer.cc
+--- a/extensions/browser/unpacked_installer.cc
++++ b/extensions/browser/unpacked_installer.cc
+@@ -65,7 +65,7 @@
+ namespace {
+
+ const char16_t kUnpackedExtensionsBlocklistedError[] =
+-    u"Loading of unpacked extensions is disabled by the administrator.";
++    u"Growser does not allow unpacked extensions.";
+
+ const char16_t kImportMinVersionNewer[] =
+     u"'import' version requested is newer than what is installed.";
+@@ -344,15 +344,8 @@
+ }
+
+ bool UnpackedInstaller::IsLoadingUnpackedAllowed() const {
+-  if (!browser_context_) {
+-    return true;
+-  }
+-  // If there is a "*" in the extension blocklist, then no extensions should be
+-  // allowed at all except packed extensions that are explicitly listed in the
+-  // allowlist.
+-  return !ExtensionsBrowserClient::Get()
+-              ->GetExtensionManagementClient(browser_context_)
+-              ->BlocklistedByDefault();
++  // Both developer-mode and command-line installs use this check.
++  return false;
+ }
+
+ void UnpackedInstaller::GetAbsolutePathOnFileThread() {

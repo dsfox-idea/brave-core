@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/policy/chrome_browser_policy_connector.cc b/chrome/browser/policy/chrome_browser_policy_connector.cc
+--- a/chrome/browser/policy/chrome_browser_policy_connector.cc
++++ b/chrome/browser/policy/chrome_browser_policy_connector.cc
+@@ -233,4 +233,10 @@
+ void ChromeBrowserPolicyConnector::MaybeApplyLocalTestPolicies(
+     PrefService* local_state) {
++  // A user-editable Local State entry must never activate a disabled test
++  // provider. This runs before the first profile exists.
++  if (!local_test_provider_ && !local_test_provider_for_testing_) {
++    return;
++  }
++
+   // Early return if the policy test page is disabled by any policy. This is
+   // done because that policy is a profile level policy and we have not yet

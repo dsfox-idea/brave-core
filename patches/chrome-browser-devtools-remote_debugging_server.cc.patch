@@ -1,0 +1,16 @@
+diff --git a/chrome/browser/devtools/remote_debugging_server.cc b/chrome/browser/devtools/remote_debugging_server.cc
+--- a/chrome/browser/devtools/remote_debugging_server.cc
++++ b/chrome/browser/devtools/remote_debugging_server.cc
+@@ -339,5 +339,12 @@
+     return base::unexpected(NotStartedReason::kDisabledByPolicy);
+   }
+
++  // Growser never creates an external CDP endpoint or an approval-mode
++  // observer, even for alternate profiles and managed preferences.
++  constexpr bool kAllowRemoteDebugging = false;
++  if (!kAllowRemoteDebugging) {
++    return base::unexpected(NotStartedReason::kNotRequested);
++  }
++
+   const base::CommandLine& command_line =
+       *base::CommandLine::ForCurrentProcess();

@@ -1,0 +1,29 @@
+diff --git a/chrome/browser/ui/webui/inspect/inspect_ui.cc b/chrome/browser/ui/webui/inspect/inspect_ui.cc
+--- a/chrome/browser/ui/webui/inspect/inspect_ui.cc
++++ b/chrome/browser/ui/webui/inspect/inspect_ui.cc
+@@ -687,11 +687,10 @@
+ }
+
+ void InspectUI::SetRemoteDebuggingEnabled(bool enabled) {
+-  if (!base::FeatureList::IsEnabled(
+-          features::kDevToolsAcceptDebuggingConnections)) {
+-    return;
+-  }
+-  if (!g_browser_process->local_state()->GetBoolean(
++  // Growser allows clearing a previously enabled preference only.
++  if (enabled || !base::FeatureList::IsEnabled(
++                     features::kDevToolsAcceptDebuggingConnections) ||
++      !g_browser_process->local_state()->GetBoolean(
+           prefs::kDevToolsRemoteDebuggingAllowed)) {
+     return;
+   }
+@@ -889,8 +888,7 @@
+   PrefService* local_state = g_browser_process->local_state();
+   const PrefService::Preference* pref =
+       local_state->FindPreference(prefs::kDevToolsRemoteDebuggingEnabled);
+-  bool allowed =
+-      local_state->GetBoolean(prefs::kDevToolsRemoteDebuggingAllowed);
++  constexpr bool allowed = false;
+   bool enabled = allowed && pref->GetValue()->GetBool();
+   std::string address;
+   if (enabled) {
