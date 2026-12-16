@@ -81,9 +81,6 @@ async function runTests(
       }
     }
 
-    if (options.disable_brave_extension && !config.isIOS()) {
-      braveArgs.push('--disable-brave-extension')
-    }
 
     if (options.single_process && !config.isIOS()) {
       braveArgs.push('--single_process')

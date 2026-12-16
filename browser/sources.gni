@@ -816,8 +816,8 @@ if (is_win || is_android) {
 }
 
 if (is_mac) {
-  brave_chrome_framework_public_deps = [ "//brave:framework_bundle_data" ]
-  brave_chrome_framework_bundle_deps = [ "//brave:framework_bundle_data" ]
+  brave_chrome_framework_public_deps = []
+  brave_chrome_framework_bundle_deps = []
 
   if (enable_sparkle) {
     # This has to be a bundle_dep of the framework. A dep in the framework's
