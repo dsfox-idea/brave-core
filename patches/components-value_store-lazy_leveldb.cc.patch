@@ -1,0 +1,167 @@
+diff --git a/components/value_store/lazy_leveldb.cc b/components/value_store/lazy_leveldb.cc
+--- a/components/value_store/lazy_leveldb.cc
++++ b/components/value_store/lazy_leveldb.cc
+@@ -8,6 +8,10 @@
+
+ #include "base/json/json_reader.h"
+ #include "base/logging.h"
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "base/memory/ptr_util.h"
+ #include "base/metrics/histogram.h"
+ #include "base/strings/string_util.h"
+@@ -78,6 +82,129 @@
+
+ LazyLevelDb::~LazyLevelDb() = default;
+
++void LazyLevelDb::EnableExtensionEncryption() {
++#if BUILDFLAG(IS_MAC)
++  CHECK(!db_);
++  if (growser::storage_crypto::IsEnabled()) {
++    // Neither file names nor their components can contain a NUL.
++    encryption_context_ = "extension-local";
++    for (const auto& path : {db_path_.DirName().DirName().BaseName(),
++                             db_path_.DirName().BaseName(), db_path_.BaseName()}) {
++      encryption_context_.push_back('\0');
++      encryption_context_.append(path.value());
++    }
++    encryption_context_.push_back('\0');
++  }
++#endif
++}
++
++bool LazyLevelDb::IsEncryptionMarker(std::string_view key) const {
++  // Extension keys are UTF-8. Reserve an invalid UTF-8 prefix for metadata.
++  return !encryption_context_.empty() && key == "\xffGrowserLocalV1";
++}
++
++bool LazyLevelDb::EncodeSetting(std::string_view key, std::string* value) const {
++#if BUILDFLAG(IS_MAC)
++  if (!encryption_context_.empty()) {
++    auto encrypted = growser::storage_crypto::Seal(
++        *value, std::string(encryption_context_).append(key));
++    if (!encrypted) {
++      return false;
++    }
++    *value = std::move(*encrypted);
++  }
++#endif
++  return true;
++}
++
++bool LazyLevelDb::DecodeSetting(std::string_view key, std::string* value) const {
++#if BUILDFLAG(IS_MAC)
++  if (!encryption_context_.empty()) {
++    auto plaintext = growser::storage_crypto::Open(
++        *value, std::string(encryption_context_).append(key));
++    if (!plaintext) {
++      return false;
++    }
++    *value = std::move(*plaintext);
++  } else if (growser::storage_crypto::IsEncrypted(*value)) {
++    // Import sources must never feed ciphertext to destructive JSON repair.
++    return false;
++  }
++#endif
++  return true;
++}
++
++ValueStore::Status LazyLevelDb::PrepareExtensionEncryption() {
++#if BUILDFLAG(IS_MAC)
++  if (encryption_context_.empty()) {
++    return {};
++  }
++  constexpr char kMarker[] = "\xffGrowserLocalV1";
++  std::string marker;
++  auto status = db_->Get(read_options_, kMarker, &marker);
++  if (status.ok()) {
++    if (!DecodeSetting(kMarker, &marker) || marker != "v1") {
++      return {ValueStore::OTHER_ERROR, "Cannot authenticate extension storage"};
++    }
++    return {};
++  }
++  if (!status.IsNotFound()) {
++    return ToValueStoreError(status);
++  }
++
++  marker = "v1";
++  if (!EncodeSetting(kMarker, &marker)) {
++    return {ValueStore::OTHER_ERROR, "Extension storage key unavailable"};
++  }
++
++  // A crash before the marker is written resumes conversion on next open.
++  // Keep memory bounded for extensions with unlimitedStorage.
++  leveldb::WriteOptions durable;
++  durable.sync = true;
++  leveldb::WriteBatch batch;
++  std::unique_ptr<leveldb::Iterator> it(db_->NewIterator(read_options_));
++  it->SeekToFirst();
++  const bool had_records = it->Valid();
++  for (; it->Valid(); it->Next()) {
++    std::string key = it->key().ToString();
++    std::string value = it->value().ToString();
++    if (growser::storage_crypto::IsEncrypted(value)) {
++      if (!DecodeSetting(key, &value)) {
++        return {ValueStore::OTHER_ERROR, "Cannot authenticate extension setting"};
++      }
++      continue;
++    }
++    if (!base::JSONReader::Read(value, base::JSON_PARSE_CHROMIUM_EXTENSIONS) ||
++        !EncodeSetting(key, &value)) {
++      return {ValueStore::OTHER_ERROR, "Cannot migrate extension setting"};
++    }
++    batch.Put(key, value);
++    if (batch.ApproximateSize() >= 1024 * 1024) {
++      status = db_->Write(durable, &batch);
++      if (!status.ok()) {
++        return ToValueStoreError(status);
++      }
++      batch.Clear();
++    }
++  }
++  if (!it->status().ok()) {
++    return ToValueStoreError(it->status());
++  }
++  it.reset();
++  if (had_records) {
++    status = db_->Write(durable, &batch);
++    if (!status.ok()) {
++      return ToValueStoreError(status);
++    }
++    // Release the read snapshot before compacting obsolete plaintext records.
++    db_->CompactRange(nullptr, nullptr);
++  }
++  return ToValueStoreError(db_->Put(durable, kMarker, marker));
++#else
++  return {};
++#endif
++}
++
+ ValueStore::Status LazyLevelDb::Read(const std::string& key,
+                                      std::optional<base::Value>* value) {
+   DCHECK(value);
+@@ -94,6 +221,9 @@
+   if (!s.ok())
+     return ToValueStoreError(s);
+
++  if (!DecodeSetting(key, &value_as_json)) {
++    return {ValueStore::OTHER_ERROR, "Cannot decrypt extension setting"};
++  }
+   std::optional<base::Value> read_value = base::JSONReader::Read(
+       value_as_json, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
+   if (!read_value) {
+@@ -203,5 +333,12 @@
+     }
+   }
+
++  if (status.ok()) {
++    auto prepared = PrepareExtensionEncryption();
++    if (!prepared.ok()) {
++      db_.reset();
++      return prepared;
++    }
++  }
+   return status;
+ }

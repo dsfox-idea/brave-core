@@ -1,0 +1,120 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/blob_writer.cc b/content/browser/indexed_db/instance/sqlite/blob_writer.cc
+--- a/content/browser/indexed_db/instance/sqlite/blob_writer.cc
++++ b/content/browser/indexed_db/instance/sqlite/blob_writer.cc
+@@ -8,6 +8,10 @@
+ #include <utility>
+
+ #include "base/numerics/safe_conversions.h"
++#include "base/strings/string_view_util.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/sqlite_blob.h"
++#endif
+ #include "content/browser/indexed_db/indexed_db_external_object.h"
+ #include "mojo/public/cpp/system/data_pipe.h"
+ #include "net/base/net_errors.h"
+@@ -19,9 +23,13 @@
+     IndexedDBExternalObject& external_object,
+     base::RepeatingCallback<std::optional<sql::StreamingBlobHandle>(size_t)>
+         fetch_blob_chunk,
+-    base::OnceCallback<void(bool)> on_complete) {
++    base::OnceCallback<void(bool)> on_complete,
++    std::string aad_scope) {
+   auto sink = base::WrapUnique(
+       new BlobWriter(std::move(fetch_blob_chunk), std::move(on_complete)));
++#if BUILDFLAG(IS_MAC)
++  sink->aad_scope_ = std::move(aad_scope);
++#endif
+   sink->Start(external_object);
+   return sink;
+ }
+@@ -36,6 +44,14 @@
+ BlobWriter::~BlobWriter() = default;
+
+ void BlobWriter::Start(IndexedDBExternalObject& external_object) {
++#if BUILDFLAG(IS_MAC)
++  encrypt_blob_ = growser::storage_crypto::IsEnabled();
++  if (encrypt_blob_) {
++    blob_id_ = external_object.blob_number();
++    blob_length_ = base::checked_cast<uint64_t>(external_object.size());
++    remaining_bytes_ = blob_length_;
++  }
++#endif
+   if (!(blob_chunk_ = fetch_blob_chunk_.Run(next_blob_chunk_idx_++))) {
+     OnError();
+     return;
+@@ -62,6 +78,15 @@
+   if (!blob_chunk_) {
+     return;
+   }
++
++#if BUILDFLAG(IS_MAC)
++  if (encrypt_blob_) {
++    if (!WriteEncryptedFrames(data)) {
++      OnError();
++    }
++    return;
++  }
++#endif
+
+   // Loop because the data may span multiple chunks.
+   for (base::span<const uint8_t> data_left_to_write = data;
+@@ -90,7 +115,59 @@
+   }
+ }
+
++#if BUILDFLAG(IS_MAC)
++bool BlobWriter::WriteEncryptedFrames(base::span<const uint8_t> data) {
++  namespace crypto = growser::storage_crypto;
++  if (data.size() > remaining_bytes_) {
++    return false;
++  }
++  remaining_bytes_ -= data.size();
++  while (!data.empty()) {
++    if (bytes_written_this_chunk_ == blob_chunk_->GetSize()) {
++      blob_chunk_ = fetch_blob_chunk_.Run(next_blob_chunk_idx_++);
++      if (!blob_chunk_) {
++        return false;
++      }
++      bytes_written_this_chunk_ = 0;
++    }
++    const int stored_size =
++        std::min(crypto::kStoredBlobFrameBytes,
++                 blob_chunk_->GetSize() - bytes_written_this_chunk_);
++    if (stored_size <= static_cast<int>(crypto::kOverhead)) {
++      return false;
++    }
++    const size_t frame_size = stored_size - crypto::kOverhead;
++    const auto piece = data.take_first(
++        std::min(data.size(), frame_size - pending_frame_.size()));
++    pending_frame_.append(base::as_string_view(piece));
++    if (pending_frame_.size() < frame_size) {
++      continue;
++    }
++    auto sealed = crypto::Seal(
++        pending_frame_,
++        crypto::BlobFrameAAD(aad_scope_, blob_id_, blob_length_, next_blob_chunk_idx_ - 1,
++            bytes_written_this_chunk_ / crypto::kStoredBlobFrameBytes));
++    if (!sealed || sealed->size() != static_cast<size_t>(stored_size) ||
++        !blob_chunk_->Write(bytes_written_this_chunk_,
++                            base::as_byte_span(*sealed))) {
++      return false;
++    }
++    bytes_written_this_chunk_ += stored_size;
++    pending_frame_.clear();
++  }
++  return true;
++}
++#endif
++
+ void BlobWriter::OnDataComplete() {
++#if BUILDFLAG(IS_MAC)
++  if (encrypt_blob_ && blob_chunk_ &&
++      (remaining_bytes_ || !pending_frame_.empty() ||
++       bytes_written_this_chunk_ != blob_chunk_->GetSize())) {
++    OnError();
++    return;
++  }
++#endif
+   data_complete_ = true;
+   MaybeComplete();
+ }

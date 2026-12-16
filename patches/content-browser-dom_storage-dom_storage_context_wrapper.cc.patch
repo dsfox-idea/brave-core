@@ -1,0 +1,65 @@
+diff --git a/content/browser/dom_storage/dom_storage_context_wrapper.cc b/content/browser/dom_storage/dom_storage_context_wrapper.cc
+--- a/content/browser/dom_storage/dom_storage_context_wrapper.cc
++++ b/content/browser/dom_storage/dom_storage_context_wrapper.cc
+@@ -20,6 +20,9 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "components/services/storage/dom_storage/local_storage_impl.h"
+ #include "components/services/storage/dom_storage/session_storage_impl.h"
+ #include "components/services/storage/dom_storage/session_storage_metadata.h"
+@@ -230,6 +233,9 @@
+   // |partition_| is about to be destroyed, so we must not dereference it after
+   // this call.
+   partition_ = nullptr;
++#if BUILDFLAG(IS_MAC)
++  key_requests_.InvalidateWeakPtrs();
++#endif
+
+   // Signals the implementation to perform shutdown operations.
+   session_storage_control_.reset();
+@@ -376,14 +382,38 @@
+   partition_->ResetLocalStorageConnections();
+ }
+
++#if BUILDFLAG(IS_MAC)
++void DOMStorageContextWrapper::BindProtectedLocalStorage(
++    mojo::PendingReceiver<storage::mojom::LocalStorageControl> receiver,
++    std::vector<uint8_t> key) {
++  // Deliver both messages over the same connection, including after a crash.
++  auto& service = partition_->GetStorageService();
++  service->SetLocalStorageKey(key);
++  service->BindLocalStorageControl(partition_->GetStoragePartitionPath(),
++                                   std::move(receiver));
++}
++#endif
++
+ void DOMStorageContextWrapper::MaybeBindLocalStorageControl() {
+   if (!partition_) {
+     return;
+   }
+   local_storage_control_.reset();
+-  partition_->GetStorageService()->BindLocalStorageControl(
+-      partition_->GetStoragePartitionPath(),
+-      local_storage_control_.BindNewPipeAndPassReceiver());
++  auto receiver = local_storage_control_.BindNewPipeAndPassReceiver();
++#if BUILDFLAG(IS_MAC)
++  key_requests_.InvalidateWeakPtrs();
++  if (partition_->GetStoragePartitionPath() &&
++      growser::storage_crypto::IsEnabled()) {
++    // Requests queue on the pipe until the database can be opened safely.
++    growser::storage_crypto::WaitForLocalStorageKey(base::BindOnce(
++        &DOMStorageContextWrapper::BindProtectedLocalStorage,
++        key_requests_.GetWeakPtr(), std::move(receiver)));
++  } else
++#endif
++  {
++    partition_->GetStorageService()->BindLocalStorageControl(
++        partition_->GetStoragePartitionPath(), std::move(receiver));
++  }
+   local_storage_control_.set_disconnect_handler(
+       base::BindOnce(&DOMStorageContextWrapper::OnLocalStorageDisconnected,
+                      base::Unretained(this)));

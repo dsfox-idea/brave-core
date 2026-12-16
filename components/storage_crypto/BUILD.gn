@@ -1,0 +1,23 @@
+# Copyright (c) 2026 The Growser Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+assert(is_mac)
+
+source_set("storage_crypto") {
+  sources = [
+    "indexed_db_blob.h",
+    "sqlite_blob.h",
+    "storage_crypto.h",
+    "storage_crypto.mm",
+  ]
+  deps = [
+    "//base",
+    "//third_party/boringssl",
+  ]
+  frameworks = [
+    "Foundation.framework",
+    "Security.framework",
+  ]
+}

@@ -973,3 +973,7 @@ if (enable_brave_wallet) {
 if (deprecate_ipfs) {
   brave_chrome_browser_prefs_impl_deps += [ "//brave/components/ipfs" ]
 }
+
+if (is_mac) {
+  brave_chrome_browser_deps += [ "//brave/components/storage_crypto" ]
+}

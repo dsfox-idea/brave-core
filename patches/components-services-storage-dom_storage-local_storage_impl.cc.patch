@@ -1,0 +1,17 @@
+diff --git a/components/services/storage/dom_storage/local_storage_impl.cc b/components/services/storage/dom_storage/local_storage_impl.cc
+--- a/components/services/storage/dom_storage/local_storage_impl.cc
++++ b/components/services/storage/dom_storage/local_storage_impl.cc
+@@ -713,6 +713,13 @@
+     return;
+   }
+
++#if BUILDFLAG(IS_MAC)
++  // Recreating the database cannot restore access to a missing encryption key.
++  if (status.IsNotSupported()) {
++    return;
++  }
++#endif
++
+   if (database_ && database_->is_migrating()) {
+     // Don't delete the source database while a migration is in progress.
+     return;

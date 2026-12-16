@@ -1,0 +1,15 @@
+diff --git a/components/services/storage/public/mojom/storage_service.mojom b/components/services/storage/public/mojom/storage_service.mojom
+--- a/components/services/storage/public/mojom/storage_service.mojom
++++ b/components/services/storage/public/mojom/storage_service.mojom
+@@ -25,6 +25,11 @@
+   // Enables more aggressive flushing of DOM Storage data to disk in order to
+   // minimize chance of data loss.
+   EnableAggressiveDomStorageFlushing();
++
++  // The browser sends this before any partition can bind. This interface
++  // is privileged and never exposed to renderers.
++  [EnableIf=is_mac]
++  SetLocalStorageKey(array<uint8> key);
+
+   // Must be called early after launching the service (before binding any
+   // Storages) if the service has been launched in a sandboxed environment.

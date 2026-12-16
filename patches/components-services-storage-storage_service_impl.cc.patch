@@ -1,0 +1,26 @@
+diff --git a/components/services/storage/storage_service_impl.cc b/components/services/storage/storage_service_impl.cc
+--- a/components/services/storage/storage_service_impl.cc
++++ b/components/services/storage/storage_service_impl.cc
+@@ -9,6 +9,9 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/task/thread_pool.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "components/services/storage/dom_storage/local_storage_impl.h"
+ #include "components/services/storage/dom_storage/session_storage_impl.h"
+ #include "components/services/storage/dom_storage/storage_area_impl.h"
+@@ -78,6 +81,12 @@
+
+ StorageServiceImpl::~StorageServiceImpl() = default;
+
++#if BUILDFLAG(IS_MAC)
++void StorageServiceImpl::SetLocalStorageKey(const std::vector<uint8_t>& key) {
++  growser::storage_crypto::InstallLocalStorageKey(key);
++}
++#endif
++
+ void StorageServiceImpl::EnableAggressiveDomStorageFlushing() {
+   StorageAreaImpl::EnableAggressiveCommitDelay();
+ }
