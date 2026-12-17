@@ -1,7 +1,7 @@
 diff --git a/extensions/common/features/simple_feature_unittest.cc b/extensions/common/features/simple_feature_unittest.cc
 --- a/extensions/common/features/simple_feature_unittest.cc
 +++ b/extensions/common/features/simple_feature_unittest.cc
-@@ -674,6 +674,32 @@
+@@ -674,6 +674,37 @@
                      ManifestLocation::kInvalidLocation, -1,
                      Feature::UNSPECIFIED_PLATFORM, kUnspecifiedContextId)
                  .result());
@@ -12,25 +12,30 @@ diff --git a/extensions/common/features/simple_feature_unittest.cc b/extensions/
 +      {.feature = {.name = "cookies"}},
 +      {.feature = {.name = "cookies.getAll"}},
 +      {.feature = {.name = "debugger"}},
-+      {.feature = {.name = "webRequest"}},
 +      {.feature = {.name = "webRequestBlocking"}},
-+      {.feature = {.name = "webRequestAuthProvider"}},
 +  };
 +  for (auto data : {StaticFeatureData(kRestricted[0]),
 +                    StaticFeatureData(kRestricted[1]),
 +                    StaticFeatureData(kRestricted[2]),
-+                    StaticFeatureData(kRestricted[3]),
-+                    StaticFeatureData(kRestricted[4]),
-+                    StaticFeatureData(kRestricted[5])}) {
++                    StaticFeatureData(kRestricted[3])}) {
 +    SimpleFeature feature{data};
 +    EXPECT_EQ(Feature::AvailabilityResult::kNotPresent,
 +              feature.IsAvailableToEnvironment(kUnspecifiedContextId).result());
 +  }
-+  static constexpr SimpleFeatureData kRules = {
-+      .feature = {.name = "declarativeNetRequest"}};
-+  SimpleFeature rules{StaticFeatureData(kRules)};
-+  EXPECT_TRUE(rules.IsAvailableToEnvironment(kUnspecifiedContextId)
-+                  .is_available());
++  static constexpr SimpleFeatureData kAllowed[] = {
++      {.feature = {.name = "declarativeNetRequest"}},
++      {.feature = {.name = "webRequest"}},
++      {.feature = {.name = "webRequest.onAuthRequired"}},
++      {.feature = {.name = "webRequestAuthProvider"}},
++  };
++  for (auto data : {StaticFeatureData(kAllowed[0]),
++                    StaticFeatureData(kAllowed[1]),
++                    StaticFeatureData(kAllowed[2]),
++                    StaticFeatureData(kAllowed[3])}) {
++    SimpleFeature feature{data};
++    EXPECT_TRUE(feature.IsAvailableToEnvironment(kUnspecifiedContextId)
++                    .is_available());
++  }
  }
 
  TEST_F(SimpleFeatureTest, StaticIdentityStrings) {

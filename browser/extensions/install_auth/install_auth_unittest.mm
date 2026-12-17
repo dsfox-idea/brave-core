@@ -99,6 +99,24 @@ TEST(GrowserInstallAuth, PageAccessAndContentScriptMatches) {
   EXPECT_TRUE(RequestsSensitiveAccess(expanded, &page));
 }
 
+TEST(GrowserInstallAuth, WebRequestRequiresApprovalWithoutHostGrants) {
+  base::test::TaskEnvironment env;
+  auto basic = ExtensionBuilder("Example").AddAPIPermission("storage").Build();
+  for (const char* permission : {"webRequest", "webRequestAuthProvider"}) {
+    SCOPED_TRACE(permission);
+    auto optional =
+        ExtensionBuilder("Example").AddOptionalAPIPermission(permission).Build();
+    auto required =
+        ExtensionBuilder("Example").AddAPIPermission(permission).Build();
+    EXPECT_TRUE(RequiresTouchId(*required, nullptr));
+    EXPECT_TRUE(RequiresTouchId(*optional, nullptr));
+    EXPECT_TRUE(RequiresTouchId(*required, basic.get()));
+    EXPECT_TRUE(RequiresTouchId(*optional, basic.get()));
+    EXPECT_TRUE(RequiresTouchId(*required, optional.get()));
+    EXPECT_FALSE(RequiresTouchId(*required, required.get()));
+  }
+}
+
 TEST(GrowserInstallAuth, ParsedInstallAndUpdateManifests) {
   base::test::TaskEnvironment env;
   auto basic = ExtensionBuilder("Example").AddAPIPermission("storage").Build();

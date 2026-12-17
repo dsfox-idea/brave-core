@@ -10,14 +10,3 @@ index 701c0fa356bbd31e30e0a349f9357240f67e3bc6..de4dbab4021bb2b9b3a81576ff0817af
  
    int extra_info_spec = 0;
    RawListeners listeners = GetMatchingListeners(
-@@ -2330,6 +2331,9 @@
-     int worker_thread_id,
-     int64_t service_worker_version_id,
-     bool is_lazy) {
--  if (!IsWebRequestEvent(event_name)) {
-+  // Deny restored and direct webRequest listeners at the browser boundary.
-+  // Guest webviews have a separate event namespace.
-+  if (base::StartsWith(event_name, kWebRequestEventPrefix) ||
-+      !IsWebRequestEvent(event_name)) {
-     return false;
-   }

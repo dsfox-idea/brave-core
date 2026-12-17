@@ -8,8 +8,8 @@ diff --git a/extensions/common/features/simple_feature.cc b/extensions/common/fe
 +  // Check both permission names and API namespaces, including individual
 +  // methods. This applies to restored grants and optional permissions too.
 +  const auto root = name().substr(0, name().find('.'));
-+  if (root == "cookies" || root == "debugger" || root == "webRequest" ||
-+      root == "webRequestBlocking" || root == "webRequestAuthProvider") {
++  if (root == "cookies" || root == "debugger" ||
++      root == "webRequestBlocking") {
 +    return CreateAvailability(AvailabilityResult::kNotPresent);
 +  }
 +
