@@ -47,6 +47,24 @@ TEST(LocalStorageEncryptionTestRecovery, WaitsForUnlockAndDeliversOnce) {
   EXPECT_EQ(attempts, 3);
 }
 
+TEST(LocalStorageEncryptionTestRecovery, PersistentFailureReleasesRequests) {
+  base::test::TaskEnvironment tasks(
+      base::test::TaskEnvironment::TimeSource::MOCK_TIME);
+  int attempts = 0;
+  base::test::TestFuture<std::vector<uint8_t>> ready;
+  growser::storage_crypto::WaitForLocalStorageKeyForTesting(
+      ready.GetCallback(), base::BindLambdaForTesting([&] {
+        ++attempts;
+        return std::vector<uint8_t>();
+      }));
+  tasks.RunUntilIdle();
+  tasks.FastForwardBy(base::Seconds(10));
+  ASSERT_TRUE(ready.IsReady());
+  EXPECT_TRUE(ready.Get().empty());
+  tasks.FastForwardBy(base::Minutes(1));
+  EXPECT_EQ(attempts, 3);
+}
+
 TEST(LocalStorageEncryptionTestRecovery, ShutdownCancelsPendingRetry) {
   base::test::TaskEnvironment tasks(
       base::test::TaskEnvironment::TimeSource::MOCK_TIME);

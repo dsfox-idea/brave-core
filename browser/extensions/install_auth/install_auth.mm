@@ -70,6 +70,13 @@ bool RequestsSensitiveAccess(const PermissionSet& requested,
       case Id::kUsbDevice:
       case Id::kUsb:
       case Id::kSerial:
+      case Id::kTabGroups:
+      case Id::kFavicon:
+      case Id::kOffscreen:
+      case Id::kDeclarativeWebRequest:
+      case Id::kHomepage:
+      case Id::kSearchProvider:
+      case Id::kStartupPages:
       case Id::kActiveTab:
       case Id::kScripting:
       case Id::kUserScripts:
