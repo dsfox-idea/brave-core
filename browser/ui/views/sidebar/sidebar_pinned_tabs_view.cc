@@ -302,11 +302,10 @@ gfx::Size SidebarPinnedTabsView::CalculatePreferredSize(
 
   // Ask for everything: the layout hands over what it can spare, and Layout()
   // turns that height into the number of entries that fit.
-  const int width = kEntryHeight + SidebarButtonView::kMargin * 2;
   const int count = static_cast<int>(entries_.size()) + 1;
   const int height = kOuterMargins + count * kEntryHeight +
                      (count - 1) * kSpacing;
-  return {width, height};
+  return {SidebarButtonView::kSidebarWidth, height};
 }
 
 void SidebarPinnedTabsView::OnThemeChanged() {

@@ -779,19 +779,20 @@ void AddBraveOmniboxColorMixer(ui::ColorProvider* provider,
       mixer[kColorOmniboxResultsBackgroundHovered] = {ui::kColorRefSecondary25};
       mixer[kColorOmniboxResultsBackgroundSelected] = {
           ui::kColorRefSecondary25};
-    } else if (use_accent_tinted_omnibox) {
-      // Light mode uses a tinted surface token so the omnibox container
-      // reflects the user's accent color.
-      mixer[kColorLocationBarBackground] = {ui::kColorSysSurface4};
-      mixer[kColorOmniboxResultsBackground] = {
-          nala::kColorDesktopbrowserOmnibarBackgroundActive};
-      mixer[kColorOmniboxResultsBackgroundHovered] = {
-          nala::kColorDesktopbrowserOmnibarBackgroundHoverItem};
-      mixer[kColorOmniboxResultsBackgroundSelected] = {
-          nala::kColorDesktopbrowserOmnibarBackgroundSelectedItem};
     } else {
-      mixer[kColorLocationBarBackground] = {
-          nala::kColorDesktopbrowserOmnibarBackgroundDesktop};
+      const ui::ColorId omnibox_fill =
+          use_accent_tinted_omnibox
+              ? ui::ColorId{ui::kColorSysSurface4}
+              : ui::ColorId{nala::kColorDesktopbrowserOmnibarBackgroundDesktop};
+      const bool blend_with_toolbar =
+          !is_dark &&
+          key.contrast_mode == ui::ColorProviderKey::ContrastMode::kNormal &&
+          key.forced_colors == ui::ColorProviderKey::ForcedColors::kNone;
+      mixer[kColorLocationBarBackground] = {blend_with_toolbar ? kColorToolbar
+                                                               : omnibox_fill};
+      if (blend_with_toolbar) {
+        mixer[kColorLocationBarBackgroundHovered] = {omnibox_fill};
+      }
       mixer[kColorOmniboxResultsBackground] = {
           nala::kColorDesktopbrowserOmnibarBackgroundActive};
       mixer[kColorOmniboxResultsBackgroundHovered] = {

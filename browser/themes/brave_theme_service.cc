@@ -11,6 +11,7 @@
 #include "brave/components/constants/pref_names.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 
 #if defined(TOOLKIT_VIEWS)
@@ -35,10 +36,11 @@ BraveThemeService::BraveThemeService(Profile* profile,
 
 BraveThemeService::~BraveThemeService() = default;
 
-// We replace the baseline theme with the grayscale theme - the default theme is
-// blue ish while ours is gray.
 bool BraveThemeService::GetIsGrayscale() const {
-  return ThemeService::GetIsGrayscale() || GetIsBaseline();
+  // The light baseline uses gray tokens. The dark baseline uses the Black
+  // palette, while an explicit Grayscale selection uses its own tokens.
+  return ThemeService::GetIsGrayscale() ||
+         (GetIsBaseline() && !BrowserUsesDarkColors());
 }
 
 #if defined(TOOLKIT_VIEWS)
@@ -57,9 +59,12 @@ void BraveThemeService::MigrateBrowserColorSchemeFromBraveDarkModePrefs(
 
   auto* prefs = profile->GetPrefs();
 
-  // New profile will start with system mode.
   if (profile->IsNewProfile()) {
     prefs->SetBoolean(dark_mode::kBraveDarkModeMigrated, true);
+    if (profile->IsRegularProfile() &&
+        prefs->FindPreference(prefs::kBrowserColorScheme)->IsDefaultValue()) {
+      SetBrowserColorScheme(BrowserColorScheme::kDark);
+    }
     return;
   }
 

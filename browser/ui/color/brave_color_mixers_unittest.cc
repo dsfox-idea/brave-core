@@ -179,12 +179,34 @@ TEST_F(BraveColorMixersTest, DefaultDarkUsesBlackProfileSurfaces) {
 TEST_F(BraveColorMixersTest, LightSidebarHoverKeepsItsOriginalColor) {
   AddUiAndChromeColorMixers();
   EXPECT_FALSE(HasDarkChromeIconColors(&color_provider()));
-  EXPECT_EQ(color_provider().GetColor(kColorLocationBarBackgroundHovered),
-            color_provider().GetColor(kColorLocationBarBackground));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonBase),
             color_provider().GetColor(kColorSidebarButtonIconHovered));
   EXPECT_EQ(color_provider().GetColor(kColorSidebarButtonPressed),
             color_provider().GetColor(kColorSidebarButtonIconHighlighted));
+}
+
+TEST_F(BraveColorMixersTest, LightOmniboxBlendsIntoToolbarUntilHovered) {
+  AddUiAndChromeColorMixers();
+
+  auto& provider = color_provider();
+  EXPECT_EQ(provider.GetColor(kColorLocationBarBackground),
+            provider.GetColor(kColorToolbar));
+  EXPECT_EQ(
+      provider.GetColor(kColorLocationBarBackgroundHovered),
+      provider.GetColor(nala::kColorDesktopbrowserOmnibarBackgroundDesktop));
+  EXPECT_NE(provider.GetColor(kColorLocationBarBackground),
+            provider.GetColor(kColorLocationBarBackgroundHovered));
+}
+
+TEST_F(BraveColorMixersTest, LightOmniboxPreservesAccentFillOnHover) {
+  SetAccentUserColor(SkColorSetRGB(0x20, 0x70, 0xB0));
+  AddUiAndChromeColorMixers();
+
+  auto& provider = color_provider();
+  EXPECT_EQ(provider.GetColor(kColorLocationBarBackground),
+            provider.GetColor(kColorToolbar));
+  EXPECT_EQ(provider.GetColor(kColorLocationBarBackgroundHovered),
+            provider.GetColor(ui::kColorSysSurface4));
 }
 
 TEST_F(BraveColorMixersTest, ColorOverrideTest) {

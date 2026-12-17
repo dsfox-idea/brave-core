@@ -29,8 +29,15 @@ class InternalCodeSignConfig(ChromiumCodeSignConfig):
 
     @property
     def distributions(self):
+        args = self.invoker.args
+        # Stable production signing can start from a non-official build whose
+        # unsigned bundle points to the development profile.
+        product_dirname = ('Growser' if not BRAVE_CHANNEL and
+                           not args.development and not args.skip_signing
+                           else None)
         return [
             Distribution(channel=BRAVE_CHANNEL,
+                         product_dirname=product_dirname,
                          package_as_dmg=True,
                          # growser: no .pkg. A pkg is the managed-deployment
                          # (MDM) installer and needs a Developer ID *Installer*

@@ -83,6 +83,10 @@ class BraveThemeServiceTest : public InProcessBrowserTest {
 
 // Check some colors from color provider pipeline.
 IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, ColorProviderTest) {
+  auto* theme_service =
+      ThemeServiceFactory::GetForProfile(browser()->GetProfile());
+  theme_service->SetBrowserColorScheme(
+      ThemeService::BrowserColorScheme::kLight);
   auto* browser_view = BrowserView::GetBrowserViewForBrowser(browser());
   auto* cp = browser_view->GetColorProvider();
   SkColor frame_active_color = cp->GetColor(ui::kColorFrameActive);
@@ -91,8 +95,6 @@ IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, ColorProviderTest) {
 
 #if BUILDFLAG(ENABLE_EXTENSIONS)
   // Check frame color is not ours when theme extension is installed.
-  ThemeService* theme_service =
-      ThemeServiceFactory::GetForProfile(browser()->GetProfile());
   test::ThemeServiceChangedWaiter waiter(theme_service);
 
   EXPECT_FALSE(UsingCustomTheme(*theme_service));
@@ -144,6 +146,29 @@ IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, NonNormalWindowDarkModeTest) {
 #endif
 }
 
+#if BUILDFLAG(IS_MAC)
+IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, DefaultProfileUsesBlack) {
+  auto* theme_service =
+      ThemeServiceFactory::GetForProfile(browser()->GetProfile());
+  auto* browser_view = BrowserView::GetBrowserViewForBrowser(browser());
+  EXPECT_EQ(theme_service->GetBrowserColorScheme(),
+            ThemeService::BrowserColorScheme::kDark);
+  EXPECT_EQ(browser_view->GetWidget()
+                ->GetColorProviderKeyForTesting()
+                .user_color_source,
+            ui::ColorProviderKey::UserColorSource::kBaseline);
+  const auto* colors = browser_view->GetColorProvider();
+  EXPECT_NE(colors->GetColor(ui::kColorFrameActive),
+            colors->GetColor(ui::kColorSysHeader));
+
+  theme_service->SetBrowserColorScheme(
+      ThemeService::BrowserColorScheme::kLight);
+  EXPECT_EQ(
+      browser_view->GetWidget()->GetColorProviderKeyForTesting().color_mode,
+      ui::ColorProviderKey::ColorMode::kLight);
+}
+#endif
+
 IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, PRE_BraveDarkModeMigrationTest) {
   auto* local_state = g_browser_process->local_state();
   auto* profile_prefs = browser()->GetProfile()->GetPrefs();
@@ -152,28 +177,27 @@ IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, PRE_BraveDarkModeMigrationTest) {
   EXPECT_EQ(dark_mode::BraveDarkModeType::BRAVE_DARK_MODE_TYPE_DEFAULT,
             static_cast<dark_mode::BraveDarkModeType>(
                 local_state->GetInteger(kBraveDarkMode)));
-  EXPECT_EQ(ThemeService::BrowserColorScheme::kSystem,
+  EXPECT_EQ(ThemeService::BrowserColorScheme::kDark,
             static_cast<ThemeService::BrowserColorScheme>(
                 profile_prefs->GetInteger(prefs::kBrowserColorScheme)));
   EXPECT_TRUE(profile_prefs->GetBoolean(dark_mode::kBraveDarkModeMigrated));
 
-  // Set migration is not yet done and brave dark mode is dark for checking
-  // migration at next launch.
+  // Simulate an existing profile with a legacy light-mode preference.
   profile_prefs->SetBoolean(dark_mode::kBraveDarkModeMigrated, false);
   local_state->SetInteger(
       kBraveDarkMode,
       static_cast<int>(
-          dark_mode::BraveDarkModeType::BRAVE_DARK_MODE_TYPE_DARK));
+          dark_mode::BraveDarkModeType::BRAVE_DARK_MODE_TYPE_LIGHT));
 }
 
 IN_PROC_BROWSER_TEST_F(BraveThemeServiceTest, BraveDarkModeMigrationTest) {
   auto* local_state = g_browser_process->local_state();
   auto* profile_prefs = browser()->GetProfile()->GetPrefs();
 
-  EXPECT_EQ(dark_mode::BraveDarkModeType::BRAVE_DARK_MODE_TYPE_DARK,
+  EXPECT_EQ(dark_mode::BraveDarkModeType::BRAVE_DARK_MODE_TYPE_LIGHT,
             static_cast<dark_mode::BraveDarkModeType>(
                 local_state->GetInteger(kBraveDarkMode)));
-  EXPECT_EQ(ThemeService::BrowserColorScheme::kDark,
+  EXPECT_EQ(ThemeService::BrowserColorScheme::kLight,
             static_cast<ThemeService::BrowserColorScheme>(
                 profile_prefs->GetInteger(prefs::kBrowserColorScheme)));
   EXPECT_TRUE(profile_prefs->GetBoolean(dark_mode::kBraveDarkModeMigrated));

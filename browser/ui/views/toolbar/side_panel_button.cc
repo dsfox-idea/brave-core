@@ -5,11 +5,14 @@
 
 #include "brave/browser/ui/views/toolbar/side_panel_button.h"
 
+#include <algorithm>
 #include <memory>
 
 #include "base/check_deref.h"
+#include "base/i18n/rtl.h"
 #include "brave/app/vector_icons/vector_icons.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
+#include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/ui/layout_constants.h"
@@ -88,11 +91,21 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 
 SidePanelButton::~SidePanelButton() = default;
 
-// Growser: use the same desktop glyph size as the address bar while keeping
-// the toolbar button's original hit target.
 void SidePanelButton::UpdateIcon() {
+  const int icon_padding = (ToolbarButton::GetIconSize() - GetIconSize()) / 2;
+  int alignment_padding = 0;
+  if (!ui::TouchUiController::Get()->touch_ui() &&
+      sidebar_alignment_.GetValue() == base::i18n::IsRTL()) {
+    // The toolbar margin already accounts for part of the space before the
+    // rail's center. Widen only the toggle to account for the remainder.
+    alignment_padding =
+        std::max(0, (SidebarButtonView::kSidebarWidth -
+                     GetLayoutConstant(LayoutConstant::kToolbarButtonHeight)) /
+                            2 -
+                        ::GetLayoutInsets(TOOLBAR_INTERIOR_MARGIN).left());
+  }
   SetLayoutInsetDelta(
-      gfx::Insets((ToolbarButton::GetIconSize() - GetIconSize()) / 2));
+      gfx::Insets::VH(icon_padding, icon_padding + alignment_padding));
   ToolbarButton::UpdateIcon();
 }
 

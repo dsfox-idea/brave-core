@@ -87,6 +87,7 @@
 #include "brave/components/sidebar/browser/sidebar_service.h"
 #include "brave/components/sidebar/common/features.h"
 // Growser-gh61
+#include "brave/browser/ui/browser_commands.h"
 #include "brave/components/static_redirect_helper/static_redirect_helper.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/grit/brave_generated_resources.h"
@@ -103,12 +104,11 @@
 #include "chrome/browser/search_engines/template_url_service_factory.h"
 #include "chrome/browser/sessions/session_service.h"          // Growser-gh61
 #include "chrome/browser/sessions/session_service_factory.h"  // Growser-gh61
+#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_command_controller.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_element_identifiers.h"
-#include "chrome/browser/ui/actions/chrome_action_id.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
-#include "brave/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/layout_constants.h"
@@ -117,41 +117,40 @@
 #include "chrome/browser/ui/side_panel/side_panel_ui.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/tabs/pinned_tab_codec.h"  // Growser-gh61
+#include "chrome/browser/ui/tabs/tab_data.h"          // Growser-232
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
-#include "components/favicon/content/content_favicon_driver.h"
-#include "components/image_fetcher/core/image_fetcher_service.h"  // Growser-gh61
-#include "components/image_fetcher/core/mock_image_fetcher.h"     // Growser-gh61
-#include "components/image_fetcher/core/request_metadata.h"       // Growser-gh61
-#include "chrome/browser/ui/tabs/tab_data.h"  // Growser-232
-#include "components/tabs/public/tab_interface.h"
-#include "components/sessions/content/session_tab_helper.h"  // Growser-gh61
 #include "chrome/browser/ui/ui_features.h"
-#include "chrome/common/chrome_switches.h"  // Growser-gh61
 #include "chrome/browser/ui/views/chrome_layout_provider.h"
 #include "chrome/browser/ui/views/frame/multi_contents_view.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
-#include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
 #include "chrome/browser/ui/views/tabs/tab.h"
 #include "chrome/browser/ui/views/tabs/tab_strip.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
+#include "chrome/common/chrome_switches.h"  // Growser-gh61
 #include "chrome/common/chrome_switches.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/blocked_content/popup_blocker_tab_helper.h"
+#include "components/favicon/content/content_favicon_driver.h"
+#include "components/image_fetcher/core/image_fetcher_service.h"  // Growser-gh61
+#include "components/image_fetcher/core/mock_image_fetcher.h"  // Growser-gh61
+#include "components/image_fetcher/core/request_metadata.h"    // Growser-gh61
 #include "components/prefs/pref_service.h"
+#include "components/sessions/content/session_tab_helper.h"  // Growser-gh61
+#include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/javascript_dialog_manager.h"
 #include "content/public/browser/navigation_controller.h"  // Growser-gh61
-#include "content/public/browser/navigation_entry.h"  // Growser-gh61
+#include "content/public/browser/navigation_entry.h"       // Growser-gh61
 #include "content/public/browser/page_navigator.h"
-#include "content/public/browser/render_frame_host.h"   // Growser-gh15
-#include "content/public/browser/web_contents.h"           // Growser-gh61
+#include "content/public/browser/render_frame_host.h"  // Growser-gh15
+#include "content/public/browser/web_contents.h"       // Growser-gh61
 #include "content/public/browser/web_contents_delegate.h"
 #include "content/public/common/content_features.h"
 #include "content/public/test/browser_test.h"
-#include "content/public/test/browser_test_utils.h"  // Growser-gh61
+#include "content/public/test/browser_test_utils.h"        // Growser-gh61
 #include "content/public/test/test_navigation_observer.h"  // Growser-gh61
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
@@ -161,11 +160,13 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
 #include "ui/base/l10n/l10n_util.h"
-#include "ui/base/models/combobox_model.h"  // Growser-gh15
+#include "ui/base/models/combobox_model.h"                // Growser-gh15
 #include "ui/base/mojom/menu_source_type.mojom-shared.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "ui/base/page_transition_types.h"
+#include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/base/ui_base_features.h"
+#include "ui/compositor/canvas_painter.h"
 #include "ui/compositor/layer.h"
 #include "ui/display/screen.h"
 #include "ui/display/test/test_screen.h"
@@ -174,6 +175,8 @@
 #include "ui/events/test/event_generator.h"
 #include "ui/gfx/animation/animation.h"
 #include "ui/gfx/animation/animation_test_api.h"
+#include "ui/gfx/canvas.h"
+#include "ui/gfx/codec/png_codec.h"
 #include "ui/gfx/geometry/point.h"
 #include "ui/gfx/geometry/rect_conversions.h"
 #include "ui/gfx/geometry/rect_f.h"
@@ -183,28 +186,26 @@
 #include "ui/gfx/image/image_unittest_util.h"
 #include "ui/shell_dialogs/fake_select_file_dialog.h"
 #include "ui/views/animation/ink_drop.h"
-#include "ui/views/controls/resize_area.h"
+#include "ui/views/background.h"
+#include "ui/views/bubble/bubble_anchor.h"
 #include "ui/views/controls/button/button_controller.h"
 #include "ui/views/controls/button/image_button.h"
 #include "ui/views/controls/button/label_button.h"
-#include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
-#include "ui/views/layout/layout_provider.h"
-#include "ui/views/view.h"
 #include "ui/views/controls/combobox/combobox.h"  // Growser-gh15
+#include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"
 #include "ui/views/controls/label.h"
 #include "ui/views/controls/link.h"
 #include "ui/views/controls/menu/menu_controller.h"
 #include "ui/views/controls/menu/menu_item_view.h"
 #include "ui/views/controls/menu/submenu_view.h"
-#include "ui/views/test/views_test_utils.h"
-#include "ui/views/background.h"
-#include "ui/views/bubble/bubble_anchor.h"
-#include "ui/views/view_utils.h"
-#include "ui/gfx/codec/png_codec.h"
+#include "ui/views/controls/resize_area.h"
+#include "ui/views/controls/textfield/textfield.h"  // Growser-gh61
+#include "ui/views/layout/layout_provider.h"
 #include "ui/views/paint_info.h"
-#include "ui/compositor/canvas_painter.h"
-#include "ui/gfx/canvas.h"
+#include "ui/views/test/views_test_utils.h"
+#include "ui/views/view.h"
+#include "ui/views/view_utils.h"
 #include "ui/views/widget/any_widget_observer.h"  // Growser-gh61
 #include "ui/views/widget/widget_utils.h"
 #include "ui/views/window/dialog_delegate.h"  // Growser-gh61
@@ -2335,6 +2336,38 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
   EXPECT_TRUE(separator->GetVisible());
 }
 
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
+                       TopContainerSeparatorStopsAtSidebarEdge) {
+  auto* prefs = browser()->GetProfile()->GetPrefs();
+  prefs->SetBoolean(kWebViewRoundedCorners, false);
+  auto* sidebar = GetSidebarContainerView();
+  auto* brave_view =
+      BraveBrowserView::From(BrowserView::GetBrowserViewForBrowser(browser()));
+  auto* separator = brave_view->top_container_separator_for_testing();
+  ASSERT_TRUE(separator);
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, false);
+  RunScheduledLayouts();
+  ASSERT_TRUE(sidebar->IsSidebarVisible());
+  ASSERT_TRUE(separator->GetVisible());
+  EXPECT_EQ(sidebar->GetBoundsInScreen().right(),
+            separator->GetBoundsInScreen().x());
+
+  prefs->SetBoolean(prefs::kSidePanelHorizontalAlignment, true);
+  RunScheduledLayouts();
+  EXPECT_EQ(sidebar->GetBoundsInScreen().x(),
+            separator->GetBoundsInScreen().right());
+
+  const int visible_width = separator->width();
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(
+      base::test::RunUntil([&]() { return !sidebar->IsSidebarVisible(); }));
+  RunScheduledLayouts();
+  EXPECT_EQ(visible_width + SidebarButtonView::kSidebarWidth,
+            separator->width());
+}
+
 class ScopedSidePanelUIForTesting {
  public:
   ScopedSidePanelUIForTesting(SidebarController* controller, SidePanelUI* ui)
@@ -2634,8 +2667,7 @@ IN_PROC_BROWSER_TEST_F(SidebarBrowserTest,
                        ControlViewWidthIgnoresRoundedCorners) {
   auto* prefs = browser()->GetProfile()->GetPrefs();
   auto* control_view = GetSidebarControlView();
-  const int button_width =
-      SidebarButtonView::kSidebarButtonSize + SidebarButtonView::kMargin * 2;
+  const int button_width = SidebarButtonView::kSidebarWidth;
 
   // Growser-151: growser's default is the left; the insets under test belong
   // to the right-hand layout, so it is set here.
@@ -3218,6 +3250,27 @@ class SidebarPinnedTabsBrowserTest : public SidebarBrowserTest {
     return contents;
   }
 };
+
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       ExpandedPinHighlightAndToolbarToggleCenter) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  browser()->GetProfile()->GetPrefs()->SetBoolean(
+      prefs::kSidePanelHorizontalAlignment, base::i18n::IsRTL());
+  SetShowPinnedTabs(true);
+  ASSERT_GT(HostedBySidebar(), 0);
+
+  const auto* entry = EntryAt(0);
+  const auto highlight =
+      views::HighlightPathGenerator::GetRoundRectForView(entry);
+  ASSERT_TRUE(highlight);
+  EXPECT_EQ(gfx::RectF(4, 0, 36, 28), highlight->rect());
+
+  const auto* toggle = static_cast<BraveToolbarView*>(browser_view()->toolbar())
+                           ->side_panel_button();
+  ASSERT_TRUE(toggle && toggle->GetVisible());
+  EXPECT_EQ(entry->GetBoundsInScreen().CenterPoint().x(),
+            toggle->GetBoundsInScreen().CenterPoint().x());
+}
 
 class SidebarPinnedTabNavigationBrowserTest
     : public SidebarPinnedTabsBrowserTest {

@@ -5,6 +5,7 @@
 
 import("//brave/app/entitlements.gni")  # Growser-449
 import("//brave/build/config.gni")
+import("//brave/build/growser.gni")
 import("//brave/build/mac/config.gni")
 import("//brave/updater/config.gni")
 import("//build/util/branding.gni")
@@ -351,7 +352,12 @@ action("package") {
     "--identity=$mac_signing_identifier",
     "--installer-identity=$installer_identity",
   ]
-  if (!is_official_build) {
+
+  # Growser release builds can use Chromium's non-official configuration.
+  # Public packages signed for distribution still need production signing.
+  use_development_signing =
+      !is_official_build && (!growser_public_release || skip_signing)
+  if (use_development_signing) {
     args += [ "--development" ]
   }
   if (skip_signing) {
@@ -369,7 +375,7 @@ action("package") {
   if (growser_mac_provisioned && !skip_signing) {
     deps += [ ":copy_provisionprofile" ]
     args += [ "--provisioning_profile_basename=growser" ]
-    if (!is_official_build) {
+    if (use_development_signing) {
       # Growser: development signing otherwise omits the required profile.
       args += [ "--embed-development-provisioning-profile" ]
     }
