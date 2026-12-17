@@ -39,7 +39,6 @@
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/extension_system.h"
 #include "extensions/common/constants.h"
-#include "extensions/common/manifest_handlers/background_info.h"
 #include "net/dns/mock_host_resolver.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/origin.h"
@@ -442,7 +441,6 @@ IN_PROC_BROWSER_TEST_F(BraveContentBrowserClientTest, CheckExpectedExtensions) {
   // Info: This checkup will not cover on-demand component extension
   // installation.
   std::set<std::string> expected_extensions = {
-      brave_extension_id,
       extension_misc::kPdfExtensionId,
   };
 
@@ -452,12 +450,7 @@ IN_PROC_BROWSER_TEST_F(BraveContentBrowserClientTest, CheckExpectedExtensions) {
       registry->GenerateInstalledExtensionsSet().GetIDs();
 
   EXPECT_EQ(expected_extensions, installed_extensions);
-
-  const auto* brave_extension =
-      registry->GetInstalledExtension(brave_extension_id);
-
-  // Brave Extension background page should be disabled by default.
-  EXPECT_FALSE(extensions::BackgroundInfo::HasBackgroundPage(brave_extension));
+  EXPECT_FALSE(registry->GetInstalledExtension(brave_extension_id));
 }
 
 #if BUILDFLAG(IS_WIN)

@@ -1,0 +1,60 @@
+diff --git a/content/browser/indexed_db/file_stream_reader_to_data_pipe_unittest.cc b/content/browser/indexed_db/file_stream_reader_to_data_pipe_unittest.cc
+--- a/content/browser/indexed_db/file_stream_reader_to_data_pipe_unittest.cc
++++ b/content/browser/indexed_db/file_stream_reader_to_data_pipe_unittest.cc
+@@ -20,4 +20,11 @@
+ #include "net/base/net_errors.h"
+ #include "testing/gtest/include/gtest/gtest.h"
++#if BUILDFLAG(IS_MAC)
++#include "base/test/test_future.h"
++#include "brave/components/storage_crypto/indexed_db_blob.h"
++#include "storage/browser/blob/blob_data_builder.h"
++#include "storage/browser/blob/blob_storage_context.h"
++#include "storage/browser/blob/write_blob_to_file.h"
++#endif
+
+ namespace content::indexed_db {
+@@ -162,4 +169,44 @@
+ }
+
++#if BUILDFLAG(IS_MAC)
++TEST_F(FileStreamReaderToDataPipeTest, ProtectedBlobRangeAndTamper) {
++  growser::storage_crypto::ScopedTestKey scoped_key;
++  namespace frames = growser::storage_crypto::idb_blob;
++  auto file = temp_dir_.GetPath().AppendASCII("indexeddb.blob/1/00/1");
++  ASSERT_TRUE(base::CreateDirectory(file.DirName()));
++  const std::string payload = base::RandBytesAsString(2 * frames::kBlockSize + 7);
++  storage::BlobStorageContext context;
++  auto builder = std::make_unique<storage::BlobDataBuilder>("test-blob");
++  builder->AppendData(payload);
++  base::test::TestFuture<storage::mojom::WriteBlobToFileResult> written;
++  storage::WriteBlobToFile(context.AddFinishedBlob(std::move(builder)), file,
++                           true, std::nullopt, payload.size(),
++                           written.GetCallback());
++  ASSERT_EQ(written.Get(), storage::mojom::WriteBlobToFileResult::kSuccess);
++  std::string raw;
++  ASSERT_TRUE(base::ReadFileToString(file, &raw));
++  ASSERT_TRUE(raw.starts_with(frames::kMagic));
++  EXPECT_EQ(raw.find(payload.substr(0, 32)), std::string::npos);
++
++  constexpr size_t offset = frames::kBlockSize - 3;
++  auto read = [&](net::Error expected) {
++    mojo::ScopedDataPipeProducerHandle producer;
++    mojo::ScopedDataPipeConsumerHandle consumer;
++    ASSERT_EQ(MOJO_RESULT_OK, mojo::CreateDataPipe(nullptr, producer, consumer));
++    FileStreamReaderToDataPipe reader(file, offset, 19, std::move(producer),
++                                      payload.size());
++    base::test::TestFuture<net::Error, uint64_t> result;
++    reader.Start(result.GetCallback());
++    const auto data = ReadDataPipe(std::move(consumer));
++    EXPECT_EQ(result.Get<0>(), expected);
++    EXPECT_EQ(data, expected == net::OK ? payload.substr(offset, 19) : "");
++  };
++  read(net::OK);
++  raw[frames::kHeaderSize + 30] ^= 1;
++  ASSERT_TRUE(base::WriteFile(file, raw));
++  read(net::ERR_FAILED);
++}
++#endif
++
+ TEST_F(FileStreamReaderToDataPipeTest, FileDoesNotExistError) {
+   base::FilePath file_path =

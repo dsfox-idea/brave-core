@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/extensions/standard_management_policy_provider_unittest.cc b/chrome/browser/extensions/standard_management_policy_provider_unittest.cc
+--- a/chrome/browser/extensions/standard_management_policy_provider_unittest.cc
++++ b/chrome/browser/extensions/standard_management_policy_provider_unittest.cc
+@@ -195,6 +195,17 @@
+   EXPECT_NE(expected, provider_.MustRemainEnabled(extension.get(), nullptr));
+ }
+
++TEST_F(StandardManagementPolicyProviderTest, GrowserRejectsUnpackedExtensions) {
++  util::SetDeveloperModeForProfile(&profile_, true);
++  for (auto location : {ManifestLocation::kUnpacked,
++                        ManifestLocation::kCommandLine}) {
++    auto extension = CreateExtension(location);
++    ASSERT_TRUE(extension);
++    EXPECT_FALSE(provider_.UserMayLoad(extension.get(), nullptr));
++    EXPECT_TRUE(provider_.MustRemainDisabled(extension.get(), nullptr));
++  }
++}
++
+ TEST_F(StandardManagementPolicyProviderTest, UnsupportedDeveloperExtension) {
+   // Disable developer mode.
+   util::SetDeveloperModeForProfile(&profile_, false);

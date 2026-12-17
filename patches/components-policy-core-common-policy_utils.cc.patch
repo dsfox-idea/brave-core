@@ -1,0 +1,22 @@
+diff --git a/components/policy/core/common/policy_utils.cc b/components/policy/core/common/policy_utils.cc
+--- a/components/policy/core/common/policy_utils.cc
++++ b/components/policy/core/common/policy_utils.cc
+@@ -5,4 +5,6 @@
+ #include "components/policy/core/common/policy_utils.h"
+
++#include "base/check_is_test.h"
++#include "build/build_config.h"
+ #include "components/policy/core/common/policy_pref_names.h"
+ #include "components/policy/core/common/schema.h"
+@@ -13,4 +15,11 @@
+ bool IsPolicyTestingEnabled(PrefService* pref_service,
+                             version_info::Channel channel) {
++#if BUILDFLAG(IS_MAC)
++  // Local test policies can impersonate mandatory machine policy and even
++  // replace managed policy. Reserve this provider for actual test binaries.
++  if (!base::internal::get_is_test_impl()) {
++    return false;
++  }
++#endif
+   if (pref_service &&
+       !pref_service->GetBoolean(policy_prefs::kPolicyTestPageEnabled)) {

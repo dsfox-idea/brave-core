@@ -35,14 +35,10 @@ class BraveComponentLoader : public ComponentLoader {
   static void SetWebharvesterAddedCallback(base::RepeatingClosure callback);
 
  private:
-  void UpdateBraveExtension();
-
   // Growser-212: adds webharvester when it is enabled and removes it when it
   // goes off, so the setting takes effect without a restart.
   void UpdateWebharvesterExtension();
   bool WebharvesterEnabled() const;
-
-  bool UseBraveExtensionBackgroundPage();
 
   raw_ptr<Profile> profile_ = nullptr;
   raw_ptr<PrefService> profile_prefs_ = nullptr;

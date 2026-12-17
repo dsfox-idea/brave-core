@@ -136,7 +136,6 @@ program
     'set user data directory base name to [base_name]',
   )
   .option('--no_sandbox', 'disable the sandbox')
-  .option('--disable_brave_extension', 'disable loading the Brave extension')
   .option(
     '--disable_brave_rewards_extension',
     'disable loading the Brave Rewards extension',

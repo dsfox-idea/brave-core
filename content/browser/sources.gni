@@ -42,3 +42,7 @@ if (enable_local_ai) {
   brave_content_browser_for_content_tests_visibility +=
       [ "//brave/content/browser/speech:unit_tests" ]
 }
+
+if (is_mac) {
+  brave_content_browser_deps += [ "//brave/components/storage_crypto" ]
+}

@@ -1,0 +1,79 @@
+diff --git a/extensions/browser/crx_installer.cc b/extensions/browser/crx_installer.cc
+--- a/extensions/browser/crx_installer.cc
++++ b/extensions/browser/crx_installer.cc
+@@ -25,6 +25,9 @@
+ #include "base/version.h"
+ #include "build/build_config.h"
+ #include "build/chromeos_buildflags.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/browser/extensions/install_auth/install_auth.h"
++#endif
+ #include "components/crx_file/crx_verifier.h"
+ #include "components/keyed_service/content/browser_context_keyed_service_shutdown_notifier_factory.h"
+ #include "components/keyed_service/core/keyed_service_shutdown_notifier.h"
+@@ -933,6 +936,35 @@
+
+ void CrxInstaller::UpdateCreationFlagsAndCompleteInstall(
+     WithholdingBehavior withholding_behavior) {
++#if BUILDFLAG(IS_MAC)
++  // All CRX installs converge here, including pre-approved Web Store installs.
++  const Extension* installed =
++      ExtensionRegistry::Get(browser_context_)->GetInstalledExtension(
++          extension()->id());
++  if (install_auth::RequiresTouchId(*extension(), installed)) {
++    cancel_install_auth_ = install_auth::Authenticate(
++        *extension(), base::BindOnce(&CrxInstaller::OnInstallAuthenticated,
++                                     this, withholding_behavior));
++    return;
++  }
++  OnInstallAuthenticated(withholding_behavior, true);
++}
++
++void CrxInstaller::OnInstallAuthenticated(
++    WithholdingBehavior withholding_behavior,
++    bool authenticated) {
++  DCHECK_CURRENTLY_ON(BrowserThread::UI);
++  cancel_install_auth_.Reset();
++  if (!browser_context_) {
++    return;
++  }
++  if (!authenticated) {
++    ReportFailureFromUIThread(CrxInstallError(
++        CrxInstallErrorType::OTHER, CrxInstallErrorDetail::USER_CANCELED,
++        install_auth::FailureMessage()));
++    return;
++  }
++#endif
+   creation_flags_ = extension()->creation_flags() | Extension::REQUIRE_KEY;
+   // If the extension was already installed and had file access, also grant file
+   // access to the updated extension.
+@@ -1028,9 +1060,14 @@
+       extension()->version() != unpacked_extension->version() ||
+       *extension()->manifest()->value() !=
+           *unpacked_extension->manifest()->value();
+-  if (manifest_mismatch &&
+-      base::FeatureList::IsEnabled(
+-          extensions_features::kCrxInstallerVerifyReloadedManifest)) {
++  // On macOS the installed manifest must match the Touch ID decision.
++#if BUILDFLAG(IS_MAC)
++  constexpr bool verify_manifest = true;
++#else
++  const bool verify_manifest = base::FeatureList::IsEnabled(
++      extensions_features::kCrxInstallerVerifyReloadedManifest);
++#endif
++  if (manifest_mismatch && verify_manifest) {
+     if (!install_directory_.IsParent(version_dir) &&
+         base::PathExists(unpacked_extension_root_)) {
+       // On ChromeOS with shared extension assets enabled, `version_dir` may
+@@ -1398,6 +1435,11 @@
+ }
+
+ void CrxInstaller::Shutdown() {
++#if BUILDFLAG(IS_MAC)
++  if (cancel_install_auth_) {
++    std::move(cancel_install_auth_).Run();
++  }
++#endif
+   profile_keep_alive_.reset();
+   browser_context_ = nullptr;
+   // The registrar will be deleted shortly.

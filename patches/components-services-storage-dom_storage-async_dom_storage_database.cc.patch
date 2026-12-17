@@ -1,0 +1,53 @@
+diff --git a/components/services/storage/dom_storage/async_dom_storage_database.cc b/components/services/storage/dom_storage/async_dom_storage_database.cc
+--- a/components/services/storage/dom_storage/async_dom_storage_database.cc
++++ b/components/services/storage/dom_storage/async_dom_storage_database.cc
+@@ -12,6 +12,11 @@
+ #include "components/services/storage/dom_storage/dom_storage_histogram_helper.h"
+ #include "components/services/storage/dom_storage/features.h"
+ #include "components/services/storage/filesystem_proxy_factory.h"
++
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "components/services/storage/dom_storage/local_storage_encryption.h"
++#endif
+
+ namespace storage {
+
+@@ -124,10 +129,17 @@
+       std::map<DomStorageDatabase::Key, DomStorageDatabase::Value>>(
+       "ReadMapKeyValues",
+       base::BindOnce(
+-          [](DomStorageDatabase::MapLocator map_locator,
++          [](bool persistent_local, DomStorageDatabase::MapLocator map_locator,
+              DomStorageDatabase* database) {
++#if BUILDFLAG(IS_MAC)
++            if (persistent_local && growser::storage_crypto::IsEnabled()) {
++              return local_storage_encryption::ReadMap(database,
++                                                        std::move(map_locator));
++            }
++#endif
+             return database->ReadMapKeyValues(std::move(map_locator));
+           },
++          storage_type_ == StorageType::kLocalStorage && !dir_to_open_.empty(),
+           std::move(map_locator)),
+       std::move(callback));
+ }
+@@ -346,10 +358,17 @@
+   RunTaskOnDbSequenceAndRecordHistograms(
+       "UpdateMaps",
+       base::BindOnce(
+-          [](std::vector<DomStorageDatabase::MapBatchUpdate> commits,
++          [](bool persistent_local,
++             std::vector<DomStorageDatabase::MapBatchUpdate> commits,
+              DomStorageDatabase* database) {
++#if BUILDFLAG(IS_MAC)
++            if (persistent_local && growser::storage_crypto::IsEnabled()) {
++              DB_RETURN_IF_ERROR(local_storage_encryption::SealUpdates(commits));
++            }
++#endif
+             return database->UpdateMaps(std::move(commits));
+           },
++          storage_type_ == StorageType::kLocalStorage && !dir_to_open_.empty(),
+           std::move(commits)),
+       std::move(run_all));
+ }

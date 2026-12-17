@@ -1,0 +1,37 @@
+diff --git a/components/webui/flags/flags_state.cc b/components/webui/flags/flags_state.cc
+--- a/components/webui/flags/flags_state.cc
++++ b/components/webui/flags/flags_state.cc
+@@ -29,4 +29,7 @@
+ #include "base/values.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/app/growser_launch_security.h"
++#endif
+ #include "components/variations/field_trial_config/field_trial_util.h"
+ #include "components/variations/variations_associated_data.h"
+@@ -627,4 +630,10 @@
+           std::string trial_name;
+           if (entry.type == FeatureEntry::FEATURE_WITH_PARAMS_VALUE) {
++#if BUILDFLAG(IS_MAC)
++            if (growser::launch_security::UnsafeFeature(
++                    entry.feature.feature->name, true)) {
++              continue;
++            }
++#endif
+             trial_name = entry.feature.feature_trial_name;
+             // The user has chosen to enable the feature by this option.
+@@ -854,4 +863,14 @@
+
+     const SwitchEntry& entry = entry_it->second;
++#if BUILDFLAG(IS_MAC)
++    // Stored experiments are user-writable. Reject the individual override
++    // before it is merged into Chromium's feature list.
++    if (growser::launch_security::UnsafeFeature(entry.feature_name,
++                                                entry.feature_state) ||
++        growser::launch_security::UnsafeSwitch(entry.switch_name,
++                                               entry.switch_value)) {
++      continue;
++    }
++#endif
+     if (!entry.feature_name.empty()) {
+       feature_switches[entry.feature_name] = entry.feature_state;

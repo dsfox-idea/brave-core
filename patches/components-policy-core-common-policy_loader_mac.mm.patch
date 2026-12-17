@@ -1,0 +1,16 @@
+diff --git a/components/policy/core/common/policy_loader_mac.mm b/components/policy/core/common/policy_loader_mac.mm
+--- a/components/policy/core/common/policy_loader_mac.mm
++++ b/components/policy/core/common/policy_loader_mac.mm
+@@ -25,4 +25,5 @@
+ #include "components/policy/core/common/external_data_fetcher.h"
+ #include "components/policy/core/common/features.h"
++#include "components/policy/core/common/growser_policy_guard.h"
+ #include "components/policy/core/common/mac_util.h"
+ #include "components/policy/core/common/policy_bundle.h"
+@@ -135,5 +136,5 @@
+     }
+     std::unique_ptr<base::Value> policy = PropertyToValue(value.get());
+-    if (policy) {
++    if (policy && (forced || !IsUnsafeUserPolicy(it.key(), *policy))) {
+       chrome_policy.Set(it.key(), level, scope, POLICY_SOURCE_PLATFORM,
+                         std::move(*policy), nullptr);
