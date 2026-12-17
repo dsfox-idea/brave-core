@@ -10,7 +10,6 @@ import("//brave/tools/crates/build_crate.gni")
 import("//build/config/locales.gni")
 import("//build/config/zip.gni")
 import("//chrome/browser/buildflags.gni")
-import("//extensions/buildflags/buildflags.gni")
 import("//media/media_options.gni")
 import("//third_party/icu/config.gni")
 import("//third_party/widevine/cdm/widevine.gni")
@@ -203,10 +202,8 @@ if (!is_ios) {
       "//services/network/public/cpp",
     ]
 
-    data_deps = [ ":unpacked_resources" ]
-
     if (enable_brave_vpn_v2_apps) {
-      data_deps += [ ":brave_vpn_data_deps" ]
+      data_deps = [ ":brave_vpn_data_deps" ]
     }
 
     if (!is_ios) {
@@ -363,26 +360,11 @@ if (is_android) {
 }
 
 if (is_mac) {
-  group("framework_bundle_data") {
-    deps = [ "components/brave_extension/extension/brave_extension:brave_extension_framework_bundle_data" ]
-  }
-
   if (enable_brave_vpn_v2_bundling) {
     group("vpn_apps_bundle_data") {
       deps = [
         "//brave/components/brave_vpn/app/v2/agent:brave_vpn_agent_bundle_data",
         "//brave/components/brave_vpn/app/v2/helper:brave_vpn_helper_bundle_data",
-      ]
-    }
-  }
-}
-
-group("unpacked_resources") {
-  if (!is_mac) {
-    deps = []
-    if (enable_extensions) {
-      deps = [
-        "//brave/components/brave_extension/extension/brave_extension:locales",
       ]
     }
   }
@@ -527,31 +509,6 @@ if (!is_mac && !is_android && !is_ios) {
       sources += [ "$root_out_dir/locales/$locale.pak" ]
     }
     outputs = [ "$brave_dist_dir/locales/{{source_file_part}}" ]
-  }
-
-  if (enable_extensions) {
-    group("brave_extensions_locale_dist_resources") {
-      deps = [
-        "//brave/components/brave_extension/extension/brave_extension:locales",
-      ]
-
-      public_deps = []
-      foreach(locale, platform_pak_locales) {
-        # public_deps is used intentionaly because ":create_dist_zip" needs the
-        # all dependency of all locale files.
-        public_deps += [ ":brave_shields_locales_${locale}" ]
-      }
-    }
-
-    foreach(locale, platform_pak_locales) {
-      copy("brave_shields_locales_${locale}") {
-        deps = [ "//brave/components/brave_extension/extension/brave_extension:locales_$locale" ]
-
-        locale = string_replace(locale, "-", "_")
-        sources = [ "$root_out_dir/resources/brave_extension/_locales/$locale/messages.json" ]
-        outputs = [ "$brave_dist_dir/resources/brave_extension/_locales/$locale/{{source_file_part}}" ]
-      }
-    }
   }
 }
 
@@ -722,11 +679,6 @@ action("create_dist_zips") {
     if (!is_mac && !is_android && !is_ios) {
       inputs += get_target_outputs(":brave_dist_resources")
       inputs += get_target_outputs(":brave_locale_dist_resources")
-      if (enable_extensions) {
-        foreach(locale, platform_pak_locales) {
-          inputs += get_target_outputs(":brave_shields_locales_${locale}")
-        }
-      }
     }
 
     file_inputs = []
@@ -748,10 +700,6 @@ action("create_dist_zips") {
         ":brave_dist_resources",
         ":brave_locale_dist_resources",
       ]
-
-      if (enable_extensions) {
-        deps += [ ":brave_extensions_locale_dist_resources" ]
-      }
     }
 
     base_dir_arg = rebase_path(base_dir, root_build_dir)

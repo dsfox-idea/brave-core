@@ -11,6 +11,19 @@ index 084c1427a65384a4cf8bb55c52a816cdaa9e9750..3636bc33d5c6ca3a00289a76974dd571
  #include <memory>
  #include <optional>
  #include <string_view>
+@@ -339,5 +339,12 @@
+     return base::unexpected(NotStartedReason::kDisabledByPolicy);
+   }
+
++  // Growser never creates an external CDP endpoint or an approval-mode
++  // observer, even for alternate profiles and managed preferences.
++  constexpr bool kAllowRemoteDebugging = false;
++  if (!kAllowRemoteDebugging) {
++    return base::unexpected(NotStartedReason::kNotRequested);
++  }
++
+   const base::CommandLine& command_line =
+       *base::CommandLine::ForCurrentProcess();
 @@ -396,7 +398,8 @@ RemoteDebuggingServer::GetInstance(PrefService* local_state) {
  
    // `--remote-debugging-port` and `--remote-debugging-pipe`

@@ -1,0 +1,19 @@
+diff --git a/content/browser/indexed_db/instance/blob_reader.cc b/content/browser/indexed_db/instance/blob_reader.cc
+--- a/content/browser/indexed_db/instance/blob_reader.cc
++++ b/content/browser/indexed_db/instance/blob_reader.cc
+@@ -129,10 +129,11 @@
+     uint64_t length,
+     mojo::ScopedDataPipeProducerHandle pipe,
+     base::OnceCallback<void(net::Error, uint64_t)> callback) {
+-  const auto reader = active_reads_
+-                          .insert(std::make_unique<FileStreamReaderToDataPipe>(
+-                              file_path_, offset, length, std::move(pipe)))
+-                          .first;
++  const auto reader =
++      active_reads_
++          .insert(std::make_unique<FileStreamReaderToDataPipe>(
++              file_path_, offset, length, std::move(pipe), blob_length_))
++          .first;
+   (*reader)->Start(base::BindOnce(
+       [](base::WeakPtr<BlobReader> blob_reader,
+          std::set<std::unique_ptr<FileStreamReaderToDataPipe>>::iterator reader,

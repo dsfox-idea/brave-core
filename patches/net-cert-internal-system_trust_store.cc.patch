@@ -1,0 +1,29 @@
+diff --git a/net/cert/internal/system_trust_store.cc b/net/cert/internal/system_trust_store.cc
+--- a/net/cert/internal/system_trust_store.cc
++++ b/net/cert/internal/system_trust_store.cc
+@@ -50,6 +50,12 @@
+ #endif
+
+ namespace net {
++
++#if BUILDFLAG(IS_MAC)
++bssl::TrustStore* SystemTrustStore::GetPublicRootStore() {
++  return nullptr;
++}
++#endif
+
+ #if BUILDFLAG(IS_CHROMEOS)
+ namespace internal {
+@@ -142,6 +148,12 @@
+     return &trust_store_collection_;
+   }
+
++#if BUILDFLAG(IS_MAC)
++  bssl::TrustStore* GetPublicRootStore() override {
++    return trust_store_chrome_.get();
++  }
++#endif
++
+   // IsKnownRoot returns true if the given trust anchor is a standard one (as
+   // opposed to a user-installed root)
+   bool IsKnownRoot(const bssl::ParsedCertificate* trust_anchor) const override {

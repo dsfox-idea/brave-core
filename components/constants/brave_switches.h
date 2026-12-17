@@ -19,11 +19,6 @@ inline constexpr char kComponentUpdateIntervalInSec[] =
 // Valid values are: "dark" | "light".
 inline constexpr char kDarkMode[] = "dark-mode";
 
-// Allows disabling the Brave extension.
-// This is commonly used for loading the extension manually to debug things
-// in debug mode with auto-reloading.
-inline constexpr char kDisableBraveExtension[] = "disable-brave-extension";
-
 // This switch disables update module(Sparkle).
 inline constexpr char kDisableBraveUpdate[] = "disable-brave-update";
 

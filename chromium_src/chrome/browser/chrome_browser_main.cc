@@ -3,11 +3,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+#include "build/build_config.h"
+#if BUILDFLAG(IS_MAC)
+#include "brave/app/growser_launch_security.h"
+#endif
+
 #include "chrome/browser/chrome_browser_main.h"
 
 #include "brave/browser/brave_browser_process_impl.h"
 #include "brave/browser/updater/buildflags.h"
-#include "build/build_config.h"
 #include "chrome/browser/metrics/chrome_browser_main_extra_parts_metrics.h"
 #include "chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.h"
 

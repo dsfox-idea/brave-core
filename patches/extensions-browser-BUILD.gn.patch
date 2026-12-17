@@ -11,7 +11,18 @@ index ef74db19640fd6473f711944ff559b52b05e704f..f6afe2a866e9b4acbeb158c8eb4c693d
    import("//build/config/android/rules.gni")
  }
  
-@@ -1324,7 +1324,7 @@ source_set("unit_tests") {
+@@ -914,6 +914,10 @@
+     "//extensions/strings",
+   ]
+
++  if (is_mac) {
++    deps += [ "//brave/browser/extensions/install_auth" ]
++  }
++
+   if (is_chromeos) {
+     deps += [ "//components/user_manager" ]
+   }
+@@ -1324,7 +1328,7 @@ source_set("unit_tests") {
    ]
  }
  

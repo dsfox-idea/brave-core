@@ -1,0 +1,83 @@
+diff --git a/net/cert/internal/system_trust_store_unittest.cc b/net/cert/internal/system_trust_store_unittest.cc
+--- a/net/cert/internal/system_trust_store_unittest.cc
++++ b/net/cert/internal/system_trust_store_unittest.cc
+@@ -8,7 +8,15 @@
+ #include "base/test/scoped_feature_list.h"
+ #include "base/time/time.h"
+ #include "net/base/features.h"
++#include "net/cert/cert_verify_proc_builtin.h"
++#include "net/cert/cert_net_fetcher.h"
++#include "net/base/net_errors.h"
++#include "net/cert/cert_verify_result.h"
++#include "net/cert/crl_set.h"
++#include "net/cert/do_nothing_ct_verifier.h"
+ #include "net/cert/x509_certificate.h"
++#include "net/log/net_log_with_source.h"
++#include "third_party/boringssl/src/pki/trust_store_in_memory.h"
+ #include "net/cert/x509_util.h"
+ #include "net/net_buildflags.h"
+ #include "net/test/cert_builder.h"
+@@ -61,6 +69,63 @@
+   std::unique_ptr<bssl::TrustStore> trust_store_;
+ };
+
++#if BUILDFLAG(IS_MAC)
++TEST(SystemTrustStoreChrome, GrowserRequiresPublicTlsAnchor) {
++  auto [leaf, intermediate, root] = CertBuilder::CreateSimpleChain3();
++  auto chain = leaf->GetX509CertificateChain();
++  auto anchor = root->GetX509Certificate();
++  auto parsed_root = x509_util::CreateParsedCertificate(
++      bssl::UpRef(anchor->cert_buffer()), nullptr);
++  auto parsed_intermediate = x509_util::CreateParsedCertificate(
++      bssl::UpRef(intermediate->GetCertBuffer()), nullptr);
++  ASSERT_TRUE(parsed_root);
++  ASSERT_TRUE(parsed_intermediate);
++
++  auto verify = [&](bool public_root, bool distrust,
++                    const CertVerifyProc::InstanceParams& params) {
++    std::vector<ChromeRootCertInfo> roots;
++    if (public_root) {
++      roots.push_back({anchor->cert_span(), {}});
++    }
++    auto platform = std::make_unique<bssl::TrustStoreInMemory>();
++    if (distrust) {
++      platform->AddDistrustedCertificateBySPKI(
++          std::string(base::as_string_view(parsed_root->tbs().spki_tlv)));
++    } else {
++      platform->AddTrustAnchor(parsed_root);
++    }
++    // A locally trusted intermediate must not terminate a public path early.
++    platform->AddTrustAnchor(parsed_intermediate);
++    auto store = CreateSystemTrustStoreChromeForTesting(
++        TrustStoreChrome::CreateTrustStoreForTesting(roots, {}, 1),
++        std::make_unique<TestPlatformTrustStore>(std::move(platform)));
++    auto proc = CreateCertVerifyProcBuiltin(
++        nullptr, CRLSet::EmptyCRLSetForTesting(),
++        std::make_unique<DoNothingCTVerifier>(),
++        base::MakeRefCounted<DefaultCTPolicyEnforcer>(), std::move(store),
++        params, std::nullopt);
++    CertVerifyResult result;
++    int error = proc->Verify(chain.get(), "www.example.com", {}, {},
++                             CertVerifyProc::VERIFY_DISABLE_NETWORK_FETCHES,
++                             &result, NetLogWithSource());
++    EXPECT_EQ(result.is_issued_by_known_root, error == OK);
++    if (error != OK) {
++      EXPECT_TRUE(result.cert_status & CERT_STATUS_AUTHORITY_INVALID);
++    }
++    return error;
++  };
++  CertVerifyProc::InstanceParams params;
++  EXPECT_EQ(ERR_CERT_AUTHORITY_INVALID, verify(false, false, params));
++  EXPECT_EQ(OK, verify(true, false, params));
++  EXPECT_EQ(ERR_CERT_AUTHORITY_INVALID, verify(true, true, params));
++  params.additional_trust_anchors.push_back(parsed_root);
++  params.additional_trust_leafs.emplace_back().certificate =
++      x509_util::CreateParsedCertificate(bssl::UpRef(leaf->GetCertBuffer()),
++                                         nullptr);
++  EXPECT_EQ(ERR_CERT_AUTHORITY_INVALID, verify(false, false, params));
++}
++#endif
++
+ TEST(SystemTrustStoreChrome, SystemDistrustOverridesChromeTrust) {
+   CertificateList certs = CreateCertificateListFromFile(
+       GetTestNetDataDirectory().AppendASCII("ssl/chrome_root_store"),

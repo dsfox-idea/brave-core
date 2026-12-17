@@ -1,0 +1,15 @@
+diff --git a/net/cert/internal/system_trust_store.h b/net/cert/internal/system_trust_store.h
+--- a/net/cert/internal/system_trust_store.h
++++ b/net/cert/internal/system_trust_store.h
+@@ -43,6 +43,11 @@
+   // and valid only for the lifetime of |this|. Any bssl::TrustStore objects
+   // returned from this method must be thread-safe.
+   virtual bssl::TrustStore* GetTrustStore() = 0;
++
++#if BUILDFLAG(IS_MAC)
++  // A missing public store supplies no trusted TLS anchors.
++  virtual bssl::TrustStore* GetPublicRootStore();
++#endif
+
+   // IsKnownRoot() returns true if the given certificate originated from the
+   // system trust store and is a "standard" one. The meaning of "standard" is

@@ -1,0 +1,39 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/blob_writer.h b/content/browser/indexed_db/instance/sqlite/blob_writer.h
+--- a/content/browser/indexed_db/instance/sqlite/blob_writer.h
++++ b/content/browser/indexed_db/instance/sqlite/blob_writer.h
+@@ -7,6 +7,9 @@
+
+ #include <memory>
+ #include <optional>
++#include <string>
++
++#include "build/build_config.h"
+
+ #include "base/functional/callback.h"
+ #include "mojo/public/cpp/bindings/receiver.h"
+@@ -31,7 +34,8 @@
+       IndexedDBExternalObject& external_object,
+       base::RepeatingCallback<std::optional<sql::StreamingBlobHandle>(size_t)>
+           fetch_blob_chunk,
+-      base::OnceCallback<void(/*success=*/bool)> on_complete);
++      base::OnceCallback<void(/*success=*/bool)> on_complete,
++      std::string aad_scope = {});
+
+   ~BlobWriter() override;
+
+@@ -86,5 +90,15 @@
+   // The position in the blob for the next write.
+   int bytes_written_this_chunk_ = 0;
+
++#if BUILDFLAG(IS_MAC)
++  bool WriteEncryptedFrames(base::span<const uint8_t> data);
++  std::string pending_frame_;
++  std::string aad_scope_;
++  int64_t blob_id_ = 0;
++  uint64_t blob_length_ = 0;
++  uint64_t remaining_bytes_ = 0;
++  bool encrypt_blob_ = false;
++#endif
++
+   // Called when done, with the parameter indicating success.
+   base::OnceCallback<void(/*success=*/bool)> on_complete_;

@@ -1,5 +1,5 @@
 include_rules = [
-  "+brave/components/brave_extension/grit",
+  "+brave/components/webharvester",
   "+brave/components/update_client/buildflags.h",
 ]
 

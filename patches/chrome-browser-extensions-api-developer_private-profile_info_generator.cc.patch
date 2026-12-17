@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/extensions/api/developer_private/profile_info_generator.cc b/chrome/browser/extensions/api/developer_private/profile_info_generator.cc
+--- a/chrome/browser/extensions/api/developer_private/profile_info_generator.cc
++++ b/chrome/browser/extensions/api/developer_private/profile_info_generator.cc
+@@ -35,9 +35,7 @@
+
+   info.is_child_account =
+       supervised_user::AreExtensionsPermissionsEnabled(profile);
+-  info.can_load_unpacked =
+-      ExtensionManagementFactory::GetForBrowserContext(profile)
+-          ->HasAllowlistedExtension();
++  info.can_load_unpacked = false;
+   info.is_mv2_deprecation_notice_dismissed =
+       ManifestV2Handler::Get(profile)->DidUserAcknowledgeNoticeGlobally();
+   info.extensions_pinned_by_default =

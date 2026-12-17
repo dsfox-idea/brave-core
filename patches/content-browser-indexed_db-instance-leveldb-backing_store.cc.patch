@@ -1,0 +1,130 @@
+diff --git a/content/browser/indexed_db/instance/leveldb/backing_store.cc b/content/browser/indexed_db/instance/leveldb/backing_store.cc
+--- a/content/browser/indexed_db/instance/leveldb/backing_store.cc
++++ b/content/browser/indexed_db/instance/leveldb/backing_store.cc
+@@ -41,6 +41,7 @@
+ #include "base/stl_util.h"
+ #include "base/strings/strcat.h"
+ #include "base/strings/string_util.h"
++#include "base/strings/string_view_util.h"
+ #include "base/strings/stringprintf.h"
+ #include "base/strings/utf_string_conversions.h"
+ #include "base/system/sys_info.h"
+@@ -49,6 +50,9 @@
+ #include "base/trace_event/trace_event.h"
+ #include "base/types/expected_macros.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "components/services/storage/indexed_db/locks/partitioned_lock.h"
+ #include "components/services/storage/indexed_db/locks/partitioned_lock_manager.h"
+ #include "components/services/storage/indexed_db/scopes/leveldb_scope.h"
+@@ -123,6 +127,19 @@
+ };
+
+ namespace {
++
++#if BUILDFLAG(IS_MAC)
++std::string RecordAAD(const base::FilePath& path, std::string_view key) {
++  // A first-party directory embeds the origin. Other stores use
++  // <bucket id>/IndexedDB/indexeddb.leveldb. Filename components cannot
++  // contain '/', and the final binary key includes database and store IDs.
++  const auto name = path.BaseName();
++  const auto bucket = name.value() == "indexeddb.leveldb"
++                          ? path.DirName().DirName().BaseName()
++                          : name;
++  return base::StrCat({"indexed-db/leveldb/", bucket.value(), "/", key});
++}
++#endif
+ std::string ComputeOriginIdentifier(
+     const storage::BucketLocator& bucket_locator) {
+   return storage::GetIdentifierFromOrigin(bucket_locator.storage_key.origin()) +
+@@ -2261,8 +2278,7 @@
+     return base::unexpected(InternalInconsistencyStatus());
+   }
+
+-  record.bits = mojo_base::BigBuffer(base::as_byte_span(slice));
+-  s = GetExternalObjectsForRecord(leveldb_key, &record);
++  s = ReadRecordValue(leveldb_key, slice, &record);
+   if (!s.ok()) {
+     return base::unexpected(s);
+   }
+@@ -2342,7 +2358,21 @@
+   // The value must fit inline as larger values would have gotten wrapped.
+   CHECK_EQ(value.bits.storage_type(), mojo_base::BigBuffer::StorageType::kBytes)
+       << "Value bits must be inlined";
+-  v.append(value.bits.begin(), value.bits.end());
++#if BUILDFLAG(IS_MAC)
++  if (!backing_store_->in_memory() && growser::storage_crypto::IsEnabled()) {
++    auto sealed = growser::storage_crypto::Seal(
++        base::as_string_view(base::span(value.bits)),
++        RecordAAD(backing_store_->database_path_, object_store_data_key));
++    if (!sealed) {
++      return base::unexpected(
++          Status::IOError("Cannot encrypt IndexedDB record"));
++    }
++    v.append(*sealed);
++  } else
++#endif
++  {
++    v.append(value.bits.begin(), value.bits.end());
++  }
+
+   s = leveldb_transaction->Put(object_store_data_key, &v);
+   if (!s.ok()) {
+@@ -2798,9 +2828,25 @@
+   }
+ }
+
+-Status BackingStore::Transaction::GetExternalObjectsForRecord(
++Status BackingStore::Transaction::ReadRecordValue(
+     const std::string& object_store_data_key,
++    std::string_view payload,
+     IndexedDBValue* value) {
++#if BUILDFLAG(IS_MAC)
++  std::optional<std::string> opened;
++  if (!backing_store_->in_memory() &&
++      growser::storage_crypto::IsEncrypted(payload)) {
++    opened = growser::storage_crypto::Open(
++        payload,
++        RecordAAD(backing_store_->database_path_, object_store_data_key));
++    if (!opened) {
++      return Status::IOError("Cannot decrypt IndexedDB record");
++    }
++    payload = *opened;
++  }
++#endif
++  value->bits = mojo_base::BigBuffer(base::as_byte_span(payload));
++
+   IndexedDBExternalObjectChangeRecord* change_record = nullptr;
+   auto object_iter = external_object_change_map_.find(object_store_data_key);
+   if (object_iter != external_object_change_map_.end()) {
+@@ -3682,14 +3728,9 @@
+     return false;
+   }
+
+-  *s = transaction_->GetExternalObjectsForRecord(std::string(iterator_->Key()),
+-                                                 &current_value_);
+-  if (!s->ok()) {
+-    return false;
+-  }
+-
+-  current_value_.bits = mojo_base::BigBuffer(base::as_byte_span(value_slice));
+-  return true;
++  *s = transaction_->ReadRecordValue(std::string(iterator_->Key()), value_slice,
++                                     &current_value_);
++  return s->ok();
+ }
+
+ class IndexKeyCursorImpl : public BackingStore::Cursor {
+@@ -3928,8 +3969,7 @@
+     return false;
+   }
+
+-  current_value_.bits = mojo_base::BigBuffer(base::as_byte_span(slice));
+-  *s = transaction_->GetExternalObjectsForRecord(primary_leveldb_key_,
+-                                                 &current_value_);
++  *s = transaction_->ReadRecordValue(primary_leveldb_key_, slice,
++                                     &current_value_);
+   return s->ok();
+ }

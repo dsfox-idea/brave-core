@@ -244,7 +244,6 @@ export function supportTestOptions<
         + 'All output files are generated in the src directory',
     )
     .option('--quiet', 'enable quiet mode')
-    .option('--disable_brave_extension', 'disable loading the Brave extension')
     .option(
       '--single_process',
       'uses a single process to run tests to help with debugging',

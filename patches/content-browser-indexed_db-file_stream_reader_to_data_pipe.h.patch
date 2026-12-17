@@ -1,0 +1,38 @@
+diff --git a/content/browser/indexed_db/file_stream_reader_to_data_pipe.h b/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
+--- a/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
++++ b/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
+@@ -8,6 +8,9 @@
+ #include <stdint.h>
+
+ #include <optional>
++#include <string>
++
++#include "build/build_config.h"
+
+ #include "base/files/file.h"
+ #include "base/functional/callback.h"
+@@ -33,7 +36,8 @@
+   FileStreamReaderToDataPipe(const base::FilePath& file_path,
+                              uint64_t offset,
+                              uint64_t read_length,
+-                             mojo::ScopedDataPipeProducerHandle dest);
++                             mojo::ScopedDataPipeProducerHandle dest,
++                             uint64_t blob_length = 0);
+   ~FileStreamReaderToDataPipe();
+
+   // May complete synchronously. The callback may destroy this object.
+@@ -45,6 +49,14 @@
+   void OnDataPipeSignaled(MojoResult result,
+                           const mojo::HandleSignalsState& state);
+   void OnComplete(net::Error result);
++
++#if BUILDFLAG(IS_MAC)
++  std::optional<size_t> ReadBlob(uint64_t offset, base::span<uint8_t> buffer);
++  uint64_t blob_length_ = 0;
++  std::string header_;
++  std::string decoded_;
++  std::optional<uint64_t> decoded_block_;
++#endif
+
+   base::File file_;
+   mojo::ScopedDataPipeProducerHandle dest_;

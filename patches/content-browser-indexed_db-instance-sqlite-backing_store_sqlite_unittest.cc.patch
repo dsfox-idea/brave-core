@@ -1,0 +1,122 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/backing_store_sqlite_unittest.cc b/content/browser/indexed_db/instance/sqlite/backing_store_sqlite_unittest.cc
+--- a/content/browser/indexed_db/instance/sqlite/backing_store_sqlite_unittest.cc
++++ b/content/browser/indexed_db/instance/sqlite/backing_store_sqlite_unittest.cc
+@@ -7,6 +7,9 @@
+
+ #include "base/files/file_util.h"
++#include "base/functional/bind.h"
++#include "base/functional/callback_helpers.h"
+ #include "base/rand_util.h"
+ #include "base/strings/string_number_conversions.h"
++#include "base/strings/string_view_util.h"
+ #include "base/test/bind.h"
+ #include "base/test/gmock_expected_support.h"
+@@ -15,4 +18,10 @@
+ #include "base/test/test_future.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "base/threading/thread.h"
++#include "brave/components/storage_crypto/sqlite_blob.h"
++#include "mojo/public/cpp/bindings/self_owned_receiver.h"
++#include "storage/browser/test/fake_blob.h"
++#endif
+ #include "content/browser/indexed_db/file_path_util.h"
+ #include "content/browser/indexed_db/instance/backing_store.h"
+@@ -285,4 +294,97 @@
+ }
+
++#if BUILDFLAG(IS_MAC)
++TEST_F(BackingStoreSqliteTest, ProtectedRecordHeaderDamage) {
++  growser::storage_crypto::ScopedTestKey test_key;
++  constexpr char16_t kName[] = u"damaged-header";
++  ASSERT_OK_AND_ASSIGN(auto db, backing_store()->CreateOrOpenDatabase(kName));
++  CreateObjectStore(*db);
++  PutRecord(*db, 1, key1_, IndexedDBValue(std::string(4096, 'x'), {}));
++  PutRecord(*db, 1, key2_, value2_);
++  DropDbAndDestructDatabaseConnection(std::move(db));
++  {
++    sql::Database raw(sql::DatabaseOptions().set_wal_mode(true),
++                      sql::test::kTestTag);
++    ASSERT_TRUE(raw.Open(GetDatabasePath(kName)));
++    ASSERT_TRUE(raw.Execute(
++        "UPDATE records SET value = CAST(x'00' || substr(value, 2) AS BLOB) "
++        "WHERE row_id = (SELECT min(row_id) FROM records)"));
++    ASSERT_EQ(1, raw.GetLastChangeCount());
++  }
++  ASSERT_OK_AND_ASSIGN(auto damaged,
++                       backing_store()->CreateOrOpenDatabase(kName));
++  auto read = CreateAndBeginTransaction(
++      *damaged, blink::mojom::IDBTransactionMode::ReadOnly);
++  auto result = read->GetRecord(1, key1_);
++  ASSERT_FALSE(result.has_value());
++  EXPECT_TRUE(result.error().IsIOError());
++  CommitTransactionAndVerify(std::move(read));
++  DropDbAndDestructDatabaseConnection(std::move(damaged));
++
++  ASSERT_OK_AND_ASSIGN(auto reopened,
++                       backing_store()->CreateOrOpenDatabase(kName));
++  auto verify = CreateAndBeginTransaction(
++      *reopened, blink::mojom::IDBTransactionMode::ReadOnly);
++  ASSERT_OK_AND_ASSIGN(auto sibling, verify->GetRecord(1, key2_));
++  EXPECT_EQ(base::span(value2_.bits), base::span(sibling.bits));
++  CommitTransactionAndVerify(std::move(verify));
++}
++
++TEST_F(BackingStoreSqliteTest, ProtectedBlobFramesAndOverflow) {
++  namespace crypto = growser::storage_crypto;
++  crypto::ScopedTestKey test_key;
++  constexpr int kChunkSize = crypto::kBlobFrameBytes + 7;
++  DatabaseConnection::OverrideMaxBlobSizeForTesting(base::ByteSize(kChunkSize));
++  base::ScopedClosureRunner restore_size(base::BindOnce(
++      &DatabaseConnection::OverrideMaxBlobSizeForTesting, base::MiB(5)));
++  constexpr char16_t kName[] = u"encrypted";
++  ASSERT_OK_AND_ASSIGN(auto db, backing_store()->CreateOrOpenDatabase(kName));
++  auto txn = CreateAndBeginTransaction(
++      *db, blink::mojom::IDBTransactionMode::VersionChange);
++  ASSERT_TRUE(
++      txn->CreateObjectStore(1, u"store", IndexedDBKeyPath(u"key"), true).ok());
++  ASSERT_TRUE(txn->SetDatabaseVersion(1).ok());
++  CommitTransactionAndVerify(std::move(txn));
++  const IndexedDBKey key(u"key");
++  std::string payload(kChunkSize + 19, 'x');
++  payload[crypto::kBlobFrameBytes] = 'y';
++  payload[kChunkSize] = 'z';
++  // FakeBlob writes synchronously. A payload larger than the Mojo pipe
++  // needs a producer thread independent of the database sequence.
++  base::Thread producer("BlobTestProducer");
++  ASSERT_TRUE(producer.Start());
++  mojo::PendingRemote<blink::mojom::Blob> remote;
++  producer.task_runner()->PostTask(
++      FROM_HERE, base::BindOnce(
++                     [](mojo::PendingReceiver<blink::mojom::Blob> receiver,
++                        std::string data) {
++                       auto blob = std::make_unique<storage::FakeBlob>("test");
++                       blob->set_body(data);
++                       mojo::MakeSelfOwnedReceiver(std::move(blob),
++                                                   std::move(receiver));
++                     },
++                     remote.InitWithNewPipeAndPassReceiver(), payload));
++  IndexedDBExternalObject object(std::move(remote), u"type", payload.size());
++  PutRecord(*db, 1, key, IndexedDBValue("record", {object}));
++  EXPECT_EQ(ReadBlobContents(*db, 1, key), payload);
++  DropDbAndDestructDatabaseConnection(std::move(db));
++
++  sql::Database raw(sql::DatabaseOptions().set_wal_mode(true),
++                    sql::test::kTestTag);
++  ASSERT_TRUE(raw.Open(GetDatabasePath(kName)));
++  sql::Statement rows(
++      raw.GetUniqueStatement("SELECT bytes FROM blobs UNION ALL SELECT bytes "
++                             "FROM overflow_blob_chunks"));
++  for (int length : {kChunkSize, 19}) {
++    ASSERT_TRUE(rows.Step());
++    const auto bytes = rows.ColumnBlob(0);
++    EXPECT_EQ(bytes.size(),
++              static_cast<size_t>(crypto::StoredBlobChunkSize(length)));
++    EXPECT_TRUE(crypto::IsEncrypted(base::as_string_view(bytes)));
++  }
++  EXPECT_FALSE(rows.Step());
++}
++#endif
++
+ TEST_F(BackingStoreSqliteTest, LegacyBlobBasics) {
+   base::HistogramTester histogram_tester;
