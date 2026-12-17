@@ -205,19 +205,35 @@ substitutions:
                       &OmniboxView::SetUserText),
                   base::Unretained(omnibox_view_), std::u16string()));
 
-  - description: Use the theme's dark toolbar colors for the clear button.
+  - description: Match the clear glyph to the toolbar without shrinking its target.
     regex:
       re_pattern: |-
         SetImageFromVectorIconWithColor\(\n      clear_all_button_, icon,\n      \{kColorLocationBarClearAllButtonIcon,\n       kColorLocationBarClearAllButtonIconDisabled\}\);
       replace: |-
-        if (HasDarkChromeIconColors(GetColorProvider())) {
+        const int original_size = gfx::GetDefaultSizeOfVectorIcon(icon);
+          const int icon_size = touch_ui
+                                    ? original_size
+                                    : GetLayoutConstant(
+                                          LayoutConstant::kLocationBarTrailingIconSize);
+          if (HasDarkChromeIconColors(GetColorProvider())) {
             SetImageFromVectorIconWithColor(
                 clear_all_button_, icon,
                 {kColorOmniboxActionIcon, kColorOmniboxActionIconInactive,
-                 kColorBraveOmniboxActionIconHighlighted});
+                 kColorBraveOmniboxActionIconHighlighted},
+                icon_size);
           } else {
             SetImageFromVectorIconWithColor(
                 clear_all_button_, icon,
                 {kColorLocationBarClearAllButtonIcon,
-                 kColorLocationBarClearAllButtonIconDisabled});
+                 kColorLocationBarClearAllButtonIconDisabled},
+                icon_size);
           }
+
+  - description: Replace the clear glyph's lost area with hit-target padding.
+    regex:
+      re_pattern: |-
+        clear_all_button_->SetBorder\(views::CreateEmptyBorder\(\n      GetLayoutInsets\(LOCATION_BAR_ICON_INTERIOR_PADDING\)\)\);
+      replace: |-
+        clear_all_button_->SetBorder(views::CreateEmptyBorder(
+              GetLayoutInsets(LOCATION_BAR_ICON_INTERIOR_PADDING) +
+              gfx::Insets((original_size - icon_size) / 2)));

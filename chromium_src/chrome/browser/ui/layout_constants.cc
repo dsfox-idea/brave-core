@@ -36,8 +36,7 @@ std::optional<gfx::Insets> GetBraveLayoutInsets(LayoutInset inset) {
                              (28 - icon_size) / 2);
     }
     case TOOLBAR_BUTTON:
-      // Keeps the button at kToolbarButtonHeight: non-touch (28 - 20) / 2 = 4
-      // (5 with small icons), touch (48 - 24) / 2 = 12.
+      // Keep the standard target at 28 DIP on desktop and 48 DIP in touch UI.
       return gfx::Insets(
           (GetLayoutConstant(LayoutConstant::kToolbarButtonHeight) -
            GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)) /
@@ -102,9 +101,8 @@ std::optional<int> GetBraveLayoutConstant(LayoutConstant constant) {
       return touch ? 48 : 28;
     }
     case LayoutConstant::kToolbarButtonIconSize:
-      // See also SidebarButtonView::GetDefaultIconSize()
-      if (!touch && brave::IsToolbarsSmallIconsEnabled()) {
-        return brave::kToolbarsSmallIconSize;
+      if (!touch) {
+        return GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize);
       }
       break;
     case LayoutConstant::kLocationBarTrailingIconSize:

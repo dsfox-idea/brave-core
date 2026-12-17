@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "base/functional/bind.h"
+#include "base/strings/strcat.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "brave/browser/ui/views/sidebar/sidebar_button_view.h"
@@ -21,13 +22,12 @@
 #include "ui/gfx/canvas.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/gfx/geometry/rect_f.h"
+#include "ui/gfx/text_constants.h"
 #include "ui/views/accessibility/view_accessibility.h"
 #include "ui/views/bubble/bubble_border.h"
 #include "ui/views/bubble/bubble_dialog_delegate_view.h"
 #include "ui/views/controls/label.h"
-#include "ui/views/layout/box_layout.h"
 #include "ui/views/layout/layout_provider.h"
-#include "ui/views/style/typography.h"
 #include "ui/views/view.h"
 #include "ui/views/widget/widget.h"
 
@@ -38,7 +38,6 @@ constexpr int kOutlineIconPadding = 2;
 constexpr float kOutlineStrokeWidth = 1.0f;
 constexpr float kOutlineCornerRadius = 5.0f;
 constexpr int kHoverPopupMaxWidth = 280;
-constexpr int kHoverPopupShortcutSpacing = 12;
 
 }  // namespace
 
@@ -200,25 +199,18 @@ void SidebarPinnedTabView::ShowHoverPopup() {
     return;
   }
 
-  auto contents = std::make_unique<views::View>();
-  auto* layout = contents->SetLayoutManager(std::make_unique<views::BoxLayout>(
-      views::BoxLayout::Orientation::kHorizontal, gfx::Insets(),
-      kHoverPopupShortcutSpacing));
-  layout->set_cross_axis_alignment(
-      views::BoxLayout::CrossAxisAlignment::kCenter);
-  auto* title = contents->AddChildView(
-      std::make_unique<views::Label>(GetViewAccessibility().GetCachedName()));
-  title->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
-  layout->SetFlexForView(title, 1);
-
-  int max_title_width = kHoverPopupMaxWidth;
-  if (const auto shortcut = get_shortcut_text_.Run(); !shortcut.empty()) {
-    auto* label = contents->AddChildView(std::make_unique<views::Label>(
-        shortcut, views::style::CONTEXT_LABEL, views::style::STYLE_SECONDARY));
-    max_title_width -=
-        label->GetPreferredSize().width() + kHoverPopupShortcutSpacing;
+  // Growser: keep the title and shortcut on a single line.
+  std::u16string text = GetViewAccessibility().GetCachedName();
+  const std::u16string shortcut = get_shortcut_text_.Run();
+  if (!shortcut.empty()) {
+    base::StrAppend(&text, {u" (", shortcut, u")"});
   }
-  title->SetMaximumWidthSingleLine(std::max(1, max_title_width));
+  auto contents = std::make_unique<views::Label>(text);
+  contents->SetMaximumWidthSingleLine(kHoverPopupMaxWidth);
+  contents->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
+  if (!shortcut.empty()) {
+    contents->SetElideBehavior(gfx::ELIDE_MIDDLE);
+  }
 
   hover_popup_delegate_ = std::make_unique<views::BubbleDialogDelegate>(
       this, views::BubbleBorder::BOTTOM_LEFT);

@@ -19,4 +19,4 @@ substitutions:
         \1const int icon_size =
               ui::TouchUiController::Get()->touch_ui()
                   ? GetIconSize()
-                  : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
+                  : kDefaultIconSizeChromeRefresh;

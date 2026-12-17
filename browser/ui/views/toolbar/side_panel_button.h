@@ -35,7 +35,6 @@ class SidePanelButton : public ToolbarButton,
 
  private:
   void UpdateIcon() override;
-  int GetIconSize() const override;
 
   void ButtonPressed();
 

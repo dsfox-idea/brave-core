@@ -45,6 +45,18 @@
 
 namespace {
 
+gfx::Insets GetAvatarToolbarInsets() {
+  if (ui::TouchUiController::Get()->touch_ui()) {
+    return ::GetLayoutInsets(TOOLBAR_BUTTON);
+  }
+  const int avatar_layout_size =
+      brave::GetToolbarsIconSize().value_or(kDefaultIconSizeChromeRefresh);
+  return gfx::Insets(
+      (GetLayoutConstant(LayoutConstant::kToolbarButtonHeight) -
+       avatar_layout_size) /
+      2);
+}
+
 class BraveAvatarButtonHighlightPathGenerator
     : public views::HighlightPathGenerator {
  public:
@@ -74,28 +86,7 @@ class BraveAvatarButtonHighlightPathGenerator
 
 BraveAvatarToolbarButton::BraveAvatarToolbarButton(
     BrowserWindowInterface* browser)
-    : AvatarToolbarButton(browser) {
-  // Our toolbar button height is 28.
-  if (brave::IsToolbarsSmallIconsEnabled()) {
-    // Icon image size 18 + insets 10 (5x2) matches other toolbar buttons, so
-    // no delta is needed apart from Linux's 1px smaller vertical padding.
-#if BUILDFLAG(IS_LINUX)
-    SetLayoutInsetDelta(gfx::Insets::VH(-1, 0));
-#endif
-    return;
-  }
-
-  // Icon image size 20 + vertical insets 8(4x2).
-  // However, avatar button's icon image size is 16.
-  // So, set delta insets to make its height to 28.
-#if BUILDFLAG(IS_LINUX)
-  // Linux requires only 1px vertical padding and 2px horizontal padding.
-  // TODO(simonhong): check why it's different from other platforms.
-  SetLayoutInsetDelta(gfx::Insets::VH(1, 2));
-#else
-  SetLayoutInsetDelta(gfx::Insets(2));
-#endif
-}
+    : AvatarToolbarButton(browser) {}
 
 BraveAvatarToolbarButton::~BraveAvatarToolbarButton() = default;
 
@@ -166,9 +157,12 @@ void BraveAvatarToolbarButton::OnThemeChanged() {
 }
 
 int BraveAvatarToolbarButton::GetIconSize() const {
-  return GetLayoutConstant(brave::IsToolbarsSmallIconsEnabled()
-                               ? LayoutConstant::kToolbarButtonIconSize
-                               : LayoutConstant::kLocationBarIconSize);
+  if (!brave::IsToolbarsSmallIconsEnabled()) {
+    return GetLayoutConstant(LayoutConstant::kLocationBarIconSize);
+  }
+  return ui::TouchUiController::Get()->touch_ui()
+             ? GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize)
+             : brave::kToolbarsSmallIconSize;
 }
 
 void BraveAvatarToolbarButton::UpdateColorsAndInsets() {
@@ -182,7 +176,7 @@ void BraveAvatarToolbarButton::UpdateColorsAndInsets() {
 
     // We give more margins to horizontally.
     constexpr int kBraveAvatarButtonHorizontalSpacing = 8;
-    gfx::Insets target_insets = ::GetLayoutInsets(TOOLBAR_BUTTON);
+    gfx::Insets target_insets = GetAvatarToolbarInsets();
     target_insets.set_left_right(kBraveAvatarButtonHorizontalSpacing,
                                  kBraveAvatarButtonHorizontalSpacing);
     if (!is_tor) {
@@ -217,11 +211,20 @@ void BraveAvatarToolbarButton::UpdateColorsAndInsets() {
   }
 
   if (state_manager_.browser()->GetProfile()->IsGuestSession()) {
-    gfx::Insets target_insets = ::GetLayoutInsets(TOOLBAR_BUTTON);
-    SetBorder(views::CreateEmptyBorder(target_insets));
+    SetBorder(views::CreateEmptyBorder(GetAvatarToolbarInsets()));
     return;
   }
 
+  // Keep the identity button's existing spacing when the plain toolbar
+  // buttons use smaller glyphs.
+  gfx::Insets delta = gfx::Insets(brave::IsToolbarsSmallIconsEnabled() ? 0 : 2);
+#if BUILDFLAG(IS_LINUX)
+  delta.set_top_bottom(delta.top() - 1, delta.bottom() - 1);
+#endif
+  if (!IsLabelPresentAndVisible()) {
+    delta += GetAvatarToolbarInsets() - ::GetLayoutInsets(TOOLBAR_BUTTON);
+  }
+  SetLayoutInsetDelta(delta);
   AvatarToolbarButton::UpdateColorsAndInsets();
 }
 

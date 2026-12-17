@@ -20,6 +20,7 @@
 #include "components/prefs/pref_service.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
+#include "ui/base/pointer/touch_ui_controller.h"
 #include "ui/color/color_provider.h"
 #include "ui/gfx/geometry/insets.h"
 #include "ui/views/border.h"
@@ -30,7 +31,9 @@ constexpr int kBrandedBorderThickness = 1;
 constexpr int kBrandedLabelExtraSpacing = 3;
 
 int GetBrandedIconSize() {
-  return brave::GetToolbarsIconSize().value_or(24);
+  return ui::TouchUiController::Get()->touch_ui()
+             ? brave::GetToolbarsIconSize().value_or(24)
+             : GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
 }
 
 bool ShowBrandedIcon() {
@@ -105,9 +108,12 @@ void BraveBrowserAppMenuButton::UpdateLayoutInsets() {
       // space (left 1, right 3) beyond the standard toolbar button insets.
       SetLayoutInsetDelta(gfx::Insets::TLBR(0, 1, 0, 3));
     } else {
-      // The branded app menu icon is larger than a standard icon. Use insets
-      // delta to compensate for the difference.
-      SetLayoutInsetDelta(gfx::Insets::TLBR(-1, 2, -1, 4));
+      // Keep the branded button's original bounds as its desktop glyph
+      // shrinks from 24 to 16 DIP and the base insets grow by 2 DIP.
+      const int desktop_padding =
+          ui::TouchUiController::Get()->touch_ui() ? 0 : 2;
+      SetLayoutInsetDelta(gfx::Insets::TLBR(-1, 2, -1, 4) +
+                          gfx::Insets(desktop_padding));
     }
   }
 }

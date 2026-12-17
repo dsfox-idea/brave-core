@@ -5,12 +5,15 @@
 
 #include <algorithm>
 
+#include "base/strings/strcat.h"  // Growser
 #include "base/test/run_until.h"  // Growser-gh61
 #include "brave/browser/ui/sidebar/sidebar_browsertest_base.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_model.h"
 #include "brave/browser/ui/sidebar/sidebar_service_factory.h"  // Growser-gh61
 #include "brave/browser/ui/views/frame/brave_browser_view.h"  // Growser-gh61
+#include "brave/browser/ui/views/sidebar/sidebar_container_view.h"  // Growser
+#include "brave/browser/ui/views/sidebar/sidebar_control_view.h"  // Growser
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tab_view.h"  // Growser-gh61
 #include "brave/browser/ui/views/sidebar/sidebar_pinned_tabs_view.h"  // Growser-gh61
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
@@ -32,8 +35,12 @@
 #include "content/public/test/browser_test.h"
 #include "ui/base/accelerators/accelerator.h"  // Growser-gh61
 #include "ui/base/mojom/window_open_disposition.mojom.h"
+#include "ui/color/color_id.h"  // Growser
 #include "ui/events/base_event_utils.h"  // Growser-gh61
 #include "ui/events/event.h"  // Growser-gh61
+#include "ui/gfx/text_constants.h"  // Growser
+#include "ui/views/accessibility/view_accessibility.h"  // Growser
+#include "ui/views/background.h"  // Growser
 #include "ui/views/controls/label.h"  // Growser-gh61
 #include "ui/views/test/views_test_utils.h"  // Growser-gh61
 #include "ui/views/view_utils.h"  // Growser-gh61
@@ -168,12 +175,10 @@ class SidebarPinnedTabHoverInteractiveUITest : public SidebarBrowserTest {
     entry->OnMouseExited(MouseEventAt(ui::EventType::kMouseExited, center));
   }
 
-  // The shortcut label of |popup|, or null when it shows only the title.
-  static const views::Label* ShortcutOf(const views::Widget* popup) {
-    const auto& labels =
-        popup->widget_delegate()->GetContentsView()->children();
-    return labels.size() == 2 ? views::AsViewClass<views::Label>(labels[1])
-                              : nullptr;
+  // Growser: the popup contents are a single label with an optional shortcut.
+  static const views::Label* PopupLabel(const views::Widget* popup) {
+    return views::AsViewClass<views::Label>(
+        popup->widget_delegate()->GetContentsView());
   }
 
   static std::u16string ShortcutText(int command_id) {
@@ -199,9 +204,13 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabHoverInteractiveUITest,
       << "bubble " << bubble.ToString() << ", entry "
       << entry->GetBoundsInScreen().ToString();
 
-  const auto* shortcut = ShortcutOf(popup);
-  ASSERT_TRUE(shortcut);
-  EXPECT_EQ(shortcut->GetText(), ShortcutText(IDC_SELECT_TAB_1));
+  const auto* label = PopupLabel(popup);
+  ASSERT_TRUE(label);
+  EXPECT_FALSE(label->GetMultiLine());
+  EXPECT_EQ(gfx::ELIDE_MIDDLE, label->GetElideBehavior());
+  EXPECT_EQ(label->GetText(),
+            base::StrCat({entry->GetViewAccessibility().GetCachedName(),
+                          u" (", ShortcutText(IDC_SELECT_TAB_1), u")"}));
 
   chrome::ExecuteCommand(browser(), IDC_SELECT_TAB_1);
   EXPECT_EQ(tab_model()->active_index(), 1);
@@ -226,7 +235,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabHoverInteractiveUITest,
   auto* entry = GetSidebarPinnedTabsView()->GetEntryForTesting(8);
   const auto* popup = Hover(entry);
   ASSERT_TRUE(popup);
-  EXPECT_FALSE(ShortcutOf(popup));
+  const auto* label = PopupLabel(popup);
+  ASSERT_TRUE(label);
+  EXPECT_EQ(label->GetText(), entry->GetViewAccessibility().GetCachedName());
   Unhover(entry);
 
   // With the trailing tab gone it is, and the popup says so.
@@ -234,9 +245,24 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabHoverInteractiveUITest,
   tab_model()->CloseWebContentsAt(9, TabCloseTypes::CLOSE_NONE);
   popup = Hover(entry);
   ASSERT_TRUE(popup);
-  const auto* shortcut = ShortcutOf(popup);
-  ASSERT_TRUE(shortcut);
-  EXPECT_EQ(shortcut->GetText(), ShortcutText(IDC_SELECT_LAST_TAB));
+  label = PopupLabel(popup);
+  ASSERT_TRUE(label);
+  EXPECT_EQ(label->GetText(),
+            base::StrCat({entry->GetViewAccessibility().GetCachedName(),
+                          u" (", ShortcutText(IDC_SELECT_LAST_TAB), u")"}));
+}
+
+// Growser: the separate control layer must use the same frame color as its host.
+IN_PROC_BROWSER_TEST_F(SidebarBrowserTest, SidebarBackgroundMatchesWindowFrame) {
+  auto* sidebar = GetSidebarContainerView();
+  auto* control = GetSidebarControlView();
+  ASSERT_TRUE(sidebar->background());
+  ASSERT_TRUE(control->background());
+  const ui::ColorId expected = sidebar->GetWidget()->ShouldPaintAsActive()
+                                  ? ui::kColorFrameActive
+                                  : ui::kColorFrameInactive;
+  EXPECT_EQ(ui::ColorVariant(expected), sidebar->background()->color());
+  EXPECT_EQ(ui::ColorVariant(expected), control->background()->color());
 }
 
 }  // namespace sidebar

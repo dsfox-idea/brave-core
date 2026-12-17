@@ -18,8 +18,7 @@ class SidebarButtonView : public views::LabelButton {
   static constexpr int kSidebarWidth = 44;
   // Keep the highlight inside the rail with room for the focus ring.
   static constexpr int kHighlightHorizontalPadding = 4;
-  // Ought to follow kToolbarButtonIconSize in layout_constants.cc (20, or 18
-  // with #toolbars-small-icons).
+  // Sidebar glyphs are 20 DIP, or 18 with #toolbars-small-icons.
   static int GetDefaultIconSize();
   // External, meaning favicons for bookmarked pages
   static constexpr int kExternalIconSize = 18;

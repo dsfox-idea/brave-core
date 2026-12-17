@@ -54,14 +54,17 @@
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/frame/custom_corners_background.h"
 #include "chrome/browser/ui/views/frame/toolbar_button_provider.h"
+#include "chrome/browser/ui/views/global_media_controls/media_toolbar_button_view.h"
 #include "chrome/browser/ui/views/profiles/avatar_toolbar_button.h"
 #include "chrome/browser/ui/views/side_panel/side_panel.h"
 #include "chrome/browser/ui/views/side_panel/side_panel_coordinator.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
+#include "chrome/browser/ui/views/toolbar/home_button.h"
 #include "chrome/browser/ui/views/toolbar/reload_button.h"
 #include "chrome/browser/ui/views/toolbar/split_tabs_button.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
 #include "chrome/common/pref_names.h"
+#include "chrome/grit/generated_resources.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/search_test_utils.h"
 #include "chrome/test/base/ui_test_utils.h"
@@ -76,9 +79,12 @@
 #include "content/public/test/test_utils.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/pointer/touch_ui_controller.h"
+#include "ui/base/ui_base_features.h"
 #include "ui/views/animation/ink_drop.h"
 #include "ui/views/controls/button/button_controller.h"
+#include "ui/views/controls/button/image_button.h"
 #include "ui/views/view.h"
+#include "ui/views/view_utils.h"
 
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
 #include "brave/browser/ui/views/toolbar/wallet_button.h"
@@ -538,6 +544,22 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, NavigationGlyphsKeepButtonSize) {
   verify(back);
   verify(forward);
   verify(reload);
+  browser()->GetProfile()->GetPrefs()->SetBoolean(prefs::kShowHomeButton, true);
+  auto* home = toolbar_view_->home_button();
+  ASSERT_TRUE(home);
+  EXPECT_TRUE(home->GetVisible());
+  verify(home);
+  ASSERT_TRUE(toolbar_view_->media_button());
+  auto* media = views::AsViewClass<MediaToolbarButtonView>(
+      toolbar_view_->media_button()->GetBubbleAnchor().GetIfView());
+  ASSERT_TRUE(media);
+  verify(media);
+  auto* app_menu = toolbar_view_->app_menu_button();
+  ASSERT_TRUE(app_menu);
+  const auto& menu_image =
+      app_menu->GetImageModel(views::Button::STATE_NORMAL);
+  ASSERT_TRUE(menu_image && menu_image->IsVectorIcon());
+  EXPECT_EQ(16, menu_image->GetVectorIcon().icon_size());
   auto* sidebar = toolbar_view_->side_panel_button();
   ASSERT_TRUE(sidebar);
   verify(sidebar);
@@ -559,10 +581,29 @@ IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest, ExtensionsGlyphKeepsButtonSize) {
   ASSERT_TRUE(image && image->IsVectorIcon());
   EXPECT_EQ(16, image->GetVectorIcon().icon_size());
   EXPECT_EQ(gfx::Size(28, 28), button->GetPreferredSize());
-  const int original_minimum =
-      GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize);
-  EXPECT_EQ(gfx::Size(original_minimum, original_minimum),
+  EXPECT_EQ(gfx::Size(kDefaultIconSizeChromeRefresh,
+                      kDefaultIconSizeChromeRefresh),
             button->GetMinimumSize());
+}
+
+IN_PROC_BROWSER_TEST_F(BraveToolbarViewTest,
+                       OmniboxClearGlyphKeepsButtonSize) {
+  ui::TouchUiController::TouchUiScoperForTesting desktop(false);
+  const auto tooltip = l10n_util::GetStringUTF16(IDS_OMNIBOX_CLEAR_ALL);
+  for (views::View* child : toolbar_view_->location_bar_view()->children()) {
+    auto* button = views::AsViewClass<views::ImageButton>(child);
+    if (!button || button->GetTooltipText() != tooltip) {
+      continue;
+    }
+    EXPECT_EQ(gfx::Size(16, 16),
+              button->GetImage(views::Button::STATE_NORMAL).size());
+    const int original_icon_size = features::IsRoundedIconsEnabled() ? 24 : 16;
+    EXPECT_EQ(original_icon_size +
+                  GetLayoutInsets(LOCATION_BAR_ICON_INTERIOR_PADDING).width(),
+              button->GetPreferredSize().width());
+    return;
+  }
+  ADD_FAILURE() << "The omnibox clear button was not found";
 }
 
 // Narrow toolbars collapse the optional sidebar button before squeezing the

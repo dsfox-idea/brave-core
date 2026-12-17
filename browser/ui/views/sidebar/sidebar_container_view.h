@@ -9,6 +9,7 @@
 #include <memory>
 #include <optional>
 
+#include "base/callback_list.h"  // Growser
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/scoped_observation.h"
@@ -85,6 +86,8 @@ class SidebarContainerView : public sidebar::Sidebar,
   void MenuClosed() override;
 
   // views::View overrides:
+  void AddedToWidget() override;  // Growser
+  void RemovedFromWidget() override;  // Growser
   void ChildVisibilityChanged(views::View* child) override;
   void Layout(PassKey) override;
   gfx::Size CalculatePreferredSize(
@@ -108,6 +111,7 @@ class SidebarContainerView : public sidebar::Sidebar,
   enum class AnimationStyle { kAnimated, kImmediate };
 
   void AddChildViews();
+  void UpdateBackgroundColor();  // Growser
   bool ShouldUseAnimation();
 
   void ApplyShowOption();
@@ -139,6 +143,7 @@ class SidebarContainerView : public sidebar::Sidebar,
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   raw_ptr<SidebarControlView> sidebar_control_view_ = nullptr;
   raw_ptr<views::View> content_separator_ = nullptr;
+  base::CallbackListSubscription paint_as_active_subscription_;  // Growser
   bool sidebar_on_left_ = true;
   base::OneShotTimer sidebar_hide_timer_;
   sidebar::SidebarService::ShowSidebarOption show_sidebar_option_ =

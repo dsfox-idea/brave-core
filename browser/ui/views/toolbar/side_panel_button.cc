@@ -92,7 +92,6 @@ SidePanelButton::SidePanelButton(sidebar::SidebarController* sidebar_controller,
 SidePanelButton::~SidePanelButton() = default;
 
 void SidePanelButton::UpdateIcon() {
-  const int icon_padding = (ToolbarButton::GetIconSize() - GetIconSize()) / 2;
   int alignment_padding = 0;
   if (!ui::TouchUiController::Get()->touch_ui() &&
       sidebar_alignment_.GetValue() == base::i18n::IsRTL()) {
@@ -104,15 +103,8 @@ void SidePanelButton::UpdateIcon() {
                             2 -
                         ::GetLayoutInsets(TOOLBAR_INTERIOR_MARGIN).left());
   }
-  SetLayoutInsetDelta(
-      gfx::Insets::VH(icon_padding, icon_padding + alignment_padding));
+  SetLayoutInsetDelta(gfx::Insets::VH(0, alignment_padding));
   ToolbarButton::UpdateIcon();
-}
-
-int SidePanelButton::GetIconSize() const {
-  return ui::TouchUiController::Get()->touch_ui()
-             ? ToolbarButton::GetIconSize()
-             : GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize);
 }
 
 void SidePanelButton::OnShowSidebarOptionChanged(

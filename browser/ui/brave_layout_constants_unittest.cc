@@ -16,10 +16,10 @@ TEST(BraveLayoutConstantsTest, BraveValueTest) {
   ui::MockTouchUiController controller;
   EXPECT_FALSE(controller.touch_ui());
 
-  EXPECT_EQ(gfx::Insets(4), GetLayoutInsets(TOOLBAR_BUTTON));
+  EXPECT_EQ(gfx::Insets(6), GetLayoutInsets(TOOLBAR_BUTTON));
   EXPECT_EQ(gfx::Insets(6),
             GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
-  EXPECT_EQ(20, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
   EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kLocationBarLeadingIconSize));
   EXPECT_EQ(16,
             GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
@@ -43,14 +43,23 @@ TEST(BraveLayoutConstantsTest, ToolbarsSmallIconsTest) {
   ui::MockTouchUiController controller;
   EXPECT_FALSE(controller.touch_ui());
 
-  // Buttons keep their size: icon + insets still adds up to 28.
-  EXPECT_EQ(gfx::Insets(5), GetLayoutInsets(TOOLBAR_BUTTON));
+  // The desktop toolbar stays at 16 DIP with a 28 DIP target.
+  EXPECT_EQ(gfx::Insets(6), GetLayoutInsets(TOOLBAR_BUTTON));
   EXPECT_EQ(gfx::Insets(6),
             GetLayoutInsets(LOCATION_BAR_PAGE_ACTION_ICON_PADDING));
-  EXPECT_EQ(18, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
+  EXPECT_EQ(16, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
   EXPECT_EQ(16,
             GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize));
   EXPECT_EQ(28, GetLayoutConstant(LayoutConstant::kToolbarButtonHeight));
   EXPECT_EQ(18,
             GetLayoutConstant(LayoutConstant::kVerticalTabStripButtonIconSize));
+}
+
+TEST(BraveLayoutConstantsTest, TouchToolbarSize) {
+  ui::MockTouchUiController controller(
+      ui::TouchUiController::TouchUiState::kEnabled);
+  ASSERT_TRUE(controller.touch_ui());
+  EXPECT_EQ(24, GetLayoutConstant(LayoutConstant::kToolbarButtonIconSize));
+  EXPECT_EQ(gfx::Insets(12), GetLayoutInsets(TOOLBAR_BUTTON));
+  EXPECT_EQ(48, GetLayoutConstant(LayoutConstant::kToolbarButtonHeight));
 }

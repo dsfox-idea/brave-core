@@ -17,7 +17,6 @@
 #include "base/logging.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/time/time.h"
-#include "brave/browser/ui/color/brave_color_id.h"
 #include "brave/browser/ui/focus_mode/focus_mode_controller.h"
 #include "brave/browser/ui/focus_mode/focus_mode_utils.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
@@ -47,6 +46,7 @@
 #include "third_party/blink/public/common/input/web_mouse_event.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "ui/base/metadata/metadata_impl_macros.h"
+#include "ui/color/color_id.h"  // Growser
 #include "ui/compositor/layer.h"
 #include "ui/events/event_observer.h"
 #include "ui/events/types/event_type.h"
@@ -121,7 +121,6 @@ SidebarContainerView::SidebarContainerView(
 
   SetNotifyEnterExitOnChild(true);
   SetUseDefaultFillLayout(true);
-  SetBackground(views::CreateSolidBackground(kColorToolbar));
 
   if (auto* focus_mode_controller = FocusModeController::From(browser_)) {
     focus_mode_observation_.Observe(focus_mode_controller);
@@ -159,6 +158,28 @@ void SidebarContainerView::ChildVisibilityChanged(views::View* child) {
       sidebar_control_view_visibility_changed_callback_) {
     sidebar_control_view_visibility_changed_callback_.Run();
   }
+}
+
+// Growser: the sidebar follows the frame color as the window gains or loses focus.
+void SidebarContainerView::AddedToWidget() {
+  View::AddedToWidget();
+  paint_as_active_subscription_ =
+      GetWidget()->RegisterPaintAsActiveChangedCallback(base::BindRepeating(
+          &SidebarContainerView::UpdateBackgroundColor, base::Unretained(this)));
+  UpdateBackgroundColor();
+}
+
+void SidebarContainerView::RemovedFromWidget() {
+  paint_as_active_subscription_ = {};
+  View::RemovedFromWidget();
+}
+
+void SidebarContainerView::UpdateBackgroundColor() {
+  const ui::ColorId color_id = GetWidget()->ShouldPaintAsActive()
+                                  ? ui::kColorFrameActive
+                                  : ui::kColorFrameInactive;
+  SetBackground(views::CreateSolidBackground(color_id));
+  sidebar_control_view_->SetBackground(views::CreateSolidBackground(color_id));
 }
 
 void SidebarContainerView::ShowSidebarOnMouseOver(

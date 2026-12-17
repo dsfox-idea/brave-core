@@ -1204,8 +1204,8 @@ constexpr flags_ui::FeatureEntry::Choice kVerticalTabMigrationChoices[] = {
       {                                                                        \
           "toolbars-small-icons",                                              \
           "Small toolbar icons",                                               \
-          "Uses 18px icons in the toolbar, tab strip, vertical tabs, "         \
-          "sidebar, side panel header and bookmarks bar",                      \
+          "Uses 18px icons in the tab strip, vertical tabs, sidebar, "         \
+          "side panel header and bookmarks bar",                               \
           kOsDesktop,                                                          \
           FEATURE_VALUE_TYPE(features::kBraveToolbarsSmallIcons),              \
       },                                                                       \

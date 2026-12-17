@@ -32,7 +32,6 @@
 #include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/resource/resource_bundle.h"
 #include "ui/gfx/paint_vector_icon.h"
-#include "ui/views/background.h"
 #include "ui/views/controls/menu/menu_runner.h"
 #include "ui/views/controls/separator.h"
 #include "ui/views/layout/flex_layout.h"
@@ -81,7 +80,6 @@ SidebarControlView::SidebarControlView(Delegate* delegate,
       sidebar::SidebarController::From(browser_)->model());
   SetLayoutManager(std::make_unique<views::FlexLayout>())
       ->SetOrientation(views::LayoutOrientation::kVertical);
-  SetBackground(views::CreateSolidBackground(kColorToolbar));
 }
 
 void SidebarControlView::OnThemeChanged() {
