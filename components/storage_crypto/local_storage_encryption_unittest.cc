@@ -47,6 +47,14 @@ TEST(LocalStorageEncryptionTestRecovery, WaitsForUnlockAndDeliversOnce) {
   EXPECT_EQ(attempts, 3);
 }
 
+TEST(LocalStorageEncryptionTestRecovery, RequiresValidKeyForPageAccess) {
+  EXPECT_FALSE(growser::storage_crypto::HasLocalStorageKey());
+  growser::storage_crypto::InstallLocalStorageKey({});
+  EXPECT_FALSE(growser::storage_crypto::HasLocalStorageKey());
+  growser::storage_crypto::ScopedTestKey keys;
+  EXPECT_TRUE(growser::storage_crypto::HasLocalStorageKey());
+}
+
 TEST(LocalStorageEncryptionTestRecovery, PersistentFailureReleasesRequests) {
   base::test::TaskEnvironment tasks(
       base::test::TaskEnvironment::TimeSource::MOCK_TIME);

@@ -25,11 +25,12 @@ std::optional<std::string> Seal(std::string_view plaintext, std::string_view aad
 std::optional<std::string> Open(std::string_view ciphertext, std::string_view aad);
 
 // Only the Local Storage key crosses the browser-to-storage service pipe.
-// An empty result means retries were exhausted. Never open disk storage then.
+// An empty result means retries were exhausted. Only permit cleanup and usage queries.
 using KeyReadyCallback = base::OnceCallback<void(std::vector<uint8_t>)>;
 using KeyLoader = base::RepeatingCallback<std::vector<uint8_t>()>;
 void WaitForLocalStorageKey(KeyReadyCallback ready);
 void WaitForLocalStorageKeyForTesting(KeyReadyCallback ready, KeyLoader loader);
+bool HasLocalStorageKey();
 void InstallLocalStorageKey(const std::vector<uint8_t>& key);
 void WarmUp();
 
