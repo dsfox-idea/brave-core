@@ -1,0 +1,15 @@
+diff --git a/extensions/browser/api/web_request/web_request_api.cc b/extensions/browser/api/web_request/web_request_api.cc
+--- a/extensions/browser/api/web_request/web_request_api.cc
++++ b/extensions/browser/api/web_request/web_request_api.cc
+@@ -1339,6 +1339,11 @@
+         ExtraInfoSpec::InitFromValue(args()[2], &extra_info_spec));
+   }
+
++  // A valid but restricted listener is an API error, not malformed IPC.
++  if (ExtraInfoSpec::RequestsSensitiveData(extra_info_spec)) {
++    return RespondNow(Error("Growser blocks request bodies and headers."));
++  }
++
+   const auto& event_name_value = args()[3];
+   const auto& sub_event_name_value = args()[4];
+   const auto& web_view_instance_id_value = args()[5];

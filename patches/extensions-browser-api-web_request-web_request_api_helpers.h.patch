@@ -1,0 +1,15 @@
+diff --git a/extensions/browser/api/web_request/web_request_api_helpers.h b/extensions/browser/api/web_request/web_request_api_helpers.h
+--- a/extensions/browser/api/web_request/web_request_api_helpers.h
++++ b/extensions/browser/api/web_request/web_request_api_helpers.h
+@@ -197,5 +197,11 @@
+     SECURITY_INFO_RAW_DER = 1 << 7
+   };
+
++  // Growser: keep metadata and HTTP auth listeners, never expose payloads.
++  static constexpr bool RequestsSensitiveData(int flags) {
++    return (flags & (REQUEST_BODY | EXTRA_HEADERS | REQUEST_HEADERS |
++                     RESPONSE_HEADERS)) != 0;
++  }
++
+   static bool InitFromValue(const base::Value& value, int* extra_info_spec);
+ };

@@ -1,0 +1,32 @@
+diff --git a/front_end/models/extensions/ExtensionAPI.ts b/front_end/models/extensions/ExtensionAPI.ts
+--- a/front_end/models/extensions/ExtensionAPI.ts
++++ b/front_end/models/extensions/ExtensionAPI.ts
+@@ -421,7 +421,6 @@
+     languageServices: PublicAPI.Chrome.DevTools.LanguageExtensions;
+     recorder: PublicAPI.Chrome.DevTools.RecorderExtensions;
+     performance: PublicAPI.Chrome.DevTools.Performance;
+-    network: PublicAPI.Chrome.DevTools.Network;
+     panels: PublicAPI.Chrome.DevTools.Panels;
+     inspectedWindow: PublicAPI.Chrome.DevTools.InspectedWindow;
+   }
+@@ -595,11 +594,10 @@
+   function InspectorExtensionAPI(this: APIImpl.InspectorExtensionAPI): void {
+     this.inspectedWindow = new (Constructor(InspectedWindow))();
+     this.panels = new (Constructor(Panels))();
+-    this.network = new (Constructor(Network))();
+     this.languageServices = new (Constructor(LanguageServicesAPI))();
+     this.recorder = new (Constructor(RecorderServicesAPI))();
+     this.performance = new (Constructor(Performance))();
+-    defineDeprecatedProperty(this, 'webInspector', 'resources', 'network');
++    // Growser: omit network and its deprecated resources alias from all namespaces.
+   }
+
+   function Network(this: PrivateAPI.Network): void {
+@@ -1739,7 +1737,6 @@
+   Object.defineProperty(chrome.devtools.inspectedWindow, 'tabId', {get: getTabId});
+   // @ts-expect-error
+   chrome.devtools.inspectedWindow.__proto__ = coreAPI.inspectedWindow;
+-  chrome.devtools.network = coreAPI.network;
+   chrome.devtools.panels = coreAPI.panels;
+   chrome.devtools.panels.themeName = themeName;
+   chrome.devtools.languageServices = coreAPI.languageServices;

@@ -10,3 +10,13 @@ index 701c0fa356bbd31e30e0a349f9357240f67e3bc6..de4dbab4021bb2b9b3a81576ff0817af
  
    int extra_info_spec = 0;
    RawListeners listeners = GetMatchingListeners(
+@@ -2330,6 +2331,8 @@
+     int worker_thread_id,
+     int64_t service_worker_version_id,
+     bool is_lazy) {
+-  if (!IsWebRequestEvent(event_name)) {
++  // Enforce this for live and restored listeners at the browser boundary.
++  if (!IsWebRequestEvent(event_name) ||
++      ExtraInfoSpec::RequestsSensitiveData(extra_info_spec)) {
+     return false;
+   }

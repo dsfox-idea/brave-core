@@ -1,0 +1,30 @@
+diff --git a/extensions/browser/api/web_request/extension_web_request_event_router_unittest.cc b/extensions/browser/api/web_request/extension_web_request_event_router_unittest.cc
+--- a/extensions/browser/api/web_request/extension_web_request_event_router_unittest.cc
++++ b/extensions/browser/api/web_request/extension_web_request_event_router_unittest.cc
+@@ -582,6 +582,26 @@
+
+ }  // namespace
+
++TEST_F(WebRequestEventRouterContextDispatchTest, GrowserSensitiveOptions) {
++  for (bool lazy : {false, true}) {
++    for (int flag : {ExtraInfoSpec::REQUEST_BODY, ExtraInfoSpec::EXTRA_HEADERS,
++                     ExtraInfoSpec::REQUEST_HEADERS,
++                     ExtraInfoSpec::RESPONSE_HEADERS}) {
++      EXPECT_FALSE(AddListener("https://example.com/*", flag, lazy));
++      EXPECT_FALSE(AddListener("https://example.com/*",
++                               flag | ExtraInfoSpec::ASYNC_BLOCKING, lazy,
++                               "webRequest.onAuthRequired"));
++    }
++  }
++  EXPECT_EQ(0u, GetListenerCount());
++  EXPECT_TRUE(AddListener("https://example.com/*", ExtraInfoSpec::ASYNC_BLOCKING,
++                          false, "webRequest.onAuthRequired"));
++  EXPECT_TRUE(AddListener("https://example.com/*", 0, false,
++                          "webRequest.onHeadersReceived"));
++  EXPECT_TRUE(AddListener("https://example.com/*", 0, false,
++                          "webRequest.onBeforeRedirect"));
++}
++
+ // Multiple parent named listeners from the same context are distinguished by
+ // their (filter, extra_info_spec) pair; an exact duplicate is rejected.
+ TEST_F(WebRequestEventRouterContextDispatchTest, RegistrationIdentity) {

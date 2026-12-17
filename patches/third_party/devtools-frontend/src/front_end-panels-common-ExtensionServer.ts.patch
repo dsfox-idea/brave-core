@@ -1,0 +1,26 @@
+diff --git a/front_end/panels/common/ExtensionServer.ts b/front_end/panels/common/ExtensionServer.ts
+--- a/front_end/panels/common/ExtensionServer.ts
++++ b/front_end/panels/common/ExtensionServer.ts
+@@ -630,6 +630,10 @@
+     if (message.command !== Extensions.ExtensionAPI.PrivateAPI.Commands.Subscribe) {
+       return this.status.E_BADARG('command', `expected ${Extensions.ExtensionAPI.PrivateAPI.Commands.Subscribe}`);
+     }
++    if (message.type === Extensions.ExtensionAPI.PrivateAPI.Events.NetworkRequestFinished ||
++        message.type === Extensions.ExtensionAPI.PrivateAPI.Events.InspectedURLChanged) {
++      return this.status.E_FAILED('Permission denied');
++    }
+     const subscribers = this.subscribers.get(message.type);
+     if (subscribers) {
+       subscribers.add(port);
+@@ -1743,5 +1747,11 @@
+           (message: Extensions.ExtensionAPI.PrivateAPI.ExtensionServerRequestMessage, port: MessagePort) => unknown):
+       void {
+     console.assert(Boolean(command));
++    // Growser: do not accept network commands sent directly over the extension port.
++    if (command === Extensions.ExtensionAPI.PrivateAPI.Commands.GetHAR ||
++        command === Extensions.ExtensionAPI.PrivateAPI.Commands.GetRequestContent ||
++        command === Extensions.ExtensionAPI.PrivateAPI.Commands.AddRequestHeaders) {
++      return;
++    }
+     this.handlers.set(command, callback);
+   }
