@@ -221,7 +221,7 @@ std::optional<std::string> Open(std::string_view ciphertext,
 
 namespace {
 
-void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, bool first) {
+void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, int retries_left) {
   if (ready.IsCancelled()) {
     return;
   }
@@ -229,7 +229,7 @@ void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, bool first) {
       FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_BLOCKING},
       base::BindOnce(loader),
       base::BindOnce(
-          [](KeyReadyCallback ready, KeyLoader retry, bool first,
+          [](KeyReadyCallback ready, KeyLoader retry, int retries_left,
              std::vector<uint8_t> key) {
             if (ready.IsCancelled()) {
               return;
@@ -238,15 +238,20 @@ void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, bool first) {
               std::move(ready).Run(std::move(key));
               return;
             }
-            if (first) {
+            if (!retries_left) {
+              // Drop this pipe rather than leave synchronous reads queued.
+              std::move(ready).Run({});
+              return;
+            }
+            if (retries_left == 2) {
               LOG(ERROR) << "Waiting for the Local Storage encryption key";
             }
             base::SequencedTaskRunner::GetCurrentDefault()->PostDelayedTask(
                 FROM_HERE, base::BindOnce(&RequestLocalKey, std::move(ready),
-                                          std::move(retry), false),
+                                          std::move(retry), retries_left - 1),
                 base::Seconds(5));
           },
-          std::move(ready), loader, first));
+          std::move(ready), loader, retries_left));
 }
 
 }  // namespace
@@ -254,12 +259,12 @@ void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, bool first) {
 void WaitForLocalStorageKey(KeyReadyCallback ready) {
   RequestLocalKey(std::move(ready), base::BindRepeating([] {
                     return GetCipher(Domain::kLocal)->key;
-                  }), true);
+                  }), 2);
 }
 
 void WaitForLocalStorageKeyForTesting(KeyReadyCallback ready, KeyLoader loader) {
   CHECK_IS_TEST();
-  RequestLocalKey(std::move(ready), std::move(loader), true);
+  RequestLocalKey(std::move(ready), std::move(loader), 2);
 }
 
 void InstallLocalStorageKey(const std::vector<uint8_t>& key) {

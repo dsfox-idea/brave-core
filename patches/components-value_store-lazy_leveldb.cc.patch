@@ -108,8 +108,8 @@ diff --git a/components/value_store/lazy_leveldb.cc b/components/value_store/laz
 +      }
 +      continue;
 +    }
-+    if (!base::JSONReader::Read(value, base::JSON_PARSE_CHROMIUM_EXTENSIONS) ||
-+        !EncodeSetting(key, &value)) {
++    // Seal raw bytes. Leave malformed JSON to the normal per-key repair path.
++    if (!EncodeSetting(key, &value)) {
 +      return {ValueStore::OTHER_ERROR, "Cannot migrate extension setting"};
 +    }
 +    batch.Put(key, value);
