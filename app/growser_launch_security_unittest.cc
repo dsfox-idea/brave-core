@@ -10,6 +10,16 @@
 
 namespace growser::launch_security {
 
+TEST(GrowserLaunchSecurity, RejectsHeadlessProfileAccess) {
+  for (const char* arg : {"--headless", "--headless=new", "-dump-dom",
+                          "--print-to-pdf=file", "--print-to-pdf-no-header",
+                          "--screenshot=file"}) {
+    const base::CommandLine command({"Growser", arg});
+    EXPECT_TRUE(RejectInitialLaunch(command, false)) << arg;
+    EXPECT_TRUE(Reject(command)) << arg;
+  }
+}
+
 TEST(GrowserLaunchSecurity, RejectsUnsafeBrowserArguments) {
   for (const char* arg :
        {"--no-sandbox",

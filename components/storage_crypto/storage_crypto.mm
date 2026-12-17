@@ -239,7 +239,7 @@ void RequestLocalKey(KeyReadyCallback ready, KeyLoader loader, int retries_left)
               return;
             }
             if (!retries_left) {
-              // Drop this pipe rather than leave synchronous reads queued.
+              // Allow metadata operations without granting access to values.
               std::move(ready).Run({});
               return;
             }
@@ -265,6 +265,12 @@ void WaitForLocalStorageKey(KeyReadyCallback ready) {
 void WaitForLocalStorageKeyForTesting(KeyReadyCallback ready, KeyLoader loader) {
   CHECK_IS_TEST();
   RequestLocalKey(std::move(ready), std::move(loader), 2);
+}
+
+bool HasLocalStorageKey() {
+  Slot& slot = GetSlot(Domain::kLocal);
+  base::AutoLock lock(slot.lock);
+  return slot.cipher && slot.cipher->context;
 }
 
 void InstallLocalStorageKey(const std::vector<uint8_t>& key) {

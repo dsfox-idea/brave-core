@@ -95,6 +95,11 @@ inline bool UnsafeSwitch(std::string_view name, std::string_view value) {
     return false;
   }
   static constexpr std::string_view blocked[] = {
+      "headless",
+      "dump-dom",
+      "print-to-pdf",
+      "print-to-pdf-no-header",
+      "screenshot",
       "no-sandbox",
       "no-zygote-sandbox",
       "allow-sandbox-debugging",
