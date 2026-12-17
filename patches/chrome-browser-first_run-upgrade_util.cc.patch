@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/first_run/upgrade_util.cc b/chrome/browser/first_run/upgrade_util.cc
+--- a/chrome/browser/first_run/upgrade_util.cc
++++ b/chrome/browser/first_run/upgrade_util.cc
+@@ -49,6 +49,11 @@
+
+   // Remove switches that shouldn't persist across any restart.
+   about_flags::RemoveFlagsSwitches(&switches);
++#if BUILDFLAG(IS_MAC)
++  // BraveMainDelegate adds this key after launch validation. Let the next
++  // process supply its own built-in key rather than forwarding an override.
++  switches.erase("origin-trial-public-key");
++#endif
+
+   switch (restart_mode) {
+     case browser_shutdown::RestartMode::kNoRestart:
