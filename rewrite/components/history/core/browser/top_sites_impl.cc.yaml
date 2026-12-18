@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser site collapse.
+    regex:
+      pattern: '#include "components/history/core/browser/top_sites_impl.h"'
+      replace: |-
+        #include "components/history/core/browser/top_sites_impl.h"
+
+        #include "brave/components/history/core/browser/growser_top_sites_collapse.h"  // Growser-462
+
+  - description: |
+      Most Visited lists sites, not pages (growser#462): six articles of one
+      news site were six tiles. The pages of a site collapse into one entry at
+      its root before the list is cut to kTopSitesNumber.
+    regex:
+      pattern: '  if (most_visited_sites.size() > kTopSitesNumber) {'
+      replace: |2-
+          // Growser-462: one entry per site, not per page.
+          CollapseBySite(most_visited_sites,
+                         [this](const GURL& url) { return IsBlocked(url); });
+          if (most_visited_sites.size() > kTopSitesNumber) {
+
+  - description: |
+      Ask history for more pages than the list holds, so that a list whose
+      pages collapse into fewer sites still fills up (growser#462).
+    regex:
+      pattern: '  return kTopSitesNumber + NumBlockedSites();'
+      replace: |2-
+          // Growser-462: the pages of one site collapse into one entry.
+          return kTopSitesNumber * 5 + NumBlockedSites();

@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//tools/json_to_struct/json_to_struct.gni")
+
+json_to_struct("service_hosts") {
+  visibility = [ ":*" ]
+  source = "service_hosts.json"
+  schema_file = "service_hosts_schema.json"
+  namespace = "growser_top_sites"
+}
+
+static_library("growser_top_sites") {
+  sources = [
+    "site_key.cc",
+    "site_key.h",
+  ]
+  deps = [
+    ":service_hosts",
+    "//base",
+    "//net",
+    "//url",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+  sources = [ "site_key_unittest.cc" ]
+  deps = [
+    ":growser_top_sites",
+    "//testing/gtest",
+    "//url",
+  ]
+}
