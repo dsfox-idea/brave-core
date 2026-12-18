@@ -43,7 +43,7 @@ static_assert(kMagic.size() + kNonce + kTag == kOverhead);
 
 std::atomic_bool g_test_keys_installed = false;
 
-enum class Domain { kLocal, kIndexedDB, kExtensions };
+enum class Domain { kLocal, kIndexedDB, kExtensions, kHistory };
 
 std::vector<uint8_t> LoadKey(Domain domain) {
   // Child processes receive only the key for their own storage service.
@@ -70,6 +70,9 @@ std::vector<uint8_t> LoadKey(Domain domain) {
       break;
     case Domain::kIndexedDB:
       account = @"IndexedDB";
+      break;
+    case Domain::kHistory:
+      account = @"History";
       break;
     case Domain::kExtensions:
       account = @"Extension Storage";
@@ -135,7 +138,7 @@ struct Slot {
 };
 
 Slot& GetSlot(Domain domain) {
-  static base::NoDestructor<std::array<Slot, 3>> slots;
+  static base::NoDestructor<std::array<Slot, 4>> slots;
   return (*slots)[static_cast<size_t>(domain)];
 }
 
@@ -153,6 +156,9 @@ std::shared_ptr<Cipher> GetCipher(Domain domain) {
 }
 
 Domain DomainFor(std::string_view aad) {
+  if (aad.starts_with("history:v1:")) {
+    return Domain::kHistory;
+  }
   if (aad.starts_with("local-storage")) {
     return Domain::kLocal;
   }
@@ -291,13 +297,15 @@ void WarmUp() {
         GetCipher(Domain::kLocal);
         GetCipher(Domain::kIndexedDB);
         GetCipher(Domain::kExtensions);
+        GetCipher(Domain::kHistory);
       }));
 }
 
 ScopedTestKey::ScopedTestKey() {
   CHECK_IS_TEST();
   CHECK(!g_test_keys_installed.exchange(true));
-  for (auto domain : {Domain::kLocal, Domain::kIndexedDB, Domain::kExtensions}) {
+  for (auto domain : {Domain::kLocal, Domain::kIndexedDB, Domain::kExtensions,
+                      Domain::kHistory}) {
     Slot& slot = GetSlot(domain);
     base::AutoLock lock(slot.lock);
     std::vector<uint8_t> key(kKeySize);
@@ -308,7 +316,8 @@ ScopedTestKey::ScopedTestKey() {
 
 ScopedTestKey::~ScopedTestKey() {
   g_test_keys_installed.store(false);
-  for (auto domain : {Domain::kLocal, Domain::kIndexedDB, Domain::kExtensions}) {
+  for (auto domain : {Domain::kLocal, Domain::kIndexedDB, Domain::kExtensions,
+                      Domain::kHistory}) {
     Slot& slot = GetSlot(domain);
     base::AutoLock lock(slot.lock);
     slot.cipher.reset();
