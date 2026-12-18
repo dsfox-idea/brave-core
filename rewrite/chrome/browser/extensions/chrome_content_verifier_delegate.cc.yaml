@@ -12,3 +12,13 @@ substitutions:
     regex:
       pattern: '#if BUILDFLAG(GOOGLE_CHROME_BRANDING)'
       replace: '#if defined(OFFICIAL_BUILD)'
+  - description: Enforce strict verification on macOS after trial and switch selection.
+    regex:
+      pattern: '  return std::max(experiment_value, cmdline_value);'
+      replace: |-
+        #if BUILDFLAG(IS_MAC)
+          // Growser ships signed non-official builds. Trials and switches must never
+          // lower the verification level for installed Web Store extensions.
+          experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
+        #endif
+          return std::max(experiment_value, cmdline_value);

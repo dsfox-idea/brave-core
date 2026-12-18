@@ -1,5 +1,4 @@
 diff --git a/chrome/browser/extensions/chrome_content_verifier_delegate.cc b/chrome/browser/extensions/chrome_content_verifier_delegate.cc
-index 9bcc6129b14e02b13428b553a0731f98dba93b3f..5fa21840ad32bf1b4bd0bba319e61fbe2d68663a 100644
 --- a/chrome/browser/extensions/chrome_content_verifier_delegate.cc
 +++ b/chrome/browser/extensions/chrome_content_verifier_delegate.cc
 @@ -103,7 +103,7 @@ ChromeContentVerifierDelegate::GetDefaultMode() {
@@ -11,3 +10,14 @@ index 9bcc6129b14e02b13428b553a0731f98dba93b3f..5fa21840ad32bf1b4bd0bba319e61fbe
    experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
  #else
    experiment_value = VerifyInfo::Mode::NONE;
+@@ -152,5 +152,10 @@
+   // We don't want to allow the command-line flags to eg disable enforcement
+   // if the experiment group says it should be on, or malware may just modify
+   // the command line flags. So return the more restrictive of the 2 values.
++#if BUILDFLAG(IS_MAC)
++  // Growser ships signed non-official builds. Trials and switches must never
++  // lower the verification level for installed Web Store extensions.
++  experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
++#endif
+   return std::max(experiment_value, cmdline_value);
+ }

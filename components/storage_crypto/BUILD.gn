@@ -21,3 +21,30 @@ source_set("storage_crypto") {
     "Security.framework",
   ]
 }
+
+source_set("history_vfs") {
+  sources = [
+    "history_vfs.cc",
+    "history_vfs.h",
+  ]
+  deps = [
+    ":storage_crypto",
+    "//base",
+    "//components/sqlite_encrypted_vfs",
+    "//third_party/sqlite",
+  ]
+}
+
+source_set("history_vfs_tests") {
+  testonly = true
+  sources = [ "history_vfs_unittest.cc" ]
+  deps = [
+    ":history_vfs",
+    ":storage_crypto",
+    "//base",
+    "//components/history/core/browser",
+    "//sql",
+    "//testing/gtest",
+    "//third_party/sqlite",
+  ]
+}

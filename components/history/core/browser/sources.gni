@@ -11,3 +11,8 @@ brave_components_history_core_browser_sources = [
 ]
 
 brave_components_history_core_browser_deps = []
+
+if (is_mac) {
+  brave_components_history_core_browser_deps +=
+      [ "//brave/components/storage_crypto:history_vfs" ]
+}
