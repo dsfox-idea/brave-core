@@ -164,6 +164,7 @@ source_set("unit_tests") {
 
     deps += [
       "//brave/browser/extensions/install_auth",
+      "//brave/components/storage_crypto:history_vfs_tests",
       "//components/os_crypt/common:keychain_password_mac",
       "//crypto",
       "//extensions:test_support",
