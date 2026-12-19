@@ -48,11 +48,6 @@
     // Growser-360: ours, a test of crash consent against an OS policy, not an
     // override.
     'components/crash/core/app/crashpad_policy_unittest.cc',
-    // Growser-128: ours, not an override - there is no upstream file of this
-    // name to shadow. It declares the helpers that rename the macOS keychain
-    // item to Growser and carry the pre-rebrand value across; its caller is
-    // an .mm, which is why nothing in the .cc/.h sweep points at it either.
-    'components/os_crypt/common/growser_keychain_migration.h',
     // Growser-461: ours - the Safe Storage key in the Data Protection
     // Keychain, implemented in the keychain_password_mac.mm override.
     'components/os_crypt/common/growser_safe_storage.h',

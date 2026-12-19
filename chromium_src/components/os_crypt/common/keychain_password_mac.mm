@@ -13,7 +13,6 @@
 
 #include "base/apple/bridging.h"
 #include "base/apple/foundation_util.h"
-#include "base/apple/osstatus_logging.h"
 #include "base/apple/scoped_cftyperef.h"
 #include "base/base64.h"
 #include "base/command_line.h"
@@ -23,7 +22,6 @@
 #include "base/strings/sys_string_conversions.h"
 #include "base/types/expected.h"
 #include "build/build_config.h"
-#include "components/os_crypt/common/growser_keychain_migration.h"
 #include "components/os_crypt/common/growser_safe_storage.h"
 
 namespace {
@@ -37,10 +35,9 @@ namespace growser::os_crypt {
 
 namespace {
 
-// Raw Sec query helpers. KeychainV2 (used by the included base file) does not
-// expose "add this exact value", which is what migrating the pre-rebrand key
-// needs, so these go straight to the SecItem API.
-
+// KeychainV2 (used by the included base file) does not expose "add this exact
+// value", which is what moving a key needs, so SecItemKeychain below goes
+// straight to the SecItem API.
 CFMutableDictionaryRef BaseItemQuery(const std::string& service,
                                      const std::string& account) {
   CFMutableDictionaryRef query = CFDictionaryCreateMutable(
@@ -57,94 +54,6 @@ CFMutableDictionaryRef BaseItemQuery(const std::string& service,
 }
 
 }  // namespace
-
-bool HasKeychainItem(const std::string& service, const std::string& account) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query(
-      BaseItemQuery(service, account));
-  CFDictionaryAddValue(query.get(), kSecMatchLimit, kSecMatchLimitOne);
-  base::apple::ScopedCFTypeRef<CFTypeRef> result;
-  OSStatus status = SecItemCopyMatching(query.get(), result.InitializeInto());
-  return status == errSecSuccess;
-}
-
-std::optional<std::string> FindKeychainItemValue(
-    const std::string& service, const std::string& account) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> query(
-      BaseItemQuery(service, account));
-  CFDictionaryAddValue(query.get(), kSecReturnData, kCFBooleanTrue);
-  CFDictionaryAddValue(query.get(), kSecMatchLimit, kSecMatchLimitOne);
-  // SecItemCopyMatching hands the value back as a CFTypeRef. CFCast is a
-  // NON-retaining cast (base/apple/foundation_util.h): `result` stays the
-  // owner, and wrapping the cast pointer in a ScopedCFTypeRef would
-  // double-release it - the crash the first built binary took at startup.
-  base::apple::ScopedCFTypeRef<CFTypeRef> result;
-  OSStatus status = SecItemCopyMatching(query.get(), result.InitializeInto());
-  if (status != errSecSuccess) {
-    return std::nullopt;
-  }
-  CFDataRef data = base::apple::CFCast<CFDataRef>(result.get());
-  if (!data) {
-    return std::nullopt;
-  }
-  return std::string(
-      reinterpret_cast<const char*>(CFDataGetBytePtr(data)),
-      CFDataGetLength(data));
-}
-
-bool AddKeychainItemWithValue(const std::string& service,
-                              const std::string& account,
-                              const std::string& value) {
-  base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> item(
-      BaseItemQuery(service, account));
-  base::apple::ScopedCFTypeRef<CFDataRef> value_ref(CFDataCreate(
-      kCFAllocatorDefault,
-      reinterpret_cast<const UInt8*>(value.data()), value.size()));
-  CFDictionaryAddValue(item.get(), kSecValueData, value_ref.get());
-  OSStatus status = SecItemAdd(item.get(), nullptr);
-  if (status != errSecSuccess) {
-    OSSTATUS_LOG(ERROR, status) << "growser keychain migration add failed";
-  }
-  return status == errSecSuccess;
-}
-
-namespace {
-// growser#461, defined below.
-bool ProtectedKeyMayExist();
-}  // namespace
-
-bool MigrateKeychainItemForTest(const std::string& legacy_service,
-                                const std::string& legacy_account,
-                                const std::string& service,
-                                const std::string& account) {
-  if (HasKeychainItem(service, account)) {
-    return false;
-  }
-  auto legacy = FindKeychainItemValue(legacy_service, legacy_account);
-  if (!legacy) {
-    return false;
-  }
-  return AddKeychainItemWithValue(service, account, *legacy);
-}
-
-void MigrateLegacyBraveKeychainItem() {
-  // C++11 magic statics: exactly once per process, lazily, thread-safe.
-  static const bool migrated = [] {
-    // The pre-rebrand item names. The migration read of the legacy item is
-    // the ONE macOS access prompt a user may see (the item was created under
-    // a Brave code signature); after it no Brave identity remains anywhere
-    // in the keychain. Every failure simply leaves the base behavior in
-    // place: it mints a fresh random key under the Growser name.
-    // growser#461: once the key is in the protected keychain there is no
-    // legacy Growser item to fill, and refilling it would bring back the
-    // exposure that move closed.
-    if (!ProtectedKeyMayExist()) {
-      MigrateKeychainItemForTest("Brave Safe Storage", "Brave",
-                                 "Growser Safe Storage", "Growser");
-    }
-    return true;
-  }();
-  (void)migrated;
-}
 
 // growser#461 -----------------------------------------------------------------
 
@@ -220,17 +129,6 @@ class SecItemKeychain : public SafeStorageKeychain {
 const std::string& AccessGroup() {
   static const base::NoDestructor<std::string> group(SafeStorageAccessGroup());
   return *group;
-}
-
-// True unless the protected keychain says for certain it has no key: an
-// unreadable item may still be there.
-bool ProtectedKeyMayExist() {
-  if (AccessGroup().empty()) {
-    return false;
-  }
-  SecItemKeychain keychain(kGrowserService, kGrowserAccount, AccessGroup());
-  base::expected<std::string, OSStatus> key = keychain.Find();
-  return key.has_value() || key.error() != errSecItemNotFound;
 }
 
 }  // namespace
@@ -389,12 +287,8 @@ KeychainPassword::KeychainNameType& GetBraveServiceName() {
     static KeychainNameContainerType kOperaServiceName("Opera Safe Storage");
     return *kOperaServiceName;
   } else {
-    // growser: our own keychain item, created by our code signature, so the
-    // first access never has to ask the user to let a Brave-signed item go.
-    // The pre-rebrand item migrates into this name once (see
-    // MigrateLegacyBraveKeychainItem), keeping every value encrypted with
-    // the old key readable.
-    growser::os_crypt::MigrateLegacyBraveKeychainItem();
+    // Growser's own item, created by our code signature. Brave's is never
+    // read (growser#475): macOS would ask for the login password.
     static KeychainNameContainerType kGrowserDefaultServiceName(
         "Growser Safe Storage");
     return *kGrowserDefaultServiceName;
