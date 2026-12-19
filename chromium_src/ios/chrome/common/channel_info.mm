@@ -61,7 +61,7 @@ version_info::Channel GetChannel() {
     NSBundle* bundle = base::apple::OuterBundle();
 
     NSString* channel = [bundle objectForInfoDictionaryKey:@"KSChannelID"];
-    if (!channel) {
+    if (channel.length == 0) {  // Growser-474: empty in a release Info.plist
       // KSChannelID is unset for the stable channel.
       g_channel = version_info::Channel::STABLE;
     } else if ([channel isEqualToString:@"beta"]) {
