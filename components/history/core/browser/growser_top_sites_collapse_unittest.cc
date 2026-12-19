@@ -5,6 +5,7 @@
 
 #include "brave/components/history/core/browser/growser_top_sites_collapse.h"
 
+#include <algorithm>
 #include <set>
 #include <string>
 
@@ -231,6 +232,39 @@ TEST_F(GrowserTopSitesTest, RemovingASiteRemovesItsLaterPagesToo) {
 
   EXPECT_EQ(12u, urls.size());
   EXPECT_EQ(0u, Sites(urls).count("lenta.ru"));
+}
+
+TEST_F(GrowserTopSitesTest, ARemovedSiteDoesNotComeBackAtAnotherRoot) {
+  Visit(GURL("https://lenta.ru/news/1"), 2);
+  ASSERT_EQ(1u, Sites(QueryTopSites()).count("lenta.ru"));
+  top_sites_->AddBlockedUrl(GURL("https://lenta.ru/"));
+
+  for (const char* page :
+       {"https://www.lenta.ru/news/2", "http://lenta.ru/news/3",
+        "https://m.lenta.ru/"}) {
+    Visit(GURL(page), 9);
+    const MostVisitedURLList urls = QueryTopSites();
+    EXPECT_EQ(0u, Sites(urls).count("lenta.ru")) << page << "\n"
+                                                << Describe(urls);
+  }
+
+  // Undo names the root the tile had; the site returns at its best page.
+  top_sites_->RemoveBlockedUrl(GURL("https://lenta.ru/"));
+  EXPECT_EQ(1u, Sites(QueryTopSites()).count("lenta.ru"));
+}
+
+TEST_F(GrowserTopSitesTest, APageRemovedBeforeSitesWereListedStaysRemoved) {
+  Visit(GURL("https://example.com/a"), 2);
+  Visit(GURL("https://example.com/b"), 1);
+
+  top_sites_->AddBlockedUrl(GURL("https://example.com/a"));
+  const MostVisitedURLList urls = QueryTopSites();
+
+  ASSERT_EQ(1u, Sites(urls).count("example.com")) << Describe(urls);
+  const auto site = std::ranges::find(urls, GURL("https://example.com/"),
+                                      &MostVisitedURL::url);
+  ASSERT_NE(site, urls.end());
+  EXPECT_EQ(1, site->visit_count);
 }
 
 }  // namespace history

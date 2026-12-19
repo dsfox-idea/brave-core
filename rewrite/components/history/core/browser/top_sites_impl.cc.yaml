@@ -25,6 +25,32 @@ substitutions:
           if (most_visited_sites.size() > kTopSitesNumber) {
 
   - description: |
+      Remember a removed site by one address for all of its roots, so that it
+      does not come back at www. or http: (growser#462).
+    regex:
+      pattern: '    update->Set(GetURLHash(url), base::Value());'
+      replace: |2-
+            update->Set(GetURLHash(BlockedSiteUrl(url)),  // Growser-462
+                        base::Value());
+
+  - description: Forget the removed site by the same address (growser#462).
+    regex:
+      pattern: '    update->Remove(GetURLHash(url));'
+      replace: |2-
+            update->Remove(GetURLHash(BlockedSiteUrl(url)));  // Growser-462
+
+  - description: |
+      A site is blocked by that address; the address of the page itself still
+      counts, for pages removed before the list held sites (growser#462).
+    regex:
+      pattern: '  return pref_service_->GetDict(kBlockedUrlsPrefsKey).contains(GetURLHash(url));'
+      replace: |2-
+          // Growser-462
+          const auto& blocked = pref_service_->GetDict(kBlockedUrlsPrefsKey);
+          return blocked.contains(GetURLHash(url)) ||
+                 blocked.contains(GetURLHash(BlockedSiteUrl(url)));
+
+  - description: |
       Ask history for more pages than the list holds, so that a list whose
       pages collapse into fewer sites still fills up (growser#462).
     regex:

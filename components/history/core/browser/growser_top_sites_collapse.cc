@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "brave/components/growser_top_sites/site_key.h"
@@ -68,6 +69,14 @@ void CollapseBySite(MostVisitedURLList& urls,
   std::ranges::stable_sort(sites, std::ranges::greater(),
                            &MostVisitedURL::score);
   urls = std::move(sites);
+}
+
+GURL BlockedSiteUrl(const GURL& url) {
+  const std::string key = growser_top_sites::SiteKey(url);
+  if (key.empty() || url != url.GetWithEmptyPath()) {
+    return url;
+  }
+  return GURL(base::StrCat({"https://", key, "/"}));
 }
 
 }  // namespace history
