@@ -776,6 +776,34 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   }
 }
 
+GURL SetSidebarPinHomeToCurrentURL(tabs::TabInterface* tab) {
+  auto* owner = tab->GetBrowserWindowInterface();
+  if (!owner || owner->GetTabStripModel()->closing_all() || !tab->IsPinned()) {
+    return GURL();
+  }
+  auto* contents = tab->GetContents();
+  auto* data = SidebarPinnedTabData::FromWebContents(contents);
+  GURL current = contents->GetLastCommittedURL();
+  if (!data || !current.is_valid() ||
+      (!current.SchemeIsHTTPOrHTTPS() && !current.IsAboutBlank())) {
+    return GURL();
+  }
+  if (current.has_username() || current.has_password()) {
+    GURL::Replacements credentials;
+    credentials.ClearUsername();
+    credentials.ClearPassword();
+    current = current.ReplaceComponents(credentials);
+  }
+  if (data->url != current) {
+    data->url = current;
+    SavePinSessionData(owner, contents);
+    SchedulePinnedTabPreferencesSave(owner);
+    owner->GetTabStripModel()->UpdateWebContentsState(contents,
+                                                     TabChangeType::kAll);
+  }
+  return current;
+}
+
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents) {
   if (brave_tabs::ResolveSharedPinnedTab(contents) != contents ||

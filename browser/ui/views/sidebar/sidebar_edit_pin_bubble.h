@@ -39,6 +39,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
  public:
   using SaveCallback = base::RepeatingCallback<
       void(const std::u16string&, const GURL&, const std::string&)>;
+  using SaveCurrentURLCallback = base::RepeatingCallback<GURL()>;
 
   // Growser-gh15
   struct ContainerControl {
@@ -53,6 +54,8 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   static constexpr int kIconButtonId = 4;
   static constexpr int kResetIconButtonId = 5;
   static constexpr int kContainerSelectorId = 6;  // Growser-gh15
+  static constexpr int kSetCurrentURLLinkId = 7;
+  static constexpr int kCurrentURLStatusId = 8;
 
   static views::Widget* Show(views::View* anchor,
                              std::u16string label,
@@ -61,6 +64,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                              const gfx::ImageSkia& current_icon,
                              std::string custom_icon,
                              SaveCallback save,
+                             SaveCurrentURLCallback save_current_url,
                              base::OnceClosure remove,
                              std::optional<ContainerControl> container_control);
 
@@ -80,6 +84,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
                        const gfx::ImageSkia& current_icon,
                        std::string custom_icon,
                        SaveCallback save,
+                       SaveCurrentURLCallback save_current_url,
                        base::OnceClosure remove,
                        std::optional<ContainerControl> container_control);
 
@@ -90,6 +95,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
 
   GURL ReadHomeURL() const;
   void Save();
+  void SetToCurrentURL(const SaveCurrentURLCallback& save_current_url);
   void Remove();
   void ChooseIcon();
   void ResetIcon();
@@ -108,6 +114,7 @@ class SidebarEditPinBubble : public views::BubbleDialogDelegate,
   std::unique_ptr<CloseOnDeactivatePin> chooser_pin_;
   raw_ptr<views::Textfield> label_ = nullptr;
   raw_ptr<views::Textfield> url_ = nullptr;
+  raw_ptr<views::Label> current_url_status_ = nullptr;
   raw_ptr<views::ImageButton> icon_ = nullptr;
   raw_ptr<views::MdTextButton> reset_icon_ = nullptr;
   raw_ptr<views::Label> error_ = nullptr;
