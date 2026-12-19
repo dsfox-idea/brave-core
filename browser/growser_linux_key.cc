@@ -11,15 +11,25 @@
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/json/json_reader.h"
+#include "base/path_service.h"
 #include "base/values.h"
 #include "brave/common/pref_names.h"
 #include "chrome/common/chrome_constants.h"
+#include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "components/prefs/pref_service.h"
 
 namespace growser {
 
 namespace {
+
+// Local State may have been deleted beside a profile that is still there.
+bool HasProfile() {
+  base::FilePath dir;
+  return base::PathService::Get(chrome::DIR_USER_DATA, &dir) &&
+         base::PathExists(dir.AppendASCII(chrome::kInitialProfile)
+                              .Append(chrome::kPreferencesFilename));
+}
 
 // The key is one for all user data directories, so a new directory beside an
 // older default one belongs to someone who already uses Growser.
@@ -43,7 +53,7 @@ bool HasOlderDefaultDirectory() {
 bool MayUseOldLinuxKey(PrefService& local_state) {
   if (local_state.GetInitializationStatus() ==
           PrefService::INITIALIZATION_STATUS_CREATED_NEW_PREF_STORE &&
-      !HasOlderDefaultDirectory()) {
+      !HasProfile() && !HasOlderDefaultDirectory()) {
     local_state.SetBoolean(kGrowserLinuxOwnKeyOnly, true);
   }
   return !local_state.GetBoolean(kGrowserLinuxOwnKeyOnly);

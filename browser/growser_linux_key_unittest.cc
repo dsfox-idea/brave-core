@@ -14,13 +14,16 @@
 #include "base/environment.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
+#include "base/path_service.h"
 #include "base/scoped_environment_variable_override.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/test/bind.h"
+#include "base/test/scoped_path_override.h"
 #include "base/test/task_environment.h"
 #include "brave/common/pref_names.h"
 #include "chrome/common/chrome_constants.h"
+#include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
@@ -134,7 +137,8 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
 
   std::vector<StoredKey> stored_;
   std::vector<std::string> places_asked_;
-  bool refuse_writes_ = false;
+  enum class Writes { kWork, kRefused, kUnanswered };
+  Writes writes_ = Writes::kWork;
 
  private:
   template <typename... Args>
@@ -185,7 +189,7 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
       }
       Answer(reply, secrets);
     } else if (method == Provider::kMethodCreateItem) {
-      if (refuse_writes_) {
+      if (writes_ != Writes::kWork) {
         RespondWithError(reply);
         return;
       }
@@ -220,12 +224,14 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
     }
   }
 
-  static void RespondWithError(Reply* reply) {
+  void RespondWithError(Reply* reply) {
     dbus::MethodCall call(Provider::kSecretCollectionInterface,
                           Provider::kMethodCreateItem);
     call.SetSerial(1);
-    auto error = dbus::ErrorResponse::FromMethodCall(&call, DBUS_ERROR_FAILED,
-                                                     "Refused.");
+    auto error = dbus::ErrorResponse::FromMethodCall(
+        &call,
+        writes_ == Writes::kRefused ? DBUS_ERROR_FAILED : DBUS_ERROR_NO_REPLY,
+        "");
     std::move(*reply).Run(nullptr, error.get());
   }
 
@@ -248,16 +254,20 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
     } else if (method == Provider::kKWalletMethodHasFolder) {
       Answer(reply, std::ranges::contains(stored_, text(1), &StoredKey::place));
     } else if (method == Provider::kKWalletMethodCreateFolder) {
-      Answer(reply, true);
+      Answer(reply, writes_ != Writes::kRefused);
     } else if (method == Provider::kKWalletMethodHasEntry) {
       Answer(reply, find() != stored_.end());
     } else if (method == Provider::kKWalletMethodReadPassword) {
       Answer(reply, find()->secret);
     } else if (method == Provider::kKWalletMethodWritePassword) {
-      if (!refuse_writes_) {
+      if (writes_ == Writes::kUnanswered) {
+        RespondWithError(reply);
+        return;
+      }
+      if (writes_ == Writes::kWork) {
         stored_.push_back({text(1), text(2), text(3)});
       }
-      Answer(reply, refuse_writes_ ? -1 : 0);
+      Answer(reply, writes_ == Writes::kWork ? 0 : -1);
     } else if (method == Provider::kKWalletMethodClose) {
       Answer(reply, 0);
     } else {
@@ -321,10 +331,17 @@ TEST_P(GrowserSecretKeyTest, WithNoOldKeyAFreshOneIsMade) {
 
 TEST_P(GrowserSecretKeyTest, TheOldKeyServesWhenItCannotBeCopied) {
   stored_ = {OldKey()};
-  refuse_writes_ = true;
+  for (Writes writes : {Writes::kRefused, Writes::kUnanswered}) {
+    writes_ = writes;
+    EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOldSecret));
+    EXPECT_EQ(stored_, std::vector<StoredKey>{OldKey()});
+  }
+}
 
-  EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOldSecret));
-  EXPECT_EQ(stored_, std::vector<StoredKey>{OldKey()});
+TEST_P(GrowserSecretKeyTest, WithNoOldKeyARefusedWriteIsAFailure) {
+  writes_ = Writes::kRefused;
+  EXPECT_FALSE(GetKey(/*may_use_old_key=*/true));
+  EXPECT_FALSE(GetKey(/*may_use_old_key=*/false));
 }
 
 INSTANTIATE_TEST_SUITE_P(All,
@@ -340,6 +357,8 @@ class GrowserLinuxKeyTest : public testing::Test {
   GrowserLinuxKeyTest() {
     EXPECT_TRUE(dir_.CreateUniqueTempDir());
     config_home_.emplace("XDG_CONFIG_HOME", dir_.GetPath().value());
+    user_data_.emplace(chrome::DIR_USER_DATA,
+                       dir_.GetPath().AppendASCII("user data"));
   }
   ~GrowserLinuxKeyTest() override {
     chrome::SetUsingDefaultUserDataDirectoryForTesting(std::nullopt);
@@ -363,6 +382,7 @@ class GrowserLinuxKeyTest : public testing::Test {
   base::test::TaskEnvironment task_environment_;
   base::ScopedTempDir dir_;
   std::optional<base::ScopedEnvironmentVariableOverride> config_home_;
+  std::optional<base::ScopedPathOverride> user_data_;
 };
 
 TEST_F(GrowserLinuxKeyTest, ANewInstallationNeverLooksForTheOldKey) {
@@ -377,6 +397,17 @@ TEST_F(GrowserLinuxKeyTest, AnExistingInstallationDoes) {
   chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
   ASSERT_TRUE(base::WriteFile(dir_.GetPath().AppendASCII("old"), "{}"));
   EXPECT_TRUE(Start("old"));
+}
+
+TEST_F(GrowserLinuxKeyTest, AProfileThatLostItsLocalStateDoes) {
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
+  const base::FilePath profile =
+      base::PathService::CheckedGet(chrome::DIR_USER_DATA)
+          .AppendASCII(chrome::kInitialProfile);
+  ASSERT_TRUE(base::CreateDirectory(profile));
+  ASSERT_TRUE(
+      base::WriteFile(profile.Append(chrome::kPreferencesFilename), "{}"));
+  EXPECT_TRUE(Start("lost"));
 }
 
 TEST_F(GrowserLinuxKeyTest, ANewDirectoryBesideAnOldInstallationDoes) {
