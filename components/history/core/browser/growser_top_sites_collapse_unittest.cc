@@ -33,7 +33,9 @@ namespace history {
 
 namespace {
 
-MostVisitedURL Page(std::string_view url, double score, int visit_count = 1,
+MostVisitedURL Page(std::string_view url,
+                    double score,
+                    int visit_count = 1,
                     std::u16string title = u"Article") {
   MostVisitedURL page(GURL(url), title);
   page.score = score;
@@ -41,9 +43,11 @@ MostVisitedURL Page(std::string_view url, double score, int visit_count = 1,
   return page;
 }
 
-bool NothingBlocked(const GURL &) { return false; }
+bool NothingBlocked(const GURL&) {
+  return false;
+}
 
-} // namespace
+}  // namespace
 
 TEST(GrowserTopSitesCollapseTest, PagesOfOneSiteBecomeOneEntryAtItsRoot) {
   MostVisitedURLList urls = {
@@ -102,7 +106,7 @@ TEST(GrowserTopSitesCollapseTest, ABlockedRootDropsTheWholeSite) {
   };
 
   CollapseBySite(
-      urls, [](const GURL &url) { return url == GURL("https://lenta.ru/"); });
+      urls, [](const GURL& url) { return url == GURL("https://lenta.ru/"); });
 
   ASSERT_EQ(1u, urls.size());
   EXPECT_EQ(GURL("https://example.com/"), urls[0].url);
@@ -139,7 +143,7 @@ TEST(GrowserTopSitesCollapseTest, AnInternationalHostIsNamedInItsOwnLetters) {
 // The collapse as Most Visited runs it: history holds pages, the list holds
 // sites (growser#462).
 class GrowserTopSitesTest : public testing::Test {
-protected:
+ protected:
   void SetUp() override {
     ASSERT_TRUE(temp_dir_.CreateUniqueTempDir());
     TopSitesImpl::RegisterPrefs(prefs_.registry());
@@ -149,7 +153,7 @@ protected:
     top_sites_ = base::MakeRefCounted<TopSitesImpl>(
         &prefs_, history_service_.get(), /*template_url_service=*/nullptr,
         PrepopulatedPageList(),
-        base::BindRepeating([](const GURL &url) { return url.is_valid(); }));
+        base::BindRepeating([](const GURL& url) { return url.is_valid(); }));
     top_sites_->Init(temp_dir_.GetPath().Append(kTopSitesFilename));
     WaitTopSitesLoadedObserver(top_sites_).Run();
   }
@@ -163,7 +167,7 @@ protected:
 
   // Each page gets its own title: history already folds pages that share a
   // host and a title, and articles do not.
-  void Visit(const GURL &url, int times) {
+  void Visit(const GURL& url, int times) {
     for (int visit = 0; visit < times; ++visit) {
       history_service_->AddPage(url, base::Time::Now(), 1, 0, GURL(), {url},
                                 ui::PAGE_TRANSITION_TYPED, SOURCE_BROWSED,
@@ -178,8 +182,8 @@ protected:
     task_environment_.RunUntilIdle();
     MostVisitedURLList result;
     top_sites_->GetMostVisitedURLs(
-        base::BindOnce([](MostVisitedURLList *out,
-                          const MostVisitedURLList &urls) { *out = urls; },
+        base::BindOnce([](MostVisitedURLList* out,
+                          const MostVisitedURLList& urls) { *out = urls; },
                        &result));
     return result;
   }
@@ -195,9 +199,9 @@ protected:
     }
   }
 
-  static std::string Describe(const MostVisitedURLList &urls) {
+  static std::string Describe(const MostVisitedURLList& urls) {
     std::string text;
-    for (const auto &url : urls) {
+    for (const auto& url : urls) {
       text += url.url.spec() +
               " visits=" + base::NumberToString(url.visit_count) +
               " score=" + base::NumberToString(url.score) + "\n";
@@ -205,9 +209,9 @@ protected:
     return text;
   }
 
-  static std::set<std::string> Sites(const MostVisitedURLList &urls) {
+  static std::set<std::string> Sites(const MostVisitedURLList& urls) {
     std::set<std::string> sites;
-    for (const auto &url : urls) {
+    for (const auto& url : urls) {
       sites.insert(growser_top_sites::SiteKey(url.url));
     }
     return sites;
@@ -248,7 +252,7 @@ TEST_F(GrowserTopSitesTest, ARemovedSiteDoesNotComeBackAtAnotherRoot) {
   ASSERT_EQ(1u, Sites(QueryTopSites()).count("lenta.ru"));
   top_sites_->AddBlockedUrl(GURL("https://lenta.ru/"));
 
-  for (const char *page : {"https://www.lenta.ru/news/2",
+  for (const char* page : {"https://www.lenta.ru/news/2",
                            "http://lenta.ru/news/3", "https://m.lenta.ru/"}) {
     Visit(GURL(page), 9);
     const MostVisitedURLList urls = QueryTopSites();
@@ -289,4 +293,4 @@ TEST_F(GrowserTopSitesTest, APageRemovedBeforeSitesWereListedStaysRemoved) {
   EXPECT_EQ(1, site->visit_count);
 }
 
-} // namespace history
+}  // namespace history

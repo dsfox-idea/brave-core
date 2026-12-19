@@ -36,7 +36,7 @@ namespace brave_new_tab_page_refresh {
 
 // The tile icons over a real favicon database (growser#462).
 class TileIconSourceTest : public testing::Test {
-protected:
+ protected:
   void SetUp() override {
     TestingProfile::Builder builder;
     builder.AddTestingFactory(FaviconServiceFactory::GetInstance(),
@@ -56,7 +56,7 @@ protected:
 
   void TearDown() override { source_.reset(); }
 
-  void ReadPageWithIcon(const GURL &page) {
+  void ReadPageWithIcon(const GURL& page) {
     HistoryServiceFactory::GetForProfile(profile_.get(),
                                          ServiceAccessType::EXPLICIT_ACCESS)
         ->AddPage(page, base::Time::Now(), history::SOURCE_BROWSED);
@@ -71,7 +71,7 @@ protected:
     profile_->BlockUntilHistoryProcessesPendingRequests();
   }
 
-  bool HasIcon(const std::string &page) {
+  bool HasIcon(const std::string& page) {
     base::test::TestFuture<scoped_refptr<base::RefCountedMemory>> icon;
     source_->StartDataRequest(
         GURL("chrome://growser-tile-icon/?pageUrl=" +
@@ -96,4 +96,4 @@ TEST_F(TileIconSourceTest, ARootNeverOpenedGetsTheIconOfItsHost) {
   EXPECT_FALSE(HasIcon("https://other.example/"));
 }
 
-} // namespace brave_new_tab_page_refresh
+}  // namespace brave_new_tab_page_refresh

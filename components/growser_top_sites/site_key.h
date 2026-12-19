@@ -17,8 +17,8 @@ namespace growser_top_sites {
 // themselves, and for IP addresses and hosts without a registrable domain,
 // where every port is a site: a router and a NAS are not one thing. Empty for
 // anything but HTTP(S): the root of an extension, say, is not a page.
-std::string SiteKey(const GURL &url);
+std::string SiteKey(const GURL& url);
 
-} // namespace growser_top_sites
+}  // namespace growser_top_sites
 
-#endif // BRAVE_COMPONENTS_GROWSER_TOP_SITES_SITE_KEY_H_
+#endif  // BRAVE_COMPONENTS_GROWSER_TOP_SITES_SITE_KEY_H_
