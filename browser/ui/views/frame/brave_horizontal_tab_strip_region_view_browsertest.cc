@@ -91,5 +91,6 @@ IN_PROC_BROWSER_TEST_F(BraveHorizontalTabStripRegionViewBrowserTest,
   const auto back_button_index = toolbar_view()->GetIndexOf(
       browser_view()->toolbar_button_provider()->GetBackButton());
   const auto combo_button_index = toolbar_view()->GetIndexOf(toolbar_combo);
-  EXPECT_EQ(*combo_button_index + 1, *back_button_index);
+  // Growser-gh88: the sidebar button stands between the two.
+  EXPECT_EQ(*combo_button_index + 2, *back_button_index);
 }

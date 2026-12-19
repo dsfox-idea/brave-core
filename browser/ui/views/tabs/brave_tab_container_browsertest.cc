@@ -734,7 +734,8 @@ IN_PROC_BROWSER_TEST_F(HorizontalScrollableTabStripBrowserTest,
   for (int i = 0; i < model->count(); ++i) {
     Tab* tab = tab_strip->tab_at(i);
     ASSERT_TRUE(tab);
-    EXPECT_TRUE(tab->GetVisible())
+    // Growser-gh77: the sidebar shows the pinned tab, the strip does not.
+    EXPECT_EQ(tab->GetVisible(), !tab->data().pinned)
         << "Tab " << i << " should be visible after scrolling is disabled.";
     EXPECT_TRUE(tab->clip_path().isEmpty())
         << "Tab " << i

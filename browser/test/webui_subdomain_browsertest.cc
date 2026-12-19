@@ -415,6 +415,10 @@ class WebUISubdomainSessionRestoreBrowserTest
   content::WebContents* LoadRestoredTabAt(int index) {
     content::WebContents* web_contents =
         browser()->tab_strip_model()->GetWebContentsAt(index);
+    // Growser-gh29: a restored background tab stays unloaded until it is
+    // opened, and says so in its discard state, not in NeedsReload().
+    browser()->tab_strip_model()->ActivateTabAt(index);
+    web_contents = browser()->tab_strip_model()->GetWebContentsAt(index);
     if (web_contents->GetController().NeedsReload()) {
       content::TestNavigationObserver observer(web_contents);
       web_contents->GetController().LoadIfNecessary();
