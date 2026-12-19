@@ -1,5 +1,5 @@
 diff --git a/components/history/core/browser/top_sites_impl.cc b/components/history/core/browser/top_sites_impl.cc
-index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..e5a546bf89bd0b7ab89bed1b623bdf0fcde2fade 100644
+index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..171469847e50bbae172d5a8489e5ecf5a2eaa7a2 100644
 --- a/components/history/core/browser/top_sites_impl.cc
 +++ b/components/history/core/browser/top_sites_impl.cc
 @@ -4,6 +4,8 @@
@@ -11,7 +11,38 @@ index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..e5a546bf89bd0b7ab89bed1b623bdf0f
  #include <stdint.h>
  
  #include <algorithm>
-@@ -438,7 +440,8 @@ void TopSitesImpl::SetTopSites(MostVisitedURLList top_sites,
+@@ -206,7 +208,8 @@ void TopSitesImpl::AddBlockedUrl(const GURL& url) {
+ 
+   {
+     ScopedDictPrefUpdate update(pref_service_, kBlockedUrlsPrefsKey);
+-    update->Set(GetURLHash(url), base::Value());
++    update->Set(GetURLHash(BlockedSiteUrl(url)),  // Growser-462
++                base::Value());
+   }
+ 
+   ResetThreadSafeCache();
+@@ -217,7 +220,7 @@ void TopSitesImpl::RemoveBlockedUrl(const GURL& url) {
+   DCHECK(thread_checker_.CalledOnValidThread());
+   {
+     ScopedDictPrefUpdate update(pref_service_, kBlockedUrlsPrefsKey);
+-    update->Remove(GetURLHash(url));
++    update->Remove(GetURLHash(BlockedSiteUrl(url)));  // Growser-462
+   }
+   ResetThreadSafeCache();
+   NotifyTopSitesChanged(TopSitesObserver::ChangeReason::BLOCKED_URLS);
+@@ -225,7 +228,10 @@ void TopSitesImpl::RemoveBlockedUrl(const GURL& url) {
+ 
+ bool TopSitesImpl::IsBlocked(const GURL& url) {
+   DCHECK(thread_checker_.CalledOnValidThread());
+-  return pref_service_->GetDict(kBlockedUrlsPrefsKey).contains(GetURLHash(url));
++  // Growser-462
++  const auto& blocked = pref_service_->GetDict(kBlockedUrlsPrefsKey);
++  return blocked.contains(GetURLHash(url)) ||
++         blocked.contains(GetURLHash(BlockedSiteUrl(url)));
+ }
+ 
+ void TopSitesImpl::ClearBlockedUrls() {
+@@ -438,7 +444,8 @@ void TopSitesImpl::SetTopSites(MostVisitedURLList top_sites,
  int TopSitesImpl::num_results_to_request_from_history() const {
    DCHECK(thread_checker_.CalledOnValidThread());
  
@@ -21,7 +52,7 @@ index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..e5a546bf89bd0b7ab89bed1b623bdf0f
  }
  
  void TopSitesImpl::MoveStateToLoaded() {
-@@ -557,6 +560,9 @@ void TopSitesImpl::SetTopSitesFromHistory(
+@@ -557,6 +564,9 @@ void TopSitesImpl::SetTopSitesFromHistory(
                  site.url)) ||
             IsBlocked(site.url);
    });

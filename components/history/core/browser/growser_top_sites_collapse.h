@@ -22,6 +22,12 @@ namespace history {
 void CollapseBySite(MostVisitedURLList& urls,
                     base::FunctionRef<bool(const GURL&)> is_blocked);
 
+// The address a removed site is remembered by. The entry of one site can sit
+// at any of its roots, whichever page ranks best that day (https://lenta.ru/,
+// https://www.lenta.ru/, http://lenta.ru/), so all of them map to one address
+// and a removed site stays removed. Any other page maps to itself.
+GURL BlockedSiteUrl(const GURL& url);
+
 }  // namespace history
 
 #endif  // BRAVE_COMPONENTS_HISTORY_CORE_BROWSER_GROWSER_TOP_SITES_COLLAPSE_H_
