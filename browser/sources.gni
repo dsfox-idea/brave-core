@@ -460,6 +460,14 @@ if (is_win || is_mac || is_linux) {
     "//brave/browser/ui/geolocation:impl",
   ]
 
+  # Growser-480: Growser's own key in the desktop's secret store.
+  if (is_linux) {
+    brave_chrome_browser_sources += [
+      "//brave/browser/growser_linux_key.cc",
+      "//brave/browser/growser_linux_key.h",
+    ]
+  }
+
   # Growser-gh122: switches the main profile refuses.
   brave_chrome_browser_sources += [
     "//brave/browser/growser_main_profile_switch_gate.cc",

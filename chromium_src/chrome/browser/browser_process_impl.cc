@@ -13,6 +13,10 @@
 #include "build/build_config.h"
 #include "extensions/buildflags/buildflags.h"
 
+#if BUILDFLAG(IS_LINUX)
+#include "brave/browser/growser_linux_key.h"  // Growser-480
+#endif
+
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "brave/browser/extensions/brave_extensions_browser_client_impl.h"
 #define ChromeExtensionsBrowserClient BraveExtensionsBrowserClientImpl
