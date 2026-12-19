@@ -8,6 +8,7 @@ source_set("unit_tests") {
   sources = [
     "//brave/components/history/core/browser/brave_expire_history_backend_unittest.cc",
     "//brave/components/history/core/browser/brave_visit_database_unittest.cc",
+    "//brave/components/history/core/browser/growser_top_sites_collapse_unittest.cc",
   ]
 
   if (is_android) {
@@ -16,6 +17,7 @@ source_set("unit_tests") {
   deps = [
     "//base",
     "//base/test:test_support",
+    "//brave/components/growser_top_sites",
     "//components/history/core/browser",
     "//components/history/core/common",
     "//components/history/core/test",

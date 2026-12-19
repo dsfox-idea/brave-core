@@ -1,0 +1,64 @@
+diff --git a/components/history/core/browser/top_sites_impl.cc b/components/history/core/browser/top_sites_impl.cc
+index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..a11010d78d1b9a3bc76df80a02754dbea9b78be5 100644
+--- a/components/history/core/browser/top_sites_impl.cc
++++ b/components/history/core/browser/top_sites_impl.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "components/history/core/browser/top_sites_impl.h"
+ 
++#include "brave/components/history/core/browser/growser_top_sites_collapse.h"  // Growser-462
++
+ #include <stdint.h>
+ 
+ #include <algorithm>
+@@ -206,7 +208,8 @@ void TopSitesImpl::AddBlockedUrl(const GURL& url) {
+ 
+   {
+     ScopedDictPrefUpdate update(pref_service_, kBlockedUrlsPrefsKey);
+-    update->Set(GetURLHash(url), base::Value());
++    update->Set(GetURLHash(BlockedSiteUrl(url)),  // Growser-462
++                base::Value());
+   }
+ 
+   ResetThreadSafeCache();
+@@ -217,7 +220,7 @@ void TopSitesImpl::RemoveBlockedUrl(const GURL& url) {
+   DCHECK(thread_checker_.CalledOnValidThread());
+   {
+     ScopedDictPrefUpdate update(pref_service_, kBlockedUrlsPrefsKey);
+-    update->Remove(GetURLHash(url));
++    update->Remove(GetURLHash(BlockedSiteUrl(url)));  // Growser-462
+   }
+   ResetThreadSafeCache();
+   NotifyTopSitesChanged(TopSitesObserver::ChangeReason::BLOCKED_URLS);
+@@ -225,7 +228,10 @@ void TopSitesImpl::RemoveBlockedUrl(const GURL& url) {
+ 
+ bool TopSitesImpl::IsBlocked(const GURL& url) {
+   DCHECK(thread_checker_.CalledOnValidThread());
+-  return pref_service_->GetDict(kBlockedUrlsPrefsKey).contains(GetURLHash(url));
++  // Growser-462
++  const auto& blocked = pref_service_->GetDict(kBlockedUrlsPrefsKey);
++  return blocked.contains(GetURLHash(url)) ||
++         blocked.contains(GetURLHash(BlockedSiteUrl(url)));
+ }
+ 
+ void TopSitesImpl::ClearBlockedUrls() {
+@@ -438,7 +444,8 @@ void TopSitesImpl::SetTopSites(MostVisitedURLList top_sites,
+ int TopSitesImpl::num_results_to_request_from_history() const {
+   DCHECK(thread_checker_.CalledOnValidThread());
+ 
+-  return kTopSitesNumber + NumBlockedSites();
++  // Growser-462: the pages of one site collapse into one entry.
++  return (kTopSitesNumber + NumBlockedSites()) * 10;
+ }
+ 
+ void TopSitesImpl::MoveStateToLoaded() {
+@@ -557,6 +564,9 @@ void TopSitesImpl::SetTopSitesFromHistory(
+                 site.url)) ||
+            IsBlocked(site.url);
+   });
++  // Growser-462: one entry per site, not per page.
++  CollapseBySite(most_visited_sites,
++                 [this](const GURL& url) { return IsBlocked(url); });
+   if (most_visited_sites.size() > kTopSitesNumber) {
+     most_visited_sites.resize(kTopSitesNumber);
+   }

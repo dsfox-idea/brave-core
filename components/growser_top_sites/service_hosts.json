@@ -1,0 +1,251 @@
+// Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this file,
+// You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Hosts that are a site of their own although they live under somebody
+// else's registrable domain: Most Visited keeps them apart from the parent
+// (growser#462), and the icon pack draws them as brands of their own
+// (growser#175). The browser reads only `host`; `item` and `logo` are the
+// Wikidata entry the icon scripts in the control repository fetch from.
+{
+  "aggregation": {
+    "type": "array",
+    "name": "kServiceHosts",
+    "export_items": false
+  },
+  "elements": {
+    "kAssistantGoogleCom": {
+      "host": "assistant.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Assistant",
+      "item": "Q25025241",
+      "logo": "Google Assistant logo.svg"
+    },
+    "kCalendarGoogleCom": {
+      "host": "calendar.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Calendar",
+      "item": "Q223563",
+      "logo": "Google Calendar icon (2026).svg"
+    },
+    "kChatGoogleCom": {
+      "host": "chat.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Chat",
+      "item": "Q125499801",
+      "logo": "Google Chat icon (2023).svg"
+    },
+    "kChromewebstoreGoogleCom": {
+      "host": "chromewebstore.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Chrome Web Store",
+      "item": "Q1211075",
+      "logo": "Google Chrome Web Store icon 2022.svg"
+    },
+    "kClassroomGoogleCom": {
+      "host": "classroom.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Classroom",
+      "item": "Q16927658",
+      "logo": "Google Classroom Logo.svg"
+    },
+    "kDiskYandexRu": {
+      "host": "disk.yandex.ru",
+      "parent": "yandex.ru",
+      "name": "Yandex Disk"
+    },
+    "kDocsGoogleCom": {
+      "host": "docs.google.com",
+      "parent": "google.com",
+      "name": "Google Docs"
+    },
+    "kDriveGoogleCom": {
+      "host": "drive.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Drive",
+      "item": "Q9340",
+      "logo": "Google Drive icon (2026).svg"
+    },
+    "kFontsGoogleCom": {
+      "host": "fonts.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Fonts",
+      "item": "Q14799884",
+      "logo": "Google Fonts logo.svg"
+    },
+    "kFormsGoogleCom": {
+      "host": "forms.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Forms",
+      "item": "Q47014869",
+      "logo": "Google Forms icon (2026).svg"
+    },
+    "kKeepGoogleCom": {
+      "host": "keep.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Keep",
+      "item": "Q125499774",
+      "logo": "Google Keep 2020 Logo.svg"
+    },
+    "kLensGoogleCom": {
+      "host": "lens.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Lens",
+      "item": "Q30309023",
+      "logo": "Google Lens Icon.svg"
+    },
+    "kLolQqCom": {
+      "host": "lol.qq.com",
+      "parent": "qq.com",
+      "brand": "qq.com",
+      "name": "League of Legends",
+      "item": "Q223341",
+      "logo": "League of Legends 2019 vector.svg"
+    },
+    "kMailGoogleCom": {
+      "host": "mail.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Gmail",
+      "item": "Q9334",
+      "logo": "Gmail icon (2026).svg"
+    },
+    "kMailYandexRu": {
+      "host": "mail.yandex.ru",
+      "parent": "yandex.ru",
+      "name": "Yandex Mail"
+    },
+    "kMapsGoogleCom": {
+      "host": "maps.google.com",
+      "parent": "google.com",
+      "name": "Google Maps"
+    },
+    "kMeetGoogleCom": {
+      "host": "meet.google.com",
+      "parent": "google.com",
+      "name": "Google Meet"
+    },
+    "kMessagesGoogleCom": {
+      "host": "messages.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Messages",
+      "item": "Q85785022",
+      "logo": "Google Messages icon (2022).svg"
+    },
+    "kMusicYandexRu": {
+      "host": "music.yandex.ru",
+      "parent": "yandex.ru",
+      "name": "Yandex Music"
+    },
+    "kMusicYoutubeCom": {
+      "host": "music.youtube.com",
+      "parent": "youtube.com",
+      "brand": "youtube",
+      "name": "YouTube Music",
+      "item": "Q28404534",
+      "logo": "YouTube Music 2024.svg"
+    },
+    "kNewsGoogleCom": {
+      "host": "news.google.com",
+      "parent": "google.com",
+      "name": "Google News"
+    },
+    "kPhotosGoogleCom": {
+      "host": "photos.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Photos",
+      "item": "Q125499816",
+      "logo": "Google Photos icon (2015-2020).svg"
+    },
+    "kPodcastsAppleCom": {
+      "host": "podcasts.apple.com",
+      "parent": "apple.com",
+      "brand": "apple.com",
+      "name": "Apple Podcasts",
+      "item": "Q70058728",
+      "logo": "Podcasts (iOS).svg"
+    },
+    "kPubmedNcbiNlmNihGov": {
+      "host": "pubmed.ncbi.nlm.nih.gov",
+      "parent": "nih.gov",
+      "brand": "nih.gov",
+      "name": "PubMed",
+      "item": "Q180686",
+      "logo": "US-NLM-PubMed-Logo.svg"
+    },
+    "kScriptGoogleCom": {
+      "host": "script.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Apps Script",
+      "item": "Q5583799",
+      "logo": "Google Apps Script.svg"
+    },
+    "kSitesGoogleCom": {
+      "host": "sites.google.com",
+      "parent": "google.com",
+      "name": "Google Sites"
+    },
+    "kStartrekMsnCom": {
+      "host": "startrek.msn.com",
+      "parent": "msn.com",
+      "brand": "msn.com",
+      "name": "Star Trek",
+      "item": "Q1092",
+      "logo": "Star Trek TOS Logo.svg"
+    },
+    "kTensorflowGoogleCn": {
+      "host": "tensorflow.google.cn",
+      "parent": "google.cn",
+      "brand": "google",
+      "name": "TensorFlow",
+      "item": "Q21447895",
+      "logo": "TensorFlow logo.svg"
+    },
+    "kTongyiAliyunCom": {
+      "host": "tongyi.aliyun.com",
+      "parent": "aliyun.com",
+      "brand": "aliyun.com",
+      "name": "Qwen",
+      "item": "Q130234299",
+      "logo": "Qwen Logo.svg"
+    },
+    "kTranslateGoogleCom": {
+      "host": "translate.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Google Translate",
+      "item": "Q135622",
+      "logo": "Google Translate logo.svg"
+    },
+    "kTvAppleCom": {
+      "host": "tv.apple.com",
+      "parent": "apple.com",
+      "brand": "apple.com",
+      "name": "Apple TV",
+      "item": "Q62446736",
+      "logo": "Apple TV logo.svg"
+    },
+    "kWearosGoogleCom": {
+      "host": "wearos.google.com",
+      "parent": "google.com",
+      "brand": "google",
+      "name": "Wear OS",
+      "item": "Q15961745",
+      "logo": "Wear OS icon.svg"
+    }
+  }
+}

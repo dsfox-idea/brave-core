@@ -104,6 +104,28 @@ void TileIconSource::OnIconAvailable(
     }
   }
 
+  favicon::FaviconService* favicon_service =
+      FaviconServiceFactory::GetForProfile(profile_,
+                                           ServiceAccessType::EXPLICIT_ACCESS);
+  if (result.is_valid() || !favicon_service) {
+    SendIcon(std::move(callback), result);
+    return;
+  }
+  favicon_service->GetRawFaviconForPageURL(
+      page_url,
+      {favicon_base::IconType::kWebManifestIcon,
+       favicon_base::IconType::kTouchIcon,
+       favicon_base::IconType::kTouchPrecomposedIcon,
+       favicon_base::IconType::kFavicon},
+      /*desired_size_in_pixel=*/0, /*fallback_to_host=*/true,
+      base::BindOnce(&TileIconSource::SendIcon, weak_factory_.GetWeakPtr(),
+                     std::move(callback)),
+      &tracker_);
+}
+
+void TileIconSource::SendIcon(
+    content::URLDataSource::GotDataCallback callback,
+    const favicon_base::FaviconRawBitmapResult& result) {
   // An empty response rather than a placeholder: the page knows what to draw
   // for a site whose icon has not arrived, and a placeholder here would be
   // indistinguishable from a real icon to it.
