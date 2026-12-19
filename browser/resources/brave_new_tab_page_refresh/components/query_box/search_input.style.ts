@@ -39,6 +39,10 @@ export const style = scoped.css`
     padding: 0 8px 8px;
   }
 
+  .engine-decoration {
+    padding: 7px;
+  }
+
   .toggle {
     margin-inline: auto 0;
   }

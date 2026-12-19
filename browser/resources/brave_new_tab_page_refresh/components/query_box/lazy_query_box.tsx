@@ -5,16 +5,12 @@
 
 import * as React from 'react'
 
-interface Props {
-  showSearchSettings: () => void
-}
-
 const QueryBox = React.lazy(() => import('./query_box'))
 
-export function LazyQueryBox(props: Props) {
+export function LazyQueryBox() {
   return (
     <React.Suspense>
-      <QueryBox showSearchSettings={props.showSearchSettings} />
+      <QueryBox />
     </React.Suspense>
   )
 }

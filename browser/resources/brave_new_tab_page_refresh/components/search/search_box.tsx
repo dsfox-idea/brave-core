@@ -6,25 +6,17 @@
 import * as React from 'react'
 import Icon from '@brave/nala/react/icon'
 
-import { braveSearchHost } from '../../state/search_store'
-
 import { useSearchState } from '../../context/search_context'
 import { useSearchInputState } from './search_input_state'
-import { getString } from '../../lib/strings'
+import { getSearchPlaceholder } from '../../lib/strings'
 import { Popover } from '../common/popover'
-import { SearchEnginePicker } from './search_engine_picker'
+import { EngineIcon } from './engine_icon'
 import { SearchResults } from './search_results'
 import classNames from '$web-common/classnames'
 
 import { style } from './search_box.style'
 
-interface Props {
-  // growser (#136): optional - see search_engine_picker. The page passes
-  // nothing, so the engine menu offers engines and no way into settings.
-  showSearchSettings?: () => void
-}
-
-export function SearchBox(props: Props) {
+export function SearchBox() {
   const inputState = useSearchInputState('search-box')
   const searchFeatureEnabled = useSearchState((s) => s.searchFeatureEnabled)
   const showSearchBox = useSearchState(
@@ -38,7 +30,7 @@ export function SearchBox(props: Props) {
     document.body.classList.toggle('search-box-expanded', expanded)
   }, [expanded])
 
-  const engineHost = inputState.searchEngine?.host
+  const placeholder = getSearchPlaceholder(inputState.searchEngine?.name)
 
   function focusInput() {
     inputRef.current?.focus()
@@ -73,11 +65,8 @@ export function SearchBox(props: Props) {
           <input
             ref={inputRef}
             type='text'
-            placeholder={
-              engineHost === braveSearchHost
-                ? getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_BRAVE)
-                : getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT)
-            }
+            placeholder={placeholder}
+            aria-label={placeholder}
             tabIndex={1}
             value={inputState.query}
             onFocus={() => inputState.setActiveInput()}
@@ -90,17 +79,12 @@ export function SearchBox(props: Props) {
               inputState.setQuery(event.target.value)
             }}
           />
-          <SearchEnginePicker
-            selectedEngine={inputState.searchEngine ?? null}
-            searchEngines={inputState.searchEngineOptions}
-            onSelectEngine={(engine) => {
-              inputState.selectSearchEngine(engine)
-              focusInput()
-            }}
-            onCustomizeClick={props.showSearchSettings}
-          />
+          <span className='engine-decoration'>
+            <EngineIcon engine={inputState.searchEngine} />
+          </span>
           <button
             className='search-button'
+            aria-label={placeholder}
             onClick={inputState.openSearch}
           >
             <Icon name='search' />

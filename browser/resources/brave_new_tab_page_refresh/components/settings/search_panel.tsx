@@ -4,14 +4,12 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import * as React from 'react'
-import Checkbox from '@brave/nala/react/checkbox'
 import Icon from '@brave/nala/react/icon'
 import Toggle from '@brave/nala/react/toggle'
 
 import { useSearchState, useSearchActions } from '../../context/search_context'
 import { useNewTabState } from '../../context/new_tab_context'
 import { getString } from '../../lib/strings'
-import { EngineIcon } from '../search/engine_icon'
 import { SettingsPanel } from './settings_panel'
 import { Link } from '../common/link'
 
@@ -22,8 +20,6 @@ export function SearchPanel() {
 
   const showSearchBox = useSearchState((s) => s.showSearchBox)
   const showChatInput = useSearchState((s) => s.showChatInput)
-  const searchEngines = useSearchState((s) => s.searchEngines)
-  const enabledSearchEngines = useSearchState((s) => s.enabledSearchEngines)
   const aiChatInputEnabled = useNewTabState((s) => s.aiChatInputEnabled)
 
   return (
@@ -64,32 +60,13 @@ export function SearchPanel() {
         </Toggle>
       )}
       {showSearchBox && (
-        <div className='search-engines'>
-          <h4>{getString(S.NEW_TAB_ENABLED_SEARCH_ENGINES_LABEL)}</h4>
-          <div className='search-engine-list'>
-            {searchEngines.map((engine) => (
-              <Checkbox
-                key={engine.host}
-                checked={enabledSearchEngines.has(engine.host)}
-                onChange={({ checked }) => {
-                  actions.setSearchEngineEnabled(engine.host, checked)
-                }}
-              >
-                <span className='engine-name'>{engine.name}</span>
-                <EngineIcon engine={engine} />
-              </Checkbox>
-            ))}
-          </div>
-          <div>
-            <Link
-              className='customize-link'
-              url='chrome://settings/searchEngines'
-            >
-              {getString(S.NEW_TAB_CUSTOMIZE_SEARCH_ENGINES_LINK)}
-              <Icon name='launch' />
-            </Link>
-          </div>
-        </div>
+        <Link
+          className='customize-link'
+          url='chrome://settings/searchEngines'
+        >
+          {getString(S.NEW_TAB_CUSTOMIZE_SEARCH_ENGINES_LINK)}
+          <Icon name='launch' />
+        </Link>
       )}
     </SettingsPanel>
   )

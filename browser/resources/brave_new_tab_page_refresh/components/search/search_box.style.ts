@@ -88,6 +88,11 @@ export const style = scoped.css`
     background: inherit;
   }
 
+  .engine-decoration {
+    padding: 7px;
+    pointer-events: none;
+  }
+
   .search-button {
     --leo-icon-size: 24px;
 

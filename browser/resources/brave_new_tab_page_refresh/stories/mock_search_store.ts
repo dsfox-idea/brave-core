@@ -41,24 +41,12 @@ export function createSearchStore() {
 
     searchSuggestionsPromptDismissed: false,
 
-    searchEngines: [
-      {
-        prepopulateId: BigInt(0),
-        name: 'Brave',
-        keyword: '',
-        host: 'search.brave.com',
-        faviconUrl: '',
-      },
-      {
-        prepopulateId: BigInt(1),
-        name: 'Google',
-        keyword: '',
-        host: 'google.com',
-        faviconUrl: '',
-      },
-    ],
-
-    enabledSearchEngines: new Set(['search.brave.com', 'google.com']),
+    defaultSearchEngine: {
+      prepopulateId: BigInt(0),
+      name: 'Brave',
+      host: 'search.brave.com',
+      faviconUrl: '',
+    },
   })
 
   const actions: SearchActions = {
@@ -76,22 +64,6 @@ export function createSearchStore() {
       store.update({ searchSuggestionsPromptDismissed: dismissed })
     },
 
-    setLastUsedSearchEngine(engine) {
-      store.update({ lastUsedSearchEngine: engine })
-    },
-
-    setSearchEngineEnabled(engine, enabled) {
-      store.update(({ enabledSearchEngines }) => {
-        enabledSearchEngines = new Set(enabledSearchEngines)
-        if (enabled) {
-          enabledSearchEngines.add(engine)
-        } else if (enabledSearchEngines.size > 1) {
-          enabledSearchEngines.delete(engine)
-        }
-        return { enabledSearchEngines }
-      })
-    },
-
     setActiveSearchInputKey(key) {
       const { activeSearchInputKey } = store.getState()
       if (key !== activeSearchInputKey) {
@@ -102,7 +74,7 @@ export function createSearchStore() {
       }
     },
 
-    queryAutocomplete(query, engine) {
+    queryAutocomplete(query) {
       store.update({
         searchMatches: [
           {
@@ -110,18 +82,21 @@ export function createSearchStore() {
             iconUrl: '',
             suggestTemplate: suggestTemplate('contents 1', 'description 1'),
             destinationUrl: '',
+            type: 'search-suggest',
           },
           {
             allowedToBeDefaultMatch: true,
             iconUrl: '',
             suggestTemplate: suggestTemplate('contents 2', 'Ask Leo'),
             destinationUrl: '',
+            type: 'search-suggest',
           },
           {
             allowedToBeDefaultMatch: true,
             iconUrl: '',
-            suggestTemplate: suggestTemplate(query, engine),
+            suggestTemplate: suggestTemplate(query, 'Brave'),
             destinationUrl: '',
+            type: 'search-what-you-typed',
           },
         ],
       })

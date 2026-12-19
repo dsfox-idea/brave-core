@@ -7,28 +7,36 @@ import * as React from 'react'
 import Icon from '@brave/nala/react/icon'
 
 import { SearchEngineInfo } from '../../state/search_store'
-import { SafeImage } from '../common/safe_image'
+
+import { style } from './engine_icon.style'
 
 interface Props {
-  engine: SearchEngineInfo
+  engine: SearchEngineInfo | null
 }
 
 export function EngineIcon(props: Props) {
   const { engine } = props
-  const iconName = getNamedIcon(engine.host)
-  if (iconName) {
-    return (
-      <Icon
-        name={iconName}
-        className='engine-icon'
-      />
-    )
-  }
+  const iconName = engine && getNamedIcon(engine.host)
   return (
-    <SafeImage
-      src={engine.faviconUrl}
-      className='engine-icon'
-    />
+    <span
+      aria-hidden='true'
+      data-css-scope={style.scope}
+    >
+      {iconName ? (
+        <Icon name={iconName} />
+      ) : engine?.faviconUrl ? (
+        // Look up the saved icon without contacting a site on each new tab.
+        <img
+          alt=''
+          src={
+            'chrome://favicon2/?size=16&iconUrl='
+            + encodeURIComponent(engine.faviconUrl)
+          }
+        />
+      ) : (
+        <Icon name='search' />
+      )}
+    </span>
   )
 }
 

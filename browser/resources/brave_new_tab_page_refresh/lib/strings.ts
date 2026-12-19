@@ -4,6 +4,7 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import { getLocale } from '$web-common/locale'
+import { formatString } from '$web-common/formatString'
 import '$web-common/strings'
 
 import {
@@ -29,4 +30,13 @@ export type StringKey =
 
 export function getString(key: StringKey) {
   return getLocale(key)
+}
+
+export function getSearchPlaceholder(engineName?: string) {
+  return engineName
+    ? formatString(
+        getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_WITH_ENGINE),
+        [engineName],
+      )
+    : getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT)
 }
