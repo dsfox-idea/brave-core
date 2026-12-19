@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
-index 8fc27552d96c05d1a8ab60e5074bbc8c373fc10e..db7e2b37b7cfe718fcce1efa1eed43b59b61aa6c 100644
+index 6c94225d9742ac8d45212b51e544dd8c832abf29..fedd77f8a2baf1811f59fef00e028a94e2212610 100644
 --- a/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
 +++ b/chrome/browser/ui/views/extensions/extensions_toolbar_button.cc
 @@ -91,7 +91,10 @@ gfx::Size ExtensionsToolbarButton::CalculatePreferredSize(

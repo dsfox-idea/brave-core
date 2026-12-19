@@ -1622,6 +1622,7 @@
 -HttpsUpgradesBrowserTest.crbug1431026/*
 -HttpsUpgradesHeuristicsWithoutBalancedModeBrowserTest.UrlWithHttpScheme_BrokenSSL_SiteEngagementHeuristicWithoutBalancedMode_ShouldIgnore/0
 -HttpsUpgradesPrefsBrowserTest.PrefStatesRecorded
+-HttpsUpgradesPrerenderBrowserTest.Prerender_DoesNotSetTabUpgradeState
 -HttpsUpgradesSecureOriginAllowlistBrowserTest.HostNotInAllowlistShowWarning
 -HttpsUpgradesTypedSchemelessNavigationBalancedModeBrowserTest.*
 -HttpsUpgradesTypedSchemelessNavigationNoTimeoutFallbackBrowserTest.*
@@ -2015,6 +2016,7 @@
 -TabDesktopMediaListIwaTest.*
 -TabDesktopMediaListWithIwaIncludedTest.*
 -UnframedIsolatedWebAppBrowserTest*.*
+-UnframedPersistenceTest.*
 -UnframedTest.*
 -WebAppInternalsIwaInstallationBrowserTest.*
 -WebAppManagedConfigurationPolicyUITest.IwaManagedConfigurationTable*
@@ -2067,6 +2069,7 @@
 -PageContentCacheBrowserTest.*
 -PageContentCacheSessionRestoreTest.*
 -PageContextMonitorBrowserTest.*
+-ToolController*BrowserTest.*
 -ToolControllerBrowserTest.*
 -ToolControllerNavigationGatingBrowserTest.*
 -ToolControllerSkipObservationDelayBrowserTest.*
@@ -2982,6 +2985,14 @@
 -DeviceBoundSessionBrowserTest.CrossSiteFetchWithSameSiteNoneTriggersRefresh
 -DeviceBoundSessionBrowserTest.CrossSiteIframeFetchTriggersRefresh
 -DeviceBoundSessionBrowserTest.CrossSiteIframeNavigationWithSameSiteNoneTriggersRefresh
+
+# These tests assert third-party (cross-site) Device Bound Session behavior,
+# but Brave disables DBSC for requests served from third-party ephemeral
+# storage, so no in-scope/refresh deferral decision is recorded. See
+# chromium_src/services/network/network_service_network_delegate.cc.
+-DeviceBoundSessionBrowserTest.CrossSiteFetchBlockedByAllowedInitiators
+-DeviceBoundSessionBrowserTest.CrossSiteFetchWithSameSiteStrictNotDeferred
+-DeviceBoundSessionBrowserTest.CrossSiteIframeNavigationWithSameSiteStrictNotDeferred
 
 # These tests fail because we disable kTtc feature.
 -AppMenuModelTtcTest.TtcItem

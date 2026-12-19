@@ -1,6 +1,6 @@
 {
   "name": "brave-core",
-  "version": "1.101.64",
+  "version": "1.101.67",
   "description": "Brave browser for Android, iOS, Linux, macOS, and Windows",
   "main": "index.js",
   "type": "module",
@@ -79,7 +79,7 @@
     "projects": {
       "chrome": {
         "dir": "src",
-        "tag": "159.0.8154.59",
+        "tag": "159.0.8154.113",
         "repository": {
           "url": "https://chromium.googlesource.com/chromium/src.git"
         },
