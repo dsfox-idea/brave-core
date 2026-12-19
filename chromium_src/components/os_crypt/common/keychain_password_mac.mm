@@ -22,6 +22,7 @@
 #include "base/rand_util.h"
 #include "base/strings/sys_string_conversions.h"
 #include "base/types/expected.h"
+#include "build/build_config.h"
 #include "components/os_crypt/common/growser_keychain_migration.h"
 #include "components/os_crypt/common/growser_safe_storage.h"
 
@@ -151,7 +152,6 @@ namespace {
 
 constexpr char kGrowserService[] = "Growser Safe Storage";
 constexpr char kGrowserAccount[] = "Growser";
-constexpr char kAccessGroupSuffix[] = ".safe-storage";
 
 // A generic-password item; `access_group` empty means the legacy keychain,
 // otherwise the Data Protection Keychain under that group.
@@ -305,6 +305,12 @@ bool SafeStorage::StoreVerified(const std::string& value) {
 }
 
 std::string SafeStorageAccessGroup() {
+#if BUILDFLAG(IS_IOS)
+  // growser#476: SecTask is macOS-only, and iOS has no legacy keychain to
+  // move the key out of, so iOS keeps the upstream path.
+  return std::string();
+#else
+  constexpr char kAccessGroupSuffix[] = ".safe-storage";
   base::apple::ScopedCFTypeRef<SecTaskRef> task(SecTaskCreateFromSelf(nullptr));
   if (!task) {
     return std::string();
@@ -320,6 +326,7 @@ std::string SafeStorageAccessGroup() {
     }
   }
   return std::string();
+#endif  // BUILDFLAG(IS_IOS)
 }
 
 std::optional<std::string> GetSafeStoragePassword(const std::string& service,
