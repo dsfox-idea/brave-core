@@ -32,6 +32,10 @@ namespace brave_new_tab_page_refresh {
 // ordinary favicon. Nothing is ever scaled up: a site that only offers 32
 // pixels is drawn at 32 pixels, which is honest and sharp rather than large
 // and soft.
+//
+// A tile links to the root of a site, and a reader may only ever have opened
+// its articles, so a root we know no icon of gets the one its host has
+// (growser#462).
 class TileIconSource : public content::URLDataSource {
  public:
   static constexpr char kHost[] = "growser-tile-icon";
@@ -55,6 +59,8 @@ class TileIconSource : public content::URLDataSource {
   void OnIconAvailable(GURL page_url,
                        content::URLDataSource::GotDataCallback callback,
                        const favicon_base::FaviconRawBitmapResult& result);
+  void SendIcon(content::URLDataSource::GotDataCallback callback,
+                const favicon_base::FaviconRawBitmapResult& result);
 
   raw_ptr<Profile> profile_ = nullptr;
   base::CancelableTaskTracker tracker_;

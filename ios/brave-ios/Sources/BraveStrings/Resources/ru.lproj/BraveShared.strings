@@ -2626,6 +2626,12 @@
 /* The title of the toggle for user to turn on auto-open keyboard when creating a new tab. */
 "tabs.settings.autoOpenKeyboardTitle" = "Автоматически открывать клавиатуру";
 
+/* A description next to a toggle which when enabled will allow the user to perform actions with gestures on the toolbar. Describes what gestures the user can perform and what will happen */
+"tabs.settings.enableToolbarGesturesDescription" = "Быстро переключайте вкладки, проводя пальцем влево или вправо по нижней панели инструментов";
+
+/* A title next to a toggle which when enabled will allow the user to perform actions with gestures on the toolbar */
+"tabs.settings.enableToolbarGesturesTitle" = "Включить жесты на панели инструментов";
+
 /* The description of the toggle for user to turn on open link in quick view mode. */
 "tabs.settings.openLinkInQuickViewModeDescription" = "Открывать ссылки из «Спросить Growser» и Поиска Growser в предварительных вкладках";
 
@@ -3027,7 +3033,3 @@
 "playlistFolders.subtitleItemCountFormat" = "Элементов: %lld";
 
 "tabGrid.tabsCountFormat" = "Вкладок: %lld";
-
-/* growser#302: translations for keys this file is read for (scripts/ios-translations.py). */
-"tabs.settings.enableToolbarGesturesDescription" = "Быстро переключайтесь между вкладками, смахивая влево или вправо по нижней панели инструментов";
-"tabs.settings.enableToolbarGesturesTitle" = "Включить жесты панели инструментов";

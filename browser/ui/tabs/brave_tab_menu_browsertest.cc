@@ -166,18 +166,21 @@ IN_PROC_BROWSER_TEST_F(BraveTabMenuBrowserTest,
   ASSERT_EQ(new_browser->GetTabStripModel()->count(), kNewTabCount + 1);
   ASSERT_EQ(new_browser->GetTabStripModel()->IndexOfFirstNonPinnedTab(),
             kPinnedTabCount);
-  auto expected = GetWebContentses(new_browser);
 
+  // Growser-gh77: pins are shared, so this window shows the same two already.
+  auto unpinned_tabs = [&](BrowserWindowInterface* window) {
+    auto tabs = GetWebContentses(window);
+    tabs.erase(tabs.begin(), tabs.begin() + kPinnedTabCount);
+    return tabs;
+  };
   auto* tab_strip_model = browser()->GetTabStripModel();
-  AddTabs(browser(), /*new_tab_count*/ 1, /*pinned_tab*/ 1);
-  ASSERT_EQ(tab_strip_model->count(), 2);
-  ASSERT_TRUE(tab_strip_model->IsTabPinned(0));
-  ASSERT_FALSE(tab_strip_model->IsTabPinned(1));
+  AddTabs(browser(), /*new_tab_count*/ 1, /*pinned_tab*/ 0);
+  ASSERT_EQ(tab_strip_model->count(), kPinnedTabCount + 2);
+  ASSERT_EQ(tab_strip_model->IndexOfFirstNonPinnedTab(), kPinnedTabCount);
 
   // All other unpinned tab should be appended after the existing tabs.
-  expected.insert(expected.begin() + kPinnedTabCount,
-                  tab_strip_model->GetWebContentsAt(1));
-  expected.insert(expected.begin(), tab_strip_model->GetWebContentsAt(0));
+  auto expected = unpinned_tabs(browser());
+  expected.append_range(unpinned_tabs(new_browser));
 
   // Bring all tabs to this browser
   auto menu = CreateMenuControllerAt(0);
@@ -190,8 +193,9 @@ IN_PROC_BROWSER_TEST_F(BraveTabMenuBrowserTest,
                        /*event_flags=*/0);
 
   // The tabs should be moved to the current browser in the order.
-  EXPECT_EQ(tab_strip_model->IndexOfFirstNonPinnedTab(), kPinnedTabCount + 1);
-  EXPECT_THAT(GetWebContentses(browser()), testing::ElementsAreArray(expected));
+  // Growser-gh77: and the shared pins are not doubled.
+  ASSERT_EQ(tab_strip_model->IndexOfFirstNonPinnedTab(), kPinnedTabCount);
+  EXPECT_THAT(unpinned_tabs(browser()), testing::ElementsAreArray(expected));
 }
 
 IN_PROC_BROWSER_TEST_F(BraveTabMenuBrowserTest,
