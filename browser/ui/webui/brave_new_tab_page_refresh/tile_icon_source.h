@@ -37,36 +37,36 @@ namespace brave_new_tab_page_refresh {
 // its articles, so a root we know no icon of gets the one its host has
 // (growser#462).
 class TileIconSource : public content::URLDataSource {
-public:
+ public:
   static constexpr char kHost[] = "growser-tile-icon";
 
-  explicit TileIconSource(Profile *profile);
+  explicit TileIconSource(Profile* profile);
   ~TileIconSource() override;
 
-  TileIconSource(const TileIconSource &) = delete;
-  TileIconSource &operator=(const TileIconSource &) = delete;
+  TileIconSource(const TileIconSource&) = delete;
+  TileIconSource& operator=(const TileIconSource&) = delete;
 
   // content::URLDataSource:
   std::string GetSource() override;
-  std::string GetMimeType(const GURL &url) override;
+  std::string GetMimeType(const GURL& url) override;
   bool AllowCaching() override;
-  void
-  StartDataRequest(const GURL &url,
-                   const content::WebContents::Getter &wc_getter,
-                   content::URLDataSource::GotDataCallback callback) override;
+  void StartDataRequest(
+      const GURL& url,
+      const content::WebContents::Getter& wc_getter,
+      content::URLDataSource::GotDataCallback callback) override;
 
-private:
+ private:
   void OnIconAvailable(GURL page_url,
                        content::URLDataSource::GotDataCallback callback,
-                       const favicon_base::FaviconRawBitmapResult &result);
+                       const favicon_base::FaviconRawBitmapResult& result);
   void SendIcon(content::URLDataSource::GotDataCallback callback,
-                const favicon_base::FaviconRawBitmapResult &result);
+                const favicon_base::FaviconRawBitmapResult& result);
 
   raw_ptr<Profile> profile_ = nullptr;
   base::CancelableTaskTracker tracker_;
   base::WeakPtrFactory<TileIconSource> weak_factory_{this};
 };
 
-} // namespace brave_new_tab_page_refresh
+}  // namespace brave_new_tab_page_refresh
 
-#endif // BRAVE_BROWSER_UI_WEBUI_BRAVE_NEW_TAB_PAGE_REFRESH_TILE_ICON_SOURCE_H_
+#endif  // BRAVE_BROWSER_UI_WEBUI_BRAVE_NEW_TAB_PAGE_REFRESH_TILE_ICON_SOURCE_H_

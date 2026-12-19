@@ -14,12 +14,12 @@
 
 namespace growser_top_sites {
 
-std::string SiteKey(const GURL &url) {
+std::string SiteKey(const GURL& url) {
   if (!url.SchemeIsHTTPOrHTTPS()) {
     return std::string();
   }
   const std::string_view host = url.host();
-  for (const auto &service : kServiceHosts) {
+  for (const auto& service : kServiceHosts) {
     if (host == service->host) {
       return std::string(host);
     }
@@ -34,4 +34,4 @@ std::string SiteKey(const GURL &url) {
                         : std::string(host);
 }
 
-} // namespace growser_top_sites
+}  // namespace growser_top_sites

@@ -25,15 +25,17 @@ namespace {
 // at 56 pixels, so this is the point where scaling up would begin.
 constexpr int kMinimumLargeIconSize = 56;
 
-} // namespace
+}  // namespace
 
-TileIconSource::TileIconSource(Profile *profile) : profile_(profile) {}
+TileIconSource::TileIconSource(Profile* profile) : profile_(profile) {}
 
 TileIconSource::~TileIconSource() = default;
 
-std::string TileIconSource::GetSource() { return kHost; }
+std::string TileIconSource::GetSource() {
+  return kHost;
+}
 
-std::string TileIconSource::GetMimeType(const GURL &url) {
+std::string TileIconSource::GetMimeType(const GURL& url) {
   // The favicon database stores every bitmap PNG-encoded, whatever the site
   // originally served.
   return "image/png";
@@ -46,7 +48,8 @@ bool TileIconSource::AllowCaching() {
 }
 
 void TileIconSource::StartDataRequest(
-    const GURL &url, const content::WebContents::Getter &wc_getter,
+    const GURL& url,
+    const content::WebContents::Getter& wc_getter,
     content::URLDataSource::GotDataCallback callback) {
   std::string page_url_string;
   if (!net::GetValueForKeyInQuery(url, "pageUrl", &page_url_string)) {
@@ -60,7 +63,7 @@ void TileIconSource::StartDataRequest(
     return;
   }
 
-  favicon::FaviconService *favicon_service =
+  favicon::FaviconService* favicon_service =
       FaviconServiceFactory::GetForProfile(profile_,
                                            ServiceAccessType::EXPLICIT_ACCESS);
   if (!favicon_service) {
@@ -85,8 +88,9 @@ void TileIconSource::StartDataRequest(
 }
 
 void TileIconSource::OnIconAvailable(
-    GURL page_url, content::URLDataSource::GotDataCallback callback,
-    const favicon_base::FaviconRawBitmapResult &result) {
+    GURL page_url,
+    content::URLDataSource::GotDataCallback callback,
+    const favicon_base::FaviconRawBitmapResult& result) {
   // The board is drawn from what we have now; if that is too small, ask the
   // site for its large icon so the next new tab is better. This is the one
   // case the visit-time collection cannot cover: a site rose onto the board
@@ -94,13 +98,13 @@ void TileIconSource::OnIconAvailable(
   if (!result.is_valid() ||
       result.pixel_size.width() <
           brave_new_tab::TileIconFetcher::kWantedIconSize) {
-    if (auto *fetcher =
+    if (auto* fetcher =
             brave_new_tab::TileIconFetcher::GetForProfile(profile_)) {
       fetcher->MaybeFetch(page_url);
     }
   }
 
-  favicon::FaviconService *favicon_service =
+  favicon::FaviconService* favicon_service =
       FaviconServiceFactory::GetForProfile(profile_,
                                            ServiceAccessType::EXPLICIT_ACCESS);
   if (result.is_valid() || !favicon_service) {
@@ -121,11 +125,11 @@ void TileIconSource::OnIconAvailable(
 
 void TileIconSource::SendIcon(
     content::URLDataSource::GotDataCallback callback,
-    const favicon_base::FaviconRawBitmapResult &result) {
+    const favicon_base::FaviconRawBitmapResult& result) {
   // An empty response rather than a placeholder: the page knows what to draw
   // for a site whose icon has not arrived, and a placeholder here would be
   // indistinguishable from a real icon to it.
   std::move(callback).Run(result.is_valid() ? result.bitmap_data : nullptr);
 }
 
-} // namespace brave_new_tab_page_refresh
+}  // namespace brave_new_tab_page_refresh

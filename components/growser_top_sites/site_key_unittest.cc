@@ -46,4 +46,4 @@ TEST(GrowserSiteKeyTest, OnlyWebPagesBelongToASite) {
                              "abcdefghijklmnopabcdefghijklmnop/tabs.html")));
 }
 
-} // namespace growser_top_sites
+}  // namespace growser_top_sites
