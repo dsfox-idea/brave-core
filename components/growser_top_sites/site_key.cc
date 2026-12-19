@@ -7,28 +7,31 @@
 
 #include <string_view>
 
+#include "base/strings/strcat.h"
 #include "brave/components/growser_top_sites/service_hosts.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "url/gurl.h"
 
 namespace growser_top_sites {
 
-std::string SiteKey(const GURL& url) {
-  if (!url.has_host()) {
+std::string SiteKey(const GURL &url) {
+  if (!url.SchemeIsHTTPOrHTTPS()) {
     return std::string();
   }
   const std::string_view host = url.host();
-  for (const auto& service : kServiceHosts) {
+  for (const auto &service : kServiceHosts) {
     if (host == service->host) {
       return std::string(host);
     }
   }
-  if (url.HostIsIPAddress()) {
-    return std::string(host);
-  }
+  // Empty for an IP address too.
   std::string domain = net::registry_controlled_domains::GetDomainAndRegistry(
       url, net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
-  return domain.empty() ? std::string(host) : domain;
+  if (!domain.empty()) {
+    return domain;
+  }
+  return url.has_port() ? base::StrCat({host, ":", url.port()})
+                        : std::string(host);
 }
 
-}  // namespace growser_top_sites
+} // namespace growser_top_sites

@@ -52,9 +52,10 @@ substitutions:
 
   - description: |
       Ask history for more pages than the list holds, so that a list whose
-      pages collapse into fewer sites still fills up (growser#462).
+      pages collapse into fewer sites still fills up (growser#462). A removed
+      site takes all of its pages with it, so it counts like a listed one.
     regex:
       pattern: '  return kTopSitesNumber + NumBlockedSites();'
       replace: |2-
           // Growser-462: the pages of one site collapse into one entry.
-          return kTopSitesNumber * 5 + NumBlockedSites();
+          return (kTopSitesNumber + NumBlockedSites()) * 10;

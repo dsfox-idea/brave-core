@@ -19,7 +19,8 @@ TEST(GrowserSiteKeyTest, PagesOfOneDomainAreOneSite) {
 }
 
 TEST(GrowserSiteKeyTest, ListedServicesAreSitesOfTheirOwn) {
-  EXPECT_EQ("mail.google.com", SiteKey(GURL("https://mail.google.com/mail/u/0")));
+  EXPECT_EQ("mail.google.com",
+            SiteKey(GURL("https://mail.google.com/mail/u/0")));
   EXPECT_EQ("music.yandex.ru", SiteKey(GURL("https://music.yandex.ru/home")));
   EXPECT_EQ("google.com", SiteKey(GURL("https://www.google.com/")));
   EXPECT_EQ("yandex.ru", SiteKey(GURL("https://yandex.ru/pogoda")));
@@ -29,9 +30,20 @@ TEST(GrowserSiteKeyTest, HostsWithoutARegistrableDomainStandAlone) {
   // A private registry counts: two GitHub Pages sites are two sites.
   EXPECT_EQ("alice.github.io", SiteKey(GURL("https://alice.github.io/x")));
   EXPECT_EQ("192.168.1.1", SiteKey(GURL("http://192.168.1.1/admin")));
-  EXPECT_EQ("[::1]", SiteKey(GURL("http://[::1]:8080/")));
-  EXPECT_EQ("localhost", SiteKey(GURL("http://localhost:3000/")));
-  EXPECT_EQ("", SiteKey(GURL("file:///C:/notes.html")));
+  EXPECT_EQ("localhost", SiteKey(GURL("http://localhost/")));
 }
 
-}  // namespace growser_top_sites
+TEST(GrowserSiteKeyTest, EveryPortOfALocalAddressIsASite) {
+  EXPECT_EQ("192.168.1.1:5000", SiteKey(GURL("http://192.168.1.1:5000/nas")));
+  EXPECT_EQ("[::1]:8080", SiteKey(GURL("http://[::1]:8080/")));
+  EXPECT_EQ("localhost:3000", SiteKey(GURL("http://localhost:3000/")));
+  EXPECT_EQ("lenta.ru", SiteKey(GURL("https://lenta.ru:8443/")));
+}
+
+TEST(GrowserSiteKeyTest, OnlyWebPagesBelongToASite) {
+  EXPECT_EQ("", SiteKey(GURL("file:///C:/notes.html")));
+  EXPECT_EQ("", SiteKey(GURL("chrome-extension://"
+                             "abcdefghijklmnopabcdefghijklmnop/tabs.html")));
+}
+
+} // namespace growser_top_sites
