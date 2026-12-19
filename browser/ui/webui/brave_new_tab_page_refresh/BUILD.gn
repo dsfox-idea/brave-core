@@ -108,13 +108,12 @@ source_set("brave_new_tab_page_refresh") {
     "//chrome/browser/ui/browser_window",
     "//chrome/browser/ui/select_file_policy",
     "//chrome/browser/ui/webui:favicon_source",
-    "//components/favicon/core",
-    "//components/favicon_base",
     "//chrome/browser/ui/webui:theme_source",
     "//chrome/browser/ui/webui:webui_util",
     "//chrome/browser/ui/webui/searchbox",
     "//chrome/common",
     "//components/contextual_search:public",
+    "//components/favicon/core",
     "//components/favicon_base",
     "//components/omnibox/browser",
     "//components/prefs",
@@ -238,7 +237,7 @@ source_set("browser_tests") {
 source_set("unit_tests") {
   testonly = true
 
-  sources = []
+  sources = [ "tile_icon_source_unittest.cc" ]
 
   if (enable_brave_ads) {
     sources += [ "sponsored_sites_facade_unittest.cc" ]
@@ -256,12 +255,23 @@ source_set("unit_tests") {
     "//brave/components/ntp_background_images/browser",
     "//brave/components/ntp_background_images/browser:test_support",
     "//brave/components/ntp_background_images/common",
+    "//chrome/browser/favicon",
+    "//chrome/browser/history",
+    "//chrome/browser/profiles:profile",
+    "//chrome/test:test_support",
+    "//components/favicon/core",
+    "//components/favicon_base",
     "//components/history/core/browser",
     "//components/history/core/test",
     "//components/prefs",
     "//components/prefs:test_support",
     "//components/sync_preferences:test_support",
+    "//content/test:test_support",
+    "//mojo/public/cpp/bindings",
+    "//services/network:test_support",
+    "//skia",
     "//testing/gtest",
+    "//ui/gfx",
     "//url",
   ]
 

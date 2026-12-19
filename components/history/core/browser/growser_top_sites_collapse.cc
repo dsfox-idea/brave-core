@@ -14,30 +14,30 @@
 
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
-#include "base/strings/utf_string_conversions.h"
 #include "brave/components/growser_top_sites/site_key.h"
+#include "components/url_formatter/url_formatter.h"
 #include "url/gurl.h"
 
 namespace history {
 
 namespace {
 
-std::u16string HostTitle(const GURL& url) {
+std::u16string HostTitle(const GURL &url) {
   std::string_view host = url.host();
   if (base::StartsWith(host, "www.")) {
     host.remove_prefix(4);
   }
-  return base::UTF8ToUTF16(host);
+  return url_formatter::IDNToUnicode(host);
 }
 
-}  // namespace
+} // namespace
 
-void CollapseBySite(MostVisitedURLList& urls,
-                    base::FunctionRef<bool(const GURL&)> is_blocked) {
+void CollapseBySite(MostVisitedURLList &urls,
+                    base::FunctionRef<bool(const GURL &)> is_blocked) {
   MostVisitedURLList sites;
   std::map<std::string, size_t> index_of_site;
   std::vector<bool> has_root_title;
-  for (const MostVisitedURL& page : urls) {
+  for (const MostVisitedURL &page : urls) {
     const std::string key = growser_top_sites::SiteKey(page.url);
     if (key.empty()) {
       sites.push_back(page);
@@ -54,7 +54,7 @@ void CollapseBySite(MostVisitedURLList& urls,
       has_root_title.push_back(is_root);
       continue;
     }
-    MostVisitedURL& site = sites[entry->second];
+    MostVisitedURL &site = sites[entry->second];
     site.visit_count += page.visit_count;
     site.score += page.score;
     site.last_visit_time = std::max(site.last_visit_time, page.last_visit_time);
@@ -63,15 +63,14 @@ void CollapseBySite(MostVisitedURLList& urls,
       has_root_title[entry->second] = true;
     }
   }
-  std::erase_if(sites, [&](const MostVisitedURL& site) {
-    return is_blocked(site.url);
-  });
+  std::erase_if(
+      sites, [&](const MostVisitedURL &site) { return is_blocked(site.url); });
   std::ranges::stable_sort(sites, std::ranges::greater(),
                            &MostVisitedURL::score);
   urls = std::move(sites);
 }
 
-GURL BlockedSiteUrl(const GURL& url) {
+GURL BlockedSiteUrl(const GURL &url) {
   const std::string key = growser_top_sites::SiteKey(url);
   if (key.empty() || url != url.GetWithEmptyPath()) {
     return url;
@@ -79,4 +78,4 @@ GURL BlockedSiteUrl(const GURL& url) {
   return GURL(base::StrCat({"https://", key, "/"}));
 }
 
-}  // namespace history
+} // namespace history

@@ -1,5 +1,5 @@
 diff --git a/components/history/core/browser/top_sites_impl.cc b/components/history/core/browser/top_sites_impl.cc
-index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..171469847e50bbae172d5a8489e5ecf5a2eaa7a2 100644
+index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..a11010d78d1b9a3bc76df80a02754dbea9b78be5 100644
 --- a/components/history/core/browser/top_sites_impl.cc
 +++ b/components/history/core/browser/top_sites_impl.cc
 @@ -4,6 +4,8 @@
@@ -48,7 +48,7 @@ index a9569ab5557ed807d2e1c5a71e66f0d1556b1ee5..171469847e50bbae172d5a8489e5ecf5
  
 -  return kTopSitesNumber + NumBlockedSites();
 +  // Growser-462: the pages of one site collapse into one entry.
-+  return kTopSitesNumber * 5 + NumBlockedSites();
++  return (kTopSitesNumber + NumBlockedSites()) * 10;
  }
  
  void TopSitesImpl::MoveStateToLoaded() {

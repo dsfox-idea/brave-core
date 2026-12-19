@@ -3,5 +3,6 @@ include_rules = [
   "+components/history",
   "+components/prefs",
   "+components/sync",
+  "+components/url_formatter",
   "+sql/test",
 ]
