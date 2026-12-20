@@ -1,0 +1,22 @@
+diff --git a/components/value_store/value_store_factory_impl.h b/components/value_store/value_store_factory_impl.h
+--- a/components/value_store/value_store_factory_impl.h
++++ b/components/value_store/value_store_factory_impl.h
+@@ -17,7 +17,9 @@
+ // A factory to create ValueStore instances.
+ class ValueStoreFactoryImpl : public ValueStoreFactory {
+  public:
+-  explicit ValueStoreFactoryImpl(const base::FilePath& profile_path);
++  enum class Source { kProfile, kForeignImport };
++  explicit ValueStoreFactoryImpl(const base::FilePath& profile_path,
++                                 Source source = Source::kProfile);
+   ValueStoreFactoryImpl(const ValueStoreFactoryImpl&) = delete;
+   ValueStoreFactoryImpl& operator=(const ValueStoreFactoryImpl&) = delete;
+
+@@ -34,6 +36,7 @@
+   base::FilePath GetDBPath(const base::FilePath& directory) const;
+
+   const base::FilePath profile_path_;
++  const Source source_;
+ };
+
+ }  // namespace value_store

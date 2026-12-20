@@ -1,0 +1,14 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/database_connection.h b/content/browser/indexed_db/instance/sqlite/database_connection.h
+--- a/content/browser/indexed_db/instance/sqlite/database_connection.h
++++ b/content/browser/indexed_db/instance/sqlite/database_connection.h
+@@ -284,7 +284,9 @@
+   // database as corrupt on failure.
+   StatusOr<mojo_base::BigBuffer> Decompress(
+       base::span<const uint8_t> compressed,
+-      int compression_type);
++      int compression_type,
++      int64_t object_store_id,
++      std::string_view encoded_key);
+
+   // Changes the size at which blobs are chunked.
+   static void OverrideMaxBlobSizeForTesting(base::ByteSize size);

@@ -1,0 +1,24 @@
+diff --git a/content/browser/indexed_db/BUILD.gn b/content/browser/indexed_db/BUILD.gn
+--- a/content/browser/indexed_db/BUILD.gn
++++ b/content/browser/indexed_db/BUILD.gn
+@@ -115,6 +115,10 @@
+     "//v8:v8_version",
+   ]
+
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
++
+   if (!is_android && !is_fuchsia) {
+     deps += [ "//third_party/zstd:compress" ]
+   }
+@@ -261,6 +265,9 @@
+     "//third_party/fuzztest",
+     "//third_party/leveldatabase",
+   ]
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
+ }
+
+ mojom("internals_mojo_bindings") {

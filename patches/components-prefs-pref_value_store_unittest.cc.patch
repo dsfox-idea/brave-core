@@ -1,0 +1,63 @@
+diff --git a/components/prefs/pref_value_store_unittest.cc b/components/prefs/pref_value_store_unittest.cc
+--- a/components/prefs/pref_value_store_unittest.cc
++++ b/components/prefs/pref_value_store_unittest.cc
+@@ -11,4 +11,5 @@
+ #include "base/memory/ref_counted.h"
+ #include "base/values.h"
++#include "build/build_config.h"
+ #include "components/prefs/pref_notifier.h"
+ #include "components/prefs/testing_pref_store.h"
+@@ -243,4 +244,53 @@
+ };
+
++#if BUILDFLAG(IS_MAC)
++TEST_F(PrefValueStoreTest, GrowserRejectsUserBasicAuthOverHttpOverride) {
++  const std::string name = "auth.basic_over_http_enabled";
++  const base::Value* value = nullptr;
++  default_pref_store_->SetBoolean(name, true);
++  recommended_pref_store_->SetBoolean(name, false);
++  user_pref_store_->SetBoolean(name, true);
++  extension_pref_store_->SetBoolean(name, true);
++  command_line_pref_store_->SetBoolean(name, true);
++  ASSERT_TRUE(pref_value_store_->GetValue(name, base::Value::Type::BOOLEAN,
++                                         &value));
++  EXPECT_FALSE(value->GetBool());
++  EXPECT_FALSE(pref_value_store_->PrefValueInUserStore(name));
++  managed_pref_store_->SetBoolean(name, true);
++  ASSERT_TRUE(pref_value_store_->GetValue(name, base::Value::Type::BOOLEAN,
++                                         &value));
++  EXPECT_TRUE(value->GetBool());
++}
++
++TEST_F(PrefValueStoreTest, GrowserSecurityPolicyRequiresTrustedStore) {
++  const base::Value* value = nullptr;
++  const std::string name = "enable_unsafe_swiftshader";
++  default_pref_store_->SetBoolean(name, false);
++  user_pref_store_->SetBoolean(name, true);
++  command_line_pref_store_->SetBoolean(name, true);
++  extension_pref_store_->SetBoolean(name, true);
++  ASSERT_TRUE(pref_value_store_->GetValue(name, base::Value::Type::BOOLEAN,
++                                         &value));
++  EXPECT_FALSE(value->GetBool());
++  EXPECT_FALSE(pref_value_store_->PrefValueInUserStore(name));
++
++  managed_pref_store_->SetBoolean(name, true);
++  ASSERT_TRUE(pref_value_store_->GetValue(name, base::Value::Type::BOOLEAN,
++                                         &value));
++  EXPECT_TRUE(value->GetBool());
++
++  const std::string web_security = "webkit.webprefs.web_security_enabled";
++  default_pref_store_->SetBoolean(web_security, true);
++  user_pref_store_->SetBoolean(web_security, false);
++  ASSERT_TRUE(pref_value_store_->GetValue(web_security,
++                                         base::Value::Type::BOOLEAN, &value));
++  EXPECT_TRUE(value->GetBool());
++
++  user_pref_store_->SetString("certificates.ca_certificates", "untrusted");
++  EXPECT_FALSE(pref_value_store_->GetValue("certificates.ca_certificates",
++                                          base::Value::Type::STRING, &value));
++}
++#endif
++
+ TEST_F(PrefValueStoreTest, GetValue) {
+   const base::Value* value;

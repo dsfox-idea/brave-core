@@ -9,3 +9,23 @@ substitutions:
     regex:
       pattern: 'if (enable_desktop_android_extensions) {'
       replace: 'if (is_android && enable_extensions_core) {'
+  - description: Require Touch ID for sensitive extension installations on macOS.
+    regex:
+      pattern: |2-
+          if (is_chromeos) {
+            deps += [ "//components/user_manager" ]
+          }
+        }
+
+        source_set("webstore_installer")
+      replace: |2-
+          if (is_mac) {
+            deps += [ "//brave/browser/extensions/install_auth" ]
+          }
+
+          if (is_chromeos) {
+            deps += [ "//components/user_manager" ]
+          }
+        }
+
+        source_set("webstore_installer")

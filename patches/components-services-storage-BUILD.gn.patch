@@ -1,0 +1,24 @@
+diff --git a/components/services/storage/BUILD.gn b/components/services/storage/BUILD.gn
+--- a/components/services/storage/BUILD.gn
++++ b/components/services/storage/BUILD.gn
+@@ -128,6 +128,9 @@
+     "//storage/browser",
+     "//storage/common",
+   ]
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
+ }
+
+ # This is its own component target because it exposes global state to multiple
+@@ -236,5 +239,10 @@
+     deps += [ "//components/test:service_worker_test_bundle_data" ]
+   }
+
++  if (is_mac) {
++    sources += [ "//brave/components/storage_crypto/local_storage_encryption_unittest.cc" ]
++    deps += [ "//brave/components/storage_crypto" ]
++  }
++
+   data = [ "//components/services/storage/test_data/" ]
+ }

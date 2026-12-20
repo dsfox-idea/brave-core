@@ -830,8 +830,8 @@ if (is_win || is_android) {
 }
 
 if (is_mac) {
-  brave_chrome_framework_public_deps = [ "//brave:framework_bundle_data" ]
-  brave_chrome_framework_bundle_deps = [ "//brave:framework_bundle_data" ]
+  brave_chrome_framework_public_deps = []
+  brave_chrome_framework_bundle_deps = []
 
   if (enable_sparkle) {
     # This has to be a bundle_dep of the framework. A dep in the framework's
@@ -989,4 +989,8 @@ if (enable_brave_wallet) {
 
 if (deprecate_ipfs) {
   brave_chrome_browser_prefs_impl_deps += [ "//brave/components/ipfs" ]
+}
+
+if (is_mac) {
+  brave_chrome_browser_deps += [ "//brave/components/storage_crypto" ]
 }

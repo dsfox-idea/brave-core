@@ -1,0 +1,63 @@
+diff --git a/content/browser/indexed_db/instance/backing_store_unittest.cc b/content/browser/indexed_db/instance/backing_store_unittest.cc
+--- a/content/browser/indexed_db/instance/backing_store_unittest.cc
++++ b/content/browser/indexed_db/instance/backing_store_unittest.cc
+@@ -8,6 +8,11 @@
+ #include <string>
+
+ #include "base/files/file.h"
++#include "base/files/file_enumerator.h"
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "base/files/file_util.h"
+ #include "base/strings/strcat.h"
+ #include "base/strings/string_number_conversions.h"
+@@ -63,6 +68,47 @@
+     [](const testing::TestParamInfo<BackingStoreTest::ParamType>& info) {
+       return info.param ? "Sqlite" : "LevelDb";
+     });
++
++#if BUILDFLAG(IS_MAC)
++TEST_P(BackingStoreTest, ProtectedRecordsSurviveReopen) {
++  growser::storage_crypto::ScopedTestKey test_key;
++  constexpr std::string_view marker = "idb-private-record-7a3e85107746";
++  {
++    ASSERT_OK_AND_ASSIGN(auto db, backing_store()->CreateOrOpenDatabase(u"db"));
++    CreateObjectStore(*db);
++    auto write = CreateAndBeginTransaction(
++        *db, blink::mojom::IDBTransactionMode::ReadWrite);
++    IndexedDBValue value;
++    value.bits = mojo_base::BigBuffer(base::as_byte_span(marker));
++    ASSERT_TRUE(write->PutRecord(1, key1_, std::move(value)).has_value());
++    CommitTransactionAndVerify(std::move(write));
++  }
++  DestroyFactoryAndBackingStore();
++  task_environment_.RunUntilIdle();
++  base::FileEnumerator files(temp_dir_.GetPath(), /*recursive=*/true,
++                             base::FileEnumerator::FILES);
++  for (auto path = files.Next(); !path.empty(); path = files.Next()) {
++    std::string bytes;
++    ASSERT_TRUE(base::ReadFileToString(path, &bytes));
++    EXPECT_EQ(std::string::npos, bytes.find(marker));
++  }
++
++  CreateFactoryAndBackingStore();
++  ASSERT_OK_AND_ASSIGN(auto db, backing_store()->CreateOrOpenDatabase(u"db"));
++  auto read = CreateAndBeginTransaction(
++      *db, blink::mojom::IDBTransactionMode::ReadOnly);
++  ASSERT_OK_AND_ASSIGN(auto value, read->GetRecord(1, key1_));
++  EXPECT_EQ(base::as_byte_span(marker), base::span(value.bits));
++  ASSERT_OK_AND_ASSIGN(
++      auto cursor,
++      read->OpenObjectStoreCursor(1, IndexedDBKeyRange(),
++                                  blink::mojom::IDBCursorDirection::Next));
++  ASSERT_TRUE(cursor);
++  EXPECT_EQ(base::as_byte_span(marker), base::span(cursor->GetValue().bits));
++  cursor.reset();
++  CommitTransactionAndVerify(std::move(read));
++}
++#endif
+
+ TEST_P(BackingStoreTest, PutGetConsistency) {
+   const IndexedDBKey& key = key1_;

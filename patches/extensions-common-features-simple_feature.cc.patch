@@ -1,0 +1,18 @@
+diff --git a/extensions/common/features/simple_feature.cc b/extensions/common/features/simple_feature.cc
+--- a/extensions/common/features/simple_feature.cc
++++ b/extensions/common/features/simple_feature.cc
+@@ -701,6 +701,14 @@
+     int context_id,
+     bool check_developer_mode) const {
+   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
++  // Check both permission names and API namespaces, including individual
++  // methods. This applies to restored grants and optional permissions too.
++  const auto root = name().substr(0, name().find('.'));
++  if (root == "cookies" || root == "debugger" || root == "webRequest" ||
++      root == "webRequestBlocking" || root == "webRequestAuthProvider") {
++    return CreateAvailability(AvailabilityResult::kNotPresent);
++  }
++
+   const auto allowed_platforms = platforms();
+   if (!allowed_platforms.empty() &&
+       !std::ranges::contains(allowed_platforms, platform)) {

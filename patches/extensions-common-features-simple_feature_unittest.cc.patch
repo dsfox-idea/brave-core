@@ -1,0 +1,36 @@
+diff --git a/extensions/common/features/simple_feature_unittest.cc b/extensions/common/features/simple_feature_unittest.cc
+--- a/extensions/common/features/simple_feature_unittest.cc
++++ b/extensions/common/features/simple_feature_unittest.cc
+@@ -674,6 +674,32 @@
+                     ManifestLocation::kInvalidLocation, -1,
+                     Feature::UNSPECIFIED_PLATFORM, kUnspecifiedContextId)
+                 .result());
++}
++
++TEST_F(SimpleFeatureTest, GrowserRestrictedNamespaces) {
++  static constexpr SimpleFeatureData kRestricted[] = {
++      {.feature = {.name = "cookies"}},
++      {.feature = {.name = "cookies.getAll"}},
++      {.feature = {.name = "debugger"}},
++      {.feature = {.name = "webRequest"}},
++      {.feature = {.name = "webRequestBlocking"}},
++      {.feature = {.name = "webRequestAuthProvider"}},
++  };
++  for (auto data : {StaticFeatureData(kRestricted[0]),
++                    StaticFeatureData(kRestricted[1]),
++                    StaticFeatureData(kRestricted[2]),
++                    StaticFeatureData(kRestricted[3]),
++                    StaticFeatureData(kRestricted[4]),
++                    StaticFeatureData(kRestricted[5])}) {
++    SimpleFeature feature{data};
++    EXPECT_EQ(Feature::AvailabilityResult::kNotPresent,
++              feature.IsAvailableToEnvironment(kUnspecifiedContextId).result());
++  }
++  static constexpr SimpleFeatureData kRules = {
++      .feature = {.name = "declarativeNetRequest"}};
++  SimpleFeature rules{StaticFeatureData(kRules)};
++  EXPECT_TRUE(rules.IsAvailableToEnvironment(kUnspecifiedContextId)
++                  .is_available());
+ }
+
+ TEST_F(SimpleFeatureTest, StaticIdentityStrings) {

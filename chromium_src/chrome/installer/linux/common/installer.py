@@ -117,18 +117,4 @@ def get_resource_artifacts(self, original_method) -> list[Artifact]:
             StandardPermissions.REGULAR,
         )
     )
-    # localization files for Brave extension
-    locales_dir = self.output_dir / pathlib.Path(
-        "resources/brave_extension/_locales"
-    )
-    for locale in locales_dir.iterdir():
-        locale_file = locale / "messages.json"
-        artifacts.append(
-            Artifact(
-                locale_file,
-                locale_file.relative_to(self.output_dir),
-                ArtifactType.RESOURCE,
-                StandardPermissions.REGULAR,
-            )
-        )
     return artifacts

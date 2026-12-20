@@ -1,0 +1,83 @@
+diff --git a/net/cert/cert_verify_proc_builtin_unittest.cc b/net/cert/cert_verify_proc_builtin_unittest.cc
+--- a/net/cert/cert_verify_proc_builtin_unittest.cc
++++ b/net/cert/cert_verify_proc_builtin_unittest.cc
+@@ -212,6 +212,23 @@
+  public:
+   bssl::TrustStore* GetTrustStore() override { return &trust_store_; }
+
++#if BUILDFLAG(IS_MAC)
++  // Tests supply synthetic authorities, independent of the machine's roots.
++  bssl::TrustStore* GetPublicRootStore() override {
++    return public_store_available_ ? &public_store_ : nullptr;
++  }
++
++  void ConfigurePublicStore(const CertVerifyProc::InstanceParams& params) {
++    public_store_.AddTrustStore(&trust_store_);
++    public_store_.AddTrustStore(&public_anchors_);
++    for (const auto& cert : params.additional_trust_anchors) {
++      public_anchors_.AddTrustAnchor(cert);
++    }
++  }
++
++  void ClearPublicStore() { public_store_available_ = false; }
++#endif
++
+   bool IsKnownRoot(const bssl::ParsedCertificate* trust_anchor) const override {
+     return mock_is_known_root_;
+   }
+@@ -358,6 +375,11 @@
+
+  private:
+   bssl::TrustStoreCollection trust_store_;
++#if BUILDFLAG(IS_MAC)
++  bool public_store_available_ = true;
++  bssl::TrustStoreInMemory public_anchors_;
++  bssl::TrustStoreCollection public_store_;
++#endif
+   bool mock_is_known_root_ = false;
+   bool mock_is_known_mtc_anchor_ = false;
+ #if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
+@@ -489,6 +511,9 @@
+       std::optional<base::Time> current_time = std::nullopt) {
+     auto mock_system_trust_store = std::make_unique<MockSystemTrustStore>();
+     mock_system_trust_store_ = mock_system_trust_store.get();
++#if BUILDFLAG(IS_MAC)
++    mock_system_trust_store_->ConfigurePublicStore(instance_params);
++#endif
+     auto mock_ct_verifier = std::make_unique<MockCTVerifier>();
+     mock_ct_verifier_ = mock_ct_verifier.get();
+     mock_ct_policy_enforcer_ = base::MakeRefCounted<MockCTPolicyEnforcer>();
+@@ -575,6 +600,10 @@
+     mock_system_trust_store_->AddTrustStore(store);
+   }
+
++#if BUILDFLAG(IS_MAC)
++  void ClearPublicStore() { mock_system_trust_store_->ClearPublicStore(); }
++#endif
++
+   void SetMockIsKnownRoot(bool is_known_root) {
+     mock_system_trust_store_->SetMockIsKnownRoot(is_known_root);
+   }
+@@ -706,6 +735,22 @@
+     EXPECT_TRUE(verify_result.cert_status & CERT_STATUS_REV_CHECKING_ENABLED);
+   }
+ }
++
++#if BUILDFLAG(IS_MAC)
++TEST_F(CertVerifyProcBuiltinTest, GrowserNoPublicRootsRejectsLocalAnchor) {
++  auto [leaf, intermediate, root] = CertBuilder::CreateSimpleChain3();
++  InitializeVerifyProc(CreateParams({root->GetX509Certificate()}));
++  ClearPublicStore();
++  CertVerifyResult result;
++  NetLogSource source;
++  TestCompletionCallback callback;
++  Verify(leaf->GetX509CertificateChain(), "www.example.com",
++         CertVerifyProc::VERIFY_DISABLE_NETWORK_FETCHES, &result, &source,
++         callback.callback());
++  EXPECT_THAT(callback.WaitForResult(), IsError(ERR_CERT_AUTHORITY_INVALID));
++  EXPECT_TRUE(result.cert_status & CERT_STATUS_AUTHORITY_INVALID);
++}
++#endif
+
+ TEST_F(CertVerifyProcBuiltinTest, SimpleSuccess) {
+   auto [leaf, intermediate, root] = CertBuilder::CreateSimpleChain3();

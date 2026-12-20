@@ -18,3 +18,13 @@ index c25e90af7d85e02f275e04a374624468e2470cae..3f0ef50b4b8b560775fc1461c5413226
    // Start listening for cookie changes there. The OTR receiver may already
    // be bound if MaybeStartListening() raced this callback (e.g. the
    // off-the-record context already existed when StartObserving() was
+@@ -882,8 +884,7 @@
+
+ CookiesAPI::CookiesAPI(content::BrowserContext* context)
+     : browser_context_(context) {
+-  EventRouter::Get(browser_context_)
+-      ->RegisterObserver(this, api::cookies::OnChanged::kEventName);
++  // Growser must not revive previously persisted cookies.onChanged listeners.
+ }
+
+ CookiesAPI::~CookiesAPI() = default;

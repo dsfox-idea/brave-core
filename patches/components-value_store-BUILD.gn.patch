@@ -1,0 +1,24 @@
+diff --git a/components/value_store/BUILD.gn b/components/value_store/BUILD.gn
+--- a/components/value_store/BUILD.gn
++++ b/components/value_store/BUILD.gn
+@@ -27,6 +27,9 @@
+     "//base",
+     "//third_party/abseil-cpp:absl",
+   ]
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
+ }
+
+ source_set("test_support") {
+@@ -68,6 +71,10 @@
+     "//testing/gtest",
+   ]
+
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
++
+   if (is_ios) {
+     deps += [ "//components/test:value_store_test_bundle_data" ]
+   }

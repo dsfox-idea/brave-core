@@ -1,0 +1,76 @@
+diff --git a/components/value_store/leveldb_value_store_unittest.cc b/components/value_store/leveldb_value_store_unittest.cc
+--- a/components/value_store/leveldb_value_store_unittest.cc
++++ b/components/value_store/leveldb_value_store_unittest.cc
+@@ -15,6 +15,11 @@
+ #include "base/test/bind.h"
+ #include "base/test/task_environment.h"
+ #include "base/values.h"
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/storage_crypto.h"
++#include "components/value_store/value_store_factory_impl.h"
++#endif
+ #include "components/value_store/value_store_test_suite.h"
+ #include "testing/gtest/include/gtest/gtest.h"
+ #include "third_party/leveldatabase/env_chromium.h"
+@@ -81,6 +86,60 @@
+   std::unique_ptr<LeveldbValueStore> store_;
+   base::ScopedTempDir database_dir_;
+ };
++
++#if BUILDFLAG(IS_MAC)
++TEST(ExtensionLocalEncryptionTest, MigratesAndRejectsSwappedValues) {
++  base::test::TaskEnvironment task_environment;
++  growser::storage_crypto::ScopedTestKey scoped_key;
++  base::ScopedTempDir profile;
++  ASSERT_TRUE(profile.CreateUniqueTempDir());
++  const auto directory =
++      base::FilePath("Local Extension Settings").AppendASCII("test-extension");
++  const auto path = profile.GetPath().Append(directory);
++  auto factory = base::MakeRefCounted<ValueStoreFactoryImpl>(profile.GetPath());
++
++  // Simulate existing JSON data, bypassing the Growser destination factory.
++  {
++    auto source = base::MakeRefCounted<ValueStoreFactoryImpl>(
++        profile.GetPath(), ValueStoreFactoryImpl::Source::kForeignImport);
++    auto legacy = source->CreateValueStore(directory, kDatabaseUMAClientName);
++    ASSERT_TRUE(legacy->Set(ValueStore::DEFAULTS, "old", base::Value("legacy"))
++                    .status().ok());
++  }
++  {
++    auto store = factory->CreateValueStore(directory, kDatabaseUMAClientName);
++    auto result = store->Get("old");
++    ASSERT_TRUE(result.status().ok());
++    ASSERT_TRUE(result.settings().FindString("old"));
++    EXPECT_EQ("legacy", *result.settings().FindString("old"));
++    ASSERT_TRUE(store->Set(ValueStore::DEFAULTS, "new", base::Value("fresh"))
++                    .status().ok());
++    EXPECT_EQ(2u, store->GetKeys().settings().size());
++    EXPECT_EQ(2u, store->Get().settings().size());
++  }
++
++  std::string ciphertext;
++  {
++    std::unique_ptr<leveldb::DB> db;
++    ASSERT_TRUE(leveldb_env::OpenDB(leveldb_env::Options(), path.value(), &db)
++                    .ok());
++    ASSERT_TRUE(db->Get({}, "old", &ciphertext).ok());
++    EXPECT_TRUE(growser::storage_crypto::IsEncrypted(ciphertext));
++    std::string fresh;
++    ASSERT_TRUE(db->Get({}, "new", &fresh).ok());
++    EXPECT_TRUE(growser::storage_crypto::IsEncrypted(fresh));
++    ASSERT_TRUE(db->Put({}, "new", ciphertext).ok());
++  }
++  {
++    auto store = factory->CreateValueStore(directory, kDatabaseUMAClientName);
++    EXPECT_EQ(ValueStore::OTHER_ERROR, store->Get("new").status().code);
++    EXPECT_EQ(ValueStore::OTHER_ERROR, store->Get().status().code);
++    // Authentication failure must not invoke destructive JSON repair.
++    EXPECT_EQ(ValueStore::OTHER_ERROR, store->Get("new").status().code);
++    EXPECT_TRUE(store->Get("old").status().ok());
++  }
++}
++#endif
+
+ // Check that we can restore a single corrupted key in the LeveldbValueStore.
+ TEST_F(LeveldbValueStoreUnitTest, RestoreKeyTest) {

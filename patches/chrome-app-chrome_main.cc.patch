@@ -14,3 +14,19 @@ index 199142d67135ea46b9aa232c0283ad7d21f7b3f1..eef15a7490768a80d7174d87e9c7d54a
        {.exe_entry_point_ticks = base::TimeTicks::Now()});
  #endif
    content::ContentMainParams params(&chrome_main_delegate);
+@@ -165,4 +165,15 @@
+   base::CommandLine* command_line(base::CommandLine::ForCurrentProcess());
+
++#if BUILDFLAG(IS_MAC)
++  // Before any profile migration, singleton notification or flag expansion.
++  // Match ContentMain's browser classification, including an empty --type.
++  if (command_line->GetSwitchValueASCII(switches::kProcessType).empty() &&
++      growser::launch_security::RejectInitialLaunch(
++          *command_line, base::Environment::Create()->HasVar("SSLKEYLOGFILE"))) {
++    std::cerr << "Growser rejected an unsafe launch configuration.\n";
++    return EXIT_FAILURE;
++  }
++#endif
++
+   // Capture the unpolluted command line snapshot in the browser process.
+   // This must happen immediately after CommandLine::Init to ensure we capture

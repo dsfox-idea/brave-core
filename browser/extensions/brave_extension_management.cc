@@ -5,11 +5,9 @@
 
 #include "brave/browser/extensions/brave_extension_management.h"
 
-#include <memory>
 
 #include "base/functional/bind.h"
 #include "brave/browser/brave_browser_process.h"
-#include "brave/browser/extensions/brave_extension_provider.h"
 #include "brave/browser/tor/tor_profile_service_factory.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "chrome/browser/browser_process.h"
@@ -30,7 +28,6 @@ BraveExtensionManagement::BraveExtensionManagement(Profile* profile)
     : ExtensionManagement(profile) {
   extension_registry_observer_.Observe(
       ExtensionRegistry::Get(static_cast<content::BrowserContext*>(profile)));
-  providers_.push_back(std::make_unique<BraveExtensionProvider>());
   if (g_browser_process->local_state()) {
     local_state_pref_change_registrar_.Init(g_browser_process->local_state());
 #if BUILDFLAG(ENABLE_TOR)

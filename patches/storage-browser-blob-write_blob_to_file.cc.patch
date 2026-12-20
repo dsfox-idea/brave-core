@@ -1,0 +1,196 @@
+diff --git a/storage/browser/blob/write_blob_to_file.cc b/storage/browser/blob/write_blob_to_file.cc
+--- a/storage/browser/blob/write_blob_to_file.cc
++++ b/storage/browser/blob/write_blob_to_file.cc
+@@ -30,6 +30,16 @@
+ #include "storage/common/file_system/file_system_mount_option.h"
+ #include "third_party/blink/public/common/blob/blob_utils.h"
+
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "base/rand_util.h"
++#include "base/strings/string_view_util.h"
++#include "base/threading/sequence_bound.h"
++#include "brave/components/storage_crypto/indexed_db_blob.h"
++#include "net/base/io_buffer.h"
++#include "net/base/net_errors.h"
++#endif
++
+ namespace storage {
+ namespace {
+ using DelegateNoProgressWriteCallback = base::OnceCallback<void(
+@@ -38,6 +48,113 @@
+     FileWriterDelegate::WriteProgressStatus write_status)>;
+ using CopyCallback = base::OnceCallback<mojom::WriteBlobToFileResult(
+     file_access::ScopedFileAccess)>;
++
++#if BUILDFLAG(IS_MAC)
++namespace blob_crypto = growser::storage_crypto::idb_blob;
++
++bool ProtectIndexedDBBlob(const base::FilePath& path) {
++  // GetBlobFileNameForKey() uses <store>/<db id>/<shard>/<blob id>.
++  const auto store = path.DirName().DirName().DirName().BaseName().value();
++  return (store == "indexeddb.blob" || store.ends_with(".indexeddb.blob")) &&
++         growser::storage_crypto::IsEnabled();
++}
++
++class ProtectedBlobFile {
++ public:
++  ProtectedBlobFile(const base::FilePath& path, uint64_t size)
++      : file_(path, base::File::FLAG_WRITE | base::File::FLAG_CREATE_ALWAYS),
++        size_(size),
++        header_(std::string(blob_crypto::kMagic) +
++                base::RandBytesAsString(blob_crypto::kIdSize)) {}
++
++  int Write(scoped_refptr<net::IOBuffer> buffer, int length) {
++    return Append(buffer->span().first(base::checked_cast<size_t>(length)))
++               ? length
++               : net::ERR_FAILED;
++  }
++
++  bool Append(base::span<const uint8_t> input) {
++    if (!file_.IsValid() || input.size() > size_ - received_) {
++      return false;
++    }
++    if (!received_ &&
++        !file_.WriteAtCurrentPosAndCheck(base::as_byte_span(header_))) {
++      return false;
++    }
++    while (!input.empty()) {
++      const size_t take =
++          std::min(input.size(), blob_crypto::kBlockSize - pending_.size());
++      pending_.append(base::as_string_view(input.take_first(take)));
++      received_ += take;
++      if (pending_.size() == blob_crypto::kBlockSize || received_ == size_) {
++        auto sealed = growser::storage_crypto::Seal(
++            pending_, blob_crypto::BlockContext(header_, size_, block_++));
++        if (!sealed ||
++            sealed->size() !=
++                pending_.size() + growser::storage_crypto::kOverhead ||
++            !file_.WriteAtCurrentPosAndCheck(base::as_byte_span(*sealed))) {
++          return false;
++        }
++        pending_.clear();
++      }
++    }
++    return true;
++  }
++
++  int Flush() {
++    return received_ == size_ && file_.Flush() ? net::OK : net::ERR_FAILED;
++  }
++
++ private:
++  base::File file_;
++  const uint64_t size_;
++  const std::string header_;
++  uint64_t received_ = 0;
++  uint64_t block_ = 0;
++  std::string pending_;
++};
++
++// FileWriterDelegate supplies one buffer at a time. Queue encryption and I/O
++// together so neither blocks the browser IO thread.
++class ProtectedBlobWriter final : public FileStreamWriter {
++ public:
++  ProtectedBlobWriter(const base::FilePath& path, uint64_t size)
++      : file_(base::ThreadPool::CreateSequencedTaskRunner(
++                  {base::MayBlock(), base::TaskPriority::USER_VISIBLE}),
++              path,
++              size) {}
++
++  int Write(net::IOBuffer* buffer,
++            int length,
++            net::CompletionOnceCallback callback) override {
++    file_.AsyncCall(&ProtectedBlobFile::Write)
++        .WithArgs(base::WrapRefCounted(buffer), length)
++        .Then(base::BindOnce(&ProtectedBlobWriter::Complete,
++                             weak_factory_.GetWeakPtr(), std::move(callback)));
++    return net::ERR_IO_PENDING;
++  }
++
++  int Cancel(net::CompletionOnceCallback callback) override {
++    weak_factory_.InvalidateWeakPtrs();
++    return net::OK;
++  }
++
++  int Flush(FlushMode mode, net::CompletionOnceCallback callback) override {
++    file_.AsyncCall(&ProtectedBlobFile::Flush)
++        .Then(base::BindOnce(&ProtectedBlobWriter::Complete,
++                             weak_factory_.GetWeakPtr(), std::move(callback)));
++    return net::ERR_IO_PENDING;
++  }
++
++ private:
++  void Complete(net::CompletionOnceCallback callback, int status) {
++    std::move(callback).Run(status);
++  }
++
++  base::SequenceBound<ProtectedBlobFile> file_;
++  base::WeakPtrFactory<ProtectedBlobWriter> weak_factory_{this};
++};
++#endif  // BUILDFLAG(IS_MAC)
+
+ struct WriteState {
+   std::unique_ptr<FileWriterDelegate> delegate;
+@@ -175,6 +292,33 @@
+     return mojom::WriteBlobToFileResult::kInvalidBlob;
+   }
+
++#if BUILDFLAG(IS_MAC)
++  if (size > 0 && ProtectIndexedDBBlob(copy_to)) {
++    base::File input(copy_from, base::File::FLAG_OPEN | base::File::FLAG_READ);
++    if (!input.IsValid() ||
++        input.Seek(base::File::FROM_BEGIN, offset) != offset) {
++      return mojom::WriteBlobToFileResult::kIOError;
++    }
++    ProtectedBlobFile output(copy_to, size);
++    std::vector<uint8_t> buffer(blob_crypto::kBlockSize);
++    for (int64_t remaining = size; remaining > 0;) {
++      auto piece = base::span(buffer).first(base::checked_cast<size_t>(
++          std::min<int64_t>(remaining, blob_crypto::kBlockSize)));
++      if (!input.ReadAtCurrentPosAndCheck(piece) || !output.Append(piece)) {
++        base::DeleteFile(copy_to);
++        return mojom::WriteBlobToFileResult::kIOError;
++      }
++      remaining -= piece.size();
++    }
++    if (flush_on_close && output.Flush() != net::OK) {
++      base::DeleteFile(copy_to);
++      return mojom::WriteBlobToFileResult::kIOError;
++    }
++    return last_modified ? SetFileModificationTime(copy_to, *last_modified)
++                         : mojom::WriteBlobToFileResult::kSuccess;
++  }
++#endif
++
+   // Do a full file copy if the sizes match and there is no offset.
+   if (info.size == size && offset == 0) {
+     if (!base::CopyFile(copy_from, copy_to)) {
+@@ -368,13 +512,20 @@
+     return;
+   }
+
+-  std::unique_ptr<FileStreamWriter> writer =
+-      FileStreamWriter::CreateForLocalFile(
+-          base::ThreadPool::CreateTaskRunner(
+-              {base::MayBlock(), base::TaskPriority::USER_VISIBLE})
+-              .get(),
+-          file_path, /*initial_offset=*/0,
+-          FileStreamWriter::CREATE_NEW_FILE_ALWAYS);
++  std::unique_ptr<FileStreamWriter> writer;
++#if BUILDFLAG(IS_MAC)
++  if (expected_size && ProtectIndexedDBBlob(file_path)) {
++    writer = std::make_unique<ProtectedBlobWriter>(file_path, expected_size);
++  } else
++#endif
++  {
++    writer = FileStreamWriter::CreateForLocalFile(
++        base::ThreadPool::CreateTaskRunner(
++            {base::MayBlock(), base::TaskPriority::USER_VISIBLE})
++            .get(),
++        file_path, /*initial_offset=*/0,
++        FileStreamWriter::CREATE_NEW_FILE_ALWAYS);
++  }
+
+   FlushPolicy policy = flush_on_write || last_modified
+                            ? FlushPolicy::FLUSH_ON_COMPLETION

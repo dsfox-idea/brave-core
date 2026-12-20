@@ -24,14 +24,12 @@ index 2f5f748741ce0c0359f7a2197325e42456ea3f3c..fd16d013bdcf7524a673013666739b9e
    if (base::FeatureList::IsEnabled(
            omnibox::kAimEligibilityComponentExtension)) {
      AddComponentResourceEntries(kAimEligibilityExtensionResources);
-@@ -204,6 +209,12 @@ ChromeComponentExtensionResourceManager::Data::Data() {
+@@ -204,6 +209,10 @@ ChromeComponentExtensionResourceManager::Data::Data() {
          std::move(pdf_viewer_replacements);
    }
  #endif
 +  }();
 +  #if BUILDFLAG(ENABLE_EXTENSIONS)
-+  AddComponentResourceEntries(kBraveExtension);
-+  AddComponentResourceEntries(kBraveExtensionGenerated);
 +  AddComponentResourceEntries(kWebharvester);
 +  #endif
  }

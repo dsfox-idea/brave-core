@@ -415,6 +415,12 @@ Or change later at <ph name="SETTINGS_EXTENIONS_LINK">$2<ex>brave://settings/ext
       </message>
 
       <!-- Extensions -->
+      <message name="IDS_GROWSER_EXTENSION_TOUCH_ID_REASON" desc="Touch ID prompt before installing an extension with sensitive permissions">
+        Allow “<ph name="EXTENSION_NAME">$1<ex>Example Extension</ex></ph>” to install with sensitive permissions.
+      </message>
+      <message name="IDS_GROWSER_EXTENSION_TOUCH_ID_FAILED" desc="Installation error when Touch ID is unavailable, cancelled, or fails">
+        This extension requires Touch ID approval. Installation stopped.
+      </message>
       <message name="IDS_UNVETTED_EXTENSION_INSTALL_PROMPT_TITLE" desc="Titlebar of the extension or app installation prompt which was not vetted by Growser. Asks the user if they want to install a particular extension or app.">
         Growser does not review extensions for security and safety. Install "<ph name="EXTENSION_NAME">$1<ex>Gmail Checker</ex></ph>" only if you trust the developer.
       </message>

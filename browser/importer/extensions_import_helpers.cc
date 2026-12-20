@@ -63,7 +63,8 @@ base::expected<std::vector<ImportingExtension>, bool> GetExtensionsList(
   }
 
   auto source_store_factory =
-      base::MakeRefCounted<value_store::ValueStoreFactoryImpl>(source_profile);
+      base::MakeRefCounted<value_store::ValueStoreFactoryImpl>(
+          source_profile, value_store::ValueStoreFactoryImpl::Source::kForeignImport);
 
   for (const auto& extension_id : *extensions) {
     const auto value_store =
@@ -101,7 +102,8 @@ bool ImportLocalExtensionSettings(const std::string& extension_id,
                                   const base::FilePath& source_profile,
                                   const base::FilePath& target_profile) {
   auto source_store_factory =
-      base::MakeRefCounted<value_store::ValueStoreFactoryImpl>(source_profile);
+      base::MakeRefCounted<value_store::ValueStoreFactoryImpl>(
+          source_profile, value_store::ValueStoreFactoryImpl::Source::kForeignImport);
   auto source_store = extensions::value_store_util::CreateSettingsStore(
       extensions::settings_namespace::LOCAL,
       extensions::value_store_util::ModelType::EXTENSION, extension_id,

@@ -156,10 +156,18 @@ source_set("unit_tests") {
     # The keychain migration test exercises the pre-rebrand item copy
     # (growser#128 session: brave-safe-storage -> growser-safe-storage).
     sources += [
+      "extensions/install_auth/install_auth_unittest.mm",
       "growser_keychain_migration_unittest.mm",
       "growser_safe_storage_unittest.mm",
     ]
+    frameworks = [ "LocalAuthentication.framework" ]
 
-    deps += [ "//components/os_crypt/common:keychain_password_mac" ]
+    deps += [
+      "//brave/browser/extensions/install_auth",
+      "//components/os_crypt/common:keychain_password_mac",
+      "//crypto",
+      "//extensions:test_support",
+      "//extensions/common",
+    ]
   }
 }

@@ -24,9 +24,6 @@ const start = (
   if (options.no_sandbox) {
     braveArgs.push('--no-sandbox')
   }
-  if (options.disable_brave_extension) {
-    braveArgs.push('--disable-brave-extension')
-  }
   if (options.disable_brave_rewards_extension) {
     braveArgs.push('--disable-brave-rewards-extension')
   }

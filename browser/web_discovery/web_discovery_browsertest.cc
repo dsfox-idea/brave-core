@@ -15,10 +15,8 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
-#include "extensions/browser/background_script_executor.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/common/constants.h"
-#include "extensions/test/extension_background_page_waiter.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 namespace web_discovery {
@@ -59,35 +57,10 @@ IN_PROC_BROWSER_TEST_F(WebDiscoveryTest, InfobarAddedTest) {
   EXPECT_EQ(infobar.get(), infobar->content_view_->parent());
 }
 
-// Verifies that the WDP JS module loads without errors in the Brave Extension
-// background page. This catches webpack bundling regressions.
-IN_PROC_BROWSER_TEST_F(WebDiscoveryTest, ExtensionModuleLoads) {
+IN_PROC_BROWSER_TEST_F(WebDiscoveryTest, DoesNotLoadBraveExtension) {
   browser()->GetProfile()->GetPrefs()->SetBoolean(kWebDiscoveryEnabled, true);
-
-  // Wait for the extension to reload with its background page after the pref
-  // change triggers BraveComponentLoader::UpdateBraveExtension().
   auto* registry = extensions::ExtensionRegistry::Get(browser()->GetProfile());
-  const auto* extension =
-      registry->enabled_extensions().GetByID(brave_extension_id);
-  ASSERT_TRUE(extension);
-  extensions::ExtensionBackgroundPageWaiter(browser()->GetProfile(), *extension)
-      .WaitForBackgroundOpen();
-
-  // setWDPStartedCallbackForTesting fires immediately if WDP is already
-  // running, or once start() completes.
-  constexpr char kScript[] = R"((async () => {
-    await new Promise(resolve => {
-      window.setWDPStartedCallbackForTesting(() => {
-        chrome.test.sendScriptResult(true);
-        resolve();
-      });
-    });
-  })();)";
-
-  base::Value result = extensions::BackgroundScriptExecutor::ExecuteScript(
-      browser()->GetProfile(), brave_extension_id, kScript,
-      extensions::BackgroundScriptExecutor::ResultCapture::kSendScriptResult);
-  EXPECT_EQ(true, result);
+  EXPECT_FALSE(registry->GetInstalledExtension(brave_extension_id));
 }
 
 }  // namespace web_discovery

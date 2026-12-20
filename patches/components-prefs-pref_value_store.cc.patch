@@ -1,0 +1,30 @@
+diff --git a/components/prefs/pref_value_store.cc b/components/prefs/pref_value_store.cc
+--- a/components/prefs/pref_value_store.cc
++++ b/components/prefs/pref_value_store.cc
+@@ -11,4 +11,8 @@
+
+ #include "base/logging.h"
++#include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "components/prefs/growser_policy_prefs.h"
++#endif
+ #include "components/prefs/pref_notifier.h"
+
+@@ -252,6 +256,16 @@
+   // values with the incorrect type will be ignored.
+   const PrefStore* store = GetPrefStore(static_cast<PrefStoreType>(store_type));
+-  if (store && store->GetValue(name, out_value))
++  if (store && store->GetValue(name, out_value)) {
++#if BUILDFLAG(IS_MAC)
++    // Filter before reporting the controlling store as well as the value.
++    if ((store_type == USER_STORE || store_type == EXTENSION_STORE ||
++         store_type == COMMAND_LINE_STORE) &&
++        IsGrowserPolicyOnlyPref(name)) {
++      *out_value = nullptr;
++      return false;
++    }
++#endif
+     return true;
++  }
+
+   // No valid value found for the given preference name: set the return value

@@ -23,6 +23,9 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "build/build_config.h"
+#if BUILDFLAG(IS_MAC)
+#include "brave/components/storage_crypto/storage_crypto.h"
+#endif
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/common/chrome_features.h"
@@ -79,6 +82,9 @@ ChromeBrowserMainParts::ChromeBrowserMainParts(bool is_integration_test,
 ChromeBrowserMainParts::~ChromeBrowserMainParts() = default;
 
 int ChromeBrowserMainParts::PreMainMessageLoopRun() {
+#if BUILDFLAG(IS_MAC)
+  growser::storage_crypto::WarmUp();
+#endif
   brave_component_updater::BraveOnDemandUpdater::GetInstance()
       ->RegisterOnDemandUpdater(
           base::CommandLine::ForCurrentProcess()->HasSwitch(

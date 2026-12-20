@@ -1,0 +1,18 @@
+diff --git a/content/browser/ssl/ssl_manager.cc b/content/browser/ssl/ssl_manager.cc
+--- a/content/browser/ssl/ssl_manager.cc
++++ b/content/browser/ssl/ssl_manager.cc
+@@ -131,6 +131,14 @@
+       new SSLErrorHandler(web_contents, delegate, is_primary_main_frame_request,
+                           url, net_error, ssl_info, fatal));
+
++#if BUILDFLAG(IS_MAC)
++  // Reject before consulting saved exceptions, DevTools or user overrides.
++  if (ssl_info.cert_status & net::CERT_STATUS_AUTHORITY_INVALID) {
++    handler->DenyRequest();
++    return;
++  }
++#endif
++
+   if (!web_contents || !frame_tree_node) {
+     // Check if the DevTools Browser target is set to ignore certificate errors.
+     if (devtools_instrumentation::ShouldBypassCertificateErrors()) {

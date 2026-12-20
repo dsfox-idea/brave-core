@@ -1,0 +1,11 @@
+diff --git a/components/services/storage/dom_storage/db_status.h b/components/services/storage/dom_storage/db_status.h
+--- a/components/services/storage/dom_storage/db_status.h
++++ b/components/services/storage/dom_storage/db_status.h
+@@ -40,6 +40,7 @@
+   bool ok() const;
+   bool IsNotFound() const;
+   bool IsCorruption() const;
++  bool IsNotSupported() const { return type_ == Type::kNotSupported; }
+
+   // Return a string representation of this status suitable for printing.
+   // Returns the string "OK" for success.

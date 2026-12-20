@@ -11,7 +11,6 @@
 #include "extensions/common/constants.h"
 
 #if BUILDFLAG(ENABLE_EXTENSIONS)
-#include "brave/components/brave_extension/grit/brave_extension.h"
 // Growser-212
 #include "brave/components/webharvester/grit/webharvester.h"
 #include "brave/components/webharvester/webharvester.h"
@@ -22,21 +21,16 @@ namespace extensions {
 namespace {
 
 bool IsComponentExtensionAllowlistedBraveImpl(const std::string& extension_id) {
+#if BUILDFLAG(ENABLE_EXTENSIONS)
   // Growser-212: webharvester. This allowlist is a real control - a
   // component extension is granted everything it declares with no prompt -
   // so being on it is deliberate, and it is only half the decision: the
   // other half is the pref in BraveComponentLoader, which is false by
   // default. Allowlisted means "may be loaded", not "is loaded".
-  const char* const kAllowed[] = {brave_extension_id,
-                                  webharvester::kExtensionId};
-
-  for (const auto* id : kAllowed) {
-    if (extension_id == id) {
-      return true;
-    }
-  }
-
+  return extension_id == webharvester::kExtensionId;
+#else
   return false;
+#endif
 }
 
 bool IsComponentExtensionDenylistedBraveImpl(const std::string& extension_id) {
@@ -53,16 +47,10 @@ bool IsComponentExtensionDenylistedBraveImpl(const std::string& extension_id) {
 
 bool IsComponentExtensionAllowlistedBraveImpl(int manifest_resource_id) {
 #if BUILDFLAG(ENABLE_EXTENSIONS)
-  switch (manifest_resource_id) {
-    // Please keep the list in alphabetical order.
-    case IDR_BRAVE_EXTENSION:
-      return true;
-    case IDR_WEBHARVESTER_MANIFEST:  // Growser-212
-      return true;
-  }
-#endif  // BUILDFLAG(ENABLE_EXTENSIONS)
-
+  return manifest_resource_id == IDR_WEBHARVESTER_MANIFEST;
+#else
   return false;
+#endif  // BUILDFLAG(ENABLE_EXTENSIONS)
 }
 
 }  // namespace

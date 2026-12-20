@@ -1,0 +1,47 @@
+diff --git a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc
+--- a/net/socket/ssl_client_socket_impl.cc
++++ b/net/socket/ssl_client_socket_impl.cc
+@@ -1102,6 +1102,7 @@
+         });
+   }
+
++#if !BUILDFLAG(IS_MAC)
+   // If the certificate is bad and has been previously accepted, use
+   // the previous status and bypass the error.
+   CertStatus cert_status;
+@@ -1112,6 +1113,7 @@
+     cert_verification_result_ = OK;
+     return HandleVerifyResult();
+   }
++#endif
+
+   std::string_view ech_name_override = GetECHNameOverride();
+   if (!ech_name_override.empty()) {
+@@ -1233,6 +1235,27 @@
+       result != ERR_CERT_KNOWN_INTERCEPTION_BLOCKED &&
+       context_->transport_security_state()->ShouldSSLErrorsBeFatal(
+           host_and_port_.host());
++
++#if BUILDFLAG(IS_MAC)
++  // A saved exception identifies a leaf, not the current issuer chain.
++  // Revalidate trust before allowing any exception or ignore-errors setting.
++  const CertStatus current_status = server_cert_verify_result_.cert_status;
++  if (result == ERR_CERT_AUTHORITY_INVALID ||
++      (current_status & CERT_STATUS_AUTHORITY_INVALID) ||
++      (IsCertificateError(result) &&
++       !server_cert_verify_result_.is_issued_by_known_root)) {
++    server_cert_verify_result_.cert_status |= CERT_STATUS_AUTHORITY_INVALID;
++    is_fatal_cert_error_ = true;
++    OpenSSLPutNetError(FROM_HERE, ERR_CERT_AUTHORITY_INVALID);
++    return ssl_verify_invalid;
++  }
++  CertStatus previous_status = 0;
++  if (IsCertificateError(result) && !is_fatal_cert_error_ &&
++      IsAllowedBadCert(server_cert_.get(), &previous_status) &&
++      previous_status == current_status) {
++    result = OK;
++  }
++#endif
+
+   if (IsCertificateError(result)) {
+     if (!GetECHNameOverride().empty()) {

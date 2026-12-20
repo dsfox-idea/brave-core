@@ -1,0 +1,13 @@
+diff --git a/storage/browser/BUILD.gn b/storage/browser/BUILD.gn
+--- a/storage/browser/BUILD.gn
++++ b/storage/browser/BUILD.gn
+@@ -240,6 +240,9 @@
+     "//third_party/sqlite",
+     "//url",
+   ]
++  if (is_mac) {
++    deps += [ "//brave/components/storage_crypto" ]
++  }
+ }
+
+ executable("dump_file_system") {

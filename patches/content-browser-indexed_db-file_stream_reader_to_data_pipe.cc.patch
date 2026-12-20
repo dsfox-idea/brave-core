@@ -1,0 +1,112 @@
+diff --git a/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc b/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
+--- a/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
++++ b/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
+@@ -10,15 +10,82 @@
+ #include "net/base/net_errors.h"
+ #include "services/network/public/cpp/net_adapters.h"
+
++#if BUILDFLAG(IS_MAC)
++#include "base/strings/string_view_util.h"
++#include "brave/components/storage_crypto/indexed_db_blob.h"
++#endif
++
+ namespace content::indexed_db {
++
++#if BUILDFLAG(IS_MAC)
++namespace blob_crypto = growser::storage_crypto::idb_blob;
++
++std::optional<size_t> FileStreamReaderToDataPipe::ReadBlob(
++    uint64_t offset,
++    base::span<uint8_t> buffer) {
++  if (!blob_length_) {
++    return file_.Read(offset, buffer);
++  }
++  if (offset >= blob_length_) {
++    return 0;
++  }
++  const uint64_t block = offset / blob_crypto::kBlockSize;
++  if (decoded_block_ != block) {
++    const size_t logical_size =
++        std::min<uint64_t>(blob_crypto::kBlockSize,
++                           blob_length_ - block * blob_crypto::kBlockSize);
++    std::string encoded(logical_size + growser::storage_crypto::kOverhead, 0);
++    const uint64_t start =
++        blob_crypto::kHeaderSize + block * blob_crypto::kEncodedBlockSize;
++    if (!file_.ReadAndCheck(start, base::as_writable_byte_span(encoded))) {
++      return std::nullopt;
++    }
++    auto plaintext = growser::storage_crypto::Open(
++        encoded, blob_crypto::BlockContext(header_, blob_length_, block));
++    if (!plaintext || plaintext->size() != logical_size) {
++      return std::nullopt;
++    }
++    decoded_ = std::move(*plaintext);
++    decoded_block_ = block;
++  }
++  const auto bytes =
++      base::as_byte_span(decoded_).subspan(offset % blob_crypto::kBlockSize);
++  const size_t count = std::min(buffer.size(), bytes.size());
++  buffer.first(count).copy_from(bytes.first(count));
++  return count;
++}
++#endif
+
+ FileStreamReaderToDataPipe::FileStreamReaderToDataPipe(
+     const base::FilePath& file_path,
+     uint64_t offset,
+     uint64_t read_length,
+-    mojo::ScopedDataPipeProducerHandle dest)
++    mojo::ScopedDataPipeProducerHandle dest,
++    uint64_t blob_length)
+     : dest_(std::move(dest)), offset_(offset), read_length_(read_length) {
+   file_.Initialize(file_path, base::File::FLAG_OPEN | base::File::FLAG_READ);
++#if BUILDFLAG(IS_MAC)
++  if (file_.IsValid() && blob_length) {
++    const int64_t physical_size = file_.GetLength();
++    // Legacy blobs have no framing. Their arbitrary contents can start with
++    // the magic bytes, so distinguish them by their recorded size.
++    if (physical_size < 0 ||
++        static_cast<uint64_t>(physical_size) > blob_length) {
++      header_.resize(blob_crypto::kHeaderSize);
++      const uint64_t blocks = (blob_length - 1) / blob_crypto::kBlockSize + 1;
++      if (physical_size < 0 ||
++          static_cast<uint64_t>(physical_size) !=
++              blob_length + blob_crypto::kHeaderSize +
++                  blocks * growser::storage_crypto::kOverhead ||
++          !file_.ReadAndCheck(0, base::as_writable_byte_span(header_)) ||
++          !header_.starts_with(blob_crypto::kMagic)) {
++        file_.Close();
++      } else {
++        blob_length_ = blob_length;
++      }
++    }
++  }
++#endif
+ }
+
+ FileStreamReaderToDataPipe::~FileStreamReaderToDataPipe() {
+@@ -36,7 +103,9 @@
+   }
+
+   if (!file_.IsValid()) {
+-    OnComplete(net::FileErrorToNetError(file_.error_details()));
++    OnComplete(file_.error_details() == base::File::FILE_OK
++                   ? net::ERR_FAILED
++                   : net::FileErrorToNetError(file_.error_details()));
+     return;
+   }
+
+@@ -81,8 +150,13 @@
+                  read_length_ - transferred_bytes_));
+     base::span<uint8_t> buffer =
+         base::as_writable_byte_span(*pending_write_).first(read_bytes);
++#if BUILDFLAG(IS_MAC)
++    std::optional<size_t> result =
++        ReadBlob(offset_ + transferred_bytes_, buffer);
++#else
+     std::optional<size_t> result =
+         file_.Read(offset_ + transferred_bytes_, buffer);
++#endif
+
+     if (!result) {
+       // Read error.

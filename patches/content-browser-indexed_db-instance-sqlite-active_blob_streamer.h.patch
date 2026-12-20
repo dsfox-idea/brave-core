@@ -1,0 +1,37 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/active_blob_streamer.h b/content/browser/indexed_db/instance/sqlite/active_blob_streamer.h
+--- a/content/browser/indexed_db/instance/sqlite/active_blob_streamer.h
++++ b/content/browser/indexed_db/instance/sqlite/active_blob_streamer.h
+@@ -8,6 +8,9 @@
+ #include <memory>
+ #include <optional>
+ #include <set>
++#include <string>
++
++#include "build/build_config.h"
+
+ #include "base/functional/callback_forward.h"
+ #include "base/memory/weak_ptr.h"
+@@ -44,7 +47,8 @@
+           fetch_blob_chunk,
+       int max_chunk_size,
+       base::OnceClosure on_became_inactive,
+-      base::RepeatingCallback<void(net::Error)> on_read_complete);
++      base::RepeatingCallback<void(net::Error)> on_read_complete,
++      std::string aad_scope = {});
+   ~ActiveBlobStreamer() override;
+
+   ActiveBlobStreamer(const ActiveBlobStreamer&) = delete;
+@@ -140,6 +144,13 @@
+   // -1 to indicate that no handle has been fetched.
+   int chunk_idx_ = -1;
+
++#if BUILDFLAG(IS_MAC)
++  std::string aad_scope_;
++  int64_t blob_id_ = 0;
++  int cached_frame_ = -1;
++  std::string frame_plaintext_;
++#endif
++
+   // Gets a blob chunk by the index of the chunk. It's expected that the chunk
+   // will out-last `this`, since `this` is owned by the DatabaseConnection that
+   // owns the SQLite DB.

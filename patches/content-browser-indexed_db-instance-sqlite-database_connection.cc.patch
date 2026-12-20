@@ -1,0 +1,230 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/database_connection.cc b/content/browser/indexed_db/instance/sqlite/database_connection.cc
+--- a/content/browser/indexed_db/instance/sqlite/database_connection.cc
++++ b/content/browser/indexed_db/instance/sqlite/database_connection.cc
+@@ -33,6 +33,11 @@
+ #include "base/types/expected.h"
+ #include "base/types/expected_macros.h"
+ #include "build/build_config.h"
++#if BUILDFLAG(IS_MAC)
++#include "base/strings/string_view_util.h"
++#include "brave/components/storage_crypto/sqlite_blob.h"
++#include "brave/components/storage_crypto/storage_crypto.h"
++#endif
+ #include "content/browser/indexed_db/indexed_db_data_format_version.h"
+ #include "content/browser/indexed_db/indexed_db_value.h"
+ #include "content/browser/indexed_db/instance/backing_store.h"
+@@ -110,6 +115,29 @@
+ constexpr base::TimeDelta kDestructionGracePeriod = base::Seconds(2);
+
+ namespace {
++
++#if BUILDFLAG(IS_MAC)
++// Keep the encryption discriminator outside the byte-sized compression
++// enum so damage to the payload header cannot select the legacy decoder.
++constexpr int kEncryptedRecord = 1 << 8;
++
++std::string DatabaseScope(const base::FilePath& path) {
++  // SQLite files reside in either IndexedDB/<origin> or <bucket>/IndexedDB.
++  // Path components cannot contain '/', and the binary key comes last.
++  const auto directory = path.DirName();
++  return base::StrCat({directory.DirName().BaseName().value(), "/",
++                       directory.BaseName().value(), "/", path.BaseName().value()});
++}
++
++std::string RecordAAD(const base::FilePath& path,
++                      int64_t object_store_id,
++                      int compression_type,
++                      std::string_view key) {
++  return base::StrCat({"indexed-db/sqlite/", DatabaseScope(path), "/",
++                       base::NumberToString(object_store_id), "/",
++                       base::NumberToString(compression_type), "/", key});
++}
++#endif
+
+ // Persisted to disk; do not reuse or change values.
+ enum class CompressionType : uint8_t {
+@@ -644,7 +672,9 @@
+       bool key_only,
+       bool ascending_order) {
+     std::vector<std::string_view> query_pieces = StartRecordRangeQuery(
+-        key_only ? "SELECT key" : "SELECT key, value, compression_type, row_id",
++        key_only
++            ? "SELECT key"
++            : "SELECT key, value, compression_type, row_id, object_store_id",
+         key_range);
+     if (ascending_order) {
+       query_pieces.push_back(
+@@ -724,7 +754,9 @@
+     base::span<const uint8_t> bits = statement.ColumnBlob(1);
+     int compression_type = statement.ColumnInt(2);
+     IndexedDBValue value;
+-    ASSIGN_OR_RETURN(value.bits, db()->Decompress(bits, compression_type));
++    ASSIGN_OR_RETURN(value.bits,
++                     db()->Decompress(bits, compression_type,
++                                      statement.ColumnInt64(4), position_));
+     int64_t record_row_id = statement.ColumnInt64(3);
+     return db()
+         ->AddExternalObjectMetadataToValue(std::move(value), record_row_id)
+@@ -782,7 +814,7 @@
+       query_pieces.push_back(
+           ", records.value"
+           ", records.compression_type"
+-          ", records.row_id"
++          ", records.row_id, records.object_store_id"
+           " FROM index_references INNER JOIN records"
+           "  ON index_references.record_row_id = records.row_id");
+     }
+@@ -953,7 +985,9 @@
+     base::span<const uint8_t> bits = statement.ColumnBlob(2);
+     int compression_type = statement.ColumnInt(3);
+     IndexedDBValue value;
+-    ASSIGN_OR_RETURN(value.bits, db()->Decompress(bits, compression_type));
++    ASSIGN_OR_RETURN(value.bits, db()->Decompress(bits, compression_type,
++                                                  statement.ColumnInt64(5),
++                                                  object_store_position_));
+
+     int64_t record_row_id = statement.ColumnInt64(4);
+
+@@ -1579,7 +1613,11 @@
+         // Uses a WeakPtr because the completion callback can be Posted i.e. can
+         // be in flight when `writer` is destroyed.
+         base::BindOnce(&DatabaseConnection::OnBlobWriteComplete,
+-                       blob_writers_weak_factory_.GetWeakPtr(), blob_row_id));
++                       blob_writers_weak_factory_.GetWeakPtr(), blob_row_id)
++#if BUILDFLAG(IS_MAC)
++            , DatabaseScope(path_)
++#endif
++    );
+     blob_writers_[blob_row_id] = std::move(writer);
+   }
+   blobs_staged_for_commit_.clear();
+@@ -2037,7 +2075,8 @@
+         "SELECT row_id, value, compression_type FROM records "
+         "WHERE object_store_id = ? AND key = ?"));
+     statement.BindInt64(0, object_store_id);
+-    statement.BindBlob(1, EncodeSortableIDBKey(key));
++    const std::string encoded_key = EncodeSortableIDBKey(key);
++    statement.BindBlob(1, encoded_key);
+     if (!statement.Step()) {
+       RETURN_IF_STATEMENT_ERRORED(statement);
+       return IndexedDBValue();
+@@ -2046,7 +2085,8 @@
+
+     base::span<const uint8_t> bits = statement.ColumnBlob(1);
+     int compression_type = statement.ColumnInt(2);
+-    ASSIGN_OR_RETURN(value.bits, Decompress(bits, compression_type));
++    ASSIGN_OR_RETURN(value.bits, Decompress(bits, compression_type,
++                                            object_store_id, encoded_key));
+   }
+
+   return AddExternalObjectMetadataToValue(std::move(value), record_row_id);
+@@ -2161,6 +2201,9 @@
+     // SQL db. NB: this is declared here to ensure its lifetime exceeds that of
+     // `statement`.
+     std::vector<uint8_t> bits_copy;
++#if BUILDFLAG(IS_MAC)
++    std::optional<std::string> sealed;
++#endif
+     // `bits_span` *will* refer to the data that should be copied into the SQL
+     // db.
+     base::span<const uint8_t> bits_span;
+@@ -2225,7 +2268,21 @@
+       }
+     }
+
+-    statement.BindInt(2, static_cast<int>(compression_type));
++    int stored_type = static_cast<int>(compression_type);
++#if BUILDFLAG(IS_MAC)
++    if (!in_memory() && growser::storage_crypto::IsEnabled()) {
++      stored_type |= kEncryptedRecord;
++      sealed = growser::storage_crypto::Seal(
++          base::as_string_view(bits_span),
++          RecordAAD(path_, object_store_id, stored_type, encoded_key));
++      if (!sealed) {
++        return base::unexpected(
++            Status::IOError("Cannot encrypt IndexedDB record"));
++      }
++      bits_span = base::as_byte_span(*sealed);
++    }
++#endif
++    statement.BindInt(2, stored_type);
+     // Passing `bits_span` directly would make an unnecessary copy via
+     // `RefCountedBytes`, so construct a `RefCountedStaticMemory`, which doesn't
+     // copy. This is safe as long as `statement` is destroyed and clears the
+@@ -2291,7 +2348,12 @@
+         } else if (being_migrated_from_leveldb) {
+           statement.BindNull(3);
+         } else {
++#if BUILDFLAG(IS_MAC)
++          statement.BindBlobForStreaming(
++              3, growser::storage_crypto::StoredBlobChunkSize(main_chunk_size));
++#else
+           statement.BindBlobForStreaming(3, main_chunk_size);
++#endif
+         }
+         if (external_object.object_type() ==
+             IndexedDBExternalObject::ObjectType::kBlob) {
+@@ -2330,7 +2392,12 @@
+                                       "VALUES (?, ?, ?)"));
+           statement.BindInt64(0, blob_row_id);
+           statement.BindInt(1, chunk_index++);
++#if BUILDFLAG(IS_MAC)
++          statement.BindBlobForStreaming(
++              2, growser::storage_crypto::StoredBlobChunkSize(chunk_size));
++#else
+           statement.BindBlobForStreaming(2, chunk_size);
++#endif
+           RUN_STATEMENT_RETURN_ON_ERROR(statement);
+           bytes_written += chunk_size;
+         }
+@@ -2551,7 +2618,11 @@
+             base::BindOnce(&DatabaseConnection::OnBlobBecameInactive,
+                            base::Unretained(this), object.blob_number(),
+                            /*is_legacy_blob=*/false),
+-            blob_read_complete);
++            blob_read_complete
++#if BUILDFLAG(IS_MAC)
++            , DatabaseScope(path_)
++#endif
++        );
+       } else {
+         it->second = std::make_unique<BlobReader>(
+             object,
+@@ -2881,7 +2952,36 @@
+
+ StatusOr<mojo_base::BigBuffer> DatabaseConnection::Decompress(
+     base::span<const uint8_t> compressed,
+-    int compression_type) {
++    int compression_type,
++    int64_t object_store_id,
++    std::string_view encoded_key) {
++#if BUILDFLAG(IS_MAC)
++  std::optional<std::string> opened;
++  // Early encrypted builds used only the payload header. Authenticate that
++  // format using its original (unflagged) compression type.
++  if (!in_memory() &&
++      ((compression_type & kEncryptedRecord) ||
++       growser::storage_crypto::IsEncrypted(base::as_string_view(compressed)))) {
++    opened = growser::storage_crypto::Open(
++        base::as_string_view(compressed),
++        RecordAAD(path_, object_store_id, compression_type, encoded_key));
++    if (!opened) {
++      // An unavailable key must not trigger destructive corruption recovery.
++      return base::unexpected(
++          Status::IOError("Cannot decrypt IndexedDB record"));
++    }
++    compressed = base::as_byte_span(*opened);
++    compression_type &= ~kEncryptedRecord;
++  }
++  if (!in_memory()) {
++    // Unflagged rows may be legacy ciphertext with a damaged header. Avoid
++    // marking the entire database for deletion on a single bad value.
++    return DoDecompress(compressed, compression_type)
++        .transform_error([](Status) {
++          return Status::IOError("Cannot decompress IndexedDB record");
++        });
++  }
++#endif
+   return DoDecompress(compressed, compression_type)
+       .transform_error([&](Status status) {
+         return Fatal(status, SpecificEvent::kDecompressionFailure);

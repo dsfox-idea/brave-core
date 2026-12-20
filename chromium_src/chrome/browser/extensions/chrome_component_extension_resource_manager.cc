@@ -6,10 +6,7 @@
 #include "build/android_buildflags.h"
 #include "extensions/buildflags/buildflags.h"
 
-// The Brave extension is desktop-only.
 #if BUILDFLAG(ENABLE_EXTENSIONS)
-#include "brave/components/brave_extension/grit/brave_extension_generated_map.h"
-#include "brave/components/brave_extension/grit/brave_extension_resources_map.h"
 // Growser-212: webharvester's files, served by path from the pak.
 #include "brave/components/webharvester/grit/webharvester_resources_map.h"
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS)

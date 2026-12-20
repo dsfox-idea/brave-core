@@ -1,0 +1,41 @@
+diff --git a/net/socket/ssl_client_socket_unittest.cc b/net/socket/ssl_client_socket_unittest.cc
+--- a/net/socket/ssl_client_socket_unittest.cc
++++ b/net/socket/ssl_client_socket_unittest.cc
+@@ -1565,12 +1565,36 @@
+   EXPECT_THAT(rv, IsError(ERR_SSL_SERVER_CERT_BAD_FORMAT));
+ }
+
++#if BUILDFLAG(IS_MAC)
++TEST_P(SSLClientSocketVersionTest, GrowserRechecksSavedLeafException) {
++  ASSERT_TRUE(
++      StartEmbeddedTestServer(EmbeddedTestServer::CERT_OK, GetServerConfig()));
++  auto cert = embedded_test_server()->GetCertificate();
++  CertVerifyResult result;
++  result.verified_cert = cert;
++  result.cert_status = CERT_STATUS_AUTHORITY_INVALID;
++  cert_verifier_->AddResultForCert(cert.get(), result, ERR_CERT_AUTHORITY_INVALID);
++  SSLConfig config;
++  config.allowed_bad_certs.emplace_back(cert, CERT_STATUS_DATE_INVALID);
++  config.ignore_certificate_errors = true;
++  int rv;
++  ASSERT_TRUE(CreateAndConnectSSLClientSocket(config, &rv));
++  EXPECT_THAT(rv, IsError(ERR_CERT_AUTHORITY_INVALID));
++  EXPECT_FALSE(sock_->IsConnected());
++}
++#endif
++
+ // Ignoring the certificate error from an untrusted certificate should
+ // allow a complete connection.
+ TEST_P(SSLClientSocketVersionTest, ConnectUntrustedCertIgnoreCertErrors) {
+   ASSERT_TRUE(StartEmbeddedTestServer(EmbeddedTestServer::CERT_EXPIRED,
+                                       GetServerConfig()));
+-  cert_verifier_->set_default_result(ERR_CERT_DATE_INVALID);
++  auto cert = embedded_test_server()->GetCertificate();
++  CertVerifyResult result;
++  result.verified_cert = cert;
++  result.is_issued_by_known_root = true;
++  result.cert_status = CERT_STATUS_DATE_INVALID;
++  cert_verifier_->AddResultForCert(cert.get(), result, ERR_CERT_DATE_INVALID);
+
+   SSLConfig ssl_config;
+   ssl_config.ignore_certificate_errors = true;

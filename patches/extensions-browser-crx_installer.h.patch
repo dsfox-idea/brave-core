@@ -1,0 +1,24 @@
+diff --git a/extensions/browser/crx_installer.h b/extensions/browser/crx_installer.h
+--- a/extensions/browser/crx_installer.h
++++ b/extensions/browser/crx_installer.h
+@@ -19,6 +19,7 @@
+ #include "base/types/pass_key.h"
+ #include "base/values.h"
+ #include "base/version.h"
++#include "build/build_config.h"
+ #include "components/sync/model/string_ordinal.h"
+ #include "extensions/browser/extension_install_prompt_client.h"
+ #include "extensions/browser/extension_system.h"
+@@ -358,6 +359,12 @@
+   void UpdateCreationFlagsAndCompleteInstall(
+       WithholdingBehavior withholding_behavior);
+
++#if BUILDFLAG(IS_MAC)
++  void OnInstallAuthenticated(WithholdingBehavior withholding_behavior,
++                              bool authenticated);
++  base::OnceClosure cancel_install_auth_;
++#endif
++
+   // Runs on File thread. Install the unpacked extension into the browser
+   // context and notify the frontend.
+   void CompleteInstall(bool updates_from_webstore);

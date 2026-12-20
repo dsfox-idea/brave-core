@@ -12,7 +12,19 @@ index 41b28743dfe526afd45efe1dda643e3750b28a11..18631f5522d63a419fac83bf5a05749f
    base::FilePath db_path = profile_path.Append(kHistoryEmbeddingsDatabaseName);
    if (base::PathExists(db_path)) {
      sql::Database::Delete(db_path);
-@@ -1084,6 +1087,7 @@ void ChromeBrowserMainParts::ToolkitInitialized() {
+@@ -592,4 +595,11 @@
+     base::CommandLine command_line,
+     const base::FilePath& current_directory) {
++#if BUILDFLAG(IS_MAC)
++  // Acknowledge rejected notifications without opening a window or handing
++  // the arguments to the profile. The sender may be an older build.
++  if (growser::launch_security::Reject(command_line)) {
++    return true;
++  }
++#endif
+   // Drop the request if the browser process is already shutting down.
+   // Note that we're going to post an async task below. Even if the browser
+@@ -1084,6 +1094,7 @@ void ChromeBrowserMainParts::ToolkitInitialized() {
  
  #if BUILDFLAG(IS_MAC) && BUILDFLAG(ENABLE_UPDATER)
  void PromptUpdaterPromotion() {

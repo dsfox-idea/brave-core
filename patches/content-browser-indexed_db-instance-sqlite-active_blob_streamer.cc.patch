@@ -1,0 +1,105 @@
+diff --git a/content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc b/content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc
+--- a/content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc
++++ b/content/browser/indexed_db/instance/sqlite/active_blob_streamer.cc
+@@ -9,6 +9,9 @@
+ #include <tuple>
+ #include <utility>
+
++#if BUILDFLAG(IS_MAC)
++#include "brave/components/storage_crypto/sqlite_blob.h"
++#endif
+ #include "base/byte_size.h"
+ #include "base/check.h"
+ #include "base/functional/bind.h"
+@@ -296,7 +299,8 @@
+         fetch_blob_chunk,
+     int max_chunk_size,
+     base::OnceClosure on_became_inactive,
+-    base::RepeatingCallback<void(net::Error)> on_read_complete)
++    base::RepeatingCallback<void(net::Error)> on_read_complete,
++    std::string aad_scope)
+     : uuid_(base::Uuid::GenerateRandomV4().AsLowercaseString()),
+       blob_length_(blob_info.size()),
+       content_type_(base::UTF16ToUTF8(blob_info.type())),
+@@ -308,6 +312,10 @@
+   // never be more than the max int anyway. Still, a negative or zero value is
+   // not valid.
+   CHECK(max_chunk_size_ > 0);
++#if BUILDFLAG(IS_MAC)
++  aad_scope_ = std::move(aad_scope);
++  blob_id_ = blob_info.blob_number();
++#endif
+   receivers_.set_disconnect_handler(base::BindRepeating(
+       &ActiveBlobStreamer::OnMojoDisconnect, base::Unretained(this)));
+   data_pipe_getter_receivers_.set_disconnect_handler(base::BindRepeating(
+@@ -324,6 +332,10 @@
+   // since the blob handle is a database reader.
+   readable_blob_handle_.reset();
+   chunk_idx_ = -1;
++#if BUILDFLAG(IS_MAC)
++  cached_frame_ = -1;
++  frame_plaintext_.clear();
++#endif
+ }
+
+ void ActiveBlobStreamer::BindRegistryBlob(
+@@ -380,6 +392,9 @@
+     int chunk_idx = base::checked_cast<int>(offset / max_chunk_size_);
+     if (chunk_idx_ != chunk_idx) {
+       chunk_idx_ = chunk_idx;
++#if BUILDFLAG(IS_MAC)
++      cached_frame_ = -1;
++#endif
+       readable_blob_handle_ = fetch_blob_chunk_.Run(chunk_idx_);
+     }
+
+@@ -388,7 +403,48 @@
+     }
+
+     int chunk_offset = offset % max_chunk_size_;
+-    if (chunk_offset > readable_blob_handle_->GetSize()) {
++#if BUILDFLAG(IS_MAC)
++    // Legacy chunks have exactly the logical size. Any larger chunk must
++    // authenticate before returning even a single byte to the renderer.
++    const int logical_size = base::checked_cast<int>(std::min<uint64_t>(
++        max_chunk_size_, blob_length_ - (offset - chunk_offset)));
++    if (readable_blob_handle_->GetSize() != logical_size) {
++      namespace crypto = growser::storage_crypto;
++      if (!crypto::IsEnabled() ||
++          readable_blob_handle_->GetSize() !=
++              crypto::StoredBlobChunkSize(logical_size)) {
++        return false;
++      }
++      const int frame = chunk_offset / crypto::kBlobFrameBytes;
++      if (cached_frame_ != frame) {
++        const int position = frame * crypto::kStoredBlobFrameBytes;
++        const int size = std::min(crypto::kStoredBlobFrameBytes,
++                                  readable_blob_handle_->GetSize() - position);
++        std::string encrypted(size, '\0');
++        if (!readable_blob_handle_->Read(
++                position, base::as_writable_byte_span(encrypted))) {
++          readable_blob_handle_.reset();
++          return false;
++        }
++        auto opened = crypto::Open(
++            encrypted,
++            crypto::BlobFrameAAD(aad_scope_, blob_id_, blob_length_, chunk_idx_, frame));
++        if (!opened || opened->size() + crypto::kOverhead != encrypted.size()) {
++          return false;
++        }
++        frame_plaintext_ = std::move(*opened);
++        cached_frame_ = frame;
++      }
++      const auto bytes = base::as_byte_span(frame_plaintext_)
++                             .subspan(base::checked_cast<size_t>(
++                                 chunk_offset % crypto::kBlobFrameBytes));
++      const size_t length = std::min(bytes.size(), remaining_buffer.size());
++      remaining_buffer.take_first(length).copy_from(bytes.first(length));
++      offset += length;
++      continue;
++    }
++#endif
++    if (chunk_offset >= readable_blob_handle_->GetSize()) {
+       readable_blob_handle_.reset();
+       return false;
+     }

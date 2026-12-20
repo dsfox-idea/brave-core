@@ -1,0 +1,38 @@
+diff --git a/content/browser/dom_storage/dom_storage_context_wrapper.h b/content/browser/dom_storage/dom_storage_context_wrapper.h
+--- a/content/browser/dom_storage/dom_storage_context_wrapper.h
++++ b/content/browser/dom_storage/dom_storage_context_wrapper.h
+@@ -8,9 +8,12 @@
+ #include <map>
+ #include <optional>
+ #include <string>
++#include <vector>
+
+ #include "base/memory/raw_ptr.h"
+ #include "base/memory/ref_counted.h"
++#include "base/memory/weak_ptr.h"
++#include "build/build_config.h"
+ #include "base/synchronization/lock.h"
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/thread_annotations.h"
+@@ -142,6 +145,11 @@
+
+   void MaybeBindSessionStorageControl(bool clear_on_open);
+   void MaybeBindLocalStorageControl();
++#if BUILDFLAG(IS_MAC)
++  void BindProtectedLocalStorage(
++      mojo::PendingReceiver<storage::mojom::LocalStorageControl> receiver,
++      std::vector<uint8_t> key);
++#endif
+   scoped_refptr<SessionStorageNamespaceHandleImpl> MaybeGetExistingNamespace(
+       const std::string& namespace_id) const;
+
+@@ -197,6 +205,9 @@
+
+   std::optional<storage::StoragePolicyObserver> storage_policy_observer_;
+   bool scavenging_started_for_testing_ = false;
++#if BUILDFLAG(IS_MAC)
++  base::WeakPtrFactory<DOMStorageContextWrapper> key_requests_{this};
++#endif
+ };
+
+ }  // namespace content

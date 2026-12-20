@@ -1,0 +1,22 @@
+diff --git a/content/browser/indexed_db/instance/leveldb/backing_store.h b/content/browser/indexed_db/instance/leveldb/backing_store.h
+--- a/content/browser/indexed_db/instance/leveldb/backing_store.h
++++ b/content/browser/indexed_db/instance/leveldb/backing_store.h
+@@ -12,6 +12,7 @@
+ #include <memory>
+ #include <set>
+ #include <string>
++#include <string_view>
+ #include <utility>
+ #include <vector>
+
+@@ -224,7 +225,8 @@
+       return transaction_.get();
+     }
+
+-    Status GetExternalObjectsForRecord(const std::string& object_store_data_key,
+-                                       IndexedDBValue* value);
++    Status ReadRecordValue(const std::string& object_store_data_key,
++                           std::string_view payload,
++                           IndexedDBValue* value);
+
+     base::WeakPtr<Transaction> AsWeakPtr();
