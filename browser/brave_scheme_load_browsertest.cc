@@ -11,6 +11,7 @@
 #include "brave/components/brave_rewards/core/buildflags/buildflags.h"  // Growser-154
 #include "brave/components/brave_wallet/common/buildflags/buildflags.h"
 #include "brave/components/constants/brave_paths.h"
+#include "brave/components/growser_devtools/buildflags/buildflags.h"  // Growser-gh120
 #include "build/build_config.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
@@ -288,6 +289,16 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest,
 // This test is for the growser:// scheme. This is a regression test added with:
 // https://github.com/brave/brave-core/pull/2229)
 IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, MAYBE_CrashURLTest) {
+#if !BUILDFLAG(GROWSER_ENABLE_DEVTOOLS)
+  // Growser-gh120: a build without DevTools refuses the debug URLs too
+  // (ChromeContentBrowserClient::ShouldBlockRendererDebugURL).
+  browser()->OpenURL(
+      content::OpenURLParams(GURL("growser://crash"), content::Referrer(),
+                             ui::mojom::WindowOpenDisposition::kCurrentTab,
+                             ui::PAGE_TRANSITION_TYPED, false),
+      /*navigation_handle_callback=*/{});
+  EXPECT_EQ(2, content::EvalJs(active_contents(), "1 + 1"));
+#else
   content::RenderProcessHostWatcher crash_observer(
       browser()->tab_strip_model()->GetActiveWebContents(),
       content::RenderProcessHostWatcher::WATCH_FOR_PROCESS_EXIT);
@@ -298,6 +309,7 @@ IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, MAYBE_CrashURLTest) {
                              ui::PAGE_TRANSITION_TYPED, false),
       /*navigation_handle_callback=*/{});
   crash_observer.Wait();
+#endif  // Growser-gh120
 }
 
 IN_PROC_BROWSER_TEST_F(BraveSchemeLoadBrowserTest, SettingsPageLoads) {
