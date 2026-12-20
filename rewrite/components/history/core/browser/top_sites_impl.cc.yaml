@@ -1,0 +1,61 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Include the Growser site collapse.
+    regex:
+      pattern: '#include "components/history/core/browser/top_sites_impl.h"'
+      replace: |-
+        #include "components/history/core/browser/top_sites_impl.h"
+
+        #include "brave/components/history/core/browser/growser_top_sites_collapse.h"  // Growser-462
+
+  - description: |
+      Most Visited lists sites, not pages (growser#462): six articles of one
+      news site were six tiles. The pages of a site collapse into one entry at
+      its root before the list is cut to kTopSitesNumber.
+    regex:
+      pattern: '  if (most_visited_sites.size() > kTopSitesNumber) {'
+      replace: |2-
+          // Growser-462: one entry per site, not per page.
+          CollapseBySite(most_visited_sites,
+                         [this](const GURL& url) { return IsBlocked(url); });
+          if (most_visited_sites.size() > kTopSitesNumber) {
+
+  - description: |
+      Remember a removed site by one address for all of its roots, so that it
+      does not come back at www. or http: (growser#462).
+    regex:
+      pattern: '    update->Set(GetURLHash(url), base::Value());'
+      replace: |2-
+            update->Set(GetURLHash(BlockedSiteUrl(url)),  // Growser-462
+                        base::Value());
+
+  - description: Forget the removed site by the same address (growser#462).
+    regex:
+      pattern: '    update->Remove(GetURLHash(url));'
+      replace: |2-
+            update->Remove(GetURLHash(BlockedSiteUrl(url)));  // Growser-462
+
+  - description: |
+      A site is blocked by that address; the address of the page itself still
+      counts, for pages removed before the list held sites (growser#462).
+    regex:
+      pattern: '  return pref_service_->GetDict(kBlockedUrlsPrefsKey).contains(GetURLHash(url));'
+      replace: |2-
+          // Growser-462
+          const auto& blocked = pref_service_->GetDict(kBlockedUrlsPrefsKey);
+          return blocked.contains(GetURLHash(url)) ||
+                 blocked.contains(GetURLHash(BlockedSiteUrl(url)));
+
+  - description: |
+      Ask history for more pages than the list holds, so that a list whose
+      pages collapse into fewer sites still fills up (growser#462). A removed
+      site takes all of its pages with it, so it counts like a listed one.
+    regex:
+      pattern: '  return kTopSitesNumber + NumBlockedSites();'
+      replace: |2-
+          // Growser-462: the pages of one site collapse into one entry.
+          return (kTopSitesNumber + NumBlockedSites()) * 10;

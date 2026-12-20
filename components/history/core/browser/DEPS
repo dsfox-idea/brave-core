@@ -1,6 +1,8 @@
 include_rules = [
+  "+brave/components/growser_top_sites",
   "+components/history",
   "+components/prefs",
   "+components/sync",
+  "+components/url_formatter",
   "+sql/test",
 ]
