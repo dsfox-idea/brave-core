@@ -162,4 +162,25 @@ source_set("unit_tests") {
 
     deps += [ "//components/os_crypt/common:keychain_password_mac" ]
   }
+
+  # Growser-480: Growser's own key in the desktop's secret store.
+  if (is_linux) {
+    sources += [ "growser_linux_key_unittest.cc" ]
+    configs += [ "//build/config/linux/dbus" ]
+
+    deps += [
+      "//base",
+      "//base/test:test_support",
+      "//chrome/browser",
+      "//chrome/common",
+      "//components/dbus",
+      "//components/os_crypt/async/browser:freedesktop_secret_key_provider",
+      "//components/os_crypt/async/common",
+      "//components/prefs",
+      "//dbus",
+      "//dbus:test_support",
+      "//testing/gmock",
+      "//testing/gtest",
+    ]
+  }
 }
