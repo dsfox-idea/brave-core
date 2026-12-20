@@ -211,6 +211,10 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
 #if BUILDFLAG(ENABLE_SPARKLE)
   registry->RegisterBooleanPref(kGrowserUpdatesEnabled, true);  // Growser-gh115
 #endif
+#if BUILDFLAG(IS_LINUX)
+  registry->RegisterBooleanPref(kGrowserLinuxOwnKeyOnly,
+                                false);  // Growser-480
+#endif
 #if !BUILDFLAG(IS_ANDROID)
   // Growser-gh17: Memory Saver is on, in its Balanced mode (the upstream
   // default aggressiveness), until the user chooses otherwise.

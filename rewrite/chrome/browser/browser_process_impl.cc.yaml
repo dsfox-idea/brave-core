@@ -36,6 +36,18 @@ substitutions:
       re_pattern: '(  // Trigger async initialization of OSCrypt key providers\.\s*os_crypt_async_->GetInstance\(base::BindOnce\([\s\S]*?base::TimeTicks::Now\(\)\)\);)'
       replace: "#if !BUILDFLAG(IS_MAC)\n\\1\n#endif  // Growser-236: lazy on macOS, see the recipe"
 
+  - description: |-
+      Growser-480: tell the Linux key provider whether this installation may
+      hold its key under the old names, which were Brave's.
+
+      `MayUseOldLinuxKey` is declared in the chromium_src override of this
+      source.
+    regex:
+      pattern: 'password_store, l10n_util::GetStringUTF8(IDS_PRODUCT_NAME), nullptr)'
+      replace: |-
+        password_store, l10n_util::GetStringUTF8(IDS_PRODUCT_NAME), nullptr,
+                  growser::MayUseOldLinuxKey(*local_state()))
+
   - description: Build the Android extensions code with the core.
     count: 1
     regex:
