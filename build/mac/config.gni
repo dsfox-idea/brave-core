@@ -12,8 +12,11 @@ declare_args() {
   mac_signing_identifier = ""
   mac_installer_signing_identifier = ""
   mac_signing_keychain = "login"
-  notary_user = ""
-  notary_password = ""
+
+  # Growser-485: the name of a notarytool keychain profile (xcrun notarytool
+  # store-credentials) in place of notary_user/notary_password, so no secret
+  # reaches the gn args, notarytool's argv or the signing log.
+  notary_keychain_profile = ""
   notarize = false
   is_universal_binary = false
 

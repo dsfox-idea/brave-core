@@ -75,8 +75,7 @@ export class Config {
   mac_signing_identifier: string | undefined
   mac_installer_signing_identifier: string
   mac_signing_keychain: string
-  notary_user: string | undefined
-  notary_password: string | undefined
+  notary_keychain_profile: string | undefined // Growser-485
   channel: string
   isBraveOriginBranded: boolean | undefined
   // Parent cache directory for all internal caches (git, siso, vpython).
@@ -219,8 +218,11 @@ export class Config {
       ['mac_signing_keychain'],
       'login',
     )
-    this.notary_user = this.#envConfig.getString(['notary_user'])
-    this.notary_password = this.#envConfig.getString(['notary_password'])
+    // Growser-485: a notarytool keychain profile (xcrun notarytool
+    // store-credentials), so no Apple ID password reaches gn, argv or logs.
+    this.notary_keychain_profile = this.#envConfig.getString([
+      'notary_keychain_profile',
+    ])
     this.channel = 'development'
     this.isBraveOriginBranded = this.#envConfig.getBoolean([
       'is_brave_origin_branded',
