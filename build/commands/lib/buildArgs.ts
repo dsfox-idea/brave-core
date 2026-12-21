@@ -148,8 +148,8 @@ export function getBuildArgs(config: Config) {
       args.mac_signing_keychain = config.mac_signing_keychain
       if (config.notarize) {
         args.notarize = true
-        args.notary_user = config.notary_user
-        args.notary_password = config.notary_password
+        // Growser-485: a keychain profile name, never the Apple ID password.
+        args.notary_keychain_profile = config.notary_keychain_profile
       }
     } else if (config.targetOS === 'android') {
       args.brave_android_keystore_path = config.braveAndroidKeystorePath

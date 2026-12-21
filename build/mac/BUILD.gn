@@ -372,13 +372,14 @@ action("package") {
   }
   if (notarize) {
     args += [ "--notarize" ]
+
+    # Growser-485: the keychain profile carries the Apple ID, password and team.
+    assert(notary_keychain_profile != "",
+           "notarize needs notary_keychain_profile (xcrun notarytool " +
+               "store-credentials <name>)")
     notary_args = [
-      "--apple-id",
-      notary_user,
-      "--password",
-      notary_password,
-      "--team-id",
-      chrome_mac_team_id,
+      "--keychain-profile",
+      notary_keychain_profile,
     ]
     foreach(arg, notary_args) {
       args += [ "--notary-arg=$arg" ]
