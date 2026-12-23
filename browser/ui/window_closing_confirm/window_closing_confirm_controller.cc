@@ -66,10 +66,13 @@ bool WindowClosingConfirmController::ShouldAskBeforeClosing() const {
     return false;
   }
 
-  // Growser-gh61, Growser-491: sidebar pins outlive the window, so they do not
-  // count as tabs it would close.
+  // Growser-491: pins that outlive the window do not count as tabs it closes.
+  // Growser-gh61: closing the last tab beside discarded pins closes the window
+  // without asking.
   return sidebar::CountTabsForWindowCloseWarning(base::to_address(browser_)) >
-         1;
+             1 &&
+         !sidebar::ShouldCloseWindowForSidebarPins(base::to_address(browser_),
+                                                   /*active_tab_only=*/true);
 }
 
 bool WindowClosingConfirmController::MaybeAskBeforeClosing() {

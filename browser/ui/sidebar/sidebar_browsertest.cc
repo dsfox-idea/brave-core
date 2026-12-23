@@ -3705,6 +3705,8 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_TRUE(controller->ShouldAskBeforeClosing());
 
   // Private pins stay in their window and go with it, so they count.
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
   auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
   auto* private_tabs = private_browser->GetTabStripModel();
   chrome::AddTabAt(private_browser, GURL(url::kAboutBlankURL), -1, false);
@@ -3715,6 +3717,18 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
       WindowClosingConfirmController::From(private_browser);
   ASSERT_TRUE(private_controller);
   EXPECT_TRUE(private_controller->ShouldAskBeforeClosing());
+
+  // Growser-gh61: once the pin is closed (discarded), closing the last tab
+  // closes the window without asking.
+  const auto private_pin = private_tabs->GetTabAtIndex(0)->GetHandle();
+  private_tabs->ActivateTabAt(0);
+  chrome::ExecuteCommand(private_browser, IDC_CLOSE_TAB);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    auto* pin = private_pin.Get();
+    return pin && pin->GetContents()->WasDiscarded();
+  }));
+  ASSERT_FALSE(private_tabs->GetActiveTab()->IsPinned());
+  EXPECT_FALSE(private_controller->ShouldAskBeforeClosing());
 }
 
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.
