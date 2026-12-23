@@ -16,7 +16,6 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser_commands.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
-#include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/unload_controller.h"
 #include "components/prefs/pref_service.h"
 
@@ -67,11 +66,13 @@ bool WindowClosingConfirmController::ShouldAskBeforeClosing() const {
     return false;
   }
 
-  // Growser-gh61: discarded sidebar pins do not count as open tabs when closing
-  // the window.
-  return browser_->GetTabStripModel()->count() > 1 &&
+  // Growser-491: pins that outlive the window do not count as tabs it closes.
+  // Growser-gh61: closing the last tab beside discarded pins closes the window
+  // without asking.
+  return sidebar::CountTabsForWindowCloseWarning(base::to_address(browser_)) >
+             1 &&
          !sidebar::ShouldCloseWindowForSidebarPins(base::to_address(browser_),
-                                                  /*active_tab_only=*/true);
+                                                   /*active_tab_only=*/true);
 }
 
 bool WindowClosingConfirmController::MaybeAskBeforeClosing() {

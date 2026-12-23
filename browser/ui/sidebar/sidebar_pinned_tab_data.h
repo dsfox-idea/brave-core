@@ -34,6 +34,10 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
+// The tabs the close-window warning counts: web panels never, and pins not
+// when they outlive the window (shared pins of a regular profile).
+int CountTabsForWindowCloseWarning(BrowserWindowInterface* browser);
+
 void MaybeAddSidebarPinNavigationThrottle(
     content::NavigationThrottleRegistry& registry);
 void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params);

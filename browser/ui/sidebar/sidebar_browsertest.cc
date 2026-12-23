@@ -75,6 +75,7 @@
 #include "brave/components/containers/core/mojom/containers.mojom.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/browser/ui/views/toolbar/side_panel_button.h"
+#include "brave/browser/ui/window_closing_confirm/window_closing_confirm_controller.h"  // Growser-491
 #include "brave/common/pref_names.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
@@ -3679,6 +3680,55 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   EXPECT_EQ(kPinnedTabCount, HostedBySidebar());
   EXPECT_EQ(0, DrawnByTabStrip());
   ExpectNoTabLostOrDoubled();
+}
+
+// Growser-491: pins outlive the window, so the close warning counts only the
+// ordinary tabs - also when the sidebar is hidden and the strip draws the pins.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
+                       WindowCloseWarningIgnoresPins) {
+  WindowClosingConfirmController::SuppressDialogForTesting(false);
+  base::ScopedClosureRunner suppress_again(base::BindOnce(
+      &WindowClosingConfirmController::SuppressDialogForTesting, true));
+  auto* controller = WindowClosingConfirmController::From(browser());
+  ASSERT_TRUE(controller);
+  RunLayout();
+  ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
+  ASSERT_EQ(kPinnedTabCount + 1, tab_model()->count());
+  EXPECT_FALSE(controller->ShouldAskBeforeClosing());
+
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] { return HostedBySidebar() == 0; }));
+  EXPECT_FALSE(controller->ShouldAskBeforeClosing());
+
+  chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
+  EXPECT_TRUE(controller->ShouldAskBeforeClosing());
+
+  // Private pins stay in their window and go with it, so they count.
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowAlways);
+  auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
+  auto* private_tabs = private_browser->GetTabStripModel();
+  chrome::AddTabAt(private_browser, GURL(url::kAboutBlankURL), -1, false);
+  private_tabs->SetTabPinned(1, true);
+  ASSERT_EQ(1, private_tabs->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(2, private_tabs->count());
+  auto* private_controller =
+      WindowClosingConfirmController::From(private_browser);
+  ASSERT_TRUE(private_controller);
+  EXPECT_TRUE(private_controller->ShouldAskBeforeClosing());
+
+  // Growser-gh61: once the pin is closed (discarded), closing the last tab
+  // closes the window without asking.
+  const auto private_pin = private_tabs->GetTabAtIndex(0)->GetHandle();
+  private_tabs->ActivateTabAt(0);
+  chrome::ExecuteCommand(private_browser, IDC_CLOSE_TAB);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    auto* pin = private_pin.Get();
+    return pin && pin->GetContents()->WasDiscarded();
+  }));
+  ASSERT_FALSE(private_tabs->GetActiveTab()->IsPinned());
+  EXPECT_FALSE(private_controller->ShouldAskBeforeClosing());
 }
 
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.
