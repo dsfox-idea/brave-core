@@ -3703,6 +3703,18 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
 
   chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
   EXPECT_TRUE(controller->ShouldAskBeforeClosing());
+
+  // Private pins stay in their window and go with it, so they count.
+  auto* private_browser = CreateIncognitoBrowser(browser()->GetProfile());
+  auto* private_tabs = private_browser->GetTabStripModel();
+  chrome::AddTabAt(private_browser, GURL(url::kAboutBlankURL), -1, false);
+  private_tabs->SetTabPinned(1, true);
+  ASSERT_EQ(1, private_tabs->IndexOfFirstNonPinnedTab());
+  ASSERT_EQ(2, private_tabs->count());
+  auto* private_controller =
+      WindowClosingConfirmController::From(private_browser);
+  ASSERT_TRUE(private_controller);
+  EXPECT_TRUE(private_controller->ShouldAskBeforeClosing());
 }
 
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.

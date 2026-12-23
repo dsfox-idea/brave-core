@@ -533,14 +533,18 @@ bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser) {
   return partner && selection.IsSelected(partner);
 }
 
-// Pins are shared between windows and saved to the profile, so closing a
-// window loses none of them, whether the sidebar is drawn or not.
+// Shared pins of a regular profile live in every window and are saved to the
+// profile, so closing a window loses none of them, whether the sidebar is
+// drawn or not. Private and Tor pins are lost with their last window.
 int CountTabsForWindowCloseWarning(BrowserWindowInterface* browser) {
-  const bool pins_in_sidebar = ShouldHostSidebarPinnedTabs(browser);
+  const Profile* profile = browser->GetProfile();
+  const bool pins_outlive_window =
+      ShouldHostSidebarPinnedTabs(browser) && !profile->IsOffTheRecord() &&
+      brave_tabs::IsSharedPinnedTabEnabled(profile);
   int count = 0;
   for (auto* tab : *browser->GetTabStripModel()) {
     if (IsWebPanelTab(browser, tab->GetContents()) ||
-        (pins_in_sidebar && tab->IsPinned())) {
+        (pins_outlive_window && tab->IsPinned())) {
       continue;
     }
     ++count;
