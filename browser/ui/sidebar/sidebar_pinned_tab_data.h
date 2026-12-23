@@ -34,9 +34,9 @@ namespace sidebar {
 
 bool ShouldHostSidebarPinnedTabs(BrowserWindowInterface* browser);
 
-// Counts tabs in the tab strip, including pinned tabs that the sidebar
-// does not host.
-int CountTabStripTabs(BrowserWindowInterface* browser);
+// The tabs the close-window warning counts: web panels never, and pins not
+// when the window keeps them in the sidebar.
+int CountTabsForWindowCloseWarning(BrowserWindowInterface* browser);
 
 void MaybeAddSidebarPinNavigationThrottle(
     content::NavigationThrottleRegistry& registry);

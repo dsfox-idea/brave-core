@@ -75,6 +75,7 @@
 #include "brave/components/containers/core/mojom/containers.mojom.h"
 #include "brave/browser/ui/views/toolbar/brave_toolbar_view.h"
 #include "brave/browser/ui/views/toolbar/side_panel_button.h"
+#include "brave/browser/ui/window_closing_confirm/window_closing_confirm_controller.h"  // Growser-491
 #include "brave/common/pref_names.h"
 #include "brave/components/ai_chat/core/common/buildflags/buildflags.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
@@ -3681,18 +3682,27 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
   ExpectNoTabLostOrDoubled();
 }
 
+// Growser-491: pins outlive the window, so the close warning counts only the
+// ordinary tabs - also when the sidebar is hidden and the strip draws the pins.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
-                       WindowCloseCountFollowsTheTabStrip) {
-  SetShowPinnedTabs(true);
+                       WindowCloseWarningIgnoresPins) {
+  WindowClosingConfirmController::SuppressDialogForTesting(false);
+  base::ScopedClosureRunner suppress_again(base::BindOnce(
+      &WindowClosingConfirmController::SuppressDialogForTesting, true));
+  auto* controller = WindowClosingConfirmController::From(browser());
+  ASSERT_TRUE(controller);
+  RunLayout();
   ASSERT_EQ(kPinnedTabCount, HostedBySidebar());
-  EXPECT_EQ(1, CountTabStripTabs(browser()));
+  ASSERT_EQ(kPinnedTabCount + 1, tab_model()->count());
+  EXPECT_FALSE(controller->ShouldAskBeforeClosing());
+
+  SidebarServiceFactory::GetForProfile(browser()->GetProfile())
+      ->SetSidebarShowOption(SidebarService::ShowSidebarOption::kShowNever);
+  ASSERT_TRUE(base::test::RunUntil([&] { return HostedBySidebar() == 0; }));
+  EXPECT_FALSE(controller->ShouldAskBeforeClosing());
 
   chrome::AddTabAt(browser(), GURL(url::kAboutBlankURL), -1, false);
-  EXPECT_EQ(2, CountTabStripTabs(browser()));
-
-  SetShowPinnedTabs(false);
-  EXPECT_EQ(kPinnedTabCount, DrawnByTabStrip());
-  EXPECT_EQ(kPinnedTabCount + 2, CountTabStripTabs(browser()));
+  EXPECT_TRUE(controller->ShouldAskBeforeClosing());
 }
 
 // Unpinning a tab the sidebar hosts returns it to the strip as a normal tab.

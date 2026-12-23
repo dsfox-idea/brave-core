@@ -13,7 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_number_conversions.h"
-#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"
+#include "brave/browser/ui/sidebar/sidebar_pinned_tab_data.h"  // Growser-491
 #include "brave/components/constants/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "build/build_config.h"
@@ -140,7 +140,8 @@ WindowClosingConfirmDialogView::WindowClosingConfirmDialogView(
       header_font));
   header_label->SetHorizontalAlignment(gfx::ALIGN_LEFT);
 
-  const int tab_count = sidebar::CountTabStripTabs(browser_);
+  // Growser-491: the same count that decided to ask.
+  const int tab_count = sidebar::CountTabsForWindowCloseWarning(browser_);
   const std::u16string tab_count_part = l10n_util::GetStringFUTF16Int(
       IDS_WINDOW_CLOSING_CONFIRM_DLG_CONTENTS_LABEL_TAB_NUM_PART, tab_count);
   size_t offset;

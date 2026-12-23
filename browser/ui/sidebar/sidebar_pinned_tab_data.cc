@@ -533,21 +533,17 @@ bool IsOnlyActivePinSplitSelected(BrowserWindowInterface* browser) {
   return partner && selection.IsSelected(partner);
 }
 
-int CountTabStripTabs(BrowserWindowInterface* browser) {
-  auto* model = browser->GetTabStripModel();
-  const auto* sidebar = SidebarController::From(browser);
-  if (!sidebar) {
-    return model->count();
-  }
-  // The sidebar hosts a prefix of the pinned tabs. During a layout update
-  // its previous count can outlive a pin that just left the model.
-  const int hosted = std::clamp(sidebar->pinned_tab_count_hosted_by_sidebar(),
-                                0, model->IndexOfFirstNonPinnedTab());
+// Pins are shared between windows and saved to the profile, so closing a
+// window loses none of them, whether the sidebar is drawn or not.
+int CountTabsForWindowCloseWarning(BrowserWindowInterface* browser) {
+  const bool pins_in_sidebar = ShouldHostSidebarPinnedTabs(browser);
   int count = 0;
-  for (int i = hosted; i < model->count(); ++i) {
-    if (!sidebar->IsWebPanelTab(model->GetWebContentsAt(i))) {
-      ++count;
+  for (auto* tab : *browser->GetTabStripModel()) {
+    if (IsWebPanelTab(browser, tab->GetContents()) ||
+        (pins_in_sidebar && tab->IsPinned())) {
+      continue;
     }
+    ++count;
   }
   return count;
 }
