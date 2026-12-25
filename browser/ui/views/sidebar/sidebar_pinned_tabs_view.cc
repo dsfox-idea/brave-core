@@ -787,10 +787,8 @@ void SidebarPinnedTabsView::ShowContextMenuForViewImpl(
           base::BindRepeating(
               [](base::WeakPtr<BrowserWindowInterface> browser,
                  tabs::TabHandle handle) {
-                if (auto* pin = GetSidebarPinForEdit(browser.get(), handle)) {
-                  return sidebar::SetSidebarPinHomeToCurrentURL(pin);
-                }
-                return GURL();
+                return sidebar::GetSidebarPinCurrentURL(
+                    GetSidebarPinForEdit(browser.get(), handle));
               },
               browser_->GetWeakPtr(), tab->GetHandle()),
           base::BindOnce(

@@ -156,7 +156,7 @@ views::Widget* SidebarEditPinBubble::Show(
     const gfx::ImageSkia& current_icon,
     std::string custom_icon,
     SaveCallback save,
-    SaveCurrentURLCallback save_current_url,
+    CurrentURLCallback current_url,
     base::OnceClosure remove,
     std::optional<ContainerControl> container_control) {
   struct BubbleOwner {
@@ -166,7 +166,7 @@ views::Widget* SidebarEditPinBubble::Show(
   auto owner = std::make_unique<BubbleOwner>();
   owner->delegate.reset(new SidebarEditPinBubble(
       anchor, std::move(label), home, page_icon, current_icon,
-      std::move(custom_icon), std::move(save), std::move(save_current_url),
+      std::move(custom_icon), std::move(save), std::move(current_url),
       std::move(remove), std::move(container_control)));
   auto* owner_ptr = owner.get();
   owner_ptr->widget = views::BubbleDialogDelegate::CreateBubble(
@@ -185,7 +185,6 @@ views::Widget* SidebarEditPinBubble::Show(
             delegate.chooser_pin_.reset();
             delegate.label_ = nullptr;
             delegate.url_ = nullptr;
-            delegate.current_url_status_ = nullptr;
             delegate.icon_ = nullptr;
             delegate.reset_icon_ = nullptr;
             delegate.error_ = nullptr;
@@ -216,7 +215,7 @@ SidebarEditPinBubble::SidebarEditPinBubble(
     const gfx::ImageSkia& current_icon,
     std::string custom_icon,
     SaveCallback save,
-    SaveCurrentURLCallback save_current_url,
+    CurrentURLCallback current_url,
     base::OnceClosure remove,
     std::optional<ContainerControl> container_control)
     : BubbleDialogDelegate(anchor, ArrowForAnchor(anchor)),
@@ -258,13 +257,13 @@ SidebarEditPinBubble::SidebarEditPinBubble(
       views::BoxLayout::CrossAxisAlignment::kCenter);
   heading_layout->SetFlexForView(
       AddFieldLabel(url_heading, IDS_SIDEBAR_EDIT_PIN_URL), 1);
-  if (save_current_url) {
+  if (current_url) {
     auto* link = url_heading->AddChildView(std::make_unique<views::Link>(
         l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_SET_CURRENT_URL)));
     link->SetID(kSetCurrentURLLinkId);
-    link->SetCallback(base::BindRepeating(
-        &SidebarEditPinBubble::SetToCurrentURL, base::Unretained(this),
-        std::move(save_current_url)));
+    link->SetCallback(base::BindRepeating(&SidebarEditPinBubble::FillCurrentURL,
+                                          base::Unretained(this),
+                                          std::move(current_url)));
   }
   auto* url_row = form->AddChildView(std::make_unique<views::View>());
   auto* row_layout =
@@ -292,13 +291,6 @@ SidebarEditPinBubble::SidebarEditPinBubble(
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON));
   icon_->SetTooltipText(
       l10n_util::GetStringUTF16(IDS_SIDEBAR_EDIT_PIN_CHOOSE_ICON));
-
-  current_url_status_ = form->AddChildView(std::make_unique<views::Label>(
-      std::u16string(), views::style::CONTEXT_LABEL,
-      views::style::STYLE_SECONDARY));
-  current_url_status_->SetID(kCurrentURLStatusId);
-  current_url_status_->SetHorizontalAlignment(gfx::ALIGN_TO_HEAD);
-  current_url_status_->SetVisible(false);
 
   error_ = form->AddChildView(std::make_unique<views::Label>());
   error_->SetHorizontalAlignment(gfx::ALIGN_LEFT);
@@ -349,10 +341,6 @@ views::View* SidebarEditPinBubble::GetInitiallyFocusedView() {
 
 void SidebarEditPinBubble::ContentsChanged(views::Textfield* sender,
                                            const std::u16string& new_contents) {
-  if (sender == url_ && current_url_status_->GetVisible()) {
-    current_url_status_->SetVisible(false);
-    SizeToContents();
-  }
   UpdateButtonStates();
 }
 
@@ -393,24 +381,19 @@ void SidebarEditPinBubble::Remove() {
   GetWidget()->Close();
 }
 
-void SidebarEditPinBubble::SetToCurrentURL(
-    const SaveCurrentURLCallback& save_current_url) {
-  const auto widget = GetWidget()->GetWeakPtr();
-  const auto save = save_current_url;
-  const GURL home = save.Run();
-  if (!widget || widget->IsClosed()) {
-    return;
+// Fills the field only; Save commits it like any other edit.
+void SidebarEditPinBubble::FillCurrentURL(
+    const CurrentURLCallback& current_url) {
+  const GURL url = current_url.Run();
+  if (url.is_valid()) {
+    error_->SetVisible(false);
+    url_->SetText(base::UTF8ToUTF16(url.spec()));
+  } else {
+    error_->SetText(l10n_util::GetStringUTF16(
+        IDS_SIDEBAR_EDIT_PIN_CURRENT_URL_UNAVAILABLE));
+    error_->SetVisible(true);
   }
-  if (home.is_valid()) {
-    url_->SetText(base::UTF8ToUTF16(home.spec()));
-    UpdateButtonStates();
-  }
-  const auto status = l10n_util::GetStringUTF16(
-      home.is_valid() ? IDS_SIDEBAR_EDIT_PIN_URL_SAVED
-                      : IDS_SIDEBAR_EDIT_PIN_CURRENT_URL_UNAVAILABLE);
-  current_url_status_->SetText(status);
-  current_url_status_->SetVisible(true);
-  current_url_status_->GetViewAccessibility().AnnouncePolitely(status);
+  UpdateButtonStates();
   SizeToContents();
 }
 

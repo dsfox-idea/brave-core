@@ -765,7 +765,8 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   }
   SchedulePinnedTabPreferencesSave(browser);
 
-  if (home_changed) {
+  // A pin already showing its new home keeps the page and its state.
+  if (home_changed && contents->GetLastCommittedURL() != data->url) {
     auto& controller = contents->GetController();
     const auto* pending_entry = controller.GetPendingEntry();
     // Creating a pin can already have started navigation to its home.
@@ -776,32 +777,19 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   }
 }
 
-GURL SetSidebarPinHomeToCurrentURL(tabs::TabInterface* tab) {
-  auto* owner = tab->GetBrowserWindowInterface();
-  if (!owner || owner->GetTabStripModel()->closing_all() || !tab->IsPinned()) {
+GURL GetSidebarPinCurrentURL(tabs::TabInterface* tab) {
+  if (!tab || !tab->IsPinned()) {
     return GURL();
   }
-  auto* contents = tab->GetContents();
-  auto* data = SidebarPinnedTabData::FromWebContents(contents);
-  GURL current = contents->GetLastCommittedURL();
-  if (!data || !current.is_valid() ||
+  GURL current = tab->GetContents()->GetLastCommittedURL();
+  if (!current.is_valid() ||
       (!current.SchemeIsHTTPOrHTTPS() && !current.IsAboutBlank())) {
     return GURL();
   }
-  if (current.has_username() || current.has_password()) {
-    GURL::Replacements credentials;
-    credentials.ClearUsername();
-    credentials.ClearPassword();
-    current = current.ReplaceComponents(credentials);
-  }
-  if (data->url != current) {
-    data->url = current;
-    SavePinSessionData(owner, contents);
-    SchedulePinnedTabPreferencesSave(owner);
-    owner->GetTabStripModel()->UpdateWebContentsState(contents,
-                                                     TabChangeType::kAll);
-  }
-  return current;
+  GURL::Replacements credentials;
+  credentials.ClearUsername();
+  credentials.ClearPassword();
+  return current.ReplaceComponents(credentials);
 }
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,

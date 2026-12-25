@@ -83,9 +83,9 @@ void EditSidebarPin(BrowserWindowInterface* browser,
                     const GURL& home,
                     const std::string& custom_icon);
 
-// Saves the pin's last committed URL without navigating. Returns an empty URL
-// if the pin or its current URL is unavailable.
-GURL SetSidebarPinHomeToCurrentURL(tabs::TabInterface* tab);
+// The address the pin shows now, fit to be its home: http(s) or about:blank,
+// without credentials. Empty if there is none.
+GURL GetSidebarPinCurrentURL(tabs::TabInterface* tab);
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents);
