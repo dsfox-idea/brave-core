@@ -88,7 +88,7 @@ class BraveNewTabPageSearchBrowserTest : public InProcessBrowserTest {
         base::BindRepeating(&BraveNewTabPageSearchBrowserTest::HandleRequest,
                             base::Unretained(this)));
     ASSERT_TRUE(embedded_test_server()->Start());
-    service_ = TemplateURLServiceFactory::GetForProfile(browser()->profile());
+    service_ = TemplateURLServiceFactory::GetForProfile(browser()->GetProfile());
     search_test_utils::WaitForTemplateURLServiceToLoad(service_);
   }
 
