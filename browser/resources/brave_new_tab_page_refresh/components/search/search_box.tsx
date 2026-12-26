@@ -16,6 +16,9 @@ import classNames from '$web-common/classnames'
 
 import { style } from './search_box.style'
 
+// Growser-496: the engine menu became a plain icon of the browser's default
+// engine, and the placeholder names that engine (no showSearchSettings prop,
+// placeholder, aria-label, engine-decoration).
 export function SearchBox() {
   const inputState = useSearchInputState('search-box')
   const searchFeatureEnabled = useSearchState((s) => s.searchFeatureEnabled)

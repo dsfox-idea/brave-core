@@ -11,7 +11,7 @@ import { style } from './modal.style'
 
 interface Props {
   isOpen: boolean
-  label?: string
+  label?: string // Growser-496
   showClose?: boolean
   onClose: () => void
   children: React.ReactNode
@@ -47,7 +47,7 @@ export function Modal(props: Props) {
   return (
     <dialog
       ref={dialogRef}
-      aria-label={props.label}
+      aria-label={props.label} // Growser-496
       onClose={props.onClose}
       onMouseDown={maybeCloseOnBackdropEvent}
       data-css-scope={style.scope}

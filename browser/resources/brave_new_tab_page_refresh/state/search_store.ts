@@ -9,6 +9,10 @@ import * as mojom from 'chrome://resources/mojo/components/omnibox/browser/searc
 
 export const braveSearchHost = 'search.brave.com'
 
+// Growser-496: no keyword. Through this file, the state and actions lose the
+// page's own engine choice (searchEngines, enabledSearchEngines,
+// lastUsedSearchEngine, the engine arguments) and defaultSearchEngine becomes
+// the browser's default engine, null while it loads.
 export interface SearchEngineInfo {
   prepopulateId: bigint
   name: string
@@ -25,7 +29,7 @@ export type AutocompleteMatch = Pick<
   | 'iconUrl'
   | 'suggestTemplate'
   | 'destinationUrl'
-  | 'type'
+  | 'type' // Growser-496: the what-you-typed match searches
 >
 
 export interface SearchState {

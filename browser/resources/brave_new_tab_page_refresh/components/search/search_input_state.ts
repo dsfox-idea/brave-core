@@ -16,6 +16,11 @@ import {
 import { ResultOption } from './search_results'
 import { urlFromInput } from '../../lib/url_input'
 
+// Growser-496: the whole hook works with the browser's default engine. The
+// per-page engine choice is gone; autocomplete runs only for the active input;
+// a URL typed before its classification arrives is resolved on submit; the
+// what-you-typed match searches instead of navigating; usage is reported once
+// per engine.
 export function useSearchInputState(inputKey: string) {
   const actions = useSearchActions()
 

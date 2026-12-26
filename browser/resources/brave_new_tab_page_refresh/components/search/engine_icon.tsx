@@ -14,6 +14,8 @@ interface Props {
   engine: SearchEngineInfo | null
 }
 
+// Growser-496: the engine may still be loading (null), and an engine without a
+// named icon shows its saved favicon through chrome://favicon2.
 export function EngineIcon(props: Props) {
   const { engine } = props
   const iconName = engine && getNamedIcon(engine.host)

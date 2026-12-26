@@ -7,6 +7,7 @@ import * as React from 'react'
 
 const QueryBox = React.lazy(() => import('./query_box'))
 
+// Growser-496: no showSearchSettings - the engine menu that used it is gone.
 export function LazyQueryBox() {
   return (
     <React.Suspense>

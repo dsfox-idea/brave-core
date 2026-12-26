@@ -10,7 +10,7 @@
 
 #include "base/check.h"
 #include "base/command_line.h"
-#include "base/containers/span.h"
+#include "base/containers/span.h"  // Growser-496
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/functional/callback_helpers.h"
@@ -55,14 +55,14 @@
 #include "components/search_engines/template_url_service.h"
 #include "components/tabs/public/tab_interface.h"
 #include "content/public/browser/browser_context.h"
-#include "content/public/browser/page_navigator.h"
+#include "content/public/browser/page_navigator.h"  // Growser-496
 #include "content/public/browser/storage_partition.h"
 #include "content/public/browser/web_contents.h"
-#include "net/http/http_request_headers.h"
+#include "net/http/http_request_headers.h"  // Growser-496
 #include "net/http/http_response_headers.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "services/network/public/cpp/resource_request.h"
-#include "services/network/public/cpp/resource_request_body.h"
+#include "services/network/public/cpp/resource_request_body.h"  // Growser-496
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/mojom/fetch_api.mojom.h"
@@ -141,6 +141,7 @@ NewTabPageHandler::NewTabPageHandler(
   CHECK(top_sites_facade_);
   CHECK(vpn_facade_);
   CHECK(scheme_classifier_);
+  // Growser-496: the page follows the browser's default search engine.
   template_url_service_observation_.Observe(&template_url_service);
   default_search_engine_snapshot_ = GetDefaultSearchEngineSnapshot();
 
@@ -336,6 +337,9 @@ void NewTabPageHandler::SetSearchSuggestionsPromptDismissed(
   std::move(callback).Run();
 }
 
+// Growser-496: the search box uses the browser's default engine and hears of
+// its changes; the page's own engine list and last-used engine are gone.
+// Through OnTemplateURLServiceShuttingDown.
 std::optional<NewTabPageHandler::DefaultSearchEngineSnapshot>
 NewTabPageHandler::GetDefaultSearchEngineSnapshot() const {
   auto* service = template_url_service_observation_.GetSource();
@@ -402,6 +406,7 @@ void NewTabPageHandler::OnTemplateURLServiceShuttingDown() {
 void NewTabPageHandler::OpenSearch(const std::string& query,
                                    mojom::EventDetailsPtr details,
                                    OpenSearchCallback callback) {
+  // Growser-496: searches with the default engine, POST engines included.
   // URL classification and navigation permission are separate. Never send a
   // blocked URL (such as a local file path) to the search provider.
   if (const GURL url = GetInputURL(query);
@@ -445,6 +450,7 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
 void NewTabPageHandler::OpenURLFromSearch(const std::string& url,
                                           mojom::EventDetailsPtr details,
                                           OpenURLFromSearchCallback callback) {
+  // Growser-496: the search box opens web addresses only.
   const GURL destination(url);
   if (destination.SchemeIsHTTPOrHTTPS()) {
     OpenURL(content::OpenURLParams::CreateBrowserInitiated(
@@ -459,6 +465,7 @@ void NewTabPageHandler::OpenURLFromSearch(const std::string& url,
 void NewTabPageHandler::GetUrlFromSearchInput(
     const std::string& input,
     GetUrlFromSearchInputCallback callback) {
+  // Growser-496: http(s) only; GetInputURL is shared with OpenSearch.
   const auto url = GetInputURL(input);
   if (url.SchemeIsHTTPOrHTTPS()) {
     std::move(callback).Run(url.spec());
@@ -479,6 +486,7 @@ GURL NewTabPageHandler::GetInputURL(const std::string& input) const {
 
 void NewTabPageHandler::SetDefaultSearchEngineAsBraveSearch(
     SetDefaultSearchEngineAsBraveSearchCallback callback) {
+  // Growser-496: by the Brave engine's keyword (a host lookup can find @ask).
   if (auto* service = template_url_service_observation_.GetSource()) {
     if (auto* engine = service->GetTemplateURLForKeyword(
             TemplateURLPrepopulateData::brave_search.keyword)) {
@@ -924,6 +932,7 @@ void NewTabPageHandler::OnSponsoredSitesUpdate() {
   }
 }
 
+// Growser-496: takes full params, so a search can carry POST data.
 void NewTabPageHandler::OpenURL(const content::OpenURLParams& params) {
   if (!params.url.is_valid()) {
     return;

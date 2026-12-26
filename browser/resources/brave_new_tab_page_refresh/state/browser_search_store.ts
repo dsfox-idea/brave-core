@@ -13,6 +13,11 @@ import { debounce } from '$web-common/debounce'
 
 import { SearchActions, defaultSearchStore } from './search_store'
 
+// Growser-496: the store holds the browser's default engine and refreshes it
+// on OnDefaultSearchEngineChanged. Gone with the page's engine picker: the
+// enabled-engines list in local storage, the last-used engine and the keyword
+// prefix on autocomplete queries. Stale autocomplete results are dropped by
+// query id.
 export function createSearchStore() {
   const store = defaultSearchStore()
 

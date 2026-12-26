@@ -79,8 +79,12 @@ namespace brave_new_tab_page_refresh {
 
 namespace {
 
-// The legacy new tab page uses this fixed host. The refreshed page observes
-// the browser's default search engine instead.
+// growser: the legacy new-tab search box defaults to DuckDuckGo (#18), like
+// the omnibox. host = the host of the engine's search URL. Every DuckDuckGo
+// variant we ship searches on duckduckgo.com - the German and the AU/NZ/IE ones
+// differ only by query parameters - so one constant covers every region.
+// Growser-496: the refreshed page no longer reads it; it follows the browser's
+// default search engine (NewTabPageHandler::GetDefaultSearchEngine).
 constexpr char kDuckDuckGoSearchHost[] = "duckduckgo.com";
 
 }  // namespace
@@ -198,6 +202,9 @@ void NewTabPageInitializer::AddLoadTimeValues() {
       "centerNttCtaButtonFeatureEnabled",
       base::FeatureList::IsEnabled(
           ntp_background_images::features::kCenterNttCtaButton));
+
+  // Growser-496: no "ntpSearchDefaultHost"; the search box asks the handler
+  // for the browser's default engine.
 
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
   source_->AddBoolean("rewardsFeatureEnabled",

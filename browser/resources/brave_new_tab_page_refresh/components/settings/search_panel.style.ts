@@ -13,6 +13,7 @@ export const style = scoped.css`
     flex-direction: column;
   }
 
+  /* Growser-496: the engine list styles went with the list. */
   .customize-link {
     --leo-icon-size: ${icon.m};
 

@@ -39,6 +39,7 @@ export const style = scoped.css`
     padding: 0 8px 8px;
   }
 
+  /* Growser-496 */
   .engine-decoration {
     padding: 7px;
   }

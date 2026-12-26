@@ -41,6 +41,8 @@ export function createSearchStore() {
 
     searchSuggestionsPromptDismissed: false,
 
+    // Growser-496: one engine, the browser default; the engine list and the
+    // engine arguments of the actions below are gone.
     defaultSearchEngine: {
       prepopulateId: BigInt(0),
       name: 'Brave',

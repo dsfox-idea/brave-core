@@ -59,6 +59,8 @@ export function SearchPanel() {
           </span>
         </Toggle>
       )}
+      {/* Growser-496: no enabled-engines list; the box uses the browser
+          default, which the browser's own settings choose. */}
       {showSearchBox && (
         <Link
           className='customize-link'

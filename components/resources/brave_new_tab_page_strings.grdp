@@ -197,6 +197,7 @@
     Search the web
   </message>
 
+  <!-- Growser-496: the search box names the browser's default engine -->
   <message name="IDS_NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_WITH_ENGINE" desc="Placeholder text for the new tab page search box, with the name of the browser's default search engine" formatter_data="webui=BraveNewTabPage">
     Search with <ph name="ENGINE">$1<ex>DuckDuckGo</ex></ph>
   </message>

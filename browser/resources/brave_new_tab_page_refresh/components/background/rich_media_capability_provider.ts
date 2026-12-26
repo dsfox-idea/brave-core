@@ -10,7 +10,7 @@ import { braveSearchHost } from '../../state/search_store'
 import {
   useSearchMatches,
   useSearchActions,
-  useSearchState,
+  useSearchState, // Growser-496
 } from '../../context/search_context'
 import { openLink } from '../common/link'
 import { useWidgetLayoutReady } from '../app_layout_ready'
@@ -62,6 +62,7 @@ export function useRichMediaMessageHandler(
         },
       })
     },
+    // Growser-496: frameHandle reaches the handler through queryAutocomplete.
     [
       actions,
       destinationUrl,
@@ -78,6 +79,8 @@ function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
   const inputKey = 'rich-media-search-box'
   const searchActions = useSearchActions()
   const searchMatches = useSearchMatches(inputKey)
+  // Growser-496: autocomplete follows the default engine, so the takeover's
+  // Brave Search box is served only while Brave Search is the default.
   const braveSearchIsDefault = useSearchState(
     (state) => state.defaultSearchEngine?.host === braveSearchHost,
   )

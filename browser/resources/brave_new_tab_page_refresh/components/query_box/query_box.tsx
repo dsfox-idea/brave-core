@@ -45,6 +45,7 @@ function MaybeAIChatContext(
   return <ContextProvider>{props.children}</ContextProvider>
 }
 
+// Growser-496: no showSearchSettings - the engine menu that used it is gone.
 export function QueryBox() {
   const searchFeatureEnabled = useSearchState((s) => s.searchFeatureEnabled)
   const showSearchBox = useSearchState(

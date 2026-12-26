@@ -16,7 +16,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
-#include "base/scoped_observation.h"
+#include "base/scoped_observation.h"  // Growser-496
 #include "brave/browser/ui/webui/brave_new_tab_page_refresh/brave_new_tab_page.mojom.h"
 #include "brave/browser/ui/webui/brave_new_tab_page_refresh/update_observer.h"
 #include "brave/components/brave_talk/buildflags/buildflags.h"
@@ -45,7 +45,7 @@ class PageMetrics;
 }  // namespace misc_metrics
 
 namespace content {
-struct OpenURLParams;
+struct OpenURLParams;  // Growser-496
 class WebContents;
 }
 
@@ -60,6 +60,7 @@ class VPNFacade;
 // Handler for messages from the NTP front end application. Interface method
 // implementations should be fairly trivial. Any non-trivial operations should
 // be delegated to a helper class.
+// Growser-496: observes the default search engine for the page's search box.
 class NewTabPageHandler : public mojom::NewTabPageHandler,
                           public TemplateURLServiceObserver {
  public:
@@ -130,6 +131,7 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
   void SetSearchSuggestionsPromptDismissed(
       bool dismissed,
       SetSearchSuggestionsPromptDismissedCallback callback) override;
+  // Growser-496: replaces the last-used engine and the engine list.
   void GetDefaultSearchEngine(GetDefaultSearchEngineCallback callback) override;
   void OpenSearch(const std::string& query,
                   mojom::EventDetailsPtr details,
@@ -230,9 +232,12 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
 
   void OnUpdate(UpdateObserver::Source update_source);
   void OnSponsoredSitesUpdate();
+  // Growser-496: OpenURL carries POST data; GetInputURL classifies input like
+  // the omnibox.
   void OpenURL(const content::OpenURLParams& params);
   GURL GetInputURL(const std::string& input) const;
 
+  // Growser-496: the page follows the browser's default search engine.
   void OnTemplateURLServiceChanged() override;
   void OnTemplateURLServiceShuttingDown() override;
   struct DefaultSearchEngineSnapshot {
@@ -258,10 +263,12 @@ class NewTabPageHandler : public mojom::NewTabPageHandler,
   std::unique_ptr<ChromeAutocompleteSchemeClassifier> scheme_classifier_;
   raw_ref<content::WebContents> web_contents_;
   raw_ref<PrefService> pref_service_;
+  // Growser-496: the observation replaces the service reference; the snapshot
+  // is the engine the page was last told about. The observer does not receive
+  // a notification for the initial load (fresh profile, first new tab page).
   base::ScopedObservation<TemplateURLService, TemplateURLServiceObserver>
       template_url_service_observation_{this};
   std::optional<DefaultSearchEngineSnapshot> default_search_engine_snapshot_;
-  // The observer does not receive a notification for the initial load.
   std::vector<GetDefaultSearchEngineCallback>
       pending_search_engines_callbacks_;
   base::CallbackListSubscription on_template_urls_loaded_;

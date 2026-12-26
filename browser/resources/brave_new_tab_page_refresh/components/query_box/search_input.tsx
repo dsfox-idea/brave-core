@@ -20,6 +20,9 @@ interface Props {
 
 // Search box for the new tab page. Renders the input and controls in two rows
 // when an input toggle is provided, and in a single row otherwise.
+// Growser-496: the engine menu became a plain icon of the browser's default
+// engine, and the placeholder names that engine (placeholder, engineIcon,
+// aria-label, the two row layouts).
 export function SearchInput(props: Props) {
   const inputState = useSearchInputState('search-box')
   const placeholder = getSearchPlaceholder(inputState.searchEngine?.name)

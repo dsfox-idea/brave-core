@@ -4,7 +4,7 @@
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import { getLocale } from '$web-common/locale'
-import { formatString } from '$web-common/formatString'
+import { formatString } from '$web-common/formatString' // Growser-496
 import '$web-common/strings'
 
 import {
@@ -32,6 +32,7 @@ export function getString(key: StringKey) {
   return getLocale(key)
 }
 
+// Growser-496: "Search with <engine>" once the default engine is known.
 export function getSearchPlaceholder(engineName?: string) {
   return engineName
     ? formatString(
