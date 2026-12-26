@@ -88,13 +88,18 @@ class BraveNewTabPageSearchBrowserTest : public InProcessBrowserTest {
         base::BindRepeating(&BraveNewTabPageSearchBrowserTest::HandleRequest,
                             base::Unretained(this)));
     ASSERT_TRUE(embedded_test_server()->Start());
-    service_ = TemplateURLServiceFactory::GetForProfile(browser()->GetProfile());
+    service_ =
+        TemplateURLServiceFactory::GetForProfile(browser()->GetProfile());
     search_test_utils::WaitForTemplateURLServiceToLoad(service_);
   }
 
   std::unique_ptr<net::test_server::HttpResponse> HandleRequest(
       const net::test_server::HttpRequest& request) {
-    if (request.GetURL().host() != "search.test") {
+    // GetURL() is built on the server's own address; the host the browser
+    // asked for is in the Host header.
+    const auto host = request.headers.find("Host");
+    if (host == request.headers.end() ||
+        !host->second.starts_with("search.test:")) {
       return nullptr;
     }
     {
@@ -190,7 +195,8 @@ IN_PROC_BROWSER_TEST_F(BraveNewTabPageSearchBrowserTest,
   EXPECT_EQ("/second", url.path()) << url;
 }
 
-// A POST engine gets the query in the request body.
+// A POST engine gets the query in the request body, escaped the way
+// TemplateURLRef escapes search terms for the omnibox.
 IN_PROC_BROWSER_TEST_F(BraveNewTabPageSearchBrowserTest, PostEngine) {
   SetDefaultEngine(u"Post Engine", "/post_search", "q={searchTerms}");
   auto* contents = OpenNewTabPage();
@@ -201,7 +207,7 @@ IN_PROC_BROWSER_TEST_F(BraveNewTabPageSearchBrowserTest, PostEngine) {
   const auto received = requests();
   ASSERT_FALSE(received.empty());
   EXPECT_EQ(net::test_server::METHOD_POST, received.front().method);
-  EXPECT_NE(std::string::npos, received.front().content.find("posted query"))
+  EXPECT_NE(std::string::npos, received.front().content.find("posted%20query"))
       << received.front().content;
 }
 
@@ -232,7 +238,9 @@ IN_PROC_BROWSER_TEST_F(BraveNewTabPageSearchBrowserTest,
 
   EXPECT_EQ("search.test", url.host()) << url;
   EXPECT_EQ("q=next+query", url.query()) << url;
-  for (const auto& request : requests()) {
+  const auto received = requests();
+  ASSERT_FALSE(received.empty());
+  for (const auto& request : received) {
     EXPECT_EQ(std::string::npos, request.relative_url.find("growser-local"))
         << request.relative_url;
   }
