@@ -87,6 +87,10 @@ void EditSidebarPin(BrowserWindowInterface* browser,
                     const GURL& home,
                     const std::string& custom_icon);
 
+// The address the pin shows now, fit to be its home: http(s) or about:blank,
+// without credentials. Empty if there is none.
+GURL GetSidebarPinCurrentURL(tabs::TabInterface* tab);
+
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,
                               content::WebContents* contents);
 void OnPinnedTabStateChanged(tabs::TabInterface* tab);

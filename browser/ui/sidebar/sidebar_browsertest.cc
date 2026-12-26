@@ -201,6 +201,7 @@
 #include "ui/views/controls/highlight_path_generator.h"
 #include "ui/views/controls/image_view.h"  // Growser-gh15
 #include "ui/views/controls/label.h"  // Growser-gh15
+#include "ui/views/controls/link.h"   // Growser-495
 #include "ui/views/controls/menu/menu_controller.h"  // Growser-gh92
 #include "ui/views/controls/menu/menu_item_view.h"  // Growser-gh92
 #include "ui/views/controls/menu/submenu_view.h"  // Growser-gh92
@@ -3457,6 +3458,117 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   EXPECT_EQ(same_site, pin->GetLastCommittedURL());
 }
 
+// Growser-495: making the page the pin shows its home keeps that page and its
+// state; nothing reloads it.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       HomeSetToTheShownPageKeepsIt) {
+  auto* pin = pinned_contents();
+  const auto current =
+      embedded_test_server()->GetURL("app.test", "/title2.html?q=1");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, current));
+  ASSERT_TRUE(content::ExecJs(pin, "window.pinPageState = 'kept';"));
+  ASSERT_TRUE(GetPinnedTabHomeURL(pin));
+  ASSERT_NE(current, *GetPinnedTabHomeURL(pin));
+
+  EditSidebarPin(browser(), pin, u"Pin", current, {});
+
+  EXPECT_EQ(current, *GetPinnedTabHomeURL(pin));
+  EXPECT_FALSE(pin->GetController().GetPendingEntry());
+  EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
+}
+
+// Growser-495: "Set to current URL" only fills the field. Cancel keeps the old
+// home; Save commits it with the rest of the form, without a reload.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       SetToCurrentURLFillsTheField) {
+  auto* pin = pinned_contents();
+  const GURL original_home = *GetPinnedTabHomeURL(pin);
+  const auto current =
+      embedded_test_server()->GetURL("app.test", "/title2.html?q=1#anchor");
+  ASSERT_TRUE(content::NavigateToURLFromRenderer(pin, current));
+  ASSERT_TRUE(content::ExecJs(pin, "window.pinPageState = 'kept';"));
+  const int index = tab_model()->GetIndexOfWebContents(pin);
+  tab_model()->ActivateTabAt(tab_model()->IndexOfFirstNonPinnedTab());
+
+  struct Form {
+    raw_ptr<views::Widget> editor;
+    raw_ptr<views::Textfield> name;
+    raw_ptr<views::Textfield> url;
+  };
+  auto fill_from_link = [&]() -> Form {
+    auto* editor = OpenPinEditorForEntry(index);
+    if (!editor) {
+      return {};
+    }
+    auto* form = editor->GetContentsView();
+    auto* link = views::AsViewClass<views::Link>(
+        form->GetViewByID(SidebarEditPinBubble::kSetCurrentURLLinkId));
+    if (!link) {
+      return {};
+    }
+    const auto center = link->GetLocalBounds().CenterPoint();
+    link->OnMousePressed(MouseEventAt(ui::EventType::kMousePressed, center));
+    link->OnMouseReleased(MouseEventAt(ui::EventType::kMouseReleased, center));
+    return {editor,
+            views::AsViewClass<views::Textfield>(
+                form->GetViewByID(SidebarEditPinBubble::kLabelFieldId)),
+            views::AsViewClass<views::Textfield>(
+                form->GetViewByID(SidebarEditPinBubble::kURLFieldId))};
+  };
+
+  Form cancelled = fill_from_link();
+  ASSERT_TRUE(cancelled.url);
+  EXPECT_EQ(base::UTF8ToUTF16(current.spec()), cancelled.url->GetText());
+  EXPECT_EQ(original_home, *GetPinnedTabHomeURL(pin));
+  cancelled.editor->widget_delegate()->AsDialogDelegate()->CancelDialog();
+  cancelled = {};
+  base::RunLoop().RunUntilIdle();
+  EXPECT_EQ(original_home, *GetPinnedTabHomeURL(pin));
+
+  Form saved = fill_from_link();
+  ASSERT_TRUE(saved.url);
+  ASSERT_TRUE(saved.name);
+  saved.name->SetText(u"Saved name");
+  auto* dialog = saved.editor->widget_delegate()->AsDialogDelegate();
+  ASSERT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
+  dialog->AcceptDialog();
+  saved = {};
+  EXPECT_EQ(current, *GetPinnedTabHomeURL(pin));
+  ASSERT_TRUE(GetPinnedTabLabel(pin));
+  EXPECT_EQ(u"Saved name", *GetPinnedTabLabel(pin));
+  EXPECT_FALSE(pin->GetController().GetPendingEntry());
+  EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
+}
+
+// Growser-495: the field never receives the credentials of the address, and
+// saving that address keeps the page it came from.
+IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
+                       SetToCurrentURLDropsCredentials) {
+  auto* pin = pinned_contents();
+  const auto plain = embedded_test_server()->GetURL("app.test", "/title2.html");
+  GURL::Replacements add_credentials;
+  add_credentials.SetUsernameStr("user");
+  add_credentials.SetPasswordStr("secret");
+  const GURL with_credentials = plain.ReplaceComponents(add_credentials);
+  content::TestNavigationObserver observer(pin);
+  pin->GetController().LoadURL(with_credentials, content::Referrer(),
+                               ui::PAGE_TRANSITION_TYPED, {});
+  observer.Wait();
+  ASSERT_TRUE(pin->GetLastCommittedURL().has_username())
+      << "the page committed without credentials; nothing to drop: "
+      << pin->GetLastCommittedURL();
+
+  EXPECT_EQ(plain,
+            GetSidebarPinCurrentURL(tabs::TabInterface::GetFromContents(pin)));
+
+  ASSERT_NE(plain, *GetPinnedTabHomeURL(pin));
+  ASSERT_TRUE(content::ExecJs(pin, "window.pinPageState = 'kept';"));
+  EditSidebarPin(browser(), pin, u"Pin", plain, {});
+  EXPECT_EQ(plain, *GetPinnedTabHomeURL(pin));
+  EXPECT_FALSE(pin->GetController().GetPendingEntry());
+  EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
+}
+
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
                        KeepsExistingCrossSiteHistoryInPin) {
   const auto previous =
@@ -5057,6 +5169,9 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
       ShowPinEditor([&] { add_pin->button_controller()->NotifyClick(); });
   ASSERT_TRUE(create_pin);
   EXPECT_FALSE(has_visible_hint(*create_pin));
+  // Growser-495: a new pin has no current page to take.
+  EXPECT_FALSE(create_pin->GetContentsView()->GetViewByID(
+      SidebarEditPinBubble::kSetCurrentURLLinkId));
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabsBrowserTest,
