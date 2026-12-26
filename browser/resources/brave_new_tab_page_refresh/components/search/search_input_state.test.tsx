@@ -205,4 +205,30 @@ describe('New Tab search input', () => {
     expect(openSearch).not.toHaveBeenCalled()
     expect(openAutocompleteMatch).not.toHaveBeenCalled()
   })
+
+  it('does not offer a match that opens a local address', async () => {
+    const { store, result, openAutocompleteMatch } = await renderSearchInput()
+    act(() => result.current.setQuery('file:///C:/secret.txt'))
+    await act(async () =>
+      store.update({
+        searchMatches: [
+          {
+            allowedToBeDefaultMatch: true,
+            destinationUrl: 'file:///C:/secret.txt',
+            iconUrl: '',
+            suggestTemplate: null,
+            type: 'url-what-you-typed',
+          },
+        ],
+      }),
+    )
+    expect(result.current.resultOptions).toEqual([])
+
+    await act(async () =>
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      ),
+    )
+    expect(openAutocompleteMatch).not.toHaveBeenCalled()
+  })
 })

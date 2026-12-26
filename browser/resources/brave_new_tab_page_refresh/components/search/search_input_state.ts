@@ -241,7 +241,11 @@ function getResultOptions(
     options.push({ kind: 'url', url })
   }
   matches.forEach((match, matchIndex) => {
-    options.push({ kind: 'match', matchIndex, match })
+    // Growser-496: the search box opens web addresses only, so a typed
+    // file: or chrome: address is not offered as a match either.
+    if (/^https?:/i.test(match.destinationUrl)) {
+      options.push({ kind: 'match', matchIndex, match })
+    }
   })
   return options
 }
