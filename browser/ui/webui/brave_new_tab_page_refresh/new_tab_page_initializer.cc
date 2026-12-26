@@ -29,7 +29,6 @@
 #include "brave/components/ntp_background_images/browser/ntp_custom_images_source.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
-#include "chrome/browser/regional_capabilities/regional_capabilities_service_factory.h"
 #include "chrome/browser/themes/theme_syncable_service.h"
 #include "brave/browser/ui/webui/brave_new_tab_page_refresh/tile_icon_source.h"
 #include "chrome/browser/ui/webui/favicon_source.h"
@@ -80,12 +79,12 @@ namespace brave_new_tab_page_refresh {
 
 namespace {
 
-using regional_capabilities::RegionalCapabilitiesServiceFactory;
-
-// growser: the new-tab search box defaults to Yandex (#18), like the omnibox.
-// host = the host of the engine's search URL. Every DuckDuckGo variant we ship
-// searches on duckduckgo.com - the German and the AU/NZ/IE ones differ only by
-// query parameters - so one constant covers every region.
+// growser: the legacy new-tab search box defaults to DuckDuckGo (#18), like
+// the omnibox. host = the host of the engine's search URL. Every DuckDuckGo
+// variant we ship searches on duckduckgo.com - the German and the AU/NZ/IE ones
+// differ only by query parameters - so one constant covers every region.
+// Growser-496: the refreshed page no longer reads it; it follows the browser's
+// default search engine (NewTabPageHandler::GetDefaultSearchEngine).
 constexpr char kDuckDuckGoSearchHost[] = "duckduckgo.com";
 
 }  // namespace
@@ -204,10 +203,8 @@ void NewTabPageInitializer::AddLoadTimeValues() {
       base::FeatureList::IsEnabled(
           ntp_background_images::features::kCenterNttCtaButton));
 
-  source_->AddString(
-      "ntpSearchDefaultHost",
-      GetSearchDefaultHost(
-          RegionalCapabilitiesServiceFactory::GetForProfile(profile)));
+  // Growser-496: no "ntpSearchDefaultHost"; the search box asks the handler
+  // for the browser's default engine.
 
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
   source_->AddBoolean("rewardsFeatureEnabled",

@@ -10,6 +10,7 @@ import { braveSearchHost } from '../../state/search_store'
 import {
   useSearchMatches,
   useSearchActions,
+  useSearchState, // Growser-496
 } from '../../context/search_context'
 import { openLink } from '../common/link'
 import { useWidgetLayoutReady } from '../app_layout_ready'
@@ -61,7 +62,14 @@ export function useRichMediaMessageHandler(
         },
       })
     },
-    [destinationUrl, onMakeBraveSearchDefault, frameHandle],
+    // Growser-496: frameHandle reaches the handler through queryAutocomplete.
+    [
+      actions,
+      destinationUrl,
+      onMakeBraveSearchDefault,
+      queryAutocomplete,
+      searchActions,
+    ],
   )
 }
 
@@ -71,9 +79,14 @@ function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
   const inputKey = 'rich-media-search-box'
   const searchActions = useSearchActions()
   const searchMatches = useSearchMatches(inputKey)
+  // Growser-496: autocomplete follows the default engine, so the takeover's
+  // Brave Search box is served only while Brave Search is the default.
+  const braveSearchIsDefault = useSearchState(
+    (state) => state.defaultSearchEngine?.host === braveSearchHost,
+  )
 
   React.useEffect(() => {
-    if (!frameHandle || !searchMatches) {
+    if (!frameHandle || !searchMatches || !braveSearchIsDefault) {
       return
     }
 
@@ -85,12 +98,19 @@ function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
     }, 120)
 
     postSearchMatches()
-  }, [frameHandle, searchMatches])
+  }, [frameHandle, searchMatches, braveSearchIsDefault])
 
-  return (query: string) => {
-    searchActions.setActiveSearchInputKey(inputKey)
-    searchActions.queryAutocomplete(query, braveSearchHost)
-  }
+  return React.useCallback(
+    (query: string) => {
+      // A takeover's Brave Search iframe must not get another engine's results.
+      if (!braveSearchIsDefault) {
+        return
+      }
+      searchActions.setActiveSearchInputKey(inputKey)
+      searchActions.queryAutocomplete(query)
+    },
+    [braveSearchIsDefault, searchActions],
+  )
 }
 
 // Posts a message to the rich media background iframe containing a rectangle
