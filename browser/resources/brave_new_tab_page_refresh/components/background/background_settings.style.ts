@@ -24,7 +24,10 @@ export const style = scoped.css`
     box-shadow: ${effect.elevation['01']};
     --leo-button-color: ${color.text.primary};
   }
+`
 
+// The content sits inside the modal's own scope, which scoped rules stop at.
+style.passthrough.css`
   .dialog-content {
     box-sizing: border-box;
     inline-size: min(560px, calc(100vw - 2 * ${spacing['2Xl']}));
