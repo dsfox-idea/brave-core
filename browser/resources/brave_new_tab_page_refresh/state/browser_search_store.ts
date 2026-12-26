@@ -17,7 +17,7 @@ import { SearchActions, defaultSearchStore } from './search_store'
 // on OnDefaultSearchEngineChanged. Gone with the page's engine picker: the
 // enabled-engines list in local storage, the last-used engine and the keyword
 // prefix on autocomplete queries. Stale autocomplete results are dropped by
-// query id.
+// query id. searchFeatureEnabled is set once the default engine is known.
 export function createSearchStore() {
   const store = defaultSearchStore()
 
@@ -29,8 +29,6 @@ export function createSearchStore() {
   const searchProxy = SearchBoxProxy.getInstance()
   const newTabProxy = NewTabPageProxy.getInstance()
 
-  store.update({ searchFeatureEnabled: true })
-
   let nextQueryId = 0
   let activeQueryId: number | null = null
   let latestEngineRequest = 0
@@ -41,14 +39,24 @@ export function createSearchStore() {
     store.update({ searchMatches: [], searchResultSequenceId: 0 })
   }
 
+  // Matches stay while only the engine's icon changes; with no default engine
+  // (policy) the search box has nothing to search with and hides.
   async function updateDefaultSearchEngine() {
     const request = ++latestEngineRequest
-    store.update({ defaultSearchEngine: null })
-    stopAutocomplete()
     const { searchEngine } = await newTabProxy.handler.getDefaultSearchEngine()
-    if (request === latestEngineRequest) {
-      store.update({ defaultSearchEngine: searchEngine ?? null })
+    if (request !== latestEngineRequest) {
+      return
     }
+    const previous = store.getState().defaultSearchEngine
+    if (previous && (previous.prepopulateId !== searchEngine?.prepopulateId
+        || previous.host !== searchEngine?.host
+        || previous.name !== searchEngine?.name)) {
+      stopAutocomplete()
+    }
+    store.update({
+      defaultSearchEngine: searchEngine ?? null,
+      searchFeatureEnabled: !!searchEngine,
+    })
   }
 
   async function updatePrefs() {
