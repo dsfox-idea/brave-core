@@ -464,6 +464,13 @@ void SchedulePinnedTabPreferencesSave(BrowserWindowInterface* browser) {
                      browser->GetWeakPtr()));
 }
 
+GURL WithoutCredentials(const GURL& url) {
+  GURL::Replacements credentials;
+  credentials.ClearUsername();
+  credentials.ClearPassword();
+  return url.ReplaceComponents(credentials);
+}
+
 }  // namespace
 
 void MaybeRouteSidebarPinBrowserNavigation(NavigateParams& params) {
@@ -765,8 +772,10 @@ void EditSidebarPin(BrowserWindowInterface* browser,
   }
   SchedulePinnedTabPreferencesSave(browser);
 
-  // A pin already showing its new home keeps the page and its state.
-  if (home_changed && contents->GetLastCommittedURL() != data->url) {
+  // A pin already showing its new home keeps the page and its state; the field
+  // gets the shown address without its credentials.
+  if (home_changed &&
+      WithoutCredentials(contents->GetLastCommittedURL()) != data->url) {
     auto& controller = contents->GetController();
     const auto* pending_entry = controller.GetPendingEntry();
     // Creating a pin can already have started navigation to its home.
@@ -786,10 +795,7 @@ GURL GetSidebarPinCurrentURL(tabs::TabInterface* tab) {
       (!current.SchemeIsHTTPOrHTTPS() && !current.IsAboutBlank())) {
     return GURL();
   }
-  GURL::Replacements credentials;
-  credentials.ClearUsername();
-  credentials.ClearPassword();
-  return current.ReplaceComponents(credentials);
+  return WithoutCredentials(current);
 }
 
 void RememberPinnedTabHomeURL(BrowserWindowInterface* browser,

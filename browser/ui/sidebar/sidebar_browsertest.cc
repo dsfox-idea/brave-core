@@ -3520,6 +3520,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   EXPECT_EQ(base::UTF8ToUTF16(current.spec()), cancelled.url->GetText());
   EXPECT_EQ(original_home, *GetPinnedTabHomeURL(pin));
   cancelled.editor->widget_delegate()->AsDialogDelegate()->CancelDialog();
+  cancelled = {};
   base::RunLoop().RunUntilIdle();
   EXPECT_EQ(original_home, *GetPinnedTabHomeURL(pin));
 
@@ -3530,6 +3531,7 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   auto* dialog = saved.editor->widget_delegate()->AsDialogDelegate();
   ASSERT_TRUE(dialog->IsDialogButtonEnabled(ui::mojom::DialogButton::kOk));
   dialog->AcceptDialog();
+  saved = {};
   EXPECT_EQ(current, *GetPinnedTabHomeURL(pin));
   ASSERT_TRUE(GetPinnedTabLabel(pin));
   EXPECT_EQ(u"Saved name", *GetPinnedTabLabel(pin));
@@ -3537,7 +3539,8 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
   EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
 }
 
-// Growser-495: the field never receives the credentials of the address.
+// Growser-495: the field never receives the credentials of the address, and
+// saving that address keeps the page it came from.
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
                        SetToCurrentURLDropsCredentials) {
   auto* pin = pinned_contents();
@@ -3556,6 +3559,13 @@ IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
 
   EXPECT_EQ(plain,
             GetSidebarPinCurrentURL(tabs::TabInterface::GetFromContents(pin)));
+
+  ASSERT_NE(plain, *GetPinnedTabHomeURL(pin));
+  ASSERT_TRUE(content::ExecJs(pin, "window.pinPageState = 'kept';"));
+  EditSidebarPin(browser(), pin, u"Pin", plain, {});
+  EXPECT_EQ(plain, *GetPinnedTabHomeURL(pin));
+  EXPECT_FALSE(pin->GetController().GetPendingEntry());
+  EXPECT_EQ("kept", content::EvalJs(pin, "window.pinPageState"));
 }
 
 IN_PROC_BROWSER_TEST_F(SidebarPinnedTabNavigationBrowserTest,
