@@ -165,4 +165,44 @@ describe('New Tab search input', () => {
     expect(openUrlFromSearch).toHaveBeenCalledTimes(1)
     expect(openSearch).not.toHaveBeenCalled()
   })
+
+  it('checks a typed URL even when a stale verbatim match is selected', async () => {
+    const {
+      store,
+      result,
+      getUrlFromSearchInput,
+      openAutocompleteMatch,
+      openSearch,
+      openUrlFromSearch,
+    } = await renderSearchInput()
+    act(() => result.current.setQuery('coffee shops'))
+    await act(async () =>
+      store.update({
+        searchMatches: [
+          {
+            allowedToBeDefaultMatch: true,
+            destinationUrl: 'https://engine.example/?q=coffee+shops',
+            iconUrl: '',
+            suggestTemplate: null,
+            type: 'search-what-you-typed',
+          },
+        ],
+      }),
+    )
+    getUrlFromSearchInput.mockResolvedValue('https://example.test/path')
+    act(() => result.current.setQuery('example.test/path'))
+    expect(result.current.selectedResultOption).toBe(0)
+
+    await act(async () =>
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      ),
+    )
+    expect(openUrlFromSearch).toHaveBeenCalledWith(
+      'https://example.test/path',
+      expect.objectContaining({ button: 0 }),
+    )
+    expect(openSearch).not.toHaveBeenCalled()
+    expect(openAutocompleteMatch).not.toHaveBeenCalled()
+  })
 })

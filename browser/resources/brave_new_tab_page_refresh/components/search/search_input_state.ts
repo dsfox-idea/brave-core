@@ -165,7 +165,9 @@ export function useSearchInputState(inputKey: string) {
       case 'match': {
         actions.reportSearchResultUsage()
         if (option.match.type === 'search-what-you-typed') {
-          actions.openSearch(query, event)
+          // The match can be left over from the previous query, so the
+          // current one goes through the same URL check as a bare Enter.
+          void submitInput(event)
         } else {
           actions.openAutocompleteMatch(option.matchIndex, event)
         }
