@@ -10,6 +10,8 @@ import '//resources/cr_elements/cr_button/cr_button.js'
 import '../controls/settings_toggle_button.js'
 
 import { PolymerElement } from 'chrome://resources/polymer/v3_0/polymer/polymer_bundled.min.js'
+import type { SettingsToggleButtonElement } from '../controls/settings_toggle_button.js'
+import { loadTimeData } from '../i18n_setup.js'
 import { SettingsViewMixin } from '../settings_page/settings_view_mixin.js'
 
 import { getTemplate } from './growser_protection_page.html.js'
@@ -36,7 +38,10 @@ class SettingsGrowserProtectionPageElement
   private declare showRestart_: boolean
 
   onStrictLaunchChange_() {
-    this.showRestart_ = true
+    const toggle = this.shadowRoot!.querySelector<SettingsToggleButtonElement>(
+      '#strictLaunch')!
+    this.showRestart_ =
+      toggle.checked !== loadTimeData.getBoolean('growserStrictLaunchAtStartup')
   }
 
   restartBrowser_(e: Event) {
