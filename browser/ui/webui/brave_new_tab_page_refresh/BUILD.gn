@@ -173,6 +173,7 @@ source_set("browser_tests") {
   testonly = true
 
   sources = [
+    "brave_new_tab_page_search_browsertest.cc",  # Growser-496
     "brave_new_tab_page_ui_browsertest.cc",
     "ntp_feature_disabled_browsertest.cc",
   ]
@@ -192,9 +193,11 @@ source_set("browser_tests") {
     "//chrome/test:test_support",
     "//components/policy/core/browser",
     "//components/policy/core/common:test_support",
+    "//components/search_engines",  # Growser-496
     "//content/public/browser",
     "//content/public/common:result_codes",
     "//content/test:test_support",
+    "//net:test_support",  # Growser-496
     "//testing/gtest",
     "//url",
   ]

@@ -5,16 +5,13 @@
 
 import * as React from 'react'
 
-interface Props {
-  showSearchSettings: () => void
-}
-
 const QueryBox = React.lazy(() => import('./query_box'))
 
-export function LazyQueryBox(props: Props) {
+// Growser-496: no showSearchSettings - the engine menu that used it is gone.
+export function LazyQueryBox() {
   return (
     <React.Suspense>
-      <QueryBox showSearchSettings={props.showSearchSettings} />
+      <QueryBox />
     </React.Suspense>
   )
 }

@@ -88,6 +88,12 @@ export const style = scoped.css`
     background: inherit;
   }
 
+  /* Growser-496 */
+  .engine-decoration {
+    padding: 7px;
+    pointer-events: none;
+  }
+
   .search-button {
     --leo-icon-size: 24px;
 

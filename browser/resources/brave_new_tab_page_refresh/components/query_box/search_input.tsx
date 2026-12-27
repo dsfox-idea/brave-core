@@ -7,24 +7,25 @@ import * as React from 'react'
 import Button from '@brave/nala/react/button'
 import Icon from '@brave/nala/react/icon'
 
-import { braveSearchHost } from '../../state/search_store'
-import { getString } from '../../lib/strings'
-import { SearchEnginePicker } from '../search/search_engine_picker'
+import { getSearchPlaceholder } from '../../lib/strings'
+import { EngineIcon } from '../search/engine_icon'
 import { SearchResults } from '../search/search_results'
 import { useSearchInputState } from '../search/search_input_state'
 
 import { style } from './search_input.style'
 
 interface Props {
-  showSearchSettings: () => void
   renderInputToggle?: () => React.ReactNode
 }
 
 // Search box for the new tab page. Renders the input and controls in two rows
 // when an input toggle is provided, and in a single row otherwise.
+// Growser-496: the engine menu became a plain icon of the browser's default
+// engine, and the placeholder names that engine (placeholder, engineIcon,
+// aria-label, the two row layouts).
 export function SearchInput(props: Props) {
   const inputState = useSearchInputState('search-box')
-  const engineHost = inputState.searchEngine?.host
+  const placeholder = getSearchPlaceholder(inputState.searchEngine?.name)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const singleLine = !props.renderInputToggle
 
@@ -37,11 +38,8 @@ export function SearchInput(props: Props) {
       ref={inputRef}
       autoFocus
       type='text'
-      placeholder={
-        engineHost === braveSearchHost
-          ? getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_BRAVE)
-          : getString(S.NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT)
-      }
+      placeholder={placeholder}
+      aria-label={placeholder}
       value={inputState.query}
       onFocus={() => inputState.setActiveInput()}
       onKeyDown={(event) => {
@@ -53,16 +51,10 @@ export function SearchInput(props: Props) {
     />
   )
 
-  const enginePicker = (
-    <SearchEnginePicker
-      selectedEngine={inputState.searchEngine ?? null}
-      searchEngines={inputState.searchEngineOptions}
-      onSelectEngine={(engine) => {
-        inputState.selectSearchEngine(engine)
-        focusInput()
-      }}
-      onCustomizeClick={props.showSearchSettings}
-    />
+  const engineIcon = (
+    <span className='engine-decoration'>
+      <EngineIcon engine={inputState.searchEngine} />
+    </span>
   )
 
   const searchButton = (
@@ -70,6 +62,7 @@ export function SearchInput(props: Props) {
       fab
       kind='filled'
       className='search-button'
+      aria-label={placeholder}
       isDisabled={!inputState.query}
       onClick={inputState.openSearch}
     >
@@ -85,7 +78,7 @@ export function SearchInput(props: Props) {
     >
       {singleLine ? (
         <div className='input-row'>
-          {enginePicker}
+          {engineIcon}
           {input}
           {searchButton}
         </div>
@@ -93,7 +86,7 @@ export function SearchInput(props: Props) {
         <div className='input-row'>
           {input}
           <div className='search-actions'>
-            {enginePicker}
+            {engineIcon}
             <div className='toggle'>{props.renderInputToggle?.()}</div>
             {searchButton}
           </div>

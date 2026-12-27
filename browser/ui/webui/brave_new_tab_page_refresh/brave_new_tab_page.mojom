@@ -43,10 +43,10 @@ struct NewTabTakeoverBackground {
   bool should_auto_display_new_tab_takeover_disclosure;
 };
 
+// Growser-496: no keyword - the page no longer prefixes queries with one.
 struct SearchEngineInfo {
   int64 prepopulate_id;
   string name;
-  string keyword;
   string host;
   string favicon_url;
 };
@@ -90,6 +90,7 @@ struct ShieldsStats {
 interface NewTabPage {
   OnBackgroundsUpdated();
   OnSearchStateUpdated();
+  OnDefaultSearchEngineChanged();  // Growser-496
   OnTopSitesUpdated();
   OnSponsoredSitesUpdated();
   OnClockStateUpdated();
@@ -173,21 +174,19 @@ interface NewTabPageHandler {
   GetSearchSuggestionsPromptDismissed() => (bool dismissed);
   SetSearchSuggestionsPromptDismissed(bool dismissed) => ();
 
-  // Gets or sets the last used search engine.
-  GetLastUsedSearchEngine() => (string engine);
-  SetLastUsedSearchEngine(string engine) => ();
+  // Growser-496: the page searches with the browser's default engine; the
+  // last-used engine and the engine list are gone with the page's picker.
+  // Returns the browser's current default search engine.
+  GetDefaultSearchEngine() => (SearchEngineInfo? search_engine);
 
-  // Returns the list of available search engines for use on the NTP search box.
-  GetAvailableSearchEngines() => (array<SearchEngineInfo> search_engines);
+  // Growser-496: searches with the browser's default search engine.
+  OpenSearch(string query, EventDetails details) => ();
 
-  // Opens search for the specified query and engine.
-  OpenSearch(string query, string engine, EventDetails details) => ();
-
-  // Opens a URL from the search box.
+  // Opens a URL from the search box (Growser-496: http(s) only).
   OpenURLFromSearch(string url, EventDetails details) => ();
 
-  // If the Omnibox would treat `input` as a URL, returns the canonical URL to
-  // navigate to. Otherwise returns null (the input should be searched).
+  // Growser-496: returns the canonical URL when the Omnibox classifies input
+  // as HTTP(S). Otherwise returns null.
   GetUrlFromSearchInput(string input) => (string? url);
 
   // Sets Brave Search as the user's default search engine.

@@ -18,10 +18,6 @@ import { MockContext as MockAIChatContext } from '../../../../../components/ai_c
 import AIChatContext from '../../context/ai_chat_context'
 // </if>
 
-interface Props {
-  showSearchSettings: () => void
-}
-
 /**
  * Don't render AIChatContext, creating mojom bindings and receiving state
  * updates unneccessarily if we're not showing chat input. But do render it
@@ -49,7 +45,8 @@ function MaybeAIChatContext(
   return <ContextProvider>{props.children}</ContextProvider>
 }
 
-export function QueryBox(props: Props) {
+// Growser-496: no showSearchSettings - the engine menu that used it is gone.
+export function QueryBox() {
   const searchFeatureEnabled = useSearchState((s) => s.searchFeatureEnabled)
   const showSearchBox = useSearchState(
     (s) => s.showSearchBox && !s.searchBoxSuppressed,
@@ -99,7 +96,6 @@ export function QueryBox(props: Props) {
           <MaybeAIChatContext shouldRenderContext={showChatInput}>
             {shouldShowSearch() ? (
               <SearchInput
-                showSearchSettings={props.showSearchSettings}
                 renderInputToggle={renderToggle}
               />
             ) : (
