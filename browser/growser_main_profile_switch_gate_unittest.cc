@@ -223,8 +223,10 @@ constexpr const char* kRefusedOnlyWhenStrict[] = {
     "ssl-key-log-file",
     "enable-webharvester",
 #if BUILDFLAG(IS_LINUX)
-    // Tests do not run inside the snap.
+    // Tests do not run inside the snap. --no-zygote with it: content exits
+    // when it stays alone.
     "no-sandbox",
+    "no-zygote",
 #endif
 };
 

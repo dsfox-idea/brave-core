@@ -250,8 +250,10 @@ std::vector<std::string> RemoveMainProfileSwitches(
 #if BUILDFLAG(IS_LINUX)
   // The snap's confinement leaves the sandbox nothing to work with, so the
   // snap starts with this switch (#226). Anywhere else the sandbox works.
+  // --no-zygote goes with it: content refuses to start with it alone.
   if (!IsConfinedBySnap()) {
     remove(sandbox::policy::switches::kNoSandbox);
+    remove(switches::kNoZygote);
   }
 #endif
   // Brave puts its own keys here before this runs, and only when the launch
