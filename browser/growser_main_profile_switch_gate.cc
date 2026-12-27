@@ -186,6 +186,16 @@ std::optional<std::pair<uint64_t, uint64_t>> DirectoryIdentity(
 #endif
 }
 
+// Headless mode starts in ChromeMain before this gate, so the switch cannot be
+// taken off; on Linux the headless display platform alone makes the same
+// windowless browser.
+bool IsWindowless(const base::CommandLine& command_line) {
+  // "ozone-platform" is ::switches::kOzonePlatform, whose target is not
+  // visible from here.
+  return command_line.HasSwitch(embedder_support::kHeadless) ||
+         command_line.GetSwitchValueASCII("ozone-platform") == "headless";
+}
+
 }  // namespace
 
 bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b) {
@@ -285,10 +295,10 @@ bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
     }
   }
   SetStrictLaunchProtectionAtStartup(ReadStrictLaunchProtection(user_data_dir));
-  if (StrictLaunchProtectionAtStartup() &&
-      chrome::IsUsingDefaultDataDirectory().value_or(true)) {
-    if (command_line.HasSwitch(embedder_support::kHeadless)) {
-      LOG(ERROR) << "--headless is refused on the default user data directory.";
+  if (StrictLaunchProtectionAtStartup()) {
+    if (IsWindowless(command_line)) {
+      LOG(ERROR) << "A windowless launch is refused under strict launch "
+                    "protection.";
       return false;
     }
     // The network service reads it when no --ssl-key-log-file is given.
@@ -299,13 +309,16 @@ bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
 }
 
 void GuardCommandLine(base::CommandLine& command_line) {
-  if (!chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+  // Strict protection holds the directory whose Local State turned it on,
+  // whichever it is: on Linux the default directory is whatever
+  // XDG_CONFIG_HOME and HOME say, and those are the launcher's to set.
+  const bool strict = StrictLaunchProtectionAtStartup();
+  if (!strict && !chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     return;
   }
-  for (const std::string& name : RemoveMainProfileSwitches(
-           command_line, StrictLaunchProtectionAtStartup())) {
-    LOG(WARNING) << "--" << name
-                 << " is ignored on the default user data directory.";
+  for (const std::string& name :
+       RemoveMainProfileSwitches(command_line, strict)) {
+    LOG(WARNING) << "--" << name << " is ignored on this user data directory.";
   }
 }
 

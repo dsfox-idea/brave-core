@@ -326,7 +326,7 @@ TEST_F(GrowserStrictLaunchProtectionTest, OffKeepsThem) {
 
 // Headless mode starts before this gate, so it cannot be taken off the
 // command line; the launch is refused instead.
-TEST_F(GrowserStrictLaunchProtectionTest, HeadlessIsRefusedOnTheDefaultDir) {
+TEST_F(GrowserStrictLaunchProtectionTest, WindowlessLaunchIsRefused) {
   base::CommandLine headless(base::CommandLine::NO_PROGRAM);
   headless.AppendSwitch("headless");
   {
@@ -339,13 +339,27 @@ TEST_F(GrowserStrictLaunchProtectionTest, HeadlessIsRefusedOnTheDefaultDir) {
     base::CommandLine on = headless;
     EXPECT_FALSE(GuardMainProfileAtStartup(on));
   }
+  // Another directory: refused when it turned strict protection on, as the
+  // real profile with the default moved away would have.
   const base::FilePath other = OtherDir();
-  WriteLocalState(other, kStrictOn);
   base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, other,
                                          /*is_absolute=*/true,
                                          /*create=*/false);
-  base::CommandLine elsewhere = headless;
-  EXPECT_TRUE(GuardMainProfileAtStartup(elsewhere));
+  base::CommandLine elsewhere_off = headless;
+  EXPECT_TRUE(GuardMainProfileAtStartup(elsewhere_off));
+  WriteLocalState(other, kStrictOn);
+  base::CommandLine elsewhere_on = headless;
+  EXPECT_FALSE(GuardMainProfileAtStartup(elsewhere_on));
+
+#if BUILDFLAG(IS_LINUX)
+  // The headless display platform without --headless is as windowless.
+  base::CommandLine ozone(base::CommandLine::NO_PROGRAM);
+  ozone.AppendSwitchASCII("ozone-platform", "headless");
+  EXPECT_FALSE(GuardMainProfileAtStartup(ozone));
+  base::CommandLine wayland(base::CommandLine::NO_PROGRAM);
+  wayland.AppendSwitchASCII("ozone-platform", "wayland");
+  EXPECT_TRUE(GuardMainProfileAtStartup(wayland));
+#endif
 }
 
 TEST_F(GrowserStrictLaunchProtectionTest, KeepsBravesOwnOriginTrialKeys) {
@@ -373,21 +387,28 @@ TEST_F(GrowserStrictLaunchProtectionTest, LocalStateHeldShutReadsAsOn) {
 }
 #endif
 
-// Another directory keeps its switches; its own setting still reaches
-// extensions.
-TEST_F(GrowserStrictLaunchProtectionTest, OtherDirectoryKeepsSwitches) {
+// Strict protection holds the directory that turned it on, default or not: on
+// Linux a launcher moves the default with XDG_CONFIG_HOME or HOME, and the
+// real profile, named by --user-data-dir, then looks like another directory.
+TEST_F(GrowserStrictLaunchProtectionTest, HoldsAnyDirectoryThatTurnedItOn) {
   const base::FilePath other = OtherDir();
   WriteLocalState(other, kStrictOn);
   base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, other,
                                          /*is_absolute=*/true,
                                          /*create=*/false);
-  base::CommandLine command_line = CommandLineWithStrictSwitches();
-  GuardMainProfileAtStartup(command_line);
-  EXPECT_TRUE(StrictLaunchProtectionAtStartup());
+  base::CommandLine command_line = CommandLineWithEverySwitch();
   for (const char* name : kRefusedOnlyWhenStrict) {
-    EXPECT_TRUE(command_line.HasSwitch(name)) << name;
+    command_line.AppendSwitchASCII(name, "1");
   }
-  EXPECT_TRUE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
+  EXPECT_TRUE(GuardMainProfileAtStartup(command_line));
+  EXPECT_TRUE(StrictLaunchProtectionAtStartup());
+  for (const char* name : kRefusedOnMainProfile) {
+    EXPECT_FALSE(command_line.HasSwitch(name)) << name;
+  }
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    EXPECT_FALSE(command_line.HasSwitch(name)) << name;
+  }
+  EXPECT_FALSE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
 }
 
 // A second launch relays its command line to the running browser.

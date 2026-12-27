@@ -50,15 +50,16 @@ std::vector<std::string> RemoveMainProfileSwitches(
 // Browser process start-up, once DIR_USER_DATA is set: spells DIR_USER_DATA
 // the way the default directory is spelled when the two are one directory,
 // so chrome::IsUsingDefaultDataDirectory() answers for the directory, reads
-// the strict protection setting, then removes the gated switches from
-// |command_line| when it is the default one. With strict protection on, the
-// SSLKEYLOGFILE variable leaves this process's environment too, and a
-// --headless launch is refused: false means the browser must not start.
+// the strict protection setting from it, then calls GuardCommandLine(). With
+// strict protection on, the SSLKEYLOGFILE variable leaves this process's
+// environment too, and a windowless launch is refused: false means the
+// browser must not start.
 bool GuardMainProfileAtStartup(base::CommandLine& command_line);
 
-// Removes the gated switches from |command_line| when this browser runs on
-// the default user data directory: its own command line at start-up, and a
-// command line a second launch relays to it.
+// Removes the gated switches from |command_line| - its own command line at
+// start-up, and a command line a second launch relays to it: the
+// brave-core#122 ones when this browser runs on the default user data
+// directory, all of them on any directory that turned strict protection on.
 void GuardCommandLine(base::CommandLine& command_line);
 
 }  // namespace growser
