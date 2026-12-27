@@ -1287,8 +1287,9 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 #endif
   // Growser-499: what this run started with, so the page offers a restart
   // only while the setting differs from it.
-  html_source->AddBoolean("growserStrictLaunchAtStartup",          // Growser-499
-                          growser::StrictLaunchProtectionAtStartup());  // Growser-499
+  html_source->AddBoolean(                          // Growser-499
+      "growserStrictLaunchAtStartup",               // Growser-499
+      growser::StrictLaunchProtectionAtStartup());  // Growser-499
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",
