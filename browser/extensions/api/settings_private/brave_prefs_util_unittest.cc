@@ -58,4 +58,11 @@ TEST_F(BravePrefsUtilTest, UpdatesRowIsReachableFromSettings) {
 }
 #endif
 
+// growser#499: Privacy and security > Browser protection (local state).
+TEST_F(BravePrefsUtilTest, StrictLaunchProtectionRowIsReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(
+      prefs_util.GetAllowlistedKeys().contains(kGrowserStrictLaunchProtection));
+}
+
 }  // namespace extensions

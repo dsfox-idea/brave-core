@@ -659,6 +659,10 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"growserUpdatesConfirmBody", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_BODY},
       {"growserUpdatesTurnOff", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_TURN_OFF},
       {"growserUpdatesCheckNow", IDS_SETTINGS_GROWSER_UPDATES_CHECK_NOW},
+      // Growser-499: Privacy and security > Browser protection.
+      {"growserProtectionTitle", IDS_SETTINGS_GROWSER_PROTECTION_TITLE},
+      {"growserStrictLaunchLabel", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_LABEL},
+      {"growserStrictLaunchDesc", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_DESC},
 
       // Referenced by the settings menu template in every build, thus added
       // outside of the BUILDFLAG(ENABLE_AI_CHAT)

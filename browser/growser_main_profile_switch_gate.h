@@ -32,14 +32,29 @@ bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b);
 base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
                                 const base::FilePath& default_dir);
 
-// Removes every gated switch from |command_line|; returns the names removed.
+// growser#499: the "Strict launch protection" setting as the Local State file
+// in |user_data_dir| has it. Read from the file because start-up gates the
+// switches before anything loads Local State. False when the file is missing,
+// unreadable or does not set it.
+bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir);
+
+// The setting as GuardMainProfileAtStartup() read it: it applies from one
+// start-up to the next, to the switch gate and to extensions alike.
+bool StrictLaunchProtectionAtStartup();
+void SetStrictLaunchProtectionForTesting(bool on);
+
+// Removes every gated switch from |command_line|, and with |strict| the
+// strict-protection switches too; returns the names removed.
 std::vector<std::string> RemoveMainProfileSwitches(
-    base::CommandLine& command_line);
+    base::CommandLine& command_line,
+    bool strict);
 
 // Browser process start-up, once DIR_USER_DATA is set: spells DIR_USER_DATA
 // the way the default directory is spelled when the two are one directory,
-// so chrome::IsUsingDefaultDataDirectory() answers for the directory, then
-// removes the gated switches from |command_line| when it is the default one.
+// so chrome::IsUsingDefaultDataDirectory() answers for the directory, reads
+// the strict protection setting, then removes the gated switches from
+// |command_line| when it is the default one. With strict protection on, the
+// SSLKEYLOGFILE variable leaves this process's environment too.
 void GuardMainProfileAtStartup(base::CommandLine& command_line);
 
 // Removes the gated switches from |command_line| when this browser runs on

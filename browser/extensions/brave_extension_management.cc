@@ -12,10 +12,15 @@
 #include "brave/browser/extensions/brave_extension_provider.h"
 #include "brave/browser/tor/tor_profile_service_factory.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "build/build_config.h"  // Growser-499
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/extensions/external_policy_loader.h"
 #include "chrome/browser/profiles/profile.h"
 #include "extensions/browser/extension_registry.h"
+
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "brave/browser/extensions/growser_launch_protection_provider.h"  // Growser-499
+#endif  // Growser-499
 
 #if BUILDFLAG(ENABLE_TOR)
 #include "brave/browser/tor/tor_profile_manager.h"
@@ -31,6 +36,10 @@ BraveExtensionManagement::BraveExtensionManagement(Profile* profile)
   extension_registry_observer_.Observe(
       ExtensionRegistry::Get(static_cast<content::BrowserContext*>(profile)));
   providers_.push_back(std::make_unique<BraveExtensionProvider>());
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+  providers_.push_back(                                         // Growser-499
+      std::make_unique<GrowserLaunchProtectionProvider>());     // Growser-499
+#endif  // Growser-499
   if (g_browser_process->local_state()) {
     local_state_pref_change_registrar_.Init(g_browser_process->local_state());
 #if BUILDFLAG(ENABLE_TOR)

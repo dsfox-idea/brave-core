@@ -7,12 +7,15 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 
 #include "base/command_line.h"
+#include "base/environment.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/path_service.h"
+#include "base/scoped_environment_variable_override.h"
 #include "base/test/scoped_path_override.h"
 #include "build/build_config.h"
 #include "chrome/common/chrome_paths.h"
@@ -21,8 +24,6 @@
 
 #if BUILDFLAG(IS_WIN)
 #include "base/strings/string_util_win.h"
-#else
-#include "base/scoped_environment_variable_override.h"
 #endif
 
 namespace growser {
@@ -190,6 +191,134 @@ TEST_F(GrowserMainProfileSwitchGateTest, OtherDirectoryKeepsSwitches) {
   GuardMainProfileAtStartup(command_line);
   EXPECT_EQ(UserDataDir(), other);
   ExpectEverySwitchKept(command_line);
+}
+
+// growser#499: strict launch protection also refuses these. Without it the
+// main profile keeps them (two are in kKeptOnMainProfile).
+constexpr const char* kRefusedOnlyWhenStrict[] = {
+    "headless",
+    "enable-features",
+    "disable-features",
+    "host-resolver-rules",
+    "blink-settings",
+    "allow-running-insecure-content",
+    "disable-site-isolation-trials",
+    "single-process",
+    "disable-gpu-sandbox",
+    "log-net-log",
+    "ssl-key-log-file",
+    "enable-webharvester",
+};
+
+// Kept under strict protection too.
+constexpr const char* kKeptWhenStrict[] = {
+    "origin-trial-public-key",
+    "component-updater",
+    "proxy-server",
+    "lang",
+#if BUILDFLAG(IS_LINUX)
+    "no-sandbox",
+#endif
+};
+
+base::CommandLine CommandLineWithStrictSwitches() {
+  base::CommandLine command_line(base::CommandLine::NO_PROGRAM);
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    command_line.AppendSwitchASCII(name, "1");
+  }
+  for (const char* name : kKeptWhenStrict) {
+    command_line.AppendSwitchASCII(name, "1");
+  }
+  return command_line;
+}
+
+class GrowserStrictLaunchProtectionTest
+    : public GrowserMainProfileSwitchGateTest {
+ protected:
+  void TearDown() override {
+    SetStrictLaunchProtectionForTesting(false);
+    GrowserMainProfileSwitchGateTest::TearDown();
+  }
+
+  void WriteLocalState(const base::FilePath& dir, std::string_view contents) {
+    ASSERT_TRUE(base::WriteFile(dir.Append(FILE_PATH_LITERAL("Local State")),
+                                contents));
+  }
+
+  base::ScopedEnvironmentVariableOverride ssl_key_log_file_{"SSLKEYLOGFILE",
+                                                            "keys.log"};
+};
+
+constexpr char kStrictOn[] =
+    R"({"growser": {"protection": {"strict_launch": true}}})";
+
+TEST_F(GrowserStrictLaunchProtectionTest, ReadsTheSettingFromLocalState) {
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));  // No file.
+  WriteLocalState(default_dir_, "{not json");
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  WriteLocalState(default_dir_,
+                  R"({"growser": {"protection": {"strict_launch": false}}})");
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  WriteLocalState(default_dir_, R"({"growser": {}})");
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  WriteLocalState(default_dir_, kStrictOn);
+  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
+}
+
+TEST_F(GrowserStrictLaunchProtectionTest, OnRefusesMoreOnTheDefaultDirectory) {
+  WriteLocalState(default_dir_, kStrictOn);
+  base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, default_dir_,
+                                         /*is_absolute=*/true,
+                                         /*create=*/false);
+  base::CommandLine command_line = CommandLineWithStrictSwitches();
+  GuardMainProfileAtStartup(command_line);
+  EXPECT_TRUE(StrictLaunchProtectionAtStartup());
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    EXPECT_FALSE(command_line.HasSwitch(name)) << name;
+  }
+  for (const char* name : kKeptWhenStrict) {
+    EXPECT_TRUE(command_line.HasSwitch(name)) << name;
+  }
+  EXPECT_FALSE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
+
+  // A second launch, relayed, is held to the same setting.
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
+  base::CommandLine relayed = CommandLineWithStrictSwitches();
+  GuardCommandLine(relayed);
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(std::nullopt);
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    EXPECT_FALSE(relayed.HasSwitch(name)) << name;
+  }
+}
+
+TEST_F(GrowserStrictLaunchProtectionTest, OffKeepsThem) {
+  base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, default_dir_,
+                                         /*is_absolute=*/true,
+                                         /*create=*/false);
+  base::CommandLine command_line = CommandLineWithStrictSwitches();
+  GuardMainProfileAtStartup(command_line);
+  EXPECT_FALSE(StrictLaunchProtectionAtStartup());
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    EXPECT_TRUE(command_line.HasSwitch(name)) << name;
+  }
+  EXPECT_TRUE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
+}
+
+// Another directory keeps its switches; its own setting still reaches
+// extensions.
+TEST_F(GrowserStrictLaunchProtectionTest, OtherDirectoryKeepsSwitches) {
+  const base::FilePath other = OtherDir();
+  WriteLocalState(other, kStrictOn);
+  base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, other,
+                                         /*is_absolute=*/true,
+                                         /*create=*/false);
+  base::CommandLine command_line = CommandLineWithStrictSwitches();
+  GuardMainProfileAtStartup(command_line);
+  EXPECT_TRUE(StrictLaunchProtectionAtStartup());
+  for (const char* name : kRefusedOnlyWhenStrict) {
+    EXPECT_TRUE(command_line.HasSwitch(name)) << name;
+  }
+  EXPECT_TRUE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
 }
 
 // A second launch relays its command line to the running browser.

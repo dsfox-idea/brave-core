@@ -1765,6 +1765,16 @@
   <message name="IDS_SETTINGS_GROWSER_UPDATES_CHECK_NOW" desc="Button that runs one update check while automatic updates are off">
     Check now
   </message>
+  <!-- Growser-499: Settings > Privacy and security > Browser protection. -->
+  <message name="IDS_SETTINGS_GROWSER_PROTECTION_TITLE" desc="Title of the settings section that holds the browser's own protections">
+    Browser protection
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_STRICT_LAUNCH_LABEL" desc="Label of the toggle that turns on strict launch protection">
+    Strict launch protection
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_STRICT_LAUNCH_DESC" desc="Explanation under the strict launch protection toggle">
+    Keeps other programs from controlling the main profile through launch options, and turns off unpacked extensions. Can get in the way of developer and automation tools. Takes effect after a restart.
+  </message>
   <!-- Growser-459: Settings > Get started > New tab page, the background. -->
   <message name="IDS_SETTINGS_GROWSER_NEW_TAB_SHOW_BACKGROUND_IMAGE" desc="Label of the toggle that shows or hides the image behind the new tab page">
     Show background image

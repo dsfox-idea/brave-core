@@ -200,6 +200,9 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
   (*s_brave_allowlist)[kGrowserUpdatesEnabled] =
       settings_api::PrefType::kBoolean;
 #endif
+  // Growser-499: Settings > Privacy and security > Browser protection.
+  (*s_brave_allowlist)[kGrowserStrictLaunchProtection] =
+      settings_api::PrefType::kBoolean;
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   (*s_brave_allowlist)[brave_vpn::prefs::kBraveVPNShowButton] =
       settings_api::PrefType::kBoolean;

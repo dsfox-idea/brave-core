@@ -19,6 +19,7 @@ import '../site_settings/site_settings_solana.js'
 import '../site_settings/site_settings_google.js'
 import '../site_settings/site_settings_shields.js'
 import '../site_settings/site_settings_brave_ai.js'
+import '../growser_protection_page/growser_protection_page.js'  // Growser-499
 import { ContentSettingsTypes } from '../site_settings/constants.js';
 
 RegisterPolymerPrototypeModification({
@@ -31,6 +32,8 @@ RegisterPolymerPrototypeModification({
 
       // Add dataCollection view.
       views.splice(1, 0, 'dataCollection');
+      // Growser-499: Browser protection, right after it.
+      views.splice(2, 0, 'growserProtection');  // Growser-499
 
       // <if expr="enable_tor">
       // Add tor view if it should be shown.
@@ -77,6 +80,13 @@ RegisterPolymerTemplateModifications({
       slot="view"
       in-search-mode="[[inSearchMode_]]">
     </settings-brave-data-collection-subpage>`)
+
+    // Growser-499
+    viewManager.appendChild(html`<settings-growser-protection-subpage
+      id="growserProtection"
+      slot="view"
+      in-search-mode="[[inSearchMode_]]">
+    </settings-growser-protection-subpage>`)
 
     if (loadTimeData.getBoolean('isGoogleSignInFeatureEnabled')) {
       viewManager.appendChild(html`

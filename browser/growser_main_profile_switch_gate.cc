@@ -10,18 +10,29 @@
 #include <utility>
 
 #include "apps/switches.h"
+#include "base/base_switches.h"
 #include "base/command_line.h"
+#include "base/environment.h"
 #include "base/files/file.h"
 #include "base/files/file_path.h"
+#include "base/files/file_util.h"
+#include "base/json/json_reader.h"
 #include "base/logging.h"
 #include "base/path_service.h"
+#include "base/values.h"
+#include "brave/common/pref_names.h"
+#include "brave/components/webharvester/webharvester.h"
 #include "build/build_config.h"
+#include "chrome/common/chrome_constants.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "chrome/common/chrome_switches.h"
+#include "components/embedder_support/switches.h"
 #include "components/network_session_configurator/common/network_switches.h"
+#include "components/variations/variations_switches.h"
 #include "content/public/common/content_switches.h"
 #include "extensions/common/switches.h"
+#include "net/base/switches.h"
 #include "sandbox/policy/switches.h"
 #include "services/network/public/cpp/network_switches.h"
 #include "third_party/blink/public/common/switches.h"
@@ -75,6 +86,55 @@ const char* const kMainProfileSwitches[] = {
 #endif
 };
 
+// growser#499: added by strict launch protection, a setting the user turns
+// on. These are the switches brave-core#122 left to the user - features,
+// host rules - and those that weaken a page's protections, the sandboxes or
+// write secrets to disk. Feature lists go whole: chrome://flags stays.
+const char* const kStrictLaunchSwitches[] = {
+    // The main profile driven without a window.
+    embedder_support::kHeadless,
+    // Features and field trials, whatever they name.
+    switches::kEnableFeatures,
+    switches::kDisableFeatures,
+    switches::kForceFieldTrials,
+    variations::switches::kForceFieldTrialParams,
+    switches::kEnableBlinkFeatures,
+    switches::kDisableBlinkFeatures,
+    blink::switches::kBlinkSettings,
+    // Where host names resolve.
+    network::switches::kHostResolverRules,
+    network::switches::kHostRules,
+    // A page's own protections.
+    switches::kAllowRunningInsecureContent,
+    network::switches::kUnsafelyTreatInsecureOriginAsSecure,
+    switches::kAllowInsecureLocalhost,
+    switches::kAllowFileAccessFromFiles,
+    switches::kDisableSiteIsolation,
+    switches::kDisableSiteIsolationForPolicy,
+    switches::kSingleProcess,
+    switches::kInProcessGPU,
+    // Sandboxes. --no-sandbox is in the list above where it can go.
+    sandbox::policy::switches::kDisableGpuSandbox,
+    sandbox::policy::switches::kDisableLandlockSandbox,
+    sandbox::policy::switches::kDisableNamespaceSandbox,
+    sandbox::policy::switches::kDisableSeccompFilterSandbox,
+    sandbox::policy::switches::kDisableSetuidSandbox,
+    sandbox::policy::switches::kDisableWebNNCompilerSandbox,
+#if BUILDFLAG(IS_LINUX)
+    sandbox::policy::switches::kNoZygoteSandbox,
+#endif
+#if BUILDFLAG(IS_WIN)
+    sandbox::policy::switches::kAllowThirdPartyModules,
+#endif
+    // Secrets written to disk: the network log and TLS session keys.
+    net::switches::kLogNetLog,
+    network::switches::kSSLKeyLogFile,
+    // The all-permissions extension, asked for by whoever starts the browser.
+    webharvester::kEnableSwitch,
+};
+
+bool g_strict_launch_protection = false;
+
 // What the file system says a directory is, independent of its spelling.
 std::optional<std::pair<uint64_t, uint64_t>> DirectoryIdentity(
     const base::FilePath& path) {
@@ -116,13 +176,44 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
   return user_data_dir;
 }
 
+bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
+  std::string contents;
+  if (user_data_dir.empty() ||
+      !base::ReadFileToString(user_data_dir.Append(chrome::kLocalStateFilename),
+                              &contents)) {
+    return false;
+  }
+  const std::optional<base::DictValue> local_state =
+      base::JSONReader::ReadDict(contents, base::JSON_PARSE_RFC);
+  return local_state &&
+         local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
+             .value_or(false);
+}
+
+bool StrictLaunchProtectionAtStartup() {
+  return g_strict_launch_protection;
+}
+
+void SetStrictLaunchProtectionForTesting(bool on) {
+  g_strict_launch_protection = on;
+}
+
 std::vector<std::string> RemoveMainProfileSwitches(
-    base::CommandLine& command_line) {
+    base::CommandLine& command_line,
+    bool strict) {
   std::vector<std::string> removed;
-  for (const char* name : kMainProfileSwitches) {
+  const auto remove = [&](const char* name) {
     if (command_line.HasSwitch(name)) {
       command_line.RemoveSwitch(name);
       removed.emplace_back(name);
+    }
+  };
+  for (const char* name : kMainProfileSwitches) {
+    remove(name);
+  }
+  if (strict) {
+    for (const char* name : kStrictLaunchSwitches) {
+      remove(name);
     }
   }
   return removed;
@@ -144,6 +235,12 @@ void GuardMainProfileAtStartup(base::CommandLine& command_line) {
           /*create=*/false);
     }
   }
+  g_strict_launch_protection = ReadStrictLaunchProtection(user_data_dir);
+  if (g_strict_launch_protection &&
+      chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+    // The network service reads it when no --ssl-key-log-file is given.
+    base::Environment::Create()->UnSetVar("SSLKEYLOGFILE");
+  }
   GuardCommandLine(command_line);
 }
 
@@ -151,7 +248,8 @@ void GuardCommandLine(base::CommandLine& command_line) {
   if (!chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     return;
   }
-  for (const std::string& name : RemoveMainProfileSwitches(command_line)) {
+  for (const std::string& name :
+       RemoveMainProfileSwitches(command_line, g_strict_launch_protection)) {
     LOG(WARNING) << "--" << name
                  << " is ignored on the default user data directory.";
   }

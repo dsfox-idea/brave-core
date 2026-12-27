@@ -213,6 +213,14 @@ source_set("extensions") {
       deps += [ "//brave/components/sidebar/browser" ]
     }
 
+    # Growser-499: strict launch protection, where the switch gate is built.
+    if (is_win || is_mac || is_linux) {
+      sources += [
+        "growser_launch_protection_provider.cc",
+        "growser_launch_protection_provider.h",
+      ]
+    }
+
     if (enable_speedreader) {
       deps += [ "//brave/components/speedreader" ]
     }
