@@ -27,10 +27,15 @@ export const style = scoped.css`
 `
 
 // The content sits inside the modal's own scope, which scoped rules stop at.
+// It scrolls itself: a dialog sized to its content that scrolls loses the
+// vertical scrollbar's width and grows a horizontal one. The dialog's own
+// limit is the viewport less 2em + 6px, so this stays under it.
 style.passthrough.css`
   .dialog-content {
     box-sizing: border-box;
     inline-size: min(560px, calc(100vw - 2 * ${spacing['2Xl']}));
+    max-block-size: calc(100vh - 48px);
+    overflow-y: auto;
     padding: ${spacing['2Xl']};
   }
 `
