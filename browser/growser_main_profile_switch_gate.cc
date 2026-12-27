@@ -28,11 +28,14 @@
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "chrome/common/chrome_switches.h"
+#include "components/embedder_support/switches.h"
 #include "components/headless/command_handler/headless_command_switches.h"
 #include "components/network_session_configurator/common/network_switches.h"
+#include "components/tracing/common/tracing_switches.h"
 #include "components/variations/variations_switches.h"
 #include "content/public/common/content_switches.h"
 #include "extensions/common/switches.h"
+#include "gpu/config/gpu_switches.h"
 #include "net/base/switches.h"
 #include "sandbox/policy/switches.h"
 #include "services/network/public/cpp/network_switches.h"
@@ -105,6 +108,10 @@ const char* const kStrictLaunchSwitches[] = {
     variations::switches::kForceFieldTrialParams,
     switches::kEnableBlinkFeatures,
     switches::kDisableBlinkFeatures,
+    switches::kEnableExperimentalWebPlatformFeatures,
+    switches::kEnableBlinkTestFeatures,
+    switches::kEnableUnsafeWebGPU,
+    embedder_support::kOriginTrialDisabledFeatures,
     blink::switches::kBlinkSettings,
     // Where host names resolve.
     network::switches::kHostResolverRules,
@@ -142,6 +149,11 @@ const char* const kStrictLaunchSwitches[] = {
     // Secrets written to disk: the network log and TLS session keys.
     net::switches::kLogNetLog,
     network::switches::kSSLKeyLogFile,
+    // Start-up tracing, which can record the same network log.
+    switches::kTraceStartup,
+    switches::kTraceStartupFile,
+    switches::kEnableTracing,
+    switches::kEnableTracingOutput,
     // The all-permissions extension, asked for by whoever starts the browser.
     webharvester::kEnableSwitch,
 };
