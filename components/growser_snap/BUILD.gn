@@ -9,5 +9,8 @@ source_set("growser_snap") {
     "snap.h",
   ]
 
-  deps = [ "//base" ]
+  deps = [
+    "//base",
+    "//build:buildflag_header_h",
+  ]
 }

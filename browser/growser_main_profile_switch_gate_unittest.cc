@@ -11,6 +11,7 @@
 
 #include "base/command_line.h"
 #include "base/environment.h"
+#include "base/files/file.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
@@ -18,6 +19,7 @@
 #include "base/scoped_environment_variable_override.h"
 #include "base/test/scoped_path_override.h"
 #include "brave/browser/growser_launch_protection.h"
+#include "brave/common/growser_origin_trials.h"
 #include "build/build_config.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
@@ -220,18 +222,18 @@ constexpr const char* kRefusedOnlyWhenStrict[] = {
     "log-net-log",
     "ssl-key-log-file",
     "enable-webharvester",
+#if BUILDFLAG(IS_LINUX)
+    // Tests do not run inside the snap.
+    "no-sandbox",
+#endif
 };
 
-// Kept under strict protection too. --headless is past changing by then.
+// Kept under strict protection too; the origin-trial key with Brave's value.
 constexpr const char* kKeptWhenStrict[] = {
-    "headless",
     "origin-trial-public-key",
     "component-updater",
     "proxy-server",
     "lang",
-#if BUILDFLAG(IS_LINUX)
-    "no-sandbox",
-#endif
 };
 
 base::CommandLine CommandLineWithStrictSwitches() {
@@ -268,7 +270,7 @@ constexpr char kStrictOn[] =
 TEST_F(GrowserStrictLaunchProtectionTest, ReadsTheSettingFromLocalState) {
   EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));  // No file.
   WriteLocalState(default_dir_, "{not json");
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
   WriteLocalState(default_dir_,
                   R"({"growser": {"protection": {"strict_launch": false}}})");
   EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
@@ -284,7 +286,7 @@ TEST_F(GrowserStrictLaunchProtectionTest, OnRefusesMoreOnTheDefaultDirectory) {
                                          /*is_absolute=*/true,
                                          /*create=*/false);
   base::CommandLine command_line = CommandLineWithStrictSwitches();
-  GuardMainProfileAtStartup(command_line);
+  EXPECT_TRUE(GuardMainProfileAtStartup(command_line));
   EXPECT_TRUE(StrictLaunchProtectionAtStartup());
   for (const char* name : kRefusedOnlyWhenStrict) {
     EXPECT_FALSE(command_line.HasSwitch(name)) << name;
@@ -292,6 +294,8 @@ TEST_F(GrowserStrictLaunchProtectionTest, OnRefusesMoreOnTheDefaultDirectory) {
   for (const char* name : kKeptWhenStrict) {
     EXPECT_TRUE(command_line.HasSwitch(name)) << name;
   }
+  EXPECT_EQ(command_line.GetSwitchValueASCII("origin-trial-public-key"),
+            kBraveOriginTrialsPublicKey);
   EXPECT_FALSE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
 
   // A second launch, relayed, is held to the same setting.
@@ -309,13 +313,63 @@ TEST_F(GrowserStrictLaunchProtectionTest, OffKeepsThem) {
                                          /*is_absolute=*/true,
                                          /*create=*/false);
   base::CommandLine command_line = CommandLineWithStrictSwitches();
-  GuardMainProfileAtStartup(command_line);
+  EXPECT_TRUE(GuardMainProfileAtStartup(command_line));
   EXPECT_FALSE(StrictLaunchProtectionAtStartup());
   for (const char* name : kRefusedOnlyWhenStrict) {
     EXPECT_TRUE(command_line.HasSwitch(name)) << name;
   }
+  EXPECT_EQ(command_line.GetSwitchValueASCII("origin-trial-public-key"), "1");
   EXPECT_TRUE(base::Environment::Create()->HasVar("SSLKEYLOGFILE"));
 }
+
+// Headless mode starts before this gate, so it cannot be taken off the
+// command line; the launch is refused instead.
+TEST_F(GrowserStrictLaunchProtectionTest, HeadlessIsRefusedOnTheDefaultDir) {
+  base::CommandLine headless(base::CommandLine::NO_PROGRAM);
+  headless.AppendSwitch("headless");
+  {
+    base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, default_dir_,
+                                           /*is_absolute=*/true,
+                                           /*create=*/false);
+    base::CommandLine off = headless;
+    EXPECT_TRUE(GuardMainProfileAtStartup(off));
+    WriteLocalState(default_dir_, kStrictOn);
+    base::CommandLine on = headless;
+    EXPECT_FALSE(GuardMainProfileAtStartup(on));
+  }
+  const base::FilePath other = OtherDir();
+  WriteLocalState(other, kStrictOn);
+  base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, other,
+                                         /*is_absolute=*/true,
+                                         /*create=*/false);
+  base::CommandLine elsewhere = headless;
+  EXPECT_TRUE(GuardMainProfileAtStartup(elsewhere));
+}
+
+TEST_F(GrowserStrictLaunchProtectionTest, KeepsBravesOwnOriginTrialKeys) {
+  base::CommandLine command_line(base::CommandLine::NO_PROGRAM);
+  command_line.AppendSwitchASCII("origin-trial-public-key",
+                                 kBraveOriginTrialsPublicKey);
+  EXPECT_TRUE(RemoveMainProfileSwitches(command_line, /*strict=*/true).empty());
+  EXPECT_EQ(command_line.GetSwitchValueASCII("origin-trial-public-key"),
+            kBraveOriginTrialsPublicKey);
+}
+
+#if BUILDFLAG(IS_WIN)
+// Another program holding Local State open with no sharing must not make the
+// setting read as off.
+TEST_F(GrowserStrictLaunchProtectionTest, LocalStateHeldShutReadsAsOn) {
+  WriteLocalState(default_dir_,
+                  R"({"growser": {"protection": {"strict_launch": false}}})");
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  base::File held(default_dir_.Append(FILE_PATH_LITERAL("Local State")),
+                  base::File::FLAG_OPEN | base::File::FLAG_READ |
+                      base::File::FLAG_WIN_EXCLUSIVE_READ |
+                      base::File::FLAG_WIN_EXCLUSIVE_WRITE);
+  ASSERT_TRUE(held.IsValid());
+  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
+}
+#endif
 
 // Another directory keeps its switches; its own setting still reaches
 // extensions.

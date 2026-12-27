@@ -34,13 +34,15 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
 
 // growser#499: the "Strict launch protection" setting as the Local State file
 // in |user_data_dir| has it. Read from the file because start-up gates the
-// switches before anything loads Local State. False when the file is missing,
-// unreadable or does not set it.
+// switches before anything loads Local State. False when the file is missing
+// or does not set it; true when it is there but cannot be read or parsed.
 // GuardMainProfileAtStartup() records it in growser_launch_protection.h.
 bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir);
 
 // Removes every gated switch from |command_line|, and with |strict| the
-// strict-protection switches too; returns the names removed.
+// strict-protection switches too (also --no-sandbox on Linux outside the
+// snap) and puts Brave's origin-trial keys in place of any other; returns the
+// names removed or replaced.
 std::vector<std::string> RemoveMainProfileSwitches(
     base::CommandLine& command_line,
     bool strict);
@@ -50,8 +52,9 @@ std::vector<std::string> RemoveMainProfileSwitches(
 // so chrome::IsUsingDefaultDataDirectory() answers for the directory, reads
 // the strict protection setting, then removes the gated switches from
 // |command_line| when it is the default one. With strict protection on, the
-// SSLKEYLOGFILE variable leaves this process's environment too.
-void GuardMainProfileAtStartup(base::CommandLine& command_line);
+// SSLKEYLOGFILE variable leaves this process's environment too, and a
+// --headless launch is refused: false means the browser must not start.
+bool GuardMainProfileAtStartup(base::CommandLine& command_line);
 
 // Removes the gated switches from |command_line| when this browser runs on
 // the default user data directory: its own command line at start-up, and a

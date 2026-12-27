@@ -25,4 +25,21 @@ TEST(GrowserSnapTest, OnlyTheExactValueCounts) {
   EXPECT_FALSE(IsRunningInSnap(set.GetEnv()));
 }
 
+// growser#499.
+TEST(GrowserSnapTest, ConfinementLabel) {
+  EXPECT_TRUE(IsSnapConfinementLabel("snap.growser.growser (enforce)\n"));
+  EXPECT_TRUE(IsSnapConfinementLabel("snap.growser.growser"));
+  EXPECT_FALSE(IsSnapConfinementLabel("unconfined\n"));
+  EXPECT_FALSE(IsSnapConfinementLabel(""));
+  EXPECT_FALSE(IsSnapConfinementLabel("snap.chromium.chromium (enforce)"));
+  EXPECT_FALSE(IsSnapConfinementLabel("snap.growserx.growser (enforce)"));
+}
+
+// Tests do not run inside the snap, so a process that set GROWSER_SNAP=1
+// itself is still not confined by it.
+TEST(GrowserSnapTest, TheVariableDoesNotConfine) {
+  base::ScopedEnvironmentVariableOverride set("GROWSER_SNAP", "1");
+  EXPECT_FALSE(IsConfinedBySnap());
+}
+
 }  // namespace growser

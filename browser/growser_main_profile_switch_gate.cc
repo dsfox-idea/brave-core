@@ -21,7 +21,9 @@
 #include "base/path_service.h"
 #include "base/values.h"
 #include "brave/browser/growser_launch_protection.h"
+#include "brave/common/growser_origin_trials.h"
 #include "brave/common/pref_names.h"
+#include "brave/components/growser_snap/snap.h"
 #include "brave/components/webharvester/webharvester.h"
 #include "build/build_config.h"
 #include "chrome/common/chrome_constants.h"
@@ -95,9 +97,9 @@ const char* const kMainProfileSwitches[] = {
 // host rules - and those that weaken a page's protections, the sandboxes or
 // write secrets to disk. Feature lists go whole: chrome://flags stays.
 const char* const kStrictLaunchSwitches[] = {
-    // What a windowless main profile would print, save or dump. --headless
-    // itself stays: ChromeMain starts that mode before this gate runs. Without
-    // --user-data-dir it takes a temporary directory anyway.
+    // What a windowless browser prints, saves or dumps. --headless itself is
+    // past removing by now (ChromeMain starts that mode before this gate);
+    // GuardMainProfileAtStartup() refuses the launch instead.
     headless::switches::kDumpDom,
     headless::switches::kPrintToPDF,
     headless::switches::kScreenshot,
@@ -133,7 +135,8 @@ const char* const kStrictLaunchSwitches[] = {
     switches::kAutoSelectTabCaptureSourceByTitle,
     switches::kAutoSelectWindowCaptureSourceByTitle,
     switches::kThisTabCaptureAutoAccept,
-    // Sandboxes. --no-sandbox is in the list above where it can go.
+    // Sandboxes. --no-sandbox: the list above, and on Linux
+    // RemoveMainProfileSwitches().
     sandbox::policy::switches::kDisableGpuSandbox,
     sandbox::policy::switches::kDisableLandlockSandbox,
     sandbox::policy::switches::kDisableNamespaceSandbox,
@@ -200,17 +203,29 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
 }
 
 bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
-  std::string contents;
-  if (user_data_dir.empty() ||
-      !base::ReadFileToString(user_data_dir.Append(chrome::kLocalStateFilename),
-                              &contents)) {
+  if (user_data_dir.empty()) {
     return false;
+  }
+  const base::FilePath path = user_data_dir.Append(chrome::kLocalStateFilename);
+  if (!base::PathExists(path)) {
+    return false;  // A first run.
+  }
+  // A file that is there but cannot be read or parsed may be held shut by
+  // another program; it reads as on, for this launch.
+  std::string contents;
+  if (!base::ReadFileToString(path, &contents)) {
+    LOG(ERROR) << "Cannot read " << path << "; strict launch protection is on.";
+    return true;
   }
   const std::optional<base::DictValue> local_state =
       base::JSONReader::ReadDict(contents, base::JSON_PARSE_RFC);
-  return local_state &&
-         local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
-             .value_or(false);
+  if (!local_state) {
+    LOG(ERROR) << "Cannot parse " << path
+               << "; strict launch protection is on.";
+    return true;
+  }
+  return local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
+      .value_or(false);
 }
 
 std::vector<std::string> RemoveMainProfileSwitches(
@@ -226,15 +241,32 @@ std::vector<std::string> RemoveMainProfileSwitches(
   for (const char* name : kMainProfileSwitches) {
     remove(name);
   }
-  if (strict) {
-    for (const char* name : kStrictLaunchSwitches) {
-      remove(name);
-    }
+  if (!strict) {
+    return removed;
+  }
+  for (const char* name : kStrictLaunchSwitches) {
+    remove(name);
+  }
+#if BUILDFLAG(IS_LINUX)
+  // The snap's confinement leaves the sandbox nothing to work with, so the
+  // snap starts with this switch (#226). Anywhere else the sandbox works.
+  if (!IsConfinedBySnap()) {
+    remove(sandbox::policy::switches::kNoSandbox);
+  }
+#endif
+  // Brave puts its own keys here before this runs, and only when the launch
+  // gave none, so another key would sign trials for whoever passed it.
+  const char* const key = embedder_support::kOriginTrialPublicKey;
+  if (command_line.HasSwitch(key) &&
+      command_line.GetSwitchValueASCII(key) != kBraveOriginTrialsPublicKey) {
+    command_line.RemoveSwitch(key);
+    command_line.AppendSwitchASCII(key, kBraveOriginTrialsPublicKey);
+    removed.emplace_back(key);
   }
   return removed;
 }
 
-void GuardMainProfileAtStartup(base::CommandLine& command_line) {
+bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
   base::FilePath user_data_dir;
   base::FilePath default_dir;
   if (base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir) &&
@@ -253,10 +285,15 @@ void GuardMainProfileAtStartup(base::CommandLine& command_line) {
   SetStrictLaunchProtectionAtStartup(ReadStrictLaunchProtection(user_data_dir));
   if (StrictLaunchProtectionAtStartup() &&
       chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+    if (command_line.HasSwitch(embedder_support::kHeadless)) {
+      LOG(ERROR) << "--headless is refused on the default user data directory.";
+      return false;
+    }
     // The network service reads it when no --ssl-key-log-file is given.
     base::Environment::Create()->UnSetVar("SSLKEYLOGFILE");
   }
   GuardCommandLine(command_line);
+  return true;
 }
 
 void GuardCommandLine(base::CommandLine& command_line) {

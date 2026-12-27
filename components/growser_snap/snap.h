@@ -6,6 +6,8 @@
 #ifndef BRAVE_COMPONENTS_GROWSER_SNAP_SNAP_H_
 #define BRAVE_COMPONENTS_GROWSER_SNAP_SNAP_H_
 
+#include <string_view>
+
 namespace base {
 class Environment;
 }
@@ -15,6 +17,15 @@ namespace growser {
 // The snap (src/brave/snapcraft.yaml) sets GROWSER_SNAP=1 for the app;
 // nothing else does. This is the one place the variable's name lives.
 bool IsRunningInSnap(base::Environment* env);
+
+// growser#499: whether an AppArmor label is the confinement snapd gives our
+// snap's apps ("snap.growser.growser (enforce)"). Unlike the variable above,
+// whoever starts the browser cannot give a process this label without
+// starting it through the snap.
+bool IsSnapConfinementLabel(std::string_view label);
+
+// This process's AppArmor label is our snap's. False off Linux.
+bool IsConfinedBySnap();
 
 }  // namespace growser
 
