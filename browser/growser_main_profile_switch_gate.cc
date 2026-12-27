@@ -110,7 +110,6 @@ const char* const kStrictLaunchSwitches[] = {
     switches::kAllowInsecureLocalhost,
     switches::kAllowFileAccessFromFiles,
     switches::kDisableSiteIsolation,
-    switches::kDisableSiteIsolationForPolicy,
     switches::kSingleProcess,
     switches::kInProcessGPU,
     // Sandboxes. --no-sandbox is in the list above where it can go.
