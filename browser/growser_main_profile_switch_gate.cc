@@ -117,6 +117,15 @@ const char* const kStrictLaunchSwitches[] = {
     switches::kDisableSiteIsolation,
     switches::kSingleProcess,
     switches::kInProcessGPU,
+    switches::kForceWebRtcIPHandlingPolicy,
+    extensions::switches::kExtensionsOnChromeURLs,
+    // Camera, microphone or the screen without asking.
+    switches::kUseFakeUIForMediaStream,
+    switches::kAutoAcceptCameraAndMicrophoneCapture,
+    switches::kAutoSelectDesktopCaptureSource,
+    switches::kAutoSelectTabCaptureSourceByTitle,
+    switches::kAutoSelectWindowCaptureSourceByTitle,
+    switches::kThisTabCaptureAutoAccept,
     // Sandboxes. --no-sandbox is in the list above where it can go.
     sandbox::policy::switches::kDisableGpuSandbox,
     sandbox::policy::switches::kDisableLandlockSandbox,
