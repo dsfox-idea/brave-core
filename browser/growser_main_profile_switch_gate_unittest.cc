@@ -272,7 +272,9 @@ constexpr char kStrictOn[] =
 TEST_F(GrowserStrictLaunchProtectionTest, ReadsTheSettingFromLocalState) {
   EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));  // No file.
   WriteLocalState(default_dir_, "{not json");
-  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
+  // A broken file reads as off: it takes writing to the profile, and a
+  // refused run would never let Chromium replace it.
+  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
   WriteLocalState(default_dir_,
                   R"({"growser": {"protection": {"strict_launch": false}}})");
   EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));

@@ -35,7 +35,8 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
 // growser#499: the "Strict launch protection" setting as the Local State file
 // in |user_data_dir| has it. Read from the file because start-up gates the
 // switches before anything loads Local State. False when the file is missing
-// or does not set it; true when it is there but cannot be read or parsed.
+// or does not set it, or cannot be parsed; true when it is there but cannot
+// be read.
 // GuardMainProfileAtStartup() records it in growser_launch_protection.h.
 bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir);
 

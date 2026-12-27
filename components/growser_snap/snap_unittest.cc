@@ -33,6 +33,16 @@ TEST(GrowserSnapTest, ConfinementLabel) {
   EXPECT_FALSE(IsSnapConfinementLabel(""));
   EXPECT_FALSE(IsSnapConfinementLabel("snap.chromium.chromium (enforce)"));
   EXPECT_FALSE(IsSnapConfinementLabel("snap.growserx.growser (enforce)"));
+  // A parallel install.
+  EXPECT_TRUE(IsSnapConfinementLabel("snap.growser_beta.growser (enforce)"));
+}
+
+TEST(GrowserSnapTest, ExecutablePath) {
+  EXPECT_TRUE(IsSnapExecutablePath("/snap/growser/123/opt/growser/growser"));
+  EXPECT_TRUE(IsSnapExecutablePath("/snap/growser_beta/1/opt/growser/growser"));
+  EXPECT_FALSE(IsSnapExecutablePath("/opt/growser/growser"));
+  EXPECT_FALSE(IsSnapExecutablePath("/snap/growserx/1/opt/growser/growser"));
+  EXPECT_FALSE(IsSnapExecutablePath("/home/u/snap/growser/1/growser"));
 }
 
 // Tests do not run inside the snap, so a process that set GROWSER_SNAP=1

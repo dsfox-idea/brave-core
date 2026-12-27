@@ -24,7 +24,12 @@ bool IsRunningInSnap(base::Environment* env);
 // starting it through the snap.
 bool IsSnapConfinementLabel(std::string_view label);
 
-// This process's AppArmor label is our snap's. False off Linux.
+// Whether an executable path is inside our snap ("/snap/growser/...").
+bool IsSnapExecutablePath(std::string_view path);
+
+// This process runs as our snap: with AppArmor on, it carries the snap's
+// label; without AppArmor, which leaves no label, it is the snap's binary.
+// False off Linux. Reads /proc and /sys: call where blocking is allowed.
 bool IsConfinedBySnap();
 
 }  // namespace growser

@@ -196,6 +196,15 @@ bool IsWindowless(const base::CommandLine& command_line) {
          command_line.GetSwitchValueASCII("ozone-platform") == "headless";
 }
 
+#if BUILDFLAG(IS_LINUX)
+// Asked once, at start-up, where blocking is allowed: a relayed command line
+// reaches the gate on the UI thread.
+bool ConfinedBySnap() {
+  static const bool confined = IsConfinedBySnap();
+  return confined;
+}
+#endif
+
 }  // namespace
 
 bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b) {
@@ -220,19 +229,22 @@ bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
   if (!base::PathExists(path)) {
     return false;  // A first run.
   }
-  // A file that is there but cannot be read or parsed may be held shut by
-  // another program; it reads as on, for this launch.
+  // A file that is there but cannot be read may be held shut by another
+  // program; it reads as on, for this launch.
   std::string contents;
   if (!base::ReadFileToString(path, &contents)) {
     LOG(ERROR) << "Cannot read " << path << "; strict launch protection is on.";
     return true;
   }
+  // A broken one takes writing to the profile, which is out of reach for a
+  // launcher, and Chromium replaces it during this run - unless strict
+  // protection refused the run, which would then refuse every one after.
   const std::optional<base::DictValue> local_state =
       base::JSONReader::ReadDict(contents, base::JSON_PARSE_RFC);
   if (!local_state) {
     LOG(ERROR) << "Cannot parse " << path
-               << "; strict launch protection is on.";
-    return true;
+               << "; strict launch protection is off.";
+    return false;
   }
   return local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
       .value_or(false);
@@ -261,7 +273,7 @@ std::vector<std::string> RemoveMainProfileSwitches(
   // The snap's confinement leaves the sandbox nothing to work with, so the
   // snap starts with this switch (#226). Anywhere else the sandbox works.
   // --no-zygote goes with it: content refuses to start with it alone.
-  if (!IsConfinedBySnap()) {
+  if (!ConfinedBySnap()) {
     remove(sandbox::policy::switches::kNoSandbox);
     remove(switches::kNoZygote);
   }
@@ -279,6 +291,9 @@ std::vector<std::string> RemoveMainProfileSwitches(
 }
 
 bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
+#if BUILDFLAG(IS_LINUX)
+  ConfinedBySnap();
+#endif
   base::FilePath user_data_dir;
   base::FilePath default_dir;
   if (base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir) &&
