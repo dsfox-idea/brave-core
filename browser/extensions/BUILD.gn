@@ -219,6 +219,7 @@ source_set("extensions") {
         "growser_launch_protection_provider.cc",
         "growser_launch_protection_provider.h",
       ]
+      deps += [ "//brave/browser:growser_launch_protection" ]
     }
 
     if (enable_speedreader) {

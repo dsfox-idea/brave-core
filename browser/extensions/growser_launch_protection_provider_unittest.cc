@@ -5,7 +5,7 @@
 
 #include "brave/browser/extensions/growser_launch_protection_provider.h"
 
-#include "brave/browser/growser_main_profile_switch_gate.h"
+#include "brave/browser/growser_launch_protection.h"
 #include "extensions/common/extension_builder.h"
 #include "extensions/common/mojom/manifest.mojom-shared.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -21,25 +21,25 @@ scoped_refptr<const Extension> ExtensionFrom(mojom::ManifestLocation location) {
 class GrowserLaunchProtectionProviderTest : public testing::Test {
  protected:
   void TearDown() override {
-    growser::SetStrictLaunchProtectionForTesting(false);
+    growser::SetStrictLaunchProtectionAtStartup(false);
   }
 
   GrowserLaunchProtectionProvider provider_;
 };
 
 TEST_F(GrowserLaunchProtectionProviderTest, StrictDisablesUnpacked) {
-  growser::SetStrictLaunchProtectionForTesting(true);
+  growser::SetStrictLaunchProtectionAtStartup(true);
   for (auto location : {mojom::ManifestLocation::kUnpacked,
                         mojom::ManifestLocation::kCommandLine}) {
     disable_reason::DisableReason reason = disable_reason::DISABLE_NONE;
     EXPECT_TRUE(
         provider_.MustRemainDisabled(ExtensionFrom(location).get(), &reason));
-    EXPECT_EQ(reason, disable_reason::DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION);
+    EXPECT_EQ(reason, disable_reason::DISABLE_BLOCKED_BY_POLICY);
   }
 }
 
 TEST_F(GrowserLaunchProtectionProviderTest, StrictKeepsInstalledExtensions) {
-  growser::SetStrictLaunchProtectionForTesting(true);
+  growser::SetStrictLaunchProtectionAtStartup(true);
   for (auto location :
        {mojom::ManifestLocation::kInternal, mojom::ManifestLocation::kComponent,
         mojom::ManifestLocation::kExternalPolicyDownload}) {

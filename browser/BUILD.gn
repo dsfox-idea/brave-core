@@ -51,6 +51,15 @@ source_set("browser_process") {
   }
 }
 
+# Growser-499: read by the switch gate (:core) and by extensions, which :core
+# depends on.
+source_set("growser_launch_protection") {
+  sources = [
+    "growser_launch_protection.cc",
+    "growser_launch_protection.h",
+  ]
+}
+
 source_set("brave_global_features") {
   sources = [ "brave_global_features.h" ]
 

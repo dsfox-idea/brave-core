@@ -20,6 +20,7 @@
 #include "base/logging.h"
 #include "base/path_service.h"
 #include "base/values.h"
+#include "brave/browser/growser_launch_protection.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/webharvester/webharvester.h"
 #include "build/build_config.h"
@@ -27,7 +28,7 @@
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "chrome/common/chrome_switches.h"
-#include "components/embedder_support/switches.h"
+#include "components/headless/command_handler/headless_command_switches.h"
 #include "components/network_session_configurator/common/network_switches.h"
 #include "components/variations/variations_switches.h"
 #include "content/public/common/content_switches.h"
@@ -91,8 +92,12 @@ const char* const kMainProfileSwitches[] = {
 // host rules - and those that weaken a page's protections, the sandboxes or
 // write secrets to disk. Feature lists go whole: chrome://flags stays.
 const char* const kStrictLaunchSwitches[] = {
-    // The main profile driven without a window.
-    embedder_support::kHeadless,
+    // What a windowless main profile would print, save or dump. --headless
+    // itself stays: ChromeMain starts that mode before this gate runs. Without
+    // --user-data-dir it takes a temporary directory anyway.
+    headless::switches::kDumpDom,
+    headless::switches::kPrintToPDF,
+    headless::switches::kScreenshot,
     // Features and field trials, whatever they name.
     switches::kEnableFeatures,
     switches::kDisableFeatures,
@@ -131,8 +136,6 @@ const char* const kStrictLaunchSwitches[] = {
     // The all-permissions extension, asked for by whoever starts the browser.
     webharvester::kEnableSwitch,
 };
-
-bool g_strict_launch_protection = false;
 
 // What the file system says a directory is, independent of its spelling.
 std::optional<std::pair<uint64_t, uint64_t>> DirectoryIdentity(
@@ -189,14 +192,6 @@ bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
              .value_or(false);
 }
 
-bool StrictLaunchProtectionAtStartup() {
-  return g_strict_launch_protection;
-}
-
-void SetStrictLaunchProtectionForTesting(bool on) {
-  g_strict_launch_protection = on;
-}
-
 std::vector<std::string> RemoveMainProfileSwitches(
     base::CommandLine& command_line,
     bool strict) {
@@ -234,8 +229,8 @@ void GuardMainProfileAtStartup(base::CommandLine& command_line) {
           /*create=*/false);
     }
   }
-  g_strict_launch_protection = ReadStrictLaunchProtection(user_data_dir);
-  if (g_strict_launch_protection &&
+  SetStrictLaunchProtectionAtStartup(ReadStrictLaunchProtection(user_data_dir));
+  if (StrictLaunchProtectionAtStartup() &&
       chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     // The network service reads it when no --ssl-key-log-file is given.
     base::Environment::Create()->UnSetVar("SSLKEYLOGFILE");
@@ -247,8 +242,8 @@ void GuardCommandLine(base::CommandLine& command_line) {
   if (!chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     return;
   }
-  for (const std::string& name :
-       RemoveMainProfileSwitches(command_line, g_strict_launch_protection)) {
+  for (const std::string& name : RemoveMainProfileSwitches(
+           command_line, StrictLaunchProtectionAtStartup())) {
     LOG(WARNING) << "--" << name
                  << " is ignored on the default user data directory.";
   }

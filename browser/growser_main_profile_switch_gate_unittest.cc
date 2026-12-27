@@ -17,6 +17,7 @@
 #include "base/path_service.h"
 #include "base/scoped_environment_variable_override.h"
 #include "base/test/scoped_path_override.h"
+#include "brave/browser/growser_launch_protection.h"
 #include "build/build_config.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
@@ -194,9 +195,11 @@ TEST_F(GrowserMainProfileSwitchGateTest, OtherDirectoryKeepsSwitches) {
 }
 
 // growser#499: strict launch protection also refuses these. Without it the
-// main profile keeps them (two are in kKeptOnMainProfile).
+// main profile keeps them (some are in kKeptOnMainProfile).
 constexpr const char* kRefusedOnlyWhenStrict[] = {
-    "headless",
+    "dump-dom",
+    "print-to-pdf",
+    "screenshot",
     "enable-features",
     "disable-features",
     "host-resolver-rules",
@@ -210,8 +213,9 @@ constexpr const char* kRefusedOnlyWhenStrict[] = {
     "enable-webharvester",
 };
 
-// Kept under strict protection too.
+// Kept under strict protection too. --headless is past changing by then.
 constexpr const char* kKeptWhenStrict[] = {
+    "headless",
     "origin-trial-public-key",
     "component-updater",
     "proxy-server",
@@ -236,7 +240,7 @@ class GrowserStrictLaunchProtectionTest
     : public GrowserMainProfileSwitchGateTest {
  protected:
   void TearDown() override {
-    SetStrictLaunchProtectionForTesting(false);
+    SetStrictLaunchProtectionAtStartup(false);
     GrowserMainProfileSwitchGateTest::TearDown();
   }
 

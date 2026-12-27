@@ -13,8 +13,9 @@
 namespace extensions {
 
 // growser#499: with strict launch protection on, unpacked extensions and those
-// from the command line stay disabled, for the reason Chromium gives them
-// without developer mode.
+// from the command line stay disabled. The reason is "blocked by policy": the
+// only one ExtensionService::CheckManagementPolicy() keeps while a provider
+// still asks for it (the developer-mode reason goes once developer mode is on).
 class GrowserLaunchProtectionProvider : public ManagementPolicy::Provider {
  public:
   GrowserLaunchProtectionProvider() = default;

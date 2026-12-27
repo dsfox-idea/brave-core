@@ -12,6 +12,7 @@
 #include "base/path_service.h"
 #include "base/test/run_until.h"
 #include "base/threading/thread_restrictions.h"
+#include "chrome/browser/extensions/extension_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/common/chrome_constants.h"
@@ -27,6 +28,7 @@
 #include "extensions/browser/disable_reason.h"
 #include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registry.h"
+#include "extensions/browser/extension_system.h"
 #include "extensions/browser/test_extension_registry_observer.h"
 #include "extensions/browser/unpacked_installer.h"
 #include "extensions/common/extension.h"
@@ -167,7 +169,8 @@ INSTANTIATE_TEST_SUITE_P(,
                          DirectoryName);
 
 // growser#499: with strict launch protection on in Local State, an unpacked
-// extension installs disabled, even in developer mode; with it off, enabled.
+// extension installs disabled, even in developer mode, and stays so; with it
+// off, enabled.
 // The parameter says whether the setting is on.
 class GrowserStrictLaunchProtectionTest
     : public InProcessBrowserTest,
@@ -198,13 +201,22 @@ IN_PROC_BROWSER_TEST_P(GrowserStrictLaunchProtectionTest,
       observer.WaitForExtensionInstalled();
   ASSERT_TRUE(extension);
 
-  EXPECT_EQ(registry->enabled_extensions().Contains(extension->id()),
-            !StrictOn());
-  EXPECT_EQ(
-      extensions::ExtensionPrefs::Get(profile)->HasDisableReason(
-          extension->id(),
-          extensions::disable_reason::DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION),
-      StrictOn());
+  const auto expect_disabled_only_when_strict = [&] {
+    EXPECT_EQ(registry->enabled_extensions().Contains(extension->id()),
+              !StrictOn());
+    EXPECT_EQ(extensions::ExtensionPrefs::Get(profile)->HasDisableReason(
+                  extension->id(),
+                  extensions::disable_reason::DISABLE_BLOCKED_BY_POLICY),
+              StrictOn());
+  };
+  expect_disabled_only_when_strict();
+
+  // Policy is reconciled again whenever a policy or developer mode changes;
+  // with developer mode on, that drops the developer-mode reason.
+  extensions::ExtensionSystem::Get(profile)
+      ->extension_service()
+      ->CheckManagementPolicy();
+  expect_disabled_only_when_strict();
 }
 
 INSTANTIATE_TEST_SUITE_P(,

@@ -5,7 +5,7 @@
 
 #include "brave/browser/extensions/growser_launch_protection_provider.h"
 
-#include "brave/browser/growser_main_profile_switch_gate.h"
+#include "brave/browser/growser_launch_protection.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/manifest.h"
 
@@ -24,7 +24,7 @@ bool GrowserLaunchProtectionProvider::MustRemainDisabled(
     return false;
   }
   if (reason) {
-    *reason = disable_reason::DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION;
+    *reason = disable_reason::DISABLE_BLOCKED_BY_POLICY;
   }
   return true;
 }

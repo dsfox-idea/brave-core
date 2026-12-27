@@ -36,12 +36,8 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
 // in |user_data_dir| has it. Read from the file because start-up gates the
 // switches before anything loads Local State. False when the file is missing,
 // unreadable or does not set it.
+// GuardMainProfileAtStartup() records it in growser_launch_protection.h.
 bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir);
-
-// The setting as GuardMainProfileAtStartup() read it: it applies from one
-// start-up to the next, to the switch gate and to extensions alike.
-bool StrictLaunchProtectionAtStartup();
-void SetStrictLaunchProtectionForTesting(bool on);
 
 // Removes every gated switch from |command_line|, and with |strict| the
 // strict-protection switches too; returns the names removed.
