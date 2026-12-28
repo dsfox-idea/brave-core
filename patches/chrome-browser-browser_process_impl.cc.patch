@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/browser_process_impl.cc b/chrome/browser/browser_process_impl.cc
-index f0c512664f53a8aeda397756dad0d7d5101f654d..b427165437c62058fa78e900a7039b9b9065e186 100644
+index f0c512664f53a8aeda397756dad0d7d5101f654d..0b9be68e42878c31e098fe8594604c28d7de3333 100644
 --- a/chrome/browser/browser_process_impl.cc
 +++ b/chrome/browser/browser_process_impl.cc
 @@ -450,7 +450,7 @@ void BrowserProcessImpl::Init() {
@@ -21,7 +21,15 @@ index f0c512664f53a8aeda397756dad0d7d5101f654d..b427165437c62058fa78e900a7039b9b
  #endif  // BUILDFLAG(IS_LINUX)
  
  #if BUILDFLAG(IS_POSIX) && !BUILDFLAG(IS_MAC)
-@@ -1715,6 +1716,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+@@ -1692,6 +1693,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+ #endif  // BUILDFLAG(IS_POSIX) && !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_LINUX)
+ 
+ #if BUILDFLAG(IS_MAC)
++  GrowserSetSafeStorageKeyMarker();  // Growser-510
+   if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {
+     if (!base::FeatureList::IsEnabled(
+             features::kKeychainKeyProviderUserDataDirProtection) ||
+@@ -1715,6 +1717,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
    os_crypt_async_ =
        std::make_unique<os_crypt_async::OSCryptAsync>(std::move(providers));
  
@@ -29,7 +37,7 @@ index f0c512664f53a8aeda397756dad0d7d5101f654d..b427165437c62058fa78e900a7039b9b
    // Trigger async initialization of OSCrypt key providers.
    os_crypt_async_->GetInstance(base::BindOnce(
        [](base::TimeTicks start_time,
-@@ -1723,6 +1725,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+@@ -1723,6 +1726,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
                                  base::TimeTicks::Now() - start_time);
        },
        base::TimeTicks::Now()));
@@ -37,7 +45,7 @@ index f0c512664f53a8aeda397756dad0d7d5101f654d..b427165437c62058fa78e900a7039b9b
  
  #if BUILDFLAG(IS_WIN)
    // After potentially clearing the untrusted user value in Init(), if the
-@@ -1782,7 +1785,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+@@ -1782,7 +1786,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
  
  // Create the global SodaInstaller instance.
  #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
