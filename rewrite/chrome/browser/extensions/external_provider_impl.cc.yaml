@@ -19,8 +19,8 @@ substitutions:
       replace: |2-
             return;
 
-          growser::KeepInstalledFromChromeKey(  // Growser-512
-              prefs, ExtensionRegistry::Get(profile_), crx_location_,
+          growser::KeepInstalledFromChromeKey(  // Growser-512, Growser-519
+              prefs, profile_, crx_location_,
               download_location_);
 
           InstallStageTracker* install_stage_tracker =
@@ -36,8 +36,8 @@ substitutions:
       replace: |2-
             return;
 
-          growser::KeepInstalledFromChromeKey(  // Growser-512
-              prefs, ExtensionRegistry::Get(profile_), crx_location_,
+          growser::KeepInstalledFromChromeKey(  // Growser-512, Growser-519
+              prefs, profile_, crx_location_,
               download_location_);
 
           std::set<std::string> removed_extensions;

@@ -98,7 +98,7 @@ TEST_F(GrowserChromeRegistryKeyTest, KeepsOnlyWhatTheChromeKeyInstalled) {
   prefs.Set("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
             base::DictValue().Set(ExternalProviderImpl::kExternalCrx, "x"));
 
-  growser::KeepInstalledFromChromeKey(prefs, registry(),
+  growser::KeepInstalledFromChromeKey(prefs, profile(),
                                       ManifestLocation::kExternalRegistry,
                                       ManifestLocation::kExternalPrefDownload);
 
@@ -110,6 +110,32 @@ TEST_F(GrowserChromeRegistryKeyTest, KeepsOnlyWhatTheChromeKeyInstalled) {
                    ->contains(growser::kFromChromeRegistryKey));
   EXPECT_FALSE(prefs.FindDict(kChromeKeyExtension)
                    ->contains(growser::kFromChromeRegistryKey));
+}
+
+// growser#519: an extension Growser's key installed stays Growser's key's -
+// when that entry goes, a Google Chrome key entry for it does not keep it.
+TEST_F(GrowserChromeRegistryKeyTest, ChromeKeyClaimsNothingOurKeyInstalled) {
+  registrar()->AddExtension(MakeExtension(
+      kOurKeyExtension, ManifestLocation::kExternalPrefDownload));
+
+  // Seen installed while Growser's key lists it.
+  base::DictValue listed_by_ours;
+  listed_by_ours.Set(kOurKeyExtension,
+                     base::DictValue().Set(
+                         ExternalProviderImpl::kExternalUpdateUrl, "u"));
+  growser::KeepInstalledFromChromeKey(listed_by_ours, profile(),
+                                      ManifestLocation::kExternalRegistry,
+                                      ManifestLocation::kExternalPrefDownload);
+  EXPECT_TRUE(listed_by_ours.FindDict(kOurKeyExtension));
+
+  // Later only Google Chrome's key lists it.
+  base::DictValue listed_by_chrome;
+  listed_by_chrome.Set(kOurKeyExtension,
+                       ChromeKeyEntry(ExternalProviderImpl::kExternalUpdateUrl));
+  growser::KeepInstalledFromChromeKey(listed_by_chrome, profile(),
+                                      ManifestLocation::kExternalRegistry,
+                                      ManifestLocation::kExternalPrefDownload);
+  EXPECT_FALSE(listed_by_chrome.FindDict(kOurKeyExtension));
 }
 
 #if BUILDFLAG(IS_WIN)
