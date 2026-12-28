@@ -150,6 +150,7 @@ source_set("extensions") {
       "//brave/common",
       "//brave/common/extensions/api",
       "//brave/components/ai_chat/core/common/buildflags",
+      "//brave/components/growser_ru_trust",  # Growser-500
       "//brave/components/brave_ads/buildflags",
       "//brave/components/brave_extension:static_resources",
       "//brave/components/webharvester:resources",  # Growser-212

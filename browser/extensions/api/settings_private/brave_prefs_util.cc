@@ -22,6 +22,7 @@
 #include "brave/components/debounce/core/common/pref_names.h"
 #include "brave/components/decentralized_dns/core/pref_names.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
+#include "brave/components/growser_ru_trust/ru_trust_updater.h"  // Growser-500
 #include "brave/components/local_ai/buildflags/buildflags.h"
 #include "brave/components/ntp_background_images/common/pref_names.h"
 #include "brave/components/omnibox/browser/brave_omnibox_prefs.h"
@@ -203,6 +204,11 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
   // Growser-499: Settings > Privacy and security > Browser protection.
   (*s_brave_allowlist)[kGrowserStrictLaunchProtection] =
       settings_api::PrefType::kBoolean;
+  // Growser-500: the same section, certificate trust.
+  (*s_brave_allowlist)[prefs::kCAPlatformIntegrationEnabled] =   // Growser-500
+      settings_api::PrefType::kBoolean;                          // Growser-500
+  (*s_brave_allowlist)[growser_ru_trust::kRuTrustEnabledPref] =  // Growser-500
+      settings_api::PrefType::kBoolean;                          // Growser-500
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   (*s_brave_allowlist)[brave_vpn::prefs::kBraveVPNShowButton] =
       settings_api::PrefType::kBoolean;

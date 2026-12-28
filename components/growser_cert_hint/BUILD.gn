@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# The test, cert_hint_unittest.cc, is listed by name in brave_unit_tests
+# (//brave/test/BUILD.gn).
+source_set("growser_cert_hint") {
+  sources = [
+    "cert_hint.cc",
+    "cert_hint.h",
+  ]
+  deps = [
+    "//base",
+    "//net",
+  ]
+}

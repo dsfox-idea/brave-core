@@ -3,28 +3,48 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-#include "components/grit/brave_components_strings.h"
-#include "base/strings/strcat.h"
+#include <string_view>
 
-// growser (#95): say why a Russian-rooted certificate was refused.
+#include "base/strings/strcat.h"
+#include "brave/components/growser_cert_hint/cert_hint.h"
+#include "components/grit/brave_components_strings.h"
+#include "net/cert/x509_certificate.h"
+
+// growser (#95, #500): say which setting would open the site, if one would.
 //
-// We trust the Russian national CA for a fixed list of domains (#36). A site
-// on that root but outside the list therefore fails with the generic
-// "your connection is not private", which tells the user nothing and tells us
-// nothing either - the list is a snapshot and will always be missing someone.
-// One sentence turns a mystery into a decision, and gives the user a reason to
-// report the gap.
-//
-// The issuer common name is enough to recognise the chain: the intermediate is
-// "Russian Trusted Sub CA", the root "Russian Trusted Root CA". Matching the
-// prefix keeps working if they add another intermediate.
-#define BRAVE_SSL_ERROR_INFO_AUTHORITY_INVALID                              \
-  if (cert &&                                                               \
-      cert->issuer().common_name.starts_with("Russian Trusted")) {          \
-    details = base::StrCat(                                                 \
-        {details, u"\n\n",                                            \
-         l10n_util::GetStringUTF16(                                         \
-             IDS_GROWSER_CERT_ERROR_RU_TRUST_NOT_LISTED)});                 \
+// Certificate trust is strict (#500): a chain has to end at a public root.
+// Roots installed in the system and the Russian national CA (#36) are trusted
+// only through switches in "Browser protection", and a refused site would
+// otherwise get the generic "your connection is not private", which tells
+// the user nothing. The hint was worked out before the page was built
+// (brave/browser/growser_cert_hint_ssl.h); only a setting that would actually
+// help is named.
+namespace {
+
+int GrowserCertHintMessage(std::string_view host,
+                           const net::X509Certificate* cert) {
+  if (!cert) {
+    return 0;
+  }
+  switch (growser_cert_hint::GetCertHint(host, *cert)) {
+    case growser_cert_hint::CertHint::kNone:
+      return 0;
+    case growser_cert_hint::CertHint::kSystemRoots:
+      return IDS_GROWSER_CERT_ERROR_SYSTEM_ROOTS;
+    case growser_cert_hint::CertHint::kRuTrustOff:
+      return IDS_GROWSER_CERT_ERROR_RU_TRUST_OFF;
+    case growser_cert_hint::CertHint::kRuTrustNotListed:
+      return IDS_GROWSER_CERT_ERROR_RU_TRUST_NOT_LISTED;
+  }
+  return 0;
+}
+
+}  // namespace
+
+#define BRAVE_SSL_ERROR_INFO_AUTHORITY_INVALID                             \
+  if (int hint = GrowserCertHintMessage(request_url.host(), cert)) {       \
+    details =                                                              \
+        base::StrCat({details, u"\n\n", l10n_util::GetStringUTF16(hint)}); \
   }
 
 #include <components/ssl_errors/error_info.cc>

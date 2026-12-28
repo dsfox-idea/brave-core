@@ -143,6 +143,8 @@ test("brave_unit_tests") {
     # added there is compiled by nothing and proves nothing.
     "//brave/components/brave_shields/core/browser/ad_block_bundled_resources_unittest.cc",
     "//brave/components/growser_backend/backend_route_unittest.cc",  # Growser-347
+    "//brave/components/growser_cert_hint/cert_hint_unittest.cc",  # Growser-500
+    "//brave/browser/net/growser_strict_cert_trust_unittest.cc",  # Growser-500
     "//brave/components/growser_ru_trust/ru_trust_anchors_unittest.cc",
     "//brave/components/growser_ru_trust/ru_trust_updater_unittest.cc",
     "//brave/components/growser_snap/snap_unittest.cc",
@@ -237,6 +239,7 @@ test("brave_unit_tests") {
     "//brave/components/brave_shields/content/test:unit_tests",
     "//brave/components/brave_shields/core/browser",
     "//brave/components/growser_backend",  # Growser-347
+    "//brave/components/growser_cert_hint",  # Growser-500
     "//brave/components/growser_ru_trust",
     "//brave/components/growser_snap",
     "//brave/components/growser_top_sites:unit_tests",  # Growser-462
@@ -1414,8 +1417,14 @@ test("brave_browser_tests") {
       # Growser-gh120: the release build has no DevTools and no way in over
       # the DevTools protocol.
       "//brave/browser/growser_no_devtools_browsertest.cc",
+
+      # Growser-500: the certificate error page names the setting that helps.
+      "//brave/browser/ssl/growser_cert_hint_browsertest.cc",
     ]
-    deps += [ "//brave/components/growser_devtools/buildflags" ]
+    deps += [
+      "//brave/components/growser_cert_hint",  # Growser-500
+      "//brave/components/growser_devtools/buildflags",
+    ]
 
     # Growser-gh124: the webharvester consent is a tracked pref, which only
     # Windows and macOS enforce.

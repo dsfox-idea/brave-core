@@ -6,10 +6,12 @@
 #include "brave/browser/extensions/api/settings_private/brave_prefs_util.h"
 
 #include "brave/common/pref_names.h"
+#include "brave/components/growser_ru_trust/ru_trust_updater.h"
 #include "brave/components/ntp_background_images/common/pref_names.h"
 #include "brave/components/sidebar/browser/pref_names.h"
 #include "brave/components/webharvester/webharvester.h"
 #include "build/build_config.h"
+#include "chrome/common/pref_names.h"
 #include "chrome/test/base/testing_profile.h"
 #include "content/public/test/browser_task_environment.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -63,6 +65,15 @@ TEST_F(BravePrefsUtilTest, StrictLaunchProtectionRowIsReachableFromSettings) {
   BravePrefsUtil prefs_util(&profile_);
   EXPECT_TRUE(
       prefs_util.GetAllowlistedKeys().contains(kGrowserStrictLaunchProtection));
+}
+
+// growser#500: the certificate trust rows of the same section.
+TEST_F(BravePrefsUtilTest, CertificateTrustRowsAreReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
+      prefs::kCAPlatformIntegrationEnabled));
+  EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
+      growser_ru_trust::kRuTrustEnabledPref));
 }
 
 }  // namespace extensions

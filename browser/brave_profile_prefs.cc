@@ -216,6 +216,15 @@ void OverrideDefaultPrefValues(user_prefs::PrefRegistrySyncable* registry) {
   // stays a setting - this changes where it starts, not where it can be.
   registry->SetDefaultPrefValue(prefs::kSidePanelHorizontalAlignment,
                                 base::Value(false));
+
+  // Growser-500: strict certificate trust. A server chain has to end at a
+  // public root (Chrome Root Store); roots installed in the system - by an
+  // employer, an antivirus or anything else - count only once "Trust
+  // certificates installed in the system" is on in "Browser protection". The
+  // CAPlatformIntegrationEnabled policy still decides for a managed browser.
+  registry->SetDefaultPrefValue(
+      prefs::kCAPlatformIntegrationEnabled,  // Growser-500
+      base::Value(false));                   // Growser-500
 #endif  // BUILDFLAG(IS_ANDROID)
 
   // Restore last profile on restart

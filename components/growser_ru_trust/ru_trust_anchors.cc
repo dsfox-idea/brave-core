@@ -12,6 +12,8 @@
 
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "brave/components/growser_ru_trust/ru_trust_updater.h"
+#include "components/prefs/pref_service.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 
 namespace growser_ru_trust {
@@ -29,9 +31,7 @@ constexpr std::string_view kPermittedDnsNames[] = {
 #include "brave/components/growser_ru_trust/ru_trusted_domains.inc"
 };
 
-}  // namespace
-
-base::ListValue GetTrustAnchorsPrefDefault(
+std::set<std::string, std::less<>> ListedNames(
     const base::ListValue* extra_domains,
     const base::ListValue* withdrawn_domains) {
   std::set<std::string, std::less<>> names;
@@ -65,6 +65,16 @@ base::ListValue GetTrustAnchorsPrefDefault(
       }
     }
   }
+  return names;
+}
+
+}  // namespace
+
+base::ListValue GetTrustAnchorsPrefDefault(
+    const base::ListValue* extra_domains,
+    const base::ListValue* withdrawn_domains) {
+  const std::set<std::string, std::less<>> names =
+      ListedNames(extra_domains, withdrawn_domains);
 
   base::ListValue permitted_dns_names;
   permitted_dns_names.reserve(names.size());
@@ -87,6 +97,29 @@ base::ListValue GetTrustAnchorsPrefDefault(
   base::ListValue anchors;
   anchors.Append(std::move(anchor));
   return anchors;
+}
+
+base::ListValue GetTrustAnchorsPrefDefault(const PrefService* local_state) {
+  if (!local_state || !local_state->GetBoolean(kRuTrustEnabledPref)) {
+    return base::ListValue();
+  }
+  return GetTrustAnchorsPrefDefault(
+      &local_state->GetList(kRuTrustDomainsPref),
+      &local_state->GetList(kRuTrustWithdrawnPref));
+}
+
+bool IsListedHost(std::string_view host,
+                  const base::ListValue* extra_domains,
+                  const base::ListValue* withdrawn_domains) {
+  // A name constraint covers the name and every name under it.
+  for (const std::string& name :
+       ListedNames(extra_domains, withdrawn_domains)) {
+    if (host == name || (host.size() > name.size() && host.ends_with(name) &&
+                         host[host.size() - name.size() - 1] == '.')) {
+      return true;
+    }
+  }
+  return false;
 }
 
 }  // namespace growser_ru_trust

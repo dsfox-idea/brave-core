@@ -1,3 +1,5 @@
 include_rules = [
+  "+brave/components/growser_cert_hint",
   "+components/grit/brave_components_strings.h",
+  "+net/cert/x509_certificate.h",
 ]
