@@ -11,6 +11,7 @@
 
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
+#include "base/values.h"
 
 namespace net {
 class X509Certificate;
@@ -32,13 +33,15 @@ enum class CertHint {
   kRuTrustNotListed,
 };
 
-// For an ERR_CERT_AUTHORITY_INVALID failure. |system_store_trusts| matters
-// only off the Russian root: that root in the system store would be trusted
-// for every site, the ru_trust switch only for the listed ones.
+// For an ERR_CERT_AUTHORITY_INVALID failure. |setting_would_trust|: whether
+// the chain verifies with what the named setting adds - the system's roots
+// off the Russian root, the constrained Russian anchor on it (growser#507).
+// The Russian root is never sent to the system setting: there it would be
+// trusted for every site, the ru_trust switch only for the listed ones.
 CertHint ChooseCertHint(bool russian_issuer,
                         bool ru_trust_listed,
                         bool ru_trust_on,
-                        bool system_store_trusts);
+                        bool setting_would_trust);
 
 // The leaf is issued under "Russian Trusted Root CA" ("Russian Trusted Sub
 // CA" today; the prefix keeps matching another intermediate).
@@ -48,6 +51,13 @@ bool IsRussianTrustedIssuer(const net::X509Certificate& cert);
 // the roots installed in the system are trusted too. No network fetches.
 bool SystemStoreWouldTrust(scoped_refptr<net::X509Certificate> chain,
                            const std::string& host);
+
+// Blocking. growser#507: whether |chain| verifies for |host| with |anchors|
+// trusted - a list in the shape of the CACertificatesWithConstraints pref,
+// constraints applied - next to the Chrome Root Store. No network fetches.
+bool AnchorsWouldTrust(scoped_refptr<net::X509Certificate> chain,
+                       const std::string& host,
+                       const base::ListValue& anchors);
 
 using SystemStoreCheck =
     base::RepeatingCallback<bool(scoped_refptr<net::X509Certificate>,

@@ -39,18 +39,45 @@ void PrepareCertHint(content::WebContents* web_contents,
 
   if (growser_cert_hint::IsRussianTrustedIssuer(*ssl_info.cert)) {
     PrefService* local_state = g_browser_process->local_state();
-    const bool listed = growser_ru_trust::IsListedHost(
-        host, &local_state->GetList(growser_ru_trust::kRuTrustDomainsPref),
-        &local_state->GetList(growser_ru_trust::kRuTrustWithdrawnPref));
-    growser_cert_hint::SetCertHint(
-        host, *ssl_info.cert,
-        ChooseCertHint(
-            /*russian_issuer=*/true, listed,
-            // growser#508: what this run trusts; a switch turned on since
-            // still needs the restart the hint names.
-            growser_ru_trust::RuTrustUpdater::EnabledAtStartup(),
-            /*system_store_trusts=*/false));
-    std::move(done).Run();
+    const base::ListValue& domains =
+        local_state->GetList(growser_ru_trust::kRuTrustDomainsPref);
+    const base::ListValue& withdrawn =
+        local_state->GetList(growser_ru_trust::kRuTrustWithdrawnPref);
+    const bool listed =
+        growser_ru_trust::IsListedHost(host, &domains, &withdrawn);
+    // growser#508: what this run trusts; a switch turned on since still
+    // needs the restart the hint names.
+    const bool on = growser_ru_trust::RuTrustUpdater::EnabledAtStartup();
+    if (!listed || on) {
+      growser_cert_hint::SetCertHint(
+          host, *ssl_info.cert,
+          ChooseCertHint(/*russian_issuer=*/true, listed, on,
+                         /*setting_would_trust=*/false));
+      std::move(done).Run();
+      return;
+    }
+    // growser#507: the issuer's name is only a name. The switch is named
+    // only if the chain verifies against the root it would trust, under the
+    // constraints it would carry.
+    scoped_refptr<net::X509Certificate> chain =
+        ssl_info.unverified_cert ? ssl_info.unverified_cert : ssl_info.cert;
+    base::ThreadPool::PostTaskAndReplyWithResult(
+        FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_BLOCKING},
+        base::BindOnce(&growser_cert_hint::AnchorsWouldTrust, std::move(chain),
+                       host,
+                       growser_ru_trust::GetTrustAnchorsPrefDefault(
+                           &domains, &withdrawn)),
+        base::BindOnce(
+            [](scoped_refptr<net::X509Certificate> cert, std::string host,
+               base::OnceClosure done, bool anchors_trust) {
+              growser_cert_hint::SetCertHint(
+                  host, *cert,
+                  ChooseCertHint(/*russian_issuer=*/true,
+                                 /*ru_trust_listed=*/true,
+                                 /*ru_trust_on=*/false, anchors_trust));
+              std::move(done).Run();
+            },
+            ssl_info.cert, host, std::move(done)));
     return;
   }
 

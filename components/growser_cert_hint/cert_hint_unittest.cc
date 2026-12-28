@@ -6,9 +6,13 @@
 #include "brave/components/growser_cert_hint/cert_hint.h"
 
 #include <string>
+#include <utility>
+#include <vector>
 
+#include "base/base64.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/test/task_environment.h"
+#include "base/values.h"
 #include "build/build_config.h"
 #include "net/cert/test_root_certs.h"
 #include "net/test/cert_builder.h"
@@ -23,7 +27,9 @@ TEST(GrowserCertHintTest, OnlyASettingThatHelpsIsNamed) {
   // On it: the list and the switch decide, whatever the system store says -
   // trusting the system would trust that root for every site.
   EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, false, true));
-  EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, false, false));
+  // growser#507: the issuer's name alone is not enough - the switch is named
+  // only if the chain verifies against the anchor it would trust.
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, false, false));
   EXPECT_EQ(CertHint::kRuTrustNotListed,
             ChooseCertHint(true, false, false, true));
   EXPECT_EQ(CertHint::kRuTrustNotListed,
@@ -91,6 +97,50 @@ TEST(GrowserCertHintTest, SystemRootsAreNamedOnlyIfTheSiteWouldOpen) {
   // Trusting the root fixes the authority, not a certificate for another name.
   EXPECT_FALSE(
       SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "b.test"));
+}
+
+// growser#507: the anchor list in the pref's shape, the one the ru_trust switch
+// would hand to the network service.
+base::ListValue AnchorsFor(net::CertBuilder& root,
+                           std::vector<std::string> names) {
+  base::ListValue permitted;
+  for (std::string& name : names) {
+    permitted.Append(std::move(name));
+  }
+  return base::ListValue().Append(
+      base::DictValue()
+          .Set("certificate",
+               base::Base64Encode(root.GetX509Certificate()->cert_span()))
+          .Set("constraints",
+               base::DictValue()
+                   .Set("permitted_dns_names", std::move(permitted))
+                   .Set("permitted_cidrs", base::ListValue()
+                                               .Append("0.0.0.0/32")
+                                               .Append("::/128"))));
+}
+
+TEST(GrowserCertHintTest, TheRussianAnchorDecidesNotTheIssuerName) {
+  base::test::TaskEnvironment task_environment;
+  auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+  root->SetSubjectCommonName("Russian Trusted Root CA");
+  leaf->SetSubjectAltName("www.bank.test");
+  auto [other_leaf, other_root] = net::CertBuilder::CreateSimpleChain2();
+  other_root->SetSubjectCommonName("Russian Trusted Root CA");
+
+  // Under the anchor and inside its constraints.
+  EXPECT_TRUE(AnchorsWouldTrust(leaf->GetX509CertificateChain(),
+                                "www.bank.test", AnchorsFor(*root, {"bank.test"})));
+  // The same issuer name under another root.
+  EXPECT_FALSE(AnchorsWouldTrust(leaf->GetX509CertificateChain(),
+                                 "www.bank.test",
+                                 AnchorsFor(*other_root, {"bank.test"})));
+  // A host the constraints leave out.
+  EXPECT_FALSE(AnchorsWouldTrust(leaf->GetX509CertificateChain(),
+                                 "www.bank.test",
+                                 AnchorsFor(*root, {"other.test"})));
+  // No anchor at all.
+  EXPECT_FALSE(AnchorsWouldTrust(leaf->GetX509CertificateChain(),
+                                 "www.bank.test", base::ListValue()));
 }
 #endif
 
