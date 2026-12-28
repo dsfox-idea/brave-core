@@ -16,6 +16,7 @@
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/ui_test_utils.h"
+#include "components/grit/brave_components_strings.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
@@ -23,10 +24,14 @@
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "ui/base/l10n/l10n_util.h"
 
 namespace {
 
-constexpr char kHint[] = "Trust certificates installed in the system";
+// The hint in the browser's own language: tests run in the system locale.
+std::string Hint() {
+  return l10n_util::GetStringUTF8(IDS_GROWSER_CERT_ERROR_SYSTEM_ROOTS);
+}
 
 }  // namespace
 
@@ -56,7 +61,8 @@ class GrowserCertHintBrowserTest : public InProcessBrowserTest {
         browser()->tab_strip_model()->GetActiveWebContents();
     std::ignore = ui_test_utils::NavigateToURL(
         browser(), https_server_.GetURL(host, "/simple.html"));
-    EXPECT_TRUE(chrome_browser_interstitials::IsShowingSSLInterstitial(tab));
+    // IsShowingSSLInterstitial() looks for English text.
+    EXPECT_TRUE(chrome_browser_interstitials::IsShowingInterstitial(tab));
     return content::EvalJs(tab, "document.body.textContent").ExtractString();
   }
 
@@ -69,6 +75,6 @@ IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
       [](scoped_refptr<net::X509Certificate>, const std::string& host) {
         return host == "a.test";
       }));
-  EXPECT_NE(std::string::npos, ErrorPageText("a.test").find(kHint));
-  EXPECT_EQ(std::string::npos, ErrorPageText("b.test").find(kHint));
+  EXPECT_NE(std::string::npos, ErrorPageText("a.test").find(Hint()));
+  EXPECT_EQ(std::string::npos, ErrorPageText("b.test").find(Hint()));
 }
