@@ -76,9 +76,7 @@ bool SystemStoreWouldTrust(scoped_refptr<net::X509Certificate> chain,
     return TestCheck().Run(std::move(chain), host);
   }
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-#if BUILDFLAG(IS_WIN)
-  net::InitializeTrustStoreWinSystem();
-#endif
+  // The system's stores load on first use; this runs where blocking is fine.
   scoped_refptr<net::CertVerifyProc> proc = net::CreateCertVerifyProcBuiltin(
       /*net_fetcher=*/nullptr, net::CRLSet::BuiltinCRLSet(),
       std::make_unique<net::DoNothingCTVerifier>(),
