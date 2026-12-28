@@ -14,6 +14,14 @@
 #include "base/memory/raw_ref.h"
 #include "base/types/expected.h"
 
+namespace base {
+class FilePath;
+}
+
+namespace crypto::apple {
+class KeychainV2;
+}
+
 // growser#461: the Safe Storage key lives in the Data Protection Keychain,
 // under an access group only Growser's signature holds. A legacy keychain item
 // is guarded by an ACL that a password prompt ("Always Allow") extends to any
@@ -54,15 +62,29 @@ class SafeStorage {
   const raw_ref<SafeStorageKeychain> protected_;
 };
 
-// The keychain-access-groups entry of this executable that ends in
-// ".safe-storage", or "" for a build signed without one (developer builds).
-std::string SafeStorageAccessGroup();
+// The keychain-access-groups entry of the executable `keychain` answers for
+// that ends in ".safe-storage", or "" for a build signed without one
+// (developer builds) and for a test keychain (growser#506).
+std::string SafeStorageAccessGroup(crypto::apple::KeychainV2& keychain);
 
-// The key for Growser's own item names, from the protected keychain; nullopt
-// for any other name (the importer reads other browsers' items) and for a
-// build without the access group.
-std::optional<std::string> GetSafeStoragePassword(const std::string& service,
-                                                  const std::string& account);
+// growser#510: a file in the user data directory that says a key was found
+// there once. With it, a build without the access group (ad-hoc,
+// unprovisioned) treats a missing key as an error, never makes a new one: the
+// key is in the protected keychain it cannot see, and macOS deletes passwords
+// that no longer decrypt. A provisioned build still makes a new key - there
+// the key is gone for good (a new Mac, another team). Set by the browser
+// process before the key is asked for; without it a key may be created.
+void SetSafeStorageKeyMarker(const base::FilePath& marker);
+
+// The key for Growser's own item names from `keychain`, which is the one
+// KeychainPassword was given (a fake under --use-mock-keychain). nullopt for
+// any other name (the importer reads other browsers' items) and whenever
+// upstream's legacy path should run; "" when the key is missing or unreadable
+// and must not be replaced.
+std::optional<std::string> GetSafeStoragePassword(
+    crypto::apple::KeychainV2& keychain,
+    const std::string& service,
+    const std::string& account);
 
 }  // namespace growser::os_crypt
 

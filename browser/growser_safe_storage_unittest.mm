@@ -11,6 +11,11 @@
 #include <optional>
 #include <string>
 
+#include "base/files/file_path.h"
+#include "base/files/file_util.h"
+#include "base/files/scoped_temp_dir.h"
+#include "components/os_crypt/common/keychain_password_mac.h"
+#include "crypto/apple/fake_keychain_v2.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace growser::os_crypt {
@@ -130,21 +135,89 @@ TEST_F(GrowserSafeStorageTest, FailedCreateHandsOverToTheLegacyPath) {
   EXPECT_EQ(0, legacy_.adds);
 }
 
-// The importer reads other browsers' items from the legacy keychain; only
-// Growser's own name ever reaches the protected one.
-TEST(GrowserSafeStoragePasswordTest, OtherNamesStayOnTheLegacyPath) {
-  EXPECT_EQ(std::nullopt,
-            GetSafeStoragePassword("Chrome Safe Storage", "Chrome"));
-  EXPECT_EQ(std::nullopt,
-            GetSafeStoragePassword("Growser Safe Storage", "Chrome"));
+// growser#510: an older Growser on the same account (a downgrade, a second
+// copy) made its own legacy key; its data needs it.
+TEST_F(GrowserSafeStorageTest, DifferentLegacyKeyIsKept) {
+  protected_.value = "key";
+  legacy_.value = "older key";
+  EXPECT_EQ("key", GetPassword());
+  EXPECT_EQ("older key", legacy_.value);
 }
 
-// A unit test binary is signed without the group, so even Growser's own name
-// stays on the legacy path, as in every developer build.
-TEST(GrowserSafeStoragePasswordTest, NoAccessGroupMeansLegacyPath) {
-  ASSERT_EQ(std::string(), SafeStorageAccessGroup());
-  EXPECT_EQ(std::nullopt,
-            GetSafeStoragePassword("Growser Safe Storage", "Growser"));
+constexpr char kGroup[] = "TEAMID.org.growser.Browser.safe-storage";
+
+// KeychainPassword with the keychain the browser would hand it: the real one
+// in a release, a FakeKeychainV2 under --use-mock-keychain.
+class GrowserKeychainPasswordTest : public testing::Test {
+ protected:
+  void SetUp() override { ASSERT_TRUE(dir_.CreateUniqueTempDir()); }
+  void TearDown() override { SetSafeStorageKeyMarker(base::FilePath()); }
+
+  base::FilePath Marker() const { return dir_.GetPath().AppendASCII("marker"); }
+
+  base::ScopedTempDir dir_;
+};
+
+// The importer reads other browsers' items from the legacy keychain; only
+// Growser's own name ever reaches the protected one.
+TEST_F(GrowserKeychainPasswordTest, OtherNamesStayOnTheLegacyPath) {
+  crypto::apple::FakeKeychainV2 keychain(kGroup);
+  EXPECT_EQ(std::nullopt, GetSafeStoragePassword(
+                              keychain, "Chrome Safe Storage", "Chrome"));
+  EXPECT_EQ(std::nullopt, GetSafeStoragePassword(
+                              keychain, "Growser Safe Storage", "Chrome"));
+  EXPECT_TRUE(keychain.items().empty());
+}
+
+// growser#506: the group comes from the keychain KeychainPassword was given,
+// so a provisioned build's hook works on that keychain and on no other.
+TEST_F(GrowserKeychainPasswordTest, HookUsesTheKeychainItWasGiven) {
+  crypto::apple::FakeKeychainV2 keychain(kGroup);
+  keychain.set_find_generic_result(errSecItemNotFound);
+  std::string key = KeychainPassword(keychain).GetPassword();
+  EXPECT_FALSE(key.empty());
+  ASSERT_EQ(1u, keychain.items().size());
+  EXPECT_FALSE(keychain.called_add_generic());
+}
+
+// growser#506: --use-mock-keychain hands a keychain without our group; the
+// hook steps aside and upstream answers from the fake.
+TEST_F(GrowserKeychainPasswordTest, MockKeychainStaysOnTheUpstreamPath) {
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+  EXPECT_TRUE(keychain.items().empty());
+}
+
+TEST_F(GrowserKeychainPasswordTest, FoundKeyLeavesTheMarker) {
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain(kGroup);
+  keychain.set_find_generic_result(errSecItemNotFound);
+  EXPECT_FALSE(KeychainPassword(keychain).GetPassword().empty());
+  EXPECT_TRUE(base::PathExists(Marker()));
+}
+
+// growser#510: a provisioned build that finds no key anywhere has lost it for
+// good (a new Mac, another team); the data cannot be read either way, so it
+// makes a new key rather than leave the browser without one.
+TEST_F(GrowserKeychainPasswordTest, MarkerDoesNotStopAProvisionedBuild) {
+  ASSERT_TRUE(base::WriteFile(Marker(), ""));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain(kGroup);
+  keychain.set_find_generic_result(errSecItemNotFound);
+  EXPECT_FALSE(KeychainPassword(keychain).GetPassword().empty());
+  EXPECT_EQ(1u, keychain.items().size());
+}
+
+// growser#510: a build without the group (ad-hoc, unprovisioned) cannot see
+// the protected key; with the marker it makes no legacy key over the
+// profile's data.
+TEST_F(GrowserKeychainPasswordTest, MarkerForbidsANewLegacyKey) {
+  ASSERT_TRUE(base::WriteFile(Marker(), ""));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  keychain.set_find_generic_result(errSecItemNotFound);
+  EXPECT_EQ(std::string(), KeychainPassword(keychain).GetPassword());
+  EXPECT_FALSE(keychain.called_add_generic());
 }
 
 }  // namespace
