@@ -14,8 +14,11 @@
 #include <string>
 #include <vector>
 
+#include "base/test/task_environment.h"
 #include "base/values.h"
 #include "components/prefs/testing_pref_service.h"
+#include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace growser_ru_trust {
@@ -100,6 +103,25 @@ TEST_F(RuTrustStoreTest, WithdrawalWithoutDomainsIsRefused) {
   EXPECT_FALSE(RuTrustUpdater::StoreVerifiedForTesting(
       &local_state_, R"({"domains":[],"removed":["sberbank.ru"],"version":9})"));
   EXPECT_TRUE(Withdrawn().empty());
+}
+
+// growser#500: a browser that does not trust the CA does not ask for its list.
+TEST_F(RuTrustStoreTest, FetchesOnlyWhenSwitchedOn) {
+  base::test::TaskEnvironment task_environment;
+  network::TestURLLoaderFactory factory;
+  auto shared =
+      base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
+          &factory);
+
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater off(&local_state_, shared);
+  off.Start();
+  EXPECT_EQ(0, factory.NumPending());
+
+  local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater on(&local_state_, shared);
+  on.Start();
+  EXPECT_EQ(1, factory.NumPending());
 }
 
 }  // namespace growser_ru_trust

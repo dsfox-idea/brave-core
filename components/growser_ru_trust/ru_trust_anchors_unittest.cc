@@ -14,6 +14,9 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/test/task_environment.h"
+#include "brave/components/growser_ru_trust/ru_trust_updater.h"
+#include "build/build_config.h"
+#include "components/prefs/testing_pref_service.h"
 #include "net/base/ip_address.h"
 #include "net/base/net_errors.h"
 #include "net/cert/cert_net_fetcher.h"
@@ -274,6 +277,36 @@ TEST_F(GrowserRuTrustConstraintsVerifyTest, RejectsIpAddressLeaf) {
   net::IPAddress ipv6;
   ASSERT_TRUE(ipv6.AssignFromIPLiteral("2001:db8::1"));
   EXPECT_EQ(net::ERR_CERT_INVALID, Verify({}, {ipv6}, ipv6.ToString()));
+}
+
+// growser#500: the root is trusted only while the switch is on.
+TEST(GrowserRuTrustSwitchTest, TrustsTheRootOnlyWhenOn) {
+  TestingPrefServiceSimple local_state;
+  RuTrustUpdater::RegisterLocalStatePrefs(local_state.registry());
+#if BUILDFLAG(IS_ANDROID)
+  EXPECT_TRUE(local_state.GetBoolean(kRuTrustEnabledPref));
+#else
+  EXPECT_FALSE(local_state.GetBoolean(kRuTrustEnabledPref));
+#endif
+  local_state.SetBoolean(kRuTrustEnabledPref, false);
+  EXPECT_TRUE(GetTrustAnchorsPrefDefault(&local_state).empty());
+  local_state.SetBoolean(kRuTrustEnabledPref, true);
+  EXPECT_EQ(GetTrustAnchorsPrefDefault(),
+            GetTrustAnchorsPrefDefault(&local_state));
+  const PrefService* no_local_state = nullptr;
+  EXPECT_TRUE(GetTrustAnchorsPrefDefault(no_local_state).empty());
+}
+
+TEST(GrowserRuTrustSwitchTest, KnowsTheListedHosts) {
+  EXPECT_TRUE(IsListedHost("sberbank.ru", nullptr, nullptr));
+  EXPECT_TRUE(IsListedHost("online.sberbank.ru", nullptr, nullptr));
+  EXPECT_FALSE(IsListedHost("notsberbank.ru", nullptr, nullptr));
+  EXPECT_FALSE(IsListedHost("example.com", nullptr, nullptr));
+
+  const base::ListValue fetched = base::ListValue().Append("example.com");
+  EXPECT_TRUE(IsListedHost("www.example.com", &fetched, nullptr));
+  const base::ListValue withdrawn = base::ListValue().Append("sberbank.ru");
+  EXPECT_FALSE(IsListedHost("online.sberbank.ru", nullptr, &withdrawn));
 }
 
 }  // namespace growser_ru_trust

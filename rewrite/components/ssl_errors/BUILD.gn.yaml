@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Growser-500: the certificate error text reads the hint recorded for the
+      page (chromium_src/components/ssl_errors/error_info.cc).
+    insert_into_list:
+      target: ssl_errors
+      list_name: deps
+      values:
+        - //brave/components/growser_cert_hint

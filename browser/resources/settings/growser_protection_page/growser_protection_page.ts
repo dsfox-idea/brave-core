@@ -3,8 +3,10 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
-// growser#499: Settings > Privacy and security > Browser protection. The
-// browser reads these settings at start-up, so a change offers a restart.
+// growser#499: Settings > Privacy and security > Browser protection. Strict
+// launch protection and the Russian CA (#500) are read at start-up, so a
+// change to them offers a restart; trust in the system's roots applies at
+// once.
 
 import '//resources/cr_elements/cr_button/cr_button.js'
 import '../controls/settings_toggle_button.js'
@@ -32,16 +34,28 @@ class SettingsGrowserProtectionPageElement
   static get properties() {
     return {
       showRestart_: Boolean,
+      showRuTrustRestart_: Boolean,
     }
   }
 
   private declare showRestart_: boolean
+  private declare showRuTrustRestart_: boolean
+
+  private differsFromStartup_(id: string, atStartup: string): boolean {
+    const toggle =
+      this.shadowRoot!.querySelector<SettingsToggleButtonElement>(id)!
+    return toggle.checked !== loadTimeData.getBoolean(atStartup)
+  }
 
   onStrictLaunchChange_() {
-    const toggle = this.shadowRoot!.querySelector<SettingsToggleButtonElement>(
-      '#strictLaunch')!
     this.showRestart_ =
-      toggle.checked !== loadTimeData.getBoolean('growserStrictLaunchAtStartup')
+      this.differsFromStartup_('#strictLaunch', 'growserStrictLaunchAtStartup')
+  }
+
+  // growser#500
+  onRuTrustChange_() {
+    this.showRuTrustRestart_ =
+      this.differsFromStartup_('#ruTrust', 'growserRuTrustAtStartup')
   }
 
   restartBrowser_(e: Event) {

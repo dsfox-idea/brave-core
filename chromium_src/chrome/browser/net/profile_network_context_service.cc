@@ -30,24 +30,15 @@
 // The fetched half lives in local state (#95); absent it, the bundled
 // list stands alone, which is the state every fresh install starts in.
 // The signed withdrawals (#452) sit beside it and apply to both halves.
-#define BRAVE_REGISTER_CA_CERTIFICATES_WITH_CONSTRAINTS_PREF          \
-  {                                                                     \
-    PrefService* ru_trust_state =                                       \
-        g_browser_process ? g_browser_process->local_state() : nullptr; \
-    registry->RegisterListPref(                                         \
-        prefs::kCACertificatesWithConstraints,                          \
-        growser_ru_trust::GetTrustAnchorsPrefDefault(                   \
-            ru_trust_state ? &ru_trust_state->GetList(                  \
-                                 growser_ru_trust::kRuTrustDomainsPref) \
-                           : nullptr,                                   \
-            ru_trust_state                                              \
-                ? &ru_trust_state->GetList(                             \
-                      growser_ru_trust::kRuTrustWithdrawnPref)          \
-                : nullptr));                                            \
-  }
+// growser#500: only while the "Browser protection" switch is on, which it is
+// not by default on desktop; otherwise the default is empty.
+#define BRAVE_REGISTER_CA_CERTIFICATES_WITH_CONSTRAINTS_PREF \
+  registry->RegisterListPref(                                \
+      prefs::kCACertificatesWithConstraints,                 \
+      growser_ru_trust::GetTrustAnchorsPrefDefault(          \
+          g_browser_process ? g_browser_process->local_state() : nullptr));
 
 #include "brave/components/growser_ru_trust/ru_trust_anchors.h"
-#include "brave/components/growser_ru_trust/ru_trust_updater.h"
 #include "chrome/browser/browser_process.h"
 #include "components/prefs/pref_service.h"
 

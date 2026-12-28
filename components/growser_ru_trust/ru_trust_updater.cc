@@ -15,6 +15,7 @@
 #include "base/json/json_reader.h"
 #include "base/logging.h"
 #include "base/values.h"
+#include "build/build_config.h"
 #include "components/prefs/pref_registry_simple.h"
 #include "components/prefs/pref_service.h"
 #include "crypto/keypair.h"
@@ -98,6 +99,7 @@ bool VerifySignature(std::string_view payload, std::string_view signature_b64) {
 const char kRuTrustDomainsPref[] = "growser.ru_trust.domains";
 const char kRuTrustVersionPref[] = "growser.ru_trust.version";
 const char kRuTrustWithdrawnPref[] = "growser.ru_trust.withdrawn";
+const char kRuTrustEnabledPref[] = "growser.protection.ru_trust";
 
 namespace {
 
@@ -148,6 +150,8 @@ void RuTrustUpdater::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterListPref(kRuTrustDomainsPref);
   registry->RegisterIntegerPref(kRuTrustVersionPref, 0);
   registry->RegisterListPref(kRuTrustWithdrawnPref);  // growser#452
+  registry->RegisterBooleanPref(kRuTrustEnabledPref,
+                                BUILDFLAG(IS_ANDROID));  // growser#500
 }
 
 // static
@@ -156,7 +160,20 @@ bool RuTrustUpdater::VerifyForTesting(const std::string& payload,
   return VerifySignature(payload, signature_base64);
 }
 
+namespace {
+bool g_enabled_at_startup = false;
+}  // namespace
+
+// static
+bool RuTrustUpdater::EnabledAtStartup() {
+  return g_enabled_at_startup;
+}
+
 void RuTrustUpdater::Start() {
+  g_enabled_at_startup = local_state_->GetBoolean(kRuTrustEnabledPref);
+  if (!g_enabled_at_startup) {
+    return;
+  }
   Fetch();
   timer_.Start(FROM_HERE, kInterval,
                base::BindRepeating(&RuTrustUpdater::Fetch,

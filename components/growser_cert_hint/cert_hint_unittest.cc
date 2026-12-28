@@ -1,0 +1,77 @@
+/* Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this file,
+ * You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+#include "brave/components/growser_cert_hint/cert_hint.h"
+
+#include <string>
+
+#include "base/strings/string_number_conversions.h"
+#include "net/test/cert_builder.h"
+#include "testing/gtest/include/gtest/gtest.h"
+
+namespace growser_cert_hint {
+
+TEST(GrowserCertHintTest, OnlyASettingThatHelpsIsNamed) {
+  // Off the Russian root: the system store decides.
+  EXPECT_EQ(CertHint::kSystemRoots, ChooseCertHint(false, false, false, true));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(false, false, false, false));
+  // On it: the list and the switch decide, whatever the system store says -
+  // trusting the system would trust that root for every site.
+  EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, false, true));
+  EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, false, false));
+  EXPECT_EQ(CertHint::kRuTrustNotListed,
+            ChooseCertHint(true, false, false, true));
+  EXPECT_EQ(CertHint::kRuTrustNotListed,
+            ChooseCertHint(true, false, true, false));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, true, false));
+}
+
+TEST(GrowserCertHintTest, RecognisesTheRussianIssuer) {
+  auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+  EXPECT_FALSE(IsRussianTrustedIssuer(*leaf->GetX509Certificate()));
+
+  auto [russian_leaf, russian_root] = net::CertBuilder::CreateSimpleChain2();
+  russian_root->SetSubjectCommonName("Russian Trusted Sub CA");
+  EXPECT_TRUE(IsRussianTrustedIssuer(*russian_leaf->GetX509Certificate()));
+}
+
+TEST(GrowserCertHintTest, KeepsTheHintPerHostAndCertificate) {
+  auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+  auto [other_leaf, other_root] = net::CertBuilder::CreateSimpleChain2();
+  scoped_refptr<net::X509Certificate> cert = leaf->GetX509Certificate();
+  scoped_refptr<net::X509Certificate> other = other_leaf->GetX509Certificate();
+
+  EXPECT_EQ(CertHint::kNone, GetCertHint("a.test", *cert));
+  SetCertHint("a.test", *cert, CertHint::kSystemRoots);
+  EXPECT_EQ(CertHint::kSystemRoots, GetCertHint("a.test", *cert));
+  EXPECT_EQ(CertHint::kNone, GetCertHint("b.test", *cert));
+  EXPECT_EQ(CertHint::kNone, GetCertHint("a.test", *other));
+  SetCertHint("a.test", *cert, CertHint::kNone);
+  EXPECT_EQ(CertHint::kNone, GetCertHint("a.test", *cert));
+
+  // Only the latest few are kept.
+  SetCertHint("a.test", *cert, CertHint::kRuTrustOff);
+  for (int i = 0; i < 16; ++i) {
+    SetCertHint("h" + base::NumberToString(i) + ".test", *other,
+                CertHint::kSystemRoots);
+  }
+  EXPECT_EQ(CertHint::kNone, GetCertHint("a.test", *cert));
+}
+
+TEST(GrowserCertHintTest, AnUnknownRootIsNotTrustedByTheSystem) {
+  auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+  leaf->SetSubjectAltName("a.test");
+  EXPECT_FALSE(
+      SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "a.test"));
+
+  SetSystemStoreCheckForTesting(base::BindRepeating(
+      [](scoped_refptr<net::X509Certificate>, const std::string& host) {
+        return host == "a.test";
+      }));
+  EXPECT_TRUE(SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "a.test"));
+  SetSystemStoreCheckForTesting(SystemStoreCheck());
+}
+
+}  // namespace growser_cert_hint

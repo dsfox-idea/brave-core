@@ -31,6 +31,10 @@ extern const char kRuTrustDomainsPref[];
 extern const char kRuTrustVersionPref[];
 // growser#452: domains the signed payload withdraws, bundled ones included.
 extern const char kRuTrustWithdrawnPref[];
+// growser#500: whether the Russian national CA is trusted for the listed
+// sites ("Browser protection" in settings). Off on desktop; on Android, which
+// has no such setting, it stays on. Read at start-up, like the list.
+extern const char kRuTrustEnabledPref[];
 
 // growser (#95): keeps the Russian CA domain allowlist current between
 // releases.
@@ -62,8 +66,13 @@ class RuTrustUpdater {
 
   static void RegisterLocalStatePrefs(PrefRegistrySimple* registry);
 
-  // Fetches now and then once a day.
+  // Fetches now and then once a day; nothing while kRuTrustEnabledPref is
+  // off, so a browser that does not trust the CA does not ask for its list.
   void Start();
+
+  // kRuTrustEnabledPref as Start() found it: what this run trusts, so
+  // settings offer a restart only while the switch differs from it.
+  static bool EnabledAtStartup();
 
   // Verifies a payload the way Start() does. Exposed for tests, which is the
   // only way to check the rejection paths without a server.

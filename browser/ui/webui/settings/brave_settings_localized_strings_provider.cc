@@ -32,6 +32,7 @@
 #include "brave/components/constants/webui_url_constants.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
+#include "brave/components/growser_ru_trust/ru_trust_updater.h"  // Growser-500
 #include "brave/components/local_ai/buildflags/buildflags.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
 #include "brave/components/psst/buildflags/buildflags.h"
@@ -664,6 +665,11 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"growserProtectionTitle", IDS_SETTINGS_GROWSER_PROTECTION_TITLE},
       {"growserStrictLaunchLabel", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_LABEL},
       {"growserStrictLaunchDesc", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_DESC},
+      // Growser-500
+      {"growserSystemRootsLabel", IDS_SETTINGS_GROWSER_SYSTEM_ROOTS_LABEL},
+      {"growserSystemRootsDesc", IDS_SETTINGS_GROWSER_SYSTEM_ROOTS_DESC},
+      {"growserRuTrustLabel", IDS_SETTINGS_GROWSER_RU_TRUST_LABEL},
+      {"growserRuTrustDesc", IDS_SETTINGS_GROWSER_RU_TRUST_DESC},
 
       // Referenced by the settings menu template in every build, thus added
       // outside of the BUILDFLAG(ENABLE_AI_CHAT)
@@ -1290,6 +1296,9 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
   html_source->AddBoolean(                          // Growser-499
       "growserStrictLaunchAtStartup",               // Growser-499
       growser::StrictLaunchProtectionAtStartup());  // Growser-499
+  // Growser-500: likewise for trusting the Russian national CA.
+  html_source->AddBoolean("growserRuTrustAtStartup",
+                          growser_ru_trust::RuTrustUpdater::EnabledAtStartup());
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",

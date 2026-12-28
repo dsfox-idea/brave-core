@@ -6,7 +6,11 @@
 #ifndef BRAVE_COMPONENTS_GROWSER_RU_TRUST_RU_TRUST_ANCHORS_H_
 #define BRAVE_COMPONENTS_GROWSER_RU_TRUST_RU_TRUST_ANCHORS_H_
 
+#include <string_view>
+
 #include "base/values.h"
+
+class PrefService;
 
 namespace growser_ru_trust {
 
@@ -28,6 +32,17 @@ namespace growser_ru_trust {
 base::ListValue GetTrustAnchorsPrefDefault(
     const base::ListValue* extra_domains = nullptr,
     const base::ListValue* withdrawn_domains = nullptr);
+
+// growser#500: the same from local state, with the fetched halves there; an
+// empty list - the root trusted nowhere - while kRuTrustEnabledPref is off or
+// there is no local state.
+base::ListValue GetTrustAnchorsPrefDefault(const PrefService* local_state);
+
+// Whether |host| is a listed domain or under one: what the name constraints
+// above let the root vouch for.
+bool IsListedHost(std::string_view host,
+                  const base::ListValue* extra_domains,
+                  const base::ListValue* withdrawn_domains);
 
 }  // namespace growser_ru_trust
 
