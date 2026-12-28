@@ -69,6 +69,11 @@ class RuTrustStoreTest : public testing::Test {
   RuTrustStoreTest() {
     RuTrustUpdater::RegisterLocalStatePrefs(local_state_.registry());
   }
+  // The run state is process-wide; the next test starts from the switch off.
+  void TearDown() override {
+    local_state_.SetBoolean(kRuTrustEnabledPref, false);
+    RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  }
   std::vector<std::string> Withdrawn() const {
     std::vector<std::string> names;
     for (const base::Value& value :

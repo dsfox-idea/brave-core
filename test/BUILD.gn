@@ -145,6 +145,7 @@ test("brave_unit_tests") {
     "//brave/components/growser_backend/backend_route_unittest.cc",  # Growser-347
     "//brave/components/growser_cert_hint/cert_hint_unittest.cc",  # Growser-500
     "//brave/browser/net/growser_strict_cert_trust_unittest.cc",  # Growser-500
+    "//brave/browser/growser_ru_trust_profiles_unittest.cc",  # Growser-515
     "//brave/components/growser_ru_trust/ru_trust_anchors_unittest.cc",
     "//brave/components/growser_ru_trust/ru_trust_updater_unittest.cc",
     "//brave/components/growser_snap/snap_unittest.cc",
