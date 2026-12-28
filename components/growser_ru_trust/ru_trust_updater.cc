@@ -41,6 +41,8 @@ constexpr char kSignatureHeader[] = "x-ru-trust-signature";
 constexpr size_t kMaxBodyBytes = 2 * 1024 * 1024;
 
 constexpr base::TimeDelta kInterval = base::Hours(24);
+// growser#515: while a run waits for its first fetch to trust anything.
+constexpr base::TimeDelta kRetryInterval = base::Minutes(5);
 
 // SPKI of the ECDSA P-256 public key whose private half signs the list on the
 // release machine (../growser-keys/ru-trust.der). A payload that does not
@@ -198,7 +200,12 @@ void RuTrustUpdater::Start() {
     return;
   }
   Fetch();
-  timer_.Start(FROM_HERE, kInterval,
+  StartTimer();
+}
+
+void RuTrustUpdater::StartTimer() {
+  // growser#515: a run that trusts nothing until it fetches keeps trying.
+  timer_.Start(FROM_HERE, g_anchors_active ? kInterval : kRetryInterval,
                base::BindRepeating(&RuTrustUpdater::Fetch,
                                    weak_factory_.GetWeakPtr()));
 }
@@ -240,7 +247,11 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
     LOG(ERROR) << "ru-trust: signature does not verify; discarded";
     return;
   }
+  const bool was_active = g_anchors_active;
   ApplyVerified(*body);
+  if (!was_active && g_anchors_active) {
+    StartTimer();  // Back to once a day.
+  }
 }
 
 void RuTrustUpdater::ApplyVerified(std::string_view body) {
@@ -251,7 +262,9 @@ void RuTrustUpdater::ApplyVerified(std::string_view body) {
     return;
   }
   local_state_->SetBoolean(kRuTrustListStalePref, false);
-  if (g_enabled_at_startup && !g_anchors_active) {
+  // Not if the switch went off since start-up: the user said no.
+  if (g_enabled_at_startup && !g_anchors_active &&
+      local_state_->GetBoolean(kRuTrustEnabledPref)) {
     g_anchors_active = true;
     if (on_anchors_ready_) {
       std::move(on_anchors_ready_).Run();

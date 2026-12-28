@@ -16,9 +16,11 @@
 
 #include "base/functional/bind.h"
 #include "base/test/task_environment.h"
+#include "base/time/time.h"
 #include "base/values.h"
 #include "brave/components/growser_ru_trust/ru_trust_anchors.h"
 #include "components/prefs/testing_pref_service.h"
+#include "net/base/net_errors.h"
 #include "net/http/http_response_headers.h"
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/url_loader_completion_status.h"
@@ -203,6 +205,52 @@ TEST_F(RuTrustStoreTest, AMalformedListLeavesTheStaleOneUnused) {
   updater.ApplyVerifiedForTesting(kPayload);
   EXPECT_TRUE(ready);
   EXPECT_TRUE(RuTrustUpdater::AnchorsActive());
+}
+
+// Turned off in settings while the run waited for its list: the list that
+// arrives later does not turn trust on.
+TEST_F(RuTrustStoreTest, SwitchedOffWhileWaitingStaysOff) {
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+
+  bool ready = false;
+  RuTrustUpdater updater(&local_state_, nullptr);
+  updater.SetOnAnchorsReady(
+      base::BindOnce([](bool* ready) { *ready = true; }, &ready));
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  updater.ApplyVerifiedForTesting(kPayload);
+
+  EXPECT_FALSE(ready);
+  EXPECT_FALSE(RuTrustUpdater::AnchorsActive());
+}
+
+// A run waiting for its list does not wait a day after a failed fetch.
+TEST_F(RuTrustStoreTest, RetriesSoonWhileWaiting) {
+  base::test::TaskEnvironment task_environment(
+      base::test::TaskEnvironment::TimeSource::MOCK_TIME);
+  network::TestURLLoaderFactory factory;
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+
+  RuTrustUpdater updater(
+      &local_state_,
+      base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
+          &factory));
+  updater.Start();
+  ASSERT_EQ(1, factory.NumPending());
+  factory.SimulateResponseForPendingRequest(
+      GURL("https://backend.growser.org/ru-trust"),
+      network::URLLoaderCompletionStatus(net::ERR_CONNECTION_REFUSED),
+      network::mojom::URLResponseHead::New(), "");
+  task_environment.RunUntilIdle();
+  ASSERT_EQ(0, factory.NumPending());
+
+  task_environment.FastForwardBy(base::Minutes(5));
+  EXPECT_EQ(1, factory.NumPending());
 }
 
 }  // namespace growser_ru_trust

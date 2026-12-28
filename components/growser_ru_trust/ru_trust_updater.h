@@ -116,6 +116,7 @@ class RuTrustUpdater {
 
  private:
   void Fetch();
+  void StartTimer();
   void OnFetched(std::optional<std::string> body);
   void ApplyVerified(std::string_view body);
 
