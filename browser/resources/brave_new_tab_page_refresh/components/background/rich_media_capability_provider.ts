@@ -6,7 +6,7 @@
 import * as React from 'react'
 
 import { useBackgroundActions } from '../../context/background_context'
-import { braveSearchHost } from '../../state/search_store'
+import { AutocompleteMatch, braveSearchHost } from '../../state/search_store'
 import {
   useSearchMatches,
   useSearchActions,
@@ -73,6 +73,18 @@ export function useRichMediaMessageHandler(
   )
 }
 
+// Growser-498: the takeover frame's content comes from a sponsor, so it sees
+// search suggestions only - no history, bookmarks or tabs, and no past
+// searches, which are history too.
+export function matchesForRichMedia(matches: AutocompleteMatch[]) {
+  return matches.filter(
+    (match) =>
+      match.isSearchType &&
+      match.type !== 'search-history' &&
+      match.type !== 'search-suggest-personalized',
+  )
+}
+
 // Posts a message to the rich media background iframe containing the current
 // list of search matches.
 function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
@@ -93,7 +105,7 @@ function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
     const postSearchMatches = debounce(() => {
       frameHandle.postMessage({
         type: 'richMediaSearchMatches',
-        value: searchMatches,
+        value: matchesForRichMedia(searchMatches), // Growser-498
       })
     }, 120)
 

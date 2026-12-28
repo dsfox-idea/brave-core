@@ -30,6 +30,7 @@ export type AutocompleteMatch = Pick<
   | 'suggestTemplate'
   | 'destinationUrl'
   | 'type' // Growser-496: the what-you-typed match searches
+  | 'isSearchType' // Growser-498: what a takeover frame may be shown
 >
 
 export interface SearchState {
