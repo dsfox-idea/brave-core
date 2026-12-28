@@ -13,10 +13,6 @@
 #include "build/build_config.h"
 #include "extensions/buildflags/buildflags.h"
 
-#if BUILDFLAG(IS_LINUX)
-#include "brave/browser/growser_linux_key.h"  // Growser-480
-#endif
-
 #if BUILDFLAG(IS_MAC)
 #include "base/path_service.h"
 #include "chrome/common/chrome_paths.h"

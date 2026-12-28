@@ -179,12 +179,9 @@ source_set("unit_tests") {
     deps += [
       "//base",
       "//base/test:test_support",
-      "//chrome/browser",
-      "//chrome/common",
       "//components/dbus",
       "//components/os_crypt/async/browser:freedesktop_secret_key_provider",
       "//components/os_crypt/async/common",
-      "//components/prefs",
       "//dbus",
       "//dbus:test_support",
       "//testing/gmock",

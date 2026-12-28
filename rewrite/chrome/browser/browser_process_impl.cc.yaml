@@ -37,18 +37,6 @@ substitutions:
       replace: "#if !BUILDFLAG(IS_MAC)\n\\1\n#endif  // Growser-236: lazy on macOS, see the recipe"
 
   - description: |-
-      Growser-480: tell the Linux key provider whether this installation may
-      hold its key under the old names, which were Brave's.
-
-      `MayUseOldLinuxKey` is declared in the chromium_src override of this
-      source.
-    regex:
-      pattern: 'password_store, l10n_util::GetStringUTF8(IDS_PRODUCT_NAME), nullptr)'
-      replace: |-
-        password_store, l10n_util::GetStringUTF8(IDS_PRODUCT_NAME), nullptr,
-                  growser::MayUseOldLinuxKey(*local_state()))
-
-  - description: |-
       Growser-510: before macOS asks for the Safe Storage key, tell it where
       this user data directory records that a key was found once, so a key
       that later goes missing is never replaced by a new one.
