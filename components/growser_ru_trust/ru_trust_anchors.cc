@@ -12,6 +12,7 @@
 
 #include "base/containers/span.h"
 #include "base/logging.h"
+#include "base/strings/string_util.h"
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
 #include "components/prefs/pref_service.h"
 #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
@@ -42,6 +43,15 @@ std::set<std::string, std::less<>> ListedNames(
   if (extra_domains) {
     for (const base::Value& value : *extra_domains) {
       if (!value.is_string() || value.GetString().empty()) {
+        continue;
+      }
+      // growser#507: the network service drops the whole anchor over one name
+      // that is not ASCII or is longer than 255 (IsValidDNSConstraint() in
+      // profile_network_context_service.cc); such a name is dropped alone.
+      if (!base::IsStringASCII(value.GetString()) ||
+          value.GetString().size() > 255) {
+        LOG(WARNING) << "ru-trust: update names an invalid DNS constraint, "
+                        "dropped";
         continue;
       }
       // brave-core#127: a public suffix ("com", "co.uk", "github.io") would
