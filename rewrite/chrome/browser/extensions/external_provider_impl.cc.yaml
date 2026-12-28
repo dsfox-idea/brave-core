@@ -5,16 +5,10 @@
 
 substitutions:
   - description: |
-      The filter for entries from Google Chrome's registry key (growser#512).
-    regex:
-      pattern: '#include "chrome/browser/extensions/external_provider_impl.h"'
-      replace: |-
-        #include "chrome/browser/extensions/external_provider_impl.h"
-
-        #include "brave/browser/extensions/growser_chrome_registry_key.h"  // Growser-512
-  - description: |
       Before a first load is used, keep from Google Chrome's key only the
-      extensions already installed from it (growser#512).
+      extensions already installed from it (growser#512). The header comes
+      from chromium_src/chrome/browser/extensions/external_provider_impl.cc,
+      so gn check does not see a //brave include in this target.
     regex:
       pattern: |2-
             return;
