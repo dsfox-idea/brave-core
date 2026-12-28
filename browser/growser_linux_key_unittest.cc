@@ -4,30 +4,13 @@
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
 // growser#480: Growser's own key in the desktop's secret store, and the one
-// time the old one, kept under Brave's names, is taken over.
+// time the old one, kept under Brave's names, is taken over. growser#513:
+// every installation looks for the old one before making a key of its own.
 
-#include "brave/browser/growser_linux_key.h"
-
-#include <memory>
 #include <utility>
 
-#include "base/environment.h"
-#include "base/files/file_util.h"
-#include "base/files/scoped_temp_dir.h"
-#include "base/path_service.h"
-#include "base/scoped_environment_variable_override.h"
 #include "base/strings/string_number_conversions.h"
-#include "base/task/sequenced_task_runner.h"
 #include "base/test/bind.h"
-#include "base/test/scoped_path_override.h"
-#include "base/test/task_environment.h"
-#include "brave/common/pref_names.h"
-#include "chrome/common/chrome_constants.h"
-#include "chrome/common/chrome_paths.h"
-#include "chrome/common/chrome_paths_internal.h"
-#include "components/prefs/pref_registry_simple.h"
-#include "components/prefs/pref_service.h"
-#include "components/prefs/pref_service_factory.h"
 // Upstream's typed D-Bus mocks live in its test file. Its tests come along,
 // and so run against our patched provider on every build.
 #include "components/os_crypt/async/browser/freedesktop_secret_key_provider_unittest.cc"  // nogncheck NOLINT
@@ -103,8 +86,9 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
   }
 
   // What GetKey() answers on a store that holds `stored_`.
-  std::optional<Encryptor::Key> GetKey(bool may_use_old_key) {
-    Provider provider(GetParam(), kProductName, bus_, may_use_old_key);
+  // The provider is made as the browser makes it.
+  std::optional<Encryptor::Key> GetKey() {
+    Provider provider(GetParam(), kProductName, bus_);
     std::optional<Encryptor::Key> key;
     bool answered = false;
     provider.GetKey(base::BindLambdaForTesting(
@@ -130,7 +114,7 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
   // The key a secret gives, read through our own name.
   std::optional<Encryptor::Key> KeyOf(const std::string& secret) {
     auto stored = std::exchange(stored_, {OwnKey(secret)});
-    auto key = GetKey(/*may_use_old_key=*/false);
+    auto key = GetKey();
     stored_ = std::move(stored);
     return key;
   }
@@ -282,34 +266,24 @@ class GrowserSecretKeyTest : public testing::TestWithParam<const char*> {
 };
 
 TEST_P(GrowserSecretKeyTest, TheKeyCarriesOurName) {
-  ASSERT_TRUE(GetKey(/*may_use_old_key=*/false));
+  ASSERT_TRUE(GetKey());
 
   ASSERT_EQ(stored_.size(), 1u);
   EXPECT_EQ(stored_[0].label, "Growser Safe Storage");
   EXPECT_EQ(stored_[0].place, IsKWallet() ? "Growser Keys" : "growser");
 }
 
-TEST_P(GrowserSecretKeyTest, ANewUserNeverTouchesTheOldKey) {
-  stored_ = {OldKey()};
-
-  ASSERT_TRUE(GetKey(/*may_use_old_key=*/false));
-
-  ASSERT_EQ(stored_.size(), 2u);
-  EXPECT_EQ(stored_[0], OldKey());
-  EXPECT_NE(stored_[1].secret, kOldSecret);
-  EXPECT_EQ(stored_[1], OwnKey(stored_[1].secret));
-  EXPECT_FALSE(std::ranges::contains(places_asked_, OldKey().place));
-}
-
+// growser#513: any installation with no key of its own, a new one included,
+// takes the old key over before it would make one.
 TEST_P(GrowserSecretKeyTest, TheOldKeyIsTakenOverOnce) {
   stored_ = {OldKey()};
 
-  EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOldSecret));
+  EXPECT_EQ(GetKey(), KeyOf(kOldSecret));
   EXPECT_EQ(stored_, (std::vector<StoredKey>{OldKey(), OwnKey(kOldSecret)}));
 
   // From then on only our own is read, and nothing more is written.
   places_asked_.clear();
-  EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOldSecret));
+  EXPECT_EQ(GetKey(), KeyOf(kOldSecret));
   EXPECT_EQ(stored_.size(), 2u);
   EXPECT_FALSE(std::ranges::contains(places_asked_, OldKey().place));
 }
@@ -317,12 +291,12 @@ TEST_P(GrowserSecretKeyTest, TheOldKeyIsTakenOverOnce) {
 TEST_P(GrowserSecretKeyTest, OurOwnKeyGoesFirst) {
   stored_ = {OldKey(), OwnKey(kOwnSecret)};
 
-  EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOwnSecret));
+  EXPECT_EQ(GetKey(), KeyOf(kOwnSecret));
   EXPECT_EQ(stored_, (std::vector<StoredKey>{OldKey(), OwnKey(kOwnSecret)}));
 }
 
 TEST_P(GrowserSecretKeyTest, WithNoOldKeyAFreshOneIsMade) {
-  ASSERT_TRUE(GetKey(/*may_use_old_key=*/true));
+  ASSERT_TRUE(GetKey());
 
   ASSERT_EQ(stored_.size(), 1u);
   EXPECT_FALSE(stored_[0].secret.empty());
@@ -333,15 +307,14 @@ TEST_P(GrowserSecretKeyTest, TheOldKeyServesWhenItCannotBeCopied) {
   stored_ = {OldKey()};
   for (Writes writes : {Writes::kRefused, Writes::kUnanswered}) {
     writes_ = writes;
-    EXPECT_EQ(GetKey(/*may_use_old_key=*/true), KeyOf(kOldSecret));
+    EXPECT_EQ(GetKey(), KeyOf(kOldSecret));
     EXPECT_EQ(stored_, std::vector<StoredKey>{OldKey()});
   }
 }
 
 TEST_P(GrowserSecretKeyTest, WithNoOldKeyARefusedWriteIsAFailure) {
   writes_ = Writes::kRefused;
-  EXPECT_FALSE(GetKey(/*may_use_old_key=*/true));
-  EXPECT_FALSE(GetKey(/*may_use_old_key=*/false));
+  EXPECT_FALSE(GetKey());
 }
 
 INSTANTIATE_TEST_SUITE_P(All,
@@ -349,83 +322,3 @@ INSTANTIATE_TEST_SUITE_P(All,
                          testing::Values("gnome-libsecret", "kwallet6"));
 
 }  // namespace os_crypt_async
-
-namespace growser {
-
-class GrowserLinuxKeyTest : public testing::Test {
- public:
-  GrowserLinuxKeyTest() {
-    EXPECT_TRUE(dir_.CreateUniqueTempDir());
-    config_home_.emplace("XDG_CONFIG_HOME", dir_.GetPath().value());
-    user_data_.emplace(chrome::DIR_USER_DATA,
-                       dir_.GetPath().AppendASCII("user data"));
-  }
-  ~GrowserLinuxKeyTest() override {
-    chrome::SetUsingDefaultUserDataDirectoryForTesting(std::nullopt);
-  }
-
-  // One start of the browser on the Local State file `name`.
-  bool Start(const std::string& name) {
-    auto registry = base::MakeRefCounted<PrefRegistrySimple>();
-    registry->RegisterBooleanPref(kGrowserLinuxOwnKeyOnly, false);
-    PrefServiceFactory factory;
-    factory.SetUserPrefsFile(
-        dir_.GetPath().AppendASCII(name),
-        base::SequencedTaskRunner::GetCurrentDefault().get());
-    std::unique_ptr<PrefService> local_state = factory.Create(registry);
-    const bool answer = MayUseOldLinuxKey(*local_state);
-    local_state->CommitPendingWrite();
-    task_environment_.RunUntilIdle();
-    return answer;
-  }
-
-  base::test::TaskEnvironment task_environment_;
-  base::ScopedTempDir dir_;
-  std::optional<base::ScopedEnvironmentVariableOverride> config_home_;
-  std::optional<base::ScopedPathOverride> user_data_;
-};
-
-TEST_F(GrowserLinuxKeyTest, ANewInstallationNeverLooksForTheOldKey) {
-  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
-  EXPECT_FALSE(Start("new"));
-  // The file exists at the second start; the answer stays.
-  ASSERT_TRUE(base::PathExists(dir_.GetPath().AppendASCII("new")));
-  EXPECT_FALSE(Start("new"));
-}
-
-TEST_F(GrowserLinuxKeyTest, AnExistingInstallationDoes) {
-  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
-  ASSERT_TRUE(base::WriteFile(dir_.GetPath().AppendASCII("old"), "{}"));
-  EXPECT_TRUE(Start("old"));
-}
-
-TEST_F(GrowserLinuxKeyTest, AProfileThatLostItsLocalStateDoes) {
-  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
-  const base::FilePath profile =
-      base::PathService::CheckedGet(chrome::DIR_USER_DATA)
-          .AppendASCII(chrome::kInitialProfile);
-  ASSERT_TRUE(base::CreateDirectory(profile));
-  ASSERT_TRUE(
-      base::WriteFile(profile.Append(chrome::kPreferencesFilename), "{}"));
-  EXPECT_TRUE(Start("lost"));
-}
-
-TEST_F(GrowserLinuxKeyTest, ANewDirectoryBesideAnOldInstallationDoes) {
-  chrome::SetUsingDefaultUserDataDirectoryForTesting(false);
-  EXPECT_FALSE(Start("alone"));
-
-  base::FilePath default_dir;
-  ASSERT_TRUE(chrome::GetDefaultUserDataDirectory(&default_dir));
-  ASSERT_TRUE(dir_.GetPath().IsParent(default_dir));
-  ASSERT_TRUE(base::CreateDirectory(default_dir));
-  const base::FilePath file = default_dir.Append(chrome::kLocalStateFilename);
-  ASSERT_TRUE(base::WriteFile(file, "{}"));
-  EXPECT_TRUE(Start("beside old"));
-
-  // Beside a new installation it is a new person's too.
-  ASSERT_TRUE(
-      base::WriteFile(file, R"({"growser":{"linux_own_key_only":true}})"));
-  EXPECT_FALSE(Start("beside new"));
-}
-
-}  // namespace growser

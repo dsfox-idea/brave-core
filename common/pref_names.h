@@ -22,10 +22,6 @@ inline constexpr char kBraveSubtleAppMenuLogo[] = "brave.subtle_app_menu_logo";
 // run one from Settings > System.
 inline constexpr char kGrowserUpdatesEnabled[] = "growser.updates_enabled";
 
-// Growser-480: local-state boolean, Linux. True on an installation that began
-// with Growser's own name in the secret store: it never reads the old key.
-inline constexpr char kGrowserLinuxOwnKeyOnly[] = "growser.linux_own_key_only";
-
 // Growser-499: local-state boolean, off by default. Strict launch protection:
 // read from the Local State file at start-up and applied until the next one.
 inline constexpr char kGrowserStrictLaunchProtection[] =

@@ -211,10 +211,6 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
 #if BUILDFLAG(ENABLE_SPARKLE)
   registry->RegisterBooleanPref(kGrowserUpdatesEnabled, true);  // Growser-gh115
 #endif
-#if BUILDFLAG(IS_LINUX)
-  registry->RegisterBooleanPref(kGrowserLinuxOwnKeyOnly,
-                                false);  // Growser-480
-#endif
   registry->RegisterBooleanPref(kGrowserStrictLaunchProtection,
                                 false);  // Growser-499
 #if !BUILDFLAG(IS_ANDROID)
