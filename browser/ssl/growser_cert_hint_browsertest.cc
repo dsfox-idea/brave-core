@@ -10,6 +10,10 @@
 #include <tuple>
 
 #include "base/functional/bind.h"
+#include "base/run_loop.h"
+#include "base/synchronization/waitable_event.h"
+#include "base/test/bind.h"
+#include "base/threading/thread_restrictions.h"
 #include "brave/components/growser_cert_hint/cert_hint.h"
 #include "chrome/browser/interstitials/security_interstitial_page_test_utils.h"
 #include "chrome/browser/ui/browser.h"
@@ -17,14 +21,25 @@
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/grit/brave_components_strings.h"
+#include "components/policy/core/browser/browser_policy_connector.h"
+#include "components/policy/core/common/mock_configuration_policy_provider.h"
+#include "components/policy/core/common/policy_map.h"
+#include "components/policy/core/common/policy_types.h"
+#include "components/policy/policy_constants.h"
+#include "components/security_interstitials/content/ssl_error_handler.h"
+#include "content/public/browser/browser_task_traits.h"
+#include "content/public/browser/browser_thread.h"
+#include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
+#include "content/public/test/test_utils.h"
 #include "net/cert/x509_certificate.h"
 #include "net/dns/mock_host_resolver.h"
 #include "net/test/embedded_test_server/embedded_test_server.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/page_transition_types.h"
 
 namespace {
 
@@ -37,6 +52,13 @@ std::string Hint() {
 
 class GrowserCertHintBrowserTest : public InProcessBrowserTest {
  protected:
+  void SetUpInProcessBrowserTestFixture() override {
+    InProcessBrowserTest::SetUpInProcessBrowserTestFixture();
+    EXPECT_CALL(policy_, IsInitializationComplete(testing::_))
+        .WillRepeatedly(testing::Return(true));
+    policy::BrowserPolicyConnector::SetPolicyProviderForTesting(&policy_);
+  }
+
   void SetUpOnMainThread() override {
     InProcessBrowserTest::SetUpOnMainThread();
     host_resolver()->AddRule("*", "127.0.0.1");
@@ -67,6 +89,7 @@ class GrowserCertHintBrowserTest : public InProcessBrowserTest {
   }
 
   net::EmbeddedTestServer https_server_{net::EmbeddedTestServer::TYPE_HTTPS};
+  policy::MockConfigurationPolicyProvider policy_;
 };
 
 IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
@@ -77,4 +100,43 @@ IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
       }));
   EXPECT_NE(std::string::npos, ErrorPageText("a.test").find(Hint()));
   EXPECT_EQ(std::string::npos, ErrorPageText("b.test").find(Hint()));
+}
+
+IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
+                       NamesNoSettingThePolicyHolds) {
+  growser_cert_hint::SetSystemStoreCheckForTesting(
+      base::BindRepeating([](scoped_refptr<net::X509Certificate>,
+                             const std::string&) { return true; }));
+  policy::PolicyMap policies;
+  policies.Set(policy::key::kCAPlatformIntegrationEnabled,
+               policy::POLICY_LEVEL_MANDATORY, policy::POLICY_SCOPE_USER,
+               policy::POLICY_SOURCE_PLATFORM, base::Value(false), nullptr);
+  policy_.UpdateChromePolicy(policies);
+  EXPECT_EQ(std::string::npos, ErrorPageText("a.test").find(Hint()));
+}
+
+IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
+                       DropsTheAnswerForANavigationLeftBehind) {
+  base::WaitableEvent answer;
+  base::RunLoop asked;
+  growser_cert_hint::SetSystemStoreCheckForTesting(base::BindLambdaForTesting(
+      [&](scoped_refptr<net::X509Certificate>, const std::string&) {
+        content::GetUIThreadTaskRunner({})->PostTask(FROM_HERE,
+                                                     asked.QuitClosure());
+        base::ScopedAllowBaseSyncPrimitivesForTesting allow_wait;
+        answer.Wait();
+        return true;
+      }));
+  content::WebContents* tab =
+      browser()->tab_strip_model()->GetActiveWebContents();
+  tab->GetController().LoadURL(https_server_.GetURL("a.test", "/simple.html"),
+                               content::Referrer(), ui::PAGE_TRANSITION_TYPED,
+                               std::string());
+  asked.Run();
+  // The user moves on before the system's roots answer.
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+  answer.Signal();
+  content::RunAllTasksUntilIdle();
+  EXPECT_FALSE(SSLErrorHandler::FromWebContents(tab));
+  EXPECT_FALSE(chrome_browser_interstitials::IsShowingInterstitial(tab));
 }

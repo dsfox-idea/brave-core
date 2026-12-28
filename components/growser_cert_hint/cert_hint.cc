@@ -84,11 +84,12 @@ bool SystemStoreWouldTrust(scoped_refptr<net::X509Certificate> chain,
       net::CreateSslSystemTrustStoreChromeRoot(
           std::make_unique<net::TrustStoreChrome>()),
       net::CertVerifyProc::InstanceParams(), std::nullopt);
+  // The site opens only if the chain is valid in every other way too: an
+  // unknown authority hides an expired certificate or a wrong name.
   net::CertVerifyResult result;
-  proc->Verify(chain.get(), host, /*ocsp_response=*/std::string(),
-               /*sct_list=*/std::string(), /*flags=*/0, &result,
-               net::NetLogWithSource());
-  return !(result.cert_status & net::CERT_STATUS_AUTHORITY_INVALID);
+  return proc->Verify(chain.get(), host, /*ocsp_response=*/std::string(),
+                      /*sct_list=*/std::string(), /*flags=*/0, &result,
+                      net::NetLogWithSource()) == net::OK;
 #else
   return false;
 #endif

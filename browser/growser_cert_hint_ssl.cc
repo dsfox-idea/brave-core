@@ -52,10 +52,14 @@ void PrepareCertHint(content::WebContents* web_contents,
     return;
   }
 
-  // With the system's roots already trusted, they did not help either.
-  if (Profile::FromBrowserContext(web_contents->GetBrowserContext())
-          ->GetPrefs()
-          ->GetBoolean(prefs::kCAPlatformIntegrationEnabled)) {
+  // With the system's roots already trusted they did not help either, and a
+  // setting the policy holds is not the user's to turn on.
+  const PrefService* profile_prefs =
+      Profile::FromBrowserContext(web_contents->GetBrowserContext())
+          ->GetPrefs();
+  if (profile_prefs->GetBoolean(prefs::kCAPlatformIntegrationEnabled) ||
+      !profile_prefs->IsUserModifiablePreference(
+          prefs::kCAPlatformIntegrationEnabled)) {
     growser_cert_hint::SetCertHint(host, *ssl_info.cert,
                                    growser_cert_hint::CertHint::kNone);
     std::move(done).Run();

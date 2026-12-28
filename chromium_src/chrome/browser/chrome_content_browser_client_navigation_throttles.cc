@@ -53,8 +53,11 @@ void GrowserHandleSSLError(
              std::optional<content::OpenURLParams> open_url_params,
              SSLErrorHandler::BlockingPageReadyCallback
                  blocking_page_ready_callback) {
-            // Closed while the system's roots were being asked.
-            if (!web_contents) {
+            // The tab closed or the user moved on while the system's roots
+            // were asked. The callback is bound to the navigation's throttle,
+            // so it is cancelled once the navigation is gone; a handler set
+            // up now would sit on the next navigation.
+            if (!web_contents || blocking_page_ready_callback.IsCancelled()) {
               return;
             }
             HandleSSLErrorWrapper(web_contents.get(), cert_error, ssl_info,

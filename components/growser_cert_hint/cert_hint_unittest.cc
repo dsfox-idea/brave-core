@@ -9,6 +9,7 @@
 
 #include "base/strings/string_number_conversions.h"
 #include "base/test/task_environment.h"
+#include "net/cert/test_root_certs.h"
 #include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -75,6 +76,18 @@ TEST(GrowserCertHintTest, AnUnknownRootIsNotTrustedByTheSystem) {
       }));
   EXPECT_TRUE(SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "a.test"));
   SetSystemStoreCheckForTesting(SystemStoreCheck());
+}
+
+TEST(GrowserCertHintTest, SystemRootsAreNamedOnlyIfTheSiteWouldOpen) {
+  base::test::TaskEnvironment task_environment;
+  auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
+  leaf->SetSubjectAltName("a.test");
+  // The root as if installed in the system.
+  net::ScopedTestRoot system_root(root->GetX509Certificate());
+  EXPECT_TRUE(SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "a.test"));
+  // Trusting the root fixes the authority, not a certificate for another name.
+  EXPECT_FALSE(
+      SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "b.test"));
 }
 
 }  // namespace growser_cert_hint
