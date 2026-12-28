@@ -15,10 +15,9 @@ import {
 import { RichMediaFrameHandle } from './rich_media_capabilities'
 import { useRichMediaMessageHandler } from './rich_media_capability_provider'
 
-function match(type: string, isSearchType: boolean): AutocompleteMatch {
+function match(type: string): AutocompleteMatch {
   return {
     allowedToBeDefaultMatch: false,
-    isSearchType,
     destinationUrl: `https://example.test/${type}`,
     iconUrl: '',
     suggestTemplate: null,
@@ -46,13 +45,15 @@ describe('rich media search box', () => {
         },
         activeSearchInputKey: 'rich-media-search-box',
         searchMatches: [
-          match('search-what-you-typed', true),
-          match('search-suggest', true),
-          match('search-history', true),
-          match('search-suggest-personalized', true),
-          match('history-url', false),
-          match('bookmark-title', false),
-          match('open-tab', false),
+          match('search-what-you-typed'),
+          match('search-suggest'),
+          match('search-history'),
+          match('search-suggest-personalized'),
+          match('search-suggest-profile'),
+          match('search-calculator-answer'),
+          match('history-url'),
+          match('bookmark-title'),
+          match('open-tab'),
         ],
       })
     })

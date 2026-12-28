@@ -106,7 +106,6 @@ describe('New Tab search input', () => {
         searchMatches: [
           {
             allowedToBeDefaultMatch: true,
-            isSearchType: true,
             destinationUrl: 'https://previous-engine.example/',
             iconUrl: '',
             suggestTemplate: null,
@@ -184,7 +183,6 @@ describe('New Tab search input', () => {
         searchMatches: [
           {
             allowedToBeDefaultMatch: true,
-            isSearchType: true,
             destinationUrl: 'https://engine.example/?q=coffee+shops',
             iconUrl: '',
             suggestTemplate: null,
@@ -248,7 +246,6 @@ describe('New Tab search input', () => {
         searchMatches: [
           {
             allowedToBeDefaultMatch: true,
-            isSearchType: false,
             destinationUrl: 'file:///C:/secret.txt',
             iconUrl: '',
             suggestTemplate: null,

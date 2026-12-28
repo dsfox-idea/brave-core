@@ -81,7 +81,6 @@ export function createSearchStore() {
         searchMatches: [
           {
             allowedToBeDefaultMatch: false,
-            isSearchType: true,
             iconUrl: '',
             suggestTemplate: suggestTemplate('contents 1', 'description 1'),
             destinationUrl: '',
@@ -89,7 +88,6 @@ export function createSearchStore() {
           },
           {
             allowedToBeDefaultMatch: true,
-            isSearchType: true,
             iconUrl: '',
             suggestTemplate: suggestTemplate('contents 2', 'Ask Leo'),
             destinationUrl: '',
@@ -97,7 +95,6 @@ export function createSearchStore() {
           },
           {
             allowedToBeDefaultMatch: true,
-            isSearchType: true,
             iconUrl: '',
             suggestTemplate: suggestTemplate(query, 'Brave'),
             destinationUrl: '',
