@@ -154,4 +154,18 @@ TEST_F(GrowserPrefHashUpgradeTest, ValuePlantedForATrackedPrefIsReset) {
   EXPECT_EQ("", prefs_.GetString(kNew));
 }
 
+// The deferred pass writes its reset list back to the pref service; a reset
+// of the synchronous pass stays on it.
+TEST_F(GrowserPrefHashUpgradeTest, ResetsOfBothPassesAreRecorded) {
+  base::DictValue contents = SavedByThePreviousVersion();
+  contents.Set(kOld, "tampered");
+  contents.Set(kNew, "forged");
+  Sign(contents, kNew, /*encrypted=*/false);
+  Load(std::move(contents));
+  const base::ListValue& reset =
+      prefs_.GetList(user_prefs::kTrackedPreferencesReset);
+  EXPECT_TRUE(reset.contains(kOld));
+  EXPECT_TRUE(reset.contains(kNew));
+}
+
 }  // namespace

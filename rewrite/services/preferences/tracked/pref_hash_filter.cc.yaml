@@ -21,7 +21,23 @@ substitutions:
       replace: |-
         bool did_reset = false;
           // Growser-511: the contents as read, before this pass seeds MACs.
-          base::DictValue contents_at_load = pref_store_contents.Clone();
+          base::DictValue contents_at_load =
+              encrypted_hashing_enabled_ ? pref_store_contents.Clone()
+                                         : base::DictValue();
+
+  - description: |-
+      Growser-511: the resets of the synchronous pass stay on the record. The
+      deferred pass writes its contents' reset list back to the live store.
+    regex:
+      pattern: 'deferred_task_runner_->PostTask('
+      replace: |-
+        // Growser-511: the resets of this pass stay on the record.
+            if (const base::ListValue* reset = pref_store_contents.FindList(
+                    user_prefs::kTrackedPreferencesReset)) {
+              contents_at_load.Set(user_prefs::kTrackedPreferencesReset,
+                                   reset->Clone());
+            }
+            deferred_task_runner_->PostTask(
 
   - description: Hand the deferred pass the contents as they were read.
     regex:
