@@ -13,6 +13,7 @@
 #include "base/run_loop.h"
 #include "base/synchronization/waitable_event.h"
 #include "base/test/bind.h"
+#include "base/test/metrics/histogram_tester.h"
 #include "base/threading/thread_restrictions.h"
 #include "brave/components/growser_cert_hint/cert_hint.h"
 #include "chrome/browser/interstitials/security_interstitial_page_test_utils.h"
@@ -117,6 +118,7 @@ IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
 
 IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
                        DropsTheAnswerForANavigationLeftBehind) {
+  base::HistogramTester histograms;
   base::WaitableEvent answer;
   base::RunLoop asked;
   growser_cert_hint::SetSystemStoreCheckForTesting(base::BindLambdaForTesting(
@@ -137,6 +139,7 @@ IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
   tab->Stop();
   answer.Signal();
   content::RunAllTasksUntilIdle();
-  EXPECT_FALSE(SSLErrorHandler::FromWebContents(tab));
+  // No error handling starts for a navigation that is gone.
+  histograms.ExpectTotalCount(SSLErrorHandler::GetHistogramNameForTesting(), 0);
   EXPECT_FALSE(chrome_browser_interstitials::IsShowingInterstitial(tab));
 }
