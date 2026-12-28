@@ -10,11 +10,15 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
+#include <vector>
 
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/strings/string_number_conversions.h"
+#include "base/test/scoped_command_line.h"
+#include "base/types/expected.h"
 #include "components/os_crypt/common/keychain_password_mac.h"
 #include "crypto/apple/fake_keychain_v2.h"
 #include "crypto/sha2.h"
@@ -261,6 +265,53 @@ TEST_F(GrowserKeychainPasswordTest, FirstLegacyKeyLeavesTheMarker) {
   ASSERT_FALSE(key.empty());
   EXPECT_TRUE(keychain.called_add_generic());
   EXPECT_EQ(Fingerprint(key), Recorded());
+}
+
+// --use-mock-keychain on a real profile: the mock key says nothing about the
+// directory's data, so the marker is neither trusted nor rewritten.
+TEST_F(GrowserKeychainPasswordTest, MockKeychainSwitchLeavesTheMarkerAlone) {
+  base::test::ScopedCommandLine command_line;
+  command_line.GetProcessCommandLine()->AppendSwitch("use-mock-keychain");
+  ASSERT_TRUE(base::WriteFile(Marker(), Fingerprint("profile key")));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+  EXPECT_EQ(Fingerprint("profile key"), Recorded());
+}
+
+// A marker cut short by a crash records nothing; trusting it would refuse
+// every key for good.
+TEST_F(GrowserKeychainPasswordTest, DamagedMarkerRecordsNothing) {
+  ASSERT_TRUE(base::WriteFile(Marker(), ""));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+  EXPECT_EQ(Fingerprint("mock_password"), Recorded());
+}
+
+class CountingKeychain : public crypto::apple::FakeKeychainV2 {
+ public:
+  using FakeKeychainV2::FakeKeychainV2;
+  base::expected<std::vector<uint8_t>, OSStatus> FindGenericPassword(
+      std::string_view service_name,
+      std::string_view account_name) override {
+    ++legacy_reads;
+    return FakeKeychainV2::FindGenericPassword(service_name, account_name);
+  }
+  int legacy_reads = 0;
+};
+
+// A legacy item made by another signature prompts on every read, so a start
+// that finds the recorded key does not read it.
+TEST_F(GrowserKeychainPasswordTest, RecordedKeyLeavesTheLegacyItemAlone) {
+  SetSafeStorageKeyMarker(Marker());
+  CountingKeychain keychain(kGroup);
+  keychain.set_find_generic_result(errSecItemNotFound);
+  std::string key = KeychainPassword(keychain).GetPassword();
+  ASSERT_FALSE(key.empty());
+  keychain.legacy_reads = 0;
+  EXPECT_EQ(key, KeychainPassword(keychain).GetPassword());
+  EXPECT_EQ(0, keychain.legacy_reads);
 }
 
 }  // namespace

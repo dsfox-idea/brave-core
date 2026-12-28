@@ -7,6 +7,7 @@
 
 #include <Security/Security.h>
 
+#include <algorithm>
 #include <optional>
 #include <string>
 #include <utility>
@@ -20,11 +21,13 @@
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
+#include "base/files/important_file_writer.h"
 #include "base/logging.h"
 #include "base/memory/raw_ref.h"
 #include "base/no_destructor.h"
 #include "base/rand_util.h"
 #include "base/strings/string_number_conversions.h"
+#include "base/strings/string_util.h"
 #include "base/strings/sys_string_conversions.h"
 #include "base/types/expected.h"
 #include "build/build_config.h"
@@ -314,6 +317,11 @@ std::optional<std::string> GetSafeStoragePassword(
   if (service != kGrowserService || account != kGrowserAccount) {
     return std::nullopt;
   }
+  // os_crypt::switches::kUseMockKeychain; a mock key says nothing about the
+  // data in the directory, so the marker is neither read nor written.
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch("use-mock-keychain")) {
+    return std::nullopt;
+  }
   const std::string group = SafeStorageAccessGroup(keychain);
   const base::FilePath& marker = KeyMarker();
   if (group.empty() && marker.empty()) {
@@ -323,13 +331,25 @@ std::optional<std::string> GetSafeStoragePassword(
   }
   std::optional<std::string> recorded;
   if (std::string contents;
-      !marker.empty() && base::ReadFileToString(marker, &contents)) {
+      !marker.empty() && base::ReadFileToString(marker, &contents) &&
+      contents.size() == 2 * crypto::kSHA256Length &&
+      std::ranges::all_of(contents, base::IsHexDigit<char>)) {
+    // A marker that is not a fingerprint (cut short by a crash) records
+    // nothing; trusting it would refuse every key for good.
     recorded = std::move(contents);
   }
   KeychainItem legacy(keychain, service, account, std::string());
   std::optional<std::string> key;
   if (!group.empty()) {
     KeychainItem protected_keychain(keychain, service, account, group);
+    if (recorded) {
+      // The usual start: the recorded key. The legacy item is left alone; a
+      // kept one of another signature would prompt on every read.
+      base::expected<std::string, OSStatus> found = protected_keychain.Find();
+      if (found.has_value() && Fingerprint(*found) == *recorded) {
+        return *found;
+      }
+    }
     key = SafeStorage(legacy, protected_keychain).GetPassword();
   }
   if (!key) {
@@ -337,7 +357,8 @@ std::optional<std::string> GetSafeStoragePassword(
   }
   if (!key->empty() && !marker.empty() &&
       recorded != Fingerprint(*key) &&
-      !base::WriteFile(marker, Fingerprint(*key))) {
+      !base::ImportantFileWriter::WriteFileAtomically(marker,
+                                                      Fingerprint(*key))) {
     LOG(WARNING) << "growser#510: key marker not written";
   }
   return key;
