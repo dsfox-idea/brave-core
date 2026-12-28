@@ -8,6 +8,7 @@
 #include <string>
 
 #include "base/strings/string_number_conversions.h"
+#include "base/test/task_environment.h"
 #include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -61,6 +62,8 @@ TEST(GrowserCertHintTest, KeepsTheHintPerHostAndCertificate) {
 }
 
 TEST(GrowserCertHintTest, AnUnknownRootIsNotTrustedByTheSystem) {
+  // The system trust store watches for changes on the thread pool.
+  base::test::TaskEnvironment task_environment;
   auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
   leaf->SetSubjectAltName("a.test");
   EXPECT_FALSE(
