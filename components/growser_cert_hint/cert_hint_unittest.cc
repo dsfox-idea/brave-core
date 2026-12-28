@@ -9,6 +9,7 @@
 
 #include "base/strings/string_number_conversions.h"
 #include "base/test/task_environment.h"
+#include "build/build_config.h"
 #include "net/cert/test_root_certs.h"
 #include "net/test/cert_builder.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -78,6 +79,8 @@ TEST(GrowserCertHintTest, AnUnknownRootIsNotTrustedByTheSystem) {
   SetSystemStoreCheckForTesting(SystemStoreCheck());
 }
 
+// The system store is asked only where the Chrome Root Store verifier is.
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 TEST(GrowserCertHintTest, SystemRootsAreNamedOnlyIfTheSiteWouldOpen) {
   base::test::TaskEnvironment task_environment;
   auto [leaf, root] = net::CertBuilder::CreateSimpleChain2();
@@ -89,5 +92,6 @@ TEST(GrowserCertHintTest, SystemRootsAreNamedOnlyIfTheSiteWouldOpen) {
   EXPECT_FALSE(
       SystemStoreWouldTrust(leaf->GetX509CertificateChain(), "b.test"));
 }
+#endif
 
 }  // namespace growser_cert_hint

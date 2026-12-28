@@ -14,8 +14,12 @@
 #include "base/strings/string_number_conversions.h"
 #include "build/build_config.h"
 #include "net/base/net_errors.h"
+#include "net/cert/x509_certificate.h"
+
+// The builtin verifier with the Chrome Root Store; elsewhere the system store
+// is not asked.
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 #include "net/cert/cert_net_fetcher.h"
-#include "net/cert/cert_status_flags.h"
 #include "net/cert/cert_verify_proc.h"
 #include "net/cert/cert_verify_proc_builtin.h"
 #include "net/cert/cert_verify_result.h"
@@ -24,8 +28,8 @@
 #include "net/cert/do_nothing_ct_verifier.h"
 #include "net/cert/internal/system_trust_store.h"
 #include "net/cert/internal/trust_store_chrome.h"
-#include "net/cert/x509_certificate.h"
 #include "net/log/net_log_with_source.h"
+#endif
 
 namespace growser_cert_hint {
 
