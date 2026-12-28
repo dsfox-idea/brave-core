@@ -26,4 +26,9 @@ inline constexpr char kGrowserUpdatesEnabled[] = "growser.updates_enabled";
 // with Growser's own name in the secret store: it never reads the old key.
 inline constexpr char kGrowserLinuxOwnKeyOnly[] = "growser.linux_own_key_only";
 
+// Growser-499: local-state boolean, off by default. Strict launch protection:
+// read from the Local State file at start-up and applied until the next one.
+inline constexpr char kGrowserStrictLaunchProtection[] =
+    "growser.protection.strict_launch";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

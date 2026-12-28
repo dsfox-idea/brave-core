@@ -10,18 +10,35 @@
 #include <utility>
 
 #include "apps/switches.h"
+#include "base/base_switches.h"
 #include "base/command_line.h"
+#include "base/environment.h"
 #include "base/files/file.h"
 #include "base/files/file_path.h"
+#include "base/files/file_util.h"
+#include "base/json/json_reader.h"
 #include "base/logging.h"
 #include "base/path_service.h"
+#include "base/values.h"
+#include "brave/browser/growser_launch_protection.h"
+#include "brave/common/growser_origin_trials.h"
+#include "brave/common/pref_names.h"
+#include "brave/components/growser_snap/snap.h"
+#include "brave/components/webharvester/webharvester.h"
 #include "build/build_config.h"
+#include "chrome/common/chrome_constants.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "chrome/common/chrome_switches.h"
+#include "components/embedder_support/switches.h"
+#include "components/headless/command_handler/headless_command_switches.h"
 #include "components/network_session_configurator/common/network_switches.h"
+#include "components/tracing/common/tracing_switches.h"
+#include "components/variations/variations_switches.h"
 #include "content/public/common/content_switches.h"
 #include "extensions/common/switches.h"
+#include "gpu/config/gpu_switches.h"
+#include "net/base/switches.h"
 #include "sandbox/policy/switches.h"
 #include "services/network/public/cpp/network_switches.h"
 #include "third_party/blink/public/common/switches.h"
@@ -75,6 +92,75 @@ const char* const kMainProfileSwitches[] = {
 #endif
 };
 
+// growser#499: added by strict launch protection, a setting the user turns
+// on. These are the switches brave-core#122 left to the user - features,
+// host rules - and those that weaken a page's protections, the sandboxes or
+// write secrets to disk. Feature lists go whole: chrome://flags stays.
+const char* const kStrictLaunchSwitches[] = {
+    // What a windowless browser prints, saves or dumps. --headless itself is
+    // past removing by now (ChromeMain starts that mode before this gate);
+    // GuardMainProfileAtStartup() refuses the launch instead.
+    headless::switches::kDumpDom,
+    headless::switches::kPrintToPDF,
+    headless::switches::kScreenshot,
+    // Features and field trials, whatever they name.
+    switches::kEnableFeatures,
+    switches::kDisableFeatures,
+    switches::kForceFieldTrials,
+    variations::switches::kForceFieldTrialParams,
+    switches::kEnableBlinkFeatures,
+    switches::kDisableBlinkFeatures,
+    switches::kEnableExperimentalWebPlatformFeatures,
+    switches::kEnableBlinkTestFeatures,
+    switches::kEnableUnsafeWebGPU,
+    embedder_support::kOriginTrialDisabledFeatures,
+    blink::switches::kBlinkSettings,
+    // Where host names resolve.
+    network::switches::kHostResolverRules,
+    network::switches::kHostRules,
+    // A page's own protections.
+    switches::kAllowRunningInsecureContent,
+    network::switches::kUnsafelyTreatInsecureOriginAsSecure,
+    switches::kAllowInsecureLocalhost,
+    switches::kAllowFileAccessFromFiles,
+    switches::kDisableSiteIsolation,
+    switches::kSingleProcess,
+    switches::kInProcessGPU,
+    switches::kForceWebRtcIPHandlingPolicy,
+    extensions::switches::kExtensionsOnChromeURLs,
+    // Camera, microphone or the screen without asking.
+    switches::kUseFakeUIForMediaStream,
+    switches::kAutoAcceptCameraAndMicrophoneCapture,
+    switches::kAutoSelectDesktopCaptureSource,
+    switches::kAutoSelectTabCaptureSourceByTitle,
+    switches::kAutoSelectWindowCaptureSourceByTitle,
+    switches::kThisTabCaptureAutoAccept,
+    // Sandboxes. --no-sandbox: the list above, and on Linux
+    // RemoveMainProfileSwitches().
+    sandbox::policy::switches::kDisableGpuSandbox,
+    sandbox::policy::switches::kDisableLandlockSandbox,
+    sandbox::policy::switches::kDisableNamespaceSandbox,
+    sandbox::policy::switches::kDisableSeccompFilterSandbox,
+    sandbox::policy::switches::kDisableSetuidSandbox,
+    sandbox::policy::switches::kDisableWebNNCompilerSandbox,
+#if BUILDFLAG(IS_LINUX)
+    sandbox::policy::switches::kNoZygoteSandbox,
+#endif
+#if BUILDFLAG(IS_WIN)
+    sandbox::policy::switches::kAllowThirdPartyModules,
+#endif
+    // Secrets written to disk: the network log and TLS session keys.
+    net::switches::kLogNetLog,
+    network::switches::kSSLKeyLogFile,
+    // Start-up tracing, which can record the same network log.
+    switches::kTraceStartup,
+    switches::kTraceStartupFile,
+    switches::kEnableTracing,
+    switches::kEnableTracingOutput,
+    // The all-permissions extension, asked for by whoever starts the browser.
+    webharvester::kEnableSwitch,
+};
+
 // What the file system says a directory is, independent of its spelling.
 std::optional<std::pair<uint64_t, uint64_t>> DirectoryIdentity(
     const base::FilePath& path) {
@@ -100,6 +186,25 @@ std::optional<std::pair<uint64_t, uint64_t>> DirectoryIdentity(
 #endif
 }
 
+// Headless mode starts in ChromeMain before this gate, so the switch cannot be
+// taken off; on Linux the headless display platform alone makes the same
+// windowless browser.
+bool IsWindowless(const base::CommandLine& command_line) {
+  // "ozone-platform" is ::switches::kOzonePlatform, whose target is not
+  // visible from here.
+  return command_line.HasSwitch(embedder_support::kHeadless) ||
+         command_line.GetSwitchValueASCII("ozone-platform") == "headless";
+}
+
+#if BUILDFLAG(IS_LINUX)
+// Asked once, at start-up, where blocking is allowed: a relayed command line
+// reaches the gate on the UI thread.
+bool ConfinedBySnap() {
+  static const bool confined = IsConfinedBySnap();
+  return confined;
+}
+#endif
+
 }  // namespace
 
 bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b) {
@@ -116,19 +221,79 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
   return user_data_dir;
 }
 
+bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
+  if (user_data_dir.empty()) {
+    return false;
+  }
+  const base::FilePath path = user_data_dir.Append(chrome::kLocalStateFilename);
+  if (!base::PathExists(path)) {
+    return false;  // A first run.
+  }
+  // A file that is there but cannot be read may be held shut by another
+  // program; it reads as on, for this launch.
+  std::string contents;
+  if (!base::ReadFileToString(path, &contents)) {
+    LOG(ERROR) << "Cannot read " << path << "; strict launch protection is on.";
+    return true;
+  }
+  // A broken one takes writing to the profile, which is out of reach for a
+  // launcher, and Chromium replaces it during this run - unless strict
+  // protection refused the run, which would then refuse every one after.
+  const std::optional<base::DictValue> local_state =
+      base::JSONReader::ReadDict(contents, base::JSON_PARSE_RFC);
+  if (!local_state) {
+    LOG(ERROR) << "Cannot parse " << path
+               << "; strict launch protection is off.";
+    return false;
+  }
+  return local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
+      .value_or(false);
+}
+
 std::vector<std::string> RemoveMainProfileSwitches(
-    base::CommandLine& command_line) {
+    base::CommandLine& command_line,
+    bool strict) {
   std::vector<std::string> removed;
-  for (const char* name : kMainProfileSwitches) {
+  const auto remove = [&](const char* name) {
     if (command_line.HasSwitch(name)) {
       command_line.RemoveSwitch(name);
       removed.emplace_back(name);
     }
+  };
+  for (const char* name : kMainProfileSwitches) {
+    remove(name);
+  }
+  if (!strict) {
+    return removed;
+  }
+  for (const char* name : kStrictLaunchSwitches) {
+    remove(name);
+  }
+#if BUILDFLAG(IS_LINUX)
+  // The snap's confinement leaves the sandbox nothing to work with, so the
+  // snap starts with this switch (#226). Anywhere else the sandbox works.
+  // --no-zygote goes with it: content refuses to start with it alone.
+  if (!ConfinedBySnap()) {
+    remove(sandbox::policy::switches::kNoSandbox);
+    remove(switches::kNoZygote);
+  }
+#endif
+  // Brave puts its own keys here before this runs, and only when the launch
+  // gave none, so another key would sign trials for whoever passed it.
+  const char* const key = embedder_support::kOriginTrialPublicKey;
+  if (command_line.HasSwitch(key) &&
+      command_line.GetSwitchValueASCII(key) != kBraveOriginTrialsPublicKey) {
+    command_line.RemoveSwitch(key);
+    command_line.AppendSwitchASCII(key, kBraveOriginTrialsPublicKey);
+    removed.emplace_back(key);
   }
   return removed;
 }
 
-void GuardMainProfileAtStartup(base::CommandLine& command_line) {
+bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
+#if BUILDFLAG(IS_LINUX)
+  ConfinedBySnap();
+#endif
   base::FilePath user_data_dir;
   base::FilePath default_dir;
   if (base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir) &&
@@ -144,16 +309,31 @@ void GuardMainProfileAtStartup(base::CommandLine& command_line) {
           /*create=*/false);
     }
   }
+  SetStrictLaunchProtectionAtStartup(ReadStrictLaunchProtection(user_data_dir));
+  if (StrictLaunchProtectionAtStartup()) {
+    if (IsWindowless(command_line)) {
+      LOG(ERROR) << "A windowless launch is refused under strict launch "
+                    "protection.";
+      return false;
+    }
+    // The network service reads it when no --ssl-key-log-file is given.
+    base::Environment::Create()->UnSetVar("SSLKEYLOGFILE");
+  }
   GuardCommandLine(command_line);
+  return true;
 }
 
 void GuardCommandLine(base::CommandLine& command_line) {
-  if (!chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+  // Strict protection holds the directory whose Local State turned it on,
+  // whichever it is: on Linux the default directory is whatever
+  // XDG_CONFIG_HOME and HOME say, and those are the launcher's to set.
+  const bool strict = StrictLaunchProtectionAtStartup();
+  if (!strict && !chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     return;
   }
-  for (const std::string& name : RemoveMainProfileSwitches(command_line)) {
-    LOG(WARNING) << "--" << name
-                 << " is ignored on the default user data directory.";
+  for (const std::string& name :
+       RemoveMainProfileSwitches(command_line, strict)) {
+    LOG(WARNING) << "--" << name << " is ignored on this user data directory.";
   }
 }
 

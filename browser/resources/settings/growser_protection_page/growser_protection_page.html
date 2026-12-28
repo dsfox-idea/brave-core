@@ -1,0 +1,20 @@
+<!-- Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+     This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this file,
+     You can obtain one at https://mozilla.org/MPL/2.0/. -->
+
+<style include="settings-shared"></style>
+<settings-section page-title="$i18n{growserProtectionTitle}">
+  <settings-toggle-button id="strictLaunch"
+      pref-key="growser.protection.strict_launch"
+      label="$i18n{growserStrictLaunchLabel}"
+      sub-label="$i18n{growserStrictLaunchDesc}"
+      on-settings-boolean-control-change="onStrictLaunchChange_">
+    <template is="dom-if" if="[[showRestart_]]" restamp>
+      <cr-button on-click="restartBrowser_" id="restart"
+          slot="more-actions">
+        $i18n{restart}
+      </cr-button>
+    </template>
+  </settings-toggle-button>
+</settings-section>

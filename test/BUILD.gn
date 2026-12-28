@@ -589,7 +589,11 @@ test("brave_unit_tests") {
 
     # Growser-gh122: switches the main profile refuses.
     if (is_win || is_mac || is_linux) {
-      sources += [ "//brave/browser/growser_main_profile_switch_gate_unittest.cc" ]
+      sources += [
+        "//brave/browser/extensions/growser_launch_protection_provider_unittest.cc",  # Growser-499
+        "//brave/browser/growser_main_profile_switch_gate_unittest.cc",
+      ]
+      deps += [ "//brave/browser:growser_launch_protection" ]  # Growser-499
     }
 
     # Growser-456: policy testing is off while external policy is compiled out.

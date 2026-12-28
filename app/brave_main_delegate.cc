@@ -18,6 +18,7 @@
 #include "base/strings/strcat.h"
 #include "base/time/time.h"
 #include "brave/browser/brave_content_browser_client.h"
+#include "brave/common/growser_origin_trials.h"  // Growser-499
 #include "brave/common/resource_bundle_helper.h"
 #include "brave/components/brave_component_updater/browser/features.h"
 #include "brave/components/brave_component_updater/browser/switches.h"
@@ -43,7 +44,9 @@
 #include "services/network/public/cpp/is_potentially_trustworthy.h"
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "base/process/process.h"                          // Growser-499
 #include "brave/browser/growser_main_profile_switch_gate.h"  // Growser-gh122
+#include "chrome/common/chrome_result_codes.h"               // Growser-499
 #endif
 
 #if BUILDFLAG(IS_LINUX)
@@ -55,9 +58,8 @@
 #endif
 namespace {
 
-constexpr char kBraveOriginTrialsPublicKey[] =
-    "bYUKPJoPnCxeNvu72j4EmPuK7tr1PAC7SHh8ld9Mw3E=,"
-    "fMS4mpO6buLQ/QMd+zJmxzty/VQ6B1EUZqoCU04zoRU=";
+// Growser-499: kBraveOriginTrialsPublicKey moved to growser_origin_trials.h.
+using growser::kBraveOriginTrialsPublicKey;  // Growser-499
 
 constexpr char kDummyUrl[] = "https://no-thanks.invalid";
 
@@ -265,8 +267,13 @@ void BraveMainDelegate::PreSandboxStartup() {
   // nothing has read the switches the main profile refuses yet.
   if (!base::CommandLine::ForCurrentProcess()->HasSwitch(  // Growser-gh122
           switches::kProcessType)) {                      // Growser-gh122
-    growser::GuardMainProfileAtStartup(                   // Growser-gh122
-        *base::CommandLine::ForCurrentProcess());         // Growser-gh122
+    if (!growser::GuardMainProfileAtStartup(              // Growser-gh122
+            *base::CommandLine::ForCurrentProcess())) {   // Growser-499
+      // Growser-499: a windowless main profile under strict launch
+      // protection. Nothing has loaded the profile yet.
+      base::Process::TerminateCurrentProcessImmediately(  // Growser-499
+          CHROME_RESULT_CODE_UNSUPPORTED_PARAM);          // Growser-499
+    }                                                     // Growser-499
   }                                                       // Growser-gh122
 #endif  // Growser-gh122
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)

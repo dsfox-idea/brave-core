@@ -404,6 +404,7 @@ source_set("ui") {
 
   deps += [ "//brave/browser/ui/brave_origin" ]
   deps += [ "//brave/components/growser_devtools/buildflags" ]  # Growser-gh120
+  deps += [ "//brave/browser:growser_launch_protection" ]  # Growser-499
 
   if (!is_android) {
     sources += [

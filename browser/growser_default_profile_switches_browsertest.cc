@@ -12,16 +12,25 @@
 #include "base/path_service.h"
 #include "base/test/run_until.h"
 #include "base/threading/thread_restrictions.h"
+#include "chrome/browser/extensions/extension_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser.h"
+#include "chrome/common/chrome_constants.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
+#include "chrome/common/pref_names.h"
 #include "chrome/test/base/in_process_browser_test.h"
+#include "components/prefs/pref_service.h"
 #include "content/public/common/content_constants.h"
 #include "content/public/common/content_switches.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
+#include "extensions/browser/disable_reason.h"
+#include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registry.h"
+#include "extensions/browser/extension_system.h"
+#include "extensions/browser/test_extension_registry_observer.h"
+#include "extensions/browser/unpacked_installer.h"
 #include "extensions/common/extension.h"
 #include "extensions/common/switches.h"
 
@@ -158,5 +167,63 @@ INSTANTIATE_TEST_SUITE_P(,
                          GrowserRemoteDebuggingPortSwitchTest,
                          testing::Bool(),
                          DirectoryName);
+
+// growser#499: with strict launch protection on in Local State, an unpacked
+// extension installs disabled, even in developer mode, and stays so; with it
+// off, enabled.
+// The parameter says whether the setting is on.
+class GrowserStrictLaunchProtectionTest
+    : public InProcessBrowserTest,
+      public testing::WithParamInterface<bool> {
+ protected:
+  bool StrictOn() const { return GetParam(); }
+
+  bool SetUpUserDataDirectory() override {
+    if (!StrictOn()) {
+      return true;
+    }
+    base::FilePath user_data_dir;
+    CHECK(base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir));
+    return base::WriteFile(
+        user_data_dir.Append(chrome::kLocalStateFilename),
+        R"({"growser": {"protection": {"strict_launch": true}}})");
+  }
+};
+
+IN_PROC_BROWSER_TEST_P(GrowserStrictLaunchProtectionTest,
+                       UnpackedExtensionIsDisabledOnlyWhenStrict) {
+  Profile* profile = browser()->GetProfile();
+  profile->GetPrefs()->SetBoolean(prefs::kExtensionsUIDeveloperMode, true);
+  auto* registry = extensions::ExtensionRegistry::Get(profile);
+  extensions::TestExtensionRegistryObserver observer(registry);
+  extensions::UnpackedInstaller::Create(profile)->Load(TestExtensionPath());
+  scoped_refptr<const extensions::Extension> extension =
+      observer.WaitForExtensionInstalled();
+  ASSERT_TRUE(extension);
+
+  const auto expect_disabled_only_when_strict = [&] {
+    EXPECT_EQ(registry->enabled_extensions().Contains(extension->id()),
+              !StrictOn());
+    EXPECT_EQ(extensions::ExtensionPrefs::Get(profile)->HasDisableReason(
+                  extension->id(),
+                  extensions::disable_reason::DISABLE_BLOCKED_BY_POLICY),
+              StrictOn());
+  };
+  expect_disabled_only_when_strict();
+
+  // Policy is reconciled again whenever a policy or developer mode changes;
+  // with developer mode on, that drops the developer-mode reason.
+  extensions::ExtensionSystem::Get(profile)
+      ->extension_service()
+      ->CheckManagementPolicy();
+  expect_disabled_only_when_strict();
+}
+
+INSTANTIATE_TEST_SUITE_P(,
+                         GrowserStrictLaunchProtectionTest,
+                         testing::Bool(),
+                         [](const testing::TestParamInfo<bool>& info) {
+                           return info.param ? "StrictOn" : "StrictOff";
+                         });
 
 }  // namespace

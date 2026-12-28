@@ -11,6 +11,7 @@
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
+#include "brave/browser/growser_launch_protection.h"  // Growser-499
 #include "brave/browser/shell_integrations/buildflags/buildflags.h"
 #include "brave/browser/ui/webui/brave_settings_ui.h"
 #include "brave/browser/ui/webui/settings/brave_privacy_handler.h"
@@ -659,6 +660,10 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"growserUpdatesConfirmBody", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_BODY},
       {"growserUpdatesTurnOff", IDS_SETTINGS_GROWSER_UPDATES_CONFIRM_TURN_OFF},
       {"growserUpdatesCheckNow", IDS_SETTINGS_GROWSER_UPDATES_CHECK_NOW},
+      // Growser-499: Privacy and security > Browser protection.
+      {"growserProtectionTitle", IDS_SETTINGS_GROWSER_PROTECTION_TITLE},
+      {"growserStrictLaunchLabel", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_LABEL},
+      {"growserStrictLaunchDesc", IDS_SETTINGS_GROWSER_STRICT_LAUNCH_DESC},
 
       // Referenced by the settings menu template in every build, thus added
       // outside of the BUILDFLAG(ENABLE_AI_CHAT)
@@ -1280,6 +1285,11 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
 #if BUILDFLAG(ENABLE_WEB_DISCOVERY)
   html_source->AddString("webDiscoveryLearnMoreURL", kWebDiscoveryLearnMoreUrl);
 #endif
+  // Growser-499: what this run started with, so the page offers a restart
+  // only while the setting differs from it.
+  html_source->AddBoolean(                          // Growser-499
+      "growserStrictLaunchAtStartup",               // Growser-499
+      growser::StrictLaunchProtectionAtStartup());  // Growser-499
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",

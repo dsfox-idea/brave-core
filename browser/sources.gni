@@ -475,6 +475,14 @@ if (is_win || is_mac || is_linux) {
   ]
   brave_chrome_browser_deps += [
     "//apps",
+    "//brave/browser:growser_launch_protection",  # Growser-499
+    "//brave/components/growser_snap",  # Growser-499
+    "//brave/components/webharvester",  # Growser-499
+    "//components/embedder_support",  # Growser-499
+    "//components/headless/command_handler:switches",  # Growser-499
+    "//components/tracing:tracing_config",  # Growser-499
+    "//components/variations",  # Growser-499
+    "//gpu/config",  # Growser-499
     "//components/network_session_configurator/common",
     "//sandbox/policy",
     "//services/network/public/cpp",
