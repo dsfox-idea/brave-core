@@ -180,7 +180,8 @@ interface NewTabPageHandler {
   GetDefaultSearchEngine() => (SearchEngineInfo? search_engine);
 
   // Growser-496: searches with the browser's default search engine.
-  OpenSearch(string query, EventDetails details) => ();
+  // Growser-497: |opened| is false for an address the box refuses to open.
+  OpenSearch(string query, EventDetails details) => (bool opened);
 
   // Opens a URL from the search box (Growser-496: http(s) only).
   OpenURLFromSearch(string url, EventDetails details) => ();

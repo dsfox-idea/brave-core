@@ -411,7 +411,7 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
   // blocked URL (such as a local file path) to the search provider.
   if (const GURL url = GetInputURL(query);
       url.is_valid() && !url.SchemeIsHTTPOrHTTPS()) {
-    std::move(callback).Run();
+    std::move(callback).Run(false);  // Growser-497: the page says why.
     return;
   }
 
@@ -421,7 +421,7 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
   auto* service = template_url_service_observation_.GetSource();
   const auto* engine = service ? service->GetDefaultSearchProvider() : nullptr;
   if (!engine) {
-    std::move(callback).Run();
+    std::move(callback).Run(true);  // Growser-497: not a refused address.
     return;
   }
 
@@ -444,7 +444,7 @@ void NewTabPageHandler::OpenSearch(const std::string& query,
         {net::HttpRequestHeaders::kContentType, ": ", post_content.first, "\r\n"});
   }
   OpenURL(params);
-  std::move(callback).Run();
+  std::move(callback).Run(true);
 }
 
 void NewTabPageHandler::OpenURLFromSearch(const std::string& url,

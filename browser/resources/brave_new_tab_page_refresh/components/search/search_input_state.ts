@@ -35,6 +35,8 @@ export function useSearchInputState(inputKey: string) {
 
   const [query, setQuery] = React.useState('')
   const resolvingSubmission = React.useRef(false)
+  // Growser-497: the query the browser refused to open, until it is edited.
+  const [refusedQuery, setRefusedQuery] = React.useState<string | null>(null)
   const reportedEngine = React.useRef<typeof prepopulateId>(undefined)
   const [searchInputUrl, setSearchInputUrl] = React.useState<{
     query: string
@@ -121,7 +123,7 @@ export function useSearchInputState(inputKey: string) {
     }
 
     if (!urlFromInput(query)) {
-      actions.openSearch(query, event)
+      void search(event)
       return
     }
 
@@ -134,10 +136,17 @@ export function useSearchInputState(inputKey: string) {
       if (url) {
         actions.openUrlFromSearch(url, event)
       } else {
-        actions.openSearch(query, event)
+        await search(event)
       }
     } finally {
       resolvingSubmission.current = false
+    }
+  }
+
+  async function search(event: ClickEvent) {
+    const submitted = query
+    if (!(await actions.openSearch(submitted, event))) {
+      setRefusedQuery(submitted)
     }
   }
 
@@ -218,6 +227,8 @@ export function useSearchInputState(inputKey: string) {
     selectedResultOption,
     openResultOption,
     searchEngine,
+    // Growser-497: gone as soon as the text changes.
+    addressRefused: refusedQuery !== null && refusedQuery === query,
   }
 }
 

@@ -25,7 +25,9 @@ async function renderSearchInput() {
     async (_query: string): Promise<string | null> => null,
   )
   const openAutocompleteMatch = jest.fn()
-  const openSearch = jest.fn()
+  const openSearch = jest.fn(
+    async (_query: string, _event: unknown): Promise<boolean> => true,
+  )
   const openUrlFromSearch = jest.fn()
   await act(async () => {
     store.update({
@@ -204,6 +206,36 @@ describe('New Tab search input', () => {
     )
     expect(openSearch).not.toHaveBeenCalled()
     expect(openAutocompleteMatch).not.toHaveBeenCalled()
+  })
+
+  it('says when the browser refused the address, until the text changes', async () => {
+    const { result, openSearch } = await renderSearchInput()
+    openSearch.mockResolvedValue(false)
+    act(() => result.current.setQuery('chrome://settings'))
+    expect(result.current.addressRefused).toBe(false)
+
+    await act(async () =>
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      ),
+    )
+    expect(openSearch).toHaveBeenCalledWith(
+      'chrome://settings',
+      expect.objectContaining({ button: 0 }),
+    )
+    expect(result.current.addressRefused).toBe(true)
+
+    act(() => result.current.setQuery('chrome://settings/'))
+    expect(result.current.addressRefused).toBe(false)
+
+    openSearch.mockResolvedValue(true)
+    act(() => result.current.setQuery('coffee shops'))
+    await act(async () =>
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      ),
+    )
+    expect(result.current.addressRefused).toBe(false)
   })
 
   it('does not offer a match that opens a local address', async () => {

@@ -202,6 +202,11 @@
     Search with <ph name="ENGINE">$1<ex>DuckDuckGo</ex></ph>
   </message>
 
+  <!-- Growser-497: why Enter opened nothing for a local or internal address -->
+  <message name="IDS_NEW_TAB_SEARCH_BOX_ADDRESS_REFUSED" desc="Shown under the new tab page search box after the user submits an address it does not open, such as a local file or an internal browser page" formatter_data="webui=BraveNewTabPage">
+    Only web addresses open from here
+  </message>
+
   <message name="IDS_NEW_TAB_SEARCH_BOX_PLACEHOLDER_TEXT_BRAVE" desc="Placeholder text for when Growser is the selected search engine" formatter_data="webui=BraveNewTabPage">
     Ask anything, find anything...
   </message>
