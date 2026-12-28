@@ -92,6 +92,8 @@ brave_chrome_browser_visibility = [
 ]
 
 brave_chrome_browser_sources = [
+  "//brave/browser/growser_cert_hint_ssl.cc",  # Growser-500
+  "//brave/browser/growser_cert_hint_ssl.h",  # Growser-500
   "//brave/browser/brave_browser_features.cc",
   "//brave/browser/brave_browser_features.h",
   "//brave/browser/brave_browser_main_extra_parts.cc",
@@ -234,6 +236,7 @@ brave_chrome_browser_deps = [
   "//brave/components/global_privacy_control",
   "//brave/components/google_sign_in_permission",
   "//brave/components/growser_backend",  # Growser-347
+  "//brave/components/growser_cert_hint",  # Growser-500
   "//brave/components/growser_ru_trust",
   "//brave/components/https_upgrade_exceptions/browser",
   "//brave/components/icon_pack",

@@ -1,0 +1,12 @@
+diff --git a/components/ssl_errors/BUILD.gn b/components/ssl_errors/BUILD.gn
+index 5c2e2069321de47f7fa9eb666de398492eb533d7..12218f36a112bd9c7d35b702d2dbce60a58219ba 100644
+--- a/components/ssl_errors/BUILD.gn
++++ b/components/ssl_errors/BUILD.gn
+@@ -14,6 +14,7 @@ static_library("ssl_errors") {
+     "//base",
+     "//base:build_time",
+     "//base:i18n",
++    "//brave/components/growser_cert_hint",
+     "//components/network_time",
+     "//components/strings",
+     "//components/url_formatter",

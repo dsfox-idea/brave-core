@@ -17,4 +17,22 @@
       </cr-button>
     </template>
   </settings-toggle-button>
+  <!-- growser#500: certificate trust. The first applies at once. -->
+  <settings-toggle-button id="systemRoots" class="hr"
+      pref-key="certificates.ca_platform_integration_enabled"
+      label="$i18n{growserSystemRootsLabel}"
+      sub-label="$i18n{growserSystemRootsDesc}">
+  </settings-toggle-button>
+  <settings-toggle-button id="ruTrust" class="hr"
+      pref-key="growser.protection.ru_trust"
+      label="$i18n{growserRuTrustLabel}"
+      sub-label="$i18n{growserRuTrustDesc}"
+      on-settings-boolean-control-change="onRuTrustChange_">
+    <template is="dom-if" if="[[showRuTrustRestart_]]" restamp>
+      <cr-button on-click="restartBrowser_" id="ruTrustRestart"
+          slot="more-actions">
+        $i18n{restart}
+      </cr-button>
+    </template>
+  </settings-toggle-button>
 </settings-section>

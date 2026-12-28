@@ -36,6 +36,19 @@ substitutions:
       re_pattern: '(  // Trigger async initialization of OSCrypt key providers\.\s*os_crypt_async_->GetInstance\(base::BindOnce\([\s\S]*?base::TimeTicks::Now\(\)\)\);)'
       replace: "#if !BUILDFLAG(IS_MAC)\n\\1\n#endif  // Growser-236: lazy on macOS, see the recipe"
 
+  - description: |-
+      Growser-510: before macOS asks for the Safe Storage key, tell it where
+      this user data directory records that a key was found once, so a key
+      that later goes missing is never replaced by a new one.
+
+      `GrowserSetSafeStorageKeyMarker` is defined in the chromium_src
+      override of this source.
+    regex:
+      pattern: 'if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {'
+      replace: |-
+        GrowserSetSafeStorageKeyMarker();  // Growser-510
+          if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {
+
   - description: Build the Android extensions code with the core.
     count: 1
     regex:

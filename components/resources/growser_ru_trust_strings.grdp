@@ -7,4 +7,12 @@
   <message name="IDS_GROWSER_CERT_ERROR_RU_TRUST_NOT_LISTED" desc="Extra explanation on the certificate error page for sites whose certificate is issued by the Russian national certification authority, which this browser trusts only for a fixed list of sites.">
     This certificate was issued by the Russian national certification authority. Growser trusts it only for a fixed list of sites, and this one is not on it - so the certificate cannot be checked here. If you expected this site to work, tell us at support@growser.org.
   </message>
+  <!-- growser#500: the setting that would let the site open, named on the
+       certificate error page only when it would. -->
+  <message name="IDS_GROWSER_CERT_ERROR_RU_TRUST_OFF" desc="Extra explanation on the certificate error page for a listed site whose certificate is issued by the Russian national certification authority, while trust in that authority is switched off in settings.">
+    This certificate was issued by the Russian national certification authority. Growser trusts it for this site only if you turn on Settings → Browser protection → Trust the Russian national certification authority and restart the browser.
+  </message>
+  <message name="IDS_GROWSER_CERT_ERROR_SYSTEM_ROOTS" desc="Extra explanation on the certificate error page when the certificate chains to a root certificate installed in the operating system, which the browser does not trust by default.">
+    This certificate is signed by a certificate installed in your system - by your employer's network, an antivirus program or another program. Growser does not trust such certificates unless you turn on Settings → Browser protection → Trust certificates installed in the system. Turn it on only if you know who installed that certificate.
+  </message>
 </grit-part>

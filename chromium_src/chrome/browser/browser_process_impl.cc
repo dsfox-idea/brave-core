@@ -13,6 +13,25 @@
 #include "build/build_config.h"
 #include "extensions/buildflags/buildflags.h"
 
+#if BUILDFLAG(IS_MAC)
+#include "base/path_service.h"
+#include "chrome/common/chrome_paths.h"
+#include "components/os_crypt/common/growser_safe_storage.h"
+
+namespace {
+
+// Growser-510: a file beside Local State says this directory's data has a key.
+void GrowserSetSafeStorageKeyMarker() {
+  base::FilePath user_data_dir;
+  if (base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir)) {
+    growser::os_crypt::SetSafeStorageKeyMarker(
+        user_data_dir.Append(FILE_PATH_LITERAL("Growser Safe Storage Key")));
+  }
+}
+
+}  // namespace
+#endif  // BUILDFLAG(IS_MAC)
+
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "brave/browser/extensions/brave_extensions_browser_client_impl.h"
 #define ChromeExtensionsBrowserClient BraveExtensionsBrowserClientImpl

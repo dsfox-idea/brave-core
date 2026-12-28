@@ -95,6 +95,8 @@ source_set("extensions") {
     "api/brave_extensions_api_client.h",
     "api/identity/brave_web_auth_flow.cc",
     "api/identity/brave_web_auth_flow.h",
+    "growser_chrome_registry_key.cc",
+    "growser_chrome_registry_key.h",
     "updater/brave_update_client_config.cc",
     "updater/brave_update_client_config.h",
     "updater/features.cc",
@@ -150,6 +152,7 @@ source_set("extensions") {
       "//brave/common",
       "//brave/common/extensions/api",
       "//brave/components/ai_chat/core/common/buildflags",
+      "//brave/components/growser_ru_trust",  # Growser-500
       "//brave/components/brave_ads/buildflags",
       "//brave/components/brave_extension:static_resources",
       "//brave/components/webharvester:resources",  # Growser-212

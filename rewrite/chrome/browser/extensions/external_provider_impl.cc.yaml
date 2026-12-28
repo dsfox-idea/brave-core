@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Before a first load is used, keep from Google Chrome's key only the
+      extensions already installed from it (growser#512). The header comes
+      from chromium_src/chrome/browser/extensions/external_provider_impl.cc,
+      so gn check does not see a //brave include in this target.
+    regex:
+      pattern: |2-
+            return;
+
+          InstallStageTracker* install_stage_tracker =
+              InstallStageTrackerFactory::GetForBrowserContext(profile_);
+          for (auto it : prefs) {
+      replace: |2-
+            return;
+
+          growser::KeepInstalledFromChromeKey(  // Growser-512
+              prefs, ExtensionRegistry::Get(profile_), crx_location_,
+              download_location_);
+
+          InstallStageTracker* install_stage_tracker =
+              InstallStageTrackerFactory::GetForBrowserContext(profile_);
+          for (auto it : prefs) {
+  - description: |
+      The same for every reload while the browser runs (growser#512).
+    regex:
+      pattern: |2-
+            return;
+
+          std::set<std::string> removed_extensions;
+      replace: |2-
+            return;
+
+          growser::KeepInstalledFromChromeKey(  // Growser-512
+              prefs, ExtensionRegistry::Get(profile_), crx_location_,
+              download_location_);
+
+          std::set<std::string> removed_extensions;

@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/chrome_content_browser_client_navigation_throttles.cc b/chrome/browser/chrome_content_browser_client_navigation_throttles.cc
+index ff67d9b69d9027e5723cc6fc86dd67bbf27fd581..6f7d9d0c925be8745c414203fe3895d3f411ca79 100644
+--- a/chrome/browser/chrome_content_browser_client_navigation_throttles.cc
++++ b/chrome/browser/chrome_content_browser_client_navigation_throttles.cc
+@@ -453,7 +453,7 @@ void CreateAndAddChromeThrottlesForNavigation(
+                                                    reason, net_error_code, "");
+       }));
+   registry.AddThrottle(std::make_unique<SSLErrorNavigationThrottle>(
+-      registry, base::BindOnce(&HandleSSLErrorWrapper),
++      registry, base::BindOnce(&BRAVE_HANDLE_SSL_ERROR_WRAPPER),
+       base::BindOnce(&IsInWebApp),
+       base::BindOnce(
+           &ShouldIgnoreSslInterstitialBecauseNavigationDefaultedToHttps)));
