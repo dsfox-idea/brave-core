@@ -8,8 +8,7 @@
   <settings-toggle-button id="strictLaunch"
       pref-key="growser.protection.strict_launch"
       label="$i18n{growserStrictLaunchLabel}"
-      sub-label="$i18n{growserStrictLaunchDesc}"
-      on-settings-boolean-control-change="onStrictLaunchChange_">
+      sub-label="$i18n{growserStrictLaunchDesc}">
     <template is="dom-if" if="[[showRestart_]]" restamp>
       <cr-button on-click="restartBrowser_" id="restart"
           slot="more-actions">
@@ -26,8 +25,7 @@
   <settings-toggle-button id="ruTrust" class="hr"
       pref-key="growser.protection.ru_trust"
       label="$i18n{growserRuTrustLabel}"
-      sub-label="$i18n{growserRuTrustDesc}"
-      on-settings-boolean-control-change="onRuTrustChange_">
+      sub-label="$i18n{growserRuTrustDesc}">
     <template is="dom-if" if="[[showRuTrustRestart_]]" restamp>
       <cr-button on-click="restartBrowser_" id="ruTrustRestart"
           slot="more-actions">
