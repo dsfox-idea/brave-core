@@ -155,7 +155,7 @@ TEST(GrowserRuTrustAnchorsTest, UpdateCannotAddPublicSuffixes) {
   // growser#507: one such name would make the network service drop the whole
   // anchor.
   fetched.Append("пример.рф");
-  fetched.Append(std::string(250, 'a') + ".ru");
+  fetched.Append(std::string(253, 'a') + ".ru");
   fetched.Append("example.ru");
 
   const std::vector<std::string> bundled =
