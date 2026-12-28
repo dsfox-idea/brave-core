@@ -227,6 +227,21 @@ describe('New Tab search input', () => {
 
     act(() => result.current.setQuery('chrome://settings/'))
     expect(result.current.addressRefused).toBe(false)
+    // Back to the refused text without submitting it: nothing was refused.
+    act(() => result.current.setQuery('chrome://settings'))
+    expect(result.current.addressRefused).toBe(false)
+
+    // A refusal that arrives after the text was edited is not shown.
+    let answer: (opened: boolean) => void = () => {}
+    openSearch.mockReturnValue(new Promise((resolve) => (answer = resolve)))
+    await act(async () => {
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      )
+    })
+    act(() => result.current.setQuery('chrome://settings/x'))
+    await act(async () => answer(false))
+    expect(result.current.addressRefused).toBe(false)
 
     openSearch.mockResolvedValue(true)
     act(() => result.current.setQuery('coffee shops'))
