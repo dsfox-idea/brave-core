@@ -41,7 +41,11 @@ base::DictValue ExternalRegistryLoader::LoadPrefsOnBlockingThread() {
   base::DictValue chrome_key_prefs =
       GrowserLoadPrefsFromKey(kGrowserChromeKey);
   for (auto [id, entry] : chrome_key_prefs) {
-    if (prefs.contains(id) || !entry.is_dict()) {
+    if (base::DictValue* ours = prefs.FindDict(id)) {
+      ours->Set(growser::kAlsoInChromeRegistryKey, true);  // growser#519
+      continue;
+    }
+    if (!entry.is_dict()) {
       continue;
     }
     entry.GetDict().Set(growser::kFromChromeRegistryKey, true);

@@ -38,6 +38,15 @@ namespace extensions {
 
 using mojom::ManifestLocation;
 
+// brave-core#126: an extension another program puts where the browser looks
+// for external extensions waits for the user's yes on every OS.
+TEST(GrowserExternalExtensionsTest, UserIsAskedOnEveryOs) {
+  EXPECT_TRUE(FeatureSwitch::prompt_for_external_extensions()->IsEnabled());
+}
+
+// growser#512, #519: Google Chrome's registry key is read on Windows only.
+#if BUILDFLAG(IS_WIN)
+
 namespace {
 
 constexpr char kOurKeyExtension[] = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -61,17 +70,23 @@ base::DictValue ChromeKeyEntry(const char* source_key) {
 
 }  // namespace
 
-// brave-core#126: an extension another program puts where the browser looks
-// for external extensions waits for the user's yes on every OS.
-TEST(GrowserExternalExtensionsTest, UserIsAskedOnEveryOs) {
-  EXPECT_TRUE(FeatureSwitch::prompt_for_external_extensions()->IsEnabled());
-}
-
 class GrowserChromeRegistryKeyTest : public ExtensionServiceTestBase {
  protected:
   void SetUp() override {
     ExtensionServiceTestBase::SetUp();
     InitializeEmptyExtensionService();
+  }
+
+  // What the registry provider does with a load before using it.
+  void KeepForRegistry(base::DictValue& prefs) {
+    growser::KeepInstalledFromChromeKey(
+        prefs, profile(), ManifestLocation::kExternalRegistry,
+        ManifestLocation::kExternalPrefDownload);
+  }
+
+  static base::DictValue UpdateUrlEntry() {
+    return base::DictValue().Set(ExternalProviderImpl::kExternalUpdateUrl,
+                                 "https://update.test/");
   }
 };
 
@@ -113,33 +128,65 @@ TEST_F(GrowserChromeRegistryKeyTest, KeepsOnlyWhatTheChromeKeyInstalled) {
                    ->contains(growser::kFromChromeRegistryKey));
 }
 
-// growser#519: an extension Growser's key installed stays Growser's key's -
-// when that entry goes, a Google Chrome key entry for it does not keep it.
+// growser#519: an extension installed since the registry provider records
+// which key installed what came from Growser's key, even while Google
+// Chrome's key lists it too; when its Growser entry goes, the Google entry
+// does not keep it.
 TEST_F(GrowserChromeRegistryKeyTest, ChromeKeyClaimsNothingOurKeyInstalled) {
+  base::DictValue nothing_yet;
+  KeepForRegistry(nothing_yet);
+
   registrar()->AddExtension(MakeExtension(
       kOurKeyExtension, ManifestLocation::kExternalPrefDownload));
+  base::DictValue in_both;
+  in_both.Set(kOurKeyExtension,
+              UpdateUrlEntry().Set(growser::kAlsoInChromeRegistryKey, true));
+  KeepForRegistry(in_both);
+  ASSERT_TRUE(in_both.FindDict(kOurKeyExtension));
+  EXPECT_FALSE(in_both.FindDict(kOurKeyExtension)
+                   ->contains(growser::kAlsoInChromeRegistryKey));
 
-  // Seen installed while Growser's key lists it.
-  base::DictValue listed_by_ours;
-  listed_by_ours.Set(kOurKeyExtension,
-                     base::DictValue().Set(
-                         ExternalProviderImpl::kExternalUpdateUrl, "u"));
-  growser::KeepInstalledFromChromeKey(listed_by_ours, profile(),
-                                      ManifestLocation::kExternalRegistry,
-                                      ManifestLocation::kExternalPrefDownload);
-  EXPECT_TRUE(listed_by_ours.FindDict(kOurKeyExtension));
-
-  // Later only Google Chrome's key lists it.
-  base::DictValue listed_by_chrome;
-  listed_by_chrome.Set(kOurKeyExtension,
-                       ChromeKeyEntry(ExternalProviderImpl::kExternalUpdateUrl));
-  growser::KeepInstalledFromChromeKey(listed_by_chrome, profile(),
-                                      ManifestLocation::kExternalRegistry,
-                                      ManifestLocation::kExternalPrefDownload);
-  EXPECT_FALSE(listed_by_chrome.FindDict(kOurKeyExtension));
+  base::DictValue chrome_only;
+  chrome_only.Set(kOurKeyExtension,
+                  ChromeKeyEntry(ExternalProviderImpl::kExternalUpdateUrl));
+  KeepForRegistry(chrome_only);
+  EXPECT_FALSE(chrome_only.FindDict(kOurKeyExtension));
 }
 
-#if BUILDFLAG(IS_WIN)
+// growser#519: one installed before that, which Google Chrome's key lists
+// too, may have come from that key; it stays on it.
+TEST_F(GrowserChromeRegistryKeyTest, InstalledBeforeStaysOnTheChromeKey) {
+  registrar()->AddExtension(MakeExtension(
+      kChromeKeyExtension, ManifestLocation::kExternalPrefDownload));
+  base::DictValue in_both;
+  in_both.Set(kChromeKeyExtension,
+              UpdateUrlEntry().Set(growser::kAlsoInChromeRegistryKey, true));
+  KeepForRegistry(in_both);
+
+  base::DictValue chrome_only;
+  chrome_only.Set(kChromeKeyExtension,
+                  ChromeKeyEntry(ExternalProviderImpl::kExternalUpdateUrl));
+  KeepForRegistry(chrome_only);
+  EXPECT_TRUE(chrome_only.FindDict(kChromeKeyExtension));
+}
+
+// Other providers' entries are not the registry provider's to record.
+TEST_F(GrowserChromeRegistryKeyTest, OtherProvidersAreLeftAlone) {
+  registrar()->AddExtension(MakeExtension(
+      kOurKeyExtension, ManifestLocation::kExternalPrefDownload));
+  base::DictValue prefs;
+  prefs.Set(kOurKeyExtension, UpdateUrlEntry());
+
+  growser::KeepInstalledFromChromeKey(prefs, profile(),
+                                      ManifestLocation::kExternalPref,
+                                      ManifestLocation::kExternalPrefDownload);
+
+  bool recorded = false;
+  EXPECT_FALSE(ExtensionPrefs::Get(profile())->ReadPrefAsBoolean(
+      kOurKeyExtension, growser::kInstalledFromChromeKeyPref, &recorded));
+  EXPECT_FALSE(profile()->GetPrefs()->GetBoolean(
+      growser::kChromeKeyProvenanceRecordedPref));
+}
 
 namespace {
 
@@ -185,6 +232,7 @@ TEST(GrowserExternalExtensionsTest, RegistryKeyIsOurs) {
   EXPECT_EQ(*ours->FindString(ExternalProviderImpl::kExternalUpdateUrl),
             "https://ours.test/");
   EXPECT_FALSE(ours->contains(growser::kFromChromeRegistryKey));
+  EXPECT_EQ(ours->FindBool(growser::kAlsoInChromeRegistryKey), true);
 
   const base::DictValue* chrome = prefs.FindDict(kChromeKeyExtension);
   ASSERT_TRUE(chrome);

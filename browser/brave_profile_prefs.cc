@@ -159,6 +159,10 @@
 #include "brave/components/sidebar/browser/pref_names.h"
 #endif
 
+#if BUILDFLAG(IS_WIN)
+#include "brave/browser/extensions/growser_chrome_registry_key.h"
+#endif
+
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "extensions/common/feature_switch.h"
 using extensions::FeatureSwitch;
@@ -555,6 +559,13 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
   brave_private_new_tab::prefs::RegisterProfilePrefs(registry);
   // growser (#90): when each board site was last asked for a large icon.
   brave_new_tab::TileIconFetcher::RegisterProfilePrefs(registry);
+#endif
+
+#if BUILDFLAG(IS_WIN)
+  // growser#519: the registry provider has recorded what Google Chrome's
+  // key installed before.
+  registry->RegisterBooleanPref(growser::kChromeKeyProvenanceRecordedPref,
+                                false);
 #endif
 
   registry->RegisterIntegerPref(

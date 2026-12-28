@@ -9,6 +9,8 @@
 #include <vector>
 
 #include "chrome/browser/extensions/external_provider_impl.h"
+#include "components/prefs/pref_service.h"
+#include "components/user_prefs/user_prefs.h"
 #include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/common/extension.h"
@@ -20,8 +22,15 @@ void KeepInstalledFromChromeKey(
     content::BrowserContext* context,
     extensions::mojom::ManifestLocation crx_location,
     extensions::mojom::ManifestLocation download_location) {
+  // Only the Windows registry provider reads Google Chrome's key.
+  if (crx_location != extensions::mojom::ManifestLocation::kExternalRegistry) {
+    return;
+  }
   const auto* registry = extensions::ExtensionRegistry::Get(context);
   auto* extension_prefs = extensions::ExtensionPrefs::Get(context);
+  PrefService* profile_prefs = user_prefs::UserPrefs::Get(context);
+  const bool migrated =
+      profile_prefs->GetBoolean(kChromeKeyProvenanceRecordedPref);
   std::vector<std::string> dropped;
   for (auto [id, entry] : prefs) {
     base::DictValue* dict = entry.GetIfDict();
@@ -29,6 +38,7 @@ void KeepInstalledFromChromeKey(
       continue;
     }
     const bool tagged = dict->Remove(kFromChromeRegistryKey);
+    const bool also_in_chrome_key = dict->Remove(kAlsoInChromeRegistryKey);
     // The location the entry would install the extension at, as
     // ExternalProviderImpl::HasExtensionWithLocation() reads it.
     const extensions::mojom::ManifestLocation location =
@@ -36,22 +46,22 @@ void KeepInstalledFromChromeKey(
             ? download_location
             : crx_location;
     const extensions::Extension* installed =
-        registry ? registry->GetInstalledExtension(id) : nullptr;
+        registry->GetInstalledExtension(id);
     if (!installed || installed->location() != location) {
       if (tagged) {
         dropped.push_back(id);
       }
       continue;
     }
-    // growser#519: which key installed it, decided the first time it is seen
-    // installed. Google Chrome's key installs nothing new, so an extension it
-    // alone lists then came from it; one Growser's key lists did not, and the
-    // Google key cannot claim it later.
+    // growser#519: which key installed it, recorded the first time it is seen
+    // installed. An extension installed before this was recorded at all may
+    // have come from Google Chrome's key if that key lists it, and it stays
+    // as it did. One installed since came from Growser's key, because Google
+    // Chrome's key installs nothing new, and that key cannot claim it later.
     bool from_chrome_key = false;
-    if (extension_prefs &&
-        !extension_prefs->ReadPrefAsBoolean(id, kInstalledFromChromeKeyPref,
+    if (!extension_prefs->ReadPrefAsBoolean(id, kInstalledFromChromeKeyPref,
                                             &from_chrome_key)) {
-      from_chrome_key = tagged;
+      from_chrome_key = !migrated && (tagged || also_in_chrome_key);
       extension_prefs->UpdateExtensionPref(id, kInstalledFromChromeKeyPref,
                                            base::Value(from_chrome_key));
     }
@@ -62,6 +72,7 @@ void KeepInstalledFromChromeKey(
   for (const std::string& id : dropped) {
     prefs.Remove(id);
   }
+  profile_prefs->SetBoolean(kChromeKeyProvenanceRecordedPref, true);
 }
 
 }  // namespace growser
