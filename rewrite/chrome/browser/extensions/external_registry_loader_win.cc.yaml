@@ -13,3 +13,14 @@ substitutions:
       replace: |-
         // Growser-gh126: our own key, not Google Chrome's.
         const wchar_t kRegistryExtensions[] = L"Software\\\\Growser\\\\Extensions";
+  - description: |
+      Turn the key reader into a function of the key, so the browser can
+      also read Google Chrome's key for extensions installed from it before
+      (growser#512). The parameter has the constant's name on purpose: the
+      upstream body stays as it is.
+    regex:
+      pattern: 'base::DictValue ExternalRegistryLoader::LoadPrefsOnBlockingThread() {'
+      replace: |-
+        // Growser-512: defined in chromium_src from this reader of one key.
+        static base::DictValue GrowserLoadPrefsFromKey(
+            const wchar_t* kRegistryExtensions) {
