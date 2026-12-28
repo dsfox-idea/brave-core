@@ -75,9 +75,12 @@ const char* const kMainProfileSwitches[] = {
     switches::kCustomDevtoolsFrontend,
     switches::kAutoOpenDevToolsForTabs,
     // Another program launched in place of the browser's own processes.
-    switches::kRendererCmdPrefix,
-    switches::kUtilityCmdPrefix,
-    switches::kGpuLauncher,
+    // growser#517: content does not export these three, so a component
+    // build cannot link switches::kRendererCmdPrefix, kUtilityCmdPrefix and
+    // kGpuLauncher.
+    "renderer-cmd-prefix",
+    "utility-cmd-prefix",
+    "gpu-launcher",
     switches::kBrowserSubprocessPath,
     switches::kZygoteCmdPrefix,
     // Page code and the web's own protections.
