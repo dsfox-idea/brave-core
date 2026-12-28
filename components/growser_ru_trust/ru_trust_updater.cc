@@ -104,24 +104,26 @@ const char kRuTrustListStalePref[] = "growser.ru_trust.list_stale";
 
 namespace {
 
+enum class Stored { kInvalid, kNotNewer, kNewer };
+
 // Keeps a payload whose signature verified, if it is newer than ours.
-bool StoreVerified(PrefService* local_state, std::string_view body) {
+Stored StoreVerified(PrefService* local_state, std::string_view body) {
   std::optional<base::Value> parsed =
       base::JSONReader::Read(body, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
   if (!parsed || !parsed->is_dict()) {
     LOG(ERROR) << "ru-trust: payload is not a JSON object; discarded";
-    return false;
+    return Stored::kInvalid;
   }
   const base::DictValue& document = parsed->GetDict();
   std::optional<int> version = document.FindInt("version");
   const base::ListValue* domains = document.FindList("domains");
   if (!version || !domains || domains->empty()) {
     LOG(ERROR) << "ru-trust: payload has no version or no domains; discarded";
-    return false;
+    return Stored::kInvalid;
   }
   if (*version <= local_state->GetInteger(kRuTrustVersionPref)) {
     VLOG(1) << "ru-trust: served list is not newer; keeping ours";
-    return false;
+    return Stored::kNotNewer;
   }
 
   // growser#452: absent means nothing is withdrawn, and a newer payload
@@ -133,8 +135,8 @@ bool StoreVerified(PrefService* local_state, std::string_view body) {
   local_state->SetInteger(kRuTrustVersionPref, *version);
   VLOG(1) << "ru-trust: stored " << domains->size() << " domains, "
           << (withdrawn ? withdrawn->size() : 0) << " withdrawn, version "
-          << *version << "; applies on the next start";
-  return true;
+          << *version;
+  return Stored::kNewer;
 }
 
 }  // namespace
@@ -238,11 +240,16 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
     LOG(ERROR) << "ru-trust: signature does not verify; discarded";
     return;
   }
+  ApplyVerified(*body);
+}
 
-  StoreVerified(local_state_, *body);
-
-  // growser#515: a verified answer, newer or not, means what local state holds
-  // is current. A run that started with a stale list trusts from here on.
+void RuTrustUpdater::ApplyVerified(std::string_view body) {
+  // growser#515: a valid answer, newer or not, means what local state holds
+  // is current. A run that started with a stale list trusts from here on; a
+  // malformed one proves nothing.
+  if (StoreVerified(local_state_, body) == Stored::kInvalid) {
+    return;
+  }
   local_state_->SetBoolean(kRuTrustListStalePref, false);
   if (g_enabled_at_startup && !g_anchors_active) {
     g_anchors_active = true;
@@ -255,7 +262,7 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
 // static
 bool RuTrustUpdater::StoreVerifiedForTesting(PrefService* local_state,
                                              const std::string& payload) {
-  return StoreVerified(local_state, payload);
+  return StoreVerified(local_state, payload) == Stored::kNewer;
 }
 
 }  // namespace growser_ru_trust

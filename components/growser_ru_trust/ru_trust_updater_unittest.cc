@@ -178,4 +178,31 @@ TEST_F(RuTrustStoreTest, TrustsAStaleListOnlyAfterTheFetch) {
   EXPECT_TRUE(RuTrustUpdater::AnchorsActive());
 }
 
+// A signed answer that is not a list proves nothing about the one kept: the
+// stale list stays unused. One that is a list, even not newer, frees it.
+TEST_F(RuTrustStoreTest, AMalformedListLeavesTheStaleOneUnused) {
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  ASSERT_TRUE(RuTrustUpdater::StoreVerifiedForTesting(&local_state_, kPayload));
+
+  bool ready = false;
+  RuTrustUpdater updater(&local_state_, nullptr);
+  updater.SetOnAnchorsReady(
+      base::BindOnce([](bool* ready) { *ready = true; }, &ready));
+
+  for (const char* malformed : {"[]", "{}", R"({"version": 99})",
+                                R"({"version": 99, "domains": []})"}) {
+    updater.ApplyVerifiedForTesting(malformed);
+    EXPECT_FALSE(ready) << malformed;
+    EXPECT_FALSE(RuTrustUpdater::AnchorsActive()) << malformed;
+    EXPECT_TRUE(local_state_.GetBoolean(kRuTrustListStalePref)) << malformed;
+  }
+
+  updater.ApplyVerifiedForTesting(kPayload);
+  EXPECT_TRUE(ready);
+  EXPECT_TRUE(RuTrustUpdater::AnchorsActive());
+}
+
 }  // namespace growser_ru_trust

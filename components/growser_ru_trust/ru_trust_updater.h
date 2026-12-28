@@ -9,6 +9,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 
 #include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
@@ -107,9 +108,16 @@ class RuTrustUpdater {
   static bool StoreVerifiedForTesting(PrefService* local_state,
                                       const std::string& payload);
 
+  // What a fetch does with a payload whose signature verified. Exposed for
+  // tests: payloads other than the one fixture cannot be signed here.
+  void ApplyVerifiedForTesting(const std::string& payload) {
+    ApplyVerified(payload);
+  }
+
  private:
   void Fetch();
   void OnFetched(std::optional<std::string> body);
+  void ApplyVerified(std::string_view body);
 
   raw_ptr<PrefService> local_state_;
   scoped_refptr<network::SharedURLLoaderFactory> loader_factory_;
