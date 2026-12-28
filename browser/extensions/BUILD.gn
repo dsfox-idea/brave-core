@@ -134,6 +134,8 @@ source_set("extensions") {
       "extension_malware_blocklist_enforcer.h",
       "extension_malware_blocklist_enforcer_factory.cc",
       "extension_malware_blocklist_enforcer_factory.h",
+      "growser_chrome_registry_key.cc",
+      "growser_chrome_registry_key.h",
     ]
 
     deps += [

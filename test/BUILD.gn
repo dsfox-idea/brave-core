@@ -765,7 +765,8 @@ test("brave_unit_tests") {
       "//brave/browser/extensions/chrome_content_verifier_delegate_unittest.cc",
       "//brave/browser/extensions/install_verifier_unittest.cc",
 
-      # Growser-gh126: external extensions ask first and come from our key.
+      # Growser-gh126, Growser-512: external extensions ask first and come
+      # from our key; what Google Chrome's key installed stays.
       "//brave/browser/extensions/growser_external_extensions_unittest.cc",
     ]
 
@@ -774,6 +775,8 @@ test("brave_unit_tests") {
       "//brave/browser/extensions/manifest_v2:unit_tests",
       "//brave/components/webharvester",  # Growser-gh6
       "//chrome/browser/extensions",
+      "//chrome/browser/extensions:test_support",  # Growser-512
+      "//components/sync/model",  # Growser-512
       "//extensions/browser",
       "//extensions/common",
     ]
