@@ -48,25 +48,22 @@ void KeepInstalledFromChromeKey(
             : crx_location;
     const extensions::Extension* installed =
         registry->GetInstalledExtension(id);
-    if (!installed || installed->location() != location) {
-      if (tagged) {
-        dropped.push_back(id);
-      }
-      continue;
-    }
     // growser#519: which key installed it, recorded the first time it is seen
-    // installed. An extension installed before this was recorded at all may
-    // have come from Google Chrome's key if that key lists it, and it stays
-    // as it did. One installed since came from Growser's key, because Google
-    // Chrome's key installs nothing new, and that key cannot claim it later.
+    // installed, wherever this entry would put it. An extension installed
+    // before this was recorded at all may have come from Google Chrome's key
+    // if that key lists it, and it stays as it did. One installed since came
+    // from Growser's key, because Google Chrome's key installs nothing new,
+    // and that key cannot claim it later.
     bool from_chrome_key = false;
-    if (!extension_prefs->ReadPrefAsBoolean(id, kInstalledFromChromeKeyPref,
+    if (installed &&
+        !extension_prefs->ReadPrefAsBoolean(id, kInstalledFromChromeKeyPref,
                                             &from_chrome_key)) {
       from_chrome_key = !migrated && (tagged || also_in_chrome_key);
       extension_prefs->UpdateExtensionPref(id, kInstalledFromChromeKeyPref,
                                            base::Value(from_chrome_key));
     }
-    if (tagged && !from_chrome_key) {
+    if (tagged && (!installed || installed->location() != location ||
+                   !from_chrome_key)) {
       dropped.push_back(id);
     }
   }

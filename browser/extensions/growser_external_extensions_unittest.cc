@@ -170,6 +170,25 @@ TEST_F(GrowserChromeRegistryKeyTest, InstalledBeforeStaysOnTheChromeKey) {
   EXPECT_TRUE(chrome_only.FindDict(kChromeKeyExtension));
 }
 
+// The same when Growser's entry for it would install it elsewhere: a crx
+// path in Growser's key, an update URL in Google Chrome's.
+TEST_F(GrowserChromeRegistryKeyTest, InstalledBeforeStaysWhateverOurEntrySays) {
+  registrar()->AddExtension(MakeExtension(
+      kChromeKeyExtension, ManifestLocation::kExternalPrefDownload));
+  base::DictValue in_both;
+  in_both.Set(kChromeKeyExtension,
+              base::DictValue()
+                  .Set(ExternalProviderImpl::kExternalCrx, "x.crx")
+                  .Set(growser::kAlsoInChromeRegistryKey, true));
+  KeepForRegistry(in_both);
+
+  base::DictValue chrome_only;
+  chrome_only.Set(kChromeKeyExtension,
+                  ChromeKeyEntry(ExternalProviderImpl::kExternalUpdateUrl));
+  KeepForRegistry(chrome_only);
+  EXPECT_TRUE(chrome_only.FindDict(kChromeKeyExtension));
+}
+
 // Other providers' entries are not the registry provider's to record.
 TEST_F(GrowserChromeRegistryKeyTest, OtherProvidersAreLeftAlone) {
   registrar()->AddExtension(MakeExtension(
