@@ -14,8 +14,10 @@
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
+#include "base/strings/string_number_conversions.h"
 #include "components/os_crypt/common/keychain_password_mac.h"
 #include "crypto/apple/fake_keychain_v2.h"
+#include "crypto/sha2.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace growser::os_crypt {
@@ -154,6 +156,14 @@ class GrowserKeychainPasswordTest : public testing::Test {
   void TearDown() override { SetSafeStorageKeyMarker(base::FilePath()); }
 
   base::FilePath Marker() const { return dir_.GetPath().AppendASCII("marker"); }
+  std::string Recorded() const {
+    std::string contents;
+    EXPECT_TRUE(base::ReadFileToString(Marker(), &contents));
+    return contents;
+  }
+  static std::string Fingerprint(const std::string& key) {
+    return base::HexEncode(crypto::SHA256HashString(key));
+  }
 
   base::ScopedTempDir dir_;
 };
@@ -188,36 +198,69 @@ TEST_F(GrowserKeychainPasswordTest, MockKeychainStaysOnTheUpstreamPath) {
   EXPECT_TRUE(keychain.items().empty());
 }
 
+// growser#510: the marker records which key the data is encrypted with.
 TEST_F(GrowserKeychainPasswordTest, FoundKeyLeavesTheMarker) {
   SetSafeStorageKeyMarker(Marker());
   crypto::apple::FakeKeychainV2 keychain(kGroup);
   keychain.set_find_generic_result(errSecItemNotFound);
-  EXPECT_FALSE(KeychainPassword(keychain).GetPassword().empty());
-  EXPECT_TRUE(base::PathExists(Marker()));
+  std::string key = KeychainPassword(keychain).GetPassword();
+  ASSERT_FALSE(key.empty());
+  EXPECT_EQ(Fingerprint(key), Recorded());
 }
 
 // growser#510: a provisioned build that finds no key anywhere has lost it for
 // good (a new Mac, another team); the data cannot be read either way, so it
 // makes a new key rather than leave the browser without one.
 TEST_F(GrowserKeychainPasswordTest, MarkerDoesNotStopAProvisionedBuild) {
-  ASSERT_TRUE(base::WriteFile(Marker(), ""));
+  ASSERT_TRUE(base::WriteFile(Marker(), Fingerprint("lost key")));
   SetSafeStorageKeyMarker(Marker());
   crypto::apple::FakeKeychainV2 keychain(kGroup);
   keychain.set_find_generic_result(errSecItemNotFound);
-  EXPECT_FALSE(KeychainPassword(keychain).GetPassword().empty());
+  std::string key = KeychainPassword(keychain).GetPassword();
+  ASSERT_FALSE(key.empty());
   EXPECT_EQ(1u, keychain.items().size());
+  EXPECT_EQ(Fingerprint(key), Recorded());
 }
 
 // growser#510: a build without the group (ad-hoc, unprovisioned) cannot see
 // the protected key; with the marker it makes no legacy key over the
-// profile's data.
+// profile's data...
 TEST_F(GrowserKeychainPasswordTest, MarkerForbidsANewLegacyKey) {
-  ASSERT_TRUE(base::WriteFile(Marker(), ""));
+  ASSERT_TRUE(base::WriteFile(Marker(), Fingerprint("protected key")));
   SetSafeStorageKeyMarker(Marker());
   crypto::apple::FakeKeychainV2 keychain("test-access-group");
   keychain.set_find_generic_result(errSecItemNotFound);
   EXPECT_EQ(std::string(), KeychainPassword(keychain).GetPassword());
   EXPECT_FALSE(keychain.called_add_generic());
+}
+
+// ...and takes no legacy key that another run on the account left: the data
+// is encrypted with the recorded one, and macOS deletes passwords that no
+// longer decrypt.
+TEST_F(GrowserKeychainPasswordTest, MarkerRefusesAnotherLegacyKey) {
+  ASSERT_TRUE(base::WriteFile(Marker(), Fingerprint("protected key")));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ(std::string(), KeychainPassword(keychain).GetPassword());
+}
+
+TEST_F(GrowserKeychainPasswordTest, RecordedLegacyKeyIsUsed) {
+  ASSERT_TRUE(base::WriteFile(Marker(), Fingerprint("mock_password")));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+}
+
+// The first key of a build without the group is recorded too, so a later
+// replacement cannot pass for it.
+TEST_F(GrowserKeychainPasswordTest, FirstLegacyKeyLeavesTheMarker) {
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  keychain.set_find_generic_result(errSecItemNotFound);
+  std::string key = KeychainPassword(keychain).GetPassword();
+  ASSERT_FALSE(key.empty());
+  EXPECT_TRUE(keychain.called_add_generic());
+  EXPECT_EQ(Fingerprint(key), Recorded());
 }
 
 }  // namespace

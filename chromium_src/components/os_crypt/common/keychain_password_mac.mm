@@ -17,17 +17,20 @@
 #include "base/apple/scoped_cftyperef.h"
 #include "base/base64.h"
 #include "base/command_line.h"
+#include "base/containers/span.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/logging.h"
 #include "base/memory/raw_ref.h"
 #include "base/no_destructor.h"
 #include "base/rand_util.h"
+#include "base/strings/string_number_conversions.h"
 #include "base/strings/sys_string_conversions.h"
 #include "base/types/expected.h"
 #include "build/build_config.h"
 #include "components/os_crypt/common/growser_safe_storage.h"
 #include "crypto/apple/keychain_v2.h"
+#include "crypto/sha2.h"
 
 namespace {
 
@@ -109,17 +112,20 @@ class KeychainItem : public SafeStorageKeychain {
   }
 
   OSStatus Add(const std::string& value) override {
+    if (access_group_.empty()) {
+      // As upstream's AddRandomPasswordToKeychain makes it.
+      return keychain_->AddGenericPassword(service_, account_,
+                                           base::as_byte_span(value));
+    }
     base::apple::ScopedCFTypeRef<CFMutableDictionaryRef> item = Query();
     base::apple::ScopedCFTypeRef<CFDataRef> data(CFDataCreate(
         kCFAllocatorDefault, reinterpret_cast<const UInt8*>(value.data()),
         value.size()));
     CFDictionaryAddValue(item.get(), kSecValueData, data.get());
-    if (!access_group_.empty()) {
-      // Readable after the first unlock, as the login keychain item was: a
-      // browser started while the screen is locked still finds its key.
-      CFDictionaryAddValue(item.get(), kSecAttrAccessible,
-                           kSecAttrAccessibleAfterFirstUnlock);
-    }
+    // Readable after the first unlock, as the login keychain item was: a
+    // browser started while the screen is locked still finds its key.
+    CFDictionaryAddValue(item.get(), kSecAttrAccessible,
+                         kSecAttrAccessibleAfterFirstUnlock);
     return keychain_->ItemAdd(item.get(), nullptr);
   }
 
@@ -148,6 +154,49 @@ class KeychainItem : public SafeStorageKeychain {
 base::FilePath& KeyMarker() {
   static base::NoDestructor<base::FilePath> marker;
   return *marker;
+}
+
+// The recipe of upstream's AddRandomPasswordToKeychain: 128 random bits.
+std::string NewKey() {
+  return base::Base64Encode(base::RandBytesAsVector(128 / 8));
+}
+
+// What the marker records: which key this directory's data is encrypted
+// with, without the key.
+std::string Fingerprint(const std::string& key) {
+  return base::HexEncode(crypto::SHA256HashString(key));
+}
+
+// growser#510: the legacy item of a build without the access group. With a
+// recorded key, only that key is accepted and none is made: a different one
+// belongs to another run on this account, and would leave the data
+// undecryptable - and macOS deletes passwords that no longer decrypt.
+std::string LegacyKey(SafeStorageKeychain& legacy,
+                      const std::optional<std::string>& recorded) {
+  base::expected<std::string, OSStatus> found = legacy.Find();
+  if (found.has_value()) {
+    if (recorded && *recorded != Fingerprint(*found)) {
+      LOG(ERROR) << "growser#510: the legacy key is not this profile's";
+      return std::string();
+    }
+    return *found;
+  }
+  if (found.error() != errSecItemNotFound) {
+    LOG(ERROR) << "growser#510: legacy keychain read failed: " << found.error();
+    return std::string();
+  }
+  if (recorded) {
+    LOG(ERROR) << "growser#510: the key of this profile is missing; no new "
+                  "key replaces it";
+    return std::string();
+  }
+  std::string key = NewKey();
+  OSStatus status = legacy.Add(key);
+  if (status != errSecSuccess) {
+    LOG(ERROR) << "growser#510: legacy keychain add failed: " << status;
+    return std::string();
+  }
+  return key;
 }
 
 }  // namespace
@@ -206,8 +255,7 @@ std::optional<std::string> SafeStorage::Migrate(
 }
 
 std::optional<std::string> SafeStorage::Create() {
-  // The recipe of upstream's AddRandomPasswordToKeychain: 128 random bits.
-  std::string key = base::Base64Encode(base::RandBytesAsVector(128 / 8));
+  std::string key = NewKey();
   if (!StoreVerified(key)) {
     return std::nullopt;
   }
@@ -266,34 +314,33 @@ std::optional<std::string> GetSafeStoragePassword(
   if (service != kGrowserService || account != kGrowserAccount) {
     return std::nullopt;
   }
-  const base::FilePath& marker = KeyMarker();
-  const bool may_create = marker.empty() || !base::PathExists(marker);
   const std::string group = SafeStorageAccessGroup(keychain);
+  const base::FilePath& marker = KeyMarker();
+  if (group.empty() && marker.empty()) {
+    // No access group and no user data directory to answer for (a test
+    // keychain, another process, iOS): upstream's legacy path.
+    return std::nullopt;
+  }
+  std::optional<std::string> recorded;
+  if (std::string contents;
+      !marker.empty() && base::ReadFileToString(marker, &contents)) {
+    recorded = std::move(contents);
+  }
   KeychainItem legacy(keychain, service, account, std::string());
   std::optional<std::string> key;
-  if (group.empty()) {
-    // A build without the group (developer, ad-hoc, a test keychain) keeps
-    // upstream's legacy path, except for minting a key over data that has one.
-    base::expected<std::string, OSStatus> found = legacy.Find();
-    if (found.has_value()) {
-      key = *found;
-    } else if (found.error() == errSecItemNotFound && !may_create) {
-      LOG(ERROR) << "growser#510: the key of this profile is missing; no new "
-                    "key replaces it";
-      return std::string();
-    } else {
-      return std::nullopt;
-    }
-  } else {
+  if (!group.empty()) {
     KeychainItem protected_keychain(keychain, service, account, group);
     key = SafeStorage(legacy, protected_keychain).GetPassword();
   }
-  if (key && !key->empty() && !marker.empty() && may_create &&
-      !base::WriteFile(marker, "")) {
+  if (!key) {
+    key = LegacyKey(legacy, recorded);
+  }
+  if (!key->empty() && !marker.empty() &&
+      recorded != Fingerprint(*key) &&
+      !base::WriteFile(marker, Fingerprint(*key))) {
     LOG(WARNING) << "growser#510: key marker not written";
   }
-  // On the legacy path upstream reads the same item again.
-  return group.empty() ? std::nullopt : key;
+  return key;
 }
 
 }  // namespace growser::os_crypt

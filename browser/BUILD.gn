@@ -166,6 +166,7 @@ source_set("unit_tests") {
 
     deps += [
       "//components/os_crypt/common:keychain_password_mac",
+      "//crypto",  # Growser-510
       "//crypto:mock_apple_keychain",  # Growser-506
     ]
   }
