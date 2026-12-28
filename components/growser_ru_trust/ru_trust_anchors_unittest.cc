@@ -292,6 +292,7 @@ TEST(GrowserRuTrustSwitchTest, TrustsTheRootOnlyWhenOn) {
   RuTrustUpdater::SnapshotAtStartup(&local_state);
   EXPECT_TRUE(GetTrustAnchorsPrefDefault(&local_state).empty());
   local_state.SetBoolean(kRuTrustEnabledPref, true);
+  local_state.SetBoolean(kRuTrustListStalePref, false);  // as after a fetch
   RuTrustUpdater::SnapshotAtStartup(&local_state);
   EXPECT_EQ(GetTrustAnchorsPrefDefault(),
             GetTrustAnchorsPrefDefault(&local_state));

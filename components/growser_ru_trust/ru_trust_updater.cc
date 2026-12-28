@@ -100,6 +100,7 @@ const char kRuTrustDomainsPref[] = "growser.ru_trust.domains";
 const char kRuTrustVersionPref[] = "growser.ru_trust.version";
 const char kRuTrustWithdrawnPref[] = "growser.ru_trust.withdrawn";
 const char kRuTrustEnabledPref[] = "growser.protection.ru_trust";
+const char kRuTrustListStalePref[] = "growser.ru_trust.list_stale";
 
 namespace {
 
@@ -152,6 +153,7 @@ void RuTrustUpdater::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterListPref(kRuTrustWithdrawnPref);  // growser#452
   registry->RegisterBooleanPref(kRuTrustEnabledPref,
                                 BUILDFLAG(IS_ANDROID));  // growser#500
+  registry->RegisterBooleanPref(kRuTrustListStalePref, false);  // growser#515
 }
 
 // static
@@ -162,16 +164,31 @@ bool RuTrustUpdater::VerifyForTesting(const std::string& payload,
 
 namespace {
 bool g_enabled_at_startup = false;
+bool g_anchors_active = false;
 }  // namespace
 
 // static
-void RuTrustUpdater::SnapshotAtStartup(const PrefService* local_state) {
+void RuTrustUpdater::SnapshotAtStartup(PrefService* local_state) {
   g_enabled_at_startup = local_state->GetBoolean(kRuTrustEnabledPref);
+  if (!g_enabled_at_startup) {
+    local_state->SetBoolean(kRuTrustListStalePref, true);
+  }
+  g_anchors_active =
+      g_enabled_at_startup && !local_state->GetBoolean(kRuTrustListStalePref);
 }
 
 // static
 bool RuTrustUpdater::EnabledAtStartup() {
   return g_enabled_at_startup;
+}
+
+// static
+bool RuTrustUpdater::AnchorsActive() {
+  return g_anchors_active;
+}
+
+void RuTrustUpdater::SetOnAnchorsReady(base::OnceClosure callback) {
+  on_anchors_ready_ = std::move(callback);
 }
 
 void RuTrustUpdater::Start() {
@@ -223,6 +240,16 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
   }
 
   StoreVerified(local_state_, *body);
+
+  // growser#515: a verified answer, newer or not, means what local state holds
+  // is current. A run that started with a stale list trusts from here on.
+  local_state_->SetBoolean(kRuTrustListStalePref, false);
+  if (g_enabled_at_startup && !g_anchors_active) {
+    g_anchors_active = true;
+    if (on_anchors_ready_) {
+      std::move(on_anchors_ready_).Run();
+    }
+  }
 }
 
 // static

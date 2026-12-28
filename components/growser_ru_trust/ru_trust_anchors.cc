@@ -100,8 +100,9 @@ base::ListValue GetTrustAnchorsPrefDefault(
 }
 
 base::ListValue GetTrustAnchorsPrefDefault(const PrefService* local_state) {
-  // growser#508: the switch as this run found it, not as it is now.
-  if (!local_state || !RuTrustUpdater::EnabledAtStartup()) {
+  // growser#508: the switch as this run found it, not as it is now;
+  // growser#515: and not before a stale list has been refreshed.
+  if (!local_state || !RuTrustUpdater::AnchorsActive()) {
     return base::ListValue();
   }
   return GetTrustAnchorsPrefDefault(

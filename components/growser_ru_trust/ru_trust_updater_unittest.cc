@@ -14,10 +14,18 @@
 #include <string>
 #include <vector>
 
+#include "base/functional/bind.h"
 #include "base/test/task_environment.h"
 #include "base/values.h"
+#include "brave/components/growser_ru_trust/ru_trust_anchors.h"
 #include "components/prefs/testing_pref_service.h"
+#include "net/http/http_response_headers.h"
+#include "net/http/http_status_code.h"
+#include "services/network/public/cpp/url_loader_completion_status.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"
+#include "services/network/public/mojom/url_response_head.mojom.h"
+#include "services/network/test/test_utils.h"
+#include "url/gurl.h"
 #include "services/network/test/test_url_loader_factory.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -124,6 +132,50 @@ TEST_F(RuTrustStoreTest, FetchesOnlyWhenSwitchedOn) {
   RuTrustUpdater on(&local_state_, shared);
   on.Start();
   EXPECT_EQ(1, factory.NumPending());
+}
+
+// growser#515: the first run after the switch was off trusts the root only
+// once the list it builds the anchors from has been fetched, and then without
+// a restart.
+TEST_F(RuTrustStoreTest, TrustsAStaleListOnlyAfterTheFetch) {
+  base::test::TaskEnvironment task_environment;
+  network::TestURLLoaderFactory factory;
+
+  local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  EXPECT_TRUE(local_state_.GetBoolean(kRuTrustListStalePref));
+
+  local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  EXPECT_TRUE(RuTrustUpdater::EnabledAtStartup());
+  EXPECT_FALSE(RuTrustUpdater::AnchorsActive());
+  EXPECT_TRUE(GetTrustAnchorsPrefDefault(&local_state_).empty());
+
+  bool ready = false;
+  RuTrustUpdater updater(
+      &local_state_,
+      base::MakeRefCounted<network::WeakWrapperSharedURLLoaderFactory>(
+          &factory));
+  updater.SetOnAnchorsReady(
+      base::BindOnce([](bool* ready) { *ready = true; }, &ready));
+  updater.Start();
+  ASSERT_EQ(1, factory.NumPending());
+
+  auto head = network::CreateURLResponseHead(net::HTTP_OK);
+  head->headers->SetHeader("x-ru-trust-signature", kSignature);
+  factory.AddResponse(GURL("https://backend.growser.org/ru-trust"),
+                      std::move(head), kPayload,
+                      network::URLLoaderCompletionStatus(net::OK));
+  task_environment.RunUntilIdle();
+
+  EXPECT_TRUE(ready);
+  EXPECT_TRUE(RuTrustUpdater::AnchorsActive());
+  EXPECT_FALSE(local_state_.GetBoolean(kRuTrustListStalePref));
+  EXPECT_FALSE(GetTrustAnchorsPrefDefault(&local_state_).empty());
+
+  // The next run starts trusting.
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
+  EXPECT_TRUE(RuTrustUpdater::AnchorsActive());
 }
 
 }  // namespace growser_ru_trust
