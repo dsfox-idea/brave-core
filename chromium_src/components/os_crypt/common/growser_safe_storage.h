@@ -53,6 +53,10 @@ class SafeStorage {
   // and be unreadable for now). nullopt hands over to the legacy path.
   std::optional<std::string> GetPassword();
 
+  // growser#510: a legacy copy of the key is still there after GetPassword();
+  // a later start deletes it.
+  bool legacy_left() const { return legacy_left_; }
+
  private:
   std::optional<std::string> Migrate(const std::string& legacy_value);
   std::optional<std::string> Create();
@@ -60,6 +64,7 @@ class SafeStorage {
 
   const raw_ref<SafeStorageKeychain> legacy_;
   const raw_ref<SafeStorageKeychain> protected_;
+  bool legacy_left_ = false;
 };
 
 // The keychain-access-groups entry of the executable `keychain` answers for

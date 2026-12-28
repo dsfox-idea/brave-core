@@ -219,7 +219,7 @@ std::optional<std::string> SafeStorage::GetPassword() {
     // (growser#510).
     base::expected<std::string, OSStatus> legacy = legacy_->Find();
     if (legacy.has_value() && *legacy == *key) {
-      legacy_->Delete();
+      legacy_left_ = legacy_->Delete() != errSecSuccess;
     } else if (legacy.has_value()) {
       LOG(WARNING) << "growser#510: a different legacy key is kept";
     }
@@ -253,6 +253,7 @@ std::optional<std::string> SafeStorage::Migrate(
   OSStatus status = legacy_->Delete();
   if (status != errSecSuccess) {
     LOG(WARNING) << "growser#461: legacy item not deleted: " << status;
+    legacy_left_ = true;
   }
   return legacy_value;
 }
@@ -330,16 +331,25 @@ std::optional<std::string> GetSafeStoragePassword(
     return std::nullopt;
   }
   std::optional<std::string> recorded;
-  if (std::string contents;
-      !marker.empty() && base::ReadFileToString(marker, &contents) &&
-      contents.size() == 2 * crypto::kSHA256Length &&
-      std::ranges::all_of(contents, base::IsHexDigit<char>)) {
+  if (!marker.empty() && base::PathExists(marker)) {
+    std::string contents;
+    if (!base::ReadFileToString(marker, &contents)) {
+      // A record that cannot be read is not a missing one.
+      LOG(ERROR) << "growser#510: key marker unreadable";
+      return std::string();
+    }
     // A marker that is not a fingerprint (cut short by a crash) records
     // nothing; trusting it would refuse every key for good.
-    recorded = std::move(contents);
+    if (contents.size() == 2 * crypto::kSHA256Length &&
+        std::ranges::all_of(contents, base::IsHexDigit<char>)) {
+      recorded = std::move(contents);
+    }
   }
   KeychainItem legacy(keychain, service, account, std::string());
   std::optional<std::string> key;
+  // Not recorded while a legacy copy waits for its delete: the next start
+  // must take the full path again to retry it.
+  bool legacy_left = false;
   if (!group.empty()) {
     KeychainItem protected_keychain(keychain, service, account, group);
     if (recorded) {
@@ -350,12 +360,14 @@ std::optional<std::string> GetSafeStoragePassword(
         return *found;
       }
     }
-    key = SafeStorage(legacy, protected_keychain).GetPassword();
+    SafeStorage safe_storage(legacy, protected_keychain);
+    key = safe_storage.GetPassword();
+    legacy_left = safe_storage.legacy_left();
   }
   if (!key) {
     key = LegacyKey(legacy, recorded);
   }
-  if (!key->empty() && !marker.empty() &&
+  if (!key->empty() && !marker.empty() && !legacy_left &&
       recorded != Fingerprint(*key) &&
       !base::ImportantFileWriter::WriteFileAtomically(marker,
                                                       Fingerprint(*key))) {

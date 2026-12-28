@@ -314,5 +314,25 @@ TEST_F(GrowserKeychainPasswordTest, RecordedKeyLeavesTheLegacyItemAlone) {
   EXPECT_EQ(0, keychain.legacy_reads);
 }
 
+// A legacy copy whose delete failed is retried on the next start, so the key
+// is not recorded until it is gone. (The fake refuses legacy deletes.)
+TEST_F(GrowserKeychainPasswordTest, FailedLegacyDeleteIsRetried) {
+  SetSafeStorageKeyMarker(Marker());
+  CountingKeychain keychain(kGroup);
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+  EXPECT_FALSE(base::PathExists(Marker()));
+  keychain.legacy_reads = 0;
+  EXPECT_EQ("mock_password", KeychainPassword(keychain).GetPassword());
+  EXPECT_EQ(1, keychain.legacy_reads);
+}
+
+// A record that cannot be read is not a missing one.
+TEST_F(GrowserKeychainPasswordTest, UnreadableMarkerGivesNoKey) {
+  ASSERT_TRUE(base::CreateDirectory(Marker()));
+  SetSafeStorageKeyMarker(Marker());
+  crypto::apple::FakeKeychainV2 keychain("test-access-group");
+  EXPECT_EQ(std::string(), KeychainPassword(keychain).GetPassword());
+}
+
 }  // namespace
 }  // namespace growser::os_crypt
