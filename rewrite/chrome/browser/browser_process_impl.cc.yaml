@@ -58,7 +58,7 @@ substitutions:
     regex:
       pattern: 'if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {'
       replace: |-
-        GrowserSetSafeStorageKeyMarker();
+        GrowserSetSafeStorageKeyMarker();  // Growser-510
           if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {
 
   - description: Build the Android extensions code with the core.

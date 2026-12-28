@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/browser_process_impl.cc b/chrome/browser/browser_process_impl.cc
-index f0c512664f53a8aeda397756dad0d7d5101f654d..cb0f67a99ee96873ac6df322755822afcb18f596 100644
+index f0c512664f53a8aeda397756dad0d7d5101f654d..0b9be68e42878c31e098fe8594604c28d7de3333 100644
 --- a/chrome/browser/browser_process_impl.cc
 +++ b/chrome/browser/browser_process_impl.cc
 @@ -450,7 +450,7 @@ void BrowserProcessImpl::Init() {
@@ -25,7 +25,7 @@ index f0c512664f53a8aeda397756dad0d7d5101f654d..cb0f67a99ee96873ac6df322755822af
  #endif  // BUILDFLAG(IS_POSIX) && !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_LINUX)
  
  #if BUILDFLAG(IS_MAC)
-+  GrowserSetSafeStorageKeyMarker();
++  GrowserSetSafeStorageKeyMarker();  // Growser-510
    if (base::FeatureList::IsEnabled(features::kUseKeychainKeyProvider)) {
      if (!base::FeatureList::IsEnabled(
              features::kKeychainKeyProviderUserDataDirProtection) ||
