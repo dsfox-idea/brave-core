@@ -133,8 +133,8 @@ IN_PROC_BROWSER_TEST_F(GrowserCertHintBrowserTest,
                                content::Referrer(), ui::PAGE_TRANSITION_TYPED,
                                std::string());
   asked.Run();
-  // The user moves on before the system's roots answer.
-  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), GURL("about:blank")));
+  // The user stops the page before the system's roots answer.
+  tab->Stop();
   answer.Signal();
   content::RunAllTasksUntilIdle();
   EXPECT_FALSE(SSLErrorHandler::FromWebContents(tab));
