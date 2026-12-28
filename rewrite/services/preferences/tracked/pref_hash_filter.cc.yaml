@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |-
+      Growser-511: the deferred pass judges the contents as they were read.
+
+      The synchronous pass has no encryptor, and it seeds a legacy MAC for a
+      value with no authenticator: a pref that became tracked in this update
+      (the File System Access grants, the webharvester consent). The deferred
+      pass worked on a clone taken after that, saw a legacy MAC without an
+      encrypted hash, and - with kDisallowLegacyPrefMacFallback, which
+      brave-core#125 turns on - reset the value the user had set in the
+      previous version. Cloned before, it sees no authenticator and trusts the
+      value on a valid super encrypted hash, as upstream does. A legacy MAC
+      on disk is still no authority.
+    regex:
+      pattern: 'bool did_reset = false;'
+      replace: |-
+        bool did_reset = false;
+          // Growser-511: the contents as read, before this pass seeds MACs.
+          base::DictValue contents_at_load = pref_store_contents.Clone();
+
+  - description: Hand the deferred pass the contents as they were read.
+    regex:
+      pattern: 'pref_store_contents.Clone(), std::move(reset_paths)));'
+      replace: |-
+        // Growser-511
+                               std::move(contents_at_load), std::move(reset_paths)));

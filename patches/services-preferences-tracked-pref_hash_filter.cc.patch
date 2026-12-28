@@ -1,0 +1,23 @@
+diff --git a/services/preferences/tracked/pref_hash_filter.cc b/services/preferences/tracked/pref_hash_filter.cc
+index 60c392be3448a64a86e367f05a3895ba1dc5b4c0..bb1f5ab64dde5fd0359c333b8273fa76d90d183f 100644
+--- a/services/preferences/tracked/pref_hash_filter.cc
++++ b/services/preferences/tracked/pref_hash_filter.cc
+@@ -340,6 +340,8 @@ void PrefHashFilter::FinalizeFilterOnLoad(
+   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+   std::set<std::string> reset_paths;
+   bool did_reset = false;
++  // Growser-511: the contents as read, before this pass seeds MACs.
++  base::DictValue contents_at_load = pref_store_contents.Clone();
+ 
+   // Perform the initial synchronous validation pass (without the encryptor).
+   // This validates the super MAC and all individual preference MACs.
+@@ -398,7 +400,8 @@ void PrefHashFilter::FinalizeFilterOnLoad(
+         FROM_HERE,
+         base::BindOnce(&PrefHashFilter::DeferredEncryptorRevalidation,
+                        weak_ptr_factory_.GetWeakPtr(),
+-                       pref_store_contents.Clone(), std::move(reset_paths)));
++                       // Growser-511
++                       std::move(contents_at_load), std::move(reset_paths)));
+   } else {
+     // No deferred task will be posted, so validation is complete.
+     // Log metrics now.
