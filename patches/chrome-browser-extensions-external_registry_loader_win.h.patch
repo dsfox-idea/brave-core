@@ -1,0 +1,17 @@
+diff --git a/chrome/browser/extensions/external_registry_loader_win.h b/chrome/browser/extensions/external_registry_loader_win.h
+index 162198a4930f039859ab1f04c79ff4b13eb10e71..13c6eb4a31514ff6de95e1371bb2ea79412cd1d0 100644
+--- a/chrome/browser/extensions/external_registry_loader_win.h
++++ b/chrome/browser/extensions/external_registry_loader_win.h
+@@ -43,6 +43,12 @@ class ExternalRegistryLoader : public ExternalLoader {
+   base::win::RegKey hklm_key_;
+   base::win::RegKey hkcu_key_;
+ 
++  // Growser-518: Google Chrome's keys, opened (never created) and
++  // watched like the two above.
++  void GrowserWatchChromeKeys();
++  base::win::RegKey growser_chrome_hklm_key_;
++  base::win::RegKey growser_chrome_hkcu_key_;
++
+   // Task runner where registry keys are read.
+   scoped_refptr<base::SequencedTaskRunner> task_runner_;
+ };

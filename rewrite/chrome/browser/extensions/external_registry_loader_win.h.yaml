@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Watch Google Chrome's registry key as well as Growser's, so a program
+      that removes its entry there takes the extension away while the
+      browser runs, not at the next start (growser#518).
+    regex:
+      pattern: |2-
+          base::win::RegKey hkcu_key_;
+      replace: |2-
+          base::win::RegKey hkcu_key_;
+
+          // Growser-518: Google Chrome's keys, opened (never created) and
+          // watched like the two above.
+          void GrowserWatchChromeKeys();
+          base::win::RegKey growser_chrome_hklm_key_;
+          base::win::RegKey growser_chrome_hkcu_key_;

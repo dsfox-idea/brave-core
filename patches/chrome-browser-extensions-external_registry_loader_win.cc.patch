@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/extensions/external_registry_loader_win.cc b/chrome/browser/extensions/external_registry_loader_win.cc
-index 7ea42cc7c8da0a3a91c0ed93e8e5c6189812a16d..47f5e6e2b093abef2046d079fda38e3604619a92 100644
+index 7ea42cc7c8da0a3a91c0ed93e8e5c6189812a16d..035be8a225f870d460de6e9b86a5480cdbbaab86 100644
 --- a/chrome/browser/extensions/external_registry_loader_win.cc
 +++ b/chrome/browser/extensions/external_registry_loader_win.cc
 @@ -35,7 +35,8 @@ using content::BrowserThread;
@@ -23,3 +23,11 @@ index 7ea42cc7c8da0a3a91c0ed93e8e5c6189812a16d..47f5e6e2b093abef2046d079fda38e36
    base::DictValue prefs;
  
    // A map of IDs, to weed out duplicates between HKCU and HKLM.
+@@ -247,6 +250,7 @@ void ExternalRegistryLoader::CompleteLoadAndStartWatchingRegistry(
+     PLOG(WARNING) << "Error observing HKCU";
+   }
+ 
++  GrowserWatchChromeKeys();  // Growser-518
+   attempted_watching_registry_ = true;
+ }
+ 

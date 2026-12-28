@@ -25,6 +25,7 @@
 
 #include "base/memory/ref_counted.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/test/run_until.h"
 #include "base/test/test_reg_util_win.h"
 #include "base/win/registry.h"
 #include "chrome/browser/extensions/external_provider_manager.h"
@@ -258,6 +259,23 @@ TEST_F(GrowserChromeRegistryKeyOrphanTest, LeavesWithItsEntry) {
   RunExternalProviders();
 
   EXPECT_FALSE(registry()->GetInstalledExtension(kChromeKeyExtension));
+}
+
+// growser#518: and while the browser runs, not only at the next start -
+// Google Chrome's key is watched like Growser's.
+TEST_F(GrowserChromeRegistryKeyOrphanTest, LeavesWhileTheBrowserRuns) {
+  Install(kChromeKeyExtension);
+  AddUpdateUrlEntry(kChromeKey, kChromeKeyExtension, L"https://chrome.test/");
+  RunExternalProviders();
+  ASSERT_TRUE(registry()->GetInstalledExtension(kChromeKeyExtension));
+
+  base::win::RegKey key(HKEY_CURRENT_USER, kChromeKey, KEY_ALL_ACCESS);
+  ASSERT_EQ(ERROR_SUCCESS,
+            key.DeleteKey(base::ASCIIToWide(kChromeKeyExtension).c_str()));
+
+  EXPECT_TRUE(base::test::RunUntil([&] {
+    return !registry()->GetInstalledExtension(kChromeKeyExtension);
+  }));
 }
 
 #endif  // BUILDFLAG(IS_WIN)
