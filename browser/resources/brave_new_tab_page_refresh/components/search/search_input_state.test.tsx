@@ -209,7 +209,8 @@ describe('New Tab search input', () => {
   })
 
   it('says when the browser refused the address, until the text changes', async () => {
-    const { result, openSearch } = await renderSearchInput()
+    const { result, openSearch, getUrlFromSearchInput } =
+      await renderSearchInput()
     openSearch.mockResolvedValue(false)
     act(() => result.current.setQuery('chrome://settings'))
     expect(result.current.addressRefused).toBe(false)
@@ -242,6 +243,28 @@ describe('New Tab search input', () => {
     act(() => result.current.setQuery('chrome://settings/x'))
     await act(async () => answer(false))
     expect(result.current.addressRefused).toBe(false)
+
+    // Nor one for a text edited while its address was still being checked.
+    const urlChecks: Array<(url: string | null) => void> = []
+    getUrlFromSearchInput.mockImplementation(
+      () => new Promise((resolve) => urlChecks.push(resolve)),
+    )
+    openSearch.mockResolvedValue(false)
+    act(() => result.current.setQuery('printer.lan'))
+    await act(async () => {
+      result.current.handleActionKeyDown(
+        new KeyboardEvent('keydown', { key: 'Enter' }),
+      )
+    })
+    act(() => result.current.setQuery('printer.lan/x'))
+    await act(async () => urlChecks.forEach((resolve) => resolve(null)))
+    expect(urlChecks.length).toBeGreaterThan(0)
+    expect(openSearch).toHaveBeenLastCalledWith(
+      'printer.lan',
+      expect.objectContaining({ button: 0 }),
+    )
+    expect(result.current.addressRefused).toBe(false)
+    getUrlFromSearchInput.mockImplementation(async () => null)
 
     openSearch.mockResolvedValue(true)
     act(() => result.current.setQuery('coffee shops'))

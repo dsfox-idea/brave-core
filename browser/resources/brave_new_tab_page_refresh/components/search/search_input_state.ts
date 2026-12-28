@@ -123,9 +123,10 @@ export function useSearchInputState(inputKey: string) {
     if (!query.trim() || resolvingSubmission.current) {
       return
     }
+    const edit = edits.current
 
     if (!urlFromInput(query)) {
-      void search(event)
+      void search(event, edit)
       return
     }
 
@@ -138,15 +139,15 @@ export function useSearchInputState(inputKey: string) {
       if (url) {
         actions.openUrlFromSearch(url, event)
       } else {
-        await search(event)
+        await search(event, edit)
       }
     } finally {
       resolvingSubmission.current = false
     }
   }
 
-  async function search(event: ClickEvent) {
-    const edit = edits.current
+  // Growser-497: `edit` is the edit count when the text was submitted.
+  async function search(event: ClickEvent, edit: number) {
     if (!(await actions.openSearch(query, event)) && edit === edits.current) {
       setAddressRefused(true)
     }
