@@ -289,12 +289,32 @@ TEST(GrowserRuTrustSwitchTest, TrustsTheRootOnlyWhenOn) {
   EXPECT_FALSE(local_state.GetBoolean(kRuTrustEnabledPref));
 #endif
   local_state.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state);
   EXPECT_TRUE(GetTrustAnchorsPrefDefault(&local_state).empty());
   local_state.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state);
   EXPECT_EQ(GetTrustAnchorsPrefDefault(),
             GetTrustAnchorsPrefDefault(&local_state));
   const PrefService* no_local_state = nullptr;
   EXPECT_TRUE(GetTrustAnchorsPrefDefault(no_local_state).empty());
+}
+
+// growser#508: a switch flipped during the run changes nothing until the next
+// one - a profile opened after the flip trusts what the open ones trust.
+TEST(GrowserRuTrustSwitchTest, OneStatePerRun) {
+  TestingPrefServiceSimple local_state;
+  RuTrustUpdater::RegisterLocalStatePrefs(local_state.registry());
+
+  local_state.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state);
+  local_state.SetBoolean(kRuTrustEnabledPref, false);
+  EXPECT_TRUE(RuTrustUpdater::EnabledAtStartup());
+  EXPECT_FALSE(GetTrustAnchorsPrefDefault(&local_state).empty());
+
+  RuTrustUpdater::SnapshotAtStartup(&local_state);
+  local_state.SetBoolean(kRuTrustEnabledPref, true);
+  EXPECT_FALSE(RuTrustUpdater::EnabledAtStartup());
+  EXPECT_TRUE(GetTrustAnchorsPrefDefault(&local_state).empty());
 }
 
 TEST(GrowserRuTrustSwitchTest, KnowsTheListedHosts) {

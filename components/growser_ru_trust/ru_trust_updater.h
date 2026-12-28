@@ -66,12 +66,18 @@ class RuTrustUpdater {
 
   static void RegisterLocalStatePrefs(PrefRegistrySimple* registry);
 
-  // Fetches now and then once a day; nothing while kRuTrustEnabledPref is
-  // off, so a browser that does not trust the CA does not ask for its list.
+  // Fetches now and then once a day; nothing while the switch was off at
+  // start-up, so a browser that does not trust the CA does not ask for its
+  // list.
   void Start();
 
-  // kRuTrustEnabledPref as Start() found it: what this run trusts, so
-  // settings offer a restart only while the switch differs from it.
+  // growser#508: takes kRuTrustEnabledPref once per run. The browser calls it
+  // before the first profile registers its prefs, so every profile of the run,
+  // the updater and the settings page see one value.
+  static void SnapshotAtStartup(const PrefService* local_state);
+
+  // kRuTrustEnabledPref as SnapshotAtStartup() found it: what this run trusts,
+  // so settings offer a restart only while the switch differs from it.
   static bool EnabledAtStartup();
 
   // Verifies a payload the way Start() does. Exposed for tests, which is the

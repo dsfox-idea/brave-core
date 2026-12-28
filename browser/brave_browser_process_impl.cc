@@ -190,6 +190,9 @@ BraveBrowserProcessImpl::BraveBrowserProcessImpl(StartupData* startup_data)
 void BraveBrowserProcessImpl::Init() {
   BrowserProcessImpl::Init();
 
+  // growser#508: before the first profile registers its prefs, which read it.
+  growser_ru_trust::RuTrustUpdater::SnapshotAtStartup(local_state());
+
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // ChromeComponentExtensionResourceManager's Data needs to be LazyInit'ed on
   // the UI thread (due to pdf_extension_util::AddStrings calling

@@ -114,11 +114,13 @@ TEST_F(RuTrustStoreTest, FetchesOnlyWhenSwitchedOn) {
           &factory);
 
   local_state_.SetBoolean(kRuTrustEnabledPref, false);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
   RuTrustUpdater off(&local_state_, shared);
   off.Start();
   EXPECT_EQ(0, factory.NumPending());
 
   local_state_.SetBoolean(kRuTrustEnabledPref, true);
+  RuTrustUpdater::SnapshotAtStartup(&local_state_);
   RuTrustUpdater on(&local_state_, shared);
   on.Start();
   EXPECT_EQ(1, factory.NumPending());

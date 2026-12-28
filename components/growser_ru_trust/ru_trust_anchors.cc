@@ -100,7 +100,8 @@ base::ListValue GetTrustAnchorsPrefDefault(
 }
 
 base::ListValue GetTrustAnchorsPrefDefault(const PrefService* local_state) {
-  if (!local_state || !local_state->GetBoolean(kRuTrustEnabledPref)) {
+  // growser#508: the switch as this run found it, not as it is now.
+  if (!local_state || !RuTrustUpdater::EnabledAtStartup()) {
     return base::ListValue();
   }
   return GetTrustAnchorsPrefDefault(

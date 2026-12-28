@@ -165,12 +165,16 @@ bool g_enabled_at_startup = false;
 }  // namespace
 
 // static
+void RuTrustUpdater::SnapshotAtStartup(const PrefService* local_state) {
+  g_enabled_at_startup = local_state->GetBoolean(kRuTrustEnabledPref);
+}
+
+// static
 bool RuTrustUpdater::EnabledAtStartup() {
   return g_enabled_at_startup;
 }
 
 void RuTrustUpdater::Start() {
-  g_enabled_at_startup = local_state_->GetBoolean(kRuTrustEnabledPref);
   if (!g_enabled_at_startup) {
     return;
   }
