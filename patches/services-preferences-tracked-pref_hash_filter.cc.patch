@@ -1,0 +1,35 @@
+diff --git a/services/preferences/tracked/pref_hash_filter.cc b/services/preferences/tracked/pref_hash_filter.cc
+index 60c392be3448a64a86e367f05a3895ba1dc5b4c0..30c0d7a4e27d7db63bac0377aeaa653e653054c7 100644
+--- a/services/preferences/tracked/pref_hash_filter.cc
++++ b/services/preferences/tracked/pref_hash_filter.cc
+@@ -340,6 +340,10 @@ void PrefHashFilter::FinalizeFilterOnLoad(
+   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+   std::set<std::string> reset_paths;
+   bool did_reset = false;
++  // Growser-511: the contents as read, before this pass seeds MACs.
++  base::DictValue contents_at_load =
++      encrypted_hashing_enabled_ ? pref_store_contents.Clone()
++                                 : base::DictValue();
+ 
+   // Perform the initial synchronous validation pass (without the encryptor).
+   // This validates the super MAC and all individual preference MACs.
+@@ -394,11 +398,18 @@ void PrefHashFilter::FinalizeFilterOnLoad(
+   // so the task operates on the exact state at load time. Also pass the list of
+   // prefs already reset by the synchronous validation.
+   if (encrypted_hashing_enabled_) {
++    // Growser-511: the resets of this pass stay on the record.
++    if (const base::ListValue* reset = pref_store_contents.FindList(
++            user_prefs::kTrackedPreferencesReset)) {
++      contents_at_load.Set(user_prefs::kTrackedPreferencesReset,
++                           reset->Clone());
++    }
+     deferred_task_runner_->PostTask(
+         FROM_HERE,
+         base::BindOnce(&PrefHashFilter::DeferredEncryptorRevalidation,
+                        weak_ptr_factory_.GetWeakPtr(),
+-                       pref_store_contents.Clone(), std::move(reset_paths)));
++                       // Growser-511
++                       std::move(contents_at_load), std::move(reset_paths)));
+   } else {
+     // No deferred task will be posted, so validation is complete.
+     // Log metrics now.
