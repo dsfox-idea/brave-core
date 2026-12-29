@@ -6,8 +6,11 @@
 #include "brave/components/growser_cert_hint/cert_hint.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
+#include <vector>
 
+#include "base/base64.h"
 #include "base/containers/lru_cache.h"
 #include "base/no_destructor.h"
 #include "base/strings/strcat.h"
@@ -19,6 +22,7 @@
 // The builtin verifier with the Chrome Root Store; elsewhere the system store
 // is not asked.
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "net/base/ip_address.h"
 #include "net/cert/cert_net_fetcher.h"
 #include "net/cert/cert_verify_proc.h"
 #include "net/cert/cert_verify_proc_builtin.h"
@@ -28,6 +32,7 @@
 #include "net/cert/do_nothing_ct_verifier.h"
 #include "net/cert/internal/system_trust_store.h"
 #include "net/cert/internal/trust_store_chrome.h"
+#include "net/cert/x509_util.h"
 #include "net/log/net_log_with_source.h"
 #endif
 
@@ -55,19 +60,39 @@ std::string Key(std::string_view host, const net::X509Certificate& cert) {
            net::X509Certificate::CalculateFingerprint256(cert.cert_buffer()))});
 }
 
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+// The site opens only if the chain is valid in every other way too: an
+// unknown authority hides an expired certificate or a wrong name.
+bool Verifies(scoped_refptr<net::X509Certificate> chain,
+              const std::string& host,
+              std::unique_ptr<net::SystemTrustStore> trust_store,
+              net::CertVerifyProc::InstanceParams params) {
+  scoped_refptr<net::CertVerifyProc> proc = net::CreateCertVerifyProcBuiltin(
+      /*net_fetcher=*/nullptr, net::CRLSet::BuiltinCRLSet(),
+      std::make_unique<net::DoNothingCTVerifier>(),
+      base::MakeRefCounted<net::DefaultCTPolicyEnforcer>(),
+      std::move(trust_store), params, std::nullopt);
+  net::CertVerifyResult result;
+  return proc->Verify(chain.get(), host, /*ocsp_response=*/std::string(),
+                      /*sct_list=*/std::string(), /*flags=*/0, &result,
+                      net::NetLogWithSource()) == net::OK;
+}
+#endif
+
 }  // namespace
 
 CertHint ChooseCertHint(bool russian_issuer,
                         bool ru_trust_listed,
                         bool ru_trust_on,
-                        bool system_store_trusts) {
+                        bool setting_would_trust) {
   if (russian_issuer) {
     if (!ru_trust_listed) {
       return CertHint::kRuTrustNotListed;
     }
-    return ru_trust_on ? CertHint::kNone : CertHint::kRuTrustOff;
+    return !ru_trust_on && setting_would_trust ? CertHint::kRuTrustOff
+                                               : CertHint::kNone;
   }
-  return system_store_trusts ? CertHint::kSystemRoots : CertHint::kNone;
+  return setting_would_trust ? CertHint::kSystemRoots : CertHint::kNone;
 }
 
 bool IsRussianTrustedIssuer(const net::X509Certificate& cert) {
@@ -81,19 +106,68 @@ bool SystemStoreWouldTrust(scoped_refptr<net::X509Certificate> chain,
   }
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
   // The system's stores load on first use; this runs where blocking is fine.
-  scoped_refptr<net::CertVerifyProc> proc = net::CreateCertVerifyProcBuiltin(
-      /*net_fetcher=*/nullptr, net::CRLSet::BuiltinCRLSet(),
-      std::make_unique<net::DoNothingCTVerifier>(),
-      base::MakeRefCounted<net::DefaultCTPolicyEnforcer>(),
-      net::CreateSslSystemTrustStoreChromeRoot(
-          std::make_unique<net::TrustStoreChrome>()),
-      net::CertVerifyProc::InstanceParams(), std::nullopt);
-  // The site opens only if the chain is valid in every other way too: an
-  // unknown authority hides an expired certificate or a wrong name.
-  net::CertVerifyResult result;
-  return proc->Verify(chain.get(), host, /*ocsp_response=*/std::string(),
-                      /*sct_list=*/std::string(), /*flags=*/0, &result,
-                      net::NetLogWithSource()) == net::OK;
+  return Verifies(std::move(chain), host,
+                  net::CreateSslSystemTrustStoreChromeRoot(
+                      std::make_unique<net::TrustStoreChrome>()),
+                  net::CertVerifyProc::InstanceParams());
+#else
+  return false;
+#endif
+}
+
+bool AnchorsWouldTrust(scoped_refptr<net::X509Certificate> chain,
+                       const std::string& host,
+                       const base::ListValue& anchors) {
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+  // The anchors as the pref hands them to the network service.
+  net::CertVerifyProc::InstanceParams params;
+  for (const base::Value& entry : anchors) {
+    const base::DictValue* dict = entry.GetIfDict();
+    const std::string* der_base64 =
+        dict ? dict->FindString("certificate") : nullptr;
+    const base::DictValue* constraints =
+        dict ? dict->FindDict("constraints") : nullptr;
+    std::optional<std::vector<uint8_t>> der =
+        der_base64 ? base::Base64Decode(*der_base64) : std::nullopt;
+    if (!der || !constraints) {
+      continue;
+    }
+    net::CertVerifyProc::CertificateWithConstraints anchor;
+    anchor.certificate = net::x509_util::CreateParsedCertificate(
+        net::x509_util::CreateCryptoBuffer(*der), nullptr);
+    if (!anchor.certificate) {
+      continue;
+    }
+    if (const base::ListValue* names =
+            constraints->FindList("permitted_dns_names")) {
+      for (const base::Value& name : *names) {
+        if (name.is_string()) {
+          anchor.permitted_dns_names.push_back(name.GetString());
+        }
+      }
+    }
+    if (const base::ListValue* cidrs = constraints->FindList("permitted_cidrs")) {
+      for (const base::Value& cidr : *cidrs) {
+        net::CertVerifyProc::CIDR parsed;
+        size_t prefix_length = 0;
+        if (cidr.is_string() &&
+            net::ParseCIDRBlock(cidr.GetString(), &parsed.ip,
+                                &prefix_length) &&
+            (parsed.ip.IsIPv4()
+                 ? net::IPAddress::CreateIPv4Mask(&parsed.mask, prefix_length)
+                 : net::IPAddress::CreateIPv6Mask(&parsed.mask,
+                                                  prefix_length))) {
+          anchor.permitted_cidrs.push_back(parsed);
+        }
+      }
+    }
+    params.additional_trust_anchors_with_constraints.push_back(
+        std::move(anchor));
+  }
+  return Verifies(std::move(chain), host,
+                  net::CreateChromeOnlySystemTrustStore(
+                      std::make_unique<net::TrustStoreChrome>()),
+                  std::move(params));
 #else
   return false;
 #endif
