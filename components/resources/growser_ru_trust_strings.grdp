@@ -15,7 +15,7 @@
   <!-- growser#525: the switch is on, and the run trusts the root only once
        it has fetched a fresh list (growser#515). -->
   <message name="IDS_GROWSER_CERT_ERROR_RU_TRUST_WAITING" desc="Extra explanation on the certificate error page for a listed site whose certificate is issued by the Russian national certification authority, while trust in that authority is switched on but the browser is still updating its list of sites after starting.">
-    This certificate was issued by the Russian national certification authority. Growser starts trusting it for this site once it has updated the list of sites after starting. Try again in a few minutes.
+    This certificate was issued by the Russian national certification authority. Growser trusts it only after updating its list of sites, which it has not done yet since it started. Try again in a few minutes.
   </message>
   <message name="IDS_GROWSER_CERT_ERROR_SYSTEM_ROOTS" desc="Extra explanation on the certificate error page when the certificate chains to a root certificate installed in the operating system, which the browser does not trust by default.">
     This certificate is signed by a certificate installed in your system - by your employer's network, an antivirus program or another program. Growser does not trust such certificates unless you turn on Settings → Browser protection → Trust certificates installed in the system. Turn it on only if you know who installed that certificate.

@@ -96,6 +96,16 @@ TEST_F(GrowserCertHintSslTest, WaitingForTheListIsSaid) {
   EXPECT_EQ(1, anchor_checks_);
 }
 
+// Switched off while waiting: the list will not turn it on, so the page names
+// the switch.
+TEST_F(GrowserCertHintSslTest, SwitchedOffWhileWaitingNamesTheSwitch) {
+  StartWaitingRun();
+  LocalState()->SetBoolean(growser_ru_trust::kRuTrustEnabledPref, false);
+  ASSERT_TRUE(RuTrustUpdater::EnabledAtStartup());
+
+  EXPECT_EQ(CertHint::kRuTrustOff, Prepare());
+}
+
 TEST_F(GrowserCertHintSslTest, NothingToSayOnceTheRootIsTrusted) {
   StartWaitingRun();
   RuTrustUpdater updater(LocalState(), nullptr);

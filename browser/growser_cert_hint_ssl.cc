@@ -47,13 +47,17 @@ void PrepareCertHint(content::WebContents* web_contents,
         growser_ru_trust::IsListedHost(host, &domains, &withdrawn);
     // growser#508: what this run trusts; a switch turned on since still
     // needs the restart the hint names. growser#525: switched on, the run
-    // may still wait for a fresh list.
+    // may still wait for a fresh list - unless it was switched off since,
+    // and then the list will not turn it on.
     using growser_cert_hint::RuTrustState;
     using growser_ru_trust::RuTrustUpdater;
+    const bool on_now =
+        local_state->GetBoolean(growser_ru_trust::kRuTrustEnabledPref);
     const RuTrustState ru_trust =
         !RuTrustUpdater::EnabledAtStartup() ? RuTrustState::kOff
         : RuTrustUpdater::AnchorsActive()   ? RuTrustState::kActive
-                                            : RuTrustState::kWaiting;
+        : on_now                            ? RuTrustState::kWaiting
+                                            : RuTrustState::kOff;
     if (!listed || ru_trust == RuTrustState::kActive) {
       growser_cert_hint::SetCertHint(
           host, *ssl_info.cert,
