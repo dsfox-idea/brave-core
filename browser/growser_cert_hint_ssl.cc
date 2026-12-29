@@ -46,12 +46,18 @@ void PrepareCertHint(content::WebContents* web_contents,
     const bool listed =
         growser_ru_trust::IsListedHost(host, &domains, &withdrawn);
     // growser#508: what this run trusts; a switch turned on since still
-    // needs the restart the hint names.
-    const bool on = growser_ru_trust::RuTrustUpdater::EnabledAtStartup();
-    if (!listed || on) {
+    // needs the restart the hint names. growser#525: switched on, the run
+    // may still wait for a fresh list.
+    using growser_cert_hint::RuTrustState;
+    using growser_ru_trust::RuTrustUpdater;
+    const RuTrustState ru_trust =
+        !RuTrustUpdater::EnabledAtStartup() ? RuTrustState::kOff
+        : RuTrustUpdater::AnchorsActive()   ? RuTrustState::kActive
+                                            : RuTrustState::kWaiting;
+    if (!listed || ru_trust == RuTrustState::kActive) {
       growser_cert_hint::SetCertHint(
           host, *ssl_info.cert,
-          ChooseCertHint(/*russian_issuer=*/true, listed, on,
+          ChooseCertHint(/*russian_issuer=*/true, listed, ru_trust,
                          /*setting_would_trust=*/false));
       std::move(done).Run();
       return;
@@ -69,15 +75,16 @@ void PrepareCertHint(content::WebContents* web_contents,
                            &domains, &withdrawn)),
         base::BindOnce(
             [](scoped_refptr<net::X509Certificate> cert, std::string host,
-               base::OnceClosure done, bool anchors_trust) {
+               RuTrustState ru_trust, base::OnceClosure done,
+               bool anchors_trust) {
               growser_cert_hint::SetCertHint(
                   host, *cert,
                   ChooseCertHint(/*russian_issuer=*/true,
-                                 /*ru_trust_listed=*/true,
-                                 /*ru_trust_on=*/false, anchors_trust));
+                                 /*ru_trust_listed=*/true, ru_trust,
+                                 anchors_trust));
               std::move(done).Run();
             },
-            ssl_info.cert, host, std::move(done)));
+            ssl_info.cert, host, ru_trust, std::move(done)));
     return;
   }
 
@@ -109,7 +116,8 @@ void PrepareCertHint(content::WebContents* web_contents,
                 host, *cert,
                 ChooseCertHint(/*russian_issuer=*/false,
                                /*ru_trust_listed=*/false,
-                               /*ru_trust_on=*/false, system_store_trusts));
+                               growser_cert_hint::RuTrustState::kOff,
+                               system_store_trusts));
             std::move(done).Run();
           },
           ssl_info.cert, host, std::move(done)));

@@ -31,6 +31,18 @@ enum class CertHint {
   kRuTrustOff,
   // A site on the Russian national CA that the list does not have.
   kRuTrustNotListed,
+  // growser#525: a listed site on the Russian national CA, with that trust
+  // switched on, while the run waits for a fresh list before trusting it.
+  kRuTrustWaiting,
+};
+
+// The ru_trust switch as this run applies it.
+enum class RuTrustState {
+  kOff,
+  // On, and the run waits for a fresh list (growser#515).
+  kWaiting,
+  // On, and the Russian anchor is trusted.
+  kActive,
 };
 
 // For an ERR_CERT_AUTHORITY_INVALID failure. |setting_would_trust|: whether
@@ -40,7 +52,7 @@ enum class CertHint {
 // trusted for every site, the ru_trust switch only for the listed ones.
 CertHint ChooseCertHint(bool russian_issuer,
                         bool ru_trust_listed,
-                        bool ru_trust_on,
+                        RuTrustState ru_trust,
                         bool setting_would_trust);
 
 // The leaf is issued under "Russian Trusted Root CA" ("Russian Trusted Sub
@@ -64,6 +76,14 @@ using SystemStoreCheck =
                                  const std::string&)>;
 // Replaces SystemStoreWouldTrust(); a null callback restores it.
 void SetSystemStoreCheckForTesting(SystemStoreCheck check);
+
+using AnchorsCheck =
+    base::RepeatingCallback<bool(scoped_refptr<net::X509Certificate>,
+                                 const std::string&,
+                                 const base::ListValue&)>;
+// Replaces AnchorsWouldTrust(); a null callback restores it. A test cannot
+// sign a chain under the bundled Russian root.
+void SetAnchorsCheckForTesting(AnchorsCheck check);
 
 // The hint for an error page, kept for the latest few certificates. Call on
 // the UI thread.

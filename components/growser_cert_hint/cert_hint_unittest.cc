@@ -21,20 +21,37 @@
 namespace growser_cert_hint {
 
 TEST(GrowserCertHintTest, OnlyASettingThatHelpsIsNamed) {
+  constexpr RuTrustState kOff = RuTrustState::kOff;
+  constexpr RuTrustState kActive = RuTrustState::kActive;
   // Off the Russian root: the system store decides.
-  EXPECT_EQ(CertHint::kSystemRoots, ChooseCertHint(false, false, false, true));
-  EXPECT_EQ(CertHint::kNone, ChooseCertHint(false, false, false, false));
+  EXPECT_EQ(CertHint::kSystemRoots, ChooseCertHint(false, false, kOff, true));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(false, false, kOff, false));
   // On it: the list and the switch decide, whatever the system store says -
   // trusting the system would trust that root for every site.
-  EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, false, true));
+  EXPECT_EQ(CertHint::kRuTrustOff, ChooseCertHint(true, true, kOff, true));
   // growser#507: the issuer's name alone is not enough - the switch is named
   // only if the chain verifies against the anchor it would trust.
-  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, false, false));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, kOff, false));
   EXPECT_EQ(CertHint::kRuTrustNotListed,
-            ChooseCertHint(true, false, false, true));
+            ChooseCertHint(true, false, kOff, true));
   EXPECT_EQ(CertHint::kRuTrustNotListed,
-            ChooseCertHint(true, false, true, false));
-  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, true, false));
+            ChooseCertHint(true, false, kActive, false));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, kActive, false));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, kActive, true));
+}
+
+// growser#525: switched on, the run trusts the root only once it has a fresh
+// list; until then a chain the anchor would trust says so.
+TEST(GrowserCertHintTest, WaitingForTheListIsSaid) {
+  constexpr RuTrustState kWaiting = RuTrustState::kWaiting;
+  EXPECT_EQ(CertHint::kRuTrustWaiting,
+            ChooseCertHint(true, true, kWaiting, true));
+  EXPECT_EQ(CertHint::kNone, ChooseCertHint(true, true, kWaiting, false));
+  EXPECT_EQ(CertHint::kRuTrustNotListed,
+            ChooseCertHint(true, false, kWaiting, false));
+  // Off the Russian root the state does not matter.
+  EXPECT_EQ(CertHint::kSystemRoots,
+            ChooseCertHint(false, false, kWaiting, true));
 }
 
 TEST(GrowserCertHintTest, RecognisesTheRussianIssuer) {

@@ -35,6 +35,8 @@ int GrowserCertHintMessage(std::string_view host,
       return IDS_GROWSER_CERT_ERROR_RU_TRUST_OFF;
     case growser_cert_hint::CertHint::kRuTrustNotListed:
       return IDS_GROWSER_CERT_ERROR_RU_TRUST_NOT_LISTED;
+    case growser_cert_hint::CertHint::kRuTrustWaiting:
+      return IDS_GROWSER_CERT_ERROR_RU_TRUST_WAITING;
   }
   return 0;
 }
