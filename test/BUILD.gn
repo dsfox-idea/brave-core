@@ -1386,11 +1386,17 @@ test("brave_browser_tests") {
     sources += [
       "//brave/browser/brave_app_controller_mac_browsertest.mm",
       "//brave/browser/ui/commands/accelerator_menu_coordinator_mac_browsertest.mm",
+
+      # Growser-527: only the default user data directory uses the main key.
+      "//brave/browser/growser_mac_key_separation_browsertest.mm",
     ]
 
     deps += [
       "//brave/components/commands/common",
       "//chrome/browser/ui/browser_active_state_manager",
+      "//components/os_crypt/async/browser",  # Growser-527
+      "//components/os_crypt/async/common",  # Growser-527
+      "//components/os_crypt/browser:keychain_key_provider",  # Growser-527
     ]
   }
 
