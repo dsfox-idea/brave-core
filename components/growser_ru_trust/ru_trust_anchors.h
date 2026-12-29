@@ -34,8 +34,8 @@ base::ListValue GetTrustAnchorsPrefDefault(
     const base::ListValue* withdrawn_domains = nullptr);
 
 // growser#500: the same from local state, with the fetched halves there; an
-// empty list - the root trusted nowhere - while kRuTrustEnabledPref is off or
-// there is no local state.
+// empty list - the root trusted nowhere - while RuTrustUpdater::AnchorsActive()
+// is false (growser#508, #515) or there is no local state.
 base::ListValue GetTrustAnchorsPrefDefault(const PrefService* local_state);
 
 // Whether |host| is a listed domain or under one: what the name constraints

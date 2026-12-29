@@ -11,15 +11,15 @@
 import '//resources/cr_elements/cr_button/cr_button.js'
 import '../controls/settings_toggle_button.js'
 
+import { PrefServiceObserverMixin } from '/shared/settings/prefs2/pref_service_observer_mixin.js'
 import { PolymerElement } from 'chrome://resources/polymer/v3_0/polymer/polymer_bundled.min.js'
-import type { SettingsToggleButtonElement } from '../controls/settings_toggle_button.js'
 import { loadTimeData } from '../i18n_setup.js'
 import { SettingsViewMixin } from '../settings_page/settings_view_mixin.js'
 
 import { getTemplate } from './growser_protection_page.html.js'
 
 const SettingsGrowserProtectionPageElementBase =
-  SettingsViewMixin(PolymerElement)
+  PrefServiceObserverMixin(SettingsViewMixin(PolymerElement))
 
 class SettingsGrowserProtectionPageElement
   extends SettingsGrowserProtectionPageElementBase {
@@ -41,21 +41,18 @@ class SettingsGrowserProtectionPageElement
   private declare showRestart_: boolean
   private declare showRuTrustRestart_: boolean
 
-  private differsFromStartup_(id: string, atStartup: string): boolean {
-    const toggle =
-      this.shadowRoot!.querySelector<SettingsToggleButtonElement>(id)!
-    return toggle.checked !== loadTimeData.getBoolean(atStartup)
-  }
-
-  onStrictLaunchChange_() {
-    this.showRestart_ =
-      this.differsFromStartup_('#strictLaunch', 'growserStrictLaunchAtStartup')
-  }
-
-  // growser#500
-  onRuTrustChange_() {
-    this.showRuTrustRestart_ =
-      this.differsFromStartup_('#ruTrust', 'growserRuTrustAtStartup')
+  // growser#509: from the pref as loaded and on every change, so a page
+  // opened after the switch was flipped still offers the restart.
+  override connectedCallback() {
+    super.connectedCallback()
+    this.addPrefObserver<boolean>('growser.protection.strict_launch', pref => {
+      this.showRestart_ =
+        pref.value !== loadTimeData.getBoolean('growserStrictLaunchAtStartup')
+    })
+    this.addPrefObserver<boolean>('growser.protection.ru_trust', pref => {
+      this.showRuTrustRestart_ =
+        pref.value !== loadTimeData.getBoolean('growserRuTrustAtStartup')
+    })
   }
 
   restartBrowser_(e: Event) {

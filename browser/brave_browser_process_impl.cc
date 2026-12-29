@@ -57,6 +57,7 @@
 #include "chrome/browser/component_updater/component_updater_utils.h"
 #include "chrome/browser/net/system_network_context_manager.h"
 #include "chrome/browser/obsolete_system/obsolete_system.h"
+#include "chrome/browser/profiles/profile_manager.h"
 #include "chrome/common/buildflags.h"
 #include "chrome/common/channel_info.h"
 #include "chrome/common/chrome_paths.h"
@@ -189,6 +190,9 @@ BraveBrowserProcessImpl::BraveBrowserProcessImpl(StartupData* startup_data)
 
 void BraveBrowserProcessImpl::Init() {
   BrowserProcessImpl::Init();
+
+  // growser#508: before the first profile registers its prefs, which read it.
+  growser_ru_trust::RuTrustUpdater::SnapshotAtStartup(local_state());
 
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // ChromeComponentExtensionResourceManager's Data needs to be LazyInit'ed on
@@ -381,6 +385,17 @@ void BraveBrowserProcessImpl::StartBraveServices() {
   // next start rather than mid-session - see ru_trust_updater.h.
   ru_trust_updater_ = std::make_unique<growser_ru_trust::RuTrustUpdater>(
       local_state(), shared_url_loader_factory());
+  // growser#515: a run that waited for its list hands the anchors over.
+  ru_trust_updater_->SetOnAnchorsReady(base::BindOnce(
+      [](BraveBrowserProcessImpl* self) {
+        if (ProfileManager* profile_manager = self->profile_manager()) {
+          self->ru_trust_profiles_ =
+              std::make_unique<growser_ru_trust::AnchorsForProfiles>(
+                  self->local_state());
+          self->ru_trust_profiles_->Start(profile_manager);
+        }
+      },
+      base::Unretained(this)));
   ru_trust_updater_->Start();
 
   // Growser-347: which of our two backend addresses this network reaches.

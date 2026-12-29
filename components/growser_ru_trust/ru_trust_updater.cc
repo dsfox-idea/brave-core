@@ -41,6 +41,8 @@ constexpr char kSignatureHeader[] = "x-ru-trust-signature";
 constexpr size_t kMaxBodyBytes = 2 * 1024 * 1024;
 
 constexpr base::TimeDelta kInterval = base::Hours(24);
+// growser#515: while a run waits for its first fetch to trust anything.
+constexpr base::TimeDelta kRetryInterval = base::Minutes(5);
 
 // SPKI of the ECDSA P-256 public key whose private half signs the list on the
 // release machine (../growser-keys/ru-trust.der). A payload that does not
@@ -100,27 +102,30 @@ const char kRuTrustDomainsPref[] = "growser.ru_trust.domains";
 const char kRuTrustVersionPref[] = "growser.ru_trust.version";
 const char kRuTrustWithdrawnPref[] = "growser.ru_trust.withdrawn";
 const char kRuTrustEnabledPref[] = "growser.protection.ru_trust";
+const char kRuTrustListStalePref[] = "growser.ru_trust.list_stale";
 
 namespace {
 
+enum class Stored { kInvalid, kNotNewer, kNewer };
+
 // Keeps a payload whose signature verified, if it is newer than ours.
-bool StoreVerified(PrefService* local_state, std::string_view body) {
+Stored StoreVerified(PrefService* local_state, std::string_view body) {
   std::optional<base::Value> parsed =
       base::JSONReader::Read(body, base::JSON_PARSE_CHROMIUM_EXTENSIONS);
   if (!parsed || !parsed->is_dict()) {
     LOG(ERROR) << "ru-trust: payload is not a JSON object; discarded";
-    return false;
+    return Stored::kInvalid;
   }
   const base::DictValue& document = parsed->GetDict();
   std::optional<int> version = document.FindInt("version");
   const base::ListValue* domains = document.FindList("domains");
   if (!version || !domains || domains->empty()) {
     LOG(ERROR) << "ru-trust: payload has no version or no domains; discarded";
-    return false;
+    return Stored::kInvalid;
   }
   if (*version <= local_state->GetInteger(kRuTrustVersionPref)) {
     VLOG(1) << "ru-trust: served list is not newer; keeping ours";
-    return false;
+    return Stored::kNotNewer;
   }
 
   // growser#452: absent means nothing is withdrawn, and a newer payload
@@ -132,8 +137,8 @@ bool StoreVerified(PrefService* local_state, std::string_view body) {
   local_state->SetInteger(kRuTrustVersionPref, *version);
   VLOG(1) << "ru-trust: stored " << domains->size() << " domains, "
           << (withdrawn ? withdrawn->size() : 0) << " withdrawn, version "
-          << *version << "; applies on the next start";
-  return true;
+          << *version;
+  return Stored::kNewer;
 }
 
 }  // namespace
@@ -152,6 +157,7 @@ void RuTrustUpdater::RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterListPref(kRuTrustWithdrawnPref);  // growser#452
   registry->RegisterBooleanPref(kRuTrustEnabledPref,
                                 BUILDFLAG(IS_ANDROID));  // growser#500
+  registry->RegisterBooleanPref(kRuTrustListStalePref, false);  // growser#515
 }
 
 // static
@@ -162,20 +168,44 @@ bool RuTrustUpdater::VerifyForTesting(const std::string& payload,
 
 namespace {
 bool g_enabled_at_startup = false;
+bool g_anchors_active = false;
 }  // namespace
+
+// static
+void RuTrustUpdater::SnapshotAtStartup(PrefService* local_state) {
+  g_enabled_at_startup = local_state->GetBoolean(kRuTrustEnabledPref);
+  if (!g_enabled_at_startup) {
+    local_state->SetBoolean(kRuTrustListStalePref, true);
+  }
+  g_anchors_active =
+      g_enabled_at_startup && !local_state->GetBoolean(kRuTrustListStalePref);
+}
 
 // static
 bool RuTrustUpdater::EnabledAtStartup() {
   return g_enabled_at_startup;
 }
 
+// static
+bool RuTrustUpdater::AnchorsActive() {
+  return g_anchors_active;
+}
+
+void RuTrustUpdater::SetOnAnchorsReady(base::OnceClosure callback) {
+  on_anchors_ready_ = std::move(callback);
+}
+
 void RuTrustUpdater::Start() {
-  g_enabled_at_startup = local_state_->GetBoolean(kRuTrustEnabledPref);
   if (!g_enabled_at_startup) {
     return;
   }
   Fetch();
-  timer_.Start(FROM_HERE, kInterval,
+  StartTimer();
+}
+
+void RuTrustUpdater::StartTimer() {
+  // growser#515: a run that trusts nothing until it fetches keeps trying.
+  timer_.Start(FROM_HERE, g_anchors_active ? kInterval : kRetryInterval,
                base::BindRepeating(&RuTrustUpdater::Fetch,
                                    weak_factory_.GetWeakPtr()));
 }
@@ -217,14 +247,35 @@ void RuTrustUpdater::OnFetched(std::optional<std::string> body) {
     LOG(ERROR) << "ru-trust: signature does not verify; discarded";
     return;
   }
+  const bool was_active = g_anchors_active;
+  ApplyVerified(*body);
+  if (!was_active && g_anchors_active) {
+    StartTimer();  // Back to once a day.
+  }
+}
 
-  StoreVerified(local_state_, *body);
+void RuTrustUpdater::ApplyVerified(std::string_view body) {
+  // growser#515: a valid answer, newer or not, means what local state holds
+  // is current. A run that started with a stale list trusts from here on; a
+  // malformed one proves nothing.
+  if (StoreVerified(local_state_, body) == Stored::kInvalid) {
+    return;
+  }
+  local_state_->SetBoolean(kRuTrustListStalePref, false);
+  // Not if the switch went off since start-up: the user said no.
+  if (g_enabled_at_startup && !g_anchors_active &&
+      local_state_->GetBoolean(kRuTrustEnabledPref)) {
+    g_anchors_active = true;
+    if (on_anchors_ready_) {
+      std::move(on_anchors_ready_).Run();
+    }
+  }
 }
 
 // static
 bool RuTrustUpdater::StoreVerifiedForTesting(PrefService* local_state,
                                              const std::string& payload) {
-  return StoreVerified(local_state, payload);
+  return StoreVerified(local_state, payload) == Stored::kNewer;
 }
 
 }  // namespace growser_ru_trust

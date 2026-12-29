@@ -46,7 +46,9 @@ void PrepareCertHint(content::WebContents* web_contents,
         host, *ssl_info.cert,
         ChooseCertHint(
             /*russian_issuer=*/true, listed,
-            local_state->GetBoolean(growser_ru_trust::kRuTrustEnabledPref),
+            // growser#508: what this run trusts; a switch turned on since
+            // still needs the restart the hint names.
+            growser_ru_trust::RuTrustUpdater::EnabledAtStartup(),
             /*system_store_trusts=*/false));
     std::move(done).Run();
     return;

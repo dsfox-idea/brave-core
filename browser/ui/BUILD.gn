@@ -1746,6 +1746,7 @@ source_set("browser_tests") {
       "brave_browser_browsertest.cc",
       "relaunch_to_update_browsertest.cc",
       "webui/settings/growser_new_tab_settings_browsertest.cc",  # Growser-459
+      "webui/settings/growser_protection_settings_browsertest.cc",  # Growser-509
       "views/frame/brave_system_menu_model_builder_browsertest.cc",
       "window_closing_confirm_browsertest.cc",
     ]
@@ -1755,12 +1756,15 @@ source_set("browser_tests") {
       ":brave_tab_prefs",
       ":ui",
       "//brave/app:command_ids",
+      "//brave/browser:growser_launch_protection",  # Growser-509
       "//brave/browser/new_tab",  # Growser-459
       "//brave/browser/ntp_background",  # Growser-459
       "//brave/browser/ui/window_closing_confirm",
+      "//brave/common",  # Growser-509
       "//brave/components/ntp_background_images/common",  # Growser-459
       "//brave/components/constants",
       "//brave/components/growser_devtools/buildflags",  # Growser-gh120
+      "//brave/components/growser_ru_trust",  # Growser-509
       "//chrome/browser",
       "//chrome/browser/devtools:test_support",
       "//chrome/browser/first_run:test_support",
