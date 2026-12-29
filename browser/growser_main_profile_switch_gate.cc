@@ -33,6 +33,7 @@
 #include "components/embedder_support/switches.h"
 #include "components/headless/command_handler/headless_command_switches.h"
 #include "components/network_session_configurator/common/network_switches.h"
+#include "components/prefs/pref_service.h"
 #include "components/tracing/common/tracing_switches.h"
 #include "components/variations/variations_switches.h"
 #include "content/public/common/content_switches.h"
@@ -224,20 +225,20 @@ base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
   return user_data_dir;
 }
 
-bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
+LaunchFlags ReadLaunchFlags(const base::FilePath& user_data_dir) {
   if (user_data_dir.empty()) {
-    return false;
+    return {};
   }
   const base::FilePath path = user_data_dir.Append(chrome::kLocalStateFilename);
   if (!base::PathExists(path)) {
-    return false;  // A first run.
+    return {};  // A first run.
   }
   // A file that is there but cannot be read may be held shut by another
   // program; it reads as on, for this launch.
   std::string contents;
   if (!base::ReadFileToString(path, &contents)) {
     LOG(ERROR) << "Cannot read " << path << "; strict launch protection is on.";
-    return true;
+    return {.strict = true, .main_profile = true};
   }
   // A broken one takes writing to the profile, which is out of reach for a
   // launcher, and Chromium replaces it during this run - unless strict
@@ -247,10 +248,21 @@ bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir) {
   if (!local_state) {
     LOG(ERROR) << "Cannot parse " << path
                << "; strict launch protection is off.";
-    return false;
+    return {};
   }
-  return local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
-      .value_or(false);
+  return {
+      .strict =
+          local_state->FindBoolByDottedPath(kGrowserStrictLaunchProtection)
+              .value_or(false),
+      .main_profile = local_state->FindBoolByDottedPath(kGrowserMainProfile)
+                          .value_or(false),
+  };
+}
+
+void RecordMainProfile(PrefService& local_state) {
+  if (chrome::IsUsingDefaultDataDirectory().value_or(false)) {
+    local_state.SetBoolean(kGrowserMainProfile, true);
+  }
 }
 
 std::vector<std::string> RemoveMainProfileSwitches(
@@ -312,7 +324,9 @@ bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
           /*create=*/false);
     }
   }
-  SetStrictLaunchProtectionAtStartup(ReadStrictLaunchProtection(user_data_dir));
+  const LaunchFlags flags = ReadLaunchFlags(user_data_dir);
+  SetStrictLaunchProtectionAtStartup(flags.strict);
+  SetMainProfileAtStartup(flags.main_profile);
   if (StrictLaunchProtectionAtStartup()) {
     if (IsWindowless(command_line)) {
       LOG(ERROR) << "A windowless launch is refused under strict launch "
@@ -327,11 +341,13 @@ bool GuardMainProfileAtStartup(base::CommandLine& command_line) {
 }
 
 void GuardCommandLine(base::CommandLine& command_line) {
-  // Strict protection holds the directory whose Local State turned it on,
-  // whichever it is: on Linux the default directory is whatever
-  // XDG_CONFIG_HOME and HOME say, and those are the launcher's to set.
+  // Strict protection and the main-profile mark (growser#505) hold the
+  // directory whose Local State carries them, whichever it is: the default
+  // directory is whatever XDG_CONFIG_HOME and HOME (Linux) or
+  // CFFIXED_USER_HOME (macOS) say, and those are the launcher's to set.
   const bool strict = StrictLaunchProtectionAtStartup();
-  if (!strict && !chrome::IsUsingDefaultDataDirectory().value_or(true)) {
+  if (!strict && !MainProfileAtStartup() &&
+      !chrome::IsUsingDefaultDataDirectory().value_or(true)) {
     return;
   }
   for (const std::string& name :
