@@ -64,9 +64,10 @@ describe('Web Store button', () => {
       await relabel(language,
         `<button><span jsname="a">${messages.addToChrome}</span></button>` +
         `<button><span jsname="b">${messages.removeFromChrome}</span></button>`)
+      // Every "Brave" goes: pt_BR reads "Remover do Brave Software Brave".
       expect(labels()).toEqual([
-        messages.addToBrave.replace('Brave', 'Growser'),
-        messages.removeFromBrave.replace('Brave', 'Growser'),
+        messages.addToBrave.replace(/\bBrave\b/g, 'Growser'),
+        messages.removeFromBrave.replace(/\bBrave\b/g, 'Growser'),
       ])
       expect(labels().join(' ')).not.toMatch(/\bBrave\b/)
     })
