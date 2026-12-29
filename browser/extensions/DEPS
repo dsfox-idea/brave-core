@@ -1,5 +1,7 @@
 include_rules = [
+  "+brave/components/brave_extension/buildflags",
   "+brave/components/brave_extension/grit",
+  "+brave/components/growser_webstore",
   "+brave/components/update_client/buildflags.h",
 ]
 

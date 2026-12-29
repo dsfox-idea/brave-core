@@ -5,6 +5,7 @@
 
 import("//brave/components/ai_chat/core/common/buildflags/buildflags.gni")
 import("//brave/components/brave_education/buildflags.gni")
+import("//brave/components/brave_extension/buildflags/buildflags.gni")  # Growser-503
 import("//brave/components/brave_origin/buildflags/buildflags.gni")
 import("//brave/components/brave_rewards/core/buildflags/buildflags.gni")
 import("//brave/components/psst/buildflags/buildflags.gni")
@@ -138,12 +139,18 @@ template("brave_extra_paks") {
     }
 
     if (enable_extensions) {
-      sources += [ "$root_gen_dir/brave/components/brave_extension/brave_extension_resources.pak" ]
       sources += [ "$root_gen_dir/brave/components/webharvester/webharvester_static.pak" ]
+
+      # Growser-503
+      sources += [ "$root_gen_dir/brave/components/growser_webstore/growser_webstore_static.pak" ]
+      if (enable_brave_extension) {
+        sources += [ "$root_gen_dir/brave/components/brave_extension/brave_extension_resources.pak" ]
+        deps += [ "//brave/components/brave_extension:resources" ]
+      }
 
       deps += [
         "//brave/common/extensions/api",
-        "//brave/components/brave_extension:resources",
+        "//brave/components/growser_webstore:resources",  # Growser-503
 
         # growser (#212): webharvester travels with the browser on every
         # platform. Being in the pak is what makes that true without a

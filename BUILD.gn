@@ -5,6 +5,7 @@
 
 import("//brave/build/config.gni")
 import("//brave/components/ai_chat/core/common/buildflags/buildflags.gni")
+import("//brave/components/brave_extension/buildflags/buildflags.gni")  # Growser-503
 import("//brave/components/brave_vpn/common/buildflags/buildflags.gni")
 import("//brave/tools/crates/build_crate.gni")
 import("//build/config/locales.gni")
@@ -364,7 +365,10 @@ if (is_android) {
 
 if (is_mac) {
   group("framework_bundle_data") {
-    deps = [ "components/brave_extension/extension/brave_extension:brave_extension_framework_bundle_data" ]
+    deps = []
+    if (enable_brave_extension) {  # Growser-503
+      deps += [ "components/brave_extension/extension/brave_extension:brave_extension_framework_bundle_data" ]
+    }
   }
 
   if (enable_brave_vpn_v2_bundling) {
@@ -380,7 +384,7 @@ if (is_mac) {
 group("unpacked_resources") {
   if (!is_mac) {
     deps = []
-    if (enable_extensions) {
+    if (enable_brave_extension) {  # Growser-503
       deps = [
         "//brave/components/brave_extension/extension/brave_extension:locales",
       ]
@@ -529,7 +533,7 @@ if (!is_mac && !is_android && !is_ios) {
     outputs = [ "$brave_dist_dir/locales/{{source_file_part}}" ]
   }
 
-  if (enable_extensions) {
+  if (enable_brave_extension) {  # Growser-503
     group("brave_extensions_locale_dist_resources") {
       deps = [
         "//brave/components/brave_extension/extension/brave_extension:locales",
@@ -749,7 +753,7 @@ action("create_dist_zips") {
         ":brave_locale_dist_resources",
       ]
 
-      if (enable_extensions) {
+      if (enable_brave_extension) {  # Growser-503
         deps += [ ":brave_extensions_locale_dist_resources" ]
       }
     }

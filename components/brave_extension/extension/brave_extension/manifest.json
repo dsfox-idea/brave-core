@@ -18,19 +18,6 @@
     ],
     "persistent": true
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://chrome.google.com/webstore/*",
-        "https://chromewebstore.google.com/*"
-      ],
-      "js": [
-        "out/webstore.bundle.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": true
-    }
-  ],
   "permissions": [
     "activeTab",
     "alarms",

@@ -17,10 +17,9 @@ transpile_web_ui("brave_extension") {
       "brave_extension_background",
       rebase_path("background.ts"),
     ],
-    [
-      "webstore",
-      rebase_path("webstore.ts"),
-    ],
+
+    # Growser-503: the Web Store script moved to
+    # //brave/components/growser_webstore.
   ]
 
   # what is the directory / pack name

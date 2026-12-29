@@ -43,6 +43,9 @@ def CopyAllFilesToStagingDir(
         component_ffmpeg_build,
         verbose,
     )
+    # Growser-503: the extension may be compiled out.
+    if not BraveExtensionBuilt(build_dir):
+        return
     brave_extension_locales_src_dir_path = os.path.realpath(
         os.path.join(
             get_src_dir(),
@@ -129,6 +132,20 @@ def PrepareSetupExec(original_function, options, current_version, prev_version):
         return original_function(options, current_version, prev_version)
     finally:
         options.build_dir = build_dir_before
+
+
+def BraveExtensionBuilt(build_dir):
+    """growser#503: whether brave_extension is in this build, as gn resolved
+    ENABLE_BRAVE_EXTENSION for build_dir. A leftover _locales directory from
+    an earlier build cannot answer that; a missing header refuses."""
+    header = os.path.join(build_dir, 'gen', 'brave', 'components',
+                          'brave_extension', 'buildflags', 'buildflags.h')
+    with open(header, encoding='utf-8') as f:
+        match = re.search(
+            r'BUILDFLAG_INTERNAL_ENABLE_BRAVE_EXTENSION\(\) \(([01])\)',
+            f.read())
+    assert match, 'ENABLE_BRAVE_EXTENSION not found in ' + header
+    return match.group(1) == '1'
 
 
 def CopyExtensionLocalization(

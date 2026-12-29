@@ -14,7 +14,10 @@
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/json/json_reader.h"
-#include "brave/components/brave_extension/grit/brave_extension.h"
+// Growser-503
+#include "brave/components/brave_extension/buildflags/buildflags.h"
+#include "brave/components/growser_webstore/grit/growser_webstore.h"
+#include "brave/components/growser_webstore/growser_webstore.h"
 #include "brave/components/constants/brave_switches.h"
 #include "brave/components/constants/pref_names.h"
 // Growser-212
@@ -34,6 +37,10 @@
 
 #if BUILDFLAG(ENABLE_WEB_DISCOVERY_NATIVE)
 #include "brave/components/web_discovery/common/features.h"
+#endif
+
+#if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
+#include "brave/components/brave_extension/grit/brave_extension.h"
 #endif
 
 namespace extensions {
@@ -72,10 +79,14 @@ BraveComponentLoader::~BraveComponentLoader() = default;
 void BraveComponentLoader::AddDefaultComponentExtensions(
     bool skip_session_components) {
   ComponentLoader::AddDefaultComponentExtensions(skip_session_components);
+#if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
   UpdateBraveExtension();
+#endif
+  AddGrowserWebstoreExtension();  // Growser-503
   UpdateWebharvesterExtension();
 }
 
+#if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
 bool BraveComponentLoader::UseBraveExtensionBackgroundPage() {
 #if BUILDFLAG(ENABLE_WEB_DISCOVERY)
   bool native_enabled = false;
@@ -127,6 +138,21 @@ void BraveComponentLoader::UpdateBraveExtension() {
 
   const auto id = Add(std::move(*manifest), brave_extension_path);
   CHECK_EQ(id, brave_extension_id);
+}
+#endif  // BUILDFLAG(ENABLE_BRAVE_EXTENSION)
+
+// Growser-503: relabels the Web Store button for this browser. Always on: it
+// asks for no permissions and runs only on the Web Store's own pages.
+void BraveComponentLoader::AddGrowserWebstoreExtension() {
+  std::optional<base::DictValue> manifest = base::JSONReader::ReadDict(
+      ui::ResourceBundle::GetSharedInstance().LoadDataResourceString(
+          IDR_GROWSER_WEBSTORE_MANIFEST),
+      base::JSON_PARSE_CHROMIUM_EXTENSIONS);
+  CHECK(manifest) << "invalid Growser Web Store manifest";
+  const auto id =
+      Add(std::move(*manifest),
+          base::FilePath::FromASCII(growser_webstore::kExtensionRoot));
+  CHECK_EQ(id, growser_webstore::kExtensionId);
 }
 
 // Growser-212: webharvester travels with the browser but does not run until

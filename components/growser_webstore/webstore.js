@@ -3,12 +3,24 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // you can obtain one at https://mozilla.org/MPL/2.0/.
 
-import { getLocale } from './background/api/localeAPI'
+// growser#503: moved here from brave_extension, which is compiled out. The
+// labels come from GROWSER_WEBSTORE_LABELS (labels.js, generated at build time
+// from brave_extension's translations), because this extension has no
+// _locales of its own.
 
 const config = { attributes: true, childList: true, subtree: true }
 
+// The row for the browser's language: exact, then the language alone, then
+// English.
+const labelsFor = (language) => {
+  const table = globalThis.GROWSER_WEBSTORE_LABELS
+  const name = language.replace('-', '_')
+  return table[name] || table[name.split('_')[0]] || table.en_US
+}
+const labels = labelsFor(chrome.i18n.getUILanguage())
+
 // Growser-366: the translated labels name Brave; the button names this browser.
-const rebrand = (label: string) => label.replace(/\bBrave\b/g, 'Growser')
+const rebrand = (label) => label.replace(/\bBrave\b/g, 'Growser')
 
 const callback = () => {
   const buttonQueries = [
@@ -17,17 +29,17 @@ const callback = () => {
   ]
   for (const button of document.querySelectorAll(buttonQueries.join(','))) {
     const text = button.textContent || ''
-    if (text === getLocale('addToChrome')) {
+    if (text === labels.addToChrome) {
       button.textContent = rebrand(  // Growser-366
-        getLocale('addToBrave') || text.replace('Chrome', 'Brave'))
-    } else if (text === getLocale('removeFromChrome')) {
+        labels.addToBrave || text.replace('Chrome', 'Brave'))
+    } else if (text === labels.removeFromChrome) {
       button.textContent = rebrand(  // Growser-366
-        getLocale('removeFromBrave') || text.replace('Chrome', 'Brave'))
+        labels.removeFromBrave || text.replace('Chrome', 'Brave'))
     }
   }
 }
 
-const observer: MutationObserver = new MutationObserver(callback)
+const observer = new MutationObserver(callback)
 
 // At https://chromewebstore.google.com, "*Chrome" buttons are displayed
 // shortly after the first paint, and long before either `DOMContentLoaded` or

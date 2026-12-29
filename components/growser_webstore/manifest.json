@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Growser Web Store",
+  "version": "1.0.0",
+  "description": "Names Growser on the Chrome Web Store buttons.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chrome.google.com/webstore/*",
+        "https://chromewebstore.google.com/*"
+      ],
+      "js": [
+        "labels.js",
+        "webstore.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsIjliWhOi+fJfrh58xsVHmv0BG0Lln8sQ/8Q8eBzTIFBCr10gY+l7ot2rSjSSohJyRHowMWNBzbiSOMmWFJeRmA9jsRZ/CFvL/BiWzTuMyHDY2+vFmfDU4/yWAWpjpR62JXhtd+MrTR6pFlRH1Y8Gso08kNSOCCxDJ9FKL+OTQAdurmmhnAql1bzMCckRHLqBLcGQIhixEvytqyFw/zOFy2e4Yyor4Comj5XBFqKZmK3fha9gQBRfc+VXzFhWQyXTrdhcpFT7sqyaXCCXpv/hqVOlpstyy2cxgrlqAu6R9NsRCUFBpu5kIVuWnZ1tXAf/j7ls9mfu0g31RvWjeB2HQIDAQAB"
+}

@@ -8,6 +8,7 @@ import("//brave/browser/ui/config.gni")
 import("//brave/browser/updater/buildflags.gni")
 import("//brave/build/config.gni")
 import("//brave/components/brave_ads/buildflags/buildflags.gni")
+import("//brave/components/brave_extension/buildflags/buildflags.gni")  # Growser-503
 import("//brave/components/brave_education/buildflags.gni")
 import("//brave/components/brave_news/common/buildflags/buildflags.gni")
 import("//brave/components/brave_origin/buildflags/buildflags.gni")
@@ -1457,8 +1458,6 @@ source_set("ui") {
 
     deps += [
       # "//brave/browser/extensions",
-      "//brave/components/brave_extension:generated_resources",
-      "//brave/components/brave_extension:static_resources",
       "//brave/components/brave_origin/buildflags",
       "//brave/components/resources:static_resources",
       "//brave/components/resources:strings_grit",
@@ -1469,6 +1468,14 @@ source_set("ui") {
       "//extensions/common:common_constants",
       "//ui/base/dragdrop:types",
     ]
+
+    # Growser-503
+    if (enable_brave_extension) {
+      deps += [
+        "//brave/components/brave_extension:generated_resources",
+        "//brave/components/brave_extension:static_resources",
+      ]
+    }
   }
 
   if (enable_custom_background) {

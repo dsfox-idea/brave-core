@@ -12,10 +12,12 @@
 #include "base/strings/strcat.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/test/bind.h"
+#include "brave/components/brave_extension/buildflags/buildflags.h"  // Growser-503
 #include "brave/components/brave_shields/core/common/brave_shield_constants.h"
 #include "brave/components/constants/brave_paths.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/components/constants/webui_url_constants.h"
+#include "brave/components/growser_webstore/growser_webstore.h"  // Growser-503
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
@@ -40,6 +42,8 @@
 #include "extensions/browser/extension_system.h"
 #include "extensions/common/constants.h"
 #include "extensions/common/manifest_handlers/background_info.h"
+#include "extensions/common/manifest_handlers/content_scripts_handler.h"  // Growser-503
+#include "extensions/common/permissions/permissions_data.h"  // Growser-503
 #include "net/dns/mock_host_resolver.h"
 #include "ui/base/mojom/window_open_disposition.mojom.h"
 #include "url/origin.h"
@@ -442,7 +446,10 @@ IN_PROC_BROWSER_TEST_F(BraveContentBrowserClientTest, CheckExpectedExtensions) {
   // Info: This checkup will not cover on-demand component extension
   // installation.
   std::set<std::string> expected_extensions = {
+#if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
       brave_extension_id,
+#endif
+      growser_webstore::kExtensionId,  // Growser-503
       extension_misc::kPdfExtensionId,
   };
 
@@ -453,11 +460,31 @@ IN_PROC_BROWSER_TEST_F(BraveContentBrowserClientTest, CheckExpectedExtensions) {
 
   EXPECT_EQ(expected_extensions, installed_extensions);
 
+#if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
   const auto* brave_extension =
       registry->GetInstalledExtension(brave_extension_id);
 
   // Brave Extension background page should be disabled by default.
   EXPECT_FALSE(extensions::BackgroundInfo::HasBackgroundPage(brave_extension));
+#endif
+
+  // Growser-503: the Web Store label asks for no API and no host; it only
+  // runs its content script on the Web Store.
+  const auto* webstore =
+      registry->GetInstalledExtension(growser_webstore::kExtensionId);
+  ASSERT_TRUE(webstore);
+  const auto& permissions = webstore->permissions_data()->active_permissions();
+  EXPECT_TRUE(permissions.apis().empty());
+  EXPECT_TRUE(permissions.explicit_hosts().is_empty());
+  EXPECT_FALSE(extensions::BackgroundInfo::HasBackgroundPage(webstore));
+  for (const auto& script :
+       extensions::ContentScriptsInfo::GetContentScripts(webstore)) {
+    for (const auto& pattern : script->url_patterns()) {
+      EXPECT_TRUE(pattern.host() == "chromewebstore.google.com" ||
+                  pattern.host() == "chrome.google.com")
+          << pattern.GetAsString();
+    }
+  }
 }
 
 #if BUILDFLAG(IS_WIN)

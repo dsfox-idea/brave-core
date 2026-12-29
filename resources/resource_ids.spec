@@ -282,6 +282,11 @@
   "brave/components/webharvester/resources.grd": {
     "includes": [54500],
   },
+  # growser#503: the Web Store label, which brave_extension used to set.
+  # Next to webharvester's block, ten ids after it (it uses ten).
+  "brave/components/growser_webstore/resources.grd": {
+    "includes": [54520],
+  },
   # WARNING: The IDs range is 2^16-1. Check
   # out/<BUILD_TYPE>/gen/brave/resources/brave_resource_ids for how much the
   # ids got expanded for the build.
