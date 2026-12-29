@@ -1,13 +1,13 @@
 diff --git a/chrome/browser/extensions/external_provider_impl.cc b/chrome/browser/extensions/external_provider_impl.cc
-index ba8b69a1b094c86d659991b5f2d73bede372ae13..9a68bf864e06de3d3a58230e2ab1643b99d9fe8c 100644
+index ba8b69a1b094c86d659991b5f2d73bede372ae13..840d38f47a02b85ca06240abaf195a2dd07d9a8c 100644
 --- a/chrome/browser/extensions/external_provider_impl.cc
 +++ b/chrome/browser/extensions/external_provider_impl.cc
 @@ -182,6 +182,10 @@ void ExternalProviderImpl::SetPrefs(base::DictValue prefs) {
    if (!service_)
      return;
  
-+  growser::KeepInstalledFromChromeKey(  // Growser-512
-+      prefs, ExtensionRegistry::Get(profile_), crx_location_,
++  growser::KeepInstalledFromChromeKey(  // Growser-512, Growser-519
++      prefs, profile_, crx_location_,
 +      download_location_);
 +
    InstallStageTracker* install_stage_tracker =
@@ -17,8 +17,8 @@ index ba8b69a1b094c86d659991b5f2d73bede372ae13..9a68bf864e06de3d3a58230e2ab1643b
    if (!service_)
      return;
  
-+  growser::KeepInstalledFromChromeKey(  // Growser-512
-+      prefs, ExtensionRegistry::Get(profile_), crx_location_,
++  growser::KeepInstalledFromChromeKey(  // Growser-512, Growser-519
++      prefs, profile_, crx_location_,
 +      download_location_);
 +
    std::set<std::string> removed_extensions;

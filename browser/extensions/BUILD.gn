@@ -106,7 +106,9 @@ source_set("extensions") {
   deps = [
     "//chrome/browser/extensions",
     "//chrome/browser/profiles:profile",
+    "//components/prefs",
     "//components/update_client:network_impl",
+    "//components/user_prefs",
     "//content/public/browser",
     "//extensions/common",
     "//google_apis",

@@ -24,3 +24,12 @@ substitutions:
         // Growser-512: defined in chromium_src from this reader of one key.
         static base::DictValue GrowserLoadPrefsFromKey(
             const wchar_t* kRegistryExtensions) {
+  - description: |
+      Watch Google Chrome's registry key too once the first load is done
+      (growser#518). GrowserWatchChromeKeys() is defined in chromium_src.
+    regex:
+      pattern: |2-
+          attempted_watching_registry_ = true;
+      replace: |2-
+          GrowserWatchChromeKeys();  // Growser-518
+          attempted_watching_registry_ = true;
