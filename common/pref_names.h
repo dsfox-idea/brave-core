@@ -27,4 +27,10 @@ inline constexpr char kGrowserUpdatesEnabled[] = "growser.updates_enabled";
 inline constexpr char kGrowserStrictLaunchProtection[] =
     "growser.protection.strict_launch";
 
+// Growser-505: local-state boolean, set by every run on the default user data
+// directory and never cleared. The switch gate reads it from the Local State
+// file, so the main profile stays the main profile when a launcher moves the
+// default (XDG_CONFIG_HOME, HOME, CFFIXED_USER_HOME).
+inline constexpr char kGrowserMainProfile[] = "growser.main_profile";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

@@ -14,6 +14,11 @@ namespace growser {
 bool StrictLaunchProtectionAtStartup();
 void SetStrictLaunchProtectionAtStartup(bool on);
 
+// growser#505: whether start-up found the main-profile mark in the Local State
+// of the directory it opened.
+bool MainProfileAtStartup();
+void SetMainProfileAtStartup(bool main_profile);
+
 }  // namespace growser
 
 #endif  // BRAVE_BROWSER_GROWSER_LAUNCH_PROTECTION_H_

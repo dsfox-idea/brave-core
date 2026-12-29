@@ -20,9 +20,12 @@
 #include "base/test/scoped_path_override.h"
 #include "brave/browser/growser_launch_protection.h"
 #include "brave/common/growser_origin_trials.h"
+#include "brave/common/pref_names.h"
 #include "build/build_config.h"
 #include "chrome/common/chrome_paths.h"
 #include "chrome/common/chrome_paths_internal.h"
+#include "components/prefs/pref_registry_simple.h"
+#include "components/prefs/testing_pref_service.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #if BUILDFLAG(IS_WIN)
@@ -254,6 +257,7 @@ class GrowserStrictLaunchProtectionTest
  protected:
   void TearDown() override {
     SetStrictLaunchProtectionAtStartup(false);
+    SetMainProfileAtStartup(false);
     GrowserMainProfileSwitchGateTest::TearDown();
   }
 
@@ -268,20 +272,63 @@ class GrowserStrictLaunchProtectionTest
 
 constexpr char kStrictOn[] =
     R"({"growser": {"protection": {"strict_launch": true}}})";
+constexpr char kMainProfile[] = R"({"growser": {"main_profile": true}})";
 
 TEST_F(GrowserStrictLaunchProtectionTest, ReadsTheSettingFromLocalState) {
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));  // No file.
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);  // No file.
   WriteLocalState(default_dir_, "{not json");
   // A broken file reads as off: it takes writing to the profile, and a
   // refused run would never let Chromium replace it.
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);
   WriteLocalState(default_dir_,
                   R"({"growser": {"protection": {"strict_launch": false}}})");
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);
   WriteLocalState(default_dir_, R"({"growser": {}})");
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);
   WriteLocalState(default_dir_, kStrictOn);
-  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_TRUE(ReadLaunchFlags(default_dir_).strict);
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).main_profile);
+  WriteLocalState(default_dir_, kMainProfile);
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);
+  EXPECT_TRUE(ReadLaunchFlags(default_dir_).main_profile);
+}
+
+// growser#505: a launcher moves the default directory (XDG_CONFIG_HOME, HOME,
+// CFFIXED_USER_HOME) and names the real profile with --user-data-dir. The
+// real profile is "another directory" then, and only its mark tells.
+TEST_F(GrowserStrictLaunchProtectionTest,
+       MarkedMainProfileRefusesSwitchesWhereverTheDefaultIs) {
+  const base::FilePath real_profile = OtherDir();
+  WriteLocalState(real_profile, kMainProfile);
+  base::ScopedPathOverride user_data_dir(chrome::DIR_USER_DATA, real_profile,
+                                         /*is_absolute=*/true,
+                                         /*create=*/false);
+  base::CommandLine command_line = CommandLineWithEverySwitch();
+  EXPECT_TRUE(GuardMainProfileAtStartup(command_line));
+  EXPECT_FALSE(chrome::IsUsingDefaultDataDirectory().value_or(true));
+  EXPECT_TRUE(MainProfileAtStartup());
+  EXPECT_FALSE(StrictLaunchProtectionAtStartup());
+  ExpectRefusedSwitchesGone(command_line);
+}
+
+TEST(GrowserMainProfileMarkTest, OnlyTheDefaultDirectorySetsItAndNoneClears) {
+  TestingPrefServiceSimple local_state;
+  local_state.registry()->RegisterBooleanPref(kGrowserMainProfile, false);
+
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(false);
+  RecordMainProfile(local_state);
+  EXPECT_FALSE(local_state.GetBoolean(kGrowserMainProfile));
+
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(true);
+  RecordMainProfile(local_state);
+  EXPECT_TRUE(local_state.GetBoolean(kGrowserMainProfile));
+
+  // A run on another directory - a moved default too - keeps the mark.
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(false);
+  RecordMainProfile(local_state);
+  EXPECT_TRUE(local_state.GetBoolean(kGrowserMainProfile));
+
+  chrome::SetUsingDefaultUserDataDirectoryForTesting(std::nullopt);
 }
 
 TEST_F(GrowserStrictLaunchProtectionTest, OnRefusesMoreOnTheDefaultDirectory) {
@@ -379,13 +426,14 @@ TEST_F(GrowserStrictLaunchProtectionTest, KeepsBravesOwnOriginTrialKeys) {
 TEST_F(GrowserStrictLaunchProtectionTest, LocalStateHeldShutReadsAsOn) {
   WriteLocalState(default_dir_,
                   R"({"growser": {"protection": {"strict_launch": false}}})");
-  EXPECT_FALSE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_FALSE(ReadLaunchFlags(default_dir_).strict);
   base::File held(default_dir_.Append(FILE_PATH_LITERAL("Local State")),
                   base::File::FLAG_OPEN | base::File::FLAG_READ |
                       base::File::FLAG_WIN_EXCLUSIVE_READ |
                       base::File::FLAG_WIN_EXCLUSIVE_WRITE);
   ASSERT_TRUE(held.IsValid());
-  EXPECT_TRUE(ReadStrictLaunchProtection(default_dir_));
+  EXPECT_TRUE(ReadLaunchFlags(default_dir_).strict);
+  EXPECT_TRUE(ReadLaunchFlags(default_dir_).main_profile);
 }
 #endif
 
@@ -424,6 +472,13 @@ TEST_F(GrowserMainProfileSwitchGateTest, RelayedCommandLine) {
   base::CommandLine to_other_profile = CommandLineWithEverySwitch();
   GuardCommandLine(to_other_profile);
   ExpectEverySwitchKept(to_other_profile);
+
+  // growser#505: the running browser is on the marked main profile.
+  SetMainProfileAtStartup(true);
+  base::CommandLine to_marked_profile = CommandLineWithEverySwitch();
+  GuardCommandLine(to_marked_profile);
+  ExpectRefusedSwitchesGone(to_marked_profile);
+  SetMainProfileAtStartup(false);
 
   chrome::SetUsingDefaultUserDataDirectoryForTesting(std::nullopt);
 }

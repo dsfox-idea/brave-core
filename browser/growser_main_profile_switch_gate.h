@@ -14,12 +14,15 @@ class CommandLine;
 class FilePath;
 }  // namespace base
 
+class PrefService;
+
 // brave-core#122: switches that hand the main profile to whoever starts the
 // browser (a debugging port, extensions, a replaced DevTools front-end,
 // programs launched in place of the browser's own processes, ...) are
 // removed when the browser runs on the default user data directory - from
 // its own command line before anything reads them, and from a command line a
-// second launch relays to it. Any other --user-data-dir keeps them, which is
+// second launch relays to it. A directory the default once was keeps the
+// protection (growser#505). Any other --user-data-dir keeps them, which is
 // how tests and our tools run.
 namespace growser {
 
@@ -32,13 +35,22 @@ bool IsSameDirectory(const base::FilePath& a, const base::FilePath& b);
 base::FilePath SpellLikeDefault(const base::FilePath& user_data_dir,
                                 const base::FilePath& default_dir);
 
-// growser#499: the "Strict launch protection" setting as the Local State file
-// in |user_data_dir| has it. Read from the file because start-up gates the
-// switches before anything loads Local State. False when the file is missing
-// or does not set it, or cannot be parsed; true when it is there but cannot
-// be read.
-// GuardMainProfileAtStartup() records it in growser_launch_protection.h.
-bool ReadStrictLaunchProtection(const base::FilePath& user_data_dir);
+// What the Local State file in |user_data_dir| says about the launch. Read
+// from the file because start-up gates the switches before anything loads
+// Local State. Both are false when the file is missing, does not set them, or
+// cannot be parsed; both are true when it is there but cannot be read.
+// GuardMainProfileAtStartup() records them in growser_launch_protection.h.
+struct LaunchFlags {
+  // growser#499: the "Strict launch protection" setting.
+  bool strict = false;
+  // growser#505: a run on the default directory has used this one.
+  bool main_profile = false;
+};
+LaunchFlags ReadLaunchFlags(const base::FilePath& user_data_dir);
+
+// growser#505: marks |local_state| as the main profile's when this run is on
+// the default user data directory. Never clears the mark.
+void RecordMainProfile(PrefService& local_state);
 
 // Removes every gated switch from |command_line|, and with |strict| the
 // strict-protection switches too (also --no-sandbox on Linux outside the
@@ -60,7 +72,8 @@ bool GuardMainProfileAtStartup(base::CommandLine& command_line);
 // Removes the gated switches from |command_line| - its own command line at
 // start-up, and a command line a second launch relays to it: the
 // brave-core#122 ones when this browser runs on the default user data
-// directory, all of them on any directory that turned strict protection on.
+// directory or on one marked as the main profile (growser#505), all of them
+// on any directory that turned strict protection on.
 void GuardCommandLine(base::CommandLine& command_line);
 
 }  // namespace growser

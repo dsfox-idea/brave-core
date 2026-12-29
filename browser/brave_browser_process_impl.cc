@@ -72,6 +72,10 @@
 #include "brave/browser/brave_stats/brave_stats_updater.h"
 #endif
 
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#include "brave/browser/growser_main_profile_switch_gate.h"
+#endif
+
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
 #include "chrome/browser/extensions/chrome_component_extension_resource_manager.h"
 #include "chrome/browser/extensions/chrome_extensions_browser_client.h"
@@ -193,6 +197,12 @@ void BraveBrowserProcessImpl::Init() {
 
   // growser#508: before the first profile registers its prefs, which read it.
   growser_ru_trust::RuTrustUpdater::SnapshotAtStartup(local_state());
+
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+  // growser#505: the switch gate knows this directory by the mark from now
+  // on, wherever a launcher moves the default.
+  growser::RecordMainProfile(*local_state());
+#endif
 
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // ChromeComponentExtensionResourceManager's Data needs to be LazyInit'ed on

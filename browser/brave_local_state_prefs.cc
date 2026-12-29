@@ -212,7 +212,8 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterBooleanPref(kGrowserUpdatesEnabled, true);  // Growser-gh115
 #endif
   registry->RegisterBooleanPref(kGrowserStrictLaunchProtection,
-                                false);  // Growser-499
+                                false);                       // Growser-499
+  registry->RegisterBooleanPref(kGrowserMainProfile, false);  // Growser-505
 #if !BUILDFLAG(IS_ANDROID)
   // Growser-gh17: Memory Saver is on, in its Balanced mode (the upstream
   // default aggressiveness), until the user chooses otherwise.
