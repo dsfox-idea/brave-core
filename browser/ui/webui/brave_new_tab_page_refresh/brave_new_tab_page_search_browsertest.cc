@@ -232,6 +232,21 @@ IN_PROC_BROWSER_TEST_F(BraveNewTabPageSearchBrowserTest,
     })()
   )js"})));
 
+  // Growser-497: the page says why nothing opened.
+  EXPECT_EQ(true, content::EvalJs(contents, R"js(
+    (async () => {
+      for (let i = 0; i < 200; ++i) {
+        const hint = document.querySelector('.address-refused');
+        if (hint) {
+          return hint.getAttribute('role') === 'status' &&
+                 hint.textContent.length > 0;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      return false;
+    })()
+  )js"));
+
   // Requests to the browser go over one pipe in order, so an opened or
   // searched local address would arrive before this query.
   const GURL url = Submit(contents, "next query");

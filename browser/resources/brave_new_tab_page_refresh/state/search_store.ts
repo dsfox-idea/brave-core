@@ -75,7 +75,9 @@ export function defaultSearchStore(): SearchStore {
       async getUrlFromSearchInput() {
         return null
       },
-      openSearch(query, event) {},
+      async openSearch(query, event) {
+        return true
+      },
       openUrlFromSearch(url, event) {},
       setDefaultSearchEngineAsBraveSearch() {},
       reportSearchBoxHidden() {},
@@ -104,7 +106,8 @@ export interface SearchActions {
   openAutocompleteMatch: (index: number, event: ClickEvent) => void
   stopAutocomplete: () => void
   getUrlFromSearchInput: (query: string) => Promise<string | null>
-  openSearch: (query: string, event: ClickEvent) => void
+  // Growser-497: false when the browser refuses the typed address.
+  openSearch: (query: string, event: ClickEvent) => Promise<boolean>
   openUrlFromSearch: (url: string, event: ClickEvent) => void
   setDefaultSearchEngineAsBraveSearch: () => void
   reportSearchBoxHidden: () => void

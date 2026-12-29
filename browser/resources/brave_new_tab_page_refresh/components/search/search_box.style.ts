@@ -3,7 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import { color, effect } from '@brave/nala/tokens/css/variables'
+import { color, effect, font } from '@brave/nala/tokens/css/variables'
 import { scoped } from '$web-common/scoped_css'
 
 export const style = scoped.css`
@@ -156,5 +156,13 @@ style.passthrough.css`
     max-height: 100%;
     flex: 1 1 auto;
     overflow-y: auto;
+  }
+
+  /* Growser-497: the line that says why Enter opened nothing. */
+  .results-container > .address-refused {
+    flex: none;
+    padding: 12px 16px;
+    font: ${font.default.regular};
+    color: ${color.text.secondary};
   }
 `

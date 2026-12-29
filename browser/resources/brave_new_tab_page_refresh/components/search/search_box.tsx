@@ -8,7 +8,7 @@ import Icon from '@brave/nala/react/icon'
 
 import { useSearchState } from '../../context/search_context'
 import { useSearchInputState } from './search_input_state'
-import { getSearchPlaceholder } from '../../lib/strings'
+import { getSearchPlaceholder, getString } from '../../lib/strings'
 import { Popover } from '../common/popover'
 import { EngineIcon } from './engine_icon'
 import { SearchResults } from './search_results'
@@ -94,6 +94,12 @@ export function SearchBox() {
           </button>
         </div>
         <div className='results-container'>
+          {inputState.addressRefused && (
+            // Growser-497: Enter did nothing for a refused address, silently.
+            <div className='address-refused' role='status'>
+              {getString(S.NEW_TAB_SEARCH_BOX_ADDRESS_REFUSED)}
+            </div>
+          )}
           <SearchResults
             options={inputState.resultOptions}
             selectedOption={inputState.selectedResultOption}

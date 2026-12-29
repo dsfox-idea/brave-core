@@ -6,7 +6,7 @@
 import * as React from 'react'
 
 import { useBackgroundActions } from '../../context/background_context'
-import { braveSearchHost } from '../../state/search_store'
+import { AutocompleteMatch, braveSearchHost } from '../../state/search_store'
 import {
   useSearchMatches,
   useSearchActions,
@@ -73,6 +73,21 @@ export function useRichMediaMessageHandler(
   )
 }
 
+// Growser-498: the takeover frame's content comes from a sponsor, so it sees
+// what the user typed and the engine's suggestions for it - nothing from the
+// profile: no history, bookmarks, tabs, past searches or cached calculator
+// answers. A list of what may pass, so a new match type stays out.
+const richMediaMatchTypes = new Set([
+  'search-what-you-typed',
+  'search-suggest',
+  'search-suggest-entity',
+  'search-suggest-infinite',
+])
+
+export function matchesForRichMedia(matches: AutocompleteMatch[]) {
+  return matches.filter((match) => richMediaMatchTypes.has(match.type))
+}
+
 // Posts a message to the rich media background iframe containing the current
 // list of search matches.
 function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
@@ -93,7 +108,7 @@ function useBraveSearchAutocomplete(frameHandle?: RichMediaFrameHandle) {
     const postSearchMatches = debounce(() => {
       frameHandle.postMessage({
         type: 'richMediaSearchMatches',
-        value: searchMatches,
+        value: matchesForRichMedia(searchMatches), // Growser-498
       })
     }, 120)
 

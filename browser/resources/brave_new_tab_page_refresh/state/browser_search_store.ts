@@ -184,8 +184,9 @@ export function createSearchStore() {
       return url ?? null
     },
 
-    openSearch(query, event) {
-      newTabProxy.handler.openSearch(query, event)
+    async openSearch(query, event) {
+      const { opened } = await newTabProxy.handler.openSearch(query, event)
+      return opened
     },
 
     openUrlFromSearch(url, event) {

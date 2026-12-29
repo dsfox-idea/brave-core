@@ -35,6 +35,10 @@ export function useSearchInputState(inputKey: string) {
 
   const [query, setQuery] = React.useState('')
   const resolvingSubmission = React.useRef(false)
+  // Growser-497: the browser refused to open the submitted text; cleared by
+  // any edit, and a refusal answering an edited text is ignored.
+  const [addressRefused, setAddressRefused] = React.useState(false)
+  const edits = React.useRef(0)
   const reportedEngine = React.useRef<typeof prepopulateId>(undefined)
   const [searchInputUrl, setSearchInputUrl] = React.useState<{
     query: string
@@ -119,9 +123,10 @@ export function useSearchInputState(inputKey: string) {
     if (!query.trim() || resolvingSubmission.current) {
       return
     }
+    const edit = edits.current
 
     if (!urlFromInput(query)) {
-      actions.openSearch(query, event)
+      void search(event, edit)
       return
     }
 
@@ -134,11 +139,24 @@ export function useSearchInputState(inputKey: string) {
       if (url) {
         actions.openUrlFromSearch(url, event)
       } else {
-        actions.openSearch(query, event)
+        await search(event, edit)
       }
     } finally {
       resolvingSubmission.current = false
     }
+  }
+
+  // Growser-497: `edit` is the edit count when the text was submitted.
+  async function search(event: ClickEvent, edit: number) {
+    if (!(await actions.openSearch(query, event)) && edit === edits.current) {
+      setAddressRefused(true)
+    }
+  }
+
+  function updateQuery(text: string) {
+    edits.current++
+    setAddressRefused(false)
+    setQuery(text)
   }
 
   function updateSelectedOption(step: number) {
@@ -198,7 +216,7 @@ export function useSearchInputState(inputKey: string) {
       }
       event.preventDefault()
     } else if (event.key === 'Escape') {
-      setQuery('')
+      updateQuery('')
     } else if (event.key === 'ArrowUp') {
       updateSelectedOption(-1)
       event.preventDefault()
@@ -210,7 +228,7 @@ export function useSearchInputState(inputKey: string) {
 
   return {
     query,
-    setQuery,
+    setQuery: updateQuery,
     setActiveInput,
     handleActionKeyDown,
     openSearch: submitInput,
@@ -218,6 +236,7 @@ export function useSearchInputState(inputKey: string) {
     selectedResultOption,
     openResultOption,
     searchEngine,
+    addressRefused, // Growser-497
   }
 }
 
