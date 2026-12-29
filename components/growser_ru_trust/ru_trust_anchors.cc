@@ -85,6 +85,11 @@ base::ListValue GetTrustAnchorsPrefDefault(
     const base::ListValue* withdrawn_domains) {
   const std::set<std::string, std::less<>> names =
       ListedNames(extra_domains, withdrawn_domains);
+  // growser#526: with no DNS subtree left, name constraints leave DNS names
+  // unconstrained and the root would vouch for every domain.
+  if (names.empty()) {
+    return base::ListValue();
+  }
 
   base::ListValue permitted_dns_names;
   permitted_dns_names.reserve(names.size());

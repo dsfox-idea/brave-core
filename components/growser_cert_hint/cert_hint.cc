@@ -47,6 +47,11 @@ SystemStoreCheck& TestCheck() {
   return *check;
 }
 
+AnchorsCheck& TestAnchorsCheck() {
+  static base::NoDestructor<AnchorsCheck> check;
+  return *check;
+}
+
 base::LRUCache<std::string, CertHint>& Hints() {
   static base::NoDestructor<base::LRUCache<std::string, CertHint>> hints(
       kKeptHints);
@@ -83,14 +88,24 @@ bool Verifies(scoped_refptr<net::X509Certificate> chain,
 
 CertHint ChooseCertHint(bool russian_issuer,
                         bool ru_trust_listed,
-                        bool ru_trust_on,
+                        RuTrustState ru_trust,
                         bool setting_would_trust) {
   if (russian_issuer) {
     if (!ru_trust_listed) {
       return CertHint::kRuTrustNotListed;
     }
-    return !ru_trust_on && setting_would_trust ? CertHint::kRuTrustOff
-                                               : CertHint::kNone;
+    if (!setting_would_trust) {
+      return CertHint::kNone;
+    }
+    switch (ru_trust) {
+      case RuTrustState::kOff:
+        return CertHint::kRuTrustOff;
+      case RuTrustState::kWaiting:
+        return CertHint::kRuTrustWaiting;
+      case RuTrustState::kActive:
+        return CertHint::kNone;
+    }
+    return CertHint::kNone;
   }
   return setting_would_trust ? CertHint::kSystemRoots : CertHint::kNone;
 }
@@ -118,6 +133,9 @@ bool SystemStoreWouldTrust(scoped_refptr<net::X509Certificate> chain,
 bool AnchorsWouldTrust(scoped_refptr<net::X509Certificate> chain,
                        const std::string& host,
                        const base::ListValue& anchors) {
+  if (TestAnchorsCheck()) {
+    return TestAnchorsCheck().Run(std::move(chain), host, anchors);
+  }
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
   // The anchors as the pref hands them to the network service.
   net::CertVerifyProc::InstanceParams params;
@@ -175,6 +193,10 @@ bool AnchorsWouldTrust(scoped_refptr<net::X509Certificate> chain,
 
 void SetSystemStoreCheckForTesting(SystemStoreCheck check) {
   TestCheck() = std::move(check);
+}
+
+void SetAnchorsCheckForTesting(AnchorsCheck check) {
+  TestAnchorsCheck() = std::move(check);
 }
 
 void SetCertHint(std::string_view host,

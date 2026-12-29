@@ -171,6 +171,25 @@ TEST(GrowserRuTrustAnchorsTest, UpdateCannotAddPublicSuffixes) {
   EXPECT_EQ(bundled.size() + 1, updated.size());
 }
 
+// growser#526: an anchor with no DNS name left would be constrained by IP only
+// and trusted for every domain, so there is none.
+TEST(GrowserRuTrustAnchorsTest, NoAnchorOnceEveryNameIsWithdrawn) {
+  base::ListValue withdrawn;
+  for (const std::string& name :
+       GetPermittedDnsNames(GetTrustAnchorsPrefDefault())) {
+    withdrawn.Append(name);
+  }
+  ASSERT_FALSE(withdrawn.empty());
+  EXPECT_TRUE(GetTrustAnchorsPrefDefault(nullptr, &withdrawn).empty());
+
+  // One name left keeps the anchor, constrained to it.
+  base::ListValue fetched;
+  fetched.Append("example.ru");
+  EXPECT_EQ(
+      std::vector<std::string>{"example.ru"},
+      GetPermittedDnsNames(GetTrustAnchorsPrefDefault(&fetched, &withdrawn)));
+}
+
 // An empty withdrawal list changes nothing.
 TEST(GrowserRuTrustAnchorsTest, EmptyWithdrawalChangesNothing) {
   base::ListValue withdrawn;
