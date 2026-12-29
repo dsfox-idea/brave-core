@@ -1396,6 +1396,7 @@ test("brave_browser_tests") {
       "//chrome/browser/ui/browser_active_state_manager",
       "//components/os_crypt/async/browser",  # Growser-527
       "//components/os_crypt/async/common",  # Growser-527
+      "//components/os_crypt/browser:keychain_key_provider",  # Growser-527
     ]
   }
 

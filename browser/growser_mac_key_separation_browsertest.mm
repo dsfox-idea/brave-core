@@ -3,14 +3,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
+#include <vector>
 
 #include "base/memory/scoped_refptr.h"
 #include "base/test/test_future.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/common/chrome_paths_internal.h"
 #include "chrome/test/base/in_process_browser_test.h"
+#include "components/os_crypt/async/browser/key_provider.h"
+#include "components/os_crypt/async/browser/keychain_key_provider.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "content/public/test/browser_test.h"
@@ -53,6 +58,33 @@ IN_PROC_BROWSER_TEST_P(GrowserMacKeySeparationTest,
   std::string ciphertext;
   ASSERT_TRUE(encryptor.Get()->EncryptString("growser#527", &ciphertext));
   EXPECT_EQ(OnDefaultDirectory() ? "v10" : "v11", ciphertext.substr(0, 3));
+
+  // What the main profile holds: data under the main key, from the same
+  // (mock) keychain. Only the default directory may decrypt it; elsewhere
+  // the main key must be unavailable, not merely unused for encryption.
+  std::vector<std::pair<os_crypt_async::OSCryptAsync::Precedence,
+                        std::unique_ptr<os_crypt_async::KeyProvider>>>
+      main_key;
+  main_key.emplace_back(
+      10u, std::make_unique<os_crypt_async::KeychainKeyProvider>());
+  os_crypt_async::OSCryptAsync main_profile(std::move(main_key));
+  base::test::TestFuture<scoped_refptr<os_crypt_async::Encryptor>>
+      main_encryptor;
+  main_profile.GetInstance(main_encryptor.GetCallback());
+  std::string main_data;
+  ASSERT_TRUE(main_encryptor.Get()->EncryptString("main profile", &main_data));
+  ASSERT_EQ("v10", main_data.substr(0, 3));
+
+  std::string plaintext;
+  os_crypt_async::Encryptor::DecryptFlags flags;
+  if (OnDefaultDirectory()) {
+    EXPECT_TRUE(encryptor.Get()->DecryptString(main_data, &plaintext, &flags));
+    EXPECT_EQ("main profile", plaintext);
+  } else {
+    EXPECT_FALSE(
+        encryptor.Get()->DecryptString(main_data, &plaintext, &flags));
+    EXPECT_TRUE(flags.temporarily_unavailable);
+  }
 }
 
 INSTANTIATE_TEST_SUITE_P(,
