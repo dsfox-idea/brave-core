@@ -35,6 +35,18 @@ const messagesFor = (locale: string): Record<string, string> => {
     Object.entries(raw).map(([key, value]: [string, any]) => [key, value.message]))
 }
 
+// The script observes the whole document. Each case loads it again, so every
+// observer is disconnected after its case: one left over would relabel the
+// next case's buttons with its own language and hide a broken fallback.
+const observers: MutationObserver[] = []
+const NativeObserver = globalThis.MutationObserver
+class TrackedObserver extends NativeObserver {
+  constructor(callback: MutationCallback) {
+    super(callback)
+    observers.push(this)
+  }
+}
+
 const relabel = async (language: string, html: string) => {
   (chrome.i18n as any).getUILanguage = () => language
   document.body.innerHTML = html
@@ -51,7 +63,14 @@ const labels = () =>
   [...document.querySelectorAll('span')].map((s) => s.textContent)
 
 describe('Web Store button', () => {
+  beforeAll(() => {
+    globalThis.MutationObserver = TrackedObserver
+  })
+  afterAll(() => {
+    globalThis.MutationObserver = NativeObserver
+  })
   afterEach(() => {
+    observers.splice(0).forEach((observer) => observer.disconnect())
     delete (chrome.i18n as any).getUILanguage
     delete (globalThis as any).GROWSER_WEBSTORE_LABELS
     document.body.innerHTML = ''
