@@ -29,6 +29,7 @@ namespace growser_ru_trust {
 // growser#452: `withdrawn_domains` come from the same signed payload, under
 // their own key, and are removed from both lists. Taking a domain away needs a
 // payload that names it; a short or empty one still removes nothing.
+// growser#526: an empty list when no name is left.
 base::ListValue GetTrustAnchorsPrefDefault(
     const base::ListValue* extra_domains = nullptr,
     const base::ListValue* withdrawn_domains = nullptr);
