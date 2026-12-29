@@ -15,8 +15,9 @@ declare_args() {
   enable_brave_extension = enable_extensions
 }
 
-# The extension is the non-native Web Discovery runtime: the background page
-# runs whenever the native implementation is off, at build time or by its
-# feature, so Web Discovery cannot be built without it.
-assert(enable_brave_extension || !enable_web_discovery)
+# Where extensions exist, the extension is the non-native Web Discovery
+# runtime: its background page runs whenever the native implementation is
+# off, at build time or by its feature, so Web Discovery needs it there.
+# Android has no extensions and runs only the native one.
+assert(enable_brave_extension || !enable_extensions || !enable_web_discovery)
 assert(enable_extensions || !enable_brave_extension)

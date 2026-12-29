@@ -726,7 +726,7 @@ action("create_dist_zips") {
     if (!is_mac && !is_android && !is_ios) {
       inputs += get_target_outputs(":brave_dist_resources")
       inputs += get_target_outputs(":brave_locale_dist_resources")
-      if (enable_extensions) {
+      if (enable_brave_extension) {  # Growser-503
         foreach(locale, platform_pak_locales) {
           inputs += get_target_outputs(":brave_shields_locales_${locale}")
         }
