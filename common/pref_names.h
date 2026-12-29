@@ -27,6 +27,12 @@ inline constexpr char kGrowserUpdatesEnabled[] = "growser.updates_enabled";
 inline constexpr char kGrowserStrictLaunchProtection[] =
     "growser.protection.strict_launch";
 
+// Growser-501: local-state boolean, off by default. An accepted extension
+// prompt that grants permissions first asks the OS to confirm the user
+// (Touch ID, Windows Hello, or the system password).
+inline constexpr char kGrowserConfirmExtensionInstalls[] =
+    "growser.protection.confirm_extension_installs";
+
 // Growser-505: local-state boolean, set by every run on the default user data
 // directory and never cleared. The switch gate reads it from the Local State
 // file, so the main profile stays the main profile when a launcher moves the

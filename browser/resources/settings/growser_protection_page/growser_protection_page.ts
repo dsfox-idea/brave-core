@@ -6,7 +6,7 @@
 // growser#499: Settings > Privacy and security > Browser protection. Strict
 // launch protection and the Russian CA (#500) are read at start-up, so a
 // change to them offers a restart; trust in the system's roots applies at
-// once.
+// once, and so does confirming extensions with the OS (#501).
 
 import '//resources/cr_elements/cr_button/cr_button.js'
 import '../controls/settings_toggle_button.js'
@@ -35,11 +35,17 @@ class SettingsGrowserProtectionPageElement
     return {
       showRestart_: Boolean,
       showRuTrustRestart_: Boolean,
+      // growser#501
+      extensionAuthAvailable_: {
+        type: Boolean,
+        value: () => loadTimeData.getBoolean('growserExtensionAuthAvailable'),
+      },
     }
   }
 
   private declare showRestart_: boolean
   private declare showRuTrustRestart_: boolean
+  private declare extensionAuthAvailable_: boolean
 
   // growser#509: from the pref as loaded and on every change, so a page
   // opened after the switch was flipped still offers the restart.

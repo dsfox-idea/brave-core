@@ -12,6 +12,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "brave/browser/growser_launch_protection.h"  // Growser-499
+#include "brave/browser/extensions/growser_install_auth.h"  // Growser-501
 #include "brave/browser/shell_integrations/buildflags/buildflags.h"
 #include "brave/browser/ui/webui/brave_settings_ui.h"
 #include "brave/browser/ui/webui/settings/brave_privacy_handler.h"
@@ -670,6 +671,11 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"growserSystemRootsDesc", IDS_SETTINGS_GROWSER_SYSTEM_ROOTS_DESC},
       {"growserRuTrustLabel", IDS_SETTINGS_GROWSER_RU_TRUST_LABEL},
       {"growserRuTrustDesc", IDS_SETTINGS_GROWSER_RU_TRUST_DESC},
+      // Growser-501
+      {"growserConfirmExtensionsLabel",
+       IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_LABEL},
+      {"growserConfirmExtensionsDesc",
+       IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_DESC},
 
       // Referenced by the settings menu template in every build, thus added
       // outside of the BUILDFLAG(ENABLE_AI_CHAT)
@@ -1299,6 +1305,9 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
   // Growser-500: likewise for trusting the Russian national CA.
   html_source->AddBoolean("growserRuTrustAtStartup",
                           growser_ru_trust::RuTrustUpdater::EnabledAtStartup());
+  // Growser-501: the row is offered only where the OS can confirm the user.
+  html_source->AddBoolean("growserExtensionAuthAvailable",
+                          growser::ExtensionInstallAuthAvailable());
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",

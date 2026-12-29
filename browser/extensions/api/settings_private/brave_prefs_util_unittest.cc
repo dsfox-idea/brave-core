@@ -76,4 +76,11 @@ TEST_F(BravePrefsUtilTest, CertificateTrustRowsAreReachableFromSettings) {
       growser_ru_trust::kRuTrustEnabledPref));
 }
 
+// growser#501: and the row that confirms extension installs.
+TEST_F(BravePrefsUtilTest, ConfirmExtensionInstallsRowIsReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
+      kGrowserConfirmExtensionInstalls));
+}
+
 }  // namespace extensions
