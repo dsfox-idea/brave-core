@@ -8,16 +8,21 @@
 
 #include <string>
 
+#include "base/files/file_util.h"
+#include "base/json/string_escape.h"
+#include "base/path_service.h"
 #include "base/strings/strcat.h"
 #include "base/test/run_until.h"
 #include "brave/browser/growser_launch_protection.h"
 #include "brave/browser/growser_storage_crypto_startup.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
+#include "brave/components/growser_storage_crypto/storage_key.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
+#include "chrome/common/chrome_paths.h"
 #include "chrome/test/base/in_process_browser_test.h"
 #include "chrome/test/base/ui_test_utils.h"
 #include "components/prefs/pref_service.h"
@@ -110,4 +115,39 @@ IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
             content::EvalJs(
                 browser()->tab_strip_model()->GetActiveWebContents(),
                 base::StrCat({kDeepQuery, kRow, ".subLabel"})));
+}
+
+// growser#502: encryption on, and its key unreadable this run.
+class GrowserProtectionSettingsNoKeyBrowserTest
+    : public GrowserProtectionSettingsBrowserTest {
+ protected:
+  void SetUpLocalStatePrefService(PrefService* local_state) override {
+    GrowserProtectionSettingsBrowserTest::SetUpLocalStatePrefService(
+        local_state);
+    local_state->SetBoolean(kGrowserEncryptStorage, true);
+  }
+
+  bool SetUpUserDataDirectory() override {
+    base::FilePath user_data;
+    return base::PathService::Get(chrome::DIR_USER_DATA, &user_data) &&
+           base::WriteFile(
+               user_data.Append(growser_storage_crypto::kKeyFileName),
+               "not a key");
+  }
+};
+
+// The row says what turning it off costs, and can be turned off.
+IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsNoKeyBrowserTest,
+                       EncryptStorageRowWarnsWithoutTheKey) {
+  ASSERT_TRUE(growser::StorageKeyMissing());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                           GURL("chrome://settings/privacy")));
+  ASSERT_TRUE(WaitForJs("shown('encryptStorage')"));
+  constexpr char kRow[] =
+      "page().shadowRoot.querySelector('#encryptStorage')";
+  EXPECT_TRUE(WaitForJs(base::StrCat({"!", kRow, ".disabled"})));
+  EXPECT_TRUE(WaitForJs(base::StrCat(
+      {kRow, ".subLabel === ",
+       base::GetQuotedJSONString(l10n_util::GetStringUTF8(
+           IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_KEY_MISSING))})));
 }

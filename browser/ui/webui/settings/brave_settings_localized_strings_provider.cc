@@ -1321,7 +1321,7 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
   // and whether this run found its key.
   html_source->AddBoolean("growserEncryptStorageAtStartup",
                           growser::EncryptStorageAtStartup());
-  html_source->AddBoolean("growserEncryptStorageKeyMissing",
+  html_source->AddBoolean("growserEncryptStorageNoKey",
                           growser::StorageKeyMissing());
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
