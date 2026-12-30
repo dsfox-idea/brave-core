@@ -477,4 +477,17 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
   return *s_brave_allowlist;
 }
 
+// Growser-501: the switch that confirms extensions with the OS is read here
+// but set only through Settings' own handler, which asks the OS before it
+// turns the switch off (growser::SetConfirmExtensions). Chromium keeps its
+// reauth-protected autofill switch out of settingsPrivate the same way.
+settings_private::SetPrefResult BravePrefsUtil::SetPref(
+    const std::string& name,
+    const base::Value* value) {
+  if (name == kGrowserConfirmExtensionInstalls) {
+    return settings_private::SetPrefResult::PREF_NOT_MODIFIABLE;
+  }
+  return PrefsUtil::SetPref(name, value);
+}
+
 }  // namespace extensions

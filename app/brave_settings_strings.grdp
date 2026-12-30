@@ -1800,7 +1800,7 @@
     </message>
   </if>
   <message name="IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_DESC" desc="Explanation under the toggle that makes the browser ask the operating system to confirm the user before an extension gets permissions">
-    Installing an extension that asks for permissions, turning one back on after it asked for more, and giving it more later all need your confirmation. Without a fingerprint or face, the system asks for its password.
+    Installing an extension that asks for permissions, turning one back on after an update asked for more, and an extension's own requests for more permissions need your confirmation. So does turning this off. Without a fingerprint or face, the system asks for its password.
   </message>
   <!-- Growser-459: Settings > Get started > New tab page, the background. -->
   <message name="IDS_SETTINGS_GROWSER_NEW_TAB_SHOW_BACKGROUND_IMAGE" desc="Label of the toggle that shows or hides the image behind the new tab page">

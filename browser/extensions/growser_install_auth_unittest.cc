@@ -9,11 +9,13 @@
 #include <optional>
 #include <utility>
 
+#include "base/functional/callback_helpers.h"
 #include "base/test/bind.h"
 #include "brave/common/pref_names.h"
 #include "chrome/test/base/testing_browser_process.h"
 #include "chrome/test/base/testing_profile.h"
 #include "components/device_reauth/mock_device_authenticator.h"
+#include "components/prefs/pref_service.h"
 #include "components/prefs/testing_pref_service.h"
 #include "content/public/test/browser_task_environment.h"
 #include "extensions/browser/install_prompt_data.h"
@@ -223,6 +225,69 @@ TEST_F(GrowserInstallAuthTest, RequestPromptsAreNotGated) {
   EXPECT_EQ(Answer(*prompt, Client::Result::ACCEPTED),
             Client::Result::ACCEPTED);
   EXPECT_EQ(authenticators_, 0);
+}
+
+// A long name is cut the way Chromium's own extension UI cuts it, so it cannot
+// crowd the rest of the OS dialog out.
+TEST_F(GrowserInstallAuthTest, LongNameIsCutInTheOsDialog) {
+  SetSetting(true);
+  const std::u16string name(200, u'W');
+  AfterDeviceAuth(&profile_, name, base::DoNothing()).Run();
+  EXPECT_EQ(authenticators_, 1);
+  EXPECT_EQ(last_message_.find(name), std::u16string::npos);
+  EXPECT_NE(last_message_.find(name.substr(0, 60)), std::u16string::npos)
+      << last_message_;
+}
+
+// Whoever sits at an unlocked computer cannot switch the check off and then
+// install: turning it off needs the OS to confirm the user.
+TEST_F(GrowserInstallAuthTest, TurningOffAsksTheOs) {
+  SetSetting(true);
+  std::optional<bool> held;
+  auto listen = [&] {
+    return base::BindLambdaForTesting([&](bool value) { held = value; });
+  };
+  PrefService* local_state =
+      TestingBrowserProcess::GetGlobal()->GetTestingLocalState();
+
+  authenticated_ = false;
+  SetConfirmExtensions(&profile_, false, listen());
+  EXPECT_EQ(held, true);
+  EXPECT_TRUE(local_state->GetBoolean(kGrowserConfirmExtensionInstalls));
+  EXPECT_EQ(authenticators_, 1);
+
+  authenticated_ = true;
+  SetConfirmExtensions(&profile_, false, listen());
+  EXPECT_EQ(held, false);
+  EXPECT_FALSE(local_state->GetBoolean(kGrowserConfirmExtensionInstalls));
+  EXPECT_EQ(authenticators_, 2);
+}
+
+TEST_F(GrowserInstallAuthTest, TurningOnNeverAsks) {
+  std::optional<bool> held;
+  SetConfirmExtensions(
+      &profile_, true,
+      base::BindLambdaForTesting([&](bool value) { held = value; }));
+  EXPECT_EQ(held, true);
+  EXPECT_TRUE(TestingBrowserProcess::GetGlobal()
+                  ->GetTestingLocalState()
+                  ->GetBoolean(kGrowserConfirmExtensionInstalls));
+  EXPECT_EQ(authenticators_, 0);
+}
+
+// Where the OS can no longer check anyone, every install is a no, so the
+// switch has to come off without asking, or nothing could be installed again.
+TEST_F(GrowserInstallAuthTest, OsThatCannotCheckLetsTheSwitchGoOff) {
+  SetSetting(true);
+  os_can_check_ = false;
+  std::optional<bool> held;
+  SetConfirmExtensions(
+      &profile_, false,
+      base::BindLambdaForTesting([&](bool value) { held = value; }));
+  EXPECT_EQ(held, false);
+  EXPECT_FALSE(TestingBrowserProcess::GetGlobal()
+                   ->GetTestingLocalState()
+                   ->GetBoolean(kGrowserConfirmExtensionInstalls));
 }
 
 // The app-menu bubble's re-enable.

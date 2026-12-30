@@ -35,7 +35,8 @@
   </settings-toggle-button>
   <!-- growser#501: shown where the OS can confirm the user. -->
   <template is="dom-if" if="[[extensionAuthAvailable_]]">
-    <settings-toggle-button id="confirmExtensions" class="hr"
+    <settings-toggle-button id="confirmExtensions" class="hr" no-set-pref
+        on-settings-boolean-control-change="onConfirmExtensionsChange_"
         pref-key="growser.protection.confirm_extension_installs"
         label="$i18n{growserConfirmExtensionsLabel}"
         sub-label="$i18n{growserConfirmExtensionsDesc}">

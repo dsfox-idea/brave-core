@@ -31,6 +31,10 @@ class BravePrefsUtil : public PrefsUtil {
 
   std::optional<api::settings_private::PrefObject> GetPref(
       const std::string& name) override;
+
+  // Growser-501
+  settings_private::SetPrefResult SetPref(const std::string& name,
+                                          const base::Value* value) override;
 };
 
 }  // namespace extensions

@@ -9,6 +9,7 @@
 
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "base/files/file_path.h"
 #include "base/files/scoped_temp_dir.h"
@@ -20,6 +21,11 @@
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/extensions/extension_browsertest.h"
+#include "chrome/browser/extensions/external_install_error.h"
+#include "chrome/browser/extensions/external_install_manager.h"
+#include "chrome/browser/extensions/external_provider_manager.h"
+#include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ui/global_error/global_error_waiter.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/global_error/global_error.h"
 #include "chrome/browser/ui/global_error/global_error_service.h"
@@ -29,6 +35,9 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
 #include "extensions/browser/extension_registry.h"
+#include "extensions/browser/mock_external_provider.h"
+#include "extensions/browser/test_extension_registry_observer.h"
+#include "extensions/common/feature_switch.h"
 #include "extensions/test/test_extension_dir.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
@@ -76,10 +85,71 @@ class GrowserInstallAuthBrowserTest : public extensions::ExtensionBrowserTest {
     return dir_.Pack();
   }
 
+  // Chromium's own way to get an external install with its alert
+  // (external_install_error_browsertest.cc): a provider offers the crx, the
+  // extension arrives disabled, and an alert waits for the user.
+  extensions::ExternalInstallError* InstallExternalExtension() {
+    {
+      ::test::GlobalErrorWaiter waiter(profile());
+      extensions::TestExtensionRegistryObserver observer(extension_registry());
+      auto* manager = extensions::ExternalProviderManager::Get(profile());
+      auto provider = std::make_unique<extensions::MockExternalProvider>(
+          manager, extensions::mojom::ManifestLocation::kExternalPref);
+      provider->UpdateOrAddExtension(kExternalId, "1.0.0.0",
+                                     test_data_dir_.AppendASCII("good.crx"));
+      manager->AddProviderForTesting(std::move(provider));
+      manager->CheckForExternalUpdates();
+      observer.WaitForExtensionInstalled();
+      waiter.Wait();
+    }
+    std::vector<extensions::ExternalInstallError*> errors =
+        extensions::ExternalInstallManager::Get(profile())
+            ->GetErrorsForTesting();
+    return errors.size() == 1 ? errors[0] : nullptr;
+  }
+
+  static constexpr char kExternalId[] = "ldnnhddmnhbkjipkidpdiheffobcpfmf";
+
   bool authenticated_ = true;
   int asked_ = 0;
   extensions::TestExtensionDir dir_;
 };
+
+// The external-install alert's accept, from its bubble or its app-menu dialog:
+// both answer OnInstallPromptDone(ACCEPTED).
+IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
+                       ExternalInstallStaysDisabledWhenRefused) {
+  extensions::FeatureSwitch::ScopedOverride prompt_for_external(
+      extensions::FeatureSwitch::prompt_for_external_extensions(), true);
+  extensions::ExternalInstallError* error = InstallExternalExtension();
+  ASSERT_TRUE(error);
+
+  authenticated_ = false;
+  error->OnInstallPromptDone(extensions::ExtensionInstallPromptClient::
+                                 DoneCallbackPayload(
+                                     extensions::ExtensionInstallPromptClient::
+                                         Result::ACCEPTED));
+  ASSERT_TRUE(base::test::RunUntil([&] { return asked_ == 1; }));
+  content::RunAllTasksUntilIdle();
+  EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
+}
+
+IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
+                       ExternalInstallIsEnabledOnceConfirmed) {
+  extensions::FeatureSwitch::ScopedOverride prompt_for_external(
+      extensions::FeatureSwitch::prompt_for_external_extensions(), true);
+  extensions::ExternalInstallError* error = InstallExternalExtension();
+  ASSERT_TRUE(error);
+
+  error->OnInstallPromptDone(extensions::ExtensionInstallPromptClient::
+                                 DoneCallbackPayload(
+                                     extensions::ExtensionInstallPromptClient::
+                                         Result::ACCEPTED));
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return extension_registry()->enabled_extensions().Contains(kExternalId);
+  }));
+  EXPECT_EQ(asked_, 1);
+}
 
 IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
                        InstallWaitsForTheOsAnswer) {

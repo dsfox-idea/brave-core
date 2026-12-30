@@ -14,11 +14,16 @@
 
 class Profile;
 
+namespace content {
+class BrowserContext;
+}
+
 namespace device_reauth {
 class DeviceAuthenticator;
 }
 
 namespace extensions {
+class Extension;
 class InstallPromptData;
 }
 
@@ -47,7 +52,23 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
                                   const std::u16string& extension_name,
                                   base::OnceClosure enable);
 
-using AuthenticatorFactory = base::RepeatingCallback<
+// The external-install alert's accept, from its bubble or its app-menu
+// dialog. With the setting on, the extension gets its permissions and is
+// enabled only once the OS has confirmed the user; otherwise at once. A no
+// leaves it installed and disabled.
+void GrantAfterDeviceAuth(content::BrowserContext* context,
+                          const extensions::Extension& extension);
+
+// The settings switch. Turning it on takes effect at once. Turning it off
+// first asks the OS to confirm the user, so that whoever sits at an unlocked
+// computer cannot switch the check off and then install; where the OS cannot
+// check anyone, it goes off without asking. `done` gets the value the setting
+// holds afterwards.
+void SetConfirmExtensions(Profile* profile,
+                          bool on,
+                          base::OnceCallback<void(bool)> done);
+
+using AuthenticatorFactory =base::RepeatingCallback<
     std::unique_ptr<device_reauth::DeviceAuthenticator>()>;
 void SetAuthenticatorFactoryForTesting(AuthenticatorFactory factory);
 

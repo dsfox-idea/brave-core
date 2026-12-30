@@ -5,6 +5,7 @@
 
 #include "brave/browser/extensions/api/settings_private/brave_prefs_util.h"
 
+#include "base/values.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
 #include "brave/components/ntp_background_images/common/pref_names.h"
@@ -81,6 +82,16 @@ TEST_F(BravePrefsUtilTest, ConfirmExtensionInstallsRowIsReachableFromSettings) {
   BravePrefsUtil prefs_util(&profile_);
   EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(
       kGrowserConfirmExtensionInstalls));
+}
+
+// growser#501: the page reads it, but only Settings' handler, which asks the
+// OS first, may turn it off; a write through settingsPrivate is refused.
+TEST_F(BravePrefsUtilTest, ConfirmExtensionInstallsIsReadOnlyForTheApi) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(prefs_util.GetPref(kGrowserConfirmExtensionInstalls));
+  const base::Value off(false);
+  EXPECT_EQ(prefs_util.SetPref(kGrowserConfirmExtensionInstalls, &off),
+            settings_private::SetPrefResult::PREF_NOT_MODIFIABLE);
 }
 
 }  // namespace extensions

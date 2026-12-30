@@ -1167,7 +1167,9 @@ test("brave_browser_tests") {
     "//brave/browser/ephemeral_storage:browser_tests",
     "//brave/browser/extensions",
     "//brave/browser/extensions:test_support",
+    "//chrome/browser/ui/global_error:test_support",  # Growser-501
     "//components/device_reauth:test_support",  # Growser-501
+    "//extensions:test_support",  # Growser-501
     "//brave/browser/farbling:browser_tests",
     "//brave/browser/global_privacy_control:browser_tests",
     "//brave/browser/metrics:browser_tests",

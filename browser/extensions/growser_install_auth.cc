@@ -18,7 +18,10 @@
 #include "chrome/browser/profiles/profile.h"
 #include "components/device_reauth/device_authenticator.h"
 #include "components/prefs/pref_service.h"
+#include "extensions/browser/extension_registrar.h"
+#include "extensions/browser/extension_registry.h"
 #include "extensions/browser/install_prompt_data.h"
+#include "extensions/browser/ui_util.h"
 #include "extensions/common/extension.h"
 #include "ui/base/l10n/l10n_util.h"
 
@@ -93,25 +96,37 @@ std::unique_ptr<device_reauth::DeviceAuthenticator> NewAuthenticator() {
 #endif
 }
 
-// Asks the OS, then runs `then` with its answer. No profile any more, no
-// authenticator, or no way for the OS to check the user is a no: Windows
-// confirms anyone at once when the account has no password, Hello or PIN.
-// The authenticator stays alive until it has answered, and is deleted after
-// its callback returns.
+// The OS dialog's text for an extension. The name is cut the way Chromium's
+// own extension UI cuts it, so a long one cannot crowd out the rest.
+std::u16string ExtensionMessage(const std::u16string& extension_name) {
+  return l10n_util::GetStringFUTF16(
+      IDS_GROWSER_EXTENSION_AUTH_PROMPT,
+      extensions::ui_util::GetFixupExtensionNameForUIDisplay(extension_name));
+}
+
+// Asks the OS, then runs `then` with its answer. No profile any more is a no.
+// So is no authenticator, or no way for the OS to check the user, unless
+// `yes_if_os_cannot_check`: Windows confirms anyone at once when the account
+// has no password, Hello or PIN. The authenticator stays alive until it has
+// answered, and is deleted after its callback returns.
 void Authenticate(base::WeakPtr<Profile> profile,
-                  const std::u16string& extension_name,
+                  const std::u16string& message,
+                  bool yes_if_os_cannot_check,
                   base::OnceCallback<void(bool)> then) {
+  if (!profile) {
+    std::move(then).Run(false);
+    return;
+  }
   std::unique_ptr<device_reauth::DeviceAuthenticator> authenticator =
-      profile ? NewAuthenticator() : nullptr;
+      NewAuthenticator();
   if (!authenticator ||
       !authenticator->CanAuthenticateWithBiometricOrScreenLock()) {
-    std::move(then).Run(false);
+    std::move(then).Run(yes_if_os_cannot_check);
     return;
   }
   device_reauth::DeviceAuthenticator* raw = authenticator.get();
   raw->AuthenticateWithMessage(
-      l10n_util::GetStringFUTF16(IDS_GROWSER_EXTENSION_AUTH_PROMPT,
-                                 extension_name),
+      message,
       base::BindOnce(
           [](std::unique_ptr<device_reauth::DeviceAuthenticator> owned,
              base::OnceCallback<void(bool)> then, bool authenticated) {
@@ -156,7 +171,7 @@ Client::DoneCallback WrapWithDeviceAuth(Profile* profile,
           return;
         }
         Authenticate(
-            profile, name,
+            profile, ExtensionMessage(name), /*yes_if_os_cannot_check=*/false,
             base::BindOnce(
                 [](Client::DoneCallback done,
                    Client::DoneCallbackPayload payload, bool authenticated) {
@@ -184,7 +199,8 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
           std::move(enable).Run();
           return;
         }
-        Authenticate(profile, name,
+        Authenticate(profile, ExtensionMessage(name),
+                     /*yes_if_os_cannot_check=*/false,
                      base::BindOnce(
                          [](base::OnceClosure enable, bool authenticated) {
                            if (authenticated) {
@@ -195,6 +211,61 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
       },
       profile ? profile->GetWeakPtr() : nullptr, extension_name,
       std::move(enable));
+}
+
+void GrantAfterDeviceAuth(content::BrowserContext* context,
+                          const extensions::Extension& extension) {
+  if (!SettingOn()) {
+    extensions::ExtensionRegistrar::Get(context)
+        ->GrantPermissionsAndEnableExtension(extension);
+    return;
+  }
+  Profile* profile = Profile::FromBrowserContext(context);
+  Authenticate(
+      profile->GetWeakPtr(),
+      ExtensionMessage(base::UTF8ToUTF16(extension.name())),
+      /*yes_if_os_cannot_check=*/false,
+      base::BindOnce(
+          [](base::WeakPtr<Profile> profile, extensions::ExtensionId id,
+             bool authenticated) {
+            if (!authenticated || !profile) {
+              return;
+            }
+            // Looked up again: it may have gone while the OS asked.
+            const extensions::Extension* extension =
+                extensions::ExtensionRegistry::Get(profile.get())
+                    ->disabled_extensions()
+                    .GetByID(id);
+            if (extension) {
+              extensions::ExtensionRegistrar::Get(profile.get())
+                  ->GrantPermissionsAndEnableExtension(*extension);
+            }
+          },
+          profile->GetWeakPtr(), extension.id()));
+}
+
+void SetConfirmExtensions(Profile* profile,
+                          bool on,
+                          base::OnceCallback<void(bool)> done) {
+  if (on || !SettingOn()) {
+    g_browser_process->local_state()->SetBoolean(
+        kGrowserConfirmExtensionInstalls, on);
+    std::move(done).Run(on);
+    return;
+  }
+  Authenticate(
+      profile ? profile->GetWeakPtr() : nullptr,
+      l10n_util::GetStringUTF16(IDS_GROWSER_EXTENSION_AUTH_TURN_OFF_PROMPT),
+      /*yes_if_os_cannot_check=*/true,
+      base::BindOnce(
+          [](base::OnceCallback<void(bool)> done, bool authenticated) {
+            if (authenticated) {
+              g_browser_process->local_state()->SetBoolean(
+                  kGrowserConfirmExtensionInstalls, false);
+            }
+            std::move(done).Run(!authenticated);
+          },
+          std::move(done)));
 }
 
 void SetAuthenticatorFactoryForTesting(AuthenticatorFactory factory) {
