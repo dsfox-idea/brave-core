@@ -680,6 +680,8 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
        IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_UNAVAILABLE},
       {"growserEncryptStorageKeyMissing",
        IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_KEY_MISSING},
+      {"growserEncryptStorageWaiting",
+       IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_WAITING},
       // Growser-501
       {"growserConfirmExtensionsLabel",
        IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_LABEL},
@@ -1323,6 +1325,8 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
                           growser::EncryptStorageAtStartup());
   html_source->AddBoolean("growserEncryptStorageNoKey",
                           growser::StorageKeyMissing());
+  html_source->AddBoolean("growserEncryptStorageDataWaits",
+                          growser::StorageDataWaitsForKey());
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",

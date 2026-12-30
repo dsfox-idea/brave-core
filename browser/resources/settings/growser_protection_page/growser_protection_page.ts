@@ -87,13 +87,16 @@ class SettingsGrowserProtectionPageElement
 
   // growser#502: where the key cannot be protected, the switch only turns
   // off; without the key, the row says what turning it off costs, whether or
-  // not the system can protect a key now.
+  // not the system can protect a key now. Data left encrypted under a missing
+  // key is deleted by turning the switch on and off, so then it stays usable.
   private updateEncryptStorage_() {
+    const waiting = loadTimeData.getBoolean('growserEncryptStorageDataWaits')
     this.encryptStorageAvailable_ =
-      this.encryptStorageProtected_ || this.encryptStorageOn_
+      this.encryptStorageProtected_ || this.encryptStorageOn_ || waiting
     this.encryptStorageSubLabel_ = loadTimeData.getString(
       loadTimeData.getBoolean('growserEncryptStorageNoKey')
         ? 'growserEncryptStorageKeyMissing'
+      : waiting ? 'growserEncryptStorageWaiting'
       : !this.encryptStorageProtected_ ? 'growserEncryptStorageUnavailable'
         : 'growserEncryptStorageDesc')
   }

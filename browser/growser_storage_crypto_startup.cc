@@ -30,6 +30,7 @@ using growser_storage_crypto::StorageCrypto;
 using Done = base::OnceCallback<void(StorageCrypto)>;
 
 bool g_encrypt_at_startup = false;
+bool g_data_waits_for_key = false;
 
 constexpr base::TaskTraits kBlocking = {base::MayBlock(),
                                         base::TaskPriority::USER_BLOCKING};
@@ -115,11 +116,16 @@ void LoadStorageCrypto() {
   const bool discard = DecideDiscard(crypto, *local_state);
 
   base::RunLoop moved;
-  base::ThreadPool::PostTaskAndReply(
+  base::ThreadPool::PostTaskAndReplyWithResult(
       FROM_HERE, kBlocking,
       base::BindOnce(&growser_storage_crypto::PrepareStores, user_data_dir,
                      crypto, discard),
-      moved.QuitClosure());
+      base::BindOnce(
+          [](bool waits, base::OnceClosure quit, bool settled) {
+            g_data_waits_for_key = waits && !settled;
+            std::move(quit).Run();
+          },
+          !crypto.encrypt && !crypto.key, moved.QuitClosure()));
   moved.Run();
 }
 
@@ -130,6 +136,10 @@ bool EncryptStorageAtStartup() {
 bool StorageKeyMissing() {
   const auto crypto = growser_storage_crypto::GetStorageCrypto();
   return crypto && crypto->encrypt && !crypto->key;
+}
+
+bool StorageDataWaitsForKey() {
+  return g_data_waits_for_key;
 }
 
 }  // namespace growser

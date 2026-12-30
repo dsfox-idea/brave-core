@@ -32,6 +32,10 @@ bool EncryptStorageAtStartup();
 // The setting is on, but this run has no key: encrypted stores are in memory.
 bool StorageKeyMissing();
 
+// The setting is off, but encrypted data left from when it was on waits for
+// a key this run does not have.
+bool StorageDataWaitsForKey();
+
 // The decision itself, on a blocking sequence. With encryption wanted, a new
 // key is made only where os_crypt keeps it secret; elsewhere the data stays
 // plaintext. An existing key is always read, so data under it can come back.

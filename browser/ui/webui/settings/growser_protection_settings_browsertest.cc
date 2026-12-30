@@ -7,6 +7,7 @@
 // restart whenever a start-up setting differs from what this run started with.
 
 #include <string>
+#include <tuple>
 
 #include "base/files/file_util.h"
 #include "base/json/string_escape.h"
@@ -161,4 +162,50 @@ IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsNoKeyBrowserTest,
       {kRow, ".subLabel === ",
        base::GetQuotedJSONString(l10n_util::GetStringUTF8(
            IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_KEY_MISSING))})));
+}
+
+// growser#502: encryption off, and History still encrypted under a key this
+// run cannot read.
+class GrowserProtectionSettingsWaitingBrowserTest
+    : public GrowserProtectionSettingsNoKeyBrowserTest {
+ protected:
+  void SetUpLocalStatePrefService(PrefService* local_state) override {
+    GrowserProtectionSettingsBrowserTest::SetUpLocalStatePrefService(
+        local_state);
+  }
+
+  bool SetUpUserDataDirectory() override {
+    base::FilePath user_data;
+    if (!GrowserProtectionSettingsNoKeyBrowserTest::SetUpUserDataDirectory() ||
+        !base::PathService::Get(chrome::DIR_USER_DATA, &user_data)) {
+      return false;
+    }
+    const base::FilePath profile = user_data.AppendASCII("Default");
+    // The SQLite VFS's file magic, then bytes no key here matches.
+    return base::CreateDirectory(profile) &&
+           base::WriteFile(profile.AppendASCII("Preferences"), "{}") &&
+           base::WriteFile(profile.AppendASCII("History"),
+                           base::StrCat({"GrSqlDb1", std::string(4096, 'x')}));
+  }
+};
+
+// The row says how to delete what waits, and can be turned on to do it.
+IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsWaitingBrowserTest,
+                       EncryptStorageRowSaysWhatWaits) {
+  ASSERT_FALSE(growser::StorageKeyMissing());
+  ASSERT_TRUE(growser::StorageDataWaitsForKey());
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                           GURL("chrome://settings/privacy")));
+  ASSERT_TRUE(WaitForJs("shown('encryptStorage')"));
+  constexpr char kRow[] =
+      "page().shadowRoot.querySelector('#encryptStorage')";
+  EXPECT_TRUE(WaitForJs(base::StrCat({"!", kRow, ".disabled"})));
+  const std::string waiting =
+      l10n_util::GetStringUTF8(IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_WAITING);
+  std::ignore = WaitForJs(base::StrCat(
+      {kRow, ".subLabel === ", base::GetQuotedJSONString(waiting)}));
+  EXPECT_EQ(waiting,
+            content::EvalJs(
+                browser()->tab_strip_model()->GetActiveWebContents(),
+                base::StrCat({kDeepQuery, kRow, ".subLabel"})));
 }
