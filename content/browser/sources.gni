@@ -24,6 +24,7 @@ brave_content_browser_deps = [
   "//brave/components/brave_service_keys",
   "//brave/components/brave_shields/core/common:mojom",
   "//brave/components/brave_wallet/common/buildflags",
+  "//brave/components/growser_storage_crypto",  # Growser-502
   "//brave/components/local_ai/buildflags",
   "//brave/components/speech_to_text",
 ]

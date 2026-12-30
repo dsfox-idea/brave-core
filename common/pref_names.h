@@ -39,4 +39,10 @@ inline constexpr char kGrowserConfirmExtensionInstalls[] =
 // default (XDG_CONFIG_HOME, HOME, CFFIXED_USER_HOME).
 inline constexpr char kGrowserMainProfile[] = "growser.main_profile";
 
+// Growser-502: local-state boolean, off by default. Site data and history are
+// encrypted on disk with a key wrapped by the OS (os_crypt). Read at start-up,
+// before the first profile, and applied until the next start.
+inline constexpr char kGrowserEncryptStorage[] =
+    "growser.protection.encrypt_storage";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

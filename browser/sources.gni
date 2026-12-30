@@ -96,6 +96,8 @@ brave_chrome_browser_sources = [
   "//brave/browser/growser_cert_hint_ssl.h",  # Growser-500
   "//brave/browser/growser_ru_trust_profiles.cc",  # Growser-515
   "//brave/browser/growser_ru_trust_profiles.h",  # Growser-515
+  "//brave/browser/growser_storage_crypto_startup.cc",  # Growser-502
+  "//brave/browser/growser_storage_crypto_startup.h",  # Growser-502
   "//brave/browser/brave_browser_features.cc",
   "//brave/browser/brave_browser_features.h",
   "//brave/browser/brave_browser_main_extra_parts.cc",
@@ -240,6 +242,7 @@ brave_chrome_browser_deps = [
   "//brave/components/growser_backend",  # Growser-347
   "//brave/components/growser_cert_hint",  # Growser-500
   "//brave/components/growser_ru_trust",
+  "//brave/components/growser_storage_crypto",  # Growser-502
   "//brave/components/https_upgrade_exceptions/browser",
   "//brave/components/icon_pack",
   "//brave/components/image_metadata_stripper/common",

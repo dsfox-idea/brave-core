@@ -1,0 +1,15 @@
+diff --git a/components/services/storage/public/mojom/storage_service.mojom b/components/services/storage/public/mojom/storage_service.mojom
+index c647f34f3e8862d9ffa8fe54561fd36dbb97ca2f..5cf8c7b13e057d818f09a1feb596e91ca5f1d5ff 100644
+--- a/components/services/storage/public/mojom/storage_service.mojom
++++ b/components/services/storage/public/mojom/storage_service.mojom
+@@ -41,6 +41,10 @@ interface StorageService {
+   SetDataDirectory(
+       mojo_base.mojom.FilePath path, pending_remote<Directory> directory);
+ 
++  // Growser-502: how DOM Storage is kept on disk - encrypted or not, and the
++  // 32-byte key. Sent before any storage is bound.
++  SetStorageCrypto(bool encrypt, array<uint8>? key);
++
+   // Binds the main control interface for Session Storage associated with the
+   // given `path`.
+   //

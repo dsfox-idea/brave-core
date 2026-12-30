@@ -11,6 +11,7 @@
 #include <optional>
 #include <string_view>
 
+#include "base/component_export.h"
 #include "base/containers/span.h"
 #include "base/files/file_path.h"
 
@@ -31,6 +32,7 @@ using KeyId = std::array<uint8_t, 16>;
 inline constexpr base::FilePath::CharType kKeyFileName[] =
     FILE_PATH_LITERAL("Growser Storage Key");
 
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 KeyId GetKeyId(const DataKey& key);
 
 // Reads the data key from `file`, unwrapping it with the OS key behind
@@ -38,15 +40,18 @@ KeyId GetKeyId(const DataKey& key);
 // writes it. Returns nothing when the key cannot be had: the OS key is
 // unavailable or lost, or the file is damaged. The file is never replaced in
 // that case - the data it protects waits for the key to come back.
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 std::optional<DataKey> LoadKey(const base::FilePath& file,
                                const os_crypt_async::Encryptor& encryptor,
                                bool create);
 
 // Whether `encryptor` keeps data secret from someone who copies the profile.
 // Linux without a keyring encrypts with a fixed, public key ("v10").
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 bool ProtectsAtRest(const os_crypt_async::Encryptor& encryptor);
 
 // The check behind ProtectsAtRest() on Linux, on one ciphertext.
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 bool IsFixedKeyCiphertext(base::span<const uint8_t> ciphertext);
 
 }  // namespace growser_storage_crypto

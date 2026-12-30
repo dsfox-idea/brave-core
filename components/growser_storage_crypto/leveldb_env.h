@@ -8,6 +8,7 @@
 
 #include <memory>
 
+#include "base/component_export.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
 #include "third_party/leveldatabase/src/include/leveldb/env.h"
 
@@ -19,12 +20,14 @@ namespace growser_storage_crypto {
 // corruption. Lengths and offsets are kept, so leveldb's own checksums judge a
 // torn tail exactly as they do without encryption. The info LOG is not kept.
 // `base` must outlive the returned Env.
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 std::unique_ptr<leveldb::Env> NewEncryptingEnv(leveldb::Env* base,
                                                const DataKey& key);
 
 // How the database in `dir` is stored on disk. `key` is null when there is
 // none; an encrypted database then reads as kOtherKey.
 enum class LevelDBState { kAbsent, kPlain, kEncrypted, kOtherKey, kUnreadable };
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 LevelDBState GetLevelDBState(leveldb::Env* base,
                              const std::string& dir,
                              const DataKey* key);
@@ -42,6 +45,7 @@ enum class LevelDBOpen {
 // directory, so a crash at any point leaves the old database whole. Finishes
 // or undoes a copy a crash interrupted. Encrypted data that cannot be read
 // waits for its key - unless encryption is off, which drops it.
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const std::string& dir,
                            const DataKey* key,
