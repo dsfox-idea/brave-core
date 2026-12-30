@@ -6,6 +6,10 @@
 # Encryption of site data and history at rest (growser#502).
 static_library("growser_storage_crypto") {
   sources = [
+    "ctr.cc",
+    "ctr.h",
+    "leveldb_env.cc",
+    "leveldb_env.h",
     "storage_key.cc",
     "storage_key.h",
   ]
@@ -13,16 +17,21 @@ static_library("growser_storage_crypto") {
     "//base",
     "//components/os_crypt/async/common",
     "//crypto",
+    "//third_party/leveldatabase",
   ]
 }
 
 source_set("unit_tests") {
   testonly = true
-  sources = [ "storage_key_unittest.cc" ]
+  sources = [
+    "leveldb_env_unittest.cc",
+    "storage_key_unittest.cc",
+  ]
   deps = [
     ":growser_storage_crypto",
     "//base",
     "//components/os_crypt/async/browser:test_support",
     "//testing/gtest",
+    "//third_party/leveldatabase",
   ]
 }
