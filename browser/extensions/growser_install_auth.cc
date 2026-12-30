@@ -19,8 +19,6 @@
 #include "chrome/browser/profiles/profile.h"
 #include "components/device_reauth/device_authenticator.h"
 #include "components/prefs/pref_service.h"
-#include "extensions/browser/disable_reason.h"
-#include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registrar.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/install_prompt_data.h"
@@ -220,10 +218,7 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
 
 void GrantAfterDeviceAuth(content::BrowserContext* context,
                           const extensions::Extension& extension) {
-  if (!SettingOn() ||
-      !extensions::ExtensionPrefs::Get(context)->HasDisableReason(
-          extension.id(),
-          extensions::disable_reason::DISABLE_EXTERNAL_EXTENSION)) {
+  if (!SettingOn()) {
     extensions::ExtensionRegistrar::Get(context)
         ->GrantPermissionsAndEnableExtension(extension);
     return;

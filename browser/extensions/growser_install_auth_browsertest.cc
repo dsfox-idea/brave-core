@@ -8,6 +8,7 @@
 // app-menu bubble that re-enables an extension whose permissions grew.
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -16,6 +17,7 @@
 #include "base/run_loop.h"
 #include "base/test/bind.h"
 #include "base/test/run_until.h"
+#include "base/values.h"
 #include "brave/browser/extensions/growser_install_auth.h"
 #include "brave/common/pref_names.h"
 #include "chrome/app/chrome_command_ids.h"
@@ -27,6 +29,7 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/global_error/global_error_waiter.h"
 #include "chrome/browser/ui/browser.h"
+#include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/global_error/global_error.h"
 #include "chrome/browser/ui/global_error/global_error_service.h"
 #include "chrome/browser/ui/global_error/global_error_service_factory.h"
@@ -35,7 +38,9 @@
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
 #include "extensions/browser/api/management/management_api.h"
-#include "extensions/browser/api/management/management_api_delegate.h"
+#include "extensions/browser/api_test_utils.h"
+#include "extensions/browser/extension_dialog_auto_confirm.h"
+#include "extensions/browser/extension_function.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/mock_external_provider.h"
 #include "extensions/browser/test_extension_registry_observer.h"
@@ -110,6 +115,31 @@ class GrowserInstallAuthBrowserTest : public extensions::ExtensionBrowserTest {
     return errors.size() == 1 ? errors[0] : nullptr;
   }
 
+  // chrome.management.setEnabled(kExternalId, true) from the active tab, the
+  // way the extensions page's toggle calls it, with any prompt accepted.
+  // Answers the function's error, empty on success.
+  std::string TurnOnFromTheApi(bool user_gesture) {
+    extensions::ScopedTestDialogAutoConfirm accept(
+        extensions::ScopedTestDialogAutoConfirm::ACCEPT);
+    std::optional<ExtensionFunction::ScopedUserGestureForTests> gesture;
+    if (user_gesture) {
+      gesture.emplace();
+    }
+    auto function =
+        base::MakeRefCounted<extensions::ManagementSetEnabledFunction>();
+    function->SetRenderFrameHost(browser()
+                                     ->tab_strip_model()
+                                     ->GetActiveWebContents()
+                                     ->GetPrimaryMainFrame());
+    base::ListValue args;
+    args.Append(kExternalId);
+    args.Append(true);
+    extensions::api_test_utils::RunFunction(
+        function.get(), std::move(args), profile(),
+        extensions::api_test_utils::FunctionMode::kNone);
+    return function->GetError();
+  }
+
   static constexpr char kExternalId[] = "ldnnhddmnhbkjipkidpdiheffobcpfmf";
 
   bool authenticated_ = true;
@@ -136,31 +166,37 @@ IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
   EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
 }
 
-// The extensions page's toggle (chrome.management.setEnabled) shows no prompt
-// for an unacknowledged external install and enables it through the
-// management delegate.
+// The extensions page's toggle, and any extension holding "management", turn
+// on an unacknowledged external install through chrome.management.setEnabled.
+// It takes a user gesture and Chromium's re-enable prompt, which the OS
+// confirms; a refusal is an error, not a success.
 IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
-                       ExternalInstallToggledOnWaitsForTheOs) {
+                       ExternalInstallNeedsAGestureToTurnOn) {
   extensions::FeatureSwitch::ScopedOverride prompt_for_external(
       extensions::FeatureSwitch::prompt_for_external_extensions(), true);
   ASSERT_TRUE(InstallExternalExtension());
-  const extensions::ManagementAPIDelegate* delegate =
-      extensions::ManagementAPI::GetFactoryInstance()
-          ->Get(profile())
-          ->GetDelegate();
+
+  EXPECT_NE(TurnOnFromTheApi(/*user_gesture=*/false), "");
+  content::RunAllTasksUntilIdle();
+  EXPECT_EQ(asked_, 0);
+  EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
+}
+
+IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
+                       ExternalInstallTurnedOnFromTheApiAsksTheOs) {
+  extensions::FeatureSwitch::ScopedOverride prompt_for_external(
+      extensions::FeatureSwitch::prompt_for_external_extensions(), true);
+  ASSERT_TRUE(InstallExternalExtension());
 
   authenticated_ = false;
-  delegate->EnableExtension(profile(), kExternalId);
-  ASSERT_TRUE(base::test::RunUntil([&] { return asked_ == 1; }));
-  content::RunAllTasksUntilIdle();
+  EXPECT_NE(TurnOnFromTheApi(/*user_gesture=*/true), "");
+  EXPECT_EQ(asked_, 1);
   EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
 
   authenticated_ = true;
-  delegate->EnableExtension(profile(), kExternalId);
-  ASSERT_TRUE(base::test::RunUntil([&] {
-    return extension_registry()->enabled_extensions().Contains(kExternalId);
-  }));
+  EXPECT_EQ(TurnOnFromTheApi(/*user_gesture=*/true), "");
   EXPECT_EQ(asked_, 2);
+  EXPECT_TRUE(extension_registry()->enabled_extensions().Contains(kExternalId));
 }
 
 IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,

@@ -1,0 +1,15 @@
+diff --git a/extensions/browser/api/management/management_api.cc b/extensions/browser/api/management/management_api.cc
+index 07e7e01fb5a20fd402183023023acbf9ab2d3a38..62a5476aa3a5a2b4f30331e5733da7c8a8c39faa 100644
+--- a/extensions/browser/api/management/management_api.cc
++++ b/extensions/browser/api/management/management_api.cc
+@@ -590,7 +590,9 @@ void ManagementSetEnabledFunction::CheckPermissionsIncrease() {
+   }
+ 
+   ExtensionPrefs* prefs = ExtensionPrefs::Get(browser_context());
+-  if (prefs->DidExtensionEscalatePermissions(extension_id_)) {
++  if (prefs->DidExtensionEscalatePermissions(extension_id_) ||
++      prefs->HasDisableReason(  // Growser-501
++          extension_id_, disable_reason::DISABLE_EXTERNAL_EXTENSION)) {
+     if (!user_gesture()) {
+       FinishEnable(Error(keys::kGestureNeededForEscalationError));
+       return;

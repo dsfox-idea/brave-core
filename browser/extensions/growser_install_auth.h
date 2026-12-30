@@ -52,12 +52,13 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
                                   const std::u16string& extension_name,
                                   base::OnceClosure enable);
 
-// Grants `extension` its permissions and enables it. With the setting on, an
-// extension that waits as an unacknowledged external install gets them only
-// once the OS has confirmed the user, and only in the version confirmed; a no
-// leaves it installed and disabled. Called by the external-install alert's
-// accept (its bubble or app-menu dialog) and by chrome.management.setEnabled,
-// which the extensions page's toggle uses and which shows no prompt for it.
+// The external-install alert's accept, from its bubble or its app-menu
+// dialog. With the setting on, the extension gets its permissions and is
+// enabled only once the OS has confirmed the user, and only in the version
+// confirmed; otherwise at once. A no leaves it installed and disabled.
+// chrome.management.setEnabled, behind the extensions page's toggle, shows
+// Chromium's re-enable prompt for such an extension instead (patched
+// management_api.cc), which WrapWithDeviceAuth covers.
 void GrantAfterDeviceAuth(content::BrowserContext* context,
                           const extensions::Extension& extension);
 
