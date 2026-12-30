@@ -256,6 +256,10 @@ void GrantAfterDeviceAuth(content::BrowserContext* context,
 void SetConfirmExtensions(Profile* profile,
                           bool on,
                           base::OnceCallback<void(bool)> done) {
+  // Counts the requests, so that a turn-off the OS confirms after a newer
+  // request does not undo it.
+  static int requests = 0;
+  const int request = ++requests;
   if (on || !SettingOn()) {
     g_browser_process->local_state()->SetBoolean(
         kGrowserConfirmExtensionInstalls, on);
@@ -267,14 +271,15 @@ void SetConfirmExtensions(Profile* profile,
       l10n_util::GetStringUTF16(IDS_GROWSER_EXTENSION_AUTH_TURN_OFF_PROMPT),
       /*yes_if_os_cannot_check=*/true,
       base::BindOnce(
-          [](base::OnceCallback<void(bool)> done, bool authenticated) {
-            if (authenticated) {
+          [](int request, base::OnceCallback<void(bool)> done,
+             bool authenticated) {
+            if (authenticated && request == requests) {
               g_browser_process->local_state()->SetBoolean(
                   kGrowserConfirmExtensionInstalls, false);
             }
-            std::move(done).Run(!authenticated);
+            std::move(done).Run(SettingOn());
           },
-          std::move(done)));
+          request, std::move(done)));
 }
 
 void SetAuthenticatorFactoryForTesting(AuthenticatorFactory factory) {

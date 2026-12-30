@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 #include <utility>
+#include <vector>
 
 #include "base/functional/callback_helpers.h"
 #include "base/test/bind.h"
@@ -48,6 +49,10 @@ class GrowserInstallAuthTest : public testing::Test {
             .WillOnce([this](const std::u16string& message,
                              base::OnceCallback<void(bool)> callback) {
               last_message_ = message;
+              if (hold_answers_) {
+                held_answers_.push_back(std::move(callback));
+                return;
+              }
               std::move(callback).Run(authenticated_);
             });
       }
@@ -102,6 +107,9 @@ class GrowserInstallAuthTest : public testing::Test {
   bool os_can_check_ = true;
   int authenticators_ = 0;
   std::u16string last_message_;
+  // With `hold_answers_`, the OS answers only when the test runs these.
+  bool hold_answers_ = false;
+  std::vector<base::OnceCallback<void(bool)>> held_answers_;
 };
 
 }  // namespace
@@ -261,6 +269,26 @@ TEST_F(GrowserInstallAuthTest, TurningOffAsksTheOs) {
   EXPECT_EQ(held, false);
   EXPECT_FALSE(local_state->GetBoolean(kGrowserConfirmExtensionInstalls));
   EXPECT_EQ(authenticators_, 2);
+}
+
+// The OS dialog does not block the page: the user turns the switch off, then
+// on again before answering. Confirming the first request must not undo the
+// second.
+TEST_F(GrowserInstallAuthTest, ConfirmedTurnOffDoesNotUndoANewerTurnOn) {
+  SetSetting(true);
+  hold_answers_ = true;
+  std::optional<bool> off_heard;
+  SetConfirmExtensions(
+      &profile_, false,
+      base::BindLambdaForTesting([&](bool value) { off_heard = value; }));
+  SetConfirmExtensions(&profile_, true, base::DoNothing());
+  ASSERT_EQ(held_answers_.size(), 1u);
+
+  std::move(held_answers_[0]).Run(true);
+  EXPECT_EQ(off_heard, true);
+  EXPECT_TRUE(TestingBrowserProcess::GetGlobal()
+                  ->GetTestingLocalState()
+                  ->GetBoolean(kGrowserConfirmExtensionInstalls));
 }
 
 TEST_F(GrowserInstallAuthTest, TurningOnNeverAsks) {
