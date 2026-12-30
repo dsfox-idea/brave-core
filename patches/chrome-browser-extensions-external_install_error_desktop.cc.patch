@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/extensions/external_install_error_desktop.cc b/chrome/browser/extensions/external_install_error_desktop.cc
+index 22936275bcf5ad917cb592e00b74221e6a1c8f15..ae4850a24913cafc389f5506d6637c1fbab975d7 100644
+--- a/chrome/browser/extensions/external_install_error_desktop.cc
++++ b/chrome/browser/extensions/external_install_error_desktop.cc
+@@ -367,8 +367,8 @@ void ExternalInstallErrorDesktop::OnInstallPromptDone(
+   switch (payload.result) {
+     case ExtensionInstallPrompt::Result::ACCEPTED:
+       if (extension) {
+-        ExtensionRegistrar::Get(browser_context_)
+-            ->GrantPermissionsAndEnableExtension(*extension);
++        growser::GrantAfterDeviceAuth(browser_context_,  // Growser-501
++                                      *extension);
+       }
+       break;
+     case ExtensionInstallPrompt::Result::ACCEPTED_WITH_WITHHELD_PERMISSIONS:

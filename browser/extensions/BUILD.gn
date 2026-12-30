@@ -114,6 +114,11 @@ source_set("extensions") {
     "api/identity/brave_web_auth_flow.h",
     "growser_chrome_registry_key.cc",
     "growser_chrome_registry_key.h",
+
+    # Growser-501: core, because extension_install_prompt.cc, which calls it,
+    # is built wherever extensions_core is.
+    "growser_install_auth.cc",
+    "growser_install_auth.h",
     "updater/brave_update_client_config.cc",
     "updater/brave_update_client_config.h",
     "updater/features.cc",
@@ -121,8 +126,13 @@ source_set("extensions") {
   ]
 
   deps = [
+    "//brave/app:brave_generated_resources_grit",  # Growser-501
+    "//brave/common",  # Growser-501
+    "//chrome/browser:browser_process",  # Growser-501
+    "//chrome/browser/device_reauth",  # Growser-501
     "//chrome/browser/extensions",
     "//chrome/browser/profiles:profile",
+    "//components/device_reauth",  # Growser-501
     "//components/prefs",
     "//components/update_client:network_impl",
     "//components/user_prefs",

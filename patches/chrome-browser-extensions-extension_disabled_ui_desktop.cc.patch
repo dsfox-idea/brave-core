@@ -1,0 +1,22 @@
+diff --git a/chrome/browser/extensions/extension_disabled_ui_desktop.cc b/chrome/browser/extensions/extension_disabled_ui_desktop.cc
+index 96c571c417f0f0e7946eb489390112f896045f67..8f01aa70bcbeac30275ccc2ccefaea50dcafe16d 100644
+--- a/chrome/browser/extensions/extension_disabled_ui_desktop.cc
++++ b/chrome/browser/extensions/extension_disabled_ui_desktop.cc
+@@ -215,6 +215,8 @@ void ExtensionDisabledGlobalError::BubbleViewAcceptButtonPressed(
+   // Delay extension reenabling so this bubble closes properly.
+   base::SingleThreadTaskRunner::GetCurrentDefault()->PostTask(
+       FROM_HERE,
++      growser::AfterDeviceAuth(  // Growser-501
++          profile_, base::UTF8ToUTF16(extension_->name()),
+       base::BindOnce(
+           // Adapt scoped_refptr<> as it can't be bound to const&.
+           [](base::WeakPtr<ExtensionRegistrar> registrar,
+@@ -225,7 +227,7 @@ void ExtensionDisabledGlobalError::BubbleViewAcceptButtonPressed(
+             }
+           },
+           ExtensionRegistrar::Get(profile_)->GetWeakPtr(),
+-          base::RetainedRef(extension_)));
++          base::RetainedRef(extension_))));  // Growser-501
+ }
+ 
+ void ExtensionDisabledGlobalError::BubbleViewCancelButtonPressed(

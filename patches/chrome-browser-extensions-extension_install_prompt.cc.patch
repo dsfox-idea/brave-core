@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/extensions/extension_install_prompt.cc b/chrome/browser/extensions/extension_install_prompt.cc
+index cc38a6456ac8a1f6ebc451f46367f1d7af44a53c..acf991b85c2287290843ccb9b2a09f182a3669b3 100644
+--- a/chrome/browser/extensions/extension_install_prompt.cc
++++ b/chrome/browser/extensions/extension_install_prompt.cc
+@@ -286,6 +286,8 @@ void ExtensionInstallPrompt::ShowConfirmation() {
+ 
+   // Notify observers.
+   prompt_->OnDialogOpened();
++  done_callback_ = growser::WrapWithDeviceAuth(  // Growser-501
++      profile_, *prompt_, std::move(done_callback_));
+ 
+   // If true, auto confirm is enabled and already handled the result.
+   if (AutoConfirmPromptIfEnabled())

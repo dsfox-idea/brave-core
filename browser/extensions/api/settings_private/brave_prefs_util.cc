@@ -209,6 +209,9 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
       settings_api::PrefType::kBoolean;                          // Growser-500
   (*s_brave_allowlist)[growser_ru_trust::kRuTrustEnabledPref] =  // Growser-500
       settings_api::PrefType::kBoolean;                          // Growser-500
+  // Growser-501: the same section, confirming extension installs.
+  (*s_brave_allowlist)[kGrowserConfirmExtensionInstalls] =
+      settings_api::PrefType::kBoolean;
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   (*s_brave_allowlist)[brave_vpn::prefs::kBraveVPNShowButton] =
       settings_api::PrefType::kBoolean;
@@ -472,6 +475,19 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
 #endif
 
   return *s_brave_allowlist;
+}
+
+// Growser-501: the switch that confirms extensions with the OS is read here
+// but set only through Settings' own handler, which asks the OS before it
+// turns the switch off (growser::SetConfirmExtensions). Chromium keeps its
+// reauth-protected autofill switch out of settingsPrivate the same way.
+settings_private::SetPrefResult BravePrefsUtil::SetPref(
+    const std::string& name,
+    const base::Value* value) {
+  if (name == kGrowserConfirmExtensionInstalls) {
+    return settings_private::SetPrefResult::PREF_NOT_MODIFIABLE;
+  }
+  return PrefsUtil::SetPref(name, value);
 }
 
 }  // namespace extensions

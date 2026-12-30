@@ -497,6 +497,8 @@ source_set("ui") {
       "webui/settings/brave_sync_handler.h",
       "webui/settings/default_brave_shields_handler.cc",
       "webui/settings/default_brave_shields_handler.h",
+      "webui/settings/growser_protection_handler.cc",  # Growser-501
+      "webui/settings/growser_protection_handler.h",  # Growser-501
       "webui/side_panel/reading_list/brave_reading_list_page_handler.cc",
       "webui/side_panel/reading_list/brave_reading_list_page_handler.h",
       "webui/webcompat_reporter/webcompat_reporter_dialog.cc",

@@ -1,5 +1,6 @@
 include_rules = [
   "+brave/browser/extensions/growser_chrome_registry_key.h",
+  "+brave/browser/extensions/growser_install_auth.h",
   "+brave/components/brave_extension",
   "+brave/components/growser_webstore",
 ]

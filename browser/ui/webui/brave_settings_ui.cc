@@ -125,6 +125,7 @@
 #if BUILDFLAG(ENABLE_CUSTOM_BACKGROUND)
 #include "brave/browser/ui/webui/settings/growser_new_tab_background_handler.h"
 #endif
+#include "brave/browser/ui/webui/settings/growser_protection_handler.h"  // Growser-501
 
 #if BUILDFLAG(ENABLE_EXTENSIONS)
 #include "brave/browser/ui/webui/settings/brave_extensions_manifest_v2_handler.h"
@@ -200,6 +201,8 @@ BraveSettingsUI::BraveSettingsUI(content::WebUI* web_ui) : SettingsUI(web_ui) {
   web_ui->AddMessageHandler(
       std::make_unique<GrowserNewTabBackgroundHandler>());
 #endif
+  web_ui->AddMessageHandler(  // Growser-501
+      std::make_unique<GrowserProtectionHandler>());
 #if BUILDFLAG(ENABLE_EXTENSIONS)
   web_ui->AddMessageHandler(
       std::make_unique<BraveTorSnowflakeExtensionHandler>());
