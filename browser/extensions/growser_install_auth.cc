@@ -11,6 +11,7 @@
 #include "base/no_destructor.h"
 #include "base/strings/utf_string_conversions.h"
 #include "base/task/sequenced_task_runner.h"
+#include "base/version.h"
 #include "brave/common/pref_names.h"
 #include "brave/grit/brave_generated_resources.h"
 #include "build/build_config.h"
@@ -18,6 +19,8 @@
 #include "chrome/browser/profiles/profile.h"
 #include "components/device_reauth/device_authenticator.h"
 #include "components/prefs/pref_service.h"
+#include "extensions/browser/disable_reason.h"
+#include "extensions/browser/extension_prefs.h"
 #include "extensions/browser/extension_registrar.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/install_prompt_data.h"
@@ -129,12 +132,14 @@ void Authenticate(base::WeakPtr<Profile> profile,
       message,
       base::BindOnce(
           [](std::unique_ptr<device_reauth::DeviceAuthenticator> owned,
+             base::WeakPtr<Profile> profile,
              base::OnceCallback<void(bool)> then, bool authenticated) {
             base::SequencedTaskRunner::GetCurrentDefault()->DeleteSoon(
                 FROM_HERE, std::move(owned));
-            std::move(then).Run(authenticated);
+            // A profile that closed while the OS asked grants nothing.
+            std::move(then).Run(authenticated && profile);
           },
-          std::move(authenticator), std::move(then)));
+          std::move(authenticator), profile, std::move(then)));
 }
 
 }  // namespace
@@ -215,7 +220,10 @@ base::OnceClosure AfterDeviceAuth(Profile* profile,
 
 void GrantAfterDeviceAuth(content::BrowserContext* context,
                           const extensions::Extension& extension) {
-  if (!SettingOn()) {
+  if (!SettingOn() ||
+      !extensions::ExtensionPrefs::Get(context)->HasDisableReason(
+          extension.id(),
+          extensions::disable_reason::DISABLE_EXTERNAL_EXTENSION)) {
     extensions::ExtensionRegistrar::Get(context)
         ->GrantPermissionsAndEnableExtension(extension);
     return;
@@ -227,21 +235,22 @@ void GrantAfterDeviceAuth(content::BrowserContext* context,
       /*yes_if_os_cannot_check=*/false,
       base::BindOnce(
           [](base::WeakPtr<Profile> profile, extensions::ExtensionId id,
-             bool authenticated) {
+             base::Version version, bool authenticated) {
             if (!authenticated || !profile) {
               return;
             }
-            // Looked up again: it may have gone while the OS asked.
+            // Looked up again: it may have gone while the OS asked. A newer
+            // version that arrived meanwhile is not what the user confirmed.
             const extensions::Extension* extension =
                 extensions::ExtensionRegistry::Get(profile.get())
                     ->disabled_extensions()
                     .GetByID(id);
-            if (extension) {
+            if (extension && extension->version() == version) {
               extensions::ExtensionRegistrar::Get(profile.get())
                   ->GrantPermissionsAndEnableExtension(*extension);
             }
           },
-          profile->GetWeakPtr(), extension.id()));
+          profile->GetWeakPtr(), extension.id(), extension.version()));
 }
 
 void SetConfirmExtensions(Profile* profile,

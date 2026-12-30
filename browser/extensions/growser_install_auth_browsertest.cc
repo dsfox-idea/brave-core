@@ -34,6 +34,8 @@
 #include "components/prefs/pref_service.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/test_utils.h"
+#include "extensions/browser/api/management/management_api.h"
+#include "extensions/browser/api/management/management_api_delegate.h"
 #include "extensions/browser/extension_registry.h"
 #include "extensions/browser/mock_external_provider.h"
 #include "extensions/browser/test_extension_registry_observer.h"
@@ -132,6 +134,33 @@ IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
   ASSERT_TRUE(base::test::RunUntil([&] { return asked_ == 1; }));
   content::RunAllTasksUntilIdle();
   EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
+}
+
+// The extensions page's toggle (chrome.management.setEnabled) shows no prompt
+// for an unacknowledged external install and enables it through the
+// management delegate.
+IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,
+                       ExternalInstallToggledOnWaitsForTheOs) {
+  extensions::FeatureSwitch::ScopedOverride prompt_for_external(
+      extensions::FeatureSwitch::prompt_for_external_extensions(), true);
+  ASSERT_TRUE(InstallExternalExtension());
+  const extensions::ManagementAPIDelegate* delegate =
+      extensions::ManagementAPI::GetFactoryInstance()
+          ->Get(profile())
+          ->GetDelegate();
+
+  authenticated_ = false;
+  delegate->EnableExtension(profile(), kExternalId);
+  ASSERT_TRUE(base::test::RunUntil([&] { return asked_ == 1; }));
+  content::RunAllTasksUntilIdle();
+  EXPECT_TRUE(extension_registry()->disabled_extensions().Contains(kExternalId));
+
+  authenticated_ = true;
+  delegate->EnableExtension(profile(), kExternalId);
+  ASSERT_TRUE(base::test::RunUntil([&] {
+    return extension_registry()->enabled_extensions().Contains(kExternalId);
+  }));
+  EXPECT_EQ(asked_, 2);
 }
 
 IN_PROC_BROWSER_TEST_F(GrowserInstallAuthBrowserTest,

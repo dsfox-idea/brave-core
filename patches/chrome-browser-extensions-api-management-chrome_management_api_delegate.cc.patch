@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/extensions/api/management/chrome_management_api_delegate.cc b/chrome/browser/extensions/api/management/chrome_management_api_delegate.cc
+index 11f8947534ced065d19838c67b91b4c85e9bb2c5..e07ce5d736db7f59600d501039ccd0fe072c370a 100644
+--- a/chrome/browser/extensions/api/management/chrome_management_api_delegate.cc
++++ b/chrome/browser/extensions/api/management/chrome_management_api_delegate.cc
+@@ -200,8 +200,7 @@ void ChromeManagementAPIDelegate::EnableExtension(
+   // If the extension was disabled for a permissions increase, the Management
+   // API will have displayed a re-enable prompt to the user, so we know it's
+   // safe to grant permissions here.
+-  ExtensionRegistrar::Get(context)->GrantPermissionsAndEnableExtension(
+-      *extension);
++  growser::GrantAfterDeviceAuth(context, *extension);  // Growser-501
+ }
+ 
+ void ChromeManagementAPIDelegate::DisableExtension(
