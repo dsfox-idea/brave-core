@@ -1,0 +1,20 @@
+diff --git a/content/browser/indexed_db/file_stream_reader_to_data_pipe.h b/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
+index b396f6f9de6f47a83c401a8ea881dee2a1ad381b..584d83dacf63252e1bf7cd056090ea7b0f17dfbb 100644
+--- a/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
++++ b/content/browser/indexed_db/file_stream_reader_to_data_pipe.h
+@@ -12,6 +12,7 @@
+ #include "base/files/file.h"
+ #include "base/functional/callback.h"
+ #include "base/memory/scoped_refptr.h"
++#include "brave/components/growser_storage_crypto/indexed_db.h"  // Growser-502
+ #include "content/common/content_export.h"
+ #include "mojo/public/cpp/system/data_pipe.h"
+ #include "mojo/public/cpp/system/simple_watcher.h"
+@@ -47,6 +48,7 @@ class CONTENT_EXPORT FileStreamReaderToDataPipe {
+   void OnComplete(net::Error result);
+ 
+   base::File file_;
++  std::optional<growser_storage_crypto::BlobRead> growser_read_;  // Growser-502
+   mojo::ScopedDataPipeProducerHandle dest_;
+ 
+   // Called when the read completes, successfully or not, or when `this` is

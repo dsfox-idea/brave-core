@@ -11,6 +11,10 @@ component("growser_storage_crypto") {
     "config.h",
     "ctr.cc",
     "ctr.h",
+    "file_header.cc",
+    "file_header.h",
+    "indexed_db.cc",
+    "indexed_db.h",
     "leveldb_env.cc",
     "leveldb_env.h",
     "storage_key.cc",
@@ -30,6 +34,7 @@ source_set("unit_tests") {
   sources = [
     "config_unittest.cc",
     "dom_storage_unittest.cc",
+    "indexed_db_unittest.cc",
     "leveldb_env_unittest.cc",
     "storage_key_unittest.cc",
   ]

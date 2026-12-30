@@ -90,7 +90,8 @@ void ConfigureLevelDB(const std::string& dir,
   }
 
   const DataKey* key = crypto->key ? &*crypto->key : nullptr;
-  switch (PrepareLevelDB(base, dir, key, crypto->encrypt)) {
+  switch (PrepareLevelDB(base, dir, key, crypto->encrypt,
+                         options.comparator)) {
     case LevelDBOpen::kPlain:
       return;
     case LevelDBOpen::kEncrypted:

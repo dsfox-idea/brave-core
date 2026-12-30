@@ -15,6 +15,7 @@
 #include "base/compiler_specific.h"
 #include "base/notreached.h"
 #include "brave/components/growser_storage_crypto/ctr.h"
+#include "brave/components/growser_storage_crypto/file_header.h"
 #include "third_party/leveldatabase/env_chromium.h"
 #include "third_party/leveldatabase/src/include/leveldb/db.h"
 #include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
@@ -25,51 +26,6 @@ namespace {
 
 using leveldb::Slice;
 using leveldb::Status;
-
-// Header: magic, id of the key, nonce.
-constexpr std::string_view kMagic = "GrLvlDb1";
-constexpr size_t kHeaderSize = kMagic.size() + sizeof(KeyId) + sizeof(Nonce);
-
-std::string MakeHeader(const DataKey& key, const Nonce& nonce) {
-  std::string header(kMagic);
-  const KeyId id = GetKeyId(key);
-  header.append(id.begin(), id.end());
-  header.append(nonce.begin(), nonce.end());
-  return header;
-}
-
-enum class Header { kEmpty, kOurs, kPlain, kOtherKey };
-
-// Judges the first bytes of a file. A header that never reached the disk
-// (nothing, or zeros from a crash) is an empty file, as it is for leveldb.
-Header ParseHeader(base::span<const uint8_t> bytes,
-                   const DataKey* key,
-                   Nonce* nonce) {
-  const size_t n = std::min(bytes.size(), kHeaderSize);
-  if (std::ranges::all_of(bytes.first(n), [](uint8_t b) { return b == 0; })) {
-    return Header::kEmpty;
-  }
-  // A torn header: the start of ours, cut before the nonce ends.
-  if (key && bytes.size() < kHeaderSize) {
-    const std::string expected = MakeHeader(*key, Nonce{});
-    if (base::as_byte_span(expected)
-            .first(std::min(bytes.size(), kMagic.size() + sizeof(KeyId))) ==
-        bytes.first(std::min(bytes.size(), kMagic.size() + sizeof(KeyId)))) {
-      return Header::kEmpty;
-    }
-  }
-  if (bytes.size() < kHeaderSize ||
-      base::as_string_view(bytes.first(kMagic.size())) != kMagic) {
-    return Header::kPlain;
-  }
-  if (!key || base::span(GetKeyId(*key)) !=
-                  bytes.subspan(kMagic.size(), sizeof(KeyId))) {
-    return Header::kOtherKey;
-  }
-  base::span(*nonce).copy_from(
-      bytes.subspan(kMagic.size() + sizeof(KeyId), sizeof(Nonce)));
-  return Header::kOurs;
-}
 
 base::span<const uint8_t> ToSpan(const Slice& slice) {
   return base::as_byte_span(std::string_view(slice.data(), slice.size()));
@@ -356,8 +312,12 @@ void RemoveTree(leveldb::Env* env, const std::string& dir) {
 bool CopyDatabase(leveldb::Env* from_env,
                   const std::string& from,
                   leveldb::Env* to_env,
-                  const std::string& to) {
+                  const std::string& to,
+                  const leveldb::Comparator* comparator) {
   leveldb_env::Options from_options;
+  if (comparator) {
+    from_options.comparator = comparator;
+  }
   from_options.env = from_env;
   from_options.create_if_missing = false;
   std::unique_ptr<leveldb::DB> source;
@@ -365,6 +325,7 @@ bool CopyDatabase(leveldb::Env* from_env,
     return false;
   }
   leveldb_env::Options to_options;
+  to_options.comparator = from_options.comparator;
   to_options.env = to_env;
   to_options.create_if_missing = true;
   to_options.error_if_exists = true;
@@ -397,7 +358,8 @@ bool CopyDatabase(leveldb::Env* from_env,
 LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const std::string& dir,
                            const DataKey* key,
-                           bool want_encrypted) {
+                           bool want_encrypted,
+                           const leveldb::Comparator* comparator) {
   const std::string old_dir = dir + ".growser-old";
   const std::string new_dir = dir + ".growser-new";
 
@@ -440,7 +402,7 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
   const std::unique_ptr<leveldb::Env> encrypting = NewEncryptingEnv(base, *key);
   leveldb::Env* from = encrypted ? encrypting.get() : base;
   leveldb::Env* to = encrypted ? base : encrypting.get();
-  if (!CopyDatabase(from, dir, to, new_dir)) {
+  if (!CopyDatabase(from, dir, to, new_dir, comparator)) {
     RemoveTree(base, new_dir);
     return LevelDBOpen::kInMemory;
   }

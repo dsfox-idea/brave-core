@@ -1,0 +1,40 @@
+diff --git a/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc b/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
+index 732500bfb11ff4b415d2ad2c736255a585c36354..25d78ce0dd1dd93755c5f9f5c1304d9b79d995bd 100644
+--- a/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
++++ b/content/browser/indexed_db/file_stream_reader_to_data_pipe.cc
+@@ -39,6 +39,12 @@ void FileStreamReaderToDataPipe::Start(
+     OnComplete(net::FileErrorToNetError(file_.error_details()));
+     return;
+   }
++  // Growser-502: an encrypted blob file says so in its header.
++  growser_read_ = growser_storage_crypto::ReadBlobHeader(file_);
++  if (!growser_read_) {
++    OnComplete(net::ERR_ACCESS_DENIED);
++    return;
++  }
+ 
+   writable_handle_watcher_.emplace(FROM_HERE,
+                                    mojo::SimpleWatcher::ArmingPolicy::MANUAL);
+@@ -81,8 +87,9 @@ void FileStreamReaderToDataPipe::ReadMore() {
+                  read_length_ - transferred_bytes_));
+     base::span<uint8_t> buffer =
+         base::as_writable_byte_span(*pending_write_).first(read_bytes);
+-    std::optional<size_t> result =
+-        file_.Read(offset_ + transferred_bytes_, buffer);
++    std::optional<size_t> result = file_.Read(
++        growser_read_->data_offset + offset_ + transferred_bytes_,  // Growser-502
++        buffer);
+ 
+     if (!result) {
+       // Read error.
+@@ -90,6 +97,10 @@ void FileStreamReaderToDataPipe::ReadMore() {
+       OnComplete(net::ERR_FAILED);
+       return;
+     }
++    if (growser_read_->cipher) {  // Growser-502
++      growser_read_->cipher->Apply(offset_ + transferred_bytes_,
++                                   buffer.first(*result));
++    }
+ 
+     dest_ = pending_write_->Complete(*result);
+     transferred_bytes_ += *result;

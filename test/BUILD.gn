@@ -247,6 +247,7 @@ test("brave_unit_tests") {
     "//brave/components/growser_snap",
     "//brave/components/growser_storage_crypto",  # Growser-502
     "//brave/components/growser_storage_crypto:unit_tests",  # Growser-502
+    "//brave/content/browser/growser_storage_crypto:unit_tests",  # Growser-502
     "//components/os_crypt/async/browser:test_support",  # Growser-502
     "//brave/components/growser_top_sites:unit_tests",  # Growser-462
     "//brave/components/brave_shields/core/common",

@@ -1,0 +1,53 @@
+diff --git a/content/browser/indexed_db/instance/leveldb/backing_store.cc b/content/browser/indexed_db/instance/leveldb/backing_store.cc
+index e3a6e738469fbc54b7948910688058bd88631ac9..88876cf1fb6d73d9a46d57b2935c7fabd25698e2 100644
+--- a/content/browser/indexed_db/instance/leveldb/backing_store.cc
++++ b/content/browser/indexed_db/instance/leveldb/backing_store.cc
+@@ -47,6 +47,8 @@
+ #include "base/time/time.h"
+ #include "base/trace_event/memory_dump_manager.h"
+ #include "base/trace_event/trace_event.h"
++#include "brave/components/growser_storage_crypto/indexed_db.h"  // Growser-502
++#include "brave/content/browser/growser_indexed_db_blob_writer.h"  // Growser-502
+ #include "base/types/expected_macros.h"
+ #include "build/build_config.h"
+ #include "components/services/storage/indexed_db/locks/partitioned_lock.h"
+@@ -213,6 +215,7 @@ CreateLevelDBState(const base::FilePath& file_name,
+             leveldb::Status::OK(), false};
+   }
+ 
++  options.env = growser_storage_crypto::IndexedDBEnv(options.env);  // Growser-502
+   options.write_buffer_size = leveldb_env::WriteBufferSize(
+       base::SysInfo::AmountOfTotalDiskSpace(file_name).value_or(-1));
+   options.create_if_missing = create_if_missing;
+@@ -1489,6 +1492,16 @@ BackingStore::DoOpenAndVerify(BucketContext& bucket_context,
+   CHECK_EQ(blob_path.empty(), data_directory.empty());
+   TRACE_EVENT0("IndexedDB", "BackingStore::OpenAndVerify");
+ 
++  // Growser-502: brought to the storage encryption setting, or kept in memory
++  // while its data cannot be read.
++  if (!data_directory.empty() && !growser_storage_crypto::PrepareIndexedDB(
++                                     GetLevelDBOptions(), database_path,
++                                     blob_path)) {
++    data_directory.clear();
++    database_path.clear();
++    blob_path.clear();
++  }
++
+   const storage::BucketLocator& bucket_locator =
+       bucket_context.bucket_locator();
+ 
+@@ -4587,6 +4600,14 @@ bool BackingStore::Transaction::WriteNewBlobs(BlobWriteCallback callback) {
+                               ? std::nullopt
+                               : std::make_optional(entry.last_modified());
+ #endif
++          if (growser::MaybeWriteEncryptedBlob(  // Growser-502
++                  pending_blob,
++                  backing_store_->GetBlobFileName(database_id(),
++                                                  entry.blob_number()),
++                  BackingStore::ShouldSyncOnCommit(durability_), last_modified,
++                  entry.size(), write_result_callback)) {
++            break;
++          }
+           backing_store_->bucket_context_->blob_storage_context()
+               ->WriteBlobToFile(std::move(pending_blob),
+                                 backing_store_->GetBlobFileName(
