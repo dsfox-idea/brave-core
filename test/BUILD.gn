@@ -1451,6 +1451,11 @@ test("brave_browser_tests") {
       # Growser-500: the certificate error page names the setting that helps.
       "//brave/browser/ssl/growser_cert_hint_browsertest.cc",
     ]
+    if (is_win || is_mac) {
+      # Growser-502: site data and history encrypted across restarts. Where
+      # os_crypt protects the key; Linux test bots have no keyring.
+      sources += [ "//brave/browser/growser_storage_crypto_browsertest.cc" ]
+    }
     deps += [
       "//brave/components/growser_cert_hint",  # Growser-500
       "//brave/components/growser_devtools/buildflags",
