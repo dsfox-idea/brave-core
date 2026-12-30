@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/predictors/predictor_database.cc b/chrome/browser/predictors/predictor_database.cc
+index 0c5b92aef0950dfbe0a5295c3448769535c4bab4..a470eb13163a61cb927ff61350c91280e7ef29f2 100644
+--- a/chrome/browser/predictors/predictor_database.cc
++++ b/chrome/browser/predictors/predictor_database.cc
+@@ -22,6 +22,7 @@
+ #include "chrome/browser/profiles/profile.h"
+ #include "content/public/browser/browser_thread.h"
+ #include "sql/database.h"
++#include "brave/components/growser_storage_crypto/sqlite_vfs.h"  // Growser-502
+ 
+ using content::BrowserThread;
+ 
+@@ -94,6 +95,8 @@ PredictorDatabaseInternal::PredictorDatabaseInternal(
+           sql::DatabaseOptions()
+               // TODO(pwnall): Add a meta table and remove this option.
+               .set_mmap_alt_status_discouraged(true)
++              .set_vfs_name_discouraged(  // Growser-502
++                  growser_storage_crypto::SqliteVfsName())
+               .set_enable_views_discouraged(
+                   true),  // Required by mmap_alt_status.
+           sql::Database::Tag("Predictor"))),

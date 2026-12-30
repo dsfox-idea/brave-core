@@ -1,0 +1,63 @@
+diff --git a/sql/recovery.cc b/sql/recovery.cc
+index 740342ec4b6c1ad183ad149e349c74f3394f8df0..ea8fbf854642a2dec64459eb01bcdbfde9ac6eb8 100644
+--- a/sql/recovery.cc
++++ b/sql/recovery.cc
+@@ -14,6 +14,7 @@
+ #include "base/logging.h"
+ #include "base/metrics/histogram_functions.h"
+ #include "base/notreached.h"
++#include "base/strings/escape.h"  // Growser-502
+ #include "base/strings/strcat.h"
+ #include "build/build_config.h"
+ #include "sql/database.h"
+@@ -29,6 +30,20 @@ namespace {
+ 
+ constexpr char kMainDatabaseName[] = "main";
+ 
++// Growser-502: the VFS `db` is open through, when it is not SQLite's
++// default. The recovered copy goes through it too, so an encrypted or
++// in-memory database is never recovered into a plain file beside it.
++const char* GrowserVfsName(sqlite3* db) {
++  sqlite3_vfs* vfs = nullptr;
++  if (!db ||
++      sqlite3_file_control(db, kMainDatabaseName, SQLITE_FCNTL_VFS_POINTER,
++                           &vfs) != SQLITE_OK ||
++      !vfs || vfs == sqlite3_vfs_find(nullptr)) {
++    return nullptr;
++  }
++  return vfs->zName;
++}
++
+ }  // namespace
+ 
+ // static
+@@ -74,7 +89,10 @@ Recovery::Recovery(Database* database, Strategy strategy)
+     : strategy_(strategy),
+       db_(database),
+       recover_db_(
+-          DatabaseOptions().set_page_size(database ? database->page_size() : 0),
++          DatabaseOptions()
++              .set_page_size(database ? database->page_size() : 0)
++              .set_vfs_name_discouraged(GrowserVfsName(  // Growser-502
++                  database ? database->db(InternalApiToken()) : nullptr)),
+           "Recovery") {
+   CHECK(db_);
+   CHECK(db_->is_open());
+@@ -205,9 +223,14 @@ SqliteResultCode Recovery::AttemptToRecoverDatabaseToBackup() {
+   // memory for the recovery object itself could not be allocated. If it does
+   // fail, `recover` will be nullptr and an error code will surface when
+   // attempting to configure the recovery object below.
+-  sqlite3_recover* recover =
+-      sqlite3_recover_init(db_->db(InternalApiToken()), kMainDatabaseName,
+-                           recovery_database_path_.AsUTF8Unsafe().c_str());
++  // Growser-502: the output as a URI naming the database's VFS.
++  std::string recovery_uri = recovery_database_path_.AsUTF8Unsafe();
++  if (const char* vfs = GrowserVfsName(db_->db(InternalApiToken()))) {
++    recovery_uri =
++        base::StrCat({"file:", base::EscapePath(recovery_uri), "?vfs=", vfs});
++  }
++  sqlite3_recover* recover = sqlite3_recover_init(
++      db_->db(InternalApiToken()), kMainDatabaseName, recovery_uri.c_str());
+ 
+   // sqlite3_recover_config() configures the sqlite3_recover object.
+   //

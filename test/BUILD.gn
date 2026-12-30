@@ -148,6 +148,7 @@ test("brave_unit_tests") {
     "//brave/browser/growser_ru_trust_profiles_unittest.cc",  # Growser-515
     "//brave/browser/growser_cert_hint_ssl_unittest.cc",  # Growser-525
     "//brave/browser/growser_storage_crypto_startup_unittest.cc",  # Growser-502
+    "//brave/browser/growser_storage_crypto_databases_unittest.cc",  # Growser-502
     "//brave/components/growser_ru_trust/ru_trust_anchors_unittest.cc",
     "//brave/components/growser_ru_trust/ru_trust_updater_unittest.cc",
     "//brave/components/growser_snap/snap_unittest.cc",
@@ -249,6 +250,8 @@ test("brave_unit_tests") {
     "//brave/components/growser_storage_crypto:unit_tests",  # Growser-502
     "//brave/content/browser/growser_storage_crypto:unit_tests",  # Growser-502
     "//components/os_crypt/async/browser:test_support",  # Growser-502
+    "//components/favicon/core:database",  # Growser-502
+    "//components/history/core/test",  # Growser-502
     "//brave/components/growser_top_sites:unit_tests",  # Growser-462
     "//brave/components/brave_shields/core/common",
     "//brave/components/brave_shields/core/common:mojom",

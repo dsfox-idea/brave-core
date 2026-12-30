@@ -5,20 +5,24 @@
 
 #include "brave/components/growser_storage_crypto/sqlite_vfs.h"
 
+#include <algorithm>
 #include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 #include "base/compiler_specific.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
+#include "base/no_destructor.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "sql/database.h"
+#include "sql/recovery.h"
 #include "sql/statement.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/sqlite/sqlite3.h"
@@ -40,6 +44,12 @@ struct Fault {
   bool tripped = false;
 };
 Fault g_fault;
+
+// Paths the fault VFS opened, in order.
+std::vector<std::string>& Opened() {
+  static base::NoDestructor<std::vector<std::string>> opened;
+  return *opened;
+}
 
 // Whether the operation may reach the disk; trips the fault when due.
 bool Proceed() {
@@ -149,6 +159,9 @@ int FaultOpen(sqlite3_vfs* vfs,
               int* out_flags) {
   auto* fault_file = reinterpret_cast<FaultFile*>(file);
   fault_file->methods = nullptr;
+  if (name) {
+    Opened().emplace_back(name);
+  }
   sqlite3_vfs* base = DefaultVfs(vfs);
   auto* base_file = static_cast<sqlite3_file*>(sqlite3_malloc(base->szOsFile));
   base_file->pMethods = nullptr;
@@ -443,6 +456,29 @@ TEST_F(GrowserSqliteVfsTest, ADeadJournalDoesNotHoldTheMoveOff) {
   SetStorageCrypto(StorageCrypto(true, key_));
   EXPECT_NE(std::string::npos, ReadSecret().find(kSecret));
   EXPECT_TRUE(Bytes().starts_with(kOurMagic));
+}
+
+// sql::Recovery copies what it can save into a file beside the database.
+// That copy goes through the database's own VFS, so it is encrypted too.
+TEST_F(GrowserSqliteVfsTest, RecoveryGoesThroughTheVfs) {
+  RegisterFaultVfs();
+  Opened().clear();
+  {
+    sql::Database db(
+        sql::DatabaseOptions().set_vfs_name_discouraged(kOverFault), "Test");
+    ASSERT_TRUE(db.Open(path_));
+    ASSERT_TRUE(db.Execute("CREATE TABLE t(v TEXT)"));
+    ASSERT_TRUE(db.Execute(
+        base::StrCat({"INSERT INTO t VALUES('", kSecret, "')"})));
+    EXPECT_EQ(sql::SqliteResultCode::kOk,
+              sql::Recovery::RecoverDatabase(
+                  &db, sql::Recovery::Strategy::kRecoverOrRaze));
+  }
+  EXPECT_TRUE(std::ranges::contains(Opened(),
+                             path_.AddExtensionASCII("recovery").AsUTF8Unsafe()))
+      << "opened through the VFS: " << Opened().size() << " files";
+  EXPECT_TRUE(Bytes().starts_with(kOurMagic));
+  EXPECT_NE(std::string::npos, ReadSecret().find(kSecret));
 }
 
 TEST_F(GrowserSqliteVfsTest, WalIsRefused) {

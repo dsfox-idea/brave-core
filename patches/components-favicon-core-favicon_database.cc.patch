@@ -1,0 +1,23 @@
+diff --git a/components/favicon/core/favicon_database.cc b/components/favicon/core/favicon_database.cc
+index 49fdda929d8fe4547bd6a29418c25d9de87ca33d..4ea9caa24442a3a9afe93f18ab8c4c8ba3dc62c8 100644
+--- a/components/favicon/core/favicon_database.cc
++++ b/components/favicon/core/favicon_database.cc
+@@ -20,6 +20,7 @@
+ #include "base/metrics/histogram_macros.h"
+ #include "base/rand_util.h"
+ #include "base/strings/string_util.h"
++#include "brave/components/growser_storage_crypto/sqlite_vfs.h"  // Growser-502
+ #include "base/strings/stringprintf.h"
+ #include "base/time/time.h"
+ #include "build/build_config.h"
+@@ -242,7 +243,9 @@ FaviconDatabase::FaviconDatabase()
+               // Favicons db only stores favicons, so we don't need that big a
+               // page size or cache.
+               .set_page_size(2048)
+-              .set_cache_size(32),
++              .set_cache_size(32)
++              .set_vfs_name_discouraged(  // Growser-502
++                  growser_storage_crypto::SqliteVfsName()),
+           /*tag=*/"Thumbnail") {}
+ 
+ FaviconDatabase::~FaviconDatabase() {

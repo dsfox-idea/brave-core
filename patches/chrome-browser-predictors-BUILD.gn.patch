@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/predictors/BUILD.gn b/chrome/browser/predictors/BUILD.gn
+index 3683b6293b2ee1859b6e56966da773a78df4dc95..0c5ef959b5d50b68622698de41b5305713fcdfea 100644
+--- a/chrome/browser/predictors/BUILD.gn
++++ b/chrome/browser/predictors/BUILD.gn
+@@ -114,6 +114,7 @@ source_set("impl") {
+     "//components/variations/net",
+     "//extensions/buildflags",
+     "//services/network/public/cpp",
++    "//brave/components/growser_storage_crypto",  # Growser-502
+     "//sql",
+     "//third_party/blink/public/common:headers",
+     "//ui/base",

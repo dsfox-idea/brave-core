@@ -1,0 +1,24 @@
+diff --git a/components/omnibox/browser/shortcuts_database.cc b/components/omnibox/browser/shortcuts_database.cc
+index 1a59c143acbcd62fb1595f6849603a6f8d26ed39..5c5a94ddffe3ef8b5db94ced4c2b93792dabb9ef 100644
+--- a/components/omnibox/browser/shortcuts_database.cc
++++ b/components/omnibox/browser/shortcuts_database.cc
+@@ -18,6 +18,7 @@
+ #include "sql/recovery.h"
+ #include "sql/statement.h"
+ #include "sql/transaction.h"
++#include "brave/components/growser_storage_crypto/sqlite_vfs.h"  // Growser-502
+ #include "ui/base/page_transition_types.h"
+ 
+ // Helpers --------------------------------------------------------------------
+@@ -135,7 +136,10 @@ ShortcutsDatabase::Shortcut::~Shortcut() = default;
+ // ShortcutsDatabase ----------------------------------------------------------
+ 
+ ShortcutsDatabase::ShortcutsDatabase(const base::FilePath& database_path)
+-    : db_(/*tag=*/"Shortcuts"), database_path_(database_path) {}
++    : db_(sql::DatabaseOptions().set_vfs_name_discouraged(  // Growser-502
++              growser_storage_crypto::SqliteVfsName()),
++          /*tag=*/"Shortcuts"),
++      database_path_(database_path) {}
+ 
+ bool ShortcutsDatabase::Init() {
+   if (!db_.has_error_callback()) {

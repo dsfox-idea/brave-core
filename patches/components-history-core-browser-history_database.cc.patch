@@ -1,0 +1,21 @@
+diff --git a/components/history/core/browser/history_database.cc b/components/history/core/browser/history_database.cc
+index e689fbac9bd6d8b6bf27fdd9880a4f599eeceace..cd7b7e4985397ee5b32a923195ae8e787705cd2b 100644
+--- a/components/history/core/browser/history_database.cc
++++ b/components/history/core/browser/history_database.cc
+@@ -25,6 +25,7 @@
+ #include "sql/meta_table.h"
+ #include "sql/statement.h"
+ #include "sql/transaction.h"
++#include "brave/components/growser_storage_crypto/sqlite_vfs.h"  // Growser-502
+ #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+ #include "url/gurl.h"
+ 
+@@ -77,6 +78,8 @@ HistoryDatabase::HistoryDatabase(
+               // this value, tells us how much memory the cache will use
+               // maximum. 1000 * 4kB = 4MB
+               .set_cache_size(1000)
++              .set_vfs_name_discouraged(  // Growser-502
++                  growser_storage_crypto::SqliteVfsName())
+ #if !BUILDFLAG(IS_FUCHSIA)
+               .set_wal_mode(base::FeatureList::IsEnabled(
+                   kHistoryDatabaseWriteAheadLogging))
