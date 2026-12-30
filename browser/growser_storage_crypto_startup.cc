@@ -78,15 +78,22 @@ StorageCrypto DecideStorageCrypto(
       want, growser_storage_crypto::LoadKey(key_file, *encryptor, create));
 }
 
-bool DecideDiscard(const StorageCrypto& crypto, PrefService& local_state) {
-  const bool discard = !crypto.encrypt && !crypto.key &&
-                       local_state.GetBoolean(kGrowserEncryptStorageNoKey);
-  if (crypto.key) {
-    local_state.SetBoolean(kGrowserEncryptStorageNoKey, false);
-  } else if (crypto.encrypt) {
-    local_state.SetBoolean(kGrowserEncryptStorageNoKey, true);
+bool DecideDiscard(const StorageCrypto& crypto,
+                   const PrefService& local_state) {
+  return !crypto.encrypt &&
+         local_state.GetBoolean(kGrowserEncryptStorageLeftWaiting);
+}
+
+void RecordStores(const StorageCrypto& crypto,
+                  bool discard,
+                  bool waits,
+                  PrefService& local_state) {
+  if (crypto.encrypt) {
+    local_state.SetBoolean(kGrowserEncryptStorageLeftWaiting, waits);
+  } else if (discard) {
+    local_state.SetBoolean(kGrowserEncryptStorageLeftWaiting, false);
   }
-  return discard;
+  g_data_waits_for_key = !crypto.encrypt && waits;
 }
 
 void LoadStorageCrypto() {
@@ -121,11 +128,12 @@ void LoadStorageCrypto() {
       base::BindOnce(&growser_storage_crypto::PrepareStores, user_data_dir,
                      crypto, discard),
       base::BindOnce(
-          [](bool waits, base::OnceClosure quit, bool settled) {
-            g_data_waits_for_key = waits && !settled;
+          [](const StorageCrypto& crypto, bool discard, PrefService* prefs,
+             base::OnceClosure quit, bool waits) {
+            RecordStores(crypto, discard, waits, *prefs);
             std::move(quit).Run();
           },
-          !crypto.encrypt && !crypto.key, moved.QuitClosure()));
+          crypto, discard, local_state, moved.QuitClosure()));
   moved.Run();
 }
 

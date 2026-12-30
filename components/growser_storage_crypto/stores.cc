@@ -14,6 +14,7 @@
 #include "base/files/file.h"
 #include "base/files/file_enumerator.h"
 #include "base/files/file_util.h"
+#include "base/strings/strcat.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
 #include "base/strings/string_view_util.h"
@@ -70,6 +71,10 @@ constexpr const char* kSqlite[] = {
 constexpr char kSnapshots[] = "Snapshots";
 constexpr char kSessions[] = "Sessions";
 constexpr std::string_view kPlainSqlite = "SQLite format 3";
+// Copied beside each database, when they exist.
+constexpr const char* kSqliteSiblings[] = {"-journal", "-wal", "-shm"};
+// sessions: where Chromium writes its encrypted copy of the open tabs.
+constexpr char kEncryptedSessions[] = "Sessions_Encrypted";
 
 std::vector<base::FilePath> Subdirectories(const base::FilePath& dir) {
   std::vector<base::FilePath> dirs;
@@ -155,11 +160,37 @@ bool PrepareProfile(const base::FilePath& profile,
   return ok;
 }
 
+// Whether a store of `profile` is encrypted under a key this run does not
+// have - and not merely unreadable, which no key would help.
+bool WaitsForKey(const base::FilePath& profile, const StorageCrypto& crypto) {
+  leveldb::Env* env = leveldb::Env::Default();
+  const DataKey* key = crypto.key ? &*crypto.key : nullptr;
+  const CoveredStores stores = FindCoveredStores(profile);
+  auto other_key = [&](const base::FilePath& dir) {
+    return GetLevelDBState(env, dir.AsUTF8Unsafe(), key) ==
+           LevelDBState::kOtherKey;
+  };
+  return std::ranges::any_of(stores.leveldb, other_key) ||
+         std::ranges::any_of(stores.indexed_db,
+                             [&](const auto& db) { return other_key(db.first); }) ||
+         std::ranges::any_of(stores.sqlite, [&](const base::FilePath& db) {
+           return SqliteDatabaseHasOtherKey(db, crypto.key);
+         });
+}
+
 bool IsPlainSqlite(const base::FilePath& path) {
   base::File file(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
   std::array<uint8_t, kPlainSqlite.size()> head = {};
   return file.IsValid() && file.Read(0, head) == head.size() &&
          base::as_string_view(head) == kPlainSqlite;
+}
+
+// Chromium deletes the cleartext copy of the open tabs once it has read the
+// encrypted one back, which for a profile not opened again is never.
+void DeleteCleartextSessions(const base::FilePath& profile) {
+  if (!base::IsDirectoryEmpty(profile.AppendASCII(kEncryptedSessions))) {
+    base::DeletePathRecursively(profile.AppendASCII(kSessions));
+  }
 }
 
 // The copies made before the setting was on are the data it hides.
@@ -170,6 +201,10 @@ void DeletePlainSnapshots(const base::FilePath& user_data_dir) {
       for (const char* name : kSqlite) {
         const base::FilePath db = profile.AppendASCII(name);
         if (IsPlainSqlite(db)) {
+          // The database last: it is what says the rest are plaintext.
+          for (const char* sibling : kSqliteSiblings) {
+            base::DeleteFile(profile.AppendASCII(base::StrCat({name, sibling})));
+          }
           base::DeleteFile(db);
         }
       }
@@ -226,18 +261,24 @@ void ConfigureValueStore(const base::FilePath& dir,
 bool PrepareStores(const base::FilePath& user_data_dir,
                    const StorageCrypto& crypto,
                    bool discard) {
-  if (crypto.encrypt && !crypto.key) {
-    return false;  // Nothing can move; every encrypted store waits in memory.
-  }
-  if (crypto.encrypt) {
+  // Without the key nothing can move; every encrypted store waits in memory.
+  const bool can_move = !crypto.encrypt || crypto.key;
+  if (crypto.encrypt && can_move) {
     DeletePlainSnapshots(user_data_dir);
   }
-  const std::string form = FormOf(crypto);
-  bool settled = true;
+  bool waits = false;
   for (const base::FilePath& profile : Subdirectories(user_data_dir)) {
     if (!base::PathExists(profile.AppendASCII("Preferences"))) {
       continue;
     }
+    if (!can_move) {
+      waits = waits || WaitsForKey(profile, crypto);
+      continue;
+    }
+    if (crypto.encrypt) {
+      DeleteCleartextSessions(profile);
+    }
+    const std::string form = FormOf(crypto);
     const base::FilePath marker = profile.Append(kFormFileName);
     std::string done;
     if (base::ReadFileToString(marker, &done) && done == form) {
@@ -247,15 +288,15 @@ bool PrepareStores(const base::FilePath& user_data_dir,
       base::WriteFile(marker, form);
     } else {
       base::DeleteFile(marker);
-      settled = false;
+      waits = waits || WaitsForKey(profile, crypto);
     }
   }
-  if (discard) {
+  if (discard && !crypto.key) {
     // Its data is gone. A key file nobody can read would keep a new key from
     // being made when the setting is turned on again.
     base::DeleteFile(user_data_dir.Append(kKeyFileName));
   }
-  return settled;
+  return waits;
 }
 
 }  // namespace growser_storage_crypto

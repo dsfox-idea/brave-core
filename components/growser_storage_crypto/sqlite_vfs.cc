@@ -768,7 +768,7 @@ Mode Prepare(const std::string& name,
     mode = settled && Decrypt(path, *key) ? Mode::kPlain : Mode::kEncrypted;
   } else if (form == Form::kOtherKey) {
     if (discard) {
-      // Turned off in a run without the key: the data cannot come back.
+      // Turned off after a run that left it waiting: no key here reads it.
       base::DeleteFile(path);
       base::DeleteFile(JournalOf(path));
     } else {
@@ -1024,6 +1024,12 @@ const char* SqliteVfsName() {
     return true;
   }();
   return kVfsName;
+}
+
+bool SqliteDatabaseHasOtherKey(const base::FilePath& path,
+                               const std::optional<DataKey>& key) {
+  bool torn = false;
+  return Classify(path, key, &torn) == Form::kOtherKey;
 }
 
 bool PrepareSqliteDatabase(const base::FilePath& path,

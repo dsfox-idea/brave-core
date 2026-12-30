@@ -31,6 +31,12 @@ bool PrepareSqliteDatabase(const base::FilePath& path,
                            const StorageCrypto& crypto,
                            bool discard);
 
+// Whether the database file at `path` is encrypted under a key other than
+// `key` (or under any, when there is none).
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
+bool SqliteDatabaseHasOtherKey(const base::FilePath& path,
+                               const std::optional<DataKey>& key);
+
 // The same VFS under `name` (a string that outlives the process), over
 // `base` in place of SQLite's default VFS.
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)

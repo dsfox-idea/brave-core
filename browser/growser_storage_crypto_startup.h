@@ -44,12 +44,20 @@ growser_storage_crypto::StorageCrypto DecideStorageCrypto(
     const base::FilePath& key_file,
     scoped_refptr<os_crypt_async::Encryptor> encryptor);
 
-// Whether this start deletes encrypted data whose key is gone: only once the
-// setting is off and the run it was turned off in had no key either, so the
-// row had said what turning it off costs. A key that is merely late keeps
-// its data. Records in `local_state` what this run had, for the next one.
+// Whether this start deletes encrypted data no key here can read: only once
+// the setting is off and the last start with it on left such data waiting,
+// so the row had said what turning it off costs. Data whose key is merely
+// late, with the setting off all along, keeps waiting.
 bool DecideDiscard(const growser_storage_crypto::StorageCrypto& crypto,
-                   PrefService& local_state);
+                   const PrefService& local_state);
+
+// After the stores moved (`waits`: what PrepareStores() returned):
+// records for the next start whether this one, with the setting on, left
+// data waiting, and for the settings row whether data waits now.
+void RecordStores(const growser_storage_crypto::StorageCrypto& crypto,
+                  bool discard,
+                  bool waits,
+                  PrefService& local_state);
 
 }  // namespace growser
 

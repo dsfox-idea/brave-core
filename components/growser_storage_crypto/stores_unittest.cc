@@ -155,7 +155,7 @@ TEST_F(GrowserStoresTest, EveryCoveredStoreMovesAtStartUp) {
   EXPECT_EQ(2u, found.indexed_db.size());
   EXPECT_EQ(2u, found.sqlite.size());
 
-  EXPECT_TRUE(
+  EXPECT_FALSE(
       PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_FALSE(Readable(path)) << path;
@@ -163,7 +163,7 @@ TEST_F(GrowserStoresTest, EveryCoveredStoreMovesAtStartUp) {
   EXPECT_TRUE(Readable(uncovered_));
   EXPECT_TRUE(Marker().starts_with("encrypted "));
 
-  EXPECT_TRUE(
+  EXPECT_FALSE(
       PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_TRUE(Readable(path)) << path;
@@ -193,14 +193,14 @@ TEST_F(GrowserStoresTest, KeyGoneWaitsUntilDiscarded) {
   ASSERT_TRUE(base::WriteFile(key_file, "a key this run cannot read"));
 
   // What the settings row warns about.
-  EXPECT_FALSE(PrepareStores(user_data_, off, /*discard=*/false));
+  EXPECT_TRUE(PrepareStores(user_data_, off, /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_TRUE(base::PathExists(path)) << path;
   }
   EXPECT_EQ("", Marker());
   EXPECT_TRUE(base::PathExists(key_file));
 
-  EXPECT_TRUE(PrepareStores(user_data_, off, /*discard=*/true));
+  EXPECT_FALSE(PrepareStores(user_data_, off, /*discard=*/true));
   EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
   EXPECT_FALSE(base::PathExists(covered_[3]));
   EXPECT_FALSE(base::PathExists(covered_[9]));
@@ -236,7 +236,7 @@ TEST_F(GrowserStoresTest, ABucketSetAsideByACrashIsFound) {
 // The copies Chromium keeps for a downgrade: the plaintext ones go while the
 // setting is on, the encrypted ones stay.
 TEST_F(GrowserStoresTest, PlainSnapshotsGoWhileTheSettingIsOn) {
-  ASSERT_TRUE(
+  ASSERT_FALSE(
       PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
   const base::FilePath snapshot =
       user_data_.AppendASCII("Snapshots").AppendASCII("150.0.1.2").AppendASCII(
@@ -244,19 +244,85 @@ TEST_F(GrowserStoresTest, PlainSnapshotsGoWhileTheSettingIsOn) {
   const base::FilePath plain = snapshot.AppendASCII("History");
   const base::FilePath encrypted = snapshot.AppendASCII("Favicons");
   const base::FilePath sessions = snapshot.AppendASCII("Sessions");
+  // Copied beside it, and as readable.
+  const base::FilePath journal = snapshot.AppendASCII("History-journal");
   ASSERT_TRUE(base::CreateDirectory(sessions));
   WriteSqlite(plain);
+  ASSERT_TRUE(base::WriteFile(journal, kSecret));
   ASSERT_TRUE(base::CopyFile(covered_[10], encrypted));
   ASSERT_TRUE(base::WriteFile(sessions.AppendASCII("Session_1"), kSecret));
 
   PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false);
   EXPECT_TRUE(Readable(plain));
+  EXPECT_TRUE(Readable(journal));
   EXPECT_TRUE(Readable(sessions));
 
   PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
   EXPECT_FALSE(base::PathExists(plain));
+  EXPECT_FALSE(base::PathExists(journal));
   EXPECT_FALSE(base::PathExists(sessions));
   EXPECT_TRUE(base::PathExists(encrypted));
+}
+
+// Chromium deletes the cleartext copy of the open tabs only in a profile it
+// opens; the walk does it for every profile that has the encrypted copy.
+TEST_F(GrowserStoresTest, CleartextSessionsGoWhereTheEncryptedCopyIs) {
+  const base::FilePath clear = P("Sessions/Session_1");
+  ASSERT_TRUE(base::CreateDirectory(clear.DirName()));
+  ASSERT_TRUE(base::WriteFile(clear, kSecret));
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  EXPECT_TRUE(base::PathExists(clear)) << "the only copy of the tabs";
+
+  const base::FilePath encrypted = P("Sessions_Encrypted/Session_1");
+  ASSERT_TRUE(base::CreateDirectory(encrypted.DirName()));
+  ASSERT_TRUE(base::WriteFile(encrypted, "sealed"));
+  PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false);
+  EXPECT_TRUE(base::PathExists(clear)) << "the setting is off";
+  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_FALSE(base::PathExists(clear));
+  EXPECT_TRUE(base::PathExists(encrypted));
+}
+
+// Data under a key that is gone with its file, after a new key was made:
+// turning the setting off drops it, and the new key stays.
+TEST_F(GrowserStoresTest, DataUnderALostKeyGoesBesideANewOne) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  DataKey other;
+  other.fill(9);
+  const base::FilePath key_file = user_data_.Append(kKeyFileName);
+  ASSERT_TRUE(base::WriteFile(key_file, "the new key"));
+
+  EXPECT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/false));
+  EXPECT_TRUE(base::PathExists(covered_[9]));
+  EXPECT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(false, other), /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
+  EXPECT_FALSE(base::PathExists(covered_[9]));
+  EXPECT_EQ("plain", Marker());
+  EXPECT_TRUE(base::PathExists(key_file));
+}
+
+// A store no key would help - its CURRENT cannot be read - is not data
+// waiting for a key, whatever the setting.
+TEST_F(GrowserStoresTest, AnUnreadableStoreDoesNotWaitForAKey) {
+  const base::FilePath broken = P("Local Extension Settings/broken");
+  ASSERT_TRUE(base::CreateDirectory(broken.AppendASCII("CURRENT")));
+  EXPECT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(false, std::nullopt), false));
+  EXPECT_EQ("", Marker()) << "the move did not finish";
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(true, key_), false));
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, key_), false));
+
+  // With the other stores encrypted under a key this run lacks, data waits.
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(true, key_), false));
+  DataKey other;
+  other.fill(9);
+  EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, other), false));
+  EXPECT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(true, std::nullopt), false));
 }
 
 // A directory without Preferences is no profile.
