@@ -19,6 +19,7 @@
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
 #include "brave/grit/brave_generated_resources.h"
+#include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -102,7 +103,9 @@ IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
 }
 
 // growser#502: where os_crypt protects the key (Windows, macOS, and Linux
-// with a keyring) the row can be turned on, and says what it does.
+// with a keyring) the row can be turned on, and says what it does. Linux
+// browser tests run with --password-store=basic, no keyring: there the row
+// is unavailable and says why.
 IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
                        EncryptStorageRowIsUsable) {
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
@@ -110,8 +113,16 @@ IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
   ASSERT_TRUE(WaitForJs("shown('encryptStorage')"));
   constexpr char kRow[] =
       "page().shadowRoot.querySelector('#encryptStorage')";
-  EXPECT_TRUE(WaitForJs(base::StrCat({"!", kRow, ".disabled"})));
-  EXPECT_EQ(l10n_util::GetStringUTF8(IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_DESC),
+#if BUILDFLAG(IS_LINUX)
+  constexpr bool kProtected = false;
+  constexpr int kSubLabel = IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_UNAVAILABLE;
+#else
+  constexpr bool kProtected = true;
+  constexpr int kSubLabel = IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_DESC;
+#endif
+  EXPECT_TRUE(
+      WaitForJs(base::StrCat({kProtected ? "!" : "", kRow, ".disabled"})));
+  EXPECT_EQ(l10n_util::GetStringUTF8(kSubLabel),
             content::EvalJs(
                 browser()->tab_strip_model()->GetActiveWebContents(),
                 base::StrCat({kDeepQuery, kRow, ".subLabel"})));

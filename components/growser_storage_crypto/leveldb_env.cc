@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "base/compiler_specific.h"
 #include "base/notreached.h"
+#include "base/strings/strcat.h"
 #include "brave/components/growser_storage_crypto/ctr.h"
 #include "brave/components/growser_storage_crypto/file_header.h"
 
@@ -291,24 +292,31 @@ LevelDBState GetLevelDBState(leveldb::Env* base,
 
 namespace {
 
-// leveldb directories are flat.
+// The one directory leveldb makes inside a database: RepairDB() moves the
+// files it gave up on there.
+constexpr char kLostDir[] = "lost";
+
+// leveldb directories are flat, but for kLostDir.
 void RemoveTree(leveldb::Env* env, const std::string& dir) {
   std::vector<std::string> children;
   if (!env->GetChildren(dir, &children).ok()) {
     return;
   }
   for (const std::string& child : children) {
-    if (child != "." && child != "..") {
+    if (child == kLostDir) {
+      RemoveTree(env, dir + "/" + child);
+    } else if (child != "." && child != "..") {
       env->RemoveFile(dir + "/" + child);
     }
   }
   env->RemoveDir(dir);
 }
 
-// Files without data: the lock, and the info log our Env does not write.
+// Not part of the database: the lock, the info log our Env does not write,
+// and what a repair left behind, which goes with the old copy.
 bool Skipped(const std::string& name) {
   return name == "." || name == ".." || name == "LOCK" || name == "LOG" ||
-         name == "LOG.old";
+         name == "LOG.old" || name == kLostDir;
 }
 
 // Copies every file of the database in `from`, read through `from_env`, into
@@ -365,7 +373,7 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const DataKey* key,
                            bool want_encrypted,
                            bool discard) {
-  const std::string old_dir = dir + ".growser-old";
+  const std::string old_dir = base::StrCat({dir, kMovedAsideSuffix});
   const std::string new_dir = dir + ".growser-new";
 
   // A crash between the two renames below: the copy in `new_dir` is complete.

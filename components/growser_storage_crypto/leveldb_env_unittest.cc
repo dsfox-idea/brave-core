@@ -365,6 +365,24 @@ TEST_F(GrowserLevelDBEnvTest, AFailedRecoveryKeepsBothCopies) {
   EXPECT_TRUE(base::PathExists(Dir("db.growser-old").AppendASCII("CURRENT")));
 }
 
+// A repaired database keeps what RepairDB() gave up on in lost/. The move
+// leaves it behind with the old copy rather than fail on it every start.
+TEST_F(GrowserLevelDBEnvTest, ARepairedDatabaseMoves) {
+  const base::FilePath dir = Dir("db");
+  Write(plain(), dir, 2);
+  const auto original = ReadAll(plain(), dir);
+  ASSERT_TRUE(base::CreateDirectory(dir.AppendASCII("lost")));
+  ASSERT_TRUE(base::WriteFile(dir.AppendASCII("lost").AppendASCII("000001.log"),
+                              kSecret));
+
+  EXPECT_EQ(LevelDBOpen::kEncrypted,
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true,
+                           /*discard=*/false));
+  EXPECT_EQ(original, ReadAll(env_.get(), dir));
+  EXPECT_FALSE(AnyFileContains(dir, kSecret));
+  EXPECT_FALSE(base::PathExists(Dir("db.growser-old")));
+}
+
 // A crash at each point of the swap leaves one whole database.
 TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   Write(plain(), Dir("plain"), 2);

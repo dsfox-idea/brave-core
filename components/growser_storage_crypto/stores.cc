@@ -16,6 +16,7 @@
 #include "brave/components/growser_storage_crypto/indexed_db.h"
 #include "brave/components/growser_storage_crypto/leveldb_env.h"
 #include "brave/components/growser_storage_crypto/sqlite_vfs.h"
+#include "brave/components/growser_storage_crypto/storage_key.h"
 #include "third_party/leveldatabase/src/include/leveldb/env.h"
 
 namespace growser_storage_crypto {
@@ -76,24 +77,40 @@ void AddLevelDB(const base::FilePath& dir, CoveredStores& stores) {
   }
 }
 
+// A database as the move left it: in place, or set aside by a move a crash
+// cut short (PrepareLevelDB() puts it back). IndexedDB deletes what else it
+// finds beside a bucket's database before it opens it, so the move's copy
+// has to be found here, before anything opens.
+bool LevelDBExists(const base::FilePath& dir) {
+  return base::DirectoryExists(dir) ||
+         base::DirectoryExists(dir.AddExtensionASCII(kMovedAsideSuffix));
+}
+
 // What one storage partition holds.
 void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   AddLevelDB(root.AppendASCII(kLocalStorage).AppendASCII(kLocalStorageLevelDB),
              stores);
   AddLevelDB(root.AppendASCII(kSessionStorage), stores);
   for (const base::FilePath& dir : Subdirectories(root.AppendASCII(kIndexedDB))) {
-    const std::string name = dir.BaseName().AsUTF8Unsafe();
+    std::string name = dir.BaseName().AsUTF8Unsafe();
+    if (base::EndsWith(name, kMovedAsideSuffix)) {
+      name.resize(name.size() - kMovedAsideSuffix.size());
+      if (base::DirectoryExists(dir.DirName().AppendASCII(name))) {
+        continue;  // Listed under its own name.
+      }
+    }
     if (base::EndsWith(name, kLevelDBSuffix)) {
       stores.indexed_db.emplace_back(
-          dir, dir.DirName().AppendASCII(
-                   name.substr(0, name.size() - kLevelDBSuffix.size()) +
-                   kBlobSuffix));
+          dir.DirName().AppendASCII(name),
+          dir.DirName().AppendASCII(
+              name.substr(0, name.size() - kLevelDBSuffix.size()) +
+              kBlobSuffix));
     }
   }
   for (const base::FilePath& bucket :
        Subdirectories(root.AppendASCII(kWebStorage))) {
     const base::FilePath dir = bucket.AppendASCII(kIndexedDB);
-    if (base::DirectoryExists(dir.AppendASCII(kBucketLevelDB))) {
+    if (LevelDBExists(dir.AppendASCII(kBucketLevelDB))) {
       stores.indexed_db.emplace_back(dir.AppendASCII(kBucketLevelDB),
                                      dir.AppendASCII(kBucketBlob));
     }
@@ -193,6 +210,11 @@ void PrepareStores(const base::FilePath& user_data_dir,
     } else {
       base::DeleteFile(marker);
     }
+  }
+  if (discard) {
+    // Its data is gone. A key file nobody can read would keep a new key from
+    // being made when the setting is turned on again.
+    base::DeleteFile(user_data_dir.Append(kKeyFileName));
   }
 }
 

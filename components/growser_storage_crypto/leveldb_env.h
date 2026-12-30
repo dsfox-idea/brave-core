@@ -8,6 +8,7 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 
 #include "base/component_export.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
@@ -32,6 +33,10 @@ COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 LevelDBState GetLevelDBState(leveldb::Env* base,
                              const std::string& dir,
                              const DataKey* key);
+
+// While PrepareLevelDB() moves a database, the old copy is set aside under
+// its name plus this suffix.
+inline constexpr std::string_view kMovedAsideSuffix = ".growser-old";
 
 // How to open a database once PrepareLevelDB() is done with it.
 enum class LevelDBOpen {

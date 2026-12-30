@@ -16,6 +16,7 @@
 #include "base/strings/strcat.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "brave/components/growser_storage_crypto/leveldb_env.h"
+#include "brave/components/growser_storage_crypto/storage_key.h"
 #include "sql/database.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/env_chromium.h"
@@ -186,12 +187,15 @@ TEST_F(GrowserStoresTest, AMarkedProfileIsSkipped) {
 TEST_F(GrowserStoresTest, KeyGoneWaitsUntilDiscarded) {
   PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
   const StorageCrypto off(false, std::nullopt);
+  const base::FilePath key_file = user_data_.Append(kKeyFileName);
+  ASSERT_TRUE(base::WriteFile(key_file, "a key this run cannot read"));
 
   PrepareStores(user_data_, off, /*discard=*/false);
   for (const auto& path : covered_) {
     EXPECT_TRUE(base::PathExists(path)) << path;
   }
   EXPECT_EQ("", Marker());
+  EXPECT_TRUE(base::PathExists(key_file));
 
   PrepareStores(user_data_, off, /*discard=*/true);
   EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
@@ -199,6 +203,31 @@ TEST_F(GrowserStoresTest, KeyGoneWaitsUntilDiscarded) {
   EXPECT_FALSE(base::PathExists(covered_[9]));
   EXPECT_TRUE(Readable(uncovered_));
   EXPECT_EQ("plain", Marker());
+  // The key goes with its data, so turning the setting on makes a new one.
+  EXPECT_FALSE(base::PathExists(key_file));
+}
+
+// A crash between the two renames of a move leaves a bucket's database set
+// aside. The walk finds it and puts it back before IndexedDB, which deletes
+// whatever it finds beside a bucket's database, opens the bucket.
+TEST_F(GrowserStoresTest, ABucketSetAsideByACrashIsFound) {
+  const base::FilePath bucket = covered_[4];
+  const base::FilePath aside = bucket.AddExtensionASCII(kMovedAsideSuffix);
+  const base::FilePath legacy = covered_[2];
+  const base::FilePath legacy_aside =
+      legacy.AddExtensionASCII(kMovedAsideSuffix);
+  ASSERT_TRUE(base::Move(bucket, aside));
+  ASSERT_TRUE(base::Move(legacy, legacy_aside));
+
+  const CoveredStores found = FindCoveredStores(profile_);
+  EXPECT_EQ(2u, found.indexed_db.size());
+
+  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_FALSE(base::PathExists(aside));
+  EXPECT_FALSE(base::PathExists(legacy_aside));
+  EXPECT_TRUE(base::PathExists(bucket.AppendASCII("CURRENT")));
+  EXPECT_FALSE(Readable(bucket));
+  EXPECT_FALSE(Readable(legacy));
 }
 
 // A directory without Preferences is no profile.
