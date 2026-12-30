@@ -7,7 +7,6 @@
 
 #include "base/metrics/histogram_macros.h"
 #include "brave/browser/brave_browser_process_impl.h"
-#include "brave/browser/growser_storage_crypto_startup.h"
 #include "brave/browser/misc_metrics/process_misc_metrics.h"
 #include "brave/browser/misc_metrics/uptime_monitor_impl.h"
 #include "brave/components/brave_shields/core/browser/brave_shields_p3a.h"
@@ -70,9 +69,6 @@ BraveBrowserMainExtraParts::BraveBrowserMainExtraParts() = default;
 BraveBrowserMainExtraParts::~BraveBrowserMainExtraParts() = default;
 
 void BraveBrowserMainExtraParts::PreProfileInit() {
-  // Growser-502: before any profile store opens.
-  growser::LoadStorageCrypto();
-
   // Early initialize referrals
   g_brave_browser_process->brave_referrals_service();
 
