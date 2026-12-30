@@ -22,6 +22,12 @@ namespace growser {
 // StorageCrypto. Runs the UI loop until that is done.
 void LoadStorageCrypto();
 
+// The setting as this run read it.
+bool EncryptStorageAtStartup();
+
+// The setting is on, but this run has no key: encrypted stores are in memory.
+bool StorageKeyMissing();
+
 // The decision itself, on a blocking sequence. With encryption wanted, a new
 // key is made only where os_crypt keeps it secret; elsewhere the data stays
 // plaintext. An existing key is always read, so data under it can come back.

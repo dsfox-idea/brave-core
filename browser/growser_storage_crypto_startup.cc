@@ -28,6 +28,8 @@ namespace {
 using growser_storage_crypto::StorageCrypto;
 using Done = base::OnceCallback<void(StorageCrypto)>;
 
+bool g_encrypt_at_startup = false;
+
 constexpr base::TaskTraits kBlocking = {base::MayBlock(),
                                         base::TaskPriority::USER_BLOCKING};
 
@@ -77,6 +79,7 @@ StorageCrypto DecideStorageCrypto(
 void LoadStorageCrypto() {
   const bool want =
       g_browser_process->local_state()->GetBoolean(kGrowserEncryptStorage);
+  g_encrypt_at_startup = want;
   base::FilePath user_data_dir;
   CHECK(base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir));
   const base::FilePath key_file =
@@ -93,6 +96,15 @@ void LoadStorageCrypto() {
       FROM_HERE, kBlocking, base::BindOnce(&NeedsKey, want, key_file),
       base::BindOnce(&OnNeedsKey, want, key_file, std::move(done)));
   run_loop.Run();
+}
+
+bool EncryptStorageAtStartup() {
+  return g_encrypt_at_startup;
+}
+
+bool StorageKeyMissing() {
+  const auto crypto = growser_storage_crypto::GetStorageCrypto();
+  return g_encrypt_at_startup && !(crypto && crypto->key);
 }
 
 }  // namespace growser

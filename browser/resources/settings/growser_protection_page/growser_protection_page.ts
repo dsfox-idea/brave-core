@@ -37,6 +37,10 @@ class SettingsGrowserProtectionPageElement
     return {
       showRestart_: Boolean,
       showRuTrustRestart_: Boolean,
+      // growser#502
+      showEncryptStorageRestart_: Boolean,
+      encryptStorageAvailable_: {type: Boolean, value: true},
+      encryptStorageSubLabel_: String,
       // growser#501
       extensionAuthAvailable_: {
         type: Boolean,
@@ -47,6 +51,11 @@ class SettingsGrowserProtectionPageElement
 
   private declare showRestart_: boolean
   private declare showRuTrustRestart_: boolean
+  private declare showEncryptStorageRestart_: boolean
+  private declare encryptStorageAvailable_: boolean
+  private declare encryptStorageSubLabel_: string
+  private encryptStorageOn_ = false
+  private encryptStorageProtected_ = true
   private declare extensionAuthAvailable_: boolean
 
   // growser#509: from the pref as loaded and on every change, so a page
@@ -61,6 +70,31 @@ class SettingsGrowserProtectionPageElement
       this.showRuTrustRestart_ =
         pref.value !== loadTimeData.getBoolean('growserRuTrustAtStartup')
     })
+    // growser#502
+    this.addPrefObserver<boolean>('growser.protection.encrypt_storage',
+      pref => {
+        this.encryptStorageOn_ = pref.value
+        this.showEncryptStorageRestart_ = pref.value !==
+          loadTimeData.getBoolean('growserEncryptStorageAtStartup')
+        this.updateEncryptStorage_()
+      })
+    sendWithPromise<boolean>('growserGetEncryptStorageAvailable')
+      .then((value: boolean) => {
+        this.encryptStorageProtected_ = value
+        this.updateEncryptStorage_()
+      })
+  }
+
+  // growser#502: where the key cannot be protected, the switch only turns
+  // off; without the key, the row says what turning it off costs.
+  private updateEncryptStorage_() {
+    this.encryptStorageAvailable_ =
+      this.encryptStorageProtected_ || this.encryptStorageOn_
+    this.encryptStorageSubLabel_ = loadTimeData.getString(
+      !this.encryptStorageProtected_ ? 'growserEncryptStorageUnavailable'
+      : loadTimeData.getBoolean('growserEncryptStorageKeyMissing')
+        ? 'growserEncryptStorageKeyMissing'
+        : 'growserEncryptStorageDesc')
   }
 
   // growser#501: turning the switch off asks the OS first, so it goes through

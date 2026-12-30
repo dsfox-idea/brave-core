@@ -11,8 +11,10 @@
 #include "base/strings/strcat.h"
 #include "base/test/run_until.h"
 #include "brave/browser/growser_launch_protection.h"
+#include "brave/browser/growser_storage_crypto_startup.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/growser_ru_trust/ru_trust_updater.h"
+#include "brave/grit/brave_generated_resources.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -22,6 +24,7 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/test/browser_test.h"
 #include "content/public/test/browser_test_utils.h"
+#include "ui/base/l10n/l10n_util.h"
 
 namespace {
 
@@ -71,19 +74,40 @@ IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
   const bool strict_at_startup = growser::StrictLaunchProtectionAtStartup();
   const bool ru_trust_at_startup =
       growser_ru_trust::RuTrustUpdater::EnabledAtStartup();
+  const bool encrypt_at_startup = growser::EncryptStorageAtStartup();
   local_state->SetBoolean(kGrowserStrictLaunchProtection, !strict_at_startup);
   local_state->SetBoolean(growser_ru_trust::kRuTrustEnabledPref,
                           !ru_trust_at_startup);
+  local_state->SetBoolean(kGrowserEncryptStorage, !encrypt_at_startup);
 
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
                                            GURL("chrome://settings/privacy")));
   ASSERT_TRUE(WaitForJs("!!page()"));
   EXPECT_TRUE(WaitForJs("shown('restart')"));
   EXPECT_TRUE(WaitForJs("shown('ruTrustRestart')"));
+  EXPECT_TRUE(WaitForJs("shown('encryptStorageRestart')"));
 
   local_state->SetBoolean(kGrowserStrictLaunchProtection, strict_at_startup);
   local_state->SetBoolean(growser_ru_trust::kRuTrustEnabledPref,
                           ru_trust_at_startup);
+  local_state->SetBoolean(kGrowserEncryptStorage, encrypt_at_startup);
   EXPECT_TRUE(WaitForJs("!shown('restart')"));
   EXPECT_TRUE(WaitForJs("!shown('ruTrustRestart')"));
+  EXPECT_TRUE(WaitForJs("!shown('encryptStorageRestart')"));
+}
+
+// growser#502: where os_crypt protects the key (Windows, macOS, and Linux
+// with a keyring) the row can be turned on, and says what it does.
+IN_PROC_BROWSER_TEST_F(GrowserProtectionSettingsBrowserTest,
+                       EncryptStorageRowIsUsable) {
+  ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(),
+                                           GURL("chrome://settings/privacy")));
+  ASSERT_TRUE(WaitForJs("shown('encryptStorage')"));
+  constexpr char kRow[] =
+      "page().shadowRoot.querySelector('#encryptStorage')";
+  EXPECT_TRUE(WaitForJs(base::StrCat({"!", kRow, ".disabled"})));
+  EXPECT_EQ(l10n_util::GetStringUTF8(IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_DESC),
+            content::EvalJs(
+                browser()->tab_strip_model()->GetActiveWebContents(),
+                base::StrCat({kDeepQuery, kRow, ".subLabel"})));
 }

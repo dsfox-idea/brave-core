@@ -12,6 +12,7 @@
 #include "base/strings/string_util.h"
 #include "base/strings/utf_string_conversions.h"
 #include "brave/browser/growser_launch_protection.h"  // Growser-499
+#include "brave/browser/growser_storage_crypto_startup.h"  // Growser-502
 #include "brave/browser/extensions/growser_install_auth.h"  // Growser-501
 #include "brave/browser/shell_integrations/buildflags/buildflags.h"
 #include "brave/browser/ui/webui/brave_settings_ui.h"
@@ -671,6 +672,14 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
       {"growserSystemRootsDesc", IDS_SETTINGS_GROWSER_SYSTEM_ROOTS_DESC},
       {"growserRuTrustLabel", IDS_SETTINGS_GROWSER_RU_TRUST_LABEL},
       {"growserRuTrustDesc", IDS_SETTINGS_GROWSER_RU_TRUST_DESC},
+      // Growser-502
+      {"growserEncryptStorageLabel",
+       IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_LABEL},
+      {"growserEncryptStorageDesc", IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_DESC},
+      {"growserEncryptStorageUnavailable",
+       IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_UNAVAILABLE},
+      {"growserEncryptStorageKeyMissing",
+       IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_KEY_MISSING},
       // Growser-501
       {"growserConfirmExtensionsLabel",
        IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_LABEL},
@@ -1308,6 +1317,12 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
   // Growser-501: the row is offered only where the OS can confirm the user.
   html_source->AddBoolean("growserExtensionAuthAvailable",
                           growser::ExtensionInstallAuthAvailable());
+  // Growser-502: storage encryption, read at start-up like the two above,
+  // and whether this run found its key.
+  html_source->AddBoolean("growserEncryptStorageAtStartup",
+                          growser::EncryptStorageAtStartup());
+  html_source->AddBoolean("growserEncryptStorageKeyMissing",
+                          growser::StorageKeyMissing());
   html_source->AddString("speedreaderLearnMoreURL", kSpeedreaderLearnMoreUrl);
   html_source->AddString(
       "getMoreExtensionsUrl",

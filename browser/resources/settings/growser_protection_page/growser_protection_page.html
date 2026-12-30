@@ -33,6 +33,20 @@
       </cr-button>
     </template>
   </settings-toggle-button>
+  <!-- growser#502: read at start-up; unavailable where the system keeps
+       no protected key, unless it is on and must be turned off. -->
+  <settings-toggle-button id="encryptStorage" class="hr"
+      pref-key="growser.protection.encrypt_storage"
+      disabled="[[!encryptStorageAvailable_]]"
+      label="$i18n{growserEncryptStorageLabel}"
+      sub-label="[[encryptStorageSubLabel_]]">
+    <template is="dom-if" if="[[showEncryptStorageRestart_]]" restamp>
+      <cr-button on-click="restartBrowser_" id="encryptStorageRestart"
+          slot="more-actions">
+        $i18n{restart}
+      </cr-button>
+    </template>
+  </settings-toggle-button>
   <!-- growser#501: shown where the OS can confirm the user. -->
   <template is="dom-if" if="[[extensionAuthAvailable_]]">
     <settings-toggle-button id="confirmExtensions" class="hr" no-set-pref
