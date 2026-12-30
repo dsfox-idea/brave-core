@@ -17,6 +17,8 @@ component("growser_storage_crypto") {
     "indexed_db.h",
     "leveldb_env.cc",
     "leveldb_env.h",
+    "sqlite_vfs.cc",
+    "sqlite_vfs.h",
     "storage_key.cc",
     "storage_key.h",
   ]
@@ -25,7 +27,9 @@ component("growser_storage_crypto") {
     "//base",
     "//components/os_crypt/async/common",
     "//crypto",
+    "//sql",
     "//third_party/leveldatabase",
+    "//third_party/sqlite",
   ]
 }
 
@@ -36,6 +40,7 @@ source_set("unit_tests") {
     "dom_storage_unittest.cc",
     "indexed_db_unittest.cc",
     "leveldb_env_unittest.cc",
+    "sqlite_vfs_unittest.cc",
     "storage_key_unittest.cc",
     "value_store_unittest.cc",
   ]
@@ -46,7 +51,9 @@ source_set("unit_tests") {
     "//components/os_crypt/async/browser:test_support",
     "//components/services/storage",
     "//components/value_store",
+    "//sql",
     "//testing/gtest",
     "//third_party/leveldatabase",
+    "//third_party/sqlite",
   ]
 }
