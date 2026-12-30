@@ -244,6 +244,7 @@ test("brave_unit_tests") {
     "//brave/components/growser_cert_hint",  # Growser-500
     "//brave/components/growser_ru_trust",
     "//brave/components/growser_snap",
+    "//brave/components/growser_storage_crypto:unit_tests",  # Growser-502
     "//brave/components/growser_top_sites:unit_tests",  # Growser-462
     "//brave/components/brave_shields/core/common",
     "//brave/components/brave_shields/core/common:mojom",

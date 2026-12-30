@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Encryption of site data and history at rest (growser#502).
+static_library("growser_storage_crypto") {
+  sources = [
+    "storage_key.cc",
+    "storage_key.h",
+  ]
+  deps = [
+    "//base",
+    "//components/os_crypt/async/common",
+    "//crypto",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+  sources = [ "storage_key_unittest.cc" ]
+  deps = [
+    ":growser_storage_crypto",
+    "//base",
+    "//components/os_crypt/async/browser:test_support",
+    "//testing/gtest",
+  ]
+}
