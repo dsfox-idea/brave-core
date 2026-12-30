@@ -13,6 +13,7 @@
 #include "base/functional/callback.h"
 #include "base/time/time.h"
 #include "components/services/storage/public/mojom/blob_storage_context.mojom.h"
+#include "content/common/content_export.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
 #include "third_party/blink/public/mojom/blob/blob.mojom.h"
 
@@ -20,8 +21,9 @@ namespace growser {
 
 // Growser-502: an IndexedDB blob written encrypted, where upstream calls
 // BlobStorageContext::WriteBlobToFile(). True when this process encrypts
-// blobs and the write was taken; false leaves the blob to upstream.
-bool MaybeWriteEncryptedBlob(
+// blobs and the write was taken; false leaves the blob to upstream. Exported
+// for its unit test, a separate binary in component builds.
+CONTENT_EXPORT bool MaybeWriteEncryptedBlob(
     mojo::PendingRemote<blink::mojom::Blob>& blob,
     const base::FilePath& path,
     bool flush_on_write,
