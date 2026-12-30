@@ -12,3 +12,12 @@ substitutions:
     regex:
       pattern: '#if BUILDFLAG(GOOGLE_CHROME_BRANDING)'
       replace: '#if defined(OFFICIAL_BUILD)'
+  - description: |
+      Growser-532: in official builds no field trial lowers ENFORCE_STRICT.
+    regex:
+      pattern: '  return std::max(experiment_value, cmdline_value);'
+      replace: |-
+        #if defined(OFFICIAL_BUILD)  // Growser-532
+          experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
+        #endif
+          return std::max(experiment_value, cmdline_value);
