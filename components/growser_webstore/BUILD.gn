@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/resources/brave_grit.gni")
+import("//extensions/buildflags/buildflags.gni")
+
+# growser#503: the Web Store label extension. Its labels are Brave's
+# translations from brave_extension's _locales, read at build time (those
+# sources stay in the tree when brave_extension is compiled out).
+if (enable_extensions) {
+  action("labels") {
+    script = "make_labels.py"
+    outputs = [ "$target_gen_dir/labels.js" ]
+    depfile = "$target_gen_dir/labels.js.d"
+    args = [
+      "--locales",
+      rebase_path(
+          "//brave/components/brave_extension/extension/brave_extension/_locales",
+          root_build_dir),
+      "--output",
+      rebase_path(outputs[0], root_build_dir),
+      "--depfile",
+      rebase_path(depfile, root_build_dir),
+    ]
+  }
+
+  brave_grit("resources") {
+    source = "resources.grd"
+    outputs = [
+      "grit/growser_webstore.h",
+      "grit/growser_webstore_resources_map.cc",
+      "grit/growser_webstore_resources_map.h",
+      "growser_webstore_static.pak",
+    ]
+    deps = [ ":labels" ]
+  }
+}
+
+# The extension id and root, shared by the loader, the allowlist and tests.
+source_set("growser_webstore") {
+  sources = [ "growser_webstore.h" ]
+}

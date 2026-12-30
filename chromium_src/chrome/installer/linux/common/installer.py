@@ -82,6 +82,19 @@ def _compute_rpm_repoconfig(original_function, package: str) -> tuple[str, str]:
 
 
 # This override stages Brave resources
+def _brave_extension_built(output_dir: pathlib.Path) -> bool:
+    """growser#503: whether brave_extension is in this build, as gn resolved
+    ENABLE_BRAVE_EXTENSION for output_dir. A leftover _locales directory from
+    an earlier build cannot answer that; a missing header refuses."""
+    header = (output_dir /
+              "gen/brave/components/brave_extension/buildflags/buildflags.h")
+    match = re.search(
+        r"BUILDFLAG_INTERNAL_ENABLE_BRAVE_EXTENSION\(\) \(([01])\)",
+        header.read_text(encoding="utf-8"))
+    assert match, f"ENABLE_BRAVE_EXTENSION not found in {header}"
+    return match.group(1) == "1"
+
+
 @override_utils.override_method(InstallerConfig)
 def get_resource_artifacts(self, original_method) -> list[Artifact]:
     artifacts = original_method(self)
@@ -117,6 +130,9 @@ def get_resource_artifacts(self, original_method) -> list[Artifact]:
             StandardPermissions.REGULAR,
         )
     )
+    # Growser-503: the extension may be compiled out.
+    if not _brave_extension_built(self.output_dir):
+        return artifacts
     # localization files for Brave extension
     locales_dir = self.output_dir / pathlib.Path(
         "resources/brave_extension/_locales"

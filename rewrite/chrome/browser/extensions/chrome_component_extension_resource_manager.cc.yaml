@@ -24,7 +24,10 @@ substitutions:
       function_name: ChromeComponentExtensionResourceManager::Data::Data
       code: |-
         #if BUILDFLAG(ENABLE_EXTENSIONS)
+        #if BUILDFLAG(ENABLE_BRAVE_EXTENSION)  // Growser-503
         AddComponentResourceEntries(kBraveExtension);
         AddComponentResourceEntries(kBraveExtensionGenerated);
+        #endif
+        AddComponentResourceEntries(kGrowserWebstore);  // Growser-503
         AddComponentResourceEntries(kWebharvester);
         #endif

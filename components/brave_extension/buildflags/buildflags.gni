@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/components/web_discovery/buildflags/buildflags.gni")
+import("//extensions/buildflags/buildflags.gni")
+
+declare_args() {
+  # growser#503: Brave's own component extension (brave_extension). With Web
+  # Discovery compiled out its background page never starts, and what is left
+  # is a manifest asking for webRequest and <all_urls>. Off in .env, so none
+  # of it reaches the binary; the Web Store label it used to set lives in
+  # //brave/components/growser_webstore.
+  enable_brave_extension = enable_extensions
+}
+
+# Where extensions exist, the extension is the non-native Web Discovery
+# runtime: its background page runs whenever the native implementation is
+# off, at build time or by its feature, so Web Discovery needs it there.
+# Android has no extensions and runs only the native one.
+assert(enable_brave_extension || !enable_extensions || !enable_web_discovery)
+assert(enable_extensions || !enable_brave_extension)

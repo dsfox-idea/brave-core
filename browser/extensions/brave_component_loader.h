@@ -36,6 +36,7 @@ class BraveComponentLoader : public ComponentLoader {
 
  private:
   void UpdateBraveExtension();
+  void AddGrowserWebstoreExtension();  // Growser-503
 
   // Growser-212: adds webharvester when it is enabled and removes it when it
   // goes off, so the setting takes effect without a restart.
