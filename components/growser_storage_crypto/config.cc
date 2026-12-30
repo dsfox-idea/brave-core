@@ -71,6 +71,9 @@ StorageCrypto FromMojo(bool encrypt,
 void ConfigureLevelDB(const std::string& dir,
                       leveldb::Options& options,
                       std::unique_ptr<leveldb::Env>& owned) {
+  if (owned) {
+    return;  // Readied before; `options.env` is `owned` already.
+  }
   leveldb::Env* base = options.env ? options.env : leveldb::Env::Default();
   auto in_memory = [&] {
     owned = leveldb_chrome::NewMemEnv("growser-storage-crypto", base);

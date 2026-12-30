@@ -1,0 +1,14 @@
+diff --git a/components/value_store/lazy_leveldb.h b/components/value_store/lazy_leveldb.h
+index 0d5b83932c18e1875b082743f3726fb0068dc2da..9cb1a54a79640d26b817a2171b40a1919dda9e94 100644
+--- a/components/value_store/lazy_leveldb.h
++++ b/components/value_store/lazy_leveldb.h
+@@ -80,6 +80,9 @@ class LazyLevelDb {
+   const leveldb::WriteOptions& write_options() const { return write_options_; }
+ 
+  private:
++  // Growser-502: the Env `db_` opens through when storage encryption needs
++  // one. Declared first, so it outlives `db_`.
++  std::unique_ptr<leveldb::Env> growser_env_;
+   // The leveldb to which this class reads/writes.
+   std::unique_ptr<leveldb::DB> db_;
+   // The path to the underlying leveldb.

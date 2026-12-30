@@ -1,0 +1,43 @@
+diff --git a/components/value_store/lazy_leveldb.cc b/components/value_store/lazy_leveldb.cc
+index 9833ad8d67a4399ee151e0c5566897f77babbdce..f847057421e44185db69386b8c4c34940eccca9c 100644
+--- a/components/value_store/lazy_leveldb.cc
++++ b/components/value_store/lazy_leveldb.cc
+@@ -11,6 +11,7 @@
+ #include "base/memory/ptr_util.h"
+ #include "base/metrics/histogram.h"
+ #include "base/strings/string_util.h"
++#include "brave/components/growser_storage_crypto/config.h"  // Growser-502
+ #include "third_party/leveldatabase/env_chromium.h"
+ #include "third_party/leveldatabase/src/include/leveldb/iterator.h"
+ #include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
+@@ -137,6 +138,7 @@ ValueStore::BackingStoreRestoreStatus LazyLevelDb::FixCorruption(
+   repair_options.reuse_logs = false;
+   repair_options.create_if_missing = true;
+   repair_options.paranoid_checks = true;
++  repair_options.env = open_options_.env;  // Growser-502
+ 
+   // RepairDB can drop an unbounded number of leveldb tables (key/value sets).
+   s = leveldb::RepairDB(db_path_.AsUTF8Unsafe(), repair_options);
+@@ -190,6 +192,8 @@ ValueStore::Status LazyLevelDb::EnsureDbIsOpen() {
+                               "Database corrupted");
+   }
+ 
++  growser_storage_crypto::ConfigureLevelDB(  // Growser-502
++      db_path_.AsUTF8Unsafe(), open_options_, growser_env_);
+   leveldb::Status ldb_status =
+       leveldb_env::OpenDB(open_options_, db_path_.AsUTF8Unsafe(), &db_);
+   open_histogram_->Add(leveldb_env::GetLevelDBStatusUMAValue(ldb_status));
+@@ -225,8 +229,12 @@ ValueStore::Status LazyLevelDb::ToValueStoreError(
+ bool LazyLevelDb::DeleteDbFile() {
+   db_.reset();  // Close the database.
+ 
++  // Growser-502: through the Env the data is read with - a database kept in
++  // memory must not cost the one on disk.
++  leveldb_env::Options destroy_options;
++  destroy_options.env = open_options_.env;
+   leveldb::Status s =
+-      leveldb::DestroyDB(db_path_.AsUTF8Unsafe(), leveldb_env::Options());
++      leveldb::DestroyDB(db_path_.AsUTF8Unsafe(), destroy_options);
+   if (!s.ok()) {
+     LOG(WARNING) << "Failed to destroy leveldb database at "
+                  << db_path_.value();

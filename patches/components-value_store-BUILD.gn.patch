@@ -1,0 +1,12 @@
+diff --git a/components/value_store/BUILD.gn b/components/value_store/BUILD.gn
+index f99070326d73122721dfa8d1268d261b9f55301d..0c29466a12179e228eb910ef0fc3a20bdee431f2 100644
+--- a/components/value_store/BUILD.gn
++++ b/components/value_store/BUILD.gn
+@@ -25,6 +25,7 @@ source_set("value_store") {
+ 
+   deps = [
+     "//base",
++    "//brave/components/growser_storage_crypto",  # Growser-502
+     "//third_party/abseil-cpp:absl",
+   ]
+ }

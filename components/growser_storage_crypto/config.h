@@ -59,7 +59,8 @@ StorageCrypto FromMojo(bool encrypt,
 // `options`, under this process's StorageCrypto: migrates it, then points
 // `options.env` at an encrypting Env, or at a memory Env when the data on
 // disk cannot be used now. `owned` keeps that Env alive. Before
-// SetStorageCrypto() only encrypted data is kept from opening.
+// SetStorageCrypto() only encrypted data is kept from opening. A second call
+// with the same `owned` does nothing.
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 void ConfigureLevelDB(const std::string& dir,
                       leveldb::Options& options,
