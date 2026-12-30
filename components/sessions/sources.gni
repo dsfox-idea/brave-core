@@ -5,8 +5,10 @@
 
 import("//brave/components/containers/buildflags/buildflags.gni")
 
-brave_components_sessions_shared_public_deps =
-    [ "//brave/components/containers/buildflags" ]
+brave_components_sessions_shared_public_deps = [
+  "//brave/components/containers/buildflags",
+  "//brave/components/growser_storage_crypto",  # Growser-502
+]
 
 brave_components_sessions_deps = []
 

@@ -50,10 +50,13 @@ constexpr std::string_view kSecrets[] = {
     "growser-secret-history",
 };
 
-// The profile's files that storage encryption covers.
+// The profile's files that storage encryption covers. Sessions/ is where
+// Chromium writes the cleartext copy of the open tabs, which the page's
+// address would reach.
 constexpr const char* kCovered[] = {
-    "History",   "Favicons",      "Top Sites",       "Shortcuts",
-    "Network Action Predictor",   "Local Storage",   "IndexedDB",
+    "History",       "Favicons",  "Top Sites", "Shortcuts",
+    "Network Action Predictor",   "Local Storage", "IndexedDB",
+    "Sessions",
 };
 
 constexpr char kWrite[] = R"(
