@@ -18,6 +18,7 @@
 #include "brave/components/growser_storage_crypto/ctr.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/env_chromium.h"
+#include "third_party/leveldatabase/src/include/leveldb/comparator.h"
 #include "third_party/leveldatabase/src/include/leveldb/db.h"
 #include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
 
@@ -32,8 +33,13 @@ using Contents = std::map<std::string, std::string>;
 
 // Opens the database in `dir` through `env`, returns everything in it, or
 // nothing when it does not open.
-std::optional<Contents> ReadAll(leveldb::Env* env, const base::FilePath& dir) {
+std::optional<Contents> ReadAll(leveldb::Env* env,
+                                const base::FilePath& dir,
+                                const leveldb::Comparator* comparator = nullptr) {
   leveldb_env::Options options;
+  if (comparator) {
+    options.comparator = comparator;
+  }
   options.env = env;
   options.create_if_missing = false;
   options.paranoid_checks = true;
@@ -51,8 +57,14 @@ std::optional<Contents> ReadAll(leveldb::Env* env, const base::FilePath& dir) {
 }
 
 // Writes `batches` batches of ten values each, synced one by one, and closes.
-void Write(leveldb::Env* env, const base::FilePath& dir, int batches) {
+void Write(leveldb::Env* env,
+           const base::FilePath& dir,
+           int batches,
+           const leveldb::Comparator* comparator = nullptr) {
   leveldb_env::Options options;
+  if (comparator) {
+    options.comparator = comparator;
+  }
   options.env = env;
   options.create_if_missing = true;
   std::unique_ptr<leveldb::DB> db;
@@ -80,6 +92,28 @@ base::FilePath NewestLog(const base::FilePath& dir) {
   }
   return newest;
 }
+
+// Bytewise order under a name of its own, as IndexedDB's comparator has:
+// leveldb refuses to open such a database with any other comparator.
+class NamedComparator : public leveldb::Comparator {
+ public:
+  int Compare(const leveldb::Slice& a, const leveldb::Slice& b) const override {
+    return leveldb::BytewiseComparator()->Compare(a, b);
+  }
+  const char* Name() const override { return "growser.test.comparator"; }
+  void FindShortestSeparator(std::string*, const leveldb::Slice&) const override {}
+  void FindShortSuccessor(std::string*) const override {}
+};
+
+// Fails every rename, as a file held open on Windows makes it.
+class NoRenameEnv : public leveldb::EnvWrapper {
+ public:
+  NoRenameEnv() : EnvWrapper(leveldb::Env::Default()) {}
+  leveldb::Status RenameFile(const std::string& from,
+                             const std::string& to) override {
+    return leveldb::Status::IOError(from, "rename refused");
+  }
+};
 
 bool AnyFileContains(const base::FilePath& dir, std::string_view needle) {
   base::FileEnumerator files(dir, true, base::FileEnumerator::FILES);
@@ -233,17 +267,17 @@ TEST_F(GrowserLevelDBEnvTest, MigratesBothWays) {
   ASSERT_TRUE(original);
 
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true, /*discard=*/false));
   EXPECT_EQ(LevelDBState::kEncrypted,
             GetLevelDBState(plain(), dir.AsUTF8Unsafe(), &key_));
   EXPECT_FALSE(AnyFileContains(dir, kSecret));
   EXPECT_EQ(original, ReadAll(env_.get(), dir));
   // Opening again changes nothing.
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true, /*discard=*/false));
 
   EXPECT_EQ(LevelDBOpen::kPlain,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, false));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, false, /*discard=*/false));
   EXPECT_EQ(LevelDBState::kPlain,
             GetLevelDBState(plain(), dir.AsUTF8Unsafe(), &key_));
   EXPECT_EQ(original, ReadAll(plain(), dir));
@@ -253,11 +287,11 @@ TEST_F(GrowserLevelDBEnvTest, MigratesBothWays) {
 
 TEST_F(GrowserLevelDBEnvTest, NewDatabaseTakesTheWantedForm) {
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), Dir("a").AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), Dir("a").AsUTF8Unsafe(), &key_, true, /*discard=*/false));
   EXPECT_EQ(LevelDBOpen::kPlain,
-            PrepareLevelDB(plain(), Dir("b").AsUTF8Unsafe(), &key_, false));
+            PrepareLevelDB(plain(), Dir("b").AsUTF8Unsafe(), &key_, false, /*discard=*/false));
   EXPECT_EQ(LevelDBOpen::kInMemory,
-            PrepareLevelDB(plain(), Dir("c").AsUTF8Unsafe(), nullptr, true));
+            PrepareLevelDB(plain(), Dir("c").AsUTF8Unsafe(), nullptr, true, /*discard=*/false));
 }
 
 // No key: nothing on disk is touched, whichever form it is in.
@@ -268,24 +302,67 @@ TEST_F(GrowserLevelDBEnvTest, WithoutTheKeyTheDiskWaits) {
   const auto plain_files = Snapshot(Dir("plain"));
 
   EXPECT_EQ(LevelDBOpen::kInMemory,
-            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, true));
+            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, true, /*discard=*/false));
   EXPECT_EQ(LevelDBOpen::kInMemory,
             PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), &other_key_,
-                           true));
+                           true, /*discard=*/false));
   EXPECT_EQ(LevelDBOpen::kInMemory,
             PrepareLevelDB(plain(), Dir("plain").AsUTF8Unsafe(), nullptr,
-                           true));
+                           true, /*discard=*/false));
   EXPECT_EQ(enc, Snapshot(Dir("enc")));
   EXPECT_EQ(plain_files, Snapshot(Dir("plain")));
 }
 
-// Turning encryption off while the key is gone drops what cannot be read.
-TEST_F(GrowserLevelDBEnvTest, OffWithoutTheKeyDropsTheData) {
+// Encryption off and the key gone: the data waits for its key, unless the
+// setting was turned off in a run that had no key either (discard).
+TEST_F(GrowserLevelDBEnvTest, OffWithoutTheKeyWaitsUnlessDiscarded) {
   Write(env_.get(), Dir("enc"), 2);
-  EXPECT_EQ(LevelDBOpen::kPlain,
+  const auto enc = Snapshot(Dir("enc"));
+  EXPECT_EQ(LevelDBOpen::kInMemory,
             PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), &other_key_,
-                           false));
+                           false, /*discard=*/false));
+  EXPECT_EQ(LevelDBOpen::kInMemory,
+            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, false,
+                           /*discard=*/false));
+  EXPECT_EQ(enc, Snapshot(Dir("enc")));
+
+  EXPECT_EQ(LevelDBOpen::kPlain,
+            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, false,
+                           /*discard=*/true));
   EXPECT_FALSE(base::PathExists(Dir("enc").AppendASCII("CURRENT")));
+}
+
+// The files are carried over, not the records: a database under a
+// comparator of its own (IndexedDB's) moves without anyone knowing it.
+TEST_F(GrowserLevelDBEnvTest, MovesADatabaseWithItsOwnComparator) {
+  const NamedComparator comparator;
+  const base::FilePath dir = Dir("db");
+  Write(plain(), dir, 3, &comparator);
+  const auto original = ReadAll(plain(), dir, &comparator);
+  ASSERT_TRUE(original);
+
+  EXPECT_EQ(LevelDBOpen::kEncrypted,
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true,
+                           /*discard=*/false));
+  EXPECT_FALSE(AnyFileContains(dir, kSecret));
+  EXPECT_EQ(original, ReadAll(env_.get(), dir, &comparator));
+
+  EXPECT_EQ(LevelDBOpen::kPlain,
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, false,
+                           /*discard=*/false));
+  EXPECT_EQ(original, ReadAll(plain(), dir, &comparator));
+}
+
+// A crash between the renames, and the rename that would finish it fails:
+// both copies stay for the next try, and nothing new is made in their place.
+TEST_F(GrowserLevelDBEnvTest, AFailedRecoveryKeepsBothCopies) {
+  Write(plain(), Dir("db.growser-old"), 2);
+  NoRenameEnv env;
+  EXPECT_EQ(LevelDBOpen::kInMemory,
+            PrepareLevelDB(&env, Dir("db").AsUTF8Unsafe(), &key_, false,
+                           /*discard=*/false));
+  EXPECT_FALSE(base::PathExists(Dir("db")));
+  EXPECT_TRUE(base::PathExists(Dir("db.growser-old").AppendASCII("CURRENT")));
 }
 
 // A crash at each point of the swap leaves one whole database.
@@ -294,7 +371,7 @@ TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   const auto original = ReadAll(plain(), Dir("plain"));
   ASSERT_TRUE(base::CopyDirectory(Dir("plain"), Dir("enc"), true));
   ASSERT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), &key_, true, /*discard=*/false));
 
   const base::FilePath dir = Dir("db");
   const base::FilePath old_dir = Dir("db.growser-old");
@@ -311,7 +388,7 @@ TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   ASSERT_TRUE(base::CreateDirectory(new_dir));
   ASSERT_TRUE(base::WriteFile(new_dir.AppendASCII("CURRENT"), "partial"));
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true, /*discard=*/false));
   EXPECT_EQ(original, ReadAll(env_.get(), dir));
 
   // Crash between the renames: the finished copy takes the place.
@@ -319,7 +396,7 @@ TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   ASSERT_TRUE(base::CopyDirectory(Dir("plain"), old_dir, true));
   ASSERT_TRUE(base::CopyDirectory(Dir("enc"), new_dir, true));
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true, /*discard=*/false));
   EXPECT_EQ(original, ReadAll(env_.get(), dir));
   EXPECT_FALSE(base::PathExists(old_dir));
 
@@ -327,7 +404,7 @@ TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   reset();
   ASSERT_TRUE(base::CopyDirectory(Dir("plain"), old_dir, true));
   EXPECT_EQ(LevelDBOpen::kPlain,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, false));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, false, /*discard=*/false));
   EXPECT_EQ(original, ReadAll(plain(), dir));
 
   // Crash before the old copy was removed.
@@ -335,7 +412,7 @@ TEST_F(GrowserLevelDBEnvTest, InterruptedSwapRecovers) {
   ASSERT_TRUE(base::CopyDirectory(Dir("enc"), dir, true));
   ASSERT_TRUE(base::CopyDirectory(Dir("plain"), old_dir, true));
   EXPECT_EQ(LevelDBOpen::kEncrypted,
-            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true));
+            PrepareLevelDB(plain(), dir.AsUTF8Unsafe(), &key_, true, /*discard=*/false));
   EXPECT_FALSE(base::PathExists(old_dir));
   EXPECT_EQ(original, ReadAll(env_.get(), dir));
 }

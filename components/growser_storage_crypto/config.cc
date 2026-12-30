@@ -93,8 +93,8 @@ void ConfigureLevelDB(const std::string& dir,
   }
 
   const DataKey* key = crypto->key ? &*crypto->key : nullptr;
-  switch (PrepareLevelDB(base, dir, key, crypto->encrypt,
-                         options.comparator)) {
+  // Data is dropped only at start-up, by PrepareStores().
+  switch (PrepareLevelDB(base, dir, key, crypto->encrypt, /*discard=*/false)) {
     case LevelDBOpen::kPlain:
       return;
     case LevelDBOpen::kEncrypted:

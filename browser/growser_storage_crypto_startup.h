@@ -10,6 +10,8 @@
 #include "base/memory/scoped_refptr.h"
 #include "brave/components/growser_storage_crypto/config.h"
 
+class PrefService;
+
 namespace os_crypt_async {
 class Encryptor;
 }  // namespace os_crypt_async
@@ -18,8 +20,10 @@ namespace growser {
 
 // Settles how site data and history are kept on disk (growser#502) before the
 // first profile loads: reads the setting, loads the storage key through
-// os_crypt when the setting is on or a key exists, and sets the process-wide
-// StorageCrypto. Runs the UI loop until that is done.
+// os_crypt when the setting is on or a key exists, sets the process-wide
+// StorageCrypto, and brings every profile's stores to it
+// (growser_storage_crypto::PrepareStores()). Runs the UI loop until that is
+// done.
 void LoadStorageCrypto();
 
 // The setting as this run read it.
@@ -35,6 +39,13 @@ growser_storage_crypto::StorageCrypto DecideStorageCrypto(
     bool want,
     const base::FilePath& key_file,
     scoped_refptr<os_crypt_async::Encryptor> encryptor);
+
+// Whether this start deletes encrypted data whose key is gone: only once the
+// setting is off and the run it was turned off in had no key either, so the
+// row had said what turning it off costs. A key that is merely late keeps
+// its data. Records in `local_state` what this run had, for the next one.
+bool DecideDiscard(const growser_storage_crypto::StorageCrypto& crypto,
+                   PrefService& local_state);
 
 }  // namespace growser
 

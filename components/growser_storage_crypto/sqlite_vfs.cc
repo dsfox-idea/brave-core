@@ -24,6 +24,7 @@
 #include "base/files/file_util.h"
 #include "base/memory/raw_ptr_exclusion.h"
 #include "base/no_destructor.h"
+#include "base/notreached.h"
 #include "base/numerics/byte_conversions.h"
 #include "base/synchronization/lock.h"
 #include "brave/components/growser_storage_crypto/config.h"
@@ -732,9 +733,10 @@ bool JournalWaiting(const base::FilePath& path,
 }
 
 // Brings the database at `path` to the form storage encryption wants and
-// says how to open it.
+// says how to open it. `discard`: see PrepareLevelDB().
 Mode Prepare(const std::string& name,
-             const std::optional<StorageCrypto>& crypto) {
+             const std::optional<StorageCrypto>& crypto,
+             bool discard) {
   const base::FilePath path = base::FilePath::FromUTF8Unsafe(name);
   base::DeleteFile(path.AddExtensionASCII("growser-new"));
   const std::optional<DataKey> key = crypto ? crypto->key : std::nullopt;
@@ -751,7 +753,12 @@ Mode Prepare(const std::string& name,
     if (!key || form == Form::kOtherKey) {
       mode = Mode::kMemory;
     } else if (form == Form::kPlain) {
-      mode = settled && Encrypt(path, *key) ? Mode::kEncrypted : Mode::kPlain;
+      // A waiting journal is SQLite's to roll back on the plain file, and
+      // the move waits for the next open. A move that fails waits in memory:
+      // nothing of this session reaches the disk readable.
+      mode = !settled                ? Mode::kPlain
+             : Encrypt(path, *key) ? Mode::kEncrypted
+                                   : Mode::kMemory;
     } else if (form == Form::kUnknown) {
       mode = Mode::kPlain;  // Left to SQLite, as without us.
     } else {
@@ -760,9 +767,13 @@ Mode Prepare(const std::string& name,
   } else if (form == Form::kOurs) {
     mode = settled && Decrypt(path, *key) ? Mode::kPlain : Mode::kEncrypted;
   } else if (form == Form::kOtherKey) {
-    // Encryption turned off without the key: the data cannot come back.
-    base::DeleteFile(path);
-    base::DeleteFile(JournalOf(path));
+    if (discard) {
+      // Turned off in a run without the key: the data cannot come back.
+      base::DeleteFile(path);
+      base::DeleteFile(JournalOf(path));
+    } else {
+      mode = Mode::kMemory;  // Waits for its key.
+    }
   }
   if (torn && mode != Mode::kMemory) {
     base::File(path, base::File::FLAG_OPEN | base::File::FLAG_WRITE)
@@ -879,7 +890,8 @@ int XOpen(sqlite3_vfs* vfs,
               : crypto->key               ? Mode::kEncrypted
                                           : Mode::kMemory;
   if (name && (flags & SQLITE_OPEN_MAIN_DB)) {
-    mode = Prepare(name, crypto);
+    // Data is dropped only at start-up, by PrepareStores().
+    mode = Prepare(name, crypto, /*discard=*/false);
     State& state = GetState();
     base::AutoLock lock(state.lock);
     state.modes[name] = mode;
@@ -1012,6 +1024,25 @@ const char* SqliteVfsName() {
     return true;
   }();
   return kVfsName;
+}
+
+bool PrepareSqliteDatabase(const base::FilePath& path,
+                           const StorageCrypto& crypto,
+                           bool discard) {
+  Prepare(path.AsUTF8Unsafe(), crypto, discard);
+  bool torn = false;
+  switch (Classify(path, crypto.key, &torn)) {
+    case Form::kEmpty:
+    case Form::kUnknown:  // Not ours to judge; SQLite will.
+      return true;
+    case Form::kPlain:
+      return !crypto.encrypt;
+    case Form::kOurs:
+      return crypto.encrypt;
+    case Form::kOtherKey:
+      return false;
+  }
+  NOTREACHED();
 }
 
 void RegisterSqliteVfsForTesting(const char* name, sqlite3_vfs* base) {

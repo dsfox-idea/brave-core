@@ -12,6 +12,7 @@
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "brave/components/growser_storage_crypto/config.h"
+#include "brave/components/growser_storage_crypto/file_header.h"
 #include "brave/components/growser_storage_crypto/leveldb_env.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/leveldatabase/env_chromium.h"
@@ -138,15 +139,57 @@ TEST_F(GrowserIndexedDbTest, NoKeyKeepsTheBucketInMemory) {
   EXPECT_EQ(kBlob, ReadBlob());
 }
 
-TEST_F(GrowserIndexedDbTest, OffWithoutTheKeyDropsTheBucket) {
+// Encryption off and the key gone: the bucket waits for its key, unless the
+// setting was turned off in a run that had no key either (discard).
+TEST_F(GrowserIndexedDbTest, OffWithoutTheKeyWaitsUnlessDiscarded) {
   SetStorageCrypto(StorageCrypto(true, key_));
   ASSERT_TRUE(Prepare());
   EXPECT_EQ("v1", PutAndGet("v1"));
+  const std::string blob = BlobOnDisk();
 
-  SetStorageCrypto(StorageCrypto(false, std::nullopt));
-  ASSERT_TRUE(Prepare());
-  EXPECT_FALSE(base::PathExists(blob_));
+  const StorageCrypto off(false, std::nullopt);
+  SetStorageCrypto(off);
+  EXPECT_FALSE(Prepare());
+  EXPECT_EQ(blob, BlobOnDisk());
+
+  EXPECT_TRUE(PrepareIndexedDBBucket(leveldb::Env::Default(), db_, blobs_, off,
+                                     /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(blobs_));
   EXPECT_EQ("", PutAndGet(""));
+}
+
+// A blob that cannot be moved keeps the bucket waiting for the next try,
+// rather than open with that blob still readable on disk.
+TEST_F(GrowserIndexedDbTest, ABlobThatCannotMoveHoldsTheBucket) {
+  const base::FilePath in_the_way =
+      blob_.AddExtension(FILE_PATH_LITERAL(".growser-tmp"));
+  ASSERT_TRUE(base::CreateDirectory(in_the_way));
+  SetStorageCrypto(StorageCrypto(true, key_));
+  EXPECT_FALSE(Prepare());
+  EXPECT_EQ(kBlob, BlobOnDisk());
+
+  ASSERT_TRUE(base::DeleteFile(in_the_way));
+  EXPECT_TRUE(Prepare());
+  EXPECT_EQ(std::string::npos, BlobOnDisk().find("nobody"));
+}
+
+// A site may store bytes that begin like our header. They are its data:
+// kept as they are without encryption, and encrypted like any other with it.
+TEST_F(GrowserIndexedDbTest, ASiteBlobThatLooksLikeOursIsData) {
+  // Our magic, then a key id and a nonce of the site's choosing.
+  const std::string site_bytes =
+      std::string(kMagic) + std::string(32, 'z') + std::string(kBlob);
+  ASSERT_TRUE(base::WriteFile(blob_, site_bytes));
+
+  SetStorageCrypto(StorageCrypto());
+  EXPECT_TRUE(Prepare());
+  EXPECT_EQ(site_bytes, BlobOnDisk());
+  EXPECT_EQ(site_bytes, ReadBlob());
+
+  SetStorageCrypto(StorageCrypto(true, key_));
+  EXPECT_TRUE(Prepare());
+  EXPECT_EQ(std::string::npos, BlobOnDisk().find("nobody"));
+  EXPECT_EQ(site_bytes, ReadBlob());
 }
 
 // A conversion a crash cut short leaves the old file and a temporary one.

@@ -15,6 +15,7 @@
 #include "base/task/thread_pool.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
+#include "brave/components/growser_storage_crypto/stores.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/common/chrome_paths.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
@@ -76,26 +77,50 @@ StorageCrypto DecideStorageCrypto(
       want, growser_storage_crypto::LoadKey(key_file, *encryptor, create));
 }
 
+bool DecideDiscard(const StorageCrypto& crypto, PrefService& local_state) {
+  const bool discard = !crypto.encrypt && !crypto.key &&
+                       local_state.GetBoolean(kGrowserEncryptStorageNoKey);
+  if (crypto.key) {
+    local_state.SetBoolean(kGrowserEncryptStorageNoKey, false);
+  } else if (crypto.encrypt) {
+    local_state.SetBoolean(kGrowserEncryptStorageNoKey, true);
+  }
+  return discard;
+}
+
 void LoadStorageCrypto() {
-  const bool want =
-      g_browser_process->local_state()->GetBoolean(kGrowserEncryptStorage);
+  PrefService* local_state = g_browser_process->local_state();
+  const bool want = local_state->GetBoolean(kGrowserEncryptStorage);
   g_encrypt_at_startup = want;
   base::FilePath user_data_dir;
   CHECK(base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir));
   const base::FilePath key_file =
       user_data_dir.Append(growser_storage_crypto::kKeyFileName);
 
-  base::RunLoop run_loop;
-  Done done = base::BindOnce(
-      [](base::OnceClosure quit, StorageCrypto crypto) {
-        growser_storage_crypto::SetStorageCrypto(crypto);
-        std::move(quit).Run();
-      },
-      run_loop.QuitClosure());
-  base::ThreadPool::PostTaskAndReplyWithResult(
-      FROM_HERE, kBlocking, base::BindOnce(&NeedsKey, want, key_file),
-      base::BindOnce(&OnNeedsKey, want, key_file, std::move(done)));
-  run_loop.Run();
+  StorageCrypto crypto;
+  {
+    base::RunLoop run_loop;
+    Done done = base::BindOnce(
+        [](StorageCrypto* out, base::OnceClosure quit, StorageCrypto decided) {
+          *out = decided;
+          std::move(quit).Run();
+        },
+        &crypto, run_loop.QuitClosure());
+    base::ThreadPool::PostTaskAndReplyWithResult(
+        FROM_HERE, kBlocking, base::BindOnce(&NeedsKey, want, key_file),
+        base::BindOnce(&OnNeedsKey, want, key_file, std::move(done)));
+    run_loop.Run();
+  }
+  growser_storage_crypto::SetStorageCrypto(crypto);
+  const bool discard = DecideDiscard(crypto, *local_state);
+
+  base::RunLoop moved;
+  base::ThreadPool::PostTaskAndReply(
+      FROM_HERE, kBlocking,
+      base::BindOnce(&growser_storage_crypto::PrepareStores, user_data_dir,
+                     crypto, discard),
+      moved.QuitClosure());
+  moved.Run();
 }
 
 bool EncryptStorageAtStartup() {
@@ -104,7 +129,7 @@ bool EncryptStorageAtStartup() {
 
 bool StorageKeyMissing() {
   const auto crypto = growser_storage_crypto::GetStorageCrypto();
-  return g_encrypt_at_startup && !(crypto && crypto->key);
+  return crypto && crypto->encrypt && !crypto->key;
 }
 
 }  // namespace growser

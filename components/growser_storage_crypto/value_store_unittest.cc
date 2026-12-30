@@ -42,7 +42,9 @@ class GrowserValueStoreCryptoTest : public testing::Test {
  protected:
   void SetUp() override {
     ASSERT_TRUE(temp_.CreateUniqueTempDir());
-    dir_ = temp_.GetPath().AppendASCII("Local Extension Settings");
+    dir_ = temp_.GetPath()
+               .AppendASCII("Local Extension Settings")
+               .AppendASCII("abcdefghijklmnopabcdefghijklmnop");
     key_.fill(2);
   }
   void TearDown() override { ResetStorageCryptoForTesting(); }
@@ -112,6 +114,22 @@ TEST_F(GrowserValueStoreCryptoTest, WithoutTheKeyTheDiskWaits) {
   }
   SetStorageCrypto(StorageCrypto(true, key_));
   EXPECT_EQ(kValue, Read());
+}
+
+// A value store the start-up move does not list opens as without us: were
+// it encrypted, turning the setting off would never bring it back.
+TEST_F(GrowserValueStoreCryptoTest, AStoreOutsideTheListStaysAsItIs) {
+  dir_ = temp_.GetPath().AppendASCII("AdBlock Custom Resources");
+  SetStorageCrypto(StorageCrypto(true, key_));
+  {
+    auto store = Open();
+    ASSERT_TRUE(store
+                    ->Set(value_store::ValueStore::DEFAULTS, kKey,
+                          base::Value(kValue))
+                    .status()
+                    .ok());
+  }
+  EXPECT_TRUE(AnyFileContains(dir_, "only the extension"));
 }
 
 }  // namespace growser_storage_crypto

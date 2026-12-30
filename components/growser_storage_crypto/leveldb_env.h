@@ -7,10 +7,10 @@
 #define BRAVE_COMPONENTS_GROWSER_STORAGE_CRYPTO_LEVELDB_ENV_H_
 
 #include <memory>
+#include <string>
 
 #include "base/component_export.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
-#include "third_party/leveldatabase/src/include/leveldb/comparator.h"
 #include "third_party/leveldatabase/src/include/leveldb/env.h"
 
 namespace growser_storage_crypto {
@@ -42,17 +42,16 @@ enum class LevelDBOpen {
 };
 
 // Brings the database in `dir` to the wanted form before it is opened: copies
-// a plaintext database into an encrypted one or back, through a sibling
-// directory, so a crash at any point leaves the old database whole. Finishes
-// or undoes a copy a crash interrupted. Encrypted data that cannot be read
-// waits for its key - unless encryption is off, which drops it. `comparator`
-// is the database's own, when it is not leveldb's default.
+// its files, plaintext into encrypted or back, into a sibling directory, so a
+// crash at any point leaves the old database whole. Finishes or undoes a copy
+// a crash interrupted. Encrypted data that cannot be read waits for its key;
+// only `discard` (encryption turned off in a run that had no key) drops it.
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const std::string& dir,
                            const DataKey* key,
                            bool want_encrypted,
-                           const leveldb::Comparator* comparator = nullptr);
+                           bool discard);
 
 }  // namespace growser_storage_crypto
 

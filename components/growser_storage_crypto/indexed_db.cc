@@ -38,10 +38,16 @@ std::optional<DataKey> ProcessKeyIfEncrypting() {
   return crypto->key;
 }
 
-Header ReadHeader(base::File& file, const DataKey* key, Nonce* nonce) {
+// Nothing when the file cannot be read: an error is no evidence of the form.
+std::optional<Header> ReadHeader(base::File& file,
+                                 const DataKey* key,
+                                 Nonce* nonce) {
   std::array<uint8_t, kHeaderSize> bytes;
   const std::optional<size_t> n = file.Read(0, bytes);
-  return ParseHeader(base::span(bytes).first(n.value_or(0)), key, nonce);
+  if (!n) {
+    return std::nullopt;
+  }
+  return ParseHeader(base::span(bytes).first(*n), key, nonce);
 }
 
 // Rewrites `path` from one form to the other through a temporary file, so a
@@ -95,74 +101,101 @@ bool Convert(const base::FilePath& path,
   return base::ReplaceFile(temp, path, nullptr);
 }
 
-// Brings every blob file in `dir` to the form of its database.
-void PrepareBlobs(const base::FilePath& dir,
+// Brings every blob file in `dir` to the form of its database. False when
+// one of them could not be: the bucket then waits for the next try.
+bool PrepareBlobs(const base::FilePath& dir,
                   const DataKey* key,
                   bool want_encrypted) {
+  if (!base::DirectoryExists(dir)) {
+    return true;
+  }
   // Listed first: conversions add and rename files in these directories.
   std::vector<base::FilePath> paths;
-  base::FileEnumerator files(dir, /*recursive=*/true,
-                             base::FileEnumerator::FILES);
+  base::FileEnumerator files(
+      dir, /*recursive=*/true, base::FileEnumerator::FILES,
+      base::FilePath::StringType(),
+      base::FileEnumerator::FolderSearchPolicy::MATCH_ONLY,
+      base::FileEnumerator::ErrorPolicy::STOP_ENUMERATION);
   for (base::FilePath path = files.Next(); !path.empty(); path = files.Next()) {
     paths.push_back(path);
   }
+  if (files.GetError() != base::File::FILE_OK) {
+    return false;
+  }
+  bool ok = true;
   for (const base::FilePath& path : paths) {
     if (path.FinalExtension() == kTempSuffix) {
       base::DeleteFile(path);  // A conversion a crash cut short.
       continue;
     }
     base::File file(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
-    if (!file.IsValid()) {
+    Nonce nonce;
+    const std::optional<Header> header =
+        file.IsValid() ? ReadHeader(file, key, &nonce) : std::nullopt;
+    file.Close();
+    if (!header) {
+      ok = false;
       continue;
     }
-    Nonce nonce;
-    const Header header = ReadHeader(file, key, &nonce);
-    file.Close();
-    switch (header) {
+    switch (*header) {
       case Header::kEmpty:
       case Header::kPlain:
+      // Our magic under a key that is not this one is a site's own bytes: a
+      // blob of ours under another key sits beside a database under that key,
+      // which never gets this far.
+      case Header::kOtherKey:
         if (want_encrypted) {
-          Convert(path, *key, std::nullopt, NewNonce());
+          ok &= Convert(path, *key, std::nullopt, NewNonce());
         }
         break;
       case Header::kOurs:
         if (!want_encrypted) {
-          Convert(path, *key, nonce, std::nullopt);
-        }
-        break;
-      case Header::kOtherKey:
-        // The database these belong to was dropped with them.
-        if (!want_encrypted) {
-          base::DeleteFile(path);
+          ok &= Convert(path, *key, nonce, std::nullopt);
         }
         break;
     }
   }
+  return ok;
 }
 
 }  // namespace
+
+bool PrepareIndexedDBBucket(leveldb::Env* base,
+                            const base::FilePath& leveldb_dir,
+                            const base::FilePath& blob_dir,
+                            const StorageCrypto& crypto,
+                            bool discard) {
+  const DataKey* key = crypto.key ? &*crypto.key : nullptr;
+  const std::string dir = leveldb_dir.AsUTF8Unsafe();
+  const LevelDBState before = GetLevelDBState(base, dir, key);
+  if (PrepareLevelDB(base, dir, key, crypto.encrypt, discard) ==
+      LevelDBOpen::kInMemory) {
+    return false;
+  }
+  if (before == LevelDBState::kOtherKey) {
+    // The database was discarded; its blobs go with it.
+    return base::DeletePathRecursively(blob_dir);
+  }
+  // The database now has the wanted form. Blob files follow it; each says its
+  // own form, so a crash in between leaves every one of them readable.
+  return PrepareBlobs(blob_dir, key, crypto.encrypt);
+}
 
 bool PrepareIndexedDB(const leveldb::Options& options,
                       const base::FilePath& leveldb_dir,
                       const base::FilePath& blob_dir) {
   leveldb::Env* base = options.env ? options.env : leveldb::Env::Default();
-  const std::string dir = leveldb_dir.AsUTF8Unsafe();
   const std::optional<StorageCrypto> crypto = GetStorageCrypto();
   if (!crypto) {
     // Unset (a test, a tool): as ConfigureLevelDB().
-    const LevelDBState state = GetLevelDBState(base, dir, nullptr);
+    const LevelDBState state =
+        GetLevelDBState(base, leveldb_dir.AsUTF8Unsafe(), nullptr);
     return state != LevelDBState::kOtherKey &&
            state != LevelDBState::kUnreadable;
   }
-  const DataKey* key = crypto->key ? &*crypto->key : nullptr;
-  if (PrepareLevelDB(base, dir, key, crypto->encrypt, options.comparator) ==
-      LevelDBOpen::kInMemory) {
-    return false;
-  }
-  // The database now has the wanted form. Blob files follow it; each says its
-  // own form, so a crash in between leaves every one of them readable.
-  PrepareBlobs(blob_dir, key, crypto->encrypt);
-  return true;
+  // Data is dropped only at start-up, by PrepareStores().
+  return PrepareIndexedDBBucket(base, leveldb_dir, blob_dir, *crypto,
+                                /*discard=*/false);
 }
 
 leveldb::Env* IndexedDBEnv(leveldb::Env* base) {
@@ -207,7 +240,11 @@ std::optional<BlobRead> ReadBlobHeader(base::File& file) {
   const DataKey* key = crypto && crypto->key ? &*crypto->key : nullptr;
   Nonce nonce;
   BlobRead read;
-  switch (ReadHeader(file, key, &nonce)) {
+  const std::optional<Header> header = ReadHeader(file, key, &nonce);
+  if (!header) {
+    return std::nullopt;
+  }
+  switch (*header) {
     case Header::kEmpty:
     case Header::kPlain:
       return read;
@@ -216,7 +253,13 @@ std::optional<BlobRead> ReadBlobHeader(base::File& file) {
       read.cipher = BlobCipher{*key, nonce};
       return read;
     case Header::kOtherKey:
-      return std::nullopt;
+      // Without encryption, a site's own bytes, as PrepareBlobs() leaves
+      // them. With it, PrepareBlobs() has wrapped every such file under this
+      // key, so what still carries another is not one to hand out.
+      if (crypto && crypto->encrypt) {
+        return std::nullopt;
+      }
+      return read;
   }
   NOTREACHED();
 }

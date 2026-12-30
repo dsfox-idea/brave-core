@@ -14,6 +14,7 @@
 #include "base/containers/span.h"
 #include "base/files/file.h"
 #include "base/files/file_path.h"
+#include "brave/components/growser_storage_crypto/config.h"
 #include "brave/components/growser_storage_crypto/ctr.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
 
@@ -34,6 +35,16 @@ COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 bool PrepareIndexedDB(const leveldb::Options& options,
                       const base::FilePath& leveldb_dir,
                       const base::FilePath& blob_dir);
+
+// The same for a bucket in `leveldb_dir` and `blob_dir`, read through `base`,
+// to `crypto`. `discard`: data whose key is gone is deleted (see
+// PrepareLevelDB()).
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
+bool PrepareIndexedDBBucket(leveldb::Env* base,
+                            const base::FilePath& leveldb_dir,
+                            const base::FilePath& blob_dir,
+                            const StorageCrypto& crypto,
+                            bool discard);
 
 // The Env a database PrepareIndexedDB() readied opens through: `base`, or one
 // encrypting Env over it for the whole process. Never freed.

@@ -45,4 +45,10 @@ inline constexpr char kGrowserMainProfile[] = "growser.main_profile";
 inline constexpr char kGrowserEncryptStorage[] =
     "growser.protection.encrypt_storage";
 
+// Growser-502: local-state boolean. The last start with the setting on had no
+// key; a start that has none either, with the setting now off, deletes the
+// encrypted data - the user turned it off having been told so.
+inline constexpr char kGrowserEncryptStorageNoKey[] =
+    "growser.protection.encrypt_storage_no_key";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

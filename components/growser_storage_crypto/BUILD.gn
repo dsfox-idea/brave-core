@@ -21,6 +21,8 @@ component("growser_storage_crypto") {
     "sqlite_vfs.h",
     "storage_key.cc",
     "storage_key.h",
+    "stores.cc",
+    "stores.h",
   ]
   defines = [ "IS_GROWSER_STORAGE_CRYPTO_IMPL" ]
   deps = [
@@ -42,6 +44,7 @@ source_set("unit_tests") {
     "leveldb_env_unittest.cc",
     "sqlite_vfs_unittest.cc",
     "storage_key_unittest.cc",
+    "stores_unittest.cc",
     "value_store_unittest.cc",
   ]
   deps = [

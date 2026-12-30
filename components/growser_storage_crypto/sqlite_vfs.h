@@ -7,6 +7,8 @@
 #define BRAVE_COMPONENTS_GROWSER_STORAGE_CRYPTO_SQLITE_VFS_H_
 
 #include "base/component_export.h"
+#include "base/files/file_path.h"
+#include "brave/components/growser_storage_crypto/config.h"
 
 struct sqlite3_vfs;
 
@@ -19,6 +21,15 @@ namespace growser_storage_crypto {
 // next open. WAL is refused. Registered on first use; pass the name to
 // sql::DatabaseOptions::set_vfs_name_discouraged().
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO) const char* SqliteVfsName();
+
+// Brings the database file at `path` to `crypto` now, as opening it through
+// the VFS would. False when it is not in the wanted form afterwards: no key,
+// a journal waiting to be rolled back, an error. `discard`: see
+// PrepareLevelDB().
+COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
+bool PrepareSqliteDatabase(const base::FilePath& path,
+                           const StorageCrypto& crypto,
+                           bool discard);
 
 // The same VFS under `name` (a string that outlives the process), over
 // `base` in place of SQLite's default VFS.

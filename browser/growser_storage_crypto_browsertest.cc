@@ -11,10 +11,13 @@
 // runs). The last start reads them in the clear: the proof that the reading
 // sees these values when they are there.
 
+#include <algorithm>
 #include <string>
 #include <string_view>
 #include <vector>
 
+#include "base/containers/span.h"
+#include "base/files/file.h"
 #include "base/files/file_enumerator.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
@@ -22,6 +25,7 @@
 #include "base/strings/string_util.h"
 #include "brave/common/pref_names.h"
 #include "brave/components/growser_storage_crypto/config.h"
+#include "brave/components/growser_storage_crypto/stores.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/common/chrome_constants.h"
@@ -56,7 +60,7 @@ constexpr char kWrite[] = R"(
   (async () => {
     localStorage.setItem('k', 'growser-secret-local-storage');
     const db = await new Promise((resolve, reject) => {
-      const open = indexedDB.open('growser', 1);
+      const open = indexedDB.open('site', 1);
       open.onupgradeneeded = () => open.result.createObjectStore('s');
       open.onsuccess = () => resolve(open.result);
       open.onerror = () => reject(open.error);
@@ -76,7 +80,7 @@ constexpr char kWrite[] = R"(
 constexpr char kRead[] = R"(
   (async () => {
     const db = await new Promise((resolve, reject) => {
-      const open = indexedDB.open('growser', 1);
+      const open = indexedDB.open('site', 1);
       open.onsuccess = () => resolve(open.result);
       open.onerror = () => reject(open.error);
     });
@@ -92,6 +96,9 @@ constexpr char kRead[] = R"(
     return [localStorage.getItem('k'), value, text].join(' ');
   })()
 )";
+
+// The first bytes of every file storage encryption writes.
+constexpr std::string_view kOurMagics[] = {"GrLvlDb1", "GrSqlDb1", "GrSqlJn1"};
 
 constexpr char kReadBack[] =
     "growser-secret-local-storage growser-secret-indexeddb "
@@ -138,7 +145,50 @@ class GrowserStorageCryptoBrowserTest : public InProcessBrowserTest {
     std::string history;
     base::ReadFileToString(profile.AppendASCII("History"), &history);
     history_head_ = history.substr(0, 8);
+    FindEncryptedOutsideTheSweep(profile);
     return true;
+  }
+
+  // An encrypted file the start-up sweep does not know of would not move
+  // when the setting changes: every store that is encrypted must be listed
+  // in FindCoveredStores().
+  void FindEncryptedOutsideTheSweep(const base::FilePath& profile) {
+    const auto covered = growser_storage_crypto::FindCoveredStores(profile);
+    std::vector<base::FilePath> roots = covered.leveldb;
+    for (const auto& [db, blobs] : covered.indexed_db) {
+      roots.push_back(db);
+      roots.push_back(blobs);
+    }
+    // A database's journal sits beside it, under its name plus a suffix.
+    roots.insert(roots.end(), covered.sqlite.begin(), covered.sqlite.end());
+    base::FileEnumerator files(profile, true, base::FileEnumerator::FILES);
+    for (base::FilePath file = files.Next(); !file.empty();
+         file = files.Next()) {
+      std::string head(8, '\0');
+      base::File f(file, base::File::FLAG_OPEN | base::File::FLAG_READ);
+      if (!f.IsValid() ||
+          f.Read(0, base::as_writable_byte_span(head)) != 8 ||
+          !std::ranges::contains(kOurMagics, std::string_view(head))) {
+        continue;
+      }
+      ++encrypted_files_;
+      const bool known = std::ranges::any_of(roots, [&](const auto& root) {
+        return file.value().starts_with(root.value());
+      });
+      if (!known) {
+        outside_the_sweep_.push_back(file.AsUTF8Unsafe());
+      }
+    }
+  }
+
+  std::string Marker() {
+    base::FilePath user_data;
+    base::PathService::Get(chrome::DIR_USER_DATA, &user_data);
+    std::string form;
+    base::ReadFileToString(user_data.AppendASCII(chrome::kInitialProfile)
+                               .Append(growser_storage_crypto::kFormFileName),
+                           &form);
+    return form;
   }
 
   void Read(const base::FilePath& file) {
@@ -181,6 +231,8 @@ class GrowserStorageCryptoBrowserTest : public InProcessBrowserTest {
 
   std::string bytes_;
   int files_read_ = 0;
+  int encrypted_files_ = 0;
+  std::vector<std::string> outside_the_sweep_;
   std::string history_head_;
 };
 
@@ -198,14 +250,19 @@ IN_PROC_BROWSER_TEST_F(GrowserStorageCryptoBrowserTest, PRE_PRE_Survives) {
   EXPECT_GT(files_read_, 5);
   EXPECT_EQ("GrSqlDb1", history_head_);
   EXPECT_TRUE(Found().empty()) << "readable on disk: " << Found().front();
+  EXPECT_GT(encrypted_files_, 5);
+  EXPECT_TRUE(outside_the_sweep_.empty())
+      << "encrypted, unknown to the sweep: " << outside_the_sweep_.front();
+  EXPECT_TRUE(Marker().starts_with("encrypted "));
 
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), Page()));
   EXPECT_EQ(kReadBack, content::EvalJs(Tab(), kRead));
   EXPECT_TRUE(HistoryHasThePage());
 }
 
-// Turned off: the data moves back and is all there.
+// Turned off: the data moves back at start-up, and is all there.
 IN_PROC_BROWSER_TEST_F(GrowserStorageCryptoBrowserTest, PRE_Survives) {
+  EXPECT_EQ("plain", Marker());
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), Page()));
   EXPECT_EQ(kReadBack, content::EvalJs(Tab(), kRead));
   EXPECT_TRUE(HistoryHasThePage());
@@ -214,7 +271,9 @@ IN_PROC_BROWSER_TEST_F(GrowserStorageCryptoBrowserTest, PRE_Survives) {
 // And on disk in the clear, as without encryption.
 IN_PROC_BROWSER_TEST_F(GrowserStorageCryptoBrowserTest, Survives) {
   EXPECT_EQ("SQLite f", history_head_);
-  EXPECT_EQ(std::size(kSecrets), Found().size());
+  EXPECT_EQ(0, encrypted_files_);
+  EXPECT_EQ(std::size(kSecrets), Found().size())
+      << "found: " << base::JoinString(Found(), ", ");
   ASSERT_TRUE(ui_test_utils::NavigateToURL(browser(), Page()));
   EXPECT_EQ(kReadBack, content::EvalJs(Tab(), kRead));
 }

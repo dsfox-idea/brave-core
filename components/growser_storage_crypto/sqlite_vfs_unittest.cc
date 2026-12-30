@@ -414,11 +414,43 @@ TEST_F(GrowserSqliteVfsTest, NoKeyKeepsTheDiskUntouched) {
   EXPECT_NE(std::string::npos, ReadSecret().find(kSecret));
 }
 
-TEST_F(GrowserSqliteVfsTest, OffWithoutTheKeyDropsTheData) {
+// Encryption off and the key gone: the database waits for its key, unless
+// the setting was turned off in a run that had no key either (discard).
+TEST_F(GrowserSqliteVfsTest, OffWithoutTheKeyWaitsUnlessDiscarded) {
   WriteSecret();
-  SetStorageCrypto(StorageCrypto(false, std::nullopt));
+  const std::string before = Bytes();
+  const StorageCrypto off(false, std::nullopt);
+  SetStorageCrypto(off);
   EXPECT_EQ("", ReadSecret());
-  EXPECT_FALSE(Bytes().starts_with(kOurMagic));
+  EXPECT_EQ(before, Bytes());
+  EXPECT_FALSE(PrepareSqliteDatabase(path_, off, /*discard=*/false));
+  EXPECT_EQ(before, Bytes());
+
+  EXPECT_TRUE(PrepareSqliteDatabase(path_, off, /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(path_));
+}
+
+// A move that fails keeps the session in memory: nothing written while the
+// setting is on reaches the disk readable, and the next open tries again.
+TEST_F(GrowserSqliteVfsTest, AFailedMoveKeepsTheSessionInMemory) {
+  SetStorageCrypto(StorageCrypto(false, key_));
+  WriteSecret();
+  const std::string before = Bytes();
+  // The temporary copy cannot be made.
+  const base::FilePath in_the_way = path_.AddExtensionASCII("growser-new");
+  ASSERT_TRUE(base::CreateDirectory(in_the_way.AppendASCII("x")));
+
+  SetStorageCrypto(StorageCrypto(true, key_));
+  {
+    sqlite3* db = OpenRaw(path_, SqliteVfsName(), 4096);
+    Seed(db);
+    sqlite3_close_v2(db);
+  }
+  EXPECT_EQ(before, Bytes());
+
+  ASSERT_TRUE(base::DeletePathRecursively(in_the_way));
+  EXPECT_NE(std::string::npos, ReadSecret().find(kSecret));
+  EXPECT_TRUE(Bytes().starts_with(kOurMagic));
 }
 
 // A journal waiting to be rolled back belongs to the file as it is: the

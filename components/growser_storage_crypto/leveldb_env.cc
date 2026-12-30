@@ -16,9 +16,6 @@
 #include "base/notreached.h"
 #include "brave/components/growser_storage_crypto/ctr.h"
 #include "brave/components/growser_storage_crypto/file_header.h"
-#include "third_party/leveldatabase/env_chromium.h"
-#include "third_party/leveldatabase/src/include/leveldb/db.h"
-#include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
 
 namespace growser_storage_crypto {
 
@@ -308,49 +305,57 @@ void RemoveTree(leveldb::Env* env, const std::string& dir) {
   env->RemoveDir(dir);
 }
 
-// Copies every record of the database in `from` into a new one in `to`.
-bool CopyDatabase(leveldb::Env* from_env,
-                  const std::string& from,
-                  leveldb::Env* to_env,
-                  const std::string& to,
-                  const leveldb::Comparator* comparator) {
-  leveldb_env::Options from_options;
-  if (comparator) {
-    from_options.comparator = comparator;
-  }
-  from_options.env = from_env;
-  from_options.create_if_missing = false;
-  std::unique_ptr<leveldb::DB> source;
-  if (!leveldb_env::OpenDB(from_options, from, &source).ok()) {
+// Files without data: the lock, and the info log our Env does not write.
+bool Skipped(const std::string& name) {
+  return name == "." || name == ".." || name == "LOCK" || name == "LOG" ||
+         name == "LOG.old";
+}
+
+// Copies every file of the database in `from`, read through `from_env`, into
+// `to` through `to_env`: the same bytes in the other form. Nothing opens the
+// database, so its comparator does not matter, and a torn tail is carried
+// over for leveldb to judge as it did before.
+bool CopyFiles(leveldb::Env* from_env,
+               const std::string& from,
+               leveldb::Env* to_env,
+               const std::string& to) {
+  std::vector<std::string> children;
+  if (!from_env->GetChildren(from, &children).ok() ||
+      !to_env->CreateDir(to).ok()) {
     return false;
   }
-  leveldb_env::Options to_options;
-  to_options.comparator = from_options.comparator;
-  to_options.env = to_env;
-  to_options.create_if_missing = true;
-  to_options.error_if_exists = true;
-  std::unique_ptr<leveldb::DB> target;
-  if (!leveldb_env::OpenDB(to_options, to, &target).ok()) {
-    return false;
-  }
-  std::unique_ptr<leveldb::Iterator> it(
-      source->NewIterator(leveldb::ReadOptions()));
-  leveldb::WriteBatch batch;
-  for (it->SeekToFirst(); it->Valid(); it->Next()) {
-    batch.Put(it->key(), it->value());
-    if (batch.ApproximateSize() > 1024 * 1024) {
-      if (!target->Write(leveldb::WriteOptions(), &batch).ok()) {
+  std::vector<char> scratch(1024 * 1024);
+  for (const std::string& child : children) {
+    if (Skipped(child)) {
+      continue;
+    }
+    leveldb::SequentialFile* raw_in = nullptr;
+    if (!from_env->NewSequentialFile(from + "/" + child, &raw_in).ok()) {
+      return false;
+    }
+    std::unique_ptr<leveldb::SequentialFile> in(raw_in);
+    leveldb::WritableFile* raw_out = nullptr;
+    if (!to_env->NewWritableFile(to + "/" + child, &raw_out).ok()) {
+      return false;
+    }
+    std::unique_ptr<leveldb::WritableFile> out(raw_out);
+    for (;;) {
+      Slice chunk;
+      if (!in->Read(scratch.size(), &chunk, scratch.data()).ok()) {
         return false;
       }
-      batch.Clear();
+      if (chunk.empty()) {
+        break;
+      }
+      if (!out->Append(chunk).ok()) {
+        return false;
+      }
+    }
+    if (!out->Sync().ok() || !out->Close().ok()) {
+      return false;
     }
   }
-  if (!it->status().ok()) {
-    return false;
-  }
-  leveldb::WriteOptions sync;
-  sync.sync = true;
-  return target->Write(sync, &batch).ok();
+  return true;
 }
 
 }  // namespace
@@ -359,13 +364,16 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const std::string& dir,
                            const DataKey* key,
                            bool want_encrypted,
-                           const leveldb::Comparator* comparator) {
+                           bool discard) {
   const std::string old_dir = dir + ".growser-old";
   const std::string new_dir = dir + ".growser-new";
 
   // A crash between the two renames below: the copy in `new_dir` is complete.
-  if (!base->FileExists(dir) && base->FileExists(old_dir)) {
-    base->RenameFile(base->FileExists(new_dir) ? new_dir : old_dir, dir);
+  // If this rename fails too, both stay for the next try.
+  if (!base->FileExists(dir) && base->FileExists(old_dir) &&
+      !base->RenameFile(base->FileExists(new_dir) ? new_dir : old_dir, dir)
+           .ok()) {
+    return LevelDBOpen::kInMemory;
   }
   if (base->FileExists(dir)) {
     RemoveTree(base, old_dir);
@@ -382,7 +390,7 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
       }
       return key ? LevelDBOpen::kEncrypted : LevelDBOpen::kInMemory;
     case LevelDBState::kOtherKey:
-      if (want_encrypted) {
+      if (want_encrypted || !discard) {
         return LevelDBOpen::kInMemory;
       }
       RemoveTree(base, dir);
@@ -402,7 +410,7 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
   const std::unique_ptr<leveldb::Env> encrypting = NewEncryptingEnv(base, *key);
   leveldb::Env* from = encrypted ? encrypting.get() : base;
   leveldb::Env* to = encrypted ? base : encrypting.get();
-  if (!CopyDatabase(from, dir, to, new_dir, comparator)) {
+  if (!CopyFiles(from, dir, to, new_dir)) {
     RemoveTree(base, new_dir);
     return LevelDBOpen::kInMemory;
   }

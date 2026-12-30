@@ -1,12 +1,12 @@
 diff --git a/components/value_store/lazy_leveldb.cc b/components/value_store/lazy_leveldb.cc
-index 9833ad8d67a4399ee151e0c5566897f77babbdce..f847057421e44185db69386b8c4c34940eccca9c 100644
+index 9833ad8d67a4399ee151e0c5566897f77babbdce..00fbec1ac1a0c636cec9463359b67132d3e9bc43 100644
 --- a/components/value_store/lazy_leveldb.cc
 +++ b/components/value_store/lazy_leveldb.cc
 @@ -11,6 +11,7 @@
  #include "base/memory/ptr_util.h"
  #include "base/metrics/histogram.h"
  #include "base/strings/string_util.h"
-+#include "brave/components/growser_storage_crypto/config.h"  // Growser-502
++#include "brave/components/growser_storage_crypto/stores.h"  // Growser-502
  #include "third_party/leveldatabase/env_chromium.h"
  #include "third_party/leveldatabase/src/include/leveldb/iterator.h"
  #include "third_party/leveldatabase/src/include/leveldb/write_batch.h"
@@ -22,8 +22,8 @@ index 9833ad8d67a4399ee151e0c5566897f77babbdce..f847057421e44185db69386b8c4c3494
                                "Database corrupted");
    }
  
-+  growser_storage_crypto::ConfigureLevelDB(  // Growser-502
-+      db_path_.AsUTF8Unsafe(), open_options_, growser_env_);
++  growser_storage_crypto::ConfigureValueStore(  // Growser-502
++      db_path_, open_options_, growser_env_);
    leveldb::Status ldb_status =
        leveldb_env::OpenDB(open_options_, db_path_.AsUTF8Unsafe(), &db_);
    open_histogram_->Add(leveldb_env::GetLevelDBStatusUMAValue(ldb_status));
