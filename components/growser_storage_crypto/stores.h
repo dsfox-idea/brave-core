@@ -52,9 +52,11 @@ inline constexpr base::FilePath::CharType kFormFileName[] =
 // Brings every covered store of every profile in `user_data_dir` to `crypto`
 // now, before any of them opens, so the data moves at this start as the
 // setting says. A profile whose stores all reach the form is marked, and
-// skipped while the form stays. `discard`: see PrepareLevelDB().
+// skipped while the form stays. `discard`: see PrepareLevelDB(). With the
+// setting on, the plaintext copies Chromium keeps for a downgrade go too.
+// False when some data waits for a key this run does not have.
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
-void PrepareStores(const base::FilePath& user_data_dir,
+bool PrepareStores(const base::FilePath& user_data_dir,
                    const StorageCrypto& crypto,
                    bool discard);
 

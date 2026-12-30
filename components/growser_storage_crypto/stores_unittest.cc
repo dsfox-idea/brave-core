@@ -155,14 +155,16 @@ TEST_F(GrowserStoresTest, EveryCoveredStoreMovesAtStartUp) {
   EXPECT_EQ(2u, found.indexed_db.size());
   EXPECT_EQ(2u, found.sqlite.size());
 
-  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_FALSE(Readable(path)) << path;
   }
   EXPECT_TRUE(Readable(uncovered_));
   EXPECT_TRUE(Marker().starts_with("encrypted "));
 
-  PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false);
+  EXPECT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_TRUE(Readable(path)) << path;
   }
@@ -190,14 +192,15 @@ TEST_F(GrowserStoresTest, KeyGoneWaitsUntilDiscarded) {
   const base::FilePath key_file = user_data_.Append(kKeyFileName);
   ASSERT_TRUE(base::WriteFile(key_file, "a key this run cannot read"));
 
-  PrepareStores(user_data_, off, /*discard=*/false);
+  // What the settings row warns about.
+  EXPECT_FALSE(PrepareStores(user_data_, off, /*discard=*/false));
   for (const auto& path : covered_) {
     EXPECT_TRUE(base::PathExists(path)) << path;
   }
   EXPECT_EQ("", Marker());
   EXPECT_TRUE(base::PathExists(key_file));
 
-  PrepareStores(user_data_, off, /*discard=*/true);
+  EXPECT_TRUE(PrepareStores(user_data_, off, /*discard=*/true));
   EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
   EXPECT_FALSE(base::PathExists(covered_[3]));
   EXPECT_FALSE(base::PathExists(covered_[9]));
@@ -228,6 +231,32 @@ TEST_F(GrowserStoresTest, ABucketSetAsideByACrashIsFound) {
   EXPECT_TRUE(base::PathExists(bucket.AppendASCII("CURRENT")));
   EXPECT_FALSE(Readable(bucket));
   EXPECT_FALSE(Readable(legacy));
+}
+
+// The copies Chromium keeps for a downgrade: the plaintext ones go while the
+// setting is on, the encrypted ones stay.
+TEST_F(GrowserStoresTest, PlainSnapshotsGoWhileTheSettingIsOn) {
+  ASSERT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  const base::FilePath snapshot =
+      user_data_.AppendASCII("Snapshots").AppendASCII("150.0.1.2").AppendASCII(
+          "Default");
+  const base::FilePath plain = snapshot.AppendASCII("History");
+  const base::FilePath encrypted = snapshot.AppendASCII("Favicons");
+  const base::FilePath sessions = snapshot.AppendASCII("Sessions");
+  ASSERT_TRUE(base::CreateDirectory(sessions));
+  WriteSqlite(plain);
+  ASSERT_TRUE(base::CopyFile(covered_[10], encrypted));
+  ASSERT_TRUE(base::WriteFile(sessions.AppendASCII("Session_1"), kSecret));
+
+  PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false);
+  EXPECT_TRUE(Readable(plain));
+  EXPECT_TRUE(Readable(sessions));
+
+  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_FALSE(base::PathExists(plain));
+  EXPECT_FALSE(base::PathExists(sessions));
+  EXPECT_TRUE(base::PathExists(encrypted));
 }
 
 // A directory without Preferences is no profile.

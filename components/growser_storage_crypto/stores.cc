@@ -6,13 +6,17 @@
 #include "brave/components/growser_storage_crypto/stores.h"
 
 #include <algorithm>
+#include <array>
 #include <string>
 #include <string_view>
 
+#include "base/containers/span.h"
+#include "base/files/file.h"
 #include "base/files/file_enumerator.h"
 #include "base/files/file_util.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
+#include "base/strings/string_view_util.h"
 #include "brave/components/growser_storage_crypto/indexed_db.h"
 #include "brave/components/growser_storage_crypto/leveldb_env.h"
 #include "brave/components/growser_storage_crypto/sqlite_vfs.h"
@@ -59,6 +63,13 @@ constexpr const char* kSqlite[] = {
     "History",   "Favicons", "Top Sites",
     "Shortcuts", "Network Action Predictor",
 };
+
+// chrome: on an update, copies of some profile files are kept for a downgrade
+// in Snapshots/<version>/<profile>/, byte for byte. Sessions/ holds the
+// cleartext session files.
+constexpr char kSnapshots[] = "Snapshots";
+constexpr char kSessions[] = "Sessions";
+constexpr std::string_view kPlainSqlite = "SQLite format 3";
 
 std::vector<base::FilePath> Subdirectories(const base::FilePath& dir) {
   std::vector<base::FilePath> dirs;
@@ -144,6 +155,29 @@ bool PrepareProfile(const base::FilePath& profile,
   return ok;
 }
 
+bool IsPlainSqlite(const base::FilePath& path) {
+  base::File file(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
+  std::array<uint8_t, kPlainSqlite.size()> head = {};
+  return file.IsValid() && file.Read(0, head) == head.size() &&
+         base::as_string_view(head) == kPlainSqlite;
+}
+
+// The copies made before the setting was on are the data it hides.
+void DeletePlainSnapshots(const base::FilePath& user_data_dir) {
+  for (const base::FilePath& version :
+       Subdirectories(user_data_dir.AppendASCII(kSnapshots))) {
+    for (const base::FilePath& profile : Subdirectories(version)) {
+      for (const char* name : kSqlite) {
+        const base::FilePath db = profile.AppendASCII(name);
+        if (IsPlainSqlite(db)) {
+          base::DeleteFile(db);
+        }
+      }
+      base::DeletePathRecursively(profile.AppendASCII(kSessions));
+    }
+  }
+}
+
 }  // namespace
 
 CoveredStores::CoveredStores() = default;
@@ -189,13 +223,17 @@ void ConfigureValueStore(const base::FilePath& dir,
   }
 }
 
-void PrepareStores(const base::FilePath& user_data_dir,
+bool PrepareStores(const base::FilePath& user_data_dir,
                    const StorageCrypto& crypto,
                    bool discard) {
   if (crypto.encrypt && !crypto.key) {
-    return;  // Nothing can move; every encrypted store waits in memory.
+    return false;  // Nothing can move; every encrypted store waits in memory.
+  }
+  if (crypto.encrypt) {
+    DeletePlainSnapshots(user_data_dir);
   }
   const std::string form = FormOf(crypto);
+  bool settled = true;
   for (const base::FilePath& profile : Subdirectories(user_data_dir)) {
     if (!base::PathExists(profile.AppendASCII("Preferences"))) {
       continue;
@@ -209,6 +247,7 @@ void PrepareStores(const base::FilePath& user_data_dir,
       base::WriteFile(marker, form);
     } else {
       base::DeleteFile(marker);
+      settled = false;
     }
   }
   if (discard) {
@@ -216,6 +255,7 @@ void PrepareStores(const base::FilePath& user_data_dir,
     // being made when the setting is turned on again.
     base::DeleteFile(user_data_dir.Append(kKeyFileName));
   }
+  return settled;
 }
 
 }  // namespace growser_storage_crypto
