@@ -74,10 +74,8 @@ StorageCrypto DecideStorageCrypto(
   if (!create && !base::PathExists(key_file)) {
     return StorageCrypto();
   }
-  StorageCrypto crypto(
+  return StorageCrypto(
       want, growser_storage_crypto::LoadKey(key_file, *encryptor, create));
-  crypto.key_unreadable = !crypto.key && base::PathExists(key_file);
-  return crypto;
 }
 
 bool RecordWasOn(bool want, PrefService& local_state) {
@@ -87,13 +85,8 @@ bool RecordWasOn(bool want, PrefService& local_state) {
   return local_state.GetBoolean(kGrowserEncryptStorageWasOn);
 }
 
-bool DecideDiscard(bool want,
-                   bool key_unreadable,
-                   const PrefService& local_state) {
-  return (!want &&
-          local_state.GetBoolean(kGrowserEncryptStorageLeftWaiting)) ||
-         (!key_unreadable &&
-          local_state.GetBoolean(kGrowserEncryptStorageDiscardPending));
+bool DecideDiscard(bool want, const PrefService& local_state) {
+  return !want && local_state.GetBoolean(kGrowserEncryptStorageLeftWaiting);
 }
 
 void RecordStores(bool want,
@@ -102,9 +95,6 @@ void RecordStores(bool want,
                   PrefService& local_state) {
   if (want || discard) {
     local_state.SetBoolean(kGrowserEncryptStorageLeftWaiting, waits);
-  }
-  if (discard) {
-    local_state.SetBoolean(kGrowserEncryptStorageDiscardPending, waits);
   }
   g_data_waits_for_key = waits;
 }
@@ -134,8 +124,7 @@ void LoadStorageCrypto() {
   }
   crypto.was_on = RecordWasOn(want, *local_state);
   growser_storage_crypto::SetStorageCrypto(crypto);
-  const bool discard =
-      DecideDiscard(want, crypto.key_unreadable, *local_state);
+  const bool discard = DecideDiscard(want, *local_state);
 
   base::RunLoop moved;
   base::ThreadPool::PostTaskAndReplyWithResult(

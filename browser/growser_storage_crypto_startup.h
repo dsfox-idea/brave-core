@@ -47,21 +47,18 @@ growser_storage_crypto::StorageCrypto DecideStorageCrypto(
 // ever was: a session may then exist only encrypted.
 bool RecordWasOn(bool want, PrefService& local_state);
 
-// Whether this start deletes encrypted data no key here can read: once the
-// setting (`want`) is off and the last start with it on left such data
-// waiting, so the row had said what turning it off costs; and after that,
-// the setting on or off, until such a discard has deleted all of it - but
-// not while a key file made since (`key_unreadable`) cannot be read: without
-// it, the data under it would look like the data the user dropped. Data
-// whose key is merely late, with the setting off all along, keeps waiting.
-bool DecideDiscard(bool want,
-                   bool key_unreadable,
-                   const PrefService& local_state);
+// Whether this start deletes encrypted data no key here can read: only once
+// the setting (`want`) is off and the last start with it on left such data
+// waiting, so the row had said what turning it off costs. Data whose key is
+// merely late, with the setting off all along, keeps waiting. What a discard
+// could not delete keeps waiting too, and the row says so: turning the
+// setting on and off again repeats it.
+bool DecideDiscard(bool want, const PrefService& local_state);
 
 // After the stores moved (`waits`: what PrepareStores() returned): records
 // for the next start whether this one, with the setting on, left data
-// waiting, and whether a discard left some to go on with; and for the
-// settings row whether data waits now.
+// waiting - a discard that left some keeps it armed - and for the settings
+// row whether data waits now.
 void RecordStores(bool want,
                   bool discard,
                   bool waits,

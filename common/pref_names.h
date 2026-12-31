@@ -51,11 +51,6 @@ inline constexpr char kGrowserEncryptStorage[] =
 inline constexpr char kGrowserEncryptStorageLeftWaiting[] =
     "growser.protection.encrypt_storage_left_waiting";
 
-// Growser-502: local-state boolean. A discard the user agreed to could not
-// delete everything; the next start goes on with it, the setting on or off.
-inline constexpr char kGrowserEncryptStorageDiscardPending[] =
-    "growser.protection.encrypt_storage_discard_pending";
-
 // Growser-502: local-state boolean. The setting has been on at some start, so
 // a session may exist only encrypted. Never cleared.
 inline constexpr char kGrowserEncryptStorageWasOn[] =

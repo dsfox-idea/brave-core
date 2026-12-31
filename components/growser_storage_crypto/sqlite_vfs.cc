@@ -743,13 +743,7 @@ Mode Prepare(const std::string& name,
   base::DeleteFile(path.AddExtensionASCII("growser-new"));
   const std::optional<DataKey> key = crypto ? crypto->key : std::nullopt;
   bool torn = false;
-  Form form = Classify(path, key, &torn);
-  if (discard && form == Form::kOtherKey) {
-    // The user agreed to drop what no key here reads: it starts afresh.
-    base::DeleteFile(path);
-    base::DeleteFile(JournalOf(path));
-    form = Classify(path, key, &torn);
-  }
+  const Form form = Classify(path, key, &torn);
   // A journal waiting to be rolled back belongs to the file as it is.
   const bool settled = !JournalWaiting(path, form, key);
 
@@ -775,7 +769,13 @@ Mode Prepare(const std::string& name,
   } else if (form == Form::kOurs) {
     mode = settled && Decrypt(path, *key) ? Mode::kPlain : Mode::kEncrypted;
   } else if (form == Form::kOtherKey) {
-    mode = Mode::kMemory;  // Waits for its key.
+    if (discard) {
+      // Turned off after a run that left it waiting: no key here reads it.
+      base::DeleteFile(path);
+      base::DeleteFile(JournalOf(path));
+    } else {
+      mode = Mode::kMemory;  // Waits for its key.
+    }
   }
   if (torn && mode != Mode::kMemory) {
     base::File(path, base::File::FLAG_OPEN | base::File::FLAG_WRITE)

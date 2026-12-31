@@ -220,8 +220,6 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
                                 false);  // Growser-502
   registry->RegisterBooleanPref(kGrowserEncryptStorageLeftWaiting,
                                 false);  // Growser-502
-  registry->RegisterBooleanPref(kGrowserEncryptStorageDiscardPending,
-                                false);  // Growser-502
   registry->RegisterBooleanPref(kGrowserEncryptStorageWasOn,
                                 false);  // Growser-502
 #if !BUILDFLAG(IS_ANDROID)

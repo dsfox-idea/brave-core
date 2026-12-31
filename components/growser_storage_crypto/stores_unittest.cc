@@ -339,6 +339,25 @@ TEST_F(GrowserStoresTest, ADiscardThatLeavesDataStillDropsTheKey) {
                              /*discard=*/true));
   EXPECT_FALSE(base::PathExists(covered_[9]));
 }
+
+// A leveldb store whose CURRENT will not go is not counted as gone: it still
+// waits, and the next discard takes it.
+TEST_F(GrowserStoresTest, AStoreWhoseCurrentStaysStillWaits) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  const base::FilePath current = covered_[0].AppendASCII("CURRENT");
+  base::File held(current, base::File::FLAG_OPEN | base::File::FLAG_READ);
+  ASSERT_TRUE(held.IsValid());
+  EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                            /*discard=*/true));
+  EXPECT_TRUE(base::PathExists(current));
+  EXPECT_EQ("", Marker());
+  held.Close();
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                             /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(current));
+  EXPECT_EQ("plain", Marker());
+}
 #endif  // BUILDFLAG(IS_WIN)
 
 // Data under a key that is gone with its file, after a new key was made:
@@ -361,48 +380,6 @@ TEST_F(GrowserStoresTest, DataUnderALostKeyGoesBesideANewOne) {
   EXPECT_EQ("plain", Marker());
   EXPECT_TRUE(base::PathExists(key_file));
 }
-
-// A discard the user agreed to goes on with the setting back on: data under
-// the lost key goes, and the stores start afresh under the new key.
-TEST_F(GrowserStoresTest, AnUnfinishedDiscardGoesOnWithTheSettingOn) {
-  ASSERT_FALSE(
-      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
-  DataKey other;
-  other.fill(9);
-  EXPECT_FALSE(
-      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
-  EXPECT_FALSE(base::PathExists(covered_[5].AppendASCII("2")));
-  EXPECT_FALSE(base::PathExists(covered_[9]));
-  EXPECT_NE("", Marker());
-  EXPECT_NE("plain", Marker());
-}
-
-#if BUILDFLAG(IS_WIN)
-// A leveldb file Windows will not delete while it is open: the store keeps
-// its CURRENT, so it still waits, and the next discard takes it.
-TEST_F(GrowserStoresTest, AStoreThatCannotBeDeletedWaitsForTheNextDiscard) {
-  ASSERT_FALSE(
-      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
-  base::FileEnumerator files(covered_[0], /*recursive=*/false,
-                             base::FileEnumerator::FILES,
-                             FILE_PATH_LITERAL("MANIFEST-*"));
-  const base::FilePath manifest = files.Next();
-  ASSERT_FALSE(manifest.empty());
-  base::File held(manifest, base::File::FLAG_OPEN | base::File::FLAG_READ);
-  ASSERT_TRUE(held.IsValid());
-  DataKey other;
-  other.fill(9);
-  EXPECT_TRUE(
-      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/true));
-  EXPECT_TRUE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
-  EXPECT_EQ("", Marker());
-  held.Close();
-  EXPECT_FALSE(
-      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
-}
-#endif  // BUILDFLAG(IS_WIN)
 
 // A store no key would help - its CURRENT cannot be read - is not data
 // waiting for a key, whatever the setting.
