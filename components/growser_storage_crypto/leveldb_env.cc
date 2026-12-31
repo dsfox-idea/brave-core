@@ -398,11 +398,14 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
       }
       return key ? LevelDBOpen::kEncrypted : LevelDBOpen::kInMemory;
     case LevelDBState::kOtherKey:
-      if (want_encrypted || !discard) {
+      if (!discard) {
         return LevelDBOpen::kInMemory;
       }
       RemoveTree(base, dir);
-      return LevelDBOpen::kPlain;
+      if (!want_encrypted) {
+        return LevelDBOpen::kPlain;
+      }
+      return key ? LevelDBOpen::kEncrypted : LevelDBOpen::kInMemory;
     case LevelDBState::kEncrypted:
     case LevelDBState::kPlain:
       break;

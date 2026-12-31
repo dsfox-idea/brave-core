@@ -124,9 +124,11 @@ bool IsInMemory(std::string_view file) {
 }
 
 // SQLite asks the main file about every PRAGMA before it runs it. Our files
-// have no WAL, so a switch to it is answered here and changes nothing.
-// Without this a connection in exclusive locking mode would switch and then
-// fail every statement on the -wal file it may not open.
+// have no WAL, so a switch to it fails here, and the database does not open
+// (sql::Database refuses it). Answering it with another mode would leave the
+// connection in DELETE mode, which under exclusive locking keeps the journal
+// and rewrites its offsets under one keystream; a failure makes a database
+// that asks for WAL fail its test at the merge.
 bool RefusedWalSwitch(int op, void* arg) {
   if (op != SQLITE_FCNTL_PRAGMA) {
     return false;
@@ -139,7 +141,7 @@ bool RefusedWalSwitch(int op, void* arg) {
       sqlite3_stricmp(args[2], "wal")) {
     return false;
   }
-  args[0] = sqlite3_mprintf("%s", "delete");
+  args[0] = sqlite3_mprintf("%s", "the encrypting VFS has no WAL");
   return true;
 }
 
@@ -380,7 +382,7 @@ class PageFile : public BaseFile {
 
   int FileControl(int op, void* arg) override {
     if (RefusedWalSwitch(op, arg)) {
-      return SQLITE_OK;
+      return SQLITE_ERROR;
     }
     return EncryptedFileControl(op, arg);
   }
@@ -524,7 +526,7 @@ class MemFile : public File {
     return SQLITE_OK;
   }
   int FileControl(int op, void* arg) override {
-    return RefusedWalSwitch(op, arg) ? SQLITE_OK : SQLITE_NOTFOUND;
+    return RefusedWalSwitch(op, arg) ? SQLITE_ERROR : SQLITE_NOTFOUND;
   }
   int SectorSize() override { return 4096; }
   int DeviceCharacteristics() override { return 0; }
@@ -741,7 +743,13 @@ Mode Prepare(const std::string& name,
   base::DeleteFile(path.AddExtensionASCII("growser-new"));
   const std::optional<DataKey> key = crypto ? crypto->key : std::nullopt;
   bool torn = false;
-  const Form form = Classify(path, key, &torn);
+  Form form = Classify(path, key, &torn);
+  if (discard && form == Form::kOtherKey) {
+    // The user agreed to drop what no key here reads: it starts afresh.
+    base::DeleteFile(path);
+    base::DeleteFile(JournalOf(path));
+    form = Classify(path, key, &torn);
+  }
   // A journal waiting to be rolled back belongs to the file as it is.
   const bool settled = !JournalWaiting(path, form, key);
 
@@ -767,13 +775,7 @@ Mode Prepare(const std::string& name,
   } else if (form == Form::kOurs) {
     mode = settled && Decrypt(path, *key) ? Mode::kPlain : Mode::kEncrypted;
   } else if (form == Form::kOtherKey) {
-    if (discard) {
-      // Turned off after a run that left it waiting: no key here reads it.
-      base::DeleteFile(path);
-      base::DeleteFile(JournalOf(path));
-    } else {
-      mode = Mode::kMemory;  // Waits for its key.
-    }
+    mode = Mode::kMemory;  // Waits for its key.
   }
   if (torn && mode != Mode::kMemory) {
     base::File(path, base::File::FLAG_OPEN | base::File::FLAG_WRITE)

@@ -32,7 +32,6 @@ TEST_F(GrowserStorageCryptoStartupTest, OffAndNeverOnMakesNoKey) {
       false, key_file_, os_crypt_async::GetTestEncryptorForTesting());
   EXPECT_FALSE(crypto.encrypt);
   EXPECT_FALSE(crypto.key);
-  EXPECT_FALSE(crypto.was_on);
   EXPECT_FALSE(base::PathExists(key_file_));
 }
 
@@ -40,14 +39,12 @@ TEST_F(GrowserStorageCryptoStartupTest, OnMakesTheKeyAndOffStillReadsIt) {
   const auto encryptor = os_crypt_async::GetTestEncryptorForTesting();
   const auto on = DecideStorageCrypto(true, key_file_, encryptor);
   EXPECT_TRUE(on.encrypt);
-  EXPECT_TRUE(on.was_on);
   ASSERT_TRUE(on.key);
   EXPECT_TRUE(base::PathExists(key_file_));
 
   // Off: the key is still read, so the data can be brought back to plaintext.
   const auto off = DecideStorageCrypto(false, key_file_, encryptor);
   EXPECT_FALSE(off.encrypt);
-  EXPECT_TRUE(off.was_on);
   EXPECT_EQ(on.key, off.key);
 }
 
@@ -59,6 +56,8 @@ TEST(GrowserStorageCryptoDiscardTest, OnlyAfterARunThatLeftDataWaiting) {
   TestingPrefServiceSimple local_state;
   local_state.registry()->RegisterBooleanPref(kGrowserEncryptStorageLeftWaiting,
                                               false);
+  local_state.registry()->RegisterBooleanPref(
+      kGrowserEncryptStorageDiscardPending, false);
   const bool on = true;
   const bool off = false;
 
@@ -77,9 +76,15 @@ TEST(GrowserStorageCryptoDiscardTest, OnlyAfterARunThatLeftDataWaiting) {
   EXPECT_FALSE(DecideDiscard(on, local_state)) << "never while on";
   // Turned off from there: dropped.
   EXPECT_TRUE(DecideDiscard(off, local_state));
-  // A discard that could not drop everything stays armed.
+  // A discard that could not drop everything goes on, also once the setting
+  // is back on, until it has.
   RecordStores(off, true, /*waits=*/true, local_state);
   EXPECT_TRUE(DecideDiscard(off, local_state));
+  EXPECT_TRUE(DecideDiscard(on, local_state));
+  RecordStores(on, true, /*waits=*/false, local_state);
+  EXPECT_FALSE(DecideDiscard(on, local_state));
+  EXPECT_FALSE(DecideDiscard(off, local_state));
+  RecordStores(on, false, /*waits=*/true, local_state);
   RecordStores(off, true, /*waits=*/false, local_state);
   EXPECT_FALSE(StorageDataWaitsForKey());
   EXPECT_FALSE(DecideDiscard(off, local_state));
@@ -88,6 +93,17 @@ TEST(GrowserStorageCryptoDiscardTest, OnlyAfterARunThatLeftDataWaiting) {
   RecordStores(on, false, /*waits=*/true, local_state);
   RecordStores(on, false, /*waits=*/false, local_state);
   EXPECT_FALSE(DecideDiscard(off, local_state));
+}
+
+// "Was on" outlives the key file, which a discard deletes: a session written
+// while the setting was on may exist only encrypted.
+TEST(GrowserStorageCryptoWasOnTest, OnceOnStaysOn) {
+  TestingPrefServiceSimple local_state;
+  local_state.registry()->RegisterBooleanPref(kGrowserEncryptStorageWasOn,
+                                              false);
+  EXPECT_FALSE(RecordWasOn(false, local_state));
+  EXPECT_TRUE(RecordWasOn(true, local_state));
+  EXPECT_TRUE(RecordWasOn(false, local_state));
 }
 
 // Where os_crypt keeps nothing secret, no key is made: the data stays plain.

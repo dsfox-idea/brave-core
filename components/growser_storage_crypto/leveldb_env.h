@@ -50,7 +50,8 @@ enum class LevelDBOpen {
 // its files, plaintext into encrypted or back, into a sibling directory, so a
 // crash at any point leaves the old database whole. Finishes or undoes a copy
 // a crash interrupted. Encrypted data that cannot be read waits for its key;
-// only `discard` (encryption turned off in a run that had no key) drops it.
+// only `discard` (the user agreed to drop it) drops it, and the database
+// starts afresh in the wanted form.
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)
 LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            const std::string& dir,

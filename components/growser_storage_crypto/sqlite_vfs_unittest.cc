@@ -516,7 +516,7 @@ TEST_F(GrowserSqliteVfsTest, RecoveryGoesThroughTheVfs) {
 TEST_F(GrowserSqliteVfsTest, WalIsRefused) {
   sqlite3* db = OpenRaw(path_, SqliteVfsName(), 4096);
   Seed(db);
-  Exec(db, "PRAGMA journal_mode=WAL");
+  EXPECT_NE(SQLITE_OK, Exec(db, "PRAGMA journal_mode=WAL"));
   EXPECT_NE("wal", Text(db, "PRAGMA journal_mode"));
   EXPECT_NE(std::string::npos, Contents(db).find(kSecret));
   sqlite3_close_v2(db);

@@ -126,12 +126,4 @@ TEST_F(GrowserStorageCryptoDatabasesTest, NetworkActionPredictor) {
   EXPECT_EQ(kOurMagic, Head(Path("Network Action Predictor")));
 }
 
-// The VFS has no WAL: a WAL switch is answered with a rollback journal, so
-// History keeps working, but with WAL's lighter syncing. When upstream turns
-// WAL on for History, this fails at the merge and the VFS needs a WAL.
-TEST(GrowserStorageCryptoWalTest, HistoryStaysOnARollbackJournal) {
-  EXPECT_EQ(base::FEATURE_DISABLED_BY_DEFAULT,
-            history::kHistoryDatabaseWriteAheadLogging.GetDefaultState());
-}
-
 }  // namespace growser_storage_crypto
