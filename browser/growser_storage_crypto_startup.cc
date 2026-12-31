@@ -74,8 +74,10 @@ StorageCrypto DecideStorageCrypto(
   if (!create && !base::PathExists(key_file)) {
     return StorageCrypto();
   }
-  return StorageCrypto(
+  StorageCrypto crypto(
       want, growser_storage_crypto::LoadKey(key_file, *encryptor, create));
+  crypto.was_on = true;
+  return crypto;
 }
 
 bool DecideDiscard(bool want, const PrefService& local_state) {

@@ -14,18 +14,21 @@
 #include "base/files/scoped_temp_dir.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/task/sequenced_task_runner.h"
+#include "base/test/scoped_feature_list.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "chrome/browser/predictors/predictor_database.h"
 #include "chrome/test/base/testing_profile.h"
 #include "components/favicon/core/favicon_database.h"
 #include "components/history/core/browser/features.h"
 #include "components/history/core/browser/top_sites_database.h"
+#include "components/history/core/browser/url_row.h"
 #include "components/history/core/test/test_history_database.h"
 #include "components/omnibox/browser/shortcuts_database.h"
 #include "content/public/test/browser_task_environment.h"
 #include "content/public/test/test_utils.h"
 #include "sql/init_status.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "url/gurl.h"
 
 namespace growser_storage_crypto {
 
@@ -67,6 +70,19 @@ TEST_F(GrowserStorageCryptoDatabasesTest, History) {
     ASSERT_EQ(sql::INIT_OK, db.Init(path));
   }
   EXPECT_EQ(kOurMagic, Head(path));
+}
+
+// A journal's keystream is used once: History commits through a TRUNCATE
+// journal, which starts afresh with a new nonce, even when its WAL
+// experiment is on. A refused WAL would leave SQLite's default journal, which
+// under exclusive locking keeps its bytes and rewrites the same offsets.
+TEST_F(GrowserStorageCryptoDatabasesTest, HistoryJournalStartsAfreshEachCommit) {
+  base::test::ScopedFeatureList wal(history::kHistoryDatabaseWriteAheadLogging);
+  history::TestHistoryDatabase db;
+  ASSERT_EQ(sql::INIT_OK, db.Init(Path("History")));
+  ASSERT_TRUE(db.AddURL(history::URLRow(GURL("https://a.test/"))));
+  // The nonce prefix at most: no page image is left behind.
+  EXPECT_LE(base::GetFileSize(Path("History-journal")).value_or(0), 32);
 }
 
 TEST_F(GrowserStorageCryptoDatabasesTest, Favicons) {

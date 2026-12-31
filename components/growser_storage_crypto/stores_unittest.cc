@@ -322,8 +322,9 @@ TEST_F(GrowserStoresTest, ADiscardedSetAsideBucketTakesItsBlobs) {
 
 #if BUILDFLAG(IS_WIN)
 // A discard that leaves data behind - here a file Windows will not delete
-// while it is open - keeps the key file, should it become readable.
-TEST_F(GrowserStoresTest, ADiscardThatLeavesDataKeepsTheKey) {
+// while it is open - still drops the unreadable key file, so turning the
+// setting on again makes a new key; the next discard takes the rest.
+TEST_F(GrowserStoresTest, ADiscardThatLeavesDataStillDropsTheKey) {
   ASSERT_FALSE(
       PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
   const base::FilePath key_file = user_data_.Append(kKeyFileName);
@@ -332,11 +333,11 @@ TEST_F(GrowserStoresTest, ADiscardThatLeavesDataKeepsTheKey) {
   ASSERT_TRUE(held.IsValid());
   EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
                             /*discard=*/true));
-  EXPECT_TRUE(base::PathExists(key_file));
+  EXPECT_FALSE(base::PathExists(key_file));
   held.Close();
   EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
                              /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(key_file));
+  EXPECT_FALSE(base::PathExists(covered_[9]));
 }
 #endif  // BUILDFLAG(IS_WIN)
 

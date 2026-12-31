@@ -32,6 +32,7 @@ TEST_F(GrowserStorageCryptoStartupTest, OffAndNeverOnMakesNoKey) {
       false, key_file_, os_crypt_async::GetTestEncryptorForTesting());
   EXPECT_FALSE(crypto.encrypt);
   EXPECT_FALSE(crypto.key);
+  EXPECT_FALSE(crypto.was_on);
   EXPECT_FALSE(base::PathExists(key_file_));
 }
 
@@ -39,12 +40,14 @@ TEST_F(GrowserStorageCryptoStartupTest, OnMakesTheKeyAndOffStillReadsIt) {
   const auto encryptor = os_crypt_async::GetTestEncryptorForTesting();
   const auto on = DecideStorageCrypto(true, key_file_, encryptor);
   EXPECT_TRUE(on.encrypt);
+  EXPECT_TRUE(on.was_on);
   ASSERT_TRUE(on.key);
   EXPECT_TRUE(base::PathExists(key_file_));
 
   // Off: the key is still read, so the data can be brought back to plaintext.
   const auto off = DecideStorageCrypto(false, key_file_, encryptor);
   EXPECT_FALSE(off.encrypt);
+  EXPECT_TRUE(off.was_on);
   EXPECT_EQ(on.key, off.key);
 }
 

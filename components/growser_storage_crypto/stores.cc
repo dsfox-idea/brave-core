@@ -308,10 +308,10 @@ bool PrepareStores(const base::FilePath& user_data_dir,
       waits = waits || WaitsForKey(profile, crypto);
     }
   }
-  if (discard && !crypto.key && !waits) {
-    // Its data is gone. A key file nobody can read would keep a new key from
-    // being made when the setting is turned on again. While some of the data
-    // is left, so is the key, should it become readable.
+  if (discard && !crypto.key) {
+    // The user dropped its data; what could not be deleted now goes on the
+    // next start. A key file nobody can read would keep a new key from being
+    // made when the setting is turned on again.
     base::DeleteFile(user_data_dir.Append(kKeyFileName));
   }
   return waits;

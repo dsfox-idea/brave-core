@@ -25,8 +25,12 @@ class GrowserSessionStageTest : public testing::Test {
   }
 };
 
-// Upstream's default stage writes a cleartext copy too.
+// Upstream's default stage writes a cleartext copy too. It stays until the
+// setting is known, and while the setting is off and never was on.
 TEST_F(GrowserSessionStageTest, UpstreamUntilTheSettingIsKnown) {
+  EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadOnlyClear,
+            GetEncryptSessionStorageStage());
+  SetStorageCrypto(StorageCrypto());
   EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadOnlyClear,
             GetEncryptSessionStorageStage());
 }
@@ -44,12 +48,14 @@ TEST_F(GrowserSessionStageTest, OnlyEncryptedWhileTheSettingIsOn) {
 // Turned off after it was on: the last session may exist only encrypted,
 // also when our key is gone - os_crypt, not our key, protects that copy.
 TEST_F(GrowserSessionStageTest, TurnedOffReadsTheEncryptedCopyFirst) {
-  SetStorageCrypto(StorageCrypto(/*encrypt=*/false, Key()));
-  EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadPreferEncrypted,
-            GetEncryptSessionStorageStage());
-  SetStorageCrypto(StorageCrypto(/*encrypt=*/false, std::nullopt));
-  EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadPreferEncrypted,
-            GetEncryptSessionStorageStage());
+  for (std::optional<DataKey> key : {std::optional<DataKey>(Key()),
+                                     std::optional<DataKey>()}) {
+    StorageCrypto was_on(/*encrypt=*/false, key);
+    was_on.was_on = true;
+    SetStorageCrypto(was_on);
+    EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadPreferEncrypted,
+              GetEncryptSessionStorageStage());
+  }
 }
 
 }  // namespace growser_storage_crypto

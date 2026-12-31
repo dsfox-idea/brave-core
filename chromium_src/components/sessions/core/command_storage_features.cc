@@ -33,8 +33,9 @@ SESSIONS_EXPORT EncryptSessionStorageStage GetEncryptSessionStorageStage() {
   // whether or not our key is readable now, since os_crypt protects that copy:
   // read it first, falling back to the cleartext one. Chromium's own next
   // stage; nothing is deleted in it.
-  if (upstream == EncryptSessionStorageStage::kClearOnly ||
-      upstream == EncryptSessionStorageStage::kWriteBothReadOnlyClear) {
+  if (crypto->was_on &&
+      (upstream == EncryptSessionStorageStage::kClearOnly ||
+       upstream == EncryptSessionStorageStage::kWriteBothReadOnlyClear)) {
     return EncryptSessionStorageStage::kWriteBothReadPreferEncrypted;
   }
   return upstream;
