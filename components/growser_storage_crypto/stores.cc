@@ -76,18 +76,32 @@ constexpr const char* kSqliteSiblings[] = {"-journal", "-wal", "-shm"};
 // sessions: where Chromium writes its encrypted copy of the open tabs.
 constexpr char kEncryptedSessions[] = "Sessions_Encrypted";
 
+// What a discard left of a database no one will reopen goes here: it was
+// encrypted under a key the user dropped.
+void DeleteDropped(const base::FilePath& dir) {
+  base::DeletePathRecursively(dir.AddExtensionASCII(kDroppedSuffix));
+}
+
+// The subdirectories of `dir`, less a move's unfinished copies and a
+// discard's leftovers, which are deleted.
 std::vector<base::FilePath> Subdirectories(const base::FilePath& dir) {
   std::vector<base::FilePath> dirs;
   base::FileEnumerator children(dir, /*recursive=*/false,
                                 base::FileEnumerator::DIRECTORIES);
   for (base::FilePath child = children.Next(); !child.empty();
        child = children.Next()) {
-    dirs.push_back(child);
+    const std::string name = child.BaseName().AsUTF8Unsafe();
+    if (base::EndsWith(name, kDroppedSuffix)) {
+      base::DeletePathRecursively(child);
+    } else if (!base::EndsWith(name, kNewCopySuffix)) {
+      dirs.push_back(child);
+    }
   }
   return dirs;
 }
 
 void AddLevelDB(const base::FilePath& dir, CoveredStores& stores) {
+  DeleteDropped(dir);
   if (base::DirectoryExists(dir)) {
     stores.leveldb.push_back(dir);
   }
@@ -126,6 +140,7 @@ void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   for (const base::FilePath& bucket :
        Subdirectories(root.AppendASCII(kWebStorage))) {
     const base::FilePath dir = bucket.AppendASCII(kIndexedDB);
+    DeleteDropped(dir.AppendASCII(kBucketLevelDB));
     if (LevelDBExists(dir.AppendASCII(kBucketLevelDB))) {
       stores.indexed_db.emplace_back(dir.AppendASCII(kBucketLevelDB),
                                      dir.AppendASCII(kBucketBlob));
@@ -249,7 +264,15 @@ CoveredStores FindCoveredStores(const base::FilePath& profile_dir) {
   for (const char* name : kValueStoreDirs) {
     for (const base::FilePath& dir :
          Subdirectories(profile_dir.AppendASCII(name))) {
-      stores.leveldb.push_back(dir);
+      // A store a crash set aside is listed under its own name, once.
+      std::string base_name = dir.BaseName().AsUTF8Unsafe();
+      if (base::EndsWith(base_name, kMovedAsideSuffix)) {
+        base_name.resize(base_name.size() - kMovedAsideSuffix.size());
+        if (base::DirectoryExists(dir.DirName().AppendASCII(base_name))) {
+          continue;
+        }
+      }
+      stores.leveldb.push_back(dir.DirName().AppendASCII(base_name));
     }
   }
   for (const char* name : kSqlite) {

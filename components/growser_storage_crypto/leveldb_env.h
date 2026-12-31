@@ -37,6 +37,10 @@ LevelDBState GetLevelDBState(leveldb::Env* base,
 // While PrepareLevelDB() moves a database, the old copy is set aside under
 // its name plus this suffix.
 inline constexpr std::string_view kMovedAsideSuffix = ".growser-old";
+// Its unfinished new copy.
+inline constexpr std::string_view kNewCopySuffix = ".growser-new";
+// A discarded database leaves its place under this suffix, to be deleted.
+inline constexpr std::string_view kDroppedSuffix = ".growser-drop";
 
 // How to open a database once PrepareLevelDB() is done with it.
 enum class LevelDBOpen {

@@ -374,8 +374,8 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            bool want_encrypted,
                            bool discard) {
   const std::string old_dir = base::StrCat({dir, kMovedAsideSuffix});
-  const std::string new_dir = dir + ".growser-new";
-  const std::string drop_dir = dir + ".growser-drop";
+  const std::string new_dir = base::StrCat({dir, kNewCopySuffix});
+  const std::string drop_dir = base::StrCat({dir, kDroppedSuffix});
   RemoveTree(base, drop_dir);  // What a discard could not delete at once.
 
   // A crash between the two renames below: the copy in `new_dir` is complete.

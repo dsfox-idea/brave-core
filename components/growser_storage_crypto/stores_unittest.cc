@@ -222,18 +222,50 @@ TEST_F(GrowserStoresTest, ABucketSetAsideByACrashIsFound) {
   const base::FilePath legacy = covered_[2];
   const base::FilePath legacy_aside =
       legacy.AddExtensionASCII(kMovedAsideSuffix);
+  const base::FilePath value_store = covered_[7];
+  const base::FilePath value_store_aside =
+      value_store.AddExtensionASCII(kMovedAsideSuffix);
   ASSERT_TRUE(base::Move(bucket, aside));
   ASSERT_TRUE(base::Move(legacy, legacy_aside));
+  ASSERT_TRUE(base::Move(value_store, value_store_aside));
 
   const CoveredStores found = FindCoveredStores(profile_);
   EXPECT_EQ(2u, found.indexed_db.size());
+  EXPECT_EQ(1, std::ranges::count(found.leveldb, value_store));
+  EXPECT_FALSE(std::ranges::contains(found.leveldb, value_store_aside));
 
   PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
   EXPECT_FALSE(base::PathExists(aside));
   EXPECT_FALSE(base::PathExists(legacy_aside));
+  EXPECT_FALSE(base::PathExists(value_store_aside));
+  EXPECT_TRUE(base::PathExists(value_store.AppendASCII("CURRENT")));
+  EXPECT_FALSE(Readable(value_store));
   EXPECT_TRUE(base::PathExists(bucket.AppendASCII("CURRENT")));
   EXPECT_FALSE(Readable(bucket));
   EXPECT_FALSE(Readable(legacy));
+}
+
+// What a discard left beside a database no one reopens - and a move's
+// unfinished copy - is never taken for a store; the leftovers go.
+TEST_F(GrowserStoresTest, LeftoversOfADiscardAreDeletedNotListed) {
+  std::vector<base::FilePath> dropped;
+  for (size_t i : {0u, 1u, 2u, 4u, 7u, 8u}) {
+    const base::FilePath drop = covered_[i].AddExtensionASCII(kDroppedSuffix);
+    WriteLevelDB(drop);
+    dropped.push_back(drop);
+  }
+  const base::FilePath unfinished =
+      covered_[7].AddExtensionASCII(kNewCopySuffix);
+  WriteLevelDB(unfinished);
+
+  const CoveredStores found = FindCoveredStores(profile_);
+  for (const base::FilePath& drop : dropped) {
+    SCOPED_TRACE(drop.AsUTF8Unsafe());
+    EXPECT_FALSE(base::PathExists(drop));
+    EXPECT_FALSE(std::ranges::contains(found.leveldb, drop));
+  }
+  EXPECT_FALSE(std::ranges::contains(found.leveldb, unfinished));
+  EXPECT_EQ(2u, found.indexed_db.size());
 }
 
 // The copies Chromium keeps for a downgrade: the plaintext ones go while the
