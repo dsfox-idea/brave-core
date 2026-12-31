@@ -167,12 +167,13 @@ bool PrepareIndexedDBBucket(leveldb::Env* base,
                             bool discard) {
   const DataKey* key = crypto.key ? &*crypto.key : nullptr;
   const std::string dir = leveldb_dir.AsUTF8Unsafe();
-  const LevelDBState before = GetLevelDBState(base, dir, key);
   if (PrepareLevelDB(base, dir, key, crypto.encrypt, discard) ==
       LevelDBOpen::kInMemory) {
     return false;
   }
-  if (before == LevelDBState::kOtherKey) {
+  // Read after PrepareLevelDB(), which first puts back a database a crash set
+  // aside.
+  if (discard && GetLevelDBState(base, dir, key) == LevelDBState::kAbsent) {
     // The database was discarded; its blobs go with it.
     return base::DeletePathRecursively(blob_dir);
   }

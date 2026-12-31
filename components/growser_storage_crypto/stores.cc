@@ -185,10 +185,24 @@ bool IsPlainSqlite(const base::FilePath& path) {
          base::as_string_view(head) == kPlainSqlite;
 }
 
+// The time of the newest file in `dir`; null when it has none.
+base::Time Newest(const base::FilePath& dir) {
+  base::Time newest;
+  base::FileEnumerator files(dir, /*recursive=*/false,
+                             base::FileEnumerator::FILES);
+  for (base::FilePath file = files.Next(); !file.empty(); file = files.Next()) {
+    newest = std::max(newest, files.GetInfo().GetLastModifiedTime());
+  }
+  return newest;
+}
+
 // Chromium deletes the cleartext copy of the open tabs once it has read the
-// encrypted one back, which for a profile not opened again is never.
+// encrypted one back, which for a profile not opened again is never. Only a
+// copy the encrypted one is as new as goes: the other may be all there is.
 void DeleteCleartextSessions(const base::FilePath& profile) {
-  if (!base::IsDirectoryEmpty(profile.AppendASCII(kEncryptedSessions))) {
+  const base::Time encrypted = Newest(profile.AppendASCII(kEncryptedSessions));
+  if (!encrypted.is_null() &&
+      encrypted >= Newest(profile.AppendASCII(kSessions))) {
     base::DeletePathRecursively(profile.AppendASCII(kSessions));
   }
 }
@@ -272,6 +286,9 @@ bool PrepareStores(const base::FilePath& user_data_dir,
       continue;
     }
     if (!can_move) {
+      // Nothing moves, but a store a crash set aside is put back before its
+      // owner, which deletes what lies beside it, opens.
+      PrepareProfile(profile, crypto, /*discard=*/false);
       waits = waits || WaitsForKey(profile, crypto);
       continue;
     }
@@ -291,9 +308,10 @@ bool PrepareStores(const base::FilePath& user_data_dir,
       waits = waits || WaitsForKey(profile, crypto);
     }
   }
-  if (discard && !crypto.key) {
+  if (discard && !crypto.key && !waits) {
     // Its data is gone. A key file nobody can read would keep a new key from
-    // being made when the setting is turned on again.
+    // being made when the setting is turned on again. While some of the data
+    // is left, so is the key, should it become readable.
     base::DeleteFile(user_data_dir.Append(kKeyFileName));
   }
   return waits;

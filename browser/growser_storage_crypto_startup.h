@@ -32,8 +32,7 @@ bool EncryptStorageAtStartup();
 // The setting is on, but this run has no key: encrypted stores are in memory.
 bool StorageKeyMissing();
 
-// The setting is off, but encrypted data left from when it was on waits for
-// a key this run does not have.
+// Encrypted data waits for a key this run does not have.
 bool StorageDataWaitsForKey();
 
 // The decision itself, on a blocking sequence. With encryption wanted, a new
@@ -45,16 +44,16 @@ growser_storage_crypto::StorageCrypto DecideStorageCrypto(
     scoped_refptr<os_crypt_async::Encryptor> encryptor);
 
 // Whether this start deletes encrypted data no key here can read: only once
-// the setting is off and the last start with it on left such data waiting,
-// so the row had said what turning it off costs. Data whose key is merely
-// late, with the setting off all along, keeps waiting.
-bool DecideDiscard(const growser_storage_crypto::StorageCrypto& crypto,
-                   const PrefService& local_state);
+// the setting (`want`) is off and the last start with it on left such data
+// waiting, so the row had said what turning it off costs. Data whose key is
+// merely late, with the setting off all along, keeps waiting.
+bool DecideDiscard(bool want, const PrefService& local_state);
 
-// After the stores moved (`waits`: what PrepareStores() returned):
-// records for the next start whether this one, with the setting on, left
-// data waiting, and for the settings row whether data waits now.
-void RecordStores(const growser_storage_crypto::StorageCrypto& crypto,
+// After the stores moved (`waits`: what PrepareStores() returned): records
+// for the next start whether this one, with the setting on, left data
+// waiting - a discard that left some keeps it armed - and for the settings
+// row whether data waits now.
+void RecordStores(bool want,
                   bool discard,
                   bool waits,
                   PrefService& local_state);

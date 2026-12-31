@@ -29,9 +29,6 @@ class GrowserSessionStageTest : public testing::Test {
 TEST_F(GrowserSessionStageTest, UpstreamUntilTheSettingIsKnown) {
   EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadOnlyClear,
             GetEncryptSessionStorageStage());
-  SetStorageCrypto(StorageCrypto(/*encrypt=*/false, std::nullopt));
-  EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadOnlyClear,
-            GetEncryptSessionStorageStage());
 }
 
 TEST_F(GrowserSessionStageTest, OnlyEncryptedWhileTheSettingIsOn) {
@@ -44,9 +41,13 @@ TEST_F(GrowserSessionStageTest, OnlyEncryptedWhileTheSettingIsOn) {
             GetEncryptSessionStorageStage());
 }
 
-// Turned off after it was on: the last session may exist only encrypted.
+// Turned off after it was on: the last session may exist only encrypted,
+// also when our key is gone - os_crypt, not our key, protects that copy.
 TEST_F(GrowserSessionStageTest, TurnedOffReadsTheEncryptedCopyFirst) {
   SetStorageCrypto(StorageCrypto(/*encrypt=*/false, Key()));
+  EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadPreferEncrypted,
+            GetEncryptSessionStorageStage());
+  SetStorageCrypto(StorageCrypto(/*encrypt=*/false, std::nullopt));
   EXPECT_EQ(EncryptSessionStorageStage::kWriteBothReadPreferEncrypted,
             GetEncryptSessionStorageStage());
 }

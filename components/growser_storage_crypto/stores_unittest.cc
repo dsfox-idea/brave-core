@@ -10,10 +10,13 @@
 #include <string_view>
 #include <vector>
 
+#include "base/files/file.h"
 #include "base/files/file_enumerator.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
 #include "base/strings/strcat.h"
+#include "base/time/time.h"
+#include "build/build_config.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "brave/components/growser_storage_crypto/leveldb_env.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
@@ -277,12 +280,65 @@ TEST_F(GrowserStoresTest, CleartextSessionsGoWhereTheEncryptedCopyIs) {
   const base::FilePath encrypted = P("Sessions_Encrypted/Session_1");
   ASSERT_TRUE(base::CreateDirectory(encrypted.DirName()));
   ASSERT_TRUE(base::WriteFile(encrypted, "sealed"));
+  const base::Time now = base::Time::Now();
+  ASSERT_TRUE(base::TouchFile(clear, now, now));
+  ASSERT_TRUE(base::TouchFile(encrypted, now, now - base::Hours(1)));
+  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_TRUE(base::PathExists(clear)) << "newer than the encrypted copy";
+
+  ASSERT_TRUE(base::TouchFile(encrypted, now, now));
   PrepareStores(user_data_, StorageCrypto(false, key_), /*discard=*/false);
   EXPECT_TRUE(base::PathExists(clear)) << "the setting is off";
   PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
   EXPECT_FALSE(base::PathExists(clear));
   EXPECT_TRUE(base::PathExists(encrypted));
 }
+
+// Without the key nothing moves, but a bucket a crash set aside is still put
+// back, before IndexedDB deletes whatever lies beside its database.
+TEST_F(GrowserStoresTest, ASetAsideBucketComesBackWithoutTheKey) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  const base::FilePath bucket = covered_[4];
+  const base::FilePath aside = bucket.AddExtensionASCII(kMovedAsideSuffix);
+  ASSERT_TRUE(base::Move(bucket, aside));
+  EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(true, std::nullopt),
+                            /*discard=*/false));
+  EXPECT_FALSE(base::PathExists(aside));
+  EXPECT_TRUE(base::PathExists(bucket.AppendASCII("CURRENT")));
+}
+
+// A discard drops the blobs of a bucket a crash set aside, with its database.
+TEST_F(GrowserStoresTest, ADiscardedSetAsideBucketTakesItsBlobs) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  const base::FilePath bucket = covered_[4];
+  ASSERT_TRUE(base::Move(bucket, bucket.AddExtensionASCII(kMovedAsideSuffix)));
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                             /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(bucket.AppendASCII("CURRENT")));
+  EXPECT_FALSE(base::PathExists(covered_[5]));
+}
+
+#if BUILDFLAG(IS_WIN)
+// A discard that leaves data behind - here a file Windows will not delete
+// while it is open - keeps the key file, should it become readable.
+TEST_F(GrowserStoresTest, ADiscardThatLeavesDataKeepsTheKey) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  const base::FilePath key_file = user_data_.Append(kKeyFileName);
+  ASSERT_TRUE(base::WriteFile(key_file, "a key this run cannot read"));
+  base::File held(covered_[9], base::File::FLAG_OPEN | base::File::FLAG_READ);
+  ASSERT_TRUE(held.IsValid());
+  EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                            /*discard=*/true));
+  EXPECT_TRUE(base::PathExists(key_file));
+  held.Close();
+  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                             /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(key_file));
+}
+#endif  // BUILDFLAG(IS_WIN)
 
 // Data under a key that is gone with its file, after a new key was made:
 // turning the setting off drops it, and the new key stays.

@@ -50,41 +50,39 @@ TEST_F(GrowserStorageCryptoStartupTest, OnMakesTheKeyAndOffStillReadsIt) {
 
 // Encrypted data is deleted only by a start with the setting off that
 // follows a start with it on which left data waiting - never because a key
-// is late while the setting was off all along.
+// is late while the setting was off all along. `want` is the setting: where
+// os_crypt protects nothing it is on while nothing is encrypted.
 TEST(GrowserStorageCryptoDiscardTest, OnlyAfterARunThatLeftDataWaiting) {
-  using growser_storage_crypto::DataKey;
-  using growser_storage_crypto::StorageCrypto;
   TestingPrefServiceSimple local_state;
   local_state.registry()->RegisterBooleanPref(kGrowserEncryptStorageLeftWaiting,
                                               false);
-  DataKey key;
-  key.fill(1);
-  const StorageCrypto off_no_key(false, std::nullopt);
-  const StorageCrypto on_no_key(true, std::nullopt);
-  const StorageCrypto on(true, key);
-  const StorageCrypto off(false, key);
+  const bool on = true;
+  const bool off = false;
 
   // Off, and the key is late: the data waits, and the row says so.
-  EXPECT_FALSE(DecideDiscard(off_no_key, local_state));
-  RecordStores(off_no_key, false, /*waits=*/true, local_state);
+  EXPECT_FALSE(DecideDiscard(off, local_state));
+  RecordStores(off, false, /*waits=*/true, local_state);
   EXPECT_TRUE(StorageDataWaitsForKey());
-  EXPECT_FALSE(DecideDiscard(off_no_key, local_state));
+  EXPECT_FALSE(DecideDiscard(off, local_state));
 
-  // On without the key: nothing moves, and the run is remembered.
-  EXPECT_FALSE(DecideDiscard(on_no_key, local_state));
-  RecordStores(on_no_key, false, /*waits=*/true, local_state);
-  EXPECT_FALSE(StorageDataWaitsForKey());
-  // Turned off from there: dropped, once.
-  EXPECT_TRUE(DecideDiscard(off_no_key, local_state));
-  RecordStores(off_no_key, true, /*waits=*/false, local_state);
-  EXPECT_FALSE(DecideDiscard(off_no_key, local_state));
-
-  // A key file gone with the data under it: turning the setting on makes a
-  // new key, which leaves the old data waiting - and turning it off drops it.
+  // On, and data still waits - for a late key, under a lost one beside a new
+  // key, or where nothing can be encrypted: the row says so, and the run is
+  // remembered.
+  EXPECT_FALSE(DecideDiscard(on, local_state));
   RecordStores(on, false, /*waits=*/true, local_state);
+  EXPECT_TRUE(StorageDataWaitsForKey());
+  EXPECT_FALSE(DecideDiscard(on, local_state)) << "never while on";
+  // Turned off from there: dropped.
   EXPECT_TRUE(DecideDiscard(off, local_state));
+  // A discard that could not drop everything stays armed.
+  RecordStores(off, true, /*waits=*/true, local_state);
+  EXPECT_TRUE(DecideDiscard(off, local_state));
+  RecordStores(off, true, /*waits=*/false, local_state);
+  EXPECT_FALSE(StorageDataWaitsForKey());
+  EXPECT_FALSE(DecideDiscard(off, local_state));
 
-  // A run with the key that moved everything clears the memory.
+  // A run with the setting on that left nothing waiting clears the memory.
+  RecordStores(on, false, /*waits=*/true, local_state);
   RecordStores(on, false, /*waits=*/false, local_state);
   EXPECT_FALSE(DecideDiscard(off, local_state));
 }
