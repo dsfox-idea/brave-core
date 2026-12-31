@@ -296,20 +296,29 @@ namespace {
 // files it gave up on there.
 constexpr char kLostDir[] = "lost";
 
-// leveldb directories are flat, but for kLostDir.
-void RemoveTree(leveldb::Env* env, const std::string& dir) {
+// leveldb directories are flat, but for kLostDir. CURRENT goes last, and only
+// once everything else has: a tree that could not be removed whole still
+// reads as the database it was. False if it could not.
+bool RemoveTree(leveldb::Env* env, const std::string& dir) {
   std::vector<std::string> children;
   if (!env->GetChildren(dir, &children).ok()) {
-    return;
+    return !env->FileExists(dir);
   }
+  bool removed = true;
   for (const std::string& child : children) {
     if (child == kLostDir) {
-      RemoveTree(env, dir + "/" + child);
-    } else if (child != "." && child != "..") {
-      env->RemoveFile(dir + "/" + child);
+      removed &= RemoveTree(env, dir + "/" + child);
+    } else if (child != "." && child != ".." && child != "CURRENT") {
+      removed &= env->RemoveFile(dir + "/" + child).ok();
     }
   }
+  const std::string current = dir + "/CURRENT";
+  if (!removed ||
+      (env->FileExists(current) && !env->RemoveFile(current).ok())) {
+    return false;
+  }
   env->RemoveDir(dir);
+  return true;
 }
 
 // Not part of the database: the lock, the info log our Env does not write,
@@ -398,10 +407,9 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
       }
       return key ? LevelDBOpen::kEncrypted : LevelDBOpen::kInMemory;
     case LevelDBState::kOtherKey:
-      if (!discard) {
+      if (!discard || !RemoveTree(base, dir)) {
         return LevelDBOpen::kInMemory;
       }
-      RemoveTree(base, dir);
       if (!want_encrypted) {
         return LevelDBOpen::kPlain;
       }

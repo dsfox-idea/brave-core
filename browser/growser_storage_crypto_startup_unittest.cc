@@ -46,6 +46,13 @@ TEST_F(GrowserStorageCryptoStartupTest, OnMakesTheKeyAndOffStillReadsIt) {
   const auto off = DecideStorageCrypto(false, key_file_, encryptor);
   EXPECT_FALSE(off.encrypt);
   EXPECT_EQ(on.key, off.key);
+  EXPECT_FALSE(off.key_unreadable);
+
+  // A key file this run cannot read is told apart from no key file.
+  ASSERT_TRUE(base::WriteFile(key_file_, "a key this run cannot read"));
+  EXPECT_TRUE(DecideStorageCrypto(false, key_file_, encryptor).key_unreadable);
+  ASSERT_TRUE(base::DeleteFile(key_file_));
+  EXPECT_FALSE(DecideStorageCrypto(false, key_file_, encryptor).key_unreadable);
 }
 
 // Encrypted data is deleted only by a start with the setting off that
@@ -62,37 +69,40 @@ TEST(GrowserStorageCryptoDiscardTest, OnlyAfterARunThatLeftDataWaiting) {
   const bool off = false;
 
   // Off, and the key is late: the data waits, and the row says so.
-  EXPECT_FALSE(DecideDiscard(off, local_state));
+  EXPECT_FALSE(DecideDiscard(off, false, local_state));
   RecordStores(off, false, /*waits=*/true, local_state);
   EXPECT_TRUE(StorageDataWaitsForKey());
-  EXPECT_FALSE(DecideDiscard(off, local_state));
+  EXPECT_FALSE(DecideDiscard(off, false, local_state));
 
   // On, and data still waits - for a late key, under a lost one beside a new
   // key, or where nothing can be encrypted: the row says so, and the run is
   // remembered.
-  EXPECT_FALSE(DecideDiscard(on, local_state));
+  EXPECT_FALSE(DecideDiscard(on, false, local_state));
   RecordStores(on, false, /*waits=*/true, local_state);
   EXPECT_TRUE(StorageDataWaitsForKey());
-  EXPECT_FALSE(DecideDiscard(on, local_state)) << "never while on";
+  EXPECT_FALSE(DecideDiscard(on, false, local_state)) << "never while on";
   // Turned off from there: dropped.
-  EXPECT_TRUE(DecideDiscard(off, local_state));
+  EXPECT_TRUE(DecideDiscard(off, false, local_state));
   // A discard that could not drop everything goes on, also once the setting
   // is back on, until it has.
   RecordStores(off, true, /*waits=*/true, local_state);
-  EXPECT_TRUE(DecideDiscard(off, local_state));
-  EXPECT_TRUE(DecideDiscard(on, local_state));
+  EXPECT_TRUE(DecideDiscard(off, false, local_state));
+  EXPECT_TRUE(DecideDiscard(on, false, local_state));
+  // But not while a key made since cannot be read: its data would look like
+  // the data the user dropped.
+  EXPECT_FALSE(DecideDiscard(on, /*key_unreadable=*/true, local_state));
   RecordStores(on, true, /*waits=*/false, local_state);
-  EXPECT_FALSE(DecideDiscard(on, local_state));
-  EXPECT_FALSE(DecideDiscard(off, local_state));
+  EXPECT_FALSE(DecideDiscard(on, false, local_state));
+  EXPECT_FALSE(DecideDiscard(off, false, local_state));
   RecordStores(on, false, /*waits=*/true, local_state);
   RecordStores(off, true, /*waits=*/false, local_state);
   EXPECT_FALSE(StorageDataWaitsForKey());
-  EXPECT_FALSE(DecideDiscard(off, local_state));
+  EXPECT_FALSE(DecideDiscard(off, false, local_state));
 
   // A run with the setting on that left nothing waiting clears the memory.
   RecordStores(on, false, /*waits=*/true, local_state);
   RecordStores(on, false, /*waits=*/false, local_state);
-  EXPECT_FALSE(DecideDiscard(off, local_state));
+  EXPECT_FALSE(DecideDiscard(off, false, local_state));
 }
 
 // "Was on" outlives the key file, which a discard deletes: a session written

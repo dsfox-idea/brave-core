@@ -36,8 +36,10 @@ struct COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO) StorageCrypto {
   // Absent when encryption is off and was never on, or when the key cannot
   // be had now.
   std::optional<DataKey> key;
-  // The setting is or was on: its key file exists, readable or not.
+  // The setting is or was on at some start.
   bool was_on = false;
+  // A key file exists, but this run could not read it.
+  bool key_unreadable = false;
 };
 
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)

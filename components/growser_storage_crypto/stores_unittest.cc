@@ -378,6 +378,32 @@ TEST_F(GrowserStoresTest, AnUnfinishedDiscardGoesOnWithTheSettingOn) {
   EXPECT_NE("plain", Marker());
 }
 
+#if BUILDFLAG(IS_WIN)
+// A leveldb file Windows will not delete while it is open: the store keeps
+// its CURRENT, so it still waits, and the next discard takes it.
+TEST_F(GrowserStoresTest, AStoreThatCannotBeDeletedWaitsForTheNextDiscard) {
+  ASSERT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  base::FileEnumerator files(covered_[0], /*recursive=*/false,
+                             base::FileEnumerator::FILES,
+                             FILE_PATH_LITERAL("MANIFEST-*"));
+  const base::FilePath manifest = files.Next();
+  ASSERT_FALSE(manifest.empty());
+  base::File held(manifest, base::File::FLAG_OPEN | base::File::FLAG_READ);
+  ASSERT_TRUE(held.IsValid());
+  DataKey other;
+  other.fill(9);
+  EXPECT_TRUE(
+      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/true));
+  EXPECT_TRUE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
+  EXPECT_EQ("", Marker());
+  held.Close();
+  EXPECT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, other), /*discard=*/true));
+  EXPECT_FALSE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
+}
+#endif  // BUILDFLAG(IS_WIN)
+
 // A store no key would help - its CURRENT cannot be read - is not data
 // waiting for a key, whatever the setting.
 TEST_F(GrowserStoresTest, AnUnreadableStoreDoesNotWaitForAKey) {
