@@ -340,23 +340,36 @@ TEST_F(GrowserStoresTest, ADiscardThatLeavesDataStillDropsTheKey) {
   EXPECT_FALSE(base::PathExists(covered_[9]));
 }
 
-// A leveldb store whose CURRENT will not go is not counted as gone: it still
-// waits, and the next discard takes it.
-TEST_F(GrowserStoresTest, AStoreWhoseCurrentStaysStillWaits) {
-  ASSERT_FALSE(
-      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
-  const base::FilePath current = covered_[0].AppendASCII("CURRENT");
-  base::File held(current, base::File::FLAG_OPEN | base::File::FLAG_READ);
-  ASSERT_TRUE(held.IsValid());
-  EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
-                            /*discard=*/true));
-  EXPECT_TRUE(base::PathExists(current));
-  EXPECT_EQ("", Marker());
-  held.Close();
-  EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
-                             /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(current));
-  EXPECT_EQ("plain", Marker());
+// A leveldb store with a file something holds open is not dropped by half:
+// it waits whole, and the next discard takes it.
+TEST_F(GrowserStoresTest, AStoreWithAHeldFileStillWaits) {
+  for (const base::FilePath::CharType* pattern :
+       {FILE_PATH_LITERAL("CURRENT"), FILE_PATH_LITERAL("MANIFEST-*"),
+        FILE_PATH_LITERAL("*.log")}) {
+    SCOPED_TRACE(base::FilePath(pattern).AsUTF8Unsafe());
+    if (!base::PathExists(covered_[0])) {
+      WriteLevelDB(covered_[0]);
+    }
+    ASSERT_FALSE(PrepareStores(user_data_, StorageCrypto(true, key_),
+                               /*discard=*/false));
+    base::FileEnumerator files(covered_[0], /*recursive=*/false,
+                               base::FileEnumerator::FILES, pattern);
+    const base::FilePath path = files.Next();
+    ASSERT_FALSE(path.empty());
+    base::File held(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
+    ASSERT_TRUE(held.IsValid());
+    EXPECT_TRUE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                              /*discard=*/true));
+    EXPECT_TRUE(base::PathExists(covered_[0].AppendASCII("CURRENT")));
+    EXPECT_EQ("", Marker());
+    held.Close();
+    EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                               /*discard=*/true));
+    EXPECT_FALSE(base::PathExists(covered_[0]));
+    EXPECT_FALSE(
+        base::PathExists(covered_[0].AddExtensionASCII("growser-drop")));
+    EXPECT_EQ("plain", Marker());
+  }
 }
 #endif  // BUILDFLAG(IS_WIN)
 

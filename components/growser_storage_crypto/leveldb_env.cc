@@ -375,6 +375,8 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
                            bool discard) {
   const std::string old_dir = base::StrCat({dir, kMovedAsideSuffix});
   const std::string new_dir = dir + ".growser-new";
+  const std::string drop_dir = dir + ".growser-drop";
+  RemoveTree(base, drop_dir);  // What a discard could not delete at once.
 
   // A crash between the two renames below: the copy in `new_dir` is complete.
   // If this rename fails too, both stay for the next try.
@@ -401,11 +403,13 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
       if (want_encrypted || !discard) {
         return LevelDBOpen::kInMemory;
       }
-      RemoveTree(base, dir);
-      // A CURRENT that would not go keeps the store as it was: still waiting.
-      return GetLevelDBState(base, dir, key) == LevelDBState::kAbsent
-                 ? LevelDBOpen::kPlain
-                 : LevelDBOpen::kInMemory;
+      // Out of the way in one step: a file something holds open cannot leave
+      // half a database here. If the rename fails, the store waits as it was.
+      if (!base->RenameFile(dir, drop_dir).ok()) {
+        return LevelDBOpen::kInMemory;
+      }
+      RemoveTree(base, drop_dir);
+      return LevelDBOpen::kPlain;
     case LevelDBState::kEncrypted:
     case LevelDBState::kPlain:
       break;
