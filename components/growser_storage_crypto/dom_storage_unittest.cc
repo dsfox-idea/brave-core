@@ -9,6 +9,7 @@
 #include "base/files/file_enumerator.h"
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"
+#include "base/strings/string_view_util.h"
 #include "base/test/task_environment.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "components/services/storage/dom_storage/dom_storage_database.h"
