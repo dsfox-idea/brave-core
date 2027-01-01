@@ -409,7 +409,9 @@ LevelDBOpen PrepareLevelDB(leveldb::Env* base,
         return LevelDBOpen::kInMemory;
       }
       RemoveTree(base, drop_dir);
-      return LevelDBOpen::kPlain;
+      // A leftover keeps the profile unsettled, so the next walk deletes it.
+      return base->FileExists(drop_dir) ? LevelDBOpen::kInMemory
+                                        : LevelDBOpen::kPlain;
     case LevelDBState::kEncrypted:
     case LevelDBState::kPlain:
       break;
