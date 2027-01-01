@@ -228,13 +228,27 @@ TEST_F(GrowserStoresTest, ABucketSetAsideByACrashIsFound) {
   ASSERT_TRUE(base::Move(bucket, aside));
   ASSERT_TRUE(base::Move(legacy, legacy_aside));
   ASSERT_TRUE(base::Move(value_store, value_store_aside));
+  // Stores at a fixed path: a list of their own, and one at the top.
+  for (size_t i : {1u, 8u}) {
+    ASSERT_TRUE(base::Move(covered_[i],
+                           covered_[i].AddExtensionASCII(kMovedAsideSuffix)));
+  }
 
   const CoveredStores found = FindCoveredStores(profile_);
   EXPECT_EQ(2u, found.indexed_db.size());
   EXPECT_EQ(1, std::ranges::count(found.leveldb, value_store));
   EXPECT_FALSE(std::ranges::contains(found.leveldb, value_store_aside));
+  EXPECT_TRUE(std::ranges::contains(found.leveldb, covered_[1]));
+  EXPECT_TRUE(std::ranges::contains(found.leveldb, covered_[8]));
 
-  PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false);
+  EXPECT_FALSE(
+      PrepareStores(user_data_, StorageCrypto(true, key_), /*discard=*/false));
+  EXPECT_NE("", Marker()) << "settled once everything is back";
+  for (size_t i : {1u, 8u}) {
+    EXPECT_FALSE(
+        base::PathExists(covered_[i].AddExtensionASCII(kMovedAsideSuffix)));
+    EXPECT_FALSE(Readable(covered_[i]));
+  }
   EXPECT_FALSE(base::PathExists(aside));
   EXPECT_FALSE(base::PathExists(legacy_aside));
   EXPECT_FALSE(base::PathExists(value_store_aside));
@@ -269,6 +283,24 @@ TEST_F(GrowserStoresTest, LeftoversOfADiscardAreDeletedNotListed) {
   ASSERT_TRUE(base::DeletePathRecursively(unfinished));
   EXPECT_FALSE(FindCoveredStores(profile_).leftovers);
   EXPECT_EQ(2u, found.indexed_db.size());
+}
+
+// A move's new copy whose store went - its owner deleted it - with no old
+// copy to go with, is deleted; with the old copy, it is what a crash left.
+TEST_F(GrowserStoresTest, ANewCopyWithoutItsStoreGoes) {
+  for (size_t i : {7u, 8u}) {
+    const base::FilePath copy = covered_[i].AddExtensionASCII(kNewCopySuffix);
+    WriteLevelDB(copy);
+    ASSERT_TRUE(base::DeletePathRecursively(covered_[i]));
+    EXPECT_FALSE(FindCoveredStores(profile_).leftovers);
+    EXPECT_FALSE(base::PathExists(copy));
+  }
+  const base::FilePath copy = covered_[0].AddExtensionASCII(kNewCopySuffix);
+  WriteLevelDB(copy);
+  ASSERT_TRUE(base::Move(covered_[0],
+                         covered_[0].AddExtensionASCII(kMovedAsideSuffix)));
+  EXPECT_TRUE(FindCoveredStores(profile_).leftovers);
+  EXPECT_TRUE(base::PathExists(copy));
 }
 
 // The copies Chromium keeps for a downgrade: the plaintext ones go while the

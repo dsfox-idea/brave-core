@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <array>
+#include <iterator>
 #include <string>
 #include <string_view>
 
@@ -76,20 +77,29 @@ constexpr const char* kSqliteSiblings[] = {"-journal", "-wal", "-shm"};
 // sessions: where Chromium writes its encrypted copy of the open tabs.
 constexpr char kEncryptedSessions[] = "Sessions_Encrypted";
 
-// Beside the store at `dir`: deletes what a discard left of it - encrypted
-// under a key the user dropped, and no one may reopen the store to take it -
-// and notes any copy of it still there.
-void SeeLeftovers(const base::FilePath& dir, CoveredStores& stores) {
-  const base::FilePath dropped = dir.AddExtensionASCII(kDroppedSuffix);
-  base::DeletePathRecursively(dropped);
-  stores.leftovers |=
-      base::PathExists(dropped) ||
-      base::PathExists(dir.AddExtensionASCII(kMovedAsideSuffix)) ||
-      base::PathExists(dir.AddExtensionASCII(kNewCopySuffix));
+bool IsCopy(const std::string& name) {
+  return base::EndsWith(name, kDroppedSuffix) ||
+         base::EndsWith(name, kMovedAsideSuffix) ||
+         base::EndsWith(name, kNewCopySuffix);
 }
 
-// The subdirectories of `dir`, less a move's unfinished copies and a
-// discard's leftovers, which are deleted; any of them there is noted.
+// A copy a move or a discard left beside a store. What a discard left is
+// deleted: encrypted under a key the user dropped, and no one may reopen the
+// store to take it. So is a move's new copy with neither the store nor its
+// old copy left to go with. What is still there is noted.
+void SeeCopy(const base::FilePath& copy, CoveredStores& stores) {
+  const std::string name = copy.BaseName().AsUTF8Unsafe();
+  const base::FilePath store = copy.RemoveFinalExtension();
+  if (base::EndsWith(name, kDroppedSuffix) ||
+      (base::EndsWith(name, kNewCopySuffix) && !base::PathExists(store) &&
+       !base::PathExists(store.AddExtensionASCII(kMovedAsideSuffix)))) {
+    base::DeletePathRecursively(copy);
+  }
+  stores.leftovers |= base::PathExists(copy);
+}
+
+// The subdirectories of `dir`, less the copies beside stores, which are seen
+// to when `stores` is given.
 std::vector<base::FilePath> Subdirectories(const base::FilePath& dir,
                                            CoveredStores* stores = nullptr) {
   std::vector<base::FilePath> dirs;
@@ -98,24 +108,17 @@ std::vector<base::FilePath> Subdirectories(const base::FilePath& dir,
   for (base::FilePath child = children.Next(); !child.empty();
        child = children.Next()) {
     const std::string name = child.BaseName().AsUTF8Unsafe();
-    const bool dropped = base::EndsWith(name, kDroppedSuffix);
-    const bool copy = dropped || base::EndsWith(name, kNewCopySuffix) ||
-                      base::EndsWith(name, kMovedAsideSuffix);
-    if (stores && copy) {
-      stores->leftovers |= !dropped || !base::DeletePathRecursively(child);
-    }
-    if (!dropped && !base::EndsWith(name, kNewCopySuffix)) {
+    if (!IsCopy(name)) {
       dirs.push_back(child);
+    } else if (stores) {
+      SeeCopy(child, *stores);
+      if (base::EndsWith(name, kMovedAsideSuffix) &&
+          !base::PathExists(child.RemoveFinalExtension())) {
+        dirs.push_back(child.RemoveFinalExtension());  // A crash set it aside.
+      }
     }
   }
   return dirs;
-}
-
-void AddLevelDB(const base::FilePath& dir, CoveredStores& stores) {
-  SeeLeftovers(dir, stores);
-  if (base::DirectoryExists(dir)) {
-    stores.leveldb.push_back(dir);
-  }
 }
 
 // A database as the move left it: in place, or set aside by a move a crash
@@ -127,6 +130,17 @@ bool LevelDBExists(const base::FilePath& dir) {
          base::DirectoryExists(dir.AddExtensionASCII(kMovedAsideSuffix));
 }
 
+// The store at `dir`, with the copies beside it seen to.
+void AddLevelDB(const base::FilePath& dir, CoveredStores& stores) {
+  for (std::string_view suffix :
+       {kDroppedSuffix, kMovedAsideSuffix, kNewCopySuffix}) {
+    SeeCopy(dir.AddExtensionASCII(suffix), stores);
+  }
+  if (LevelDBExists(dir)) {
+    stores.leveldb.push_back(dir);
+  }
+}
+
 // What one storage partition holds.
 void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   AddLevelDB(root.AppendASCII(kLocalStorage).AppendASCII(kLocalStorageLevelDB),
@@ -134,13 +148,7 @@ void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   AddLevelDB(root.AppendASCII(kSessionStorage), stores);
   for (const base::FilePath& dir :
        Subdirectories(root.AppendASCII(kIndexedDB), &stores)) {
-    std::string name = dir.BaseName().AsUTF8Unsafe();
-    if (base::EndsWith(name, kMovedAsideSuffix)) {
-      name.resize(name.size() - kMovedAsideSuffix.size());
-      if (base::DirectoryExists(dir.DirName().AppendASCII(name))) {
-        continue;  // Listed under its own name.
-      }
-    }
+    const std::string name = dir.BaseName().AsUTF8Unsafe();
     if (base::EndsWith(name, kLevelDBSuffix)) {
       stores.indexed_db.emplace_back(
           dir.DirName().AppendASCII(name),
@@ -152,8 +160,10 @@ void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   for (const base::FilePath& bucket :
        Subdirectories(root.AppendASCII(kWebStorage))) {
     const base::FilePath dir = bucket.AppendASCII(kIndexedDB);
-    SeeLeftovers(dir.AppendASCII(kBucketLevelDB), stores);
-    if (LevelDBExists(dir.AppendASCII(kBucketLevelDB))) {
+    CoveredStores bucket_db;
+    AddLevelDB(dir.AppendASCII(kBucketLevelDB), bucket_db);
+    stores.leftovers |= bucket_db.leftovers;
+    if (!bucket_db.leveldb.empty()) {
       stores.indexed_db.emplace_back(dir.AppendASCII(kBucketLevelDB),
                                      dir.AppendASCII(kBucketBlob));
     }
@@ -275,18 +285,8 @@ CoveredStores FindCoveredStores(const base::FilePath& profile_dir) {
     AddLevelDB(profile_dir.AppendASCII(name), stores);
   }
   for (const char* name : kValueStoreDirs) {
-    for (const base::FilePath& dir :
-         Subdirectories(profile_dir.AppendASCII(name), &stores)) {
-      // A store a crash set aside is listed under its own name, once.
-      std::string base_name = dir.BaseName().AsUTF8Unsafe();
-      if (base::EndsWith(base_name, kMovedAsideSuffix)) {
-        base_name.resize(base_name.size() - kMovedAsideSuffix.size());
-        if (base::DirectoryExists(dir.DirName().AppendASCII(base_name))) {
-          continue;
-        }
-      }
-      stores.leveldb.push_back(dir.DirName().AppendASCII(base_name));
-    }
+    std::ranges::copy(Subdirectories(profile_dir.AppendASCII(name), &stores),
+                      std::back_inserter(stores.leveldb));
   }
   for (const char* name : kSqlite) {
     const base::FilePath path = profile_dir.AppendASCII(name);
