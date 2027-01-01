@@ -76,24 +76,35 @@ constexpr const char* kSqliteSiblings[] = {"-journal", "-wal", "-shm"};
 // sessions: where Chromium writes its encrypted copy of the open tabs.
 constexpr char kEncryptedSessions[] = "Sessions_Encrypted";
 
-// What a discard left of a database no one will reopen goes here: it was
-// encrypted under a key the user dropped.
-void DeleteDropped(const base::FilePath& dir) {
-  base::DeletePathRecursively(dir.AddExtensionASCII(kDroppedSuffix));
+// Beside the store at `dir`: deletes what a discard left of it - encrypted
+// under a key the user dropped, and no one may reopen the store to take it -
+// and notes any copy of it still there.
+void SeeLeftovers(const base::FilePath& dir, CoveredStores& stores) {
+  const base::FilePath dropped = dir.AddExtensionASCII(kDroppedSuffix);
+  base::DeletePathRecursively(dropped);
+  stores.leftovers |=
+      base::PathExists(dropped) ||
+      base::PathExists(dir.AddExtensionASCII(kMovedAsideSuffix)) ||
+      base::PathExists(dir.AddExtensionASCII(kNewCopySuffix));
 }
 
 // The subdirectories of `dir`, less a move's unfinished copies and a
-// discard's leftovers, which are deleted.
-std::vector<base::FilePath> Subdirectories(const base::FilePath& dir) {
+// discard's leftovers, which are deleted; any of them there is noted.
+std::vector<base::FilePath> Subdirectories(const base::FilePath& dir,
+                                           CoveredStores* stores = nullptr) {
   std::vector<base::FilePath> dirs;
   base::FileEnumerator children(dir, /*recursive=*/false,
                                 base::FileEnumerator::DIRECTORIES);
   for (base::FilePath child = children.Next(); !child.empty();
        child = children.Next()) {
     const std::string name = child.BaseName().AsUTF8Unsafe();
-    if (base::EndsWith(name, kDroppedSuffix)) {
-      base::DeletePathRecursively(child);
-    } else if (!base::EndsWith(name, kNewCopySuffix)) {
+    const bool dropped = base::EndsWith(name, kDroppedSuffix);
+    const bool copy = dropped || base::EndsWith(name, kNewCopySuffix) ||
+                      base::EndsWith(name, kMovedAsideSuffix);
+    if (stores && copy) {
+      stores->leftovers |= !dropped || !base::DeletePathRecursively(child);
+    }
+    if (!dropped && !base::EndsWith(name, kNewCopySuffix)) {
       dirs.push_back(child);
     }
   }
@@ -101,7 +112,7 @@ std::vector<base::FilePath> Subdirectories(const base::FilePath& dir) {
 }
 
 void AddLevelDB(const base::FilePath& dir, CoveredStores& stores) {
-  DeleteDropped(dir);
+  SeeLeftovers(dir, stores);
   if (base::DirectoryExists(dir)) {
     stores.leveldb.push_back(dir);
   }
@@ -121,7 +132,8 @@ void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   AddLevelDB(root.AppendASCII(kLocalStorage).AppendASCII(kLocalStorageLevelDB),
              stores);
   AddLevelDB(root.AppendASCII(kSessionStorage), stores);
-  for (const base::FilePath& dir : Subdirectories(root.AppendASCII(kIndexedDB))) {
+  for (const base::FilePath& dir :
+       Subdirectories(root.AppendASCII(kIndexedDB), &stores)) {
     std::string name = dir.BaseName().AsUTF8Unsafe();
     if (base::EndsWith(name, kMovedAsideSuffix)) {
       name.resize(name.size() - kMovedAsideSuffix.size());
@@ -140,7 +152,7 @@ void AddPartition(const base::FilePath& root, CoveredStores& stores) {
   for (const base::FilePath& bucket :
        Subdirectories(root.AppendASCII(kWebStorage))) {
     const base::FilePath dir = bucket.AppendASCII(kIndexedDB);
-    DeleteDropped(dir.AppendASCII(kBucketLevelDB));
+    SeeLeftovers(dir.AppendASCII(kBucketLevelDB), stores);
     if (LevelDBExists(dir.AppendASCII(kBucketLevelDB))) {
       stores.indexed_db.emplace_back(dir.AppendASCII(kBucketLevelDB),
                                      dir.AppendASCII(kBucketBlob));
@@ -172,7 +184,8 @@ bool PrepareProfile(const base::FilePath& profile,
   for (const base::FilePath& db : stores.sqlite) {
     ok &= PrepareSqliteDatabase(db, crypto, discard);
   }
-  return ok;
+  // Not settled while a copy is left: the next start's walk takes it.
+  return ok && !FindCoveredStores(profile).leftovers;
 }
 
 // Whether a store of `profile` is encrypted under a key this run does not
@@ -263,7 +276,7 @@ CoveredStores FindCoveredStores(const base::FilePath& profile_dir) {
   }
   for (const char* name : kValueStoreDirs) {
     for (const base::FilePath& dir :
-         Subdirectories(profile_dir.AppendASCII(name))) {
+         Subdirectories(profile_dir.AppendASCII(name), &stores)) {
       // A store a crash set aside is listed under its own name, once.
       std::string base_name = dir.BaseName().AsUTF8Unsafe();
       if (base::EndsWith(base_name, kMovedAsideSuffix)) {

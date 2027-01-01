@@ -265,6 +265,9 @@ TEST_F(GrowserStoresTest, LeftoversOfADiscardAreDeletedNotListed) {
     EXPECT_FALSE(std::ranges::contains(found.leveldb, drop));
   }
   EXPECT_FALSE(std::ranges::contains(found.leveldb, unfinished));
+  EXPECT_TRUE(found.leftovers) << "the unfinished copy is still there";
+  ASSERT_TRUE(base::DeletePathRecursively(unfinished));
+  EXPECT_FALSE(FindCoveredStores(profile_).leftovers);
   EXPECT_EQ(2u, found.indexed_db.size());
 }
 
@@ -401,6 +404,29 @@ TEST_F(GrowserStoresTest, AStoreWithAHeldFileStillWaits) {
     EXPECT_FALSE(
         base::PathExists(covered_[0].AddExtensionASCII("growser-drop")));
     EXPECT_EQ("plain", Marker());
+  }
+}
+
+// A copy that would not delete - a discard's, or the old one a move left -
+// keeps the profile unsettled until a start deletes it.
+TEST_F(GrowserStoresTest, ACopyThatWouldNotDeleteKeepsTheProfileUnsettled) {
+  for (const base::FilePath& copy :
+       {covered_[7].AddExtensionASCII(kDroppedSuffix),
+        covered_[0].AddExtensionASCII(kMovedAsideSuffix)}) {
+    SCOPED_TRACE(copy.AsUTF8Unsafe());
+    WriteLevelDB(copy);
+    base::File held(copy.AppendASCII("CURRENT"),
+                    base::File::FLAG_OPEN | base::File::FLAG_READ);
+    ASSERT_TRUE(held.IsValid());
+    EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                               /*discard=*/false));
+    EXPECT_EQ("", Marker());
+    held.Close();
+    EXPECT_FALSE(PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                               /*discard=*/false));
+    EXPECT_FALSE(base::PathExists(copy));
+    EXPECT_EQ("plain", Marker());
+    ASSERT_TRUE(base::DeleteFile(profile_.Append(kFormFileName)));
   }
 }
 #endif  // BUILDFLAG(IS_WIN)

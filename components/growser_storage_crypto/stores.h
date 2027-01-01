@@ -31,6 +31,9 @@ struct COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO) CoveredStores {
   std::vector<std::pair<base::FilePath, base::FilePath>> indexed_db;
   // History and the databases beside it: the SQLite VFS.
   std::vector<base::FilePath> sqlite;
+  // A move's or a discard's copy is still beside a store: a crash's to put
+  // back, or one that would not delete.
+  bool leftovers = false;
 };
 
 COMPONENT_EXPORT(GROWSER_STORAGE_CRYPTO)

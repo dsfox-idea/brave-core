@@ -115,15 +115,6 @@ class NoRenameEnv : public leveldb::EnvWrapper {
   }
 };
 
-// Fails every delete, as a file a scanner holds or a permission makes it.
-class NoRemoveEnv : public leveldb::EnvWrapper {
- public:
-  NoRemoveEnv() : EnvWrapper(leveldb::Env::Default()) {}
-  leveldb::Status RemoveFile(const std::string& name) override {
-    return leveldb::Status::IOError(name, "delete refused");
-  }
-};
-
 bool AnyFileContains(const base::FilePath& dir, std::string_view needle) {
   base::FileEnumerator files(dir, true, base::FileEnumerator::FILES);
   for (base::FilePath f = files.Next(); !f.empty(); f = files.Next()) {
@@ -339,22 +330,6 @@ TEST_F(GrowserLevelDBEnvTest, OffWithoutTheKeyWaitsUnlessDiscarded) {
             PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, false,
                            /*discard=*/true));
   EXPECT_FALSE(base::PathExists(Dir("enc").AppendASCII("CURRENT")));
-}
-
-// A discarded database that left its place but could not be deleted is not
-// done: the profile stays unsettled, so the next walk deletes the leftover.
-TEST_F(GrowserLevelDBEnvTest, ADiscardThatCouldNotDeleteIsNotDone) {
-  Write(env_.get(), Dir("enc"), 2);
-  NoRemoveEnv no_remove;
-  EXPECT_EQ(LevelDBOpen::kInMemory,
-            PrepareLevelDB(&no_remove, Dir("enc").AsUTF8Unsafe(), nullptr,
-                           false, /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(Dir("enc")));
-  EXPECT_TRUE(base::PathExists(Dir("enc").AddExtensionASCII(kDroppedSuffix)));
-  EXPECT_EQ(LevelDBOpen::kPlain,
-            PrepareLevelDB(plain(), Dir("enc").AsUTF8Unsafe(), nullptr, false,
-                           /*discard=*/true));
-  EXPECT_FALSE(base::PathExists(Dir("enc").AddExtensionASCII(kDroppedSuffix)));
 }
 
 // The files are carried over, not the records: a database under a
