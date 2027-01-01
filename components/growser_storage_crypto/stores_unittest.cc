@@ -439,6 +439,28 @@ TEST_F(GrowserStoresTest, AStoreWithAHeldFileStillWaits) {
   }
 }
 
+// A blob's or a database's half-made copy that would not delete keeps the
+// profile unsettled until a start deletes it.
+TEST_F(GrowserStoresTest, ATempCopyThatWouldNotDeleteKeepsTheProfileUnsettled) {
+  for (const base::FilePath& copy :
+       {covered_[3].AppendASCII("1").AppendASCII("8.growser-tmp"),
+        covered_[9].AddExtensionASCII("growser-new")}) {
+    SCOPED_TRACE(copy.AsUTF8Unsafe());
+    ASSERT_TRUE(base::WriteFile(copy, kSecret));
+    base::File held(copy, base::File::FLAG_OPEN | base::File::FLAG_READ);
+    ASSERT_TRUE(held.IsValid());
+    PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                  /*discard=*/false);
+    EXPECT_EQ("", Marker());
+    held.Close();
+    PrepareStores(user_data_, StorageCrypto(false, std::nullopt),
+                  /*discard=*/false);
+    EXPECT_FALSE(base::PathExists(copy));
+    EXPECT_EQ("plain", Marker());
+    ASSERT_TRUE(base::DeleteFile(profile_.Append(kFormFileName)));
+  }
+}
+
 // A copy that would not delete - a discard's, or the old one a move left -
 // keeps the profile unsettled until a start deletes it.
 TEST_F(GrowserStoresTest, ACopyThatWouldNotDeleteKeepsTheProfileUnsettled) {

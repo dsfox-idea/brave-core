@@ -1038,6 +1038,9 @@ bool PrepareSqliteDatabase(const base::FilePath& path,
                            const StorageCrypto& crypto,
                            bool discard) {
   Prepare(path.AsUTF8Unsafe(), crypto, discard);
+  if (base::PathExists(path.AddExtensionASCII("growser-new"))) {
+    return false;  // A move's copy that would not go: not settled.
+  }
   bool torn = false;
   switch (Classify(path, crypto.key, &torn)) {
     case Form::kEmpty:
