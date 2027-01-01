@@ -29,6 +29,7 @@
 #include "base/synchronization/lock.h"
 #include "brave/components/growser_storage_crypto/config.h"
 #include "brave/components/growser_storage_crypto/ctr.h"
+#include "brave/components/growser_storage_crypto/leveldb_env.h"
 #include "brave/components/growser_storage_crypto/storage_key.h"
 #include "crypto/aead.h"
 #include "crypto/hmac.h"
@@ -591,7 +592,7 @@ bool Rewrite(const base::FilePath& path,
              int64_t old_header,
              int64_t old_unit,
              Convert convert) {
-  const base::FilePath temp = path.AddExtensionASCII("growser-new");
+  const base::FilePath temp = path.AddExtensionASCII(kNewCopySuffix);
   {
     base::File in(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
     base::File out(temp,
@@ -740,7 +741,7 @@ Mode Prepare(const std::string& name,
              const std::optional<StorageCrypto>& crypto,
              bool discard) {
   const base::FilePath path = base::FilePath::FromUTF8Unsafe(name);
-  base::DeleteFile(path.AddExtensionASCII("growser-new"));
+  base::DeleteFile(path.AddExtensionASCII(kNewCopySuffix));
   const std::optional<DataKey> key = crypto ? crypto->key : std::nullopt;
   bool torn = false;
   const Form form = Classify(path, key, &torn);
@@ -1038,9 +1039,6 @@ bool PrepareSqliteDatabase(const base::FilePath& path,
                            const StorageCrypto& crypto,
                            bool discard) {
   Prepare(path.AsUTF8Unsafe(), crypto, discard);
-  if (base::PathExists(path.AddExtensionASCII("growser-new"))) {
-    return false;  // A move's copy that would not go: not settled.
-  }
   bool torn = false;
   switch (Classify(path, crypto.key, &torn)) {
     case Form::kEmpty:

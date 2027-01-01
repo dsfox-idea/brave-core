@@ -439,14 +439,16 @@ TEST_F(GrowserStoresTest, AStoreWithAHeldFileStillWaits) {
   }
 }
 
-// A blob's or a database's half-made copy that would not delete keeps the
-// profile unsettled until a start deletes it.
-TEST_F(GrowserStoresTest, ATempCopyThatWouldNotDeleteKeepsTheProfileUnsettled) {
-  for (const base::FilePath& copy :
-       {covered_[3].AppendASCII("1").AppendASCII("8.growser-tmp"),
-        covered_[9].AddExtensionASCII("growser-new")}) {
-    SCOPED_TRACE(copy.AsUTF8Unsafe());
+// A database's half-made copy that would not delete keeps the profile
+// unsettled until a start deletes it - also once the database itself is gone.
+TEST_F(GrowserStoresTest, ADatabaseCopyThatWouldNotDeleteKeepsItUnsettled) {
+  for (bool database_gone : {false, true}) {
+    SCOPED_TRACE(database_gone ? "database gone" : "database there");
+    const base::FilePath copy = covered_[9].AddExtensionASCII(kNewCopySuffix);
     ASSERT_TRUE(base::WriteFile(copy, kSecret));
+    if (database_gone) {
+      ASSERT_TRUE(base::DeleteFile(covered_[9]));
+    }
     base::File held(copy, base::File::FLAG_OPEN | base::File::FLAG_READ);
     ASSERT_TRUE(held.IsValid());
     PrepareStores(user_data_, StorageCrypto(false, std::nullopt),

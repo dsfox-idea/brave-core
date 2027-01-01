@@ -290,6 +290,7 @@ CoveredStores FindCoveredStores(const base::FilePath& profile_dir) {
   }
   for (const char* name : kSqlite) {
     const base::FilePath path = profile_dir.AppendASCII(name);
+    SeeCopy(path.AddExtensionASCII(kNewCopySuffix), stores);
     if (base::PathExists(path)) {
       stores.sqlite.push_back(path);
     }

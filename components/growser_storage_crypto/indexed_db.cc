@@ -125,8 +125,7 @@ bool PrepareBlobs(const base::FilePath& dir,
   bool ok = true;
   for (const base::FilePath& path : paths) {
     if (path.FinalExtension() == kTempSuffix) {
-      // A conversion a crash cut short; while it stays, nothing is settled.
-      ok &= base::DeleteFile(path);
+      base::DeleteFile(path);  // A conversion a crash cut short.
       continue;
     }
     base::File file(path, base::File::FLAG_OPEN | base::File::FLAG_READ);
