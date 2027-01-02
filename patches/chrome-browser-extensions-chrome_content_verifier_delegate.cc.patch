@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/extensions/chrome_content_verifier_delegate.cc b/chrome/browser/extensions/chrome_content_verifier_delegate.cc
-index 9bcc6129b14e02b13428b553a0731f98dba93b3f..5fa21840ad32bf1b4bd0bba319e61fbe2d68663a 100644
+index 9bcc6129b14e02b13428b553a0731f98dba93b3f..34fef650943e3469800f6276376d62b915d5730c 100644
 --- a/chrome/browser/extensions/chrome_content_verifier_delegate.cc
 +++ b/chrome/browser/extensions/chrome_content_verifier_delegate.cc
 @@ -103,7 +103,7 @@ ChromeContentVerifierDelegate::GetDefaultMode() {
@@ -11,3 +11,13 @@ index 9bcc6129b14e02b13428b553a0731f98dba93b3f..5fa21840ad32bf1b4bd0bba319e61fbe
    experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
  #else
    experiment_value = VerifyInfo::Mode::NONE;
+@@ -152,6 +152,9 @@ ChromeContentVerifierDelegate::GetDefaultMode() {
+   // We don't want to allow the command-line flags to eg disable enforcement
+   // if the experiment group says it should be on, or malware may just modify
+   // the command line flags. So return the more restrictive of the 2 values.
++#if defined(OFFICIAL_BUILD)  // Growser-532
++  experiment_value = VerifyInfo::Mode::ENFORCE_STRICT;
++#endif
+   return std::max(experiment_value, cmdline_value);
+ }
+ 
