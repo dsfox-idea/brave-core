@@ -1,0 +1,21 @@
+diff --git a/components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb.cc b/components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb.cc
+index 8a24cbca907e422e8899a06146af9c34b17f3931..f725ec6770395af41d1502d2303ceb78ab181d1e 100644
+--- a/components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb.cc
++++ b/components/services/storage/dom_storage/leveldb/dom_storage_database_leveldb.cc
+@@ -26,6 +26,7 @@
+ #include "base/threading/sequence_bound.h"
+ #include "base/trace_event/memory_allocator_dump.h"
+ #include "base/trace_event/memory_dump_manager.h"
++#include "brave/components/growser_storage_crypto/config.h"  // Growser-502
+ #include "base/trace_event/memory_dump_request_args.h"
+ #include "base/trace_event/process_memory_dump.h"
+ #include "base/types/expected_macros.h"
+@@ -110,6 +111,8 @@ DomStorageDatabaseLevelDB::DomStorageDatabaseLevelDB(
+     CHECK(directory.IsAbsolute());
+     name_ = directory.AsUTF8Unsafe();
+     options_ = MakeOnDiskOptions();
++    growser_storage_crypto::ConfigureLevelDB(name_, options_,  // Growser-502
++                                             env_);
+   }
+   base::trace_event::MemoryDumpManager::GetInstance()
+       ->RegisterDumpProviderWithSequencedTaskRunner(

@@ -1,0 +1,12 @@
+diff --git a/components/services/storage/BUILD.gn b/components/services/storage/BUILD.gn
+index ee6e3c4329e99430c4510b4665b5320ddd3c8d3a..06828b1f5f08eb5be677071a8bde7cbfe228dc89 100644
+--- a/components/services/storage/BUILD.gn
++++ b/components/services/storage/BUILD.gn
+@@ -122,6 +122,7 @@ source_set("storage") {
+   deps = [
+     ":filesystem_proxy_factory",
+     ":storage_features",
++    "//brave/components/growser_storage_crypto",  # Growser-502
+     "//components/services/storage/public/cpp",
+     "//services/network/public/cpp",
+     "//services/network/public/mojom",

@@ -1788,6 +1788,22 @@
   <message name="IDS_SETTINGS_GROWSER_RU_TRUST_DESC" desc="Explanation under the toggle that makes the browser trust the Russian national certification authority">
     Some Russian sites, banks and government services among them, use certificates from this state authority. When this is on, Growser trusts it only for a fixed list of such sites. Takes effect after a restart.
   </message>
+  <!-- Growser-502: encrypting site data and history at rest. -->
+  <message name="IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_LABEL" desc="Label of the toggle that keeps site data and history encrypted on disk">
+    Encrypt site data and history
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_DESC" desc="Explanation under the toggle that keeps site data and history encrypted on disk">
+    Keeps what sites save (Local Storage, IndexedDB), extension storage, your history and open tabs encrypted on disk, with a key the system protects. The cache, Cache Storage and site files are not covered. Takes effect after a restart, when the data is moved over.
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_UNAVAILABLE" desc="Shown under the storage encryption toggle when the system keeps no protected key for the browser">
+    Unavailable: the system keeps no protected key for Growser. On Linux this needs a keyring, such as GNOME Keyring or KWallet.
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_KEY_MISSING" desc="Shown under the storage encryption toggle when encryption is on but its key could not be read">
+    Encrypted data is unavailable: its key was not found. Sites and history work, but nothing is saved until the key is back. Turning this off deletes the encrypted data.
+  </message>
+  <message name="IDS_SETTINGS_GROWSER_ENCRYPT_STORAGE_WAITING" desc="Shown under the storage encryption toggle when encryption is off but data encrypted earlier waits for a key that could not be read">
+    Encrypted data waits for its key, and nothing of it is saved until the key is back. To delete it, turn this on and restart, then turn it off and restart again.
+  </message>
   <!-- Growser-501: confirming extension installs, the same section. -->
   <if expr="is_macosx">
     <message name="IDS_SETTINGS_GROWSER_CONFIRM_EXTENSIONS_LABEL" desc="Label of the toggle that makes the browser ask for Touch ID before an extension gets permissions">

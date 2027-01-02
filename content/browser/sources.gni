@@ -5,8 +5,11 @@
 
 import("//brave/components/local_ai/buildflags/buildflags.gni")
 
-brave_content_browser_sources =
-    [ "//brave/content/browser/devtools/adblock_devtools_instrumentation.cc" ]
+brave_content_browser_sources = [
+  "//brave/content/browser/devtools/adblock_devtools_instrumentation.cc",
+  "//brave/content/browser/growser_indexed_db_blob_writer.cc",  # Growser-502
+  "//brave/content/browser/growser_indexed_db_blob_writer.h",  # Growser-502
+]
 
 if (is_android) {
   brave_content_browser_sources += [
@@ -17,13 +20,15 @@ if (is_android) {
 
 # Test targets that reach into //content/browser internals, mirroring what
 # upstream lists for its own per-directory test targets.
-brave_content_browser_for_content_tests_visibility = []
+brave_content_browser_for_content_tests_visibility =
+    [ "//brave/content/browser/growser_storage_crypto:unit_tests" ]  # Growser-502
 
 brave_content_browser_deps = [
   "//brave/components/ai_chat/core/common/buildflags",
   "//brave/components/brave_service_keys",
   "//brave/components/brave_shields/core/common:mojom",
   "//brave/components/brave_wallet/common/buildflags",
+  "//brave/components/growser_storage_crypto",  # Growser-502
   "//brave/components/local_ai/buildflags",
   "//brave/components/speech_to_text",
 ]

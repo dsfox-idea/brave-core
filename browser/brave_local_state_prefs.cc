@@ -216,6 +216,12 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterBooleanPref(kGrowserMainProfile, false);  // Growser-505
   registry->RegisterBooleanPref(kGrowserConfirmExtensionInstalls,
                                 false);  // Growser-501
+  registry->RegisterBooleanPref(kGrowserEncryptStorage,
+                                false);  // Growser-502
+  registry->RegisterBooleanPref(kGrowserEncryptStorageLeftWaiting,
+                                false);  // Growser-502
+  registry->RegisterBooleanPref(kGrowserEncryptStorageWasOn,
+                                false);  // Growser-502
 #if !BUILDFLAG(IS_ANDROID)
   // Growser-gh17: Memory Saver is on, in its Balanced mode (the upstream
   // default aggressiveness), until the user chooses otherwise.

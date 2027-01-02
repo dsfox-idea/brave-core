@@ -84,6 +84,12 @@ TEST_F(BravePrefsUtilTest, ConfirmExtensionInstallsRowIsReachableFromSettings) {
       kGrowserConfirmExtensionInstalls));
 }
 
+// growser#502: and the row that encrypts site data and history.
+TEST_F(BravePrefsUtilTest, EncryptStorageRowIsReachableFromSettings) {
+  BravePrefsUtil prefs_util(&profile_);
+  EXPECT_TRUE(prefs_util.GetAllowlistedKeys().contains(kGrowserEncryptStorage));
+}
+
 // growser#501: the page reads it, but only Settings' handler, which asks the
 // OS first, may turn it off; a write through settingsPrivate is refused.
 TEST_F(BravePrefsUtilTest, ConfirmExtensionInstallsIsReadOnlyForTheApi) {

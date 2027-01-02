@@ -12,6 +12,7 @@
 #include "base/command_line.h"
 #include "base/path_service.h"
 #include "brave/browser/browsing_data/brave_clear_browsing_data.h"
+#include "brave/browser/growser_storage_crypto_startup.h"  // Growser-502
 #include "brave/browser/image_metadata_stripper/file_upload_controller.h"
 #include "brave/components/brave_component_updater/browser/brave_on_demand_updater.h"
 #include "brave/components/brave_rewards/core/rewards_flags.h"
@@ -182,6 +183,8 @@ void ChromeBrowserMainParts::PreShutdown() {
 }
 
 void ChromeBrowserMainParts::PreProfileInit() {
+  // Growser-502: the storage key, before anything opens a profile store.
+  growser::LoadStorageCrypto();
   ChromeBrowserMainParts_ChromiumImpl::PreProfileInit();
 #if !BUILDFLAG(IS_ANDROID)
   auto* command_line = base::CommandLine::ForCurrentProcess();

@@ -212,6 +212,9 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
   // Growser-501: the same section, confirming extension installs.
   (*s_brave_allowlist)[kGrowserConfirmExtensionInstalls] =
       settings_api::PrefType::kBoolean;
+  // Growser-502: the same section, encrypting site data and history.
+  (*s_brave_allowlist)[kGrowserEncryptStorage] =
+      settings_api::PrefType::kBoolean;
 #if BUILDFLAG(ENABLE_BRAVE_VPN)
   (*s_brave_allowlist)[brave_vpn::prefs::kBraveVPNShowButton] =
       settings_api::PrefType::kBoolean;

@@ -12,5 +12,7 @@ brave_components_history_core_browser_sources = [
   "//brave/components/history/core/browser/sync/brave_history_delete_directives_data_type_controller.h",
 ]
 
-brave_components_history_core_browser_deps =
-    [ "//brave/components/growser_top_sites" ]
+brave_components_history_core_browser_deps = [
+  "//brave/components/growser_storage_crypto",  # Growser-502
+  "//brave/components/growser_top_sites",
+]

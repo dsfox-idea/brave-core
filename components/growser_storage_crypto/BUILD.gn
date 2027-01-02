@@ -1,0 +1,64 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Encryption of site data and history at rest (growser#502). A component:
+# the process-wide StorageCrypto must be one copy in component builds.
+component("growser_storage_crypto") {
+  sources = [
+    "config.cc",
+    "config.h",
+    "ctr.cc",
+    "ctr.h",
+    "file_header.cc",
+    "file_header.h",
+    "indexed_db.cc",
+    "indexed_db.h",
+    "leveldb_env.cc",
+    "leveldb_env.h",
+    "sqlite_vfs.cc",
+    "sqlite_vfs.h",
+    "storage_key.cc",
+    "storage_key.h",
+    "stores.cc",
+    "stores.h",
+  ]
+  defines = [ "IS_GROWSER_STORAGE_CRYPTO_IMPL" ]
+  deps = [
+    "//base",
+    "//components/os_crypt/async/common",
+    "//crypto",
+    "//sql",
+    "//third_party/leveldatabase",
+    "//third_party/sqlite",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+  sources = [
+    "config_unittest.cc",
+    "dom_storage_unittest.cc",
+    "indexed_db_unittest.cc",
+    "leveldb_env_unittest.cc",
+    "session_stage_unittest.cc",
+    "sqlite_vfs_unittest.cc",
+    "storage_key_unittest.cc",
+    "stores_unittest.cc",
+    "value_store_unittest.cc",
+  ]
+  deps = [
+    ":growser_storage_crypto",
+    "//base",
+    "//base/test:test_support",
+    "//components/os_crypt/async/browser:test_support",
+    "//components/services/storage",
+    "//components/sessions",
+    "//components/value_store",
+    "//sql",
+    "//testing/gtest",
+    "//third_party/leveldatabase",
+    "//third_party/sqlite",
+  ]
+}

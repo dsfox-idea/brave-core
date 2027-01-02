@@ -1,0 +1,12 @@
+diff --git a/components/favicon/core/BUILD.gn b/components/favicon/core/BUILD.gn
+index a60f3430c576c00ee7df858fe20ccaadba2aecb5..52562e72d6c8bbd9f1cfe6c3e28ae335f735e969 100644
+--- a/components/favicon/core/BUILD.gn
++++ b/components/favicon/core/BUILD.gn
+@@ -59,6 +59,7 @@ static_library("database") {
+ 
+   deps = [
+     "//base",
++    "//brave/components/growser_storage_crypto",  # Growser-502
+     "//components/database_utils",
+     "//components/favicon_base",
+     "//sql",

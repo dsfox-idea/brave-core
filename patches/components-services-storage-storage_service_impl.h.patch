@@ -1,0 +1,14 @@
+diff --git a/components/services/storage/storage_service_impl.h b/components/services/storage/storage_service_impl.h
+index 3e64507a2a09a1b7865e3b2edcec2ca64ae9baa6..25317d39d596d65cbe2bc861bd49281e90ff2312 100644
+--- a/components/services/storage/storage_service_impl.h
++++ b/components/services/storage/storage_service_impl.h
+@@ -48,6 +48,9 @@ class StorageServiceImpl : public mojom::StorageService {
+       const base::FilePath& path,
+       mojo::PendingRemote<mojom::Directory> directory) override;
+ #endif
++  void SetStorageCrypto(  // Growser-502
++      bool encrypt,
++      const std::optional<std::vector<uint8_t>>& key) override;
+   void BindLocalStorageControl(
+       const std::optional<base::FilePath>& path,
+       mojo::PendingReceiver<mojom::LocalStorageControl> receiver) override;

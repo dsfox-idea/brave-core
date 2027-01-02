@@ -1,0 +1,27 @@
+diff --git a/components/services/storage/storage_service_impl.cc b/components/services/storage/storage_service_impl.cc
+index ffe1ae56a976cc2f090dd1d4df4849b639e5f047..aeab310be7441f2afa52cba83f1c50f4b6dd8a18 100644
+--- a/components/services/storage/storage_service_impl.cc
++++ b/components/services/storage/storage_service_impl.cc
+@@ -8,6 +8,7 @@
+ #include "base/not_fatal_until.h"
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/task/thread_pool.h"
++#include "brave/components/growser_storage_crypto/config.h"  // Growser-502
+ #include "build/build_config.h"
+ #include "components/services/storage/dom_storage/local_storage_impl.h"
+ #include "components/services/storage/dom_storage/session_storage_impl.h"
+@@ -108,6 +109,14 @@ void StorageServiceImpl::SetDataDirectory(
+ }
+ #endif  // !BUILDFLAG(IS_ANDROID)
+ 
++// Growser-502
++void StorageServiceImpl::SetStorageCrypto(
++    bool encrypt,
++    const std::optional<std::vector<uint8_t>>& key) {
++  growser_storage_crypto::SetStorageCrypto(
++      growser_storage_crypto::FromMojo(encrypt, key));
++}
++
+ void StorageServiceImpl::BindLocalStorageControl(
+     const std::optional<base::FilePath>& path,
+     mojo::PendingReceiver<mojom::LocalStorageControl> receiver) {

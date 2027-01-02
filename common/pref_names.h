@@ -39,4 +39,21 @@ inline constexpr char kGrowserConfirmExtensionInstalls[] =
 // default (XDG_CONFIG_HOME, HOME, CFFIXED_USER_HOME).
 inline constexpr char kGrowserMainProfile[] = "growser.main_profile";
 
+// Growser-502: local-state boolean, off by default. Site data and history are
+// encrypted on disk with a key wrapped by the OS (os_crypt). Read at start-up,
+// before the first profile, and applied until the next start.
+inline constexpr char kGrowserEncryptStorage[] =
+    "growser.protection.encrypt_storage";
+
+// Growser-502: local-state boolean. The last start with the setting on left
+// encrypted data no key it had could read; a start with the setting now off
+// deletes that data - the user turned it off having been told so.
+inline constexpr char kGrowserEncryptStorageLeftWaiting[] =
+    "growser.protection.encrypt_storage_left_waiting";
+
+// Growser-502: local-state boolean. The setting has been on at some start, so
+// a session may exist only encrypted. Never cleared.
+inline constexpr char kGrowserEncryptStorageWasOn[] =
+    "growser.protection.encrypt_storage_was_on";
+
 #endif  // BRAVE_COMMON_PREF_NAMES_H_

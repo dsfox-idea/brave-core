@@ -407,6 +407,10 @@ source_set("ui") {
   deps += [ "//brave/components/growser_devtools/buildflags" ]  # Growser-gh120
   deps += [ "//brave/browser:growser_launch_protection" ]  # Growser-499
   deps += [ "//brave/components/growser_ru_trust" ]  # Growser-500
+  deps += [
+    "//brave/components/growser_storage_crypto",  # Growser-502
+    "//components/os_crypt/async/browser",  # Growser-502
+  ]
 
   if (!is_android) {
     sources += [
@@ -1774,6 +1778,7 @@ source_set("browser_tests") {
       "//brave/components/constants",
       "//brave/components/growser_devtools/buildflags",  # Growser-gh120
       "//brave/components/growser_ru_trust",  # Growser-509
+      "//brave/components/growser_storage_crypto",  # Growser-502
       "//chrome/browser",
       "//chrome/browser/devtools:test_support",
       "//chrome/browser/first_run:test_support",

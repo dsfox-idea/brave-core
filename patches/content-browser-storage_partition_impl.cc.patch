@@ -1,0 +1,24 @@
+diff --git a/content/browser/storage_partition_impl.cc b/content/browser/storage_partition_impl.cc
+index 3255bca5c0626bc795315c780f2a5ef089ebcb63..24a6dc1687fe3b5345d4515b6daf2a14f7e55300 100644
+--- a/content/browser/storage_partition_impl.cc
++++ b/content/browser/storage_partition_impl.cc
+@@ -39,6 +39,7 @@
+ #include "base/threading/sequence_local_storage_slot.h"
+ #include "base/timer/elapsed_timer.h"
+ #include "base/types/optional_util.h"
++#include "brave/components/growser_storage_crypto/config.h"  // Growser-502
+ #include "base/unguessable_token.h"
+ #include "build/build_config.h"
+ #include "components/leveldb_proto/public/proto_database_provider.h"
+@@ -268,6 +269,11 @@ mojo::Remote<storage::mojom::StorageService>& GetStorageServiceRemote() {
+                          &BindStorageServiceFilesystemImpl, sandboxed_data_dir,
+                          directory.InitWithNewPipeAndPassReceiver()));
+       remote->SetDataDirectory(sandboxed_data_dir, std::move(directory));
++      if (const auto crypto =  // Growser-502
++              growser_storage_crypto::GetStorageCrypto()) {
++        remote->SetStorageCrypto(crypto->encrypt,
++                                 growser_storage_crypto::KeyBytes(*crypto));
++      }
+     } else
+ #endif  // !BUILDFLAG(IS_ANDROID)
+     {

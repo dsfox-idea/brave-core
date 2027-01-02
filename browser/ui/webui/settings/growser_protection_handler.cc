@@ -8,7 +8,11 @@
 #include "base/check_op.h"
 #include "base/functional/bind.h"
 #include "brave/browser/extensions/growser_install_auth.h"
+#include "brave/components/growser_storage_crypto/storage_key.h"
+#include "chrome/browser/browser_process.h"
 #include "chrome/browser/profiles/profile.h"
+#include "components/os_crypt/async/browser/os_crypt_async.h"
+#include "components/os_crypt/async/common/encryptor.h"
 #include "content/public/browser/web_ui.h"
 
 GrowserProtectionHandler::GrowserProtectionHandler() = default;
@@ -20,6 +24,30 @@ void GrowserProtectionHandler::RegisterMessages() {
       base::BindRepeating(
           &GrowserProtectionHandler::HandleSetConfirmExtensions,
           base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "growserGetEncryptStorageAvailable",
+      base::BindRepeating(
+          &GrowserProtectionHandler::HandleGetEncryptStorageAvailable,
+          base::Unretained(this)));
+}
+
+void GrowserProtectionHandler::HandleGetEncryptStorageAvailable(
+    const base::ListValue& args) {
+  CHECK_EQ(args.size(), 1U);
+  AllowJavascript();
+  g_browser_process->os_crypt_async()->GetInstance(
+      base::BindOnce(&GrowserProtectionHandler::OnEncryptor,
+                     weak_factory_.GetWeakPtr(), args[0].Clone()));
+}
+
+void GrowserProtectionHandler::OnEncryptor(
+    base::Value callback_id,
+    scoped_refptr<os_crypt_async::Encryptor> encryptor) {
+  if (IsJavascriptAllowed()) {
+    ResolveJavascriptCallback(
+        callback_id,
+        base::Value(growser_storage_crypto::ProtectsAtRest(*encryptor)));
+  }
 }
 
 void GrowserProtectionHandler::HandleSetConfirmExtensions(

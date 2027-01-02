@@ -35,6 +35,7 @@ brave_components_omnibox_browser_sources = [
 
 brave_components_omnibox_browser_deps = [
   "//base",
+  "//brave/components/growser_storage_crypto",  # Growser-502
   "//brave/components/brave_search_conversion",
   "//brave/components/constants",
   "//brave/components/omnibox/buildflags",

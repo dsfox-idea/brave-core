@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Dmitry Golubnichiy. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Growser-502: the IndexedDB blob writer is compiled into //content/browser
+# through brave_content_browser_sources, so this target holds only its tests.
+source_set("unit_tests") {
+  testonly = true
+
+  # As upstream content test targets; see the top of //content/BUILD.gn.
+  if (is_component_build) {
+    check_includes = false
+  }
+
+  sources = [ "growser_indexed_db_blob_unittest.cc" ]
+
+  deps = [
+    "//base",
+    "//base/test:test_support",
+    "//brave/components/growser_storage_crypto",
+    "//components/services/storage/public/mojom",
+    "//content/browser:for_content_tests",
+    "//mojo/public/cpp/system",
+    "//net",
+    "//storage/browser:test_support",
+    "//testing/gtest",
+    "//third_party/blink/public/common",
+  ]
+}

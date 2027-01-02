@@ -1,0 +1,28 @@
+diff --git a/components/history/core/browser/history_database.cc b/components/history/core/browser/history_database.cc
+index e689fbac9bd6d8b6bf27fdd9880a4f599eeceace..3f5b1cd57242f302c4ee7e8cd9c30a4d3bd2787e 100644
+--- a/components/history/core/browser/history_database.cc
++++ b/components/history/core/browser/history_database.cc
+@@ -25,6 +25,7 @@
+ #include "sql/meta_table.h"
+ #include "sql/statement.h"
+ #include "sql/transaction.h"
++#include "brave/components/growser_storage_crypto/sqlite_vfs.h"  // Growser-502
+ #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+ #include "url/gurl.h"
+ 
+@@ -77,9 +78,13 @@ HistoryDatabase::HistoryDatabase(
+               // this value, tells us how much memory the cache will use
+               // maximum. 1000 * 4kB = 4MB
+               .set_cache_size(1000)
++              .set_vfs_name_discouraged(  // Growser-502
++                  growser_storage_crypto::SqliteVfsName())
+ #if !BUILDFLAG(IS_FUCHSIA)
+-              .set_wal_mode(base::FeatureList::IsEnabled(
+-                  kHistoryDatabaseWriteAheadLogging))
++              // Growser-502: the encrypting VFS has no WAL. Asked for one, it
++              // leaves a journal SQLite reuses in place; TRUNCATE starts each
++              // transaction's journal afresh.
++              .set_wal_mode(false)
+ #endif  // !BUILDFLAG(IS_FUCHSIA)
+               ,
+           /*tag=*/"History"),
